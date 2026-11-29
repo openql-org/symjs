@@ -1262,3 +1262,124 @@ export function polynomialCongruence(expr: ExprLike, mIn: IntLike): bigint[] {
   if (coefficients[0] === 1n && 1n + last === coefficients.reduce((s, c) => s + c, 0n)) return nthrootMod(-last, rank - 1, m, true);
   return gfCsolve(coefficients, m);
 }
+
+/**
+ * binomial(n, m) modulo p**q for a prime p, by Granville's generalization of Lucas' theorem.
+ *
+ * @param n - Upper argument, nonnegative.
+ * @param m - Lower argument, between 0 and n.
+ * @param p - Prime.
+ * @param q - Positive exponent of the prime.
+ * @returns The residue of the binomial coefficient modulo p**q.
+ */
+function binomialModPrimePower(n: bigint, m: bigint, p: bigint, q: bigint): bigint {
+  // n!_p is the product of the integers <= n not divisible by p
+  const modulo = p ** q;
+  const facts: bigint[] = [1n];
+  // v! modulo p**q
+  const factorial = (v: bigint): bigint => {
+    for (let i = facts.length; i <= Number(v); i++) facts.push((BigInt(i) * at(facts, i - 1)) % modulo);
+    return at(facts, Number(v));
+  };
+  // the exponent of (j*p)!_p in the calculation of (u*p)!_p
+  const bj = (u: bigint, j: bigint, r: bigint): bigint => {
+    let prod = u;
+    for (let i = 1n; i <= r; i++) if (i !== j) prod *= u * u - i * i;
+    for (let i = 1n; i <= r; i++) if (i !== j) prod = fdiv(prod, j * j - i * i);
+    return fdiv(prod, j);
+  };
+  // (u*p)!_p modulo p**q
+  const upFactorial = (u: bigint): bigint => {
+    let r = q / 2n;
+    let fac = 1n;
+    let prod = 1n;
+    let mod: bigint;
+    let div: bigint;
+    if ((r === 1n && p === 2n) || 2n * r + 1n === p || 2n * r + 1n === p * p) {
+      if (q % 2n === 1n) r += 1n;
+      [mod, div] = [p ** (2n * r), p ** (2n * r - q)];
+    } else [mod, div] = [p ** (2n * r + 1n), p ** (2n * r + 1n - q)];
+    for (let j = 1n; j <= r; j++) {
+      for (let k = (j - 1n) * p + 1n; k < j * p; k++) fac = (fac * k) % mod;
+      prod = (prod * powmod(fac, bj(u, j, r), mod)) % mod;
+    }
+    if (p === 2n) {
+      let sm = u / 2n;
+      for (let j = 1n; j <= r; j++) sm += (j / 2n) * bj(u, j, r);
+      if (sm % 2n !== 0n) prod = -prod;
+    }
+    return pmod(pmod(prod, mod / div), mod);
+  };
+  // binomial(u*p + v, v)_p modulo p**q
+  const upPlusVBinom = (u: bigint, v: bigint): bigint => {
+    let prod = 1n;
+    const div = invert(factorial(v), modulo);
+    for (let j = 1n; j < q; j++) {
+      let b = div;
+      for (let w = j * p + 1n; w <= j * p + v; w++) b = (b * w) % modulo;
+      let aj = u;
+      for (let i = 1n; i < q; i++) if (i !== j) aj *= u - i;
+      for (let i = 1n; i < q; i++) if (i !== j) aj = fdiv(aj, j - i);
+      aj = fdiv(aj, j);
+      prod = (prod * powmod(b, aj, modulo)) % modulo;
+    }
+    return prod;
+  };
+  // n!_p modulo p**q
+  const factorialP = (k: bigint): bigint => {
+    const [u, v] = [k / p, k % p];
+    return (((factorial(v) * upFactorial(u)) % modulo) * upPlusVBinom(u, v)) % modulo;
+  };
+  let prod = 1n;
+  let [nj, mj, rj] = [n, m, n - m];
+  // e0 becomes the p-adic valuation of binomial(n, m)
+  let e0 = 0n;
+  let carry = 0n;
+  let eq1 = 0n;
+  for (let j = 0n; nj > 0n; j++) {
+    const numerator = factorialP(nj % modulo);
+    const denominator = (factorialP(mj % modulo) * factorialP(rj % modulo)) % modulo;
+    carry = ((mj % p) + (rj % p) + carry) / p;
+    [nj, mj, rj] = [nj / p, mj / p, rj / p];
+    e0 += carry;
+    if (j >= q - 1n) eq1 += carry;
+    prod = (prod * numerator * invert(denominator, modulo)) % modulo;
+  }
+  const sign = powmod(p === 2n && q >= 3n ? 1n : -1n, eq1, modulo);
+  return (((powmod(p, e0, modulo) * sign) % modulo) * prod) % modulo;
+}
+
+/**
+ * Computes binomial(n, m) modulo k.
+ *
+ * The residue modulo each prime power factor of k comes from Granville's
+ * generalization of Lucas' theorem; the Chinese remainder theorem combines them.
+ *
+ * @param nIn - The upper binomial argument.
+ * @param mIn - The number selected.
+ * @param kIn - The modulus, a positive integer.
+ * @returns The binomial coefficient reduced modulo the given modulus.
+ * @throws RangeError when the modulus is not positive.
+ * @see SymPy `sympy.ntheory.residue_ntheory.binomial_mod`
+ * @example
+ * ```ts
+ * import { binomialMod } from '@symjs/symjs';
+ *
+ * binomialMod(10, 2, 6); // => 3
+ * binomialMod(17, 9, 10); // => 0
+ * ```
+ */
+export function binomialMod(nIn: IntLike, mIn: IntLike, kIn: IntLike): bigint {
+  const [n, m, k] = [asInt(nIn), asInt(mIn), asInt(kIn)];
+  if (k < 1n) throw new RangeError('k is required to be positive');
+  if (n < 0n || m < 0n || m > n) return 0n;
+  let result = 0n;
+  let mod = 1n;
+  for (const [p, e] of factorint(k)) {
+    const pe = p ** e;
+    const r = binomialModPrimePower(n, m, p, e);
+    result += mod * pmod((r - result) * invert(mod, pe), pe);
+    mod *= pe;
+  }
+  return result;
+}

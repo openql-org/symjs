@@ -8919,127 +8919,127 @@ describe("sympy/ntheory/tests/test_residue.py", () => {
   it("test_binomial_p_pow:331 (100)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(984), rational(64)))).toBe('62');
   });
-  it.fails("test_binomial_p_pow:338", () => {
+  it("test_binomial_p_pow:338", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(735), rational(87515123947429289281n)))).toBe('37449889822379085308');
   });
   it("test_binomial_p_pow:338 (2)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(215), rational(131)))).toBe('0');
   });
-  it.fails("test_binomial_p_pow:338 (3)", () => {
+  it("test_binomial_p_pow:338 (3)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(557), rational(21806263317960671515439166765601n)))).toBe('2176677266385286206969311893287');
   });
   it("test_binomial_p_pow:338 (4)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(103), rational(573049)))).toBe('160404');
   });
-  it.fails("test_binomial_p_pow:338 (5)", () => {
+  it("test_binomial_p_pow:338 (5)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(226), rational(95388992557)))).toBe('53170931264');
   });
-  it.fails("test_binomial_p_pow:338 (6)", () => {
+  it("test_binomial_p_pow:338 (6)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(358), rational(2881473967)))).toBe('541937536');
   });
-  it.fails("test_binomial_p_pow:338 (7)", () => {
+  it("test_binomial_p_pow:338 (7)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(62), rational(49102140369401479634054881n)))).toBe('24973397283903461842134972');
   });
-  it.fails("test_binomial_p_pow:338 (8)", () => {
+  it("test_binomial_p_pow:338 (8)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(40), rational(44543599279432079n)))).toBe('27197640236560600');
   });
-  it.fails("test_binomial_p_pow:338 (9)", () => {
+  it("test_binomial_p_pow:338 (9)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(204), rational(188180785490436649n)))).toBe('83111259326879023');
   });
-  it.fails("test_binomial_p_pow:338 (10)", () => {
+  it("test_binomial_p_pow:338 (10)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(926), rational(67142735848150219470136134408649n)))).toBe('23159461318675776414803824911498');
   });
   it("test_binomial_p_pow:338 (11)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(173), rational(571)))).toBe('221');
   });
-  it.fails("test_binomial_p_pow:338 (12)", () => {
+  it("test_binomial_p_pow:338 (12)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(807), rational(74618461)))).toBe('65912602');
   });
-  it.fails("test_binomial_p_pow:338 (13)", () => {
+  it("test_binomial_p_pow:338 (13)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(350), rational(16272883861333507n)))).toBe('14781173676410205');
   });
-  it.fails("test_binomial_p_pow:338 (14)", () => {
+  it("test_binomial_p_pow:338 (14)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(120), rational(2942649737)))).toBe('1451476325');
   });
-  it.fails("test_binomial_p_pow:338 (15)", () => {
+  it("test_binomial_p_pow:338 (15)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(13), rational(19716341639554311014611n)))).toBe('18931670734561457420490');
   });
-  it.fails("test_binomial_p_pow:338 (16)", () => {
+  it("test_binomial_p_pow:338 (16)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(921), rational(333546384474021967635710730707n)))).toBe('315352361342905744181512933966');
   });
-  it.fails("test_binomial_p_pow:338 (17)", () => {
+  it("test_binomial_p_pow:338 (17)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(939), rational(694284933049739641n)))).toBe('473911323907489381');
   });
-  it.fails("test_binomial_p_pow:338 (18)", () => {
+  it("test_binomial_p_pow:338 (18)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(397), rational(384240583)))).toBe('290677864');
   });
-  it.fails("test_binomial_p_pow:338 (19)", () => {
+  it("test_binomial_p_pow:338 (19)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(574), rational(6975757441)))).toBe('6031986359');
   });
-  it.fails("test_binomial_p_pow:338 (20)", () => {
+  it("test_binomial_p_pow:338 (20)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(759), rational(32894113444921)))).toBe('23063430125934');
   });
-  it.fails("test_binomial_p_pow:338 (21)", () => {
+  it("test_binomial_p_pow:338 (21)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(756), rational(350356403707485209n)))).toBe('38044779945249319');
   });
-  it.fails("test_binomial_p_pow:338 (22)", () => {
+  it("test_binomial_p_pow:338 (22)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(287), rational(14835483601)))).toBe('11672543592');
   });
-  it.fails("test_binomial_p_pow:338 (23)", () => {
+  it("test_binomial_p_pow:338 (23)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(780), rational(14805189781918095169n)))).toBe('630816240283266568');
   });
-  it.fails("test_binomial_p_pow:338 (24)", () => {
+  it("test_binomial_p_pow:338 (24)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(624), rational(396173052347920849n)))).toBe('241095619232045184');
   });
-  it.fails("test_binomial_p_pow:338 (25)", () => {
+  it("test_binomial_p_pow:338 (25)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(604), rational(4346598285457)))).toBe('1832081123876');
   });
   it("test_binomial_p_pow:338 (26)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(397), rational(1697809)))).toBe('993854');
   });
-  it.fails("test_binomial_p_pow:338 (27)", () => {
+  it("test_binomial_p_pow:338 (27)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(1), rational(20464923860814889n)))).toBe('1000');
   });
-  it.fails("test_binomial_p_pow:338 (28)", () => {
+  it("test_binomial_p_pow:338 (28)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(163), rational(210065472241)))).toBe('190964865531');
   });
-  it.fails("test_binomial_p_pow:338 (29)", () => {
+  it("test_binomial_p_pow:338 (29)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(652), rational(13541659426380402287651n)))).toBe('9479835811777273417770');
   });
-  it.fails("test_binomial_p_pow:338 (30)", () => {
+  it("test_binomial_p_pow:338 (30)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(727), rational(89717015504153640823301n)))).toBe('42880002838631609420538');
   });
-  it.fails("test_binomial_p_pow:338 (31)", () => {
+  it("test_binomial_p_pow:338 (31)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(32), rational(11532115213649291248854452244649n)))).toBe('234692375709887858402507853769');
   });
   it("test_binomial_p_pow:338 (32)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(428), rational(704969)))).toBe('496086');
   });
-  it.fails("test_binomial_p_pow:338 (33)", () => {
+  it("test_binomial_p_pow:338 (33)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(456), rational(48261724457)))).toBe('9330582280');
   });
-  it.fails("test_binomial_p_pow:338 (34)", () => {
+  it("test_binomial_p_pow:338 (34)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(718), rational(949975016173736007841n)))).toBe('605833599736946908132');
   });
-  it.fails("test_binomial_p_pow:338 (35)", () => {
+  it("test_binomial_p_pow:338 (35)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(540), rational(62420642382958331785431593903n)))).toBe('49436711948097369520464459285');
   });
   it("test_binomial_p_pow:338 (36)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(618), rational(2)))).toBe('0');
   });
-  it.fails("test_binomial_p_pow:338 (37)", () => {
+  it("test_binomial_p_pow:338 (37)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(506), rational(955802742745951)))).toBe('61925633279419');
   });
   it("test_binomial_p_pow:338 (38)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(857), rational(1511)))).toBe('882');
   });
-  it.fails("test_binomial_p_pow:338 (39)", () => {
+  it("test_binomial_p_pow:338 (39)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(828), rational(2882555400481)))).toBe('2769360213953');
   });
-  it.fails("test_binomial_p_pow:338 (40)", () => {
+  it("test_binomial_p_pow:338 (40)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(561), rational(6967871)))).toBe('3259606');
   });
-  it.fails("test_binomial_p_pow:338 (41)", () => {
+  it("test_binomial_p_pow:338 (41)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(15), rational(5537787425757103694453n)))).toBe('907748306267569501778');
   });
   it("test_binomial_p_pow:338 (42)", () => {
@@ -9048,10 +9048,10 @@ describe("sympy/ntheory/tests/test_residue.py", () => {
   it("test_binomial_p_pow:338 (43)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(14), rational(19683)))).toBe('216');
   });
-  it.fails("test_binomial_p_pow:338 (44)", () => {
+  it("test_binomial_p_pow:338 (44)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(626), rational(2947295521)))).toBe('1377078930');
   });
-  it.fails("test_binomial_p_pow:338 (45)", () => {
+  it("test_binomial_p_pow:338 (45)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(121), rational(53613724194557)))).toBe('47438344311789');
   });
   it("test_binomial_p_pow:338 (46)", () => {
@@ -9060,46 +9060,46 @@ describe("sympy/ntheory/tests/test_residue.py", () => {
   it("test_binomial_p_pow:338 (47)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(487), rational(1560001)))).toBe('280581');
   });
-  it.fails("test_binomial_p_pow:338 (48)", () => {
+  it("test_binomial_p_pow:338 (48)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(22), rational(187140089864757577373281n)))).toBe('143563139667864315941427');
   });
-  it.fails("test_binomial_p_pow:338 (49)", () => {
+  it("test_binomial_p_pow:338 (49)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(819), rational(1751989905401)))).toBe('1067927905299');
   });
-  it.fails("test_binomial_p_pow:338 (50)", () => {
+  it("test_binomial_p_pow:338 (50)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(136), rational(24914511498062181241n)))).toBe('5969767752459049278');
   });
-  it.fails("test_binomial_p_pow:338 (51)", () => {
+  it("test_binomial_p_pow:338 (51)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(117), rational(11445019581049)))).toBe('2448361594046');
   });
   it("test_binomial_p_pow:338 (52)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(871), rational(29)))).toBe('12');
   });
-  it.fails("test_binomial_p_pow:338 (53)", () => {
+  it("test_binomial_p_pow:338 (53)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(41), rational(63955671886657)))).toBe('5535644880958');
   });
-  it.fails("test_binomial_p_pow:338 (54)", () => {
+  it("test_binomial_p_pow:338 (54)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(571), rational(749130369924173329n)))).toBe('642731167654836509');
   });
   it("test_binomial_p_pow:338 (55)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(960), rational(1901)))).toBe('570');
   });
-  it.fails("test_binomial_p_pow:338 (56)", () => {
+  it("test_binomial_p_pow:338 (56)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(866), rational(44920890063208690379929921n)))).toBe('11646106358756570706946967');
   });
-  it.fails("test_binomial_p_pow:338 (57)", () => {
+  it("test_binomial_p_pow:338 (57)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(655), rational(7824668704909943041n)))).toBe('7652949037478411527');
   });
-  it.fails("test_binomial_p_pow:338 (58)", () => {
+  it("test_binomial_p_pow:338 (58)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(892), rational(5668315687)))).toBe('86330730');
   });
-  it.fails("test_binomial_p_pow:338 (59)", () => {
+  it("test_binomial_p_pow:338 (59)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(212), rational(4848070768657369381097155672201n)))).toBe('1896030030386357156931097356108');
   });
   it("test_binomial_p_pow:338 (60)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(298), rational(1331)))).toBe('495');
   });
-  it.fails("test_binomial_p_pow:338 (61)", () => {
+  it("test_binomial_p_pow:338 (61)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(154), rational(256300780296434329n)))).toBe('81243271383657774');
   });
   it("test_binomial_p_pow:338 (62)", () => {
@@ -9108,55 +9108,55 @@ describe("sympy/ntheory/tests/test_residue.py", () => {
   it("test_binomial_p_pow:338 (63)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(346), rational(67)))).toBe('66');
   });
-  it.fails("test_binomial_p_pow:338 (64)", () => {
+  it("test_binomial_p_pow:338 (64)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(276), rational(81182737)))).toBe('80083350');
   });
-  it.fails("test_binomial_p_pow:338 (65)", () => {
+  it("test_binomial_p_pow:338 (65)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(597), rational(401752865442768841n)))).toBe('164164984255045925');
   });
-  it.fails("test_binomial_p_pow:338 (66)", () => {
+  it("test_binomial_p_pow:338 (66)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(404), rational(6058428767)))).toBe('4791583566');
   });
-  it.fails("test_binomial_p_pow:338 (67)", () => {
+  it("test_binomial_p_pow:338 (67)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(300), rational(34660765693554192481n)))).toBe('20280777828193456389');
   });
   it("test_binomial_p_pow:338 (68)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(748), rational(677)))).toBe('643');
   });
-  it.fails("test_binomial_p_pow:338 (69)", () => {
+  it("test_binomial_p_pow:338 (69)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(315), rational(1327454428646007218077919n)))).toBe('968367403179052852107989');
   });
-  it.fails("test_binomial_p_pow:338 (70)", () => {
+  it("test_binomial_p_pow:338 (70)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(746), rational(95388992557)))).toBe('46884302410');
   });
-  it.fails("test_binomial_p_pow:338 (71)", () => {
+  it("test_binomial_p_pow:338 (71)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(412), rational(1045817322864049)))).toBe('665272658587719');
   });
   it("test_binomial_p_pow:338 (72)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(424), rational(69169)))).toBe('2158');
   });
-  it.fails("test_binomial_p_pow:338 (73)", () => {
+  it("test_binomial_p_pow:338 (73)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(574), rational(36353980652412281588432641n)))).toBe('34727200441453475053628439');
   });
   it("test_binomial_p_pow:338 (74)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(345), rational(1100401)))).toBe('818586');
   });
-  it.fails("test_binomial_p_pow:338 (75)", () => {
+  it("test_binomial_p_pow:338 (75)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(490), rational(38873223852623509441n)))).toBe('829574727975412787');
   });
-  it.fails("test_binomial_p_pow:338 (76)", () => {
+  it("test_binomial_p_pow:338 (76)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(436), rational(1804229351)))).toBe('143820724');
   });
-  it.fails("test_binomial_p_pow:338 (77)", () => {
+  it("test_binomial_p_pow:338 (77)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(343), rational(68417929)))).toBe('21755528');
   });
-  it.fails("test_binomial_p_pow:338 (78)", () => {
+  it("test_binomial_p_pow:338 (78)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(641), rational(85826955140817430964129n)))).toBe('14627319112391903821117');
   });
   it("test_binomial_p_pow:338 (79)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(825), rational(38809)))).toBe('30535');
   });
-  it.fails("test_binomial_p_pow:338 (80)", () => {
+  it("test_binomial_p_pow:338 (80)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(827), rational(1387488001)))).toBe('839389038');
   });
   it("test_binomial_p_pow:338 (81)", () => {
@@ -9165,82 +9165,82 @@ describe("sympy/ntheory/tests/test_residue.py", () => {
   it("test_binomial_p_pow:338 (82)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(394), rational(121)))).toBe('76');
   });
-  it.fails("test_binomial_p_pow:338 (83)", () => {
+  it("test_binomial_p_pow:338 (83)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(403), rational(275612468948806182485960599147n)))).toBe('36946406366781660319224772081');
   });
-  it.fails("test_binomial_p_pow:338 (84)", () => {
+  it("test_binomial_p_pow:338 (84)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(296), rational(19648947827677963719381601n)))).toBe('6274022860166544145495283');
   });
-  it.fails("test_binomial_p_pow:338 (85)", () => {
+  it("test_binomial_p_pow:338 (85)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(807), rational(15588038452561)))).toBe('4825204779045');
   });
-  it.fails("test_binomial_p_pow:338 (86)", () => {
+  it("test_binomial_p_pow:338 (86)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(433), rational(48551226272641)))).toBe('6462216570128');
   });
-  it.fails("test_binomial_p_pow:338 (87)", () => {
+  it("test_binomial_p_pow:338 (87)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(225), rational(61795776674940070471647340249n)))).toBe('30180257661126366429105012079');
   });
-  it.fails("test_binomial_p_pow:338 (88)", () => {
+  it("test_binomial_p_pow:338 (88)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(795), rational(3348313266243628307n)))).toBe('2596053886052742958');
   });
   it("test_binomial_p_pow:338 (89)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(196), rational(1203409)))).toBe('220652');
   });
-  it.fails("test_binomial_p_pow:338 (90)", () => {
+  it("test_binomial_p_pow:338 (90)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(65), rational(1119130473102767)))).toBe('432214377222071');
   });
   it("test_binomial_p_pow:338 (91)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(462), rational(323761)))).toBe('227600');
   });
-  it.fails("test_binomial_p_pow:338 (92)", () => {
+  it("test_binomial_p_pow:338 (92)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(509), rational(3039570296881249)))).toBe('1060557435987138');
   });
-  it.fails("test_binomial_p_pow:338 (93)", () => {
+  it("test_binomial_p_pow:338 (93)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(212), rational(38950081)))).toBe('38782838');
   });
   it("test_binomial_p_pow:338 (94)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(638), rational(143641)))).toBe('17813');
   });
-  it.fails("test_binomial_p_pow:338 (95)", () => {
+  it("test_binomial_p_pow:338 (95)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(202), rational(15775678870645415885827n)))).toBe('4632659134528803692521');
   });
-  it.fails("test_binomial_p_pow:338 (96)", () => {
+  it("test_binomial_p_pow:338 (96)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(370), rational(5939574731)))).toBe('4606030608');
   });
-  it.fails("test_binomial_p_pow:338 (97)", () => {
+  it("test_binomial_p_pow:338 (97)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(107), rational(3966822287)))).toBe('3601498038');
   });
-  it.fails("test_binomial_p_pow:338 (98)", () => {
+  it("test_binomial_p_pow:338 (98)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(577), rational(5722510452670311609227n)))).toBe('4352563725149111109022');
   });
-  it.fails("test_binomial_p_pow:338 (99)", () => {
+  it("test_binomial_p_pow:338 (99)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(898), rational(72767340356671749569145121n)))).toBe('64482864919876346676426153');
   });
-  it.fails("test_binomial_p_pow:338 (100)", () => {
+  it("test_binomial_p_pow:338 (100)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(695), rational(871822639630584198373441n)))).toBe('542584884235434775558424');
   });
-  it.fails("test_binomial_p_pow:338 (101)", () => {
+  it("test_binomial_p_pow:338 (101)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(510), rational(6251876603747271565460729n)))).toBe('4891341315584835472165514');
   });
   it("test_binomial_p_pow:338 (102)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(624), rational(617)))).toBe('62');
   });
-  it.fails("test_binomial_p_pow:338 (103)", () => {
+  it("test_binomial_p_pow:338 (103)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(348), rational(817633815294109969n)))).toBe('160221890271184081');
   });
-  it.fails("test_binomial_p_pow:338 (104)", () => {
+  it("test_binomial_p_pow:338 (104)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(36), rational(5115120067)))).toBe('5058421013');
   });
-  it.fails("test_binomial_p_pow:338 (105)", () => {
+  it("test_binomial_p_pow:338 (105)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(895), rational(51272930192056975200093235249n)))).toBe('17073077472198716906383625226');
   });
-  it.fails("test_binomial_p_pow:338 (106)", () => {
+  it("test_binomial_p_pow:338 (106)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(802), rational(1914534320537457769n)))).toBe('537317039366085853');
   });
-  it.fails("test_binomial_p_pow:338 (107)", () => {
+  it("test_binomial_p_pow:338 (107)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(596), rational(349942545782877898286881n)))).toBe('272776174637248440092740');
   });
-  it.fails("test_binomial_p_pow:338 (108)", () => {
+  it("test_binomial_p_pow:338 (108)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(67), rational(371548729913362368193n)))).toBe('331212338656914479596');
   });
   it("test_binomial_p_pow:338 (109)", () => {
@@ -9249,76 +9249,76 @@ describe("sympy/ntheory/tests/test_residue.py", () => {
   it("test_binomial_p_pow:338 (110)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(230), rational(331)))).toBe('0');
   });
-  it.fails("test_binomial_p_pow:338 (111)", () => {
+  it("test_binomial_p_pow:338 (111)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(307), rational(16983563041)))).toBe('5159413710');
   });
-  it.fails("test_binomial_p_pow:338 (112)", () => {
+  it("test_binomial_p_pow:338 (112)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(338), rational(80062991)))).toBe('7915315');
   });
-  it.fails("test_binomial_p_pow:338 (113)", () => {
+  it("test_binomial_p_pow:338 (113)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(889), rational(10810998600596939809n)))).toBe('3276165920916213447');
   });
-  it.fails("test_binomial_p_pow:338 (114)", () => {
+  it("test_binomial_p_pow:338 (114)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(517), rational(4895127330687497282198377193n)))).toBe('3436760116791861985522906162');
   });
-  it.fails("test_binomial_p_pow:338 (115)", () => {
+  it("test_binomial_p_pow:338 (115)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(514), rational(713342911662882601n)))).toBe('493982340143396872');
   });
-  it.fails("test_binomial_p_pow:338 (116)", () => {
+  it("test_binomial_p_pow:338 (116)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(92), rational(200416645451779687203711570033001n)))).toBe('175148401041434880294975007535671');
   });
-  it.fails("test_binomial_p_pow:338 (117)", () => {
+  it("test_binomial_p_pow:338 (117)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(78), rational(3491998578721)))).toBe('2438937693017');
   });
-  it.fails("test_binomial_p_pow:338 (118)", () => {
+  it("test_binomial_p_pow:338 (118)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(296), rational(313959969378393210161968094679649n)))).toBe('229615267824189252123839141811475');
   });
-  it.fails("test_binomial_p_pow:338 (119)", () => {
+  it("test_binomial_p_pow:338 (119)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(427), rational(23199732388265655129823n)))).toBe('22479805652673029429463');
   });
-  it.fails("test_binomial_p_pow:338 (120)", () => {
+  it("test_binomial_p_pow:338 (120)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(622), rational(15777173258401)))).toBe('13399345007097');
   });
   it("test_binomial_p_pow:338 (121)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(871), rational(31)))).toBe('0');
   });
-  it.fails("test_binomial_p_pow:338 (122)", () => {
+  it("test_binomial_p_pow:338 (122)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(758), rational(28536943843451)))).toBe('9918794966795');
   });
-  it.fails("test_binomial_p_pow:338 (123)", () => {
+  it("test_binomial_p_pow:338 (123)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(519), rational(25220486815126307n)))).toBe('4487679854155043');
   });
-  it.fails("test_binomial_p_pow:338 (124)", () => {
+  it("test_binomial_p_pow:338 (124)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(340), rational(139353667211683681n)))).toBe('28939501724318115');
   });
-  it.fails("test_binomial_p_pow:338 (125)", () => {
+  it("test_binomial_p_pow:338 (125)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(880), rational(255225041939801)))).toBe('2724589328414');
   });
-  it.fails("test_binomial_p_pow:338 (126)", () => {
+  it("test_binomial_p_pow:338 (126)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(791), rational(5912490030831596727929n)))).toBe('3203475692537789307821');
   });
   it("test_binomial_p_pow:338 (127)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(829), rational(1201)))).toBe('437');
   });
-  it.fails("test_binomial_p_pow:338 (128)", () => {
+  it("test_binomial_p_pow:338 (128)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(167), rational(10098039121)))).toBe('657486847');
   });
   it("test_binomial_p_pow:338 (129)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(293), rational(1021)))).toBe('600');
   });
-  it.fails("test_binomial_p_pow:338 (130)", () => {
+  it("test_binomial_p_pow:338 (130)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(964), rational(406067677556641)))).toBe('268285331363357');
   });
-  it.fails("test_binomial_p_pow:338 (131)", () => {
+  it("test_binomial_p_pow:338 (131)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(427), rational(329100478707380211841n)))).toBe('21702825206867248807');
   });
-  it.fails("test_binomial_p_pow:338 (132)", () => {
+  it("test_binomial_p_pow:338 (132)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(911), rational(5929741)))).toBe('4398023');
   });
-  it.fails("test_binomial_p_pow:338 (133)", () => {
+  it("test_binomial_p_pow:338 (133)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(829), rational(1793109488137233550783n)))).toBe('1176686188162107988100');
   });
-  it.fails("test_binomial_p_pow:338 (134)", () => {
+  it("test_binomial_p_pow:338 (134)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(36), rational(17006362416680577760499n)))).toBe('12187360741978443696339');
   });
   it("test_binomial_p_pow:338 (135)", () => {
@@ -9327,67 +9327,67 @@ describe("sympy/ntheory/tests/test_residue.py", () => {
   it("test_binomial_p_pow:338 (136)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(482), rational(397)))).toBe('59');
   });
-  it.fails("test_binomial_p_pow:338 (137)", () => {
+  it("test_binomial_p_pow:338 (137)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(33), rational(1464803622199009)))).toBe('185405490040632');
   });
-  it.fails("test_binomial_p_pow:338 (138)", () => {
+  it("test_binomial_p_pow:338 (138)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(107), rational(37681663399442934481n)))).toBe('31225071534461636372');
   });
-  it.fails("test_binomial_p_pow:338 (139)", () => {
+  it("test_binomial_p_pow:338 (139)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(199), rational(4328566153443168808329601n)))).toBe('57312923569223977233122');
   });
-  it.fails("test_binomial_p_pow:338 (140)", () => {
+  it("test_binomial_p_pow:338 (140)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(113), rational(1091533853073393531649n)))).toBe('454441859308920166459');
   });
-  it.fails("test_binomial_p_pow:338 (141)", () => {
+  it("test_binomial_p_pow:338 (141)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(717), rational(62036122286030805956611854039601n)))).toBe('58101601389794335392000918535787');
   });
   it("test_binomial_p_pow:338 (142)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(647), rational(1062961)))).toBe('937151');
   });
-  it.fails("test_binomial_p_pow:338 (143)", () => {
+  it("test_binomial_p_pow:338 (143)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(992), rational(683797841)))).toBe('657658961');
   });
-  it.fails("test_binomial_p_pow:338 (144)", () => {
+  it("test_binomial_p_pow:338 (144)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(981), rational(2669641169745857)))).toBe('633055722307309');
   });
-  it.fails("test_binomial_p_pow:338 (145)", () => {
+  it("test_binomial_p_pow:338 (145)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(938), rational(24223973308916016636307n)))).toBe('13796897749499297687108');
   });
   it("test_binomial_p_pow:338 (146)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(881), rational(509)))).toBe('177');
   });
-  it.fails("test_binomial_p_pow:338 (147)", () => {
+  it("test_binomial_p_pow:338 (147)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(800), rational(5204932036698833793699361n)))).toBe('4211460530850339163996088');
   });
-  it.fails("test_binomial_p_pow:338 (148)", () => {
+  it("test_binomial_p_pow:338 (148)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(380), rational(5428774300687024023361n)))).toBe('4597458973480175630440');
   });
   it("test_binomial_p_pow:338 (149)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(365), rational(167)))).toBe('14');
   });
-  it.fails("test_binomial_p_pow:338 (150)", () => {
+  it("test_binomial_p_pow:338 (150)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(923), rational(806460091894081)))).toBe('725482950793292');
   });
-  it.fails("test_binomial_p_pow:338 (151)", () => {
+  it("test_binomial_p_pow:338 (151)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(261), rational(502592611936843)))).toBe('267993813318966');
   });
-  it.fails("test_binomial_p_pow:338 (152)", () => {
+  it("test_binomial_p_pow:338 (152)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(682), rational(636072955191959892281300363458249n)))).toBe('632273502890376664731644795133368');
   });
-  it.fails("test_binomial_p_pow:338 (153)", () => {
+  it("test_binomial_p_pow:338 (153)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(896), rational(135754665601)))).toBe('134208619013');
   });
-  it.fails("test_binomial_p_pow:338 (154)", () => {
+  it("test_binomial_p_pow:338 (154)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(95), rational(79889182381016207364607291387n)))).toBe('63839954169587755034672689963');
   });
-  it.fails("test_binomial_p_pow:338 (155)", () => {
+  it("test_binomial_p_pow:338 (155)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(430), rational(12491441030500057n)))).toBe('1818897507869369');
   });
-  it.fails("test_binomial_p_pow:338 (156)", () => {
+  it("test_binomial_p_pow:338 (156)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(968), rational(21253933)))).toBe('20287774');
   });
-  it.fails("test_binomial_p_pow:338 (157)", () => {
+  it("test_binomial_p_pow:338 (157)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(436), rational(85826955140817430964129n)))).toBe('31359189239286049107002');
   });
   it("test_binomial_p_pow:338 (158)", () => {
@@ -9399,13 +9399,13 @@ describe("sympy/ntheory/tests/test_residue.py", () => {
   it("test_binomial_p_pow:338 (160)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(425), rational(409)))).toBe('232');
   });
-  it.fails("test_binomial_p_pow:338 (161)", () => {
+  it("test_binomial_p_pow:338 (161)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(810), rational(13282496735194661464663n)))).toBe('11415605662195806038312');
   });
   it("test_binomial_p_pow:338 (162)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(702), rational(1307)))).toBe('1044');
   });
-  it.fails("test_binomial_p_pow:338 (163)", () => {
+  it("test_binomial_p_pow:338 (163)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(508), rational(955802742745951)))).toBe('576596237909482');
   });
   it("test_binomial_p_pow:338 (164)", () => {
@@ -9414,13 +9414,13 @@ describe("sympy/ntheory/tests/test_residue.py", () => {
   it("test_binomial_p_pow:338 (165)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(124), rational(1097)))).toBe('179');
   });
-  it.fails("test_binomial_p_pow:338 (166)", () => {
+  it("test_binomial_p_pow:338 (166)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(353), rational(1201157047)))).toBe('553770633');
   });
-  it.fails("test_binomial_p_pow:338 (167)", () => {
+  it("test_binomial_p_pow:338 (167)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(10), rational(77531660905535929n)))).toBe('6776761698530995');
   });
-  it.fails("test_binomial_p_pow:338 (168)", () => {
+  it("test_binomial_p_pow:338 (168)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(72), rational(19356878641)))).toBe('9815300600');
   });
   it("test_binomial_p_pow:338 (169)", () => {
@@ -9429,79 +9429,79 @@ describe("sympy/ntheory/tests/test_residue.py", () => {
   it("test_binomial_p_pow:338 (170)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(765), rational(16807)))).toBe('8190');
   });
-  it.fails("test_binomial_p_pow:338 (171)", () => {
+  it("test_binomial_p_pow:338 (171)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(377), rational(13422659310152401n)))).toBe('4325085101819119');
   });
-  it.fails("test_binomial_p_pow:338 (172)", () => {
+  it("test_binomial_p_pow:338 (172)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(238), rational(49430863)))).toBe('36378518');
   });
-  it.fails("test_binomial_p_pow:338 (173)", () => {
+  it("test_binomial_p_pow:338 (173)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(464), rational(29090710405024191361n)))).toBe('25850990299297572387');
   });
-  it.fails("test_binomial_p_pow:338 (174)", () => {
+  it("test_binomial_p_pow:338 (174)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(352), rational(423564751)))).toBe('312281571');
   });
-  it.fails("test_binomial_p_pow:338 (175)", () => {
+  it("test_binomial_p_pow:338 (175)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(28), rational(40909917857572009n)))).toBe('32224311708605420');
   });
-  it.fails("test_binomial_p_pow:338 (176)", () => {
+  it("test_binomial_p_pow:338 (176)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(343), rational(8746405945515943)))).toBe('6837053393268108');
   });
-  it.fails("test_binomial_p_pow:338 (177)", () => {
+  it("test_binomial_p_pow:338 (177)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(303), rational(41541123568873025161n)))).toBe('5854445834686067009');
   });
   it("test_binomial_p_pow:338 (178)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(188), rational(32761)))).toBe('6050');
   });
-  it.fails("test_binomial_p_pow:338 (179)", () => {
+  it("test_binomial_p_pow:338 (179)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(546), rational(29897537980061093n)))).toBe('5523913382060560');
   });
-  it.fails("test_binomial_p_pow:338 (180)", () => {
+  it("test_binomial_p_pow:338 (180)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(160), rational(1605723211)))).toBe('928822134');
   });
-  it.fails("test_binomial_p_pow:338 (181)", () => {
+  it("test_binomial_p_pow:338 (181)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(968), rational(9597924961)))).toBe('505344992');
   });
-  it.fails("test_binomial_p_pow:338 (182)", () => {
+  it("test_binomial_p_pow:338 (182)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(323), rational(7648371893761)))).toBe('1492117371407');
   });
-  it.fails("test_binomial_p_pow:338 (183)", () => {
+  it("test_binomial_p_pow:338 (183)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(242), rational(30938747502499)))).toBe('9432305911843');
   });
   it("test_binomial_p_pow:338 (184)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(381), rational(1319)))).toBe('542');
   });
-  it.fails("test_binomial_p_pow:338 (185)", () => {
+  it("test_binomial_p_pow:338 (185)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(881), rational(18892916655137732057698849n)))).toBe('7846192386172631715918881');
   });
   it("test_binomial_p_pow:338 (186)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(21), rational(1515361)))).toBe('1087478');
   });
-  it.fails("test_binomial_p_pow:338 (187)", () => {
+  it("test_binomial_p_pow:338 (187)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(719), rational(4330747)))).toBe('4150795');
   });
-  it.fails("test_binomial_p_pow:338 (188)", () => {
+  it("test_binomial_p_pow:338 (188)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(430), rational(339869801983506966182620727n)))).toBe('33650489190235178065949329');
   });
-  it.fails("test_binomial_p_pow:338 (189)", () => {
+  it("test_binomial_p_pow:338 (189)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(426), rational(44326214376618333352652449n)))).toBe('25272023179669175491932611');
   });
-  it.fails("test_binomial_p_pow:338 (190)", () => {
+  it("test_binomial_p_pow:338 (190)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(432), rational(473984589097059769n)))).toBe('252024780774368711');
   });
-  it.fails("test_binomial_p_pow:338 (191)", () => {
+  it("test_binomial_p_pow:338 (191)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(86), rational(71421854567728744621441n)))).toBe('22423974476271566477726');
   });
-  it.fails("test_binomial_p_pow:338 (192)", () => {
+  it("test_binomial_p_pow:338 (192)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(647), rational(3545503452949226133213620351n)))).toBe('1232777333584437619630556691');
   });
-  it.fails("test_binomial_p_pow:338 (193)", () => {
+  it("test_binomial_p_pow:338 (193)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(59), rational(3019244372533000260091n)))).toBe('1251727324329621497424');
   });
-  it.fails("test_binomial_p_pow:338 (194)", () => {
+  it("test_binomial_p_pow:338 (194)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(8), rational(4984866425916562249n)))).toBe('4175614821033182129');
   });
-  it.fails("test_binomial_p_pow:338 (195)", () => {
+  it("test_binomial_p_pow:338 (195)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(451), rational(34659049592086921n)))).toBe('11189674142577175');
   });
   it("test_binomial_p_pow:338 (196)", () => {
@@ -9510,49 +9510,49 @@ describe("sympy/ntheory/tests/test_residue.py", () => {
   it("test_binomial_p_pow:338 (197)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(973), rational(249001)))).toBe('114271');
   });
-  it.fails("test_binomial_p_pow:338 (198)", () => {
+  it("test_binomial_p_pow:338 (198)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(283), rational(7883582519761555858831n)))).toBe('6547552634314473737214');
   });
-  it.fails("test_binomial_p_pow:338 (199)", () => {
+  it("test_binomial_p_pow:338 (199)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(620), rational(668582463235588483201n)))).toBe('490056712176660972698');
   });
-  it.fails("test_binomial_p_pow:338 (200)", () => {
+  it("test_binomial_p_pow:338 (200)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(950), rational(1995616979)))).toBe('1877059486');
   });
-  it.fails("test_binomial_p_pow:338 (201)", () => {
+  it("test_binomial_p_pow:338 (201)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(786), rational(7019718930047012279641n)))).toBe('3861537563661484098089');
   });
-  it.fails("test_binomial_p_pow:338 (202)", () => {
+  it("test_binomial_p_pow:338 (202)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(178), rational(63851320233938390193121n)))).toBe('25867139769207047951575');
   });
-  it.fails("test_binomial_p_pow:338 (203)", () => {
+  it("test_binomial_p_pow:338 (203)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(348), rational(5097328361)))).toBe('3875997312');
   });
   it("test_binomial_p_pow:338 (204)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(363), rational(2217121)))).toBe('2206909');
   });
-  it.fails("test_binomial_p_pow:338 (205)", () => {
+  it("test_binomial_p_pow:338 (205)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(494), rational(60698860931851)))).toBe('6431838264106');
   });
-  it.fails("test_binomial_p_pow:338 (206)", () => {
+  it("test_binomial_p_pow:338 (206)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(1), rational(41368914405341012492749742127001n)))).toBe('1000');
   });
   it("test_binomial_p_pow:338 (207)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(473), rational(2401)))).toBe('1302');
   });
-  it.fails("test_binomial_p_pow:338 (208)", () => {
+  it("test_binomial_p_pow:338 (208)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(305), rational(1630793025157)))).toBe('209328767502');
   });
-  it.fails("test_binomial_p_pow:338 (209)", () => {
+  it("test_binomial_p_pow:338 (209)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(558), rational(1914534320537457769n)))).toBe('1321472938409309324');
   });
   it("test_binomial_p_pow:338 (210)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(723), rational(2343961)))).toBe('1391138');
   });
-  it.fails("test_binomial_p_pow:338 (211)", () => {
+  it("test_binomial_p_pow:338 (211)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(694), rational(6769201929361)))).toBe('2830178844992');
   });
-  it.fails("test_binomial_p_pow:338 (212)", () => {
+  it("test_binomial_p_pow:338 (212)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(556), rational(3476428341766643)))).toBe('1123595743284183');
   });
   it("test_binomial_p_pow:338 (213)", () => {
@@ -9561,88 +9561,88 @@ describe("sympy/ntheory/tests/test_residue.py", () => {
   it("test_binomial_p_pow:338 (214)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(276), rational(73)))).toBe('0');
   });
-  it.fails("test_binomial_p_pow:338 (215)", () => {
+  it("test_binomial_p_pow:338 (215)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(262), rational(7397107757952573406193761249n)))).toBe('7349865107813664537461751097');
   });
-  it.fails("test_binomial_p_pow:338 (216)", () => {
+  it("test_binomial_p_pow:338 (216)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(911), rational(116383013123585238492797n)))).toBe('29341718370290289666952');
   });
-  it.fails("test_binomial_p_pow:338 (217)", () => {
+  it("test_binomial_p_pow:338 (217)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(455), rational(812990017201)))).toBe('327776246292');
   });
-  it.fails("test_binomial_p_pow:338 (218)", () => {
+  it("test_binomial_p_pow:338 (218)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(362), rational(495504774241)))).toBe('305954904045');
   });
   it("test_binomial_p_pow:338 (219)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(609), rational(193)))).toBe('60');
   });
-  it.fails("test_binomial_p_pow:338 (220)", () => {
+  it("test_binomial_p_pow:338 (220)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(72), rational(255225041939801)))).toBe('142757039689634');
   });
   it("test_binomial_p_pow:338 (221)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(546), rational(1079521)))).toBe('49197');
   });
-  it.fails("test_binomial_p_pow:338 (222)", () => {
+  it("test_binomial_p_pow:338 (222)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(542), rational(371694959)))).toBe('78931820');
   });
-  it.fails("test_binomial_p_pow:338 (223)", () => {
+  it("test_binomial_p_pow:338 (223)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(69), rational(3755969686826743)))).toBe('734586961516133');
   });
-  it.fails("test_binomial_p_pow:338 (224)", () => {
+  it("test_binomial_p_pow:338 (224)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(289), rational(4991443829)))).toBe('431644073');
   });
-  it.fails("test_binomial_p_pow:338 (225)", () => {
+  it("test_binomial_p_pow:338 (225)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(587), rational(8772502109281)))).toBe('3851644230099');
   });
-  it.fails("test_binomial_p_pow:338 (226)", () => {
+  it("test_binomial_p_pow:338 (226)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(544), rational(62764785704439251n)))).toBe('44187783394099375');
   });
-  it.fails("test_binomial_p_pow:338 (227)", () => {
+  it("test_binomial_p_pow:338 (227)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(978), rational(61460485944900188052601n)))).toBe('27523393183917321701994');
   });
-  it.fails("test_binomial_p_pow:338 (228)", () => {
+  it("test_binomial_p_pow:338 (228)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(759), rational(377571474600343)))).toBe('299593581794006');
   });
-  it.fails("test_binomial_p_pow:338 (229)", () => {
+  it("test_binomial_p_pow:338 (229)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(452), rational(4152341586657848098473435426049n)))).toBe('2179368935165716507019845319461');
   });
-  it.fails("test_binomial_p_pow:338 (230)", () => {
+  it("test_binomial_p_pow:338 (230)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(643), rational(43986977)))).toBe('9214216');
   });
-  it.fails("test_binomial_p_pow:338 (231)", () => {
+  it("test_binomial_p_pow:338 (231)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(126), rational(185384466926009357n)))).toBe('112823020840866741');
   });
-  it.fails("test_binomial_p_pow:338 (232)", () => {
+  it("test_binomial_p_pow:338 (232)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(410), rational(254977790209119552111984001n)))).toBe('175918622810474113442932930');
   });
-  it.fails("test_binomial_p_pow:338 (233)", () => {
+  it("test_binomial_p_pow:338 (233)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(142), rational(23050953088040593n)))).toBe('18491687780786983');
   });
-  it.fails("test_binomial_p_pow:338 (234)", () => {
+  it("test_binomial_p_pow:338 (234)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(362), rational(20823871848975687375607n)))).toBe('6842177281983075845231');
   });
-  it.fails("test_binomial_p_pow:338 (235)", () => {
+  it("test_binomial_p_pow:338 (235)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(223), rational(33835425770416096495455361n)))).toBe('6620493181660925189028563');
   });
-  it.fails("test_binomial_p_pow:338 (236)", () => {
+  it("test_binomial_p_pow:338 (236)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(711), rational(18142539992483535721n)))).toBe('7818275831814694991');
   });
-  it.fails("test_binomial_p_pow:338 (237)", () => {
+  it("test_binomial_p_pow:338 (237)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(504), rational(67675234241018881n)))).toBe('46987173414160422');
   });
-  it.fails("test_binomial_p_pow:338 (238)", () => {
+  it("test_binomial_p_pow:338 (238)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(307), rational(374688750722402006881n)))).toBe('268225498082520170177');
   });
   it("test_binomial_p_pow:338 (239)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(53), rational(607)))).toBe('133');
   });
-  it.fails("test_binomial_p_pow:338 (240)", () => {
+  it("test_binomial_p_pow:338 (240)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(363), rational(19716341639554311014611n)))).toBe('18808154366393876656614');
   });
-  it.fails("test_binomial_p_pow:338 (241)", () => {
+  it("test_binomial_p_pow:338 (241)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(909), rational(10604499373)))).toBe('5786982323');
   });
-  it.fails("test_binomial_p_pow:338 (242)", () => {
+  it("test_binomial_p_pow:338 (242)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(68), rational(6364290927201661)))).toBe('4417939312032704');
   });
   it("test_binomial_p_pow:338 (243)", () => {
@@ -9651,76 +9651,76 @@ describe("sympy/ntheory/tests/test_residue.py", () => {
   it("test_binomial_p_pow:338 (244)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(118), rational(243)))).toBe('135');
   });
-  it.fails("test_binomial_p_pow:338 (245)", () => {
+  it("test_binomial_p_pow:338 (245)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(894), rational(554680863361)))).toBe('226482157641');
   });
-  it.fails("test_binomial_p_pow:338 (246)", () => {
+  it("test_binomial_p_pow:338 (246)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(144), rational(26847964747178651n)))).toBe('885101240881974');
   });
-  it.fails("test_binomial_p_pow:338 (247)", () => {
+  it("test_binomial_p_pow:338 (247)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(195), rational(62764785704439251n)))).toBe('56684109127945531');
   });
-  it.fails("test_binomial_p_pow:338 (248)", () => {
+  it("test_binomial_p_pow:338 (248)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(471), rational(1094626902466003411517n)))).toBe('904253756575759246172');
   });
-  it.fails("test_binomial_p_pow:338 (249)", () => {
+  it("test_binomial_p_pow:338 (249)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(172), rational(1094626902466003411517n)))).toBe('859329565147669476284');
   });
-  it.fails("test_binomial_p_pow:338 (250)", () => {
+  it("test_binomial_p_pow:338 (250)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(663), rational(2797260929)))).toBe('130327956');
   });
-  it.fails("test_binomial_p_pow:338 (251)", () => {
+  it("test_binomial_p_pow:338 (251)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(458), rational(177332756837315126431103n)))).toBe('137753721920808093548083');
   });
-  it.fails("test_binomial_p_pow:338 (252)", () => {
+  it("test_binomial_p_pow:338 (252)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(323), rational(12003612721)))).toBe('5724648641');
   });
-  it.fails("test_binomial_p_pow:338 (253)", () => {
+  it("test_binomial_p_pow:338 (253)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(932), rational(4097735106081111754561n)))).toBe('3362329532874881318526');
   });
-  it.fails("test_binomial_p_pow:338 (254)", () => {
+  it("test_binomial_p_pow:338 (254)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(357), rational(4092467123737598613047n)))).toBe('3890356358730900704596');
   });
-  it.fails("test_binomial_p_pow:338 (255)", () => {
+  it("test_binomial_p_pow:338 (255)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(826), rational(26961206542479413771201n)))).toBe('21771232630635660800290');
   });
-  it.fails("test_binomial_p_pow:338 (256)", () => {
+  it("test_binomial_p_pow:338 (256)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(747), rational(144924114721)))).toBe('83585977140');
   });
-  it.fails("test_binomial_p_pow:338 (257)", () => {
+  it("test_binomial_p_pow:338 (257)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(449), rational(3684351718424187648066286201n)))).toBe('862562704927058729352832247');
   });
-  it.fails("test_binomial_p_pow:338 (258)", () => {
+  it("test_binomial_p_pow:338 (258)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(727), rational(107213535210701)))).toBe('66253156273265');
   });
   it("test_binomial_p_pow:338 (259)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(34), rational(434281)))).toBe('313240');
   });
-  it.fails("test_binomial_p_pow:338 (260)", () => {
+  it("test_binomial_p_pow:338 (260)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(891), rational(16196005304479729n)))).toBe('10720724682711324');
   });
-  it.fails("test_binomial_p_pow:338 (261)", () => {
+  it("test_binomial_p_pow:338 (261)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(58), rational(45165175441)))).toBe('22331122853');
   });
-  it.fails("test_binomial_p_pow:338 (262)", () => {
+  it("test_binomial_p_pow:338 (262)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(625), rational(288142311487668275998789877449n)))).toBe('94835399952465865837578697847');
   });
-  it.fails("test_binomial_p_pow:338 (263)", () => {
+  it("test_binomial_p_pow:338 (263)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(88), rational(12950355291399349n)))).toBe('12239227730918783');
   });
-  it.fails("test_binomial_p_pow:338 (264)", () => {
+  it("test_binomial_p_pow:338 (264)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(789), rational(1793109488137233550783n)))).toBe('203431809830871202277');
   });
-  it.fails("test_binomial_p_pow:338 (265)", () => {
+  it("test_binomial_p_pow:338 (265)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(469), rational(1838459212420154507n)))).toBe('1350175963401698796');
   });
-  it.fails("test_binomial_p_pow:338 (266)", () => {
+  it("test_binomial_p_pow:338 (266)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(681), rational(66912411284534354746847n)))).toBe('48917389753288160334450');
   });
-  it.fails("test_binomial_p_pow:338 (267)", () => {
+  it("test_binomial_p_pow:338 (267)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(594), rational(21923070568614584953704961n)))).toBe('9062863414211532641867362');
   });
-  it.fails("test_binomial_p_pow:338 (268)", () => {
+  it("test_binomial_p_pow:338 (268)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(260), rational(5757125158801)))).toBe('4960637109346');
   });
   it("test_binomial_p_pow:338 (269)", () => {
@@ -9735,25 +9735,25 @@ describe("sympy/ntheory/tests/test_residue.py", () => {
   it("test_binomial_p_pow:338 (272)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(670), rational(343)))).toBe('294');
   });
-  it.fails("test_binomial_p_pow:338 (273)", () => {
+  it("test_binomial_p_pow:338 (273)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(65), rational(3553711346641)))).toBe('2496007721962');
   });
-  it.fails("test_binomial_p_pow:338 (274)", () => {
+  it("test_binomial_p_pow:338 (274)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(993), rational(7397107757952573406193761249n)))).toBe('194280608456793000');
   });
-  it.fails("test_binomial_p_pow:338 (275)", () => {
+  it("test_binomial_p_pow:338 (275)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(943), rational(21553866676575552390241n)))).toBe('14973265363353514993617');
   });
-  it.fails("test_binomial_p_pow:338 (276)", () => {
+  it("test_binomial_p_pow:338 (276)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(197), rational(1383576621915276681483849794449n)))).toBe('1332357293350350757808093324277');
   });
-  it.fails("test_binomial_p_pow:338 (277)", () => {
+  it("test_binomial_p_pow:338 (277)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(104), rational(51682540549249)))).toBe('27893544601383');
   });
-  it.fails("test_binomial_p_pow:338 (278)", () => {
+  it("test_binomial_p_pow:338 (278)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(330), rational(99425875171173083618628481n)))).toBe('21786206779367625533995217');
   });
-  it.fails("test_binomial_p_pow:338 (279)", () => {
+  it("test_binomial_p_pow:338 (279)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(914), rational(955802742745951)))).toBe('589659698950022');
   });
   it("test_binomial_p_pow:338 (280)", () => {
@@ -9762,91 +9762,91 @@ describe("sympy/ntheory/tests/test_residue.py", () => {
   it("test_binomial_p_pow:338 (281)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(194), rational(1274641)))).toBe('386267');
   });
-  it.fails("test_binomial_p_pow:338 (282)", () => {
+  it("test_binomial_p_pow:338 (282)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(214), rational(26164453299826084489n)))).toBe('18081924327957963671');
   });
-  it.fails("test_binomial_p_pow:338 (283)", () => {
+  it("test_binomial_p_pow:338 (283)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(192), rational(59643254333849)))).toBe('25833089542682');
   });
-  it.fails("test_binomial_p_pow:338 (284)", () => {
+  it("test_binomial_p_pow:338 (284)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(688), rational(613813499121307)))).toBe('33454282043807');
   });
-  it.fails("test_binomial_p_pow:338 (285)", () => {
+  it("test_binomial_p_pow:338 (285)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(529), rational(2498705294406001)))).toBe('1137374683295557');
   });
-  it.fails("test_binomial_p_pow:338 (286)", () => {
+  it("test_binomial_p_pow:338 (286)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(493), rational(1220143369201)))).toBe('585775228512');
   });
-  it.fails("test_binomial_p_pow:338 (287)", () => {
+  it("test_binomial_p_pow:338 (287)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(45), rational(467562425055097089773569879n)))).toBe('139828428029794308224475293');
   });
-  it.fails("test_binomial_p_pow:338 (288)", () => {
+  it("test_binomial_p_pow:338 (288)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(74), rational(214358881)))).toBe('112714459');
   });
   it("test_binomial_p_pow:338 (289)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(507), rational(1427)))).toBe('1104');
   });
-  it.fails("test_binomial_p_pow:338 (290)", () => {
+  it("test_binomial_p_pow:338 (290)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(939), rational(8207641382376130079330401n)))).toBe('7488714434091763235917992');
   });
   it("test_binomial_p_pow:338 (291)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(471), rational(2042041)))).toBe('307162');
   });
-  it.fails("test_binomial_p_pow:338 (292)", () => {
+  it("test_binomial_p_pow:338 (292)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(87), rational(1073283121)))).toBe('254662391');
   });
-  it.fails("test_binomial_p_pow:338 (293)", () => {
+  it("test_binomial_p_pow:338 (293)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(101), rational(1667287938243362801n)))).toBe('1590103822424670611');
   });
-  it.fails("test_binomial_p_pow:338 (294)", () => {
+  it("test_binomial_p_pow:338 (294)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(905), rational(17021419531644106084801n)))).toBe('6248145507026216127491');
   });
-  it.fails("test_binomial_p_pow:338 (295)", () => {
+  it("test_binomial_p_pow:338 (295)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(627), rational(4637914326451397)))).toBe('2350457851683309');
   });
   it("test_binomial_p_pow:338 (296)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(572), rational(1231)))).toBe('240');
   });
-  it.fails("test_binomial_p_pow:338 (297)", () => {
+  it("test_binomial_p_pow:338 (297)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(981), rational(56249134561)))).toBe('53170817164');
   });
-  it.fails("test_binomial_p_pow:338 (298)", () => {
+  it("test_binomial_p_pow:338 (298)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(501), rational(234885113)))).toBe('231824176');
   });
-  it.fails("test_binomial_p_pow:338 (299)", () => {
+  it("test_binomial_p_pow:338 (299)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(860), rational(310741323596082289n)))).toBe('77143370936593814');
   });
   it("test_binomial_p_pow:338 (300)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(327), rational(1985281)))).toBe('1805147');
   });
-  it.fails("test_binomial_p_pow:338 (301)", () => {
+  it("test_binomial_p_pow:338 (301)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(570), rational(203934316504189676181259377049n)))).toBe('188284119473623049939718294017');
   });
-  it.fails("test_binomial_p_pow:338 (302)", () => {
+  it("test_binomial_p_pow:338 (302)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(554), rational(59643254333849)))).toBe('7022949774008');
   });
-  it.fails("test_binomial_p_pow:338 (303)", () => {
+  it("test_binomial_p_pow:338 (303)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(796), rational(25480955744960096867955358553n)))).toBe('17722959818720007116353566688');
   });
-  it.fails("test_binomial_p_pow:338 (304)", () => {
+  it("test_binomial_p_pow:338 (304)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(619), rational(35979264389024567849135945809n)))).toBe('13382549694631602303221228222');
   });
-  it.fails("test_binomial_p_pow:338 (305)", () => {
+  it("test_binomial_p_pow:338 (305)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(649), rational(248587563395557)))).toBe('230417723594112');
   });
   it("test_binomial_p_pow:338 (306)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(237), rational(529)))).toBe('252');
   });
-  it.fails("test_binomial_p_pow:338 (307)", () => {
+  it("test_binomial_p_pow:338 (307)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(629), rational(12649337)))).toBe('5158387');
   });
-  it.fails("test_binomial_p_pow:338 (308)", () => {
+  it("test_binomial_p_pow:338 (308)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(750), rational(2882555400481)))).toBe('2182009998357');
   });
   it("test_binomial_p_pow:338 (309)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(223), rational(839)))).toBe('0');
   });
-  it.fails("test_binomial_p_pow:338 (310)", () => {
+  it("test_binomial_p_pow:338 (310)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(759), rational(176679780179174569590302810737n)))).toBe('36935870078010584321955282173');
   });
   it("test_binomial_p_pow:338 (311)", () => {
@@ -9855,106 +9855,106 @@ describe("sympy/ntheory/tests/test_residue.py", () => {
   it("test_binomial_p_pow:338 (312)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(393), rational(654481)))).toBe('395601');
   });
-  it.fails("test_binomial_p_pow:338 (313)", () => {
+  it("test_binomial_p_pow:338 (313)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(994), rational(45435127125895940161n)))).toBe('1368173298991500');
   });
-  it.fails("test_binomial_p_pow:338 (314)", () => {
+  it("test_binomial_p_pow:338 (314)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(235), rational(19480147976330051n)))).toBe('8201573456967330');
   });
   it("test_binomial_p_pow:338 (315)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(226), rational(458329)))).toBe('332001');
   });
-  it.fails("test_binomial_p_pow:338 (316)", () => {
+  it("test_binomial_p_pow:338 (316)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(530), rational(642827257939177921n)))).toBe('85052378532808500');
   });
-  it.fails("test_binomial_p_pow:338 (317)", () => {
+  it("test_binomial_p_pow:338 (317)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(239), rational(3346861323485936293857121n)))).toBe('1326914934104794803407618');
   });
-  it.fails("test_binomial_p_pow:338 (318)", () => {
+  it("test_binomial_p_pow:338 (318)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(293), rational(7750636739)))).toBe('3330079769');
   });
-  it.fails("test_binomial_p_pow:338 (319)", () => {
+  it("test_binomial_p_pow:338 (319)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(140), rational(322687697779)))).toBe('321123445358');
   });
-  it.fails("test_binomial_p_pow:338 (320)", () => {
+  it("test_binomial_p_pow:338 (320)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(516), rational(982134461213542729n)))).toBe('961836313994003395');
   });
   it("test_binomial_p_pow:338 (321)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(599), rational(68921)))).toBe('3854');
   });
-  it.fails("test_binomial_p_pow:338 (322)", () => {
+  it("test_binomial_p_pow:338 (322)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(897), rational(1892819053)))).toBe('1516022989');
   });
-  it.fails("test_binomial_p_pow:338 (323)", () => {
+  it("test_binomial_p_pow:338 (323)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(999), rational(1056457243347740004682547n)))).toBe('1000');
   });
-  it.fails("test_binomial_p_pow:338 (324)", () => {
+  it("test_binomial_p_pow:338 (324)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(78), rational(14835483601)))).toBe('5505101112');
   });
-  it.fails("test_binomial_p_pow:338 (325)", () => {
+  it("test_binomial_p_pow:338 (325)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(800), rational(119218505662839442595528747659849n)))).toBe('7883067465978427281940928842430');
   });
-  it.fails("test_binomial_p_pow:338 (326)", () => {
+  it("test_binomial_p_pow:338 (326)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(785), rational(130466162401)))).toBe('122080068998');
   });
-  it.fails("test_binomial_p_pow:338 (327)", () => {
+  it("test_binomial_p_pow:338 (327)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(750), rational(12897917761)))).toBe('1774794868');
   });
-  it.fails("test_binomial_p_pow:338 (328)", () => {
+  it("test_binomial_p_pow:338 (328)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(778), rational(3000945058581607201n)))).toBe('1200856524778655563');
   });
-  it.fails("test_binomial_p_pow:338 (329)", () => {
+  it("test_binomial_p_pow:338 (329)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(623), rational(7988005999)))).toBe('2950342921');
   });
   it("test_binomial_p_pow:338 (330)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(644), rational(2621161)))).toBe('2532924');
   });
-  it.fails("test_binomial_p_pow:338 (331)", () => {
+  it("test_binomial_p_pow:338 (331)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(630), rational(502592611936843)))).toBe('152740718994967');
   });
-  it.fails("test_binomial_p_pow:338 (332)", () => {
+  it("test_binomial_p_pow:338 (332)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(610), rational(2097263606164239431280961n)))).toBe('664692479196245500951422');
   });
   it("test_binomial_p_pow:338 (333)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(466), rational(937)))).toBe('0');
   });
-  it.fails("test_binomial_p_pow:338 (334)", () => {
+  it("test_binomial_p_pow:338 (334)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(981), rational(12958850400069656016137897n)))).toBe('6118814245027454184568561');
   });
-  it.fails("test_binomial_p_pow:338 (335)", () => {
+  it("test_binomial_p_pow:338 (335)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(668), rational(1235671900522439264641n)))).toBe('27299655893924993586');
   });
-  it.fails("test_binomial_p_pow:338 (336)", () => {
+  it("test_binomial_p_pow:338 (336)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(828), rational(56966687682330045249073948447n)))).toBe('21814394367058460866472928547');
   });
-  it.fails("test_binomial_p_pow:338 (337)", () => {
+  it("test_binomial_p_pow:338 (337)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(321), rational(183765996899)))).toBe('99237753224');
   });
-  it.fails("test_binomial_p_pow:338 (338)", () => {
+  it("test_binomial_p_pow:338 (338)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(140), rational(2659277071441)))).toBe('2633923482031');
   });
-  it.fails("test_binomial_p_pow:338 (339)", () => {
+  it("test_binomial_p_pow:338 (339)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(841), rational(845536520469607)))).toBe('75811253323147');
   });
-  it.fails("test_binomial_p_pow:338 (340)", () => {
+  it("test_binomial_p_pow:338 (340)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(393), rational(260144641)))).toBe('175157963');
   });
-  it.fails("test_binomial_p_pow:338 (341)", () => {
+  it("test_binomial_p_pow:338 (341)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(39), rational(824843587681)))).toBe('27944074604');
   });
-  it.fails("test_binomial_p_pow:338 (342)", () => {
+  it("test_binomial_p_pow:338 (342)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(351), rational(4169931445681)))).toBe('3483688540930');
   });
-  it.fails("test_binomial_p_pow:338 (343)", () => {
+  it("test_binomial_p_pow:338 (343)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(266), rational(1160935651)))).toBe('70631140');
   });
-  it.fails("test_binomial_p_pow:338 (344)", () => {
+  it("test_binomial_p_pow:338 (344)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(312), rational(148035889)))).toBe('59213937');
   });
   it("test_binomial_p_pow:338 (345)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(587), rational(1787)))).toBe('734');
   });
-  it.fails("test_binomial_p_pow:338 (346)", () => {
+  it("test_binomial_p_pow:338 (346)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(749), rational(3915101633817529)))).toBe('3162630479386623');
   });
   it("test_binomial_p_pow:338 (347)", () => {
@@ -9963,109 +9963,109 @@ describe("sympy/ntheory/tests/test_residue.py", () => {
   it("test_binomial_p_pow:338 (348)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(25), rational(683)))).toBe('620');
   });
-  it.fails("test_binomial_p_pow:338 (349)", () => {
+  it("test_binomial_p_pow:338 (349)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(12), rational(69366243661827841n)))).toBe('4409873289179672');
   });
-  it.fails("test_binomial_p_pow:338 (350)", () => {
+  it("test_binomial_p_pow:338 (350)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(68), rational(5053913144281)))).toBe('1362174529145');
   });
-  it.fails("test_binomial_p_pow:338 (351)", () => {
+  it("test_binomial_p_pow:338 (351)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(995), rational(2336752783)))).toBe('1553926210');
   });
-  it.fails("test_binomial_p_pow:338 (352)", () => {
+  it("test_binomial_p_pow:338 (352)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(913), rational(18429329232439332691201n)))).toBe('4331804083059159771314');
   });
-  it.fails("test_binomial_p_pow:338 (353)", () => {
+  it("test_binomial_p_pow:338 (353)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(445), rational(2443410216924769)))).toBe('1141830111188071');
   });
-  it.fails("test_binomial_p_pow:338 (354)", () => {
+  it("test_binomial_p_pow:338 (354)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(319), rational(10372926089038969n)))).toBe('7491116415176691');
   });
-  it.fails("test_binomial_p_pow:338 (355)", () => {
+  it("test_binomial_p_pow:338 (355)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(745), rational(5977006055955777320131n)))).toBe('1503167164510769799956');
   });
-  it.fails("test_binomial_p_pow:338 (356)", () => {
+  it("test_binomial_p_pow:338 (356)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(9), rational(3586172792487451)))).toBe('283300392594565');
   });
-  it.fails("test_binomial_p_pow:338 (357)", () => {
+  it("test_binomial_p_pow:338 (357)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(546), rational(89177507303431078854874561n)))).toBe('8403675357965668464363665');
   });
-  it.fails("test_binomial_p_pow:338 (358)", () => {
+  it("test_binomial_p_pow:338 (358)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(777), rational(9468276082626847201n)))).toBe('7603853300445048960');
   });
-  it.fails("test_binomial_p_pow:338 (359)", () => {
+  it("test_binomial_p_pow:338 (359)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(943), rational(257021011458116443n)))).toBe('148875627550117947');
   });
-  it.fails("test_binomial_p_pow:338 (360)", () => {
+  it("test_binomial_p_pow:338 (360)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(976), rational(1829276567)))).toBe('1629115805');
   });
-  it.fails("test_binomial_p_pow:338 (361)", () => {
+  it("test_binomial_p_pow:338 (361)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(3), rational(4259406061)))).toBe('166167000');
   });
-  it.fails("test_binomial_p_pow:338 (362)", () => {
+  it("test_binomial_p_pow:338 (362)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(636), rational(4852559557)))).toBe('4174767102');
   });
-  it.fails("test_binomial_p_pow:338 (363)", () => {
+  it("test_binomial_p_pow:338 (363)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(81), rational(1036488922561)))).toBe('545613281859');
   });
-  it.fails("test_binomial_p_pow:338 (364)", () => {
+  it("test_binomial_p_pow:338 (364)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(860), rational(47562811921)))).toBe('20699300528');
   });
   it("test_binomial_p_pow:338 (365)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(968), rational(50653)))).toBe('26455');
   });
-  it.fails("test_binomial_p_pow:338 (366)", () => {
+  it("test_binomial_p_pow:338 (366)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(760), rational(6612913133)))).toBe('5180251525');
   });
-  it.fails("test_binomial_p_pow:338 (367)", () => {
+  it("test_binomial_p_pow:338 (367)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(735), rational(5888046306640859)))).toBe('371832329805755');
   });
-  it.fails("test_binomial_p_pow:338 (368)", () => {
+  it("test_binomial_p_pow:338 (368)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(949), rational(992515310305509690315001n)))).toBe('65130377676129467770648');
   });
-  it.fails("test_binomial_p_pow:338 (369)", () => {
+  it("test_binomial_p_pow:338 (369)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(643), rational(3261545587)))).toBe('1517058876');
   });
-  it.fails("test_binomial_p_pow:338 (370)", () => {
+  it("test_binomial_p_pow:338 (370)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(629), rational(2073071593)))).toBe('1063077381');
   });
   it("test_binomial_p_pow:338 (371)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(348), rational(1171)))).toBe('1037');
   });
-  it.fails("test_binomial_p_pow:338 (372)", () => {
+  it("test_binomial_p_pow:338 (372)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(640), rational(406067677556641)))).toBe('202005519057438');
   });
-  it.fails("test_binomial_p_pow:338 (373)", () => {
+  it("test_binomial_p_pow:338 (373)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(91), rational(1588667963745257)))).toBe('419000543652302');
   });
-  it.fails("test_binomial_p_pow:338 (374)", () => {
+  it("test_binomial_p_pow:338 (374)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(687), rational(617055253404346928161n)))).toBe('440731111189269072619');
   });
-  it.fails("test_binomial_p_pow:338 (375)", () => {
+  it("test_binomial_p_pow:338 (375)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(241), rational(20698317787538594449n)))).toBe('11134006047151876229');
   });
-  it.fails("test_binomial_p_pow:338 (376)", () => {
+  it("test_binomial_p_pow:338 (376)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(166), rational(4460257562486602969n)))).toBe('2298727002437807066');
   });
-  it.fails("test_binomial_p_pow:338 (377)", () => {
+  it("test_binomial_p_pow:338 (377)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(276), rational(27676498052120222812343n)))).toBe('5882356238165944206288');
   });
-  it.fails("test_binomial_p_pow:338 (378)", () => {
+  it("test_binomial_p_pow:338 (378)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(15), rational(578504325910509333136234061n)))).toBe('300750307967952163290399863');
   });
-  it.fails("test_binomial_p_pow:338 (379)", () => {
+  it("test_binomial_p_pow:338 (379)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(922), rational(249360349120163548520511257n)))).toBe('56622404711163553146556802');
   });
-  it.fails("test_binomial_p_pow:338 (380)", () => {
+  it("test_binomial_p_pow:338 (380)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(480), rational(11694146092834141n)))).toBe('8902588475010874');
   });
-  it.fails("test_binomial_p_pow:338 (381)", () => {
+  it("test_binomial_p_pow:338 (381)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(584), rational(21494852891674007n)))).toBe('3310692287507654');
   });
-  it.fails("test_binomial_p_pow:338 (382)", () => {
+  it("test_binomial_p_pow:338 (382)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(956), rational(645753531245761)))).toBe('583378456736981');
   });
-  it.fails("test_binomial_p_pow:338 (383)", () => {
+  it("test_binomial_p_pow:338 (383)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(404), rational(185384466926009357n)))).toBe('127543809338364730');
   });
   it("test_binomial_p_pow:338 (384)", () => {
@@ -10074,244 +10074,244 @@ describe("sympy/ntheory/tests/test_residue.py", () => {
   it("test_binomial_p_pow:338 (385)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(21), rational(809)))).toBe('147');
   });
-  it.fails("test_binomial_p_pow:338 (386)", () => {
+  it("test_binomial_p_pow:338 (386)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(260), rational(29897537980061093n)))).toBe('26939537837514885');
   });
-  it.fails("test_binomial_p_pow:338 (387)", () => {
+  it("test_binomial_p_pow:338 (387)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(702), rational(8274521928437983257074027n)))).toBe('2824761906544824396019470');
   });
-  it.fails("test_binomial_p_pow:338 (388)", () => {
+  it("test_binomial_p_pow:338 (388)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(528), rational(1307100054911616333679n)))).toBe('889879339266079874765');
   });
-  it.fails("test_binomial_p_pow:338 (389)", () => {
+  it("test_binomial_p_pow:338 (389)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(854), rational(279342903841)))).toBe('31858092017');
   });
-  it.fails("test_binomial_p_pow:338 (390)", () => {
+  it("test_binomial_p_pow:338 (390)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(118), rational(45435127125895940161n)))).toBe('10498725232160779552');
   });
-  it.fails("test_binomial_p_pow:338 (391)", () => {
+  it("test_binomial_p_pow:338 (391)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(824), rational(24818782535914467768701411401n)))).toBe('16335834025037933729121910906');
   });
-  it.fails("test_binomial_p_pow:338 (392)", () => {
+  it("test_binomial_p_pow:338 (392)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(690), rational(29019604987629739729n)))).toBe('6492065217923181640');
   });
-  it.fails("test_binomial_p_pow:338 (393)", () => {
+  it("test_binomial_p_pow:338 (393)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(166), rational(4157825282402401)))).toBe('2080529833207184');
   });
-  it.fails("test_binomial_p_pow:338 (394)", () => {
+  it("test_binomial_p_pow:338 (394)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(866), rational(25937424601)))).toBe('6204712222');
   });
-  it.fails("test_binomial_p_pow:338 (395)", () => {
+  it("test_binomial_p_pow:338 (395)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(835), rational(134391637934412192049n)))).toBe('37108813591507156844');
   });
-  it.fails("test_binomial_p_pow:338 (396)", () => {
+  it("test_binomial_p_pow:338 (396)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(159), rational(1347771585762793801n)))).toBe('522173025970585504');
   });
-  it.fails("test_binomial_p_pow:338 (397)", () => {
+  it("test_binomial_p_pow:338 (397)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(298), rational(454985504099933689n)))).toBe('131322201398824523');
   });
-  it.fails("test_binomial_p_pow:338 (398)", () => {
+  it("test_binomial_p_pow:338 (398)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(506), rational(11714006071361516311685439475201n)))).toBe('4710369257868516421540251041759');
   });
   it("test_binomial_p_pow:338 (399)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(441), rational(457)))).toBe('0');
   });
-  it.fails("test_binomial_p_pow:338 (400)", () => {
+  it("test_binomial_p_pow:338 (400)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(807), rational(44326214376618333352652449n)))).toBe('7735227181551621291593113');
   });
-  it.fails("test_binomial_p_pow:338 (401)", () => {
+  it("test_binomial_p_pow:338 (401)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(44), rational(2942649737)))).toBe('1157478147');
   });
-  it.fails("test_binomial_p_pow:338 (402)", () => {
+  it("test_binomial_p_pow:338 (402)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(349), rational(214358881)))).toBe('47426522');
   });
-  it.fails("test_binomial_p_pow:338 (403)", () => {
+  it("test_binomial_p_pow:338 (403)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(931), rational(51272930192056975200093235249n)))).toBe('31660875114401561634761234883');
   });
-  it.fails("test_binomial_p_pow:338 (404)", () => {
+  it("test_binomial_p_pow:338 (404)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(192), rational(40812436757196811351n)))).toBe('15613059146367600819');
   });
-  it.fails("test_binomial_p_pow:338 (405)", () => {
+  it("test_binomial_p_pow:338 (405)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(958), rational(4669717691462801)))).toBe('1729629803261517');
   });
-  it.fails("test_binomial_p_pow:338 (406)", () => {
+  it("test_binomial_p_pow:338 (406)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(972), rational(977752464192721105849423n)))).toBe('207484420121557497475092');
   });
   it("test_binomial_p_pow:338 (407)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(173), rational(2571353)))).toBe('1949429');
   });
-  it.fails("test_binomial_p_pow:338 (408)", () => {
+  it("test_binomial_p_pow:338 (408)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(593), rational(7375144266114367290029n)))).toBe('5901103705409896250504');
   });
-  it.fails("test_binomial_p_pow:338 (409)", () => {
+  it("test_binomial_p_pow:338 (409)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(647), rational(359035281902126914956555985818001n)))).toBe('279173091062207943251466401380917');
   });
-  it.fails("test_binomial_p_pow:338 (410)", () => {
+  it("test_binomial_p_pow:338 (410)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(393), rational(5553348974386049)))).toBe('4834010299722631');
   });
   it("test_binomial_p_pow:338 (411)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(318), rational(839)))).toBe('0');
   });
-  it.fails("test_binomial_p_pow:338 (412)", () => {
+  it("test_binomial_p_pow:338 (412)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(438), rational(386836591312907)))).toBe('127828452746841');
   });
-  it.fails("test_binomial_p_pow:338 (413)", () => {
+  it("test_binomial_p_pow:338 (413)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(550), rational(140989595461350292841018569253n)))).toBe('93599890859880002860482726847');
   });
-  it.fails("test_binomial_p_pow:338 (414)", () => {
+  it("test_binomial_p_pow:338 (414)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(325), rational(1210882360801)))).toBe('883946819890');
   });
-  it.fails("test_binomial_p_pow:338 (415)", () => {
+  it("test_binomial_p_pow:338 (415)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(722), rational(2738124199)))).toBe('899106664');
   });
-  it.fails("test_binomial_p_pow:338 (416)", () => {
+  it("test_binomial_p_pow:338 (416)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(865), rational(40353607)))).toBe('36793379');
   });
-  it.fails("test_binomial_p_pow:338 (417)", () => {
+  it("test_binomial_p_pow:338 (417)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(159), rational(82696563141260956510759n)))).toBe('6549969804909545118408');
   });
   it("test_binomial_p_pow:338 (418)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(369), rational(1493)))).toBe('1360');
   });
-  it.fails("test_binomial_p_pow:338 (419)", () => {
+  it("test_binomial_p_pow:338 (419)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(575), rational(13470997664487634772787028230049n)))).toBe('2905246756445959931214029152391');
   });
   it("test_binomial_p_pow:338 (420)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(817), rational(643)))).toBe('436');
   });
-  it.fails("test_binomial_p_pow:338 (421)", () => {
+  it("test_binomial_p_pow:338 (421)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(370), rational(5277112021)))).toBe('1124767590');
   });
-  it.fails("test_binomial_p_pow:338 (422)", () => {
+  it("test_binomial_p_pow:338 (422)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(696), rational(25071688922457241n)))).toBe('16723773986305506');
   });
   it("test_binomial_p_pow:338 (423)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(642), rational(1613)))).toBe('354');
   });
-  it.fails("test_binomial_p_pow:338 (424)", () => {
+  it("test_binomial_p_pow:338 (424)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(748), rational(36922313359187619548244760801n)))).toBe('15452441014571370132843780683');
   });
-  it.fails("test_binomial_p_pow:338 (425)", () => {
+  it("test_binomial_p_pow:338 (425)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(913), rational(148628987203643)))).toBe('1279087407094');
   });
   it("test_binomial_p_pow:338 (426)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(189), rational(1745041)))).toBe('1681859');
   });
-  it.fails("test_binomial_p_pow:338 (427)", () => {
+  it("test_binomial_p_pow:338 (427)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(586), rational(4432713370801)))).toBe('2799014218019');
   });
-  it.fails("test_binomial_p_pow:338 (428)", () => {
+  it("test_binomial_p_pow:338 (428)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(761), rational(28866260642334378628457670733n)))).toBe('3155889240600655109217472544');
   });
-  it.fails("test_binomial_p_pow:338 (429)", () => {
+  it("test_binomial_p_pow:338 (429)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(916), rational(3262808641)))).toBe('3073317730');
   });
   it("test_binomial_p_pow:338 (430)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(168), rational(2042041)))).toBe('491797');
   });
-  it.fails("test_binomial_p_pow:338 (431)", () => {
+  it("test_binomial_p_pow:338 (431)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(950), rational(8920302906941831773223n)))).toBe('7047476070377098080500');
   });
-  it.fails("test_binomial_p_pow:338 (432)", () => {
+  it("test_binomial_p_pow:338 (432)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(962), rational(346531411903049)))).toBe('4287084580028');
   });
-  it.fails("test_binomial_p_pow:338 (433)", () => {
+  it("test_binomial_p_pow:338 (433)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(447), rational(2433333412313930990710847248249n)))).toBe('2398641062917652779020975363411');
   });
-  it.fails("test_binomial_p_pow:338 (434)", () => {
+  it("test_binomial_p_pow:338 (434)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(335), rational(418227202051)))).toBe('298708074222');
   });
   it("test_binomial_p_pow:338 (435)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(30), rational(1607)))).toBe('1440');
   });
-  it.fails("test_binomial_p_pow:338 (436)", () => {
+  it("test_binomial_p_pow:338 (436)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(780), rational(279342903841)))).toBe('277613509029');
   });
-  it.fails("test_binomial_p_pow:338 (437)", () => {
+  it("test_binomial_p_pow:338 (437)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(780), rational(4741732702705045321249n)))).toBe('1216261837318023413431');
   });
   it("test_binomial_p_pow:338 (438)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(446), rational(1223)))).toBe('916');
   });
-  it.fails("test_binomial_p_pow:338 (439)", () => {
+  it("test_binomial_p_pow:338 (439)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(596), rational(11345138370033741001n)))).toBe('5802763109044227028');
   });
-  it.fails("test_binomial_p_pow:338 (440)", () => {
+  it("test_binomial_p_pow:338 (440)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(849), rational(6935089643)))).toBe('2443598329');
   });
-  it.fails("test_binomial_p_pow:338 (441)", () => {
+  it("test_binomial_p_pow:338 (441)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(577), rational(310741323596082289n)))).toBe('158467971543182198');
   });
-  it.fails("test_binomial_p_pow:338 (442)", () => {
+  it("test_binomial_p_pow:338 (442)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(841), rational(194754273881)))).toBe('116392036888');
   });
-  it.fails("test_binomial_p_pow:338 (443)", () => {
+  it("test_binomial_p_pow:338 (443)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(485), rational(5097328361)))).toBe('4073270929');
   });
-  it.fails("test_binomial_p_pow:338 (444)", () => {
+  it("test_binomial_p_pow:338 (444)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(42), rational(37738596846955704499801n)))).toBe('4448768635089931887256');
   });
-  it.fails("test_binomial_p_pow:338 (445)", () => {
+  it("test_binomial_p_pow:338 (445)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(885), rational(1426567426713180361n)))).toBe('1409434274614413849');
   });
-  it.fails("test_binomial_p_pow:338 (446)", () => {
+  it("test_binomial_p_pow:338 (446)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(4), rational(519885601)))).toBe('346162271');
   });
-  it.fails("test_binomial_p_pow:338 (447)", () => {
+  it("test_binomial_p_pow:338 (447)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(734), rational(7375144266114367290029n)))).toBe('6821545118470175036341');
   });
-  it.fails("test_binomial_p_pow:338 (448)", () => {
+  it("test_binomial_p_pow:338 (448)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(482), rational(326940373369)))).toBe('161721082657');
   });
-  it.fails("test_binomial_p_pow:338 (449)", () => {
+  it("test_binomial_p_pow:338 (449)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(950), rational(4750104241)))).toBe('1205697315');
   });
-  it.fails("test_binomial_p_pow:338 (450)", () => {
+  it("test_binomial_p_pow:338 (450)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(402), rational(3004150512793)))).toBe('182453181882');
   });
-  it.fails("test_binomial_p_pow:338 (451)", () => {
+  it("test_binomial_p_pow:338 (451)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(416), rational(44326214376618333352652449n)))).toBe('23703919847474603978795318');
   });
-  it.fails("test_binomial_p_pow:338 (452)", () => {
+  it("test_binomial_p_pow:338 (452)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(151), rational(3422573019142399)))).toBe('1272511238600810');
   });
   it("test_binomial_p_pow:338 (453)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(523), rational(2048383)))).toBe('1902989');
   });
-  it.fails("test_binomial_p_pow:338 (454)", () => {
+  it("test_binomial_p_pow:338 (454)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(128), rational(210201493946988852961n)))).toBe('150551431761995105591');
   });
-  it.fails("test_binomial_p_pow:338 (455)", () => {
+  it("test_binomial_p_pow:338 (455)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(722), rational(350356403707485209n)))).toBe('54230206028911374');
   });
-  it.fails("test_binomial_p_pow:338 (456)", () => {
+  it("test_binomial_p_pow:338 (456)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(44), rational(79069724507495127214723n)))).toBe('63022601125347725611279');
   });
-  it.fails("test_binomial_p_pow:338 (457)", () => {
+  it("test_binomial_p_pow:338 (457)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(972), rational(13340550994697809n)))).toBe('10018494449187530');
   });
   it("test_binomial_p_pow:338 (458)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(819), rational(3948169)))).toBe('1546338');
   });
-  it.fails("test_binomial_p_pow:338 (459)", () => {
+  it("test_binomial_p_pow:338 (459)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(82), rational(6570725617)))).toBe('5722804821');
   });
-  it.fails("test_binomial_p_pow:338 (460)", () => {
+  it("test_binomial_p_pow:338 (460)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(832), rational(349707832321)))).toBe('192316350181');
   });
-  it.fails("test_binomial_p_pow:338 (461)", () => {
+  it("test_binomial_p_pow:338 (461)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(819), rational(188180785490436649n)))).toBe('83256529427298092');
   });
-  it.fails("test_binomial_p_pow:338 (462)", () => {
+  it("test_binomial_p_pow:338 (462)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(717), rational(211602051158893)))).toBe('195640731333961');
   });
-  it.fails("test_binomial_p_pow:338 (463)", () => {
+  it("test_binomial_p_pow:338 (463)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(529), rational(3248367641)))).toBe('1736598195');
   });
-  it.fails("test_binomial_p_pow:338 (464)", () => {
+  it("test_binomial_p_pow:338 (464)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(774), rational(28510623297960725356822703051n)))).toBe('10733053039713036542934325010');
   });
-  it.fails("test_binomial_p_pow:338 (465)", () => {
+  it("test_binomial_p_pow:338 (465)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(156), rational(3255243551009881201n)))).toBe('2688151593647731074');
   });
   it("test_binomial_p_pow:338 (466)", () => {
@@ -10320,34 +10320,34 @@ describe("sympy/ntheory/tests/test_residue.py", () => {
   it("test_binomial_p_pow:338 (467)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(917), rational(908209)))).toBe('567988');
   });
-  it.fails("test_binomial_p_pow:338 (468)", () => {
+  it("test_binomial_p_pow:338 (468)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(197), rational(50763386313078681310403500822801n)))).toBe('21374131023506178579869614478973');
   });
-  it.fails("test_binomial_p_pow:338 (469)", () => {
+  it("test_binomial_p_pow:338 (469)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(244), rational(34695277007742886058124577003n)))).toBe('26738911029572005737268651724');
   });
-  it.fails("test_binomial_p_pow:338 (470)", () => {
+  it("test_binomial_p_pow:338 (470)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(163), rational(1058089859)))).toBe('975974432');
   });
   it("test_binomial_p_pow:338 (471)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(487), rational(1867)))).toBe('440');
   });
-  it.fails("test_binomial_p_pow:338 (472)", () => {
+  it("test_binomial_p_pow:338 (472)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(556), rational(338298681559573317311n)))).toBe('201164774167864502005');
   });
   it("test_binomial_p_pow:338 (473)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(351), rational(9)))).toBe('0');
   });
-  it.fails("test_binomial_p_pow:338 (474)", () => {
+  it("test_binomial_p_pow:338 (474)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(106), rational(22786894713095597130003654122449n)))).toBe('4309055414089261592578618657656');
   });
-  it.fails("test_binomial_p_pow:338 (475)", () => {
+  it("test_binomial_p_pow:338 (475)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(360), rational(174906336903000507412538401n)))).toBe('8150528499424760427985587');
   });
-  it.fails("test_binomial_p_pow:338 (476)", () => {
+  it("test_binomial_p_pow:338 (476)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(343), rational(4469398496086835541355385021n)))).toBe('594172138661553431645616366');
   });
-  it.fails("test_binomial_p_pow:338 (477)", () => {
+  it("test_binomial_p_pow:338 (477)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(370), rational(22665187)))).toBe('204076');
   });
   it("test_binomial_p_pow:338 (478)", () => {
@@ -10359,31 +10359,31 @@ describe("sympy/ntheory/tests/test_residue.py", () => {
   it("test_binomial_p_pow:338 (480)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(345), rational(523)))).toBe('321');
   });
-  it.fails("test_binomial_p_pow:338 (481)", () => {
+  it("test_binomial_p_pow:338 (481)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(423), rational(38579489651)))).toBe('8053574229');
   });
   it("test_binomial_p_pow:338 (482)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(815), rational(1223)))).toBe('424');
   });
-  it.fails("test_binomial_p_pow:338 (483)", () => {
+  it("test_binomial_p_pow:338 (483)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(614), rational(8193662024284801)))).toBe('3827589725614954');
   });
-  it.fails("test_binomial_p_pow:338 (484)", () => {
+  it("test_binomial_p_pow:338 (484)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(940), rational(4637914326451397)))).toBe('4608620782050478');
   });
-  it.fails("test_binomial_p_pow:338 (485)", () => {
+  it("test_binomial_p_pow:338 (485)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(55), rational(8515170979269874921n)))).toBe('5252798133876252816');
   });
-  it.fails("test_binomial_p_pow:338 (486)", () => {
+  it("test_binomial_p_pow:338 (486)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(618), rational(220405380367699)))).toBe('22132672506976');
   });
-  it.fails("test_binomial_p_pow:338 (487)", () => {
+  it("test_binomial_p_pow:338 (487)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(576), rational(14903515002457229744191n)))).toBe('472374408520237708896');
   });
-  it.fails("test_binomial_p_pow:338 (488)", () => {
+  it("test_binomial_p_pow:338 (488)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(185), rational(62259690411361)))).toBe('39840256479172');
   });
-  it.fails("test_binomial_p_pow:338 (489)", () => {
+  it("test_binomial_p_pow:338 (489)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(821), rational(349707832321)))).toBe('119132446134');
   });
   it("test_binomial_p_pow:338 (490)", () => {
@@ -10395,70 +10395,70 @@ describe("sympy/ntheory/tests/test_residue.py", () => {
   it("test_binomial_p_pow:338 (492)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(26), rational(1069)))).toBe('1013');
   });
-  it.fails("test_binomial_p_pow:338 (493)", () => {
+  it("test_binomial_p_pow:338 (493)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(181), rational(11714006071361516311685439475201n)))).toBe('1561551228327536756943703444410');
   });
-  it.fails("test_binomial_p_pow:338 (494)", () => {
+  it("test_binomial_p_pow:338 (494)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(707), rational(24137569)))).toBe('5173825');
   });
-  it.fails("test_binomial_p_pow:338 (495)", () => {
+  it("test_binomial_p_pow:338 (495)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(467), rational(143870245619672894373619681n)))).toBe('37392741285498367245162319');
   });
   it("test_binomial_p_pow:338 (496)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(487), rational(181)))).toBe('0');
   });
-  it.fails("test_binomial_p_pow:338 (497)", () => {
+  it("test_binomial_p_pow:338 (497)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(548), rational(3395896820230157)))).toBe('2096326181001531');
   });
   it("test_binomial_p_pow:338 (498)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(28), rational(2879809)))).toBe('546915');
   });
-  it.fails("test_binomial_p_pow:338 (499)", () => {
+  it("test_binomial_p_pow:338 (499)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(856), rational(35161828327081)))).toBe('18180806688533');
   });
-  it.fails("test_binomial_p_pow:338 (500)", () => {
+  it("test_binomial_p_pow:338 (500)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(367), rational(8686550888106661441n)))).toBe('5618403758918368166');
   });
   it("test_binomial_p_pow:338 (501)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(991), rational(205379)))).toBe('127267');
   });
-  it.fails("test_binomial_p_pow:338 (502)", () => {
+  it("test_binomial_p_pow:338 (502)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(930), rational(14073729890388257n)))).toBe('4547827590509594');
   });
   it("test_binomial_p_pow:338 (503)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(982), rational(67)))).toBe('12');
   });
-  it.fails("test_binomial_p_pow:338 (504)", () => {
+  it("test_binomial_p_pow:338 (504)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(385), rational(1095912791)))).toBe('187410067');
   });
-  it.fails("test_binomial_p_pow:338 (505)", () => {
+  it("test_binomial_p_pow:338 (505)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(967), rational(6058428767)))).toBe('5615425885');
   });
-  it.fails("test_binomial_p_pow:338 (506)", () => {
+  it("test_binomial_p_pow:338 (506)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(164), rational(99252847)))).toBe('45656430');
   });
-  it.fails("test_binomial_p_pow:338 (507)", () => {
+  it("test_binomial_p_pow:338 (507)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(655), rational(24818782535914467768701411401n)))).toBe('9422649942892901614349730268');
   });
-  it.fails("test_binomial_p_pow:338 (508)", () => {
+  it("test_binomial_p_pow:338 (508)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(336), rational(7984925229121)))).toBe('7332405185085');
   });
   it("test_binomial_p_pow:338 (509)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(981), rational(1249)))).toBe('85');
   });
-  it.fails("test_binomial_p_pow:338 (510)", () => {
+  it("test_binomial_p_pow:338 (510)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(231), rational(148628987203643)))).toBe('10033152871367');
   });
-  it.fails("test_binomial_p_pow:338 (511)", () => {
+  it("test_binomial_p_pow:338 (511)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(336), rational(43617904801)))).toBe('35166940153');
   });
-  it.fails("test_binomial_p_pow:338 (512)", () => {
+  it("test_binomial_p_pow:338 (512)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(360), rational(263374721)))).toBe('9403470');
   });
-  it.fails("test_binomial_p_pow:338 (513)", () => {
+  it("test_binomial_p_pow:338 (513)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(899), rational(9273048706592103221405761n)))).toBe('7424956956725723726488705');
   });
-  it.fails("test_binomial_p_pow:338 (514)", () => {
+  it("test_binomial_p_pow:338 (514)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(372), rational(6740558369)))).toBe('170094138');
   });
   it("test_binomial_p_pow:338 (515)", () => {
@@ -10467,76 +10467,76 @@ describe("sympy/ntheory/tests/test_residue.py", () => {
   it("test_binomial_p_pow:338 (516)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(166), rational(1979)))).toBe('1116');
   });
-  it.fails("test_binomial_p_pow:338 (517)", () => {
+  it("test_binomial_p_pow:338 (517)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(703), rational(1829276567)))).toBe('979123836');
   });
   it("test_binomial_p_pow:338 (518)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(152), rational(29)))).toBe('10');
   });
-  it.fails("test_binomial_p_pow:338 (519)", () => {
+  it("test_binomial_p_pow:338 (519)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(843), rational(857001654756864267001092503n)))).toBe('395138704764882189558204603');
   });
   it("test_binomial_p_pow:338 (520)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(3), rational(71)))).toBe('20');
   });
-  it.fails("test_binomial_p_pow:338 (521)", () => {
+  it("test_binomial_p_pow:338 (521)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(795), rational(2136450862855381637743201n)))).toBe('1915924246589316904763574');
   });
-  it.fails("test_binomial_p_pow:338 (522)", () => {
+  it("test_binomial_p_pow:338 (522)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(626), rational(56181887)))).toBe('52151195');
   });
   it("test_binomial_p_pow:338 (523)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(689), rational(1187)))).toBe('665');
   });
-  it.fails("test_binomial_p_pow:338 (524)", () => {
+  it("test_binomial_p_pow:338 (524)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(428), rational(34044659965080101950597715895649n)))).toBe('15264048989618146917581833654937');
   });
-  it.fails("test_binomial_p_pow:338 (525)", () => {
+  it("test_binomial_p_pow:338 (525)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(935), rational(1078193566321)))).toBe('1023393685172');
   });
-  it.fails("test_binomial_p_pow:338 (526)", () => {
+  it("test_binomial_p_pow:338 (526)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(944), rational(1934854145598529)))).toBe('378740476449348');
   });
-  it.fails("test_binomial_p_pow:338 (527)", () => {
+  it("test_binomial_p_pow:338 (527)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(522), rational(11186602844090674943559007n)))).toBe('8068219257362069723373051');
   });
-  it.fails("test_binomial_p_pow:338 (528)", () => {
+  it("test_binomial_p_pow:338 (528)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(409), rational(4330747)))).toBe('4277446');
   });
-  it.fails("test_binomial_p_pow:338 (529)", () => {
+  it("test_binomial_p_pow:338 (529)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(417), rational(45435127125895940161n)))).toBe('42098285191813408631');
   });
-  it.fails("test_binomial_p_pow:338 (530)", () => {
+  it("test_binomial_p_pow:338 (530)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(989), rational(33025422047685709n)))).toBe('403458501595774');
   });
-  it.fails("test_binomial_p_pow:338 (531)", () => {
+  it("test_binomial_p_pow:338 (531)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(917), rational(4100337455041)))).toBe('2938410920014');
   });
-  it.fails("test_binomial_p_pow:338 (532)", () => {
+  it("test_binomial_p_pow:338 (532)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(482), rational(2025637716001)))).toBe('1473891148038');
   });
-  it.fails("test_binomial_p_pow:338 (533)", () => {
+  it("test_binomial_p_pow:338 (533)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(938), rational(2341417168561)))).toBe('591148675810');
   });
-  it.fails("test_binomial_p_pow:338 (534)", () => {
+  it("test_binomial_p_pow:338 (534)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(660), rational(23199732388265655129823n)))).toBe('1852600124203180270744');
   });
   it("test_binomial_p_pow:338 (535)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(942), rational(3892729)))).toBe('2606377');
   });
-  it.fails("test_binomial_p_pow:338 (536)", () => {
+  it("test_binomial_p_pow:338 (536)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(855), rational(211602051158893)))).toBe('57115978498388');
   });
-  it.fails("test_binomial_p_pow:338 (537)", () => {
+  it("test_binomial_p_pow:338 (537)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(906), rational(27088900393267826569n)))).toBe('26342372011384034228');
   });
-  it.fails("test_binomial_p_pow:338 (538)", () => {
+  it("test_binomial_p_pow:338 (538)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(555), rational(4808584372417849)))).toBe('3627617396668133');
   });
-  it.fails("test_binomial_p_pow:338 (539)", () => {
+  it("test_binomial_p_pow:338 (539)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(626), rational(5668441960801)))).toBe('644597545372');
   });
-  it.fails("test_binomial_p_pow:338 (540)", () => {
+  it("test_binomial_p_pow:338 (540)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(282), rational(4297625829703557649n)))).toBe('3681003989325027552');
   });
   it("test_binomial_p_pow:338 (541)", () => {
@@ -10548,223 +10548,223 @@ describe("sympy/ntheory/tests/test_residue.py", () => {
   it("test_binomial_p_pow:338 (543)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(730), rational(1229)))).toBe('612');
   });
-  it.fails("test_binomial_p_pow:338 (544)", () => {
+  it("test_binomial_p_pow:338 (544)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(443), rational(15753961211814252001n)))).toBe('6070953928602137832');
   });
-  it.fails("test_binomial_p_pow:338 (545)", () => {
+  it("test_binomial_p_pow:338 (545)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(618), rational(3301293169)))).toBe('3033758836');
   });
-  it.fails("test_binomial_p_pow:338 (546)", () => {
+  it("test_binomial_p_pow:338 (546)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(173), rational(1358076957053169370692481n)))).toBe('530590606196909102457588');
   });
-  it.fails("test_binomial_p_pow:338 (547)", () => {
+  it("test_binomial_p_pow:338 (547)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(420), rational(174912544792453358346502201n)))).toBe('34081108556683341493560870');
   });
-  it.fails("test_binomial_p_pow:338 (548)", () => {
+  it("test_binomial_p_pow:338 (548)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(940), rational(205995459307028852408781959n)))).toBe('161449367000210657817698211');
   });
-  it.fails("test_binomial_p_pow:338 (549)", () => {
+  it("test_binomial_p_pow:338 (549)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(115), rational(2070921569798556721n)))).toBe('269202932808498835');
   });
-  it.fails("test_binomial_p_pow:338 (550)", () => {
+  it("test_binomial_p_pow:338 (550)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(146), rational(2097263606164239431280961n)))).toBe('1188497707533480245287617');
   });
   it("test_binomial_p_pow:338 (551)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(645), rational(1699)))).toBe('1409');
   });
-  it.fails("test_binomial_p_pow:338 (552)", () => {
+  it("test_binomial_p_pow:338 (552)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(200), rational(410172407)))).toBe('208917962');
   });
-  it.fails("test_binomial_p_pow:338 (553)", () => {
+  it("test_binomial_p_pow:338 (553)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(740), rational(60072369859936554121n)))).toBe('2713342086058406085');
   });
   it("test_binomial_p_pow:338 (554)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(303), rational(1187)))).toBe('72');
   });
-  it.fails("test_binomial_p_pow:338 (555)", () => {
+  it("test_binomial_p_pow:338 (555)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(298), rational(73327734608332732545863n)))).toBe('39187124145490059900314');
   });
-  it.fails("test_binomial_p_pow:338 (556)", () => {
+  it("test_binomial_p_pow:338 (556)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(35), rational(3670285774226257)))).toBe('2714936892288166');
   });
-  it.fails("test_binomial_p_pow:338 (557)", () => {
+  it("test_binomial_p_pow:338 (557)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(384), rational(40909917857572009n)))).toBe('31436912201385300');
   });
   it("test_binomial_p_pow:338 (558)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(137), rational(113569)))).toBe('23269');
   });
-  it.fails("test_binomial_p_pow:338 (559)", () => {
+  it("test_binomial_p_pow:338 (559)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(627), rational(1305751357)))).toBe('1036345973');
   });
-  it.fails("test_binomial_p_pow:338 (560)", () => {
+  it("test_binomial_p_pow:338 (560)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(31), rational(25231134911761774155441593551801n)))).toBe('10372076821322661451723844716097');
   });
   it("test_binomial_p_pow:338 (561)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(407), rational(2229049)))).toBe('667996');
   });
-  it.fails("test_binomial_p_pow:338 (562)", () => {
+  it("test_binomial_p_pow:338 (562)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(657), rational(4637914326451397)))).toBe('4106173773170947');
   });
-  it.fails("test_binomial_p_pow:338 (563)", () => {
+  it("test_binomial_p_pow:338 (563)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(557), rational(6445240381)))).toBe('1360790906');
   });
-  it.fails("test_binomial_p_pow:338 (564)", () => {
+  it("test_binomial_p_pow:338 (564)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(173), rational(25856961601)))).toBe('7355045065');
   });
   it("test_binomial_p_pow:338 (565)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(168), rational(643)))).toBe('462');
   });
-  it.fails("test_binomial_p_pow:338 (566)", () => {
+  it("test_binomial_p_pow:338 (566)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(537), rational(220091573675539927201n)))).toBe('156971593594569670486');
   });
-  it.fails("test_binomial_p_pow:338 (567)", () => {
+  it("test_binomial_p_pow:338 (567)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(365), rational(396173052347920849n)))).toBe('18249757362581552');
   });
-  it.fails("test_binomial_p_pow:338 (568)", () => {
+  it("test_binomial_p_pow:338 (568)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(700), rational(145380128593826227n)))).toBe('40140555161067717');
   });
-  it.fails("test_binomial_p_pow:338 (569)", () => {
+  it("test_binomial_p_pow:338 (569)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(791), rational(440711081)))).toBe('398244412');
   });
-  it.fails("test_binomial_p_pow:338 (570)", () => {
+  it("test_binomial_p_pow:338 (570)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(350), rational(18142539992483535721n)))).toBe('3626502497011654135');
   });
-  it.fails("test_binomial_p_pow:338 (571)", () => {
+  it("test_binomial_p_pow:338 (571)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(545), rational(1123244937204690259n)))).toBe('881750805229679087');
   });
-  it.fails("test_binomial_p_pow:338 (572)", () => {
+  it("test_binomial_p_pow:338 (572)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(757), rational(22684101911414107n)))).toBe('17008453888122439');
   });
-  it.fails("test_binomial_p_pow:338 (573)", () => {
+  it("test_binomial_p_pow:338 (573)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(240), rational(2713309814112733081n)))).toBe('155389742153805977');
   });
-  it.fails("test_binomial_p_pow:338 (574)", () => {
+  it("test_binomial_p_pow:338 (574)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(399), rational(46214335865791362400118614171n)))).toBe('456253904247375879087592064');
   });
-  it.fails("test_binomial_p_pow:338 (575)", () => {
+  it("test_binomial_p_pow:338 (575)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(313), rational(5977006055955777320131n)))).toBe('5218879029952083367724');
   });
-  it.fails("test_binomial_p_pow:338 (576)", () => {
+  it("test_binomial_p_pow:338 (576)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(832), rational(12649337)))).toBe('3810016');
   });
-  it.fails("test_binomial_p_pow:338 (577)", () => {
+  it("test_binomial_p_pow:338 (577)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(151), rational(9765625)))).toBe('1829250');
   });
   it("test_binomial_p_pow:338 (578)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(609), rational(2879809)))).toBe('2548623');
   });
-  it.fails("test_binomial_p_pow:338 (579)", () => {
+  it("test_binomial_p_pow:338 (579)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(713), rational(3684351718424187648066286201n)))).toBe('1415086933651469801550189892');
   });
   it("test_binomial_p_pow:338 (580)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(659), rational(2785561)))).toBe('810388');
   });
-  it.fails("test_binomial_p_pow:338 (581)", () => {
+  it("test_binomial_p_pow:338 (581)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(273), rational(3678954248903875649n)))).toBe('3450723006158205452');
   });
   it("test_binomial_p_pow:338 (582)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(87), rational(67)))).toBe('24');
   });
-  it.fails("test_binomial_p_pow:338 (583)", () => {
+  it("test_binomial_p_pow:338 (583)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(118), rational(2287980765844770618253921n)))).toBe('1757284640948423782562477');
   });
-  it.fails("test_binomial_p_pow:338 (584)", () => {
+  it("test_binomial_p_pow:338 (584)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(325), rational(22890010290541014721n)))).toBe('5242094651630851555');
   });
-  it.fails("test_binomial_p_pow:338 (585)", () => {
+  it("test_binomial_p_pow:338 (585)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(377), rational(30973432405238707n)))).toBe('12550356468430403');
   });
-  it.fails("test_binomial_p_pow:338 (586)", () => {
+  it("test_binomial_p_pow:338 (586)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(682), rational(6279479680321)))).toBe('5798934924345');
   });
-  it.fails("test_binomial_p_pow:338 (587)", () => {
+  it("test_binomial_p_pow:338 (587)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(944), rational(415469227535518665906181n)))).toBe('250593692935685013411407');
   });
-  it.fails("test_binomial_p_pow:338 (588)", () => {
+  it("test_binomial_p_pow:338 (588)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(564), rational(138808137876363860813n)))).toBe('21941562759897126894');
   });
   it("test_binomial_p_pow:338 (589)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(942), rational(449)))).toBe('287');
   });
-  it.fails("test_binomial_p_pow:338 (590)", () => {
+  it("test_binomial_p_pow:338 (590)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(847), rational(657103130187045811620443n)))).toBe('226278224112246557261870');
   });
-  it.fails("test_binomial_p_pow:338 (591)", () => {
+  it("test_binomial_p_pow:338 (591)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(418), rational(14096289486265729569121n)))).toBe('3867374372893926852382');
   });
-  it.fails("test_binomial_p_pow:338 (592)", () => {
+  it("test_binomial_p_pow:338 (592)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(725), rational(3476428341766643)))).toBe('2950037417218633');
   });
-  it.fails("test_binomial_p_pow:338 (593)", () => {
+  it("test_binomial_p_pow:338 (593)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(21), rational(7916293657)))).toBe('996291177');
   });
-  it.fails("test_binomial_p_pow:338 (594)", () => {
+  it("test_binomial_p_pow:338 (594)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(941), rational(1802485313)))).toBe('1328876438');
   });
-  it.fails("test_binomial_p_pow:338 (595)", () => {
+  it("test_binomial_p_pow:338 (595)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(906), rational(35507679231807726011177575666201n)))).toBe('14354057557228981805520989709285');
   });
   it("test_binomial_p_pow:338 (596)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(54), rational(1371241)))).toBe('26485');
   });
-  it.fails("test_binomial_p_pow:338 (597)", () => {
+  it("test_binomial_p_pow:338 (597)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(659), rational(126662032902659598203813n)))).toBe('62625574032318764072121');
   });
-  it.fails("test_binomial_p_pow:338 (598)", () => {
+  it("test_binomial_p_pow:338 (598)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(342), rational(23440600398833294840228339n)))).toBe('3697071187064156186174056');
   });
   it("test_binomial_p_pow:338 (599)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(894), rational(1481)))).toBe('750');
   });
-  it.fails("test_binomial_p_pow:338 (600)", () => {
+  it("test_binomial_p_pow:338 (600)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(491), rational(812990017201)))).toBe('87793754823');
   });
-  it.fails("test_binomial_p_pow:338 (601)", () => {
+  it("test_binomial_p_pow:338 (601)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(853), rational(56830315535037554310302401n)))).toBe('49379223112226684560628808');
   });
-  it.fails("test_binomial_p_pow:338 (602)", () => {
+  it("test_binomial_p_pow:338 (602)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(564), rational(5273080767529718372423041n)))).toBe('376668506487599979745121');
   });
-  it.fails("test_binomial_p_pow:338 (603)", () => {
+  it("test_binomial_p_pow:338 (603)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(271), rational(56249134561)))).toBe('23883797822');
   });
-  it.fails("test_binomial_p_pow:338 (604)", () => {
+  it("test_binomial_p_pow:338 (604)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(553), rational(1393668613)))).toBe('32385623');
   });
-  it.fails("test_binomial_p_pow:338 (605)", () => {
+  it("test_binomial_p_pow:338 (605)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(309), rational(374688750722402006881n)))).toBe('96518587433002679106');
   });
-  it.fails("test_binomial_p_pow:338 (606)", () => {
+  it("test_binomial_p_pow:338 (606)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(70), rational(270281038127131201n)))).toBe('123088184395191943');
   });
-  it.fails("test_binomial_p_pow:338 (607)", () => {
+  it("test_binomial_p_pow:338 (607)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(402), rational(85826955140817430964129n)))).toBe('62848117339430902275286');
   });
-  it.fails("test_binomial_p_pow:338 (608)", () => {
+  it("test_binomial_p_pow:338 (608)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(569), rational(551473077343)))).toBe('404443886222');
   });
   it("test_binomial_p_pow:338 (609)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(493), rational(418609)))).toBe('137811');
   });
-  it.fails("test_binomial_p_pow:338 (610)", () => {
+  it("test_binomial_p_pow:338 (610)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(303), rational(2443410216924769)))).toBe('1891800024390977');
   });
-  it.fails("test_binomial_p_pow:338 (611)", () => {
+  it("test_binomial_p_pow:338 (611)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(831), rational(11697083)))).toBe('403152');
   });
   it("test_binomial_p_pow:338 (612)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(674), rational(1442897)))).toBe('159217');
   });
-  it.fails("test_binomial_p_pow:338 (613)", () => {
+  it("test_binomial_p_pow:338 (613)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(600), rational(12306969080641)))).toBe('6286365936462');
   });
-  it.fails("test_binomial_p_pow:338 (614)", () => {
+  it("test_binomial_p_pow:338 (614)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(7), rational(2488651484819)))).toBe('1541642912946');
   });
   it("test_binomial_p_pow:338 (615)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(571), rational(2563201)))).toBe('314803');
   });
-  it.fails("test_binomial_p_pow:338 (616)", () => {
+  it("test_binomial_p_pow:338 (616)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(953), rational(49578494467761916312526550343n)))).toBe('18978020911529737635336428551');
   });
   it("test_binomial_p_pow:338 (617)", () => {
@@ -10773,109 +10773,109 @@ describe("sympy/ntheory/tests/test_residue.py", () => {
   it("test_binomial_p_pow:338 (618)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(702), rational(625)))).toBe('500');
   });
-  it.fails("test_binomial_p_pow:338 (619)", () => {
+  it("test_binomial_p_pow:338 (619)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(232), rational(10918722712059293n)))).toBe('5788769595116859');
   });
   it("test_binomial_p_pow:338 (620)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(281), rational(641)))).toBe('434');
   });
-  it.fails("test_binomial_p_pow:338 (621)", () => {
+  it("test_binomial_p_pow:338 (621)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(507), rational(2189892293696324415809477411n)))).toBe('1966391573652621628522866455');
   });
   it("test_binomial_p_pow:338 (622)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(948), rational(1079521)))).toBe('958373');
   });
-  it.fails("test_binomial_p_pow:338 (623)", () => {
+  it("test_binomial_p_pow:338 (623)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(79), rational(429689868625634225501910718801n)))).toBe('109276564853885435049401938268');
   });
-  it.fails("test_binomial_p_pow:338 (624)", () => {
+  it("test_binomial_p_pow:338 (624)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(432), rational(69366243661827841n)))).toBe('12476101341885046');
   });
-  it.fails("test_binomial_p_pow:338 (625)", () => {
+  it("test_binomial_p_pow:338 (625)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(986), rational(1697936057)))).toBe('72250614');
   });
-  it.fails("test_binomial_p_pow:338 (626)", () => {
+  it("test_binomial_p_pow:338 (626)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(237), rational(539415333601)))).toBe('35428657668');
   });
-  it.fails("test_binomial_p_pow:338 (627)", () => {
+  it("test_binomial_p_pow:338 (627)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(760), rational(14805189781918095169n)))).toBe('13835642987059808943');
   });
-  it.fails("test_binomial_p_pow:338 (628)", () => {
+  it("test_binomial_p_pow:338 (628)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(289), rational(6243528148292580132303424812001n)))).toBe('3227937670040920659075585642837');
   });
-  it.fails("test_binomial_p_pow:338 (629)", () => {
+  it("test_binomial_p_pow:338 (629)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(132), rational(185384466926009357n)))).toBe('151321791525371022');
   });
-  it.fails("test_binomial_p_pow:338 (630)", () => {
+  it("test_binomial_p_pow:338 (630)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(363), rational(47672081928389430285464161n)))).toBe('34925300930812052629500409');
   });
-  it.fails("test_binomial_p_pow:338 (631)", () => {
+  it("test_binomial_p_pow:338 (631)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(234), rational(2474447753486836009n)))).toBe('370283195519814225');
   });
-  it.fails("test_binomial_p_pow:338 (632)", () => {
+  it("test_binomial_p_pow:338 (632)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(442), rational(310741323596082289n)))).toBe('239929409034641321');
   });
-  it.fails("test_binomial_p_pow:338 (633)", () => {
+  it("test_binomial_p_pow:338 (633)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(996), rational(3395896820230157)))).toBe('41417124750');
   });
-  it.fails("test_binomial_p_pow:338 (634)", () => {
+  it("test_binomial_p_pow:338 (634)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(887), rational(15753961211814252001n)))).toBe('12655008252489417536');
   });
   it("test_binomial_p_pow:338 (635)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(925), rational(744769)))).toBe('655592');
   });
-  it.fails("test_binomial_p_pow:338 (636)", () => {
+  it("test_binomial_p_pow:338 (636)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(456), rational(4157825282402401)))).toBe('3094984573613608');
   });
-  it.fails("test_binomial_p_pow:338 (637)", () => {
+  it("test_binomial_p_pow:338 (637)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(955), rational(329939371)))).toBe('132525702');
   });
-  it.fails("test_binomial_p_pow:338 (638)", () => {
+  it("test_binomial_p_pow:338 (638)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(951), rational(1296589714555465084434241n)))).toBe('890715641965896993790432');
   });
-  it.fails("test_binomial_p_pow:338 (639)", () => {
+  it("test_binomial_p_pow:338 (639)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(234), rational(101921535994725989n)))).toBe('38429671373846684');
   });
-  it.fails("test_binomial_p_pow:338 (640)", () => {
+  it("test_binomial_p_pow:338 (640)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(998), rational(5005087292331083103756481n)))).toBe('499500');
   });
-  it.fails("test_binomial_p_pow:338 (641)", () => {
+  it("test_binomial_p_pow:338 (641)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(525), rational(53573124675257581527363423309601n)))).toBe('53364637260822277554211217261161');
   });
-  it.fails("test_binomial_p_pow:338 (642)", () => {
+  it("test_binomial_p_pow:338 (642)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(848), rational(34040517062667048473n)))).toBe('21584033966428620627');
   });
-  it.fails("test_binomial_p_pow:338 (643)", () => {
+  it("test_binomial_p_pow:338 (643)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(514), rational(614776116801816507052321n)))).toBe('134108065974652261228489');
   });
-  it.fails("test_binomial_p_pow:338 (644)", () => {
+  it("test_binomial_p_pow:338 (644)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(238), rational(648389697763955748814746233n)))).toBe('502510056431065761121185755');
   });
   it("test_binomial_p_pow:338 (645)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(700), rational(4)))).toBe('0');
   });
-  it.fails("test_binomial_p_pow:338 (646)", () => {
+  it("test_binomial_p_pow:338 (646)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(483), rational(790651899389404340023n)))).toBe('561535505267915292694');
   });
-  it.fails("test_binomial_p_pow:338 (647)", () => {
+  it("test_binomial_p_pow:338 (647)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(912), rational(45444027132932496907n)))).toBe('5686991299038033389');
   });
   it("test_binomial_p_pow:338 (648)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(49), rational(1933)))).toBe('1285');
   });
-  it.fails("test_binomial_p_pow:338 (649)", () => {
+  it("test_binomial_p_pow:338 (649)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(416), rational(551473077343)))).toBe('40507097025');
   });
-  it.fails("test_binomial_p_pow:338 (650)", () => {
+  it("test_binomial_p_pow:338 (650)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(205), rational(991026973)))).toBe('559014909');
   });
-  it.fails("test_binomial_p_pow:338 (651)", () => {
+  it("test_binomial_p_pow:338 (651)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(115), rational(13340550994697809n)))).toBe('9539449154299423');
   });
   it("test_binomial_p_pow:338 (652)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(28), rational(659)))).toBe('366');
   });
-  it.fails("test_binomial_p_pow:338 (653)", () => {
+  it("test_binomial_p_pow:338 (653)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(8), rational(4895127330687497282198377193n)))).toBe('24115080524699431125');
   });
   it("test_binomial_p_pow:338 (654)", () => {
@@ -10884,7 +10884,7 @@ describe("sympy/ntheory/tests/test_residue.py", () => {
   it("test_binomial_p_pow:338 (655)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(841), rational(316969)))).toBe('65589');
   });
-  it.fails("test_binomial_p_pow:338 (656)", () => {
+  it("test_binomial_p_pow:338 (656)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(758), rational(5049013494001)))).toBe('199582907718');
   });
   it("test_binomial_p_pow:338 (657)", () => {
@@ -10893,10 +10893,10 @@ describe("sympy/ntheory/tests/test_residue.py", () => {
   it("test_binomial_p_pow:338 (658)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(918), rational(1697809)))).toBe('781101');
   });
-  it.fails("test_binomial_p_pow:338 (659)", () => {
+  it("test_binomial_p_pow:338 (659)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(549), rational(47562811921)))).toBe('26552517880');
   });
-  it.fails("test_binomial_p_pow:338 (660)", () => {
+  it("test_binomial_p_pow:338 (660)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(232), rational(6376919138021625706087n)))).toBe('2318699189168776913783');
   });
   it("test_binomial_p_pow:338 (661)", () => {
@@ -10908,16 +10908,16 @@ describe("sympy/ntheory/tests/test_residue.py", () => {
   it("test_binomial_p_pow:338 (663)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(630), rational(787)))).toBe('0');
   });
-  it.fails("test_binomial_p_pow:338 (664)", () => {
+  it("test_binomial_p_pow:338 (664)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(596), rational(1426567426713180361n)))).toBe('38447129081879905');
   });
-  it.fails("test_binomial_p_pow:338 (665)", () => {
+  it("test_binomial_p_pow:338 (665)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(846), rational(1276642570773512871925441n)))).toBe('1196171444872602103087015');
   });
-  it.fails("test_binomial_p_pow:338 (666)", () => {
+  it("test_binomial_p_pow:338 (666)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(656), rational(25310151684662980796181049n)))).toBe('20758320418414293185717744');
   });
-  it.fails("test_binomial_p_pow:338 (667)", () => {
+  it("test_binomial_p_pow:338 (667)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(529), rational(551473077343)))).toBe('397810688141');
   });
   it("test_binomial_p_pow:338 (668)", () => {
@@ -10926,67 +10926,67 @@ describe("sympy/ntheory/tests/test_residue.py", () => {
   it("test_binomial_p_pow:338 (669)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(279), rational(68921)))).toBe('60598');
   });
-  it.fails("test_binomial_p_pow:338 (670)", () => {
+  it("test_binomial_p_pow:338 (670)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(635), rational(630634881591804949n)))).toBe('309236163719604665');
   });
-  it.fails("test_binomial_p_pow:338 (671)", () => {
+  it("test_binomial_p_pow:338 (671)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(212), rational(51843419926801975081n)))).toBe('19275940745975594933');
   });
-  it.fails("test_binomial_p_pow:338 (672)", () => {
+  it("test_binomial_p_pow:338 (672)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(206), rational(12249697341408168355477010281n)))).toBe('11381526926027426105649740805');
   });
-  it.fails("test_binomial_p_pow:338 (673)", () => {
+  it("test_binomial_p_pow:338 (673)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(512), rational(15915071101130977289093n)))).toBe('2832450959000690769570');
   });
   it("test_binomial_p_pow:338 (674)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(108), rational(2399401)))).toBe('1613591');
   });
-  it.fails("test_binomial_p_pow:338 (675)", () => {
+  it("test_binomial_p_pow:338 (675)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(521), rational(19648947827677963719381601n)))).toBe('19524914084167392467598586');
   });
-  it.fails("test_binomial_p_pow:338 (676)", () => {
+  it("test_binomial_p_pow:338 (676)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(182), rational(32248836806432054466899997631n)))).toBe('15289029956119383073388547464');
   });
-  it.fails("test_binomial_p_pow:338 (677)", () => {
+  it("test_binomial_p_pow:338 (677)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(347), rational(321673167473963573n)))).toBe('255645629486592059');
   });
   it("test_binomial_p_pow:338 (678)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(260), rational(1394761)))).toBe('176405');
   });
-  it.fails("test_binomial_p_pow:338 (679)", () => {
+  it("test_binomial_p_pow:338 (679)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(578), rational(19243855025810113609n)))).toBe('2072498862772321227');
   });
-  it.fails("test_binomial_p_pow:338 (680)", () => {
+  it("test_binomial_p_pow:338 (680)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(839), rational(35569955081689370015521n)))).toBe('29590469757776875232451');
   });
-  it.fails("test_binomial_p_pow:338 (681)", () => {
+  it("test_binomial_p_pow:338 (681)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(254), rational(1705381870018734663140641n)))).toBe('454694325636845612910003');
   });
   it("test_binomial_p_pow:338 (682)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(793), rational(1297)))).toBe('839');
   });
-  it.fails("test_binomial_p_pow:338 (683)", () => {
+  it("test_binomial_p_pow:338 (683)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(457), rational(40353607)))).toBe('20986219');
   });
-  it.fails("test_binomial_p_pow:338 (684)", () => {
+  it("test_binomial_p_pow:338 (684)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(414), rational(4384036128481)))).toBe('143315427829');
   });
-  it.fails("test_binomial_p_pow:338 (685)", () => {
+  it("test_binomial_p_pow:338 (685)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(439), rational(148628987203643)))).toBe('96285788016837');
   });
-  it.fails("test_binomial_p_pow:338 (686)", () => {
+  it("test_binomial_p_pow:338 (686)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(488), rational(3716672149)))).toBe('3702283430');
   });
-  it.fails("test_binomial_p_pow:338 (687)", () => {
+  it("test_binomial_p_pow:338 (687)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(233), rational(5958832035878149)))).toBe('4669951357851353');
   });
-  it.fails("test_binomial_p_pow:338 (688)", () => {
+  it("test_binomial_p_pow:338 (688)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(368), rational(96343251677561117001381202882201n)))).toBe('65527042627587046800968945943019');
   });
-  it.fails("test_binomial_p_pow:338 (689)", () => {
+  it("test_binomial_p_pow:338 (689)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(954), rational(203960661546169565063909n)))).toBe('45786838343651451604155');
   });
-  it.fails("test_binomial_p_pow:338 (690)", () => {
+  it("test_binomial_p_pow:338 (690)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(700), rational(1506138481)))).toBe('955040831');
   });
   it("test_binomial_p_pow:338 (691)", () => {
@@ -10995,43 +10995,43 @@ describe("sympy/ntheory/tests/test_residue.py", () => {
   it("test_binomial_p_pow:338 (692)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(968), rational(2048383)))).toBe('1833181');
   });
-  it.fails("test_binomial_p_pow:338 (693)", () => {
+  it("test_binomial_p_pow:338 (693)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(351), rational(90458382169)))).toBe('51133176144');
   });
-  it.fails("test_binomial_p_pow:338 (694)", () => {
+  it("test_binomial_p_pow:338 (694)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(890), rational(1190743340458931072641n)))).toBe('1015379002132071818608');
   });
-  it.fails("test_binomial_p_pow:338 (695)", () => {
+  it("test_binomial_p_pow:338 (695)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(399), rational(8851654953747076469n)))).toBe('5476303594526520069');
   });
-  it.fails("test_binomial_p_pow:338 (696)", () => {
+  it("test_binomial_p_pow:338 (696)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(508), rational(143055667)))).toBe('12712038');
   });
-  it.fails("test_binomial_p_pow:338 (697)", () => {
+  it("test_binomial_p_pow:338 (697)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(400), rational(832972004929)))).toBe('82922870122');
   });
-  it.fails("test_binomial_p_pow:338 (698)", () => {
+  it("test_binomial_p_pow:338 (698)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(908), rational(8530377503761)))).toBe('1402786672298');
   });
-  it.fails("test_binomial_p_pow:338 (699)", () => {
+  it("test_binomial_p_pow:338 (699)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(741), rational(991026973)))).toBe('775249254');
   });
-  it.fails("test_binomial_p_pow:338 (700)", () => {
+  it("test_binomial_p_pow:338 (700)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(531), rational(335817563008269544848251088786601n)))).toBe('22807102720857195663955944169712');
   });
-  it.fails("test_binomial_p_pow:338 (701)", () => {
+  it("test_binomial_p_pow:338 (701)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(596), rational(2797260929)))).toBe('1222605736');
   });
-  it.fails("test_binomial_p_pow:338 (702)", () => {
+  it("test_binomial_p_pow:338 (702)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(648), rational(114857343562147106371390375387249n)))).toBe('18362344595638634149724743260935');
   });
-  it.fails("test_binomial_p_pow:338 (703)", () => {
+  it("test_binomial_p_pow:338 (703)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(951), rational(6148153756249382761936206001n)))).toBe('312200245030918878571038611');
   });
-  it.fails("test_binomial_p_pow:338 (704)", () => {
+  it("test_binomial_p_pow:338 (704)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(451), rational(12117361)))).toBe('1754759');
   });
-  it.fails("test_binomial_p_pow:338 (705)", () => {
+  it("test_binomial_p_pow:338 (705)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(499), rational(739329893948138714907767047n)))).toBe('670586998116374324878031880');
   });
   it("test_binomial_p_pow:338 (706)", () => {
@@ -11040,136 +11040,136 @@ describe("sympy/ntheory/tests/test_residue.py", () => {
   it("test_binomial_p_pow:338 (707)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(44), rational(2248091)))).toBe('309196');
   });
-  it.fails("test_binomial_p_pow:338 (708)", () => {
+  it("test_binomial_p_pow:338 (708)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(248), rational(36514209582527818811780028806449n)))).toBe('24203862562586641011778209788319');
   });
-  it.fails("test_binomial_p_pow:338 (709)", () => {
+  it("test_binomial_p_pow:338 (709)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(229), rational(6020072706412286871623n)))).toBe('1902916132287499165384');
   });
-  it.fails("test_binomial_p_pow:338 (710)", () => {
+  it("test_binomial_p_pow:338 (710)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(435), rational(385207014600327529n)))).toBe('7754953648278257');
   });
-  it.fails("test_binomial_p_pow:338 (711)", () => {
+  it("test_binomial_p_pow:338 (711)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(505), rational(143055667)))).toBe('120462067');
   });
-  it.fails("test_binomial_p_pow:338 (712)", () => {
+  it("test_binomial_p_pow:338 (712)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(381), rational(42898561064513874721n)))).toBe('39215059730633828413');
   });
-  it.fails("test_binomial_p_pow:338 (713)", () => {
+  it("test_binomial_p_pow:338 (713)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(734), rational(12049466311609833265403n)))).toBe('9336856005669322767072');
   });
-  it.fails("test_binomial_p_pow:338 (714)", () => {
+  it("test_binomial_p_pow:338 (714)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(449), rational(764560386709553996802241n)))).toBe('219745699272053294845493');
   });
-  it.fails("test_binomial_p_pow:338 (715)", () => {
+  it("test_binomial_p_pow:338 (715)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(68), rational(21517662721)))).toBe('11461932620');
   });
-  it.fails("test_binomial_p_pow:338 (716)", () => {
+  it("test_binomial_p_pow:338 (716)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(772), rational(21253933)))).toBe('2501310');
   });
-  it.fails("test_binomial_p_pow:338 (717)", () => {
+  it("test_binomial_p_pow:338 (717)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(976), rational(5273080767529718372423041n)))).toBe('5027917281368152359304444');
   });
-  it.fails("test_binomial_p_pow:338 (718)", () => {
+  it("test_binomial_p_pow:338 (718)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(724), rational(10197605570161)))).toBe('9844086772424');
   });
   it("test_binomial_p_pow:338 (719)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(913), rational(1129)))).toBe('626');
   });
-  it.fails("test_binomial_p_pow:338 (720)", () => {
+  it("test_binomial_p_pow:338 (720)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(21), rational(2709608995921)))).toBe('653884117871');
   });
-  it.fails("test_binomial_p_pow:338 (721)", () => {
+  it("test_binomial_p_pow:338 (721)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(89), rational(13892262011451220148404716063001n)))).toBe('1197856485072777693539892459419');
   });
-  it.fails("test_binomial_p_pow:338 (722)", () => {
+  it("test_binomial_p_pow:338 (722)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(583), rational(10386274220884837912711664017n)))).toBe('4530951731865169046590576382');
   });
   it("test_binomial_p_pow:338 (723)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(215), rational(125)))).toBe('75');
   });
-  it.fails("test_binomial_p_pow:338 (724)", () => {
+  it("test_binomial_p_pow:338 (724)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(543), rational(10387823949447757n)))).toBe('10263945772072106');
   });
-  it.fails("test_binomial_p_pow:338 (725)", () => {
+  it("test_binomial_p_pow:338 (725)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(389), rational(199353293671364194867604656201n)))).toBe('75737366906489292211684532731');
   });
-  it.fails("test_binomial_p_pow:338 (726)", () => {
+  it("test_binomial_p_pow:338 (726)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(67), rational(33769941616283277616201n)))).toBe('20896962212612391835677');
   });
   it("test_binomial_p_pow:338 (727)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(993), rational(1607)))).toBe('574');
   });
-  it.fails("test_binomial_p_pow:338 (728)", () => {
+  it("test_binomial_p_pow:338 (728)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(208), rational(15938518668831491926011365434801n)))).toBe('4393421342978485742856214528849');
   });
-  it.fails("test_binomial_p_pow:338 (729)", () => {
+  it("test_binomial_p_pow:338 (729)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(775), rational(1632591617145743)))).toBe('768411576701145');
   });
   it("test_binomial_p_pow:338 (730)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(85), rational(1874161)))).toBe('365745');
   });
-  it.fails("test_binomial_p_pow:338 (731)", () => {
+  it("test_binomial_p_pow:338 (731)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(628), rational(52599132235830049n)))).toBe('13724738338312788');
   });
-  it.fails("test_binomial_p_pow:338 (732)", () => {
+  it("test_binomial_p_pow:338 (732)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(884), rational(21614142981345513481n)))).toBe('11728469159546462952');
   });
-  it.fails("test_binomial_p_pow:338 (733)", () => {
+  it("test_binomial_p_pow:338 (733)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(157), rational(7568471227507499)))).toBe('5182478732488116');
   });
-  it.fails("test_binomial_p_pow:338 (734)", () => {
+  it("test_binomial_p_pow:338 (734)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(112), rational(6343700277912007)))).toBe('2080881030321541');
   });
-  it.fails("test_binomial_p_pow:338 (735)", () => {
+  it("test_binomial_p_pow:338 (735)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(899), rational(34040517062667048473n)))).toBe('23462678372820261965');
   });
-  it.fails("test_binomial_p_pow:338 (736)", () => {
+  it("test_binomial_p_pow:338 (736)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(393), rational(20698317787538594449n)))).toBe('6086909603151562663');
   });
-  it.fails("test_binomial_p_pow:338 (737)", () => {
+  it("test_binomial_p_pow:338 (737)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(233), rational(31920079960009999n)))).toBe('13195319051924687');
   });
   it("test_binomial_p_pow:338 (738)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(958), rational(199)))).toBe('0');
   });
-  it.fails("test_binomial_p_pow:338 (739)", () => {
+  it("test_binomial_p_pow:338 (739)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(158), rational(617915381969049828620453160049n)))).toBe('552093338485086515200956199848');
   });
   it("test_binomial_p_pow:338 (740)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(577), rational(2493241)))).toBe('487499');
   });
-  it.fails("test_binomial_p_pow:338 (741)", () => {
+  it("test_binomial_p_pow:338 (741)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(978), rational(81355796573196937588585441n)))).toBe('64951632025800835559460921');
   });
-  it.fails("test_binomial_p_pow:338 (742)", () => {
+  it("test_binomial_p_pow:338 (742)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(445), rational(813831713247384370691n)))).toBe('306443385621455337885');
   });
   it("test_binomial_p_pow:338 (743)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(746), rational(1681)))).toBe('274');
   });
-  it.fails("test_binomial_p_pow:338 (744)", () => {
+  it("test_binomial_p_pow:338 (744)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(444), rational(41781923)))).toBe('37173189');
   });
   it("test_binomial_p_pow:338 (745)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(906), rational(2809)))).toBe('2549');
   });
-  it.fails("test_binomial_p_pow:338 (746)", () => {
+  it("test_binomial_p_pow:338 (746)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(722), rational(3637263079921)))).toBe('341857486138');
   });
-  it.fails("test_binomial_p_pow:338 (747)", () => {
+  it("test_binomial_p_pow:338 (747)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(32), rational(346531411903049)))).toBe('343103171313890');
   });
-  it.fails("test_binomial_p_pow:338 (748)", () => {
+  it("test_binomial_p_pow:338 (748)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(393), rational(492309163417681)))).toBe('75449914867492');
   });
-  it.fails("test_binomial_p_pow:338 (749)", () => {
+  it("test_binomial_p_pow:338 (749)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(298), rational(4526860873446049367046032293849n)))).toBe('4358191259283889655594338344215');
   });
-  it.fails("test_binomial_p_pow:338 (750)", () => {
+  it("test_binomial_p_pow:338 (750)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(822), rational(2828391410657939516171081n)))).toBe('614049146989189162890214');
   });
-  it.fails("test_binomial_p_pow:338 (751)", () => {
+  it("test_binomial_p_pow:338 (751)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(554), rational(4195872914689)))).toBe('3082055962031');
   });
   it("test_binomial_p_pow:338 (752)", () => {
@@ -11178,55 +11178,55 @@ describe("sympy/ntheory/tests/test_residue.py", () => {
   it("test_binomial_p_pow:338 (753)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(165), rational(1609)))).toBe('421');
   });
-  it.fails("test_binomial_p_pow:338 (754)", () => {
+  it("test_binomial_p_pow:338 (754)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(652), rational(179407098289692001n)))).toBe('104742072608656870');
   });
   it("test_binomial_p_pow:338 (755)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(140), rational(1104601)))).toBe('146179');
   });
-  it.fails("test_binomial_p_pow:338 (756)", () => {
+  it("test_binomial_p_pow:338 (756)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(628), rational(82082373936341474668253n)))).toBe('56797908956096911457144');
   });
-  it.fails("test_binomial_p_pow:338 (757)", () => {
+  it("test_binomial_p_pow:338 (757)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(978), rational(73439775749)))).toBe('4978045534');
   });
-  it.fails("test_binomial_p_pow:338 (758)", () => {
+  it("test_binomial_p_pow:338 (758)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(584), rational(3954244264165377252251n)))).toBe('1390906232859606347750');
   });
-  it.fails("test_binomial_p_pow:338 (759)", () => {
+  it("test_binomial_p_pow:338 (759)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(76), rational(7916293657)))).toBe('3678678705');
   });
-  it.fails("test_binomial_p_pow:338 (760)", () => {
+  it("test_binomial_p_pow:338 (760)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(496), rational(11694146092834141n)))).toBe('4826108963761702');
   });
-  it.fails("test_binomial_p_pow:338 (761)", () => {
+  it("test_binomial_p_pow:338 (761)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(860), rational(63121332085847281n)))).toBe('28110259109132419');
   });
-  it.fails("test_binomial_p_pow:338 (762)", () => {
+  it("test_binomial_p_pow:338 (762)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(99), rational(12254487410881)))).toBe('6638051730093');
   });
-  it.fails("test_binomial_p_pow:338 (763)", () => {
+  it("test_binomial_p_pow:338 (763)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(181), rational(47460243783940422263n)))).toBe('17120234225739419558');
   });
-  it.fails("test_binomial_p_pow:338 (764)", () => {
+  it("test_binomial_p_pow:338 (764)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(206), rational(8443914724323639289n)))).toBe('1846750413002738467');
   });
-  it.fails("test_binomial_p_pow:338 (765)", () => {
+  it("test_binomial_p_pow:338 (765)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(161), rational(237601071128220409n)))).toBe('71267029973292340');
   });
-  it.fails("test_binomial_p_pow:338 (766)", () => {
+  it("test_binomial_p_pow:338 (766)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(997), rational(11044515642241)))).toBe('166167000');
   });
-  it.fails("test_binomial_p_pow:338 (767)", () => {
+  it("test_binomial_p_pow:338 (767)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(221), rational(11345138370033741001n)))).toBe('9551122517141443350');
   });
-  it.fails("test_binomial_p_pow:338 (768)", () => {
+  it("test_binomial_p_pow:338 (768)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(131), rational(169468277042768580420085781n)))).toBe('1917666282513952875890555');
   });
   it("test_binomial_p_pow:338 (769)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(680), rational(4)))).toBe('1');
   });
-  it.fails("test_binomial_p_pow:338 (770)", () => {
+  it("test_binomial_p_pow:338 (770)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(676), rational(985089730404757)))).toBe('718504885290156');
   });
   it("test_binomial_p_pow:338 (771)", () => {
@@ -11235,31 +11235,31 @@ describe("sympy/ntheory/tests/test_residue.py", () => {
   it("test_binomial_p_pow:338 (772)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(86), rational(2476099)))).toBe('397065');
   });
-  it.fails("test_binomial_p_pow:338 (773)", () => {
+  it("test_binomial_p_pow:338 (773)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(822), rational(21253933)))).toBe('6880126');
   });
-  it.fails("test_binomial_p_pow:338 (774)", () => {
+  it("test_binomial_p_pow:338 (774)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(728), rational(432596913841)))).toBe('172792431261');
   });
-  it.fails("test_binomial_p_pow:338 (775)", () => {
+  it("test_binomial_p_pow:338 (775)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(525), rational(41541123568873025161n)))).toBe('11038118603934654921');
   });
   it("test_binomial_p_pow:338 (776)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(885), rational(2105401)))).toBe('1587755');
   });
-  it.fails("test_binomial_p_pow:338 (777)", () => {
+  it("test_binomial_p_pow:338 (777)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(424), rational(79889182381016207364607291387n)))).toBe('35587754716226462378508778575');
   });
   it("test_binomial_p_pow:338 (778)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(851), rational(1666681)))).toBe('58674');
   });
-  it.fails("test_binomial_p_pow:338 (779)", () => {
+  it("test_binomial_p_pow:338 (779)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(82), rational(11075385365882604649n)))).toBe('9862672644475954845');
   });
-  it.fails("test_binomial_p_pow:338 (780)", () => {
+  it("test_binomial_p_pow:338 (780)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(178), rational(602425897921)))).toBe('254378047612');
   });
-  it.fails("test_binomial_p_pow:338 (781)", () => {
+  it("test_binomial_p_pow:338 (781)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(643), rational(5834780198523343)))).toBe('4138160508375531');
   });
   it("test_binomial_p_pow:338 (782)", () => {
@@ -11268,214 +11268,214 @@ describe("sympy/ntheory/tests/test_residue.py", () => {
   it("test_binomial_p_pow:338 (783)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(653), rational(619369)))).toBe('112541');
   });
-  it.fails("test_binomial_p_pow:338 (784)", () => {
+  it("test_binomial_p_pow:338 (784)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(891), rational(721273330206403129n)))).toBe('658692459240454836');
   });
   it("test_binomial_p_pow:338 (785)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(560), rational(857)))).toBe('0');
   });
-  it.fails("test_binomial_p_pow:338 (786)", () => {
+  it("test_binomial_p_pow:338 (786)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(802), rational(51352313434196967382816079n)))).toBe('11629429786436651843258300');
   });
-  it.fails("test_binomial_p_pow:338 (787)", () => {
+  it("test_binomial_p_pow:338 (787)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(143), rational(57068882708944144620962820001n)))).toBe('34155781389647430693254513410');
   });
-  it.fails("test_binomial_p_pow:338 (788)", () => {
+  it("test_binomial_p_pow:338 (788)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(57), rational(3953976170457721598273n)))).toBe('2305264481085544649365');
   });
-  it.fails("test_binomial_p_pow:338 (789)", () => {
+  it("test_binomial_p_pow:338 (789)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(287), rational(15338510106481)))).toBe('5979327012010');
   });
-  it.fails("test_binomial_p_pow:338 (790)", () => {
+  it("test_binomial_p_pow:338 (790)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(259), rational(612561660047653251978446867n)))).toBe('79291307840064581309156407');
   });
   it("test_binomial_p_pow:338 (791)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(501), rational(2105401)))).toBe('573060');
   });
-  it.fails("test_binomial_p_pow:338 (792)", () => {
+  it("test_binomial_p_pow:338 (792)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(433), rational(1573037747)))).toBe('270638267');
   });
-  it.fails("test_binomial_p_pow:338 (793)", () => {
+  it("test_binomial_p_pow:338 (793)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(533), rational(112550881)))).toBe('84060698');
   });
-  it.fails("test_binomial_p_pow:338 (794)", () => {
+  it("test_binomial_p_pow:338 (794)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(723), rational(21787138293893172244337n)))).toBe('9688826914885252011202');
   });
   it("test_binomial_p_pow:338 (795)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(31), rational(458329)))).toBe('251145');
   });
-  it.fails("test_binomial_p_pow:338 (796)", () => {
+  it("test_binomial_p_pow:338 (796)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(315), rational(12649337)))).toBe('1139137');
   });
-  it.fails("test_binomial_p_pow:338 (797)", () => {
+  it("test_binomial_p_pow:338 (797)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(925), rational(101970394089246452641n)))).toBe('34650756898266706672');
   });
-  it.fails("test_binomial_p_pow:338 (798)", () => {
+  it("test_binomial_p_pow:338 (798)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(15), rational(2537370669321850615643598389n)))).toBe('1030732974767712601851644822');
   });
-  it.fails("test_binomial_p_pow:338 (799)", () => {
+  it("test_binomial_p_pow:338 (799)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(423), rational(27217203547650508966391n)))).toBe('25787648854239144669610');
   });
-  it.fails("test_binomial_p_pow:338 (800)", () => {
+  it("test_binomial_p_pow:338 (800)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(252), rational(11123315195444099n)))).toBe('7144728830879448');
   });
-  it.fails("test_binomial_p_pow:338 (801)", () => {
+  it("test_binomial_p_pow:338 (801)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(274), rational(5598785270206921122559n)))).toBe('4580193885537718953230');
   });
   it("test_binomial_p_pow:338 (802)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(482), rational(1442897)))).toBe('1366819');
   });
-  it.fails("test_binomial_p_pow:338 (803)", () => {
+  it("test_binomial_p_pow:338 (803)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(726), rational(26164453299826084489n)))).toBe('17052672510506773196');
   });
-  it.fails("test_binomial_p_pow:338 (804)", () => {
+  it("test_binomial_p_pow:338 (804)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(207), rational(371694959)))).toBe('25689425');
   });
-  it.fails("test_binomial_p_pow:338 (805)", () => {
+  it("test_binomial_p_pow:338 (805)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(226), rational(746142643)))).toBe('193425913');
   });
-  it.fails("test_binomial_p_pow:338 (806)", () => {
+  it("test_binomial_p_pow:338 (806)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(190), rational(21494852891674007n)))).toBe('9541549501936979');
   });
   it("test_binomial_p_pow:338 (807)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(557), rational(79507)))).toBe('36335');
   });
-  it.fails("test_binomial_p_pow:338 (808)", () => {
+  it("test_binomial_p_pow:338 (808)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(238), rational(2232681443)))).toBe('1143428919');
   });
-  it.fails("test_binomial_p_pow:338 (809)", () => {
+  it("test_binomial_p_pow:338 (809)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(249), rational(6570725617)))).toBe('6242261935');
   });
-  it.fails("test_binomial_p_pow:338 (810)", () => {
+  it("test_binomial_p_pow:338 (810)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(902), rational(7680354317)))).toBe('1376025946');
   });
-  it.fails("test_binomial_p_pow:338 (811)", () => {
+  it("test_binomial_p_pow:338 (811)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(762), rational(45270586045862318646922789n)))).toBe('4148867193409537563880454');
   });
   it("test_binomial_p_pow:338 (812)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(792), rational(887)))).toBe('0');
   });
-  it.fails("test_binomial_p_pow:338 (813)", () => {
+  it("test_binomial_p_pow:338 (813)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(739), rational(4889268346561)))).toBe('3734458178840');
   });
-  it.fails("test_binomial_p_pow:338 (814)", () => {
+  it("test_binomial_p_pow:338 (814)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(63), rational(2181825073)))).toBe('1859644466');
   });
-  it.fails("test_binomial_p_pow:338 (815)", () => {
+  it("test_binomial_p_pow:338 (815)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(390), rational(31502190677251155977933n)))).toBe('27587236214817502202298');
   });
-  it.fails("test_binomial_p_pow:338 (816)", () => {
+  it("test_binomial_p_pow:338 (816)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(217), rational(5685219118077720968385566173n)))).toBe('1448504012875247039556791773');
   });
   it("test_binomial_p_pow:338 (817)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(538), rational(2582449)))).toBe('1106811');
   });
-  it.fails("test_binomial_p_pow:338 (818)", () => {
+  it("test_binomial_p_pow:338 (818)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(129), rational(446885265417950510117n)))).toBe('106697733287340210441');
   });
   it("test_binomial_p_pow:338 (819)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(11), rational(181)))).toBe('125');
   });
-  it.fails("test_binomial_p_pow:338 (820)", () => {
+  it("test_binomial_p_pow:338 (820)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(984), rational(75222252078290067931n)))).toBe('53650810049192115120');
   });
-  it.fails("test_binomial_p_pow:338 (821)", () => {
+  it("test_binomial_p_pow:338 (821)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(461), rational(251421318647928806141n)))).toBe('229973657916015099983');
   });
-  it.fails("test_binomial_p_pow:338 (822)", () => {
+  it("test_binomial_p_pow:338 (822)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(996), rational(1416507936636696284851n)))).toBe('41417124750');
   });
-  it.fails("test_binomial_p_pow:338 (823)", () => {
+  it("test_binomial_p_pow:338 (823)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(264), rational(5177717)))).toBe('2344604');
   });
-  it.fails("test_binomial_p_pow:338 (824)", () => {
+  it("test_binomial_p_pow:338 (824)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(600), rational(227988105361)))).toBe('115704152955');
   });
   it("test_binomial_p_pow:338 (825)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(878), rational(89)))).toBe('0');
   });
-  it.fails("test_binomial_p_pow:338 (826)", () => {
+  it("test_binomial_p_pow:338 (826)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(523), rational(242935032749128801n)))).toBe('213086907387347608');
   });
-  it.fails("test_binomial_p_pow:338 (827)", () => {
+  it("test_binomial_p_pow:338 (827)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(254), rational(3067586677)))).toBe('1914327081');
   });
-  it.fails("test_binomial_p_pow:338 (828)", () => {
+  it("test_binomial_p_pow:338 (828)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(614), rational(12719242459324543n)))).toBe('3027451313209231');
   });
-  it.fails("test_binomial_p_pow:338 (829)", () => {
+  it("test_binomial_p_pow:338 (829)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(13), rational(3156404426880769)))).toBe('1590035338953297');
   });
-  it.fails("test_binomial_p_pow:338 (830)", () => {
+  it("test_binomial_p_pow:338 (830)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(682), rational(1742768756228546929n)))).toBe('426745861127004489');
   });
-  it.fails("test_binomial_p_pow:338 (831)", () => {
+  it("test_binomial_p_pow:338 (831)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(849), rational(326321983564743234426715603n)))).toBe('8671035998903579842452765');
   });
-  it.fails("test_binomial_p_pow:338 (832)", () => {
+  it("test_binomial_p_pow:338 (832)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(657), rational(393832837)))).toBe('103594157');
   });
-  it.fails("test_binomial_p_pow:338 (833)", () => {
+  it("test_binomial_p_pow:338 (833)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(23), rational(5907237891361)))).toBe('2381913977844');
   });
-  it.fails("test_binomial_p_pow:338 (834)", () => {
+  it("test_binomial_p_pow:338 (834)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(623), rational(3796423300804680001n)))).toBe('2775677582805378389');
   });
-  it.fails("test_binomial_p_pow:338 (835)", () => {
+  it("test_binomial_p_pow:338 (835)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(484), rational(457992426543450182594401n)))).toBe('314840799779534563059094');
   });
-  it.fails("test_binomial_p_pow:338 (836)", () => {
+  it("test_binomial_p_pow:338 (836)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(142), rational(8917786870982749)))).toBe('4468147963464153');
   });
-  it.fails("test_binomial_p_pow:338 (837)", () => {
+  it("test_binomial_p_pow:338 (837)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(960), rational(1080579370647584809n)))).toBe('972743181817936225');
   });
-  it.fails("test_binomial_p_pow:338 (838)", () => {
+  it("test_binomial_p_pow:338 (838)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(873), rational(3320129570389862127083n)))).toBe('2295308271809879427186');
   });
-  it.fails("test_binomial_p_pow:338 (839)", () => {
+  it("test_binomial_p_pow:338 (839)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(592), rational(9030630551017455950551646237n)))).toBe('6854460807153538551469289099');
   });
-  it.fails("test_binomial_p_pow:338 (840)", () => {
+  it("test_binomial_p_pow:338 (840)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(305), rational(12732914759041)))).toBe('8814152632149');
   });
-  it.fails("test_binomial_p_pow:338 (841)", () => {
+  it("test_binomial_p_pow:338 (841)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(193), rational(3637263079921)))).toBe('1124708682238');
   });
-  it.fails("test_binomial_p_pow:338 (842)", () => {
+  it("test_binomial_p_pow:338 (842)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(271), rational(4852559557)))).toBe('2234504362');
   });
-  it.fails("test_binomial_p_pow:338 (843)", () => {
+  it("test_binomial_p_pow:338 (843)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(521), rational(35558586247136301325508401n)))).toBe('13027673195869388293589931');
   });
-  it.fails("test_binomial_p_pow:338 (844)", () => {
+  it("test_binomial_p_pow:338 (844)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(529), rational(156328170302914681232595105433n)))).toBe('38800488302049249360193735832');
   });
-  it.fails("test_binomial_p_pow:338 (845)", () => {
+  it("test_binomial_p_pow:338 (845)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(856), rational(13813651863152278201n)))).toBe('12672319820209702154');
   });
-  it.fails("test_binomial_p_pow:338 (846)", () => {
+  it("test_binomial_p_pow:338 (846)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(265), rational(5359059420406999)))).toBe('650815437827419');
   });
   it("test_binomial_p_pow:338 (847)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(467), rational(1733)))).toBe('971');
   });
-  it.fails("test_binomial_p_pow:338 (848)", () => {
+  it("test_binomial_p_pow:338 (848)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(808), rational(46343232758701)))).toBe('14636111807134');
   });
   it("test_binomial_p_pow:338 (849)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(469), rational(151)))).toBe('84');
   });
-  it.fails("test_binomial_p_pow:338 (850)", () => {
+  it("test_binomial_p_pow:338 (850)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(206), rational(812990017201)))).toBe('398864638554');
   });
   it("test_binomial_p_pow:338 (851)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(812), rational(16)))).toBe('0');
   });
-  it.fails("test_binomial_p_pow:338 (852)", () => {
+  it("test_binomial_p_pow:338 (852)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(962), rational(957206097023388110011245001n)))).toBe('783033867670184706658414758');
   });
-  it.fails("test_binomial_p_pow:338 (853)", () => {
+  it("test_binomial_p_pow:338 (853)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(177), rational(2665355388374552289094103022049n)))).toBe('621726779427354350839585483831');
   });
   it("test_binomial_p_pow:338 (854)", () => {
@@ -11484,13 +11484,13 @@ describe("sympy/ntheory/tests/test_residue.py", () => {
   it("test_binomial_p_pow:338 (855)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(690), rational(23)))).toBe('10');
   });
-  it.fails("test_binomial_p_pow:338 (856)", () => {
+  it("test_binomial_p_pow:338 (856)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(622), rational(17061555810443)))).toBe('9240877403415');
   });
-  it.fails("test_binomial_p_pow:338 (857)", () => {
+  it("test_binomial_p_pow:338 (857)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(985), rational(55132821210310712221n)))).toBe('52886064676011039865');
   });
-  it.fails("test_binomial_p_pow:338 (858)", () => {
+  it("test_binomial_p_pow:338 (858)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(842), rational(18008647301423996281n)))).toBe('12796965380828032824');
   });
   it("test_binomial_p_pow:338 (859)", () => {
@@ -11502,106 +11502,106 @@ describe("sympy/ntheory/tests/test_residue.py", () => {
   it("test_binomial_p_pow:338 (861)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(716), rational(68921)))).toBe('54243');
   });
-  it.fails("test_binomial_p_pow:338 (862)", () => {
+  it("test_binomial_p_pow:338 (862)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(14), rational(16554252702583993n)))).toBe('5626323440910500');
   });
-  it.fails("test_binomial_p_pow:338 (863)", () => {
+  it("test_binomial_p_pow:338 (863)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(361), rational(24014121782394769283n)))).toBe('1640421278588083367');
   });
-  it.fails("test_binomial_p_pow:338 (864)", () => {
+  it("test_binomial_p_pow:338 (864)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(201), rational(915498611)))).toBe('503769365');
   });
-  it.fails("test_binomial_p_pow:338 (865)", () => {
+  it("test_binomial_p_pow:338 (865)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(814), rational(2771303608864315695361n)))).toBe('207987604338839205457');
   });
-  it.fails("test_binomial_p_pow:338 (866)", () => {
+  it("test_binomial_p_pow:338 (866)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(673), rational(97253461433805715000527049n)))).toBe('8502907740530688318963378');
   });
-  it.fails("test_binomial_p_pow:338 (867)", () => {
+  it("test_binomial_p_pow:338 (867)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(605), rational(31502190677251155977933n)))).toBe('27607454756226627348375');
   });
   it("test_binomial_p_pow:338 (868)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(600), rational(643)))).toBe('0');
   });
-  it.fails("test_binomial_p_pow:338 (869)", () => {
+  it("test_binomial_p_pow:338 (869)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(55), rational(34044659965080101950597715895649n)))).toBe('32320242330635285612314959676786');
   });
-  it.fails("test_binomial_p_pow:338 (870)", () => {
+  it("test_binomial_p_pow:338 (870)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(32), rational(76811959212763434593149n)))).toBe('76768065980570229735308');
   });
-  it.fails("test_binomial_p_pow:338 (871)", () => {
+  it("test_binomial_p_pow:338 (871)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(87), rational(3992307436662599)))).toBe('3724079956228418');
   });
   it("test_binomial_p_pow:338 (872)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(339), rational(509)))).toBe('340');
   });
-  it.fails("test_binomial_p_pow:338 (873)", () => {
+  it("test_binomial_p_pow:338 (873)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(347), rational(1934854145598529)))).toBe('1025766430024907');
   });
-  it.fails("test_binomial_p_pow:338 (874)", () => {
+  it("test_binomial_p_pow:338 (874)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(672), rational(187140089864757577373281n)))).toBe('70619430955707092375619');
   });
-  it.fails("test_binomial_p_pow:338 (875)", () => {
+  it("test_binomial_p_pow:338 (875)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(1000), rational(89266799598211180905298877216449n)))).toBe('1');
   });
-  it.fails("test_binomial_p_pow:338 (876)", () => {
+  it("test_binomial_p_pow:338 (876)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(934), rational(1066712113176293)))).toBe('896523341680025');
   });
-  it.fails("test_binomial_p_pow:338 (877)", () => {
+  it("test_binomial_p_pow:338 (877)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(917), rational(802359178476091681n)))).toBe('86823412783544714');
   });
   it("test_binomial_p_pow:338 (878)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(823), rational(177241)))).toBe('3368');
   });
-  it.fails("test_binomial_p_pow:338 (879)", () => {
+  it("test_binomial_p_pow:338 (879)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(524), rational(75990522914705918270256751n)))).toBe('40755812420384636083244447');
   });
-  it.fails("test_binomial_p_pow:338 (880)", () => {
+  it("test_binomial_p_pow:338 (880)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(731), rational(12085554015438371186846267489449n)))).toBe('2695420572471374279606990748389');
   });
-  it.fails("test_binomial_p_pow:338 (881)", () => {
+  it("test_binomial_p_pow:338 (881)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(458), rational(2305199161)))).toBe('1045238363');
   });
-  it.fails("test_binomial_p_pow:338 (882)", () => {
+  it("test_binomial_p_pow:338 (882)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(622), rational(2294744759)))).toBe('955540136');
   });
-  it.fails("test_binomial_p_pow:338 (883)", () => {
+  it("test_binomial_p_pow:338 (883)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(702), rational(2136450862855381637743201n)))).toBe('661304395915446820241299');
   });
-  it.fails("test_binomial_p_pow:338 (884)", () => {
+  it("test_binomial_p_pow:338 (884)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(791), rational(19902511)))).toBe('16450513');
   });
-  it.fails("test_binomial_p_pow:338 (885)", () => {
+  it("test_binomial_p_pow:338 (885)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(764), rational(9448110901032607n)))).toBe('2560703127137');
   });
-  it.fails("test_binomial_p_pow:338 (886)", () => {
+  it("test_binomial_p_pow:338 (886)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(702), rational(44543599279432079n)))).toBe('2706442613199788');
   });
   it("test_binomial_p_pow:338 (887)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(268), rational(674041)))).toBe('655158');
   });
-  it.fails("test_binomial_p_pow:338 (888)", () => {
+  it("test_binomial_p_pow:338 (888)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(650), rational(2226288574852635856094096293n)))).toBe('2095073311286825180275277813');
   });
   it("test_binomial_p_pow:338 (889)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(845), rational(3157729)))).toBe('1592334');
   });
-  it.fails("test_binomial_p_pow:338 (890)", () => {
+  it("test_binomial_p_pow:338 (890)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(8), rational(4297625829703557649n)))).toBe('2626951376181642880');
   });
   it("test_binomial_p_pow:338 (891)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(15), rational(124609)))).toBe('74767');
   });
-  it.fails("test_binomial_p_pow:338 (892)", () => {
+  it("test_binomial_p_pow:338 (892)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(417), rational(4686907764285013164373921n)))).toBe('3971604872338942538268366');
   });
-  it.fails("test_binomial_p_pow:338 (893)", () => {
+  it("test_binomial_p_pow:338 (893)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(907), rational(6321363049)))).toBe('3080128211');
   });
   it("test_binomial_p_pow:338 (894)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(647), rational(128881)))).toBe('110931');
   });
-  it.fails("test_binomial_p_pow:338 (895)", () => {
+  it("test_binomial_p_pow:338 (895)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(719), rational(7861742750443423214189056528201n)))).toBe('3451153621644229914933086647616');
   });
   it("test_binomial_p_pow:338 (896)", () => {
@@ -11610,31 +11610,31 @@ describe("sympy/ntheory/tests/test_residue.py", () => {
   it("test_binomial_p_pow:338 (897)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(214), rational(1301)))).toBe('1137');
   });
-  it.fails("test_binomial_p_pow:338 (898)", () => {
+  it("test_binomial_p_pow:338 (898)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(48), rational(1995616979)))).toBe('861551912');
   });
-  it.fails("test_binomial_p_pow:338 (899)", () => {
+  it("test_binomial_p_pow:338 (899)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(573), rational(418528392172703776027n)))).toBe('91983793487734720031');
   });
   it("test_binomial_p_pow:338 (900)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(414), rational(1811)))).toBe('231');
   });
-  it.fails("test_binomial_p_pow:338 (901)", () => {
+  it("test_binomial_p_pow:338 (901)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(760), rational(27811011206621198926664571367n)))).toBe('8131559998023604854946014811');
   });
-  it.fails("test_binomial_p_pow:338 (902)", () => {
+  it("test_binomial_p_pow:338 (902)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(148), rational(6612913133)))).toBe('4669577069');
   });
-  it.fails("test_binomial_p_pow:338 (903)", () => {
+  it("test_binomial_p_pow:338 (903)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(659), rational(4857144371993096171902453849n)))).toBe('2123337635420239656197781567');
   });
   it("test_binomial_p_pow:338 (904)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(978), rational(201601)))).toBe('181735');
   });
-  it.fails("test_binomial_p_pow:338 (905)", () => {
+  it("test_binomial_p_pow:338 (905)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(590), rational(8194067112743843)))).toBe('2091158672825997');
   });
-  it.fails("test_binomial_p_pow:338 (906)", () => {
+  it("test_binomial_p_pow:338 (906)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(274), rational(288679469521)))).toBe('170231593082');
   });
   it("test_binomial_p_pow:338 (907)", () => {
@@ -11643,46 +11643,46 @@ describe("sympy/ntheory/tests/test_residue.py", () => {
   it("test_binomial_p_pow:338 (908)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(536), rational(151)))).toBe('117');
   });
-  it.fails("test_binomial_p_pow:338 (909)", () => {
+  it("test_binomial_p_pow:338 (909)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(654), rational(590589719)))).toBe('396950197');
   });
-  it.fails("test_binomial_p_pow:338 (910)", () => {
+  it("test_binomial_p_pow:338 (910)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(791), rational(120779875685608537745647n)))).toBe('13884443193562698935150');
   });
-  it.fails("test_binomial_p_pow:338 (911)", () => {
+  it("test_binomial_p_pow:338 (911)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(137), rational(451729667968489)))).toBe('438228648458611');
   });
-  it.fails("test_binomial_p_pow:338 (912)", () => {
+  it("test_binomial_p_pow:338 (912)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(6), rational(949862087)))).toBe('497635483');
   });
   it("test_binomial_p_pow:338 (913)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(338), rational(3806401)))).toBe('2013477');
   });
-  it.fails("test_binomial_p_pow:338 (914)", () => {
+  it("test_binomial_p_pow:338 (914)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(88), rational(1767328289281)))).toBe('378377939014');
   });
-  it.fails("test_binomial_p_pow:338 (915)", () => {
+  it("test_binomial_p_pow:338 (915)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(259), rational(9410088020907902329n)))).toBe('446914762724678050');
   });
-  it.fails("test_binomial_p_pow:338 (916)", () => {
+  it("test_binomial_p_pow:338 (916)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(698), rational(38641772567337500466814561n)))).toBe('2575771452938812845436569');
   });
   it("test_binomial_p_pow:338 (917)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(548), rational(3003289)))).toBe('2331004');
   });
-  it.fails("test_binomial_p_pow:338 (918)", () => {
+  it("test_binomial_p_pow:338 (918)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(82), rational(680366944138463534957761n)))).toBe('302927607330860307946434');
   });
-  it.fails("test_binomial_p_pow:338 (919)", () => {
+  it("test_binomial_p_pow:338 (919)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(392), rational(9158722495200560056048037119n)))).toBe('561784817441963411223258935');
   });
-  it.fails("test_binomial_p_pow:338 (920)", () => {
+  it("test_binomial_p_pow:338 (920)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(491), rational(73327734608332732545863n)))).toBe('60880089945816830526641');
   });
-  it.fails("test_binomial_p_pow:338 (921)", () => {
+  it("test_binomial_p_pow:338 (921)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(531), rational(705911761)))).toBe('402007878');
   });
-  it.fails("test_binomial_p_pow:338 (922)", () => {
+  it("test_binomial_p_pow:338 (922)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(147), rational(7947518929036858479794281739n)))).toBe('4078973007560602527285558823');
   });
   it("test_binomial_p_pow:338 (923)", () => {
@@ -11694,25 +11694,25 @@ describe("sympy/ntheory/tests/test_residue.py", () => {
   it("test_binomial_p_pow:338 (925)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(393), rational(3568321)))).toBe('2031031');
   });
-  it.fails("test_binomial_p_pow:338 (926)", () => {
+  it("test_binomial_p_pow:338 (926)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(680), rational(36197319879620191349n)))).toBe('12235820285748211113');
   });
-  it.fails("test_binomial_p_pow:338 (927)", () => {
+  it("test_binomial_p_pow:338 (927)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(274), rational(24052475979828449n)))).toBe('12745435172874861');
   });
-  it.fails("test_binomial_p_pow:338 (928)", () => {
+  it("test_binomial_p_pow:338 (928)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(360), rational(21787138293893172244337n)))).toBe('10279904318279128761868');
   });
-  it.fails("test_binomial_p_pow:338 (929)", () => {
+  it("test_binomial_p_pow:338 (929)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(605), rational(745061803065730690750719610201n)))).toBe('205219566520399266611686784878');
   });
-  it.fails("test_binomial_p_pow:338 (930)", () => {
+  it("test_binomial_p_pow:338 (930)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(477), rational(21614142981345513481n)))).toBe('18116046731656250696');
   });
   it("test_binomial_p_pow:338 (931)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(237), rational(1627)))).toBe('1538');
   });
-  it.fails("test_binomial_p_pow:338 (932)", () => {
+  it("test_binomial_p_pow:338 (932)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(742), rational(3000945058581607201n)))).toBe('1581073598091518854');
   });
   it("test_binomial_p_pow:338 (933)", () => {
@@ -11721,199 +11721,199 @@ describe("sympy/ntheory/tests/test_residue.py", () => {
   it("test_binomial_p_pow:338 (934)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(255), rational(3736489)))).toBe('3624997');
   });
-  it.fails("test_binomial_p_pow:338 (935)", () => {
+  it("test_binomial_p_pow:338 (935)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(486), rational(378890468381881)))).toBe('104767691512116');
   });
-  it.fails("test_binomial_p_pow:338 (936)", () => {
+  it("test_binomial_p_pow:338 (936)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(445), rational(35917196144594019925761811n)))).toBe('3276023777461968824786811');
   });
-  it.fails("test_binomial_p_pow:338 (937)", () => {
+  it("test_binomial_p_pow:338 (937)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(24), rational(117961533520764971867987975299n)))).toBe('2079286773599188322760242500');
   });
-  it.fails("test_binomial_p_pow:338 (938)", () => {
+  it("test_binomial_p_pow:338 (938)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(114), rational(4297625829703557649n)))).toBe('118982620248784563');
   });
-  it.fails("test_binomial_p_pow:338 (939)", () => {
+  it("test_binomial_p_pow:338 (939)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(367), rational(151334226289)))).toBe('127985668340');
   });
-  it.fails("test_binomial_p_pow:338 (940)", () => {
+  it("test_binomial_p_pow:338 (940)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(184), rational(1210814847429199)))).toBe('1059627590544823');
   });
-  it.fails("test_binomial_p_pow:338 (941)", () => {
+  it("test_binomial_p_pow:338 (941)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(497), rational(23617465807865561078891n)))).toBe('8318044009486167472219');
   });
-  it.fails("test_binomial_p_pow:338 (942)", () => {
+  it("test_binomial_p_pow:338 (942)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(1), rational(36442794820015380778081n)))).toBe('1000');
   });
-  it.fails("test_binomial_p_pow:338 (943)", () => {
+  it("test_binomial_p_pow:338 (943)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(760), rational(1160935651)))).toBe('637779725');
   });
-  it.fails("test_binomial_p_pow:338 (944)", () => {
+  it("test_binomial_p_pow:338 (944)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(944), rational(2252292232139041)))).toBe('1140463458795103');
   });
-  it.fails("test_binomial_p_pow:338 (945)", () => {
+  it("test_binomial_p_pow:338 (945)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(538), rational(3142328914862177479n)))).toBe('2336602445801625083');
   });
-  it.fails("test_binomial_p_pow:338 (946)", () => {
+  it("test_binomial_p_pow:338 (946)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(712), rational(213701819195980161082078147249n)))).toBe('2608471068719786258275175498');
   });
   it("test_binomial_p_pow:338 (947)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(495), rational(601)))).toBe('0');
   });
-  it.fails("test_binomial_p_pow:338 (948)", () => {
+  it("test_binomial_p_pow:338 (948)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(724), rational(47438038942261552120809896515201n)))).toBe('199872920905174502664862155141');
   });
-  it.fails("test_binomial_p_pow:338 (949)", () => {
+  it("test_binomial_p_pow:338 (949)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(614), rational(433520115685490720702646601n)))).toBe('142131172429085331968909471');
   });
-  it.fails("test_binomial_p_pow:338 (950)", () => {
+  it("test_binomial_p_pow:338 (950)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(452), rational(617915381969049828620453160049n)))).toBe('65147165525943962348500274159');
   });
-  it.fails("test_binomial_p_pow:338 (951)", () => {
+  it("test_binomial_p_pow:338 (951)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(335), rational(25231134911761774155441593551801n)))).toBe('21289629333986762203169808076362');
   });
-  it.fails("test_binomial_p_pow:338 (952)", () => {
+  it("test_binomial_p_pow:338 (952)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(787), rational(139758904019455948566613n)))).toBe('32063762105671446498838');
   });
-  it.fails("test_binomial_p_pow:338 (953)", () => {
+  it("test_binomial_p_pow:338 (953)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(439), rational(2281432014481)))).toBe('412461913720');
   });
-  it.fails("test_binomial_p_pow:338 (954)", () => {
+  it("test_binomial_p_pow:338 (954)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(377), rational(2416585795189193)))).toBe('46301301571260');
   });
-  it.fails("test_binomial_p_pow:338 (955)", () => {
+  it("test_binomial_p_pow:338 (955)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(246), rational(77114156402999)))).toBe('41152777845383');
   });
-  it.fails("test_binomial_p_pow:338 (956)", () => {
+  it("test_binomial_p_pow:338 (956)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(985), rational(32343449249166434320281803n)))).toBe('25879425537624173765811235');
   });
-  it.fails("test_binomial_p_pow:338 (957)", () => {
+  it("test_binomial_p_pow:338 (957)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(601), rational(3123449282092906019496961n)))).toBe('1902105975666133386937587');
   });
-  it.fails("test_binomial_p_pow:338 (958)", () => {
+  it("test_binomial_p_pow:338 (958)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(243), rational(1357021263671984015854738690801n)))).toBe('1250011517786371800619273111934');
   });
-  it.fails("test_binomial_p_pow:338 (959)", () => {
+  it("test_binomial_p_pow:338 (959)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(648), rational(2963706958323721)))).toBe('987986153160964');
   });
-  it.fails("test_binomial_p_pow:338 (960)", () => {
+  it("test_binomial_p_pow:338 (960)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(249), rational(7220115733093)))).toBe('6421454219007');
   });
-  it.fails("test_binomial_p_pow:338 (961)", () => {
+  it("test_binomial_p_pow:338 (961)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(563), rational(940390706476118700005741n)))).toBe('368732567345161425927818');
   });
-  it.fails("test_binomial_p_pow:338 (962)", () => {
+  it("test_binomial_p_pow:338 (962)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(721), rational(34660765693554192481n)))).toBe('24330447373756401344');
   });
-  it.fails("test_binomial_p_pow:338 (963)", () => {
+  it("test_binomial_p_pow:338 (963)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(491), rational(186169411)))).toBe('17657033');
   });
-  it.fails("test_binomial_p_pow:338 (964)", () => {
+  it("test_binomial_p_pow:338 (964)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(614), rational(2523865899030501209758389996049n)))).toBe('2043814093046551721394672643196');
   });
-  it.fails("test_binomial_p_pow:338 (965)", () => {
+  it("test_binomial_p_pow:338 (965)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(255), rational(489415464119070561799n)))).toBe('143681401489946890816');
   });
-  it.fails("test_binomial_p_pow:338 (966)", () => {
+  it("test_binomial_p_pow:338 (966)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(508), rational(73328612386193)))).toBe('45873764639194');
   });
-  it.fails("test_binomial_p_pow:338 (967)", () => {
+  it("test_binomial_p_pow:338 (967)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(399), rational(148435129092114474857571689n)))).toBe('116150945963536734875843235');
   });
-  it.fails("test_binomial_p_pow:338 (968)", () => {
+  it("test_binomial_p_pow:338 (968)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(206), rational(1839811182146337222731n)))).toBe('968575870795490376742');
   });
   it("test_binomial_p_pow:338 (969)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(322), rational(31)))).toBe('0');
   });
-  it.fails("test_binomial_p_pow:338 (970)", () => {
+  it("test_binomial_p_pow:338 (970)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(196), rational(2398132989034601512560915049n)))).toBe('2285987185348025297363289144');
   });
-  it.fails("test_binomial_p_pow:338 (971)", () => {
+  it("test_binomial_p_pow:338 (971)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(851), rational(535045932926216201589553n)))).toBe('113794034617414026544391');
   });
-  it.fails("test_binomial_p_pow:338 (972)", () => {
+  it("test_binomial_p_pow:338 (972)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(469), rational(194264244901)))).toBe('127871313626');
   });
-  it.fails("test_binomial_p_pow:338 (973)", () => {
+  it("test_binomial_p_pow:338 (973)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(513), rational(290968902123878119627201n)))).toBe('135605450713219562100030');
   });
-  it.fails("test_binomial_p_pow:338 (974)", () => {
+  it("test_binomial_p_pow:338 (974)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(429), rational(683045843705463763163n)))).toBe('456959615791805440892');
   });
   it("test_binomial_p_pow:338 (975)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(55), rational(277)))).toBe('150');
   });
-  it.fails("test_binomial_p_pow:338 (976)", () => {
+  it("test_binomial_p_pow:338 (976)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(342), rational(13225450646101)))).toBe('1554882204900');
   });
-  it.fails("test_binomial_p_pow:338 (977)", () => {
+  it("test_binomial_p_pow:338 (977)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(629), rational(151461487951853580760970881n)))).toBe('1961004618351384422122245');
   });
-  it.fails("test_binomial_p_pow:338 (978)", () => {
+  it("test_binomial_p_pow:338 (978)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(316), rational(66912411284534354746847n)))).toBe('37729398400573747753484');
   });
-  it.fails("test_binomial_p_pow:338 (979)", () => {
+  it("test_binomial_p_pow:338 (979)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(873), rational(14805189781918095169n)))).toBe('9233831534454104882');
   });
   it("test_binomial_p_pow:338 (980)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(225), rational(39601)))).toBe('22288');
   });
-  it.fails("test_binomial_p_pow:338 (981)", () => {
+  it("test_binomial_p_pow:338 (981)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(997), rational(828976267940322173491n)))).toBe('166167000');
   });
-  it.fails("test_binomial_p_pow:338 (982)", () => {
+  it("test_binomial_p_pow:338 (982)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(17), rational(465599116835220540579284451419n)))).toBe('196627555845536261342110518008');
   });
-  it.fails("test_binomial_p_pow:338 (983)", () => {
+  it("test_binomial_p_pow:338 (983)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(338), rational(396601930091015154838201n)))).toBe('144695789309988316649823');
   });
   it("test_binomial_p_pow:338 (984)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(240), rational(31)))).toBe('0');
   });
-  it.fails("test_binomial_p_pow:338 (985)", () => {
+  it("test_binomial_p_pow:338 (985)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(807), rational(602738989907)))).toBe('188030320708');
   });
-  it.fails("test_binomial_p_pow:338 (986)", () => {
+  it("test_binomial_p_pow:338 (986)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(93), rational(126662032902659598203813n)))).toBe('96462106666279634555637');
   });
-  it.fails("test_binomial_p_pow:338 (987)", () => {
+  it("test_binomial_p_pow:338 (987)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(726), rational(10246902931634286779441449n)))).toBe('5913418096325278482545915');
   });
-  it.fails("test_binomial_p_pow:338 (988)", () => {
+  it("test_binomial_p_pow:338 (988)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(964), rational(9314758936081)))).toBe('6460469289612');
   });
-  it.fails("test_binomial_p_pow:338 (989)", () => {
+  it("test_binomial_p_pow:338 (989)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(284), rational(683797841)))).toBe('173339393');
   });
-  it.fails("test_binomial_p_pow:338 (990)", () => {
+  it("test_binomial_p_pow:338 (990)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(930), rational(957206097023388110011245001n)))).toBe('369720038736870293400976609');
   });
-  it.fails("test_binomial_p_pow:338 (991)", () => {
+  it("test_binomial_p_pow:338 (991)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(974), rational(263374721)))).toBe('33526535');
   });
-  it.fails("test_binomial_p_pow:338 (992)", () => {
+  it("test_binomial_p_pow:338 (992)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(133), rational(109914468611443)))).toBe('41897001917205');
   });
-  it.fails("test_binomial_p_pow:338 (993)", () => {
+  it("test_binomial_p_pow:338 (993)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(507), rational(756058031)))).toBe('554275175');
   });
-  it.fails("test_binomial_p_pow:338 (994)", () => {
+  it("test_binomial_p_pow:338 (994)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(752), rational(403490473681)))).toBe('371050079868');
   });
-  it.fails("test_binomial_p_pow:338 (995)", () => {
+  it("test_binomial_p_pow:338 (995)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(80), rational(630634881591804949n)))).toBe('443540442837827082');
   });
-  it.fails("test_binomial_p_pow:338 (996)", () => {
+  it("test_binomial_p_pow:338 (996)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(997), rational(58120048561)))).toBe('166167000');
   });
   it("test_binomial_p_pow:338 (997)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(891), rational(1997)))).toBe('1021');
   });
-  it.fails("test_binomial_p_pow:338 (998)", () => {
+  it("test_binomial_p_pow:338 (998)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(359), rational(102143502423134353014546241n)))).toBe('16306818856979184741549174');
   });
-  it.fails("test_binomial_p_pow:338 (999)", () => {
+  it("test_binomial_p_pow:338 (999)", () => {
     expect(sympyStr(binomialMod(rational(1000), rational(694), rational(3004150512793)))).toBe('2800127511831');
   });
   it("test_deprecated_ntheory_symbolic_functions:345", () => {

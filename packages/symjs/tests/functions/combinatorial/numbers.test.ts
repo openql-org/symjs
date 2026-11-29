@@ -428,9 +428,8 @@ describe('combinatorial: cases outside the table', () => {
     // a prime modulus above the table size and a square of a prime above 2000
     expect(binomialMod(10_000_003n, 12345n, 4_000_037n)).toBe(14185n);
     expect(binomialMod(30n, 12n, 3001n ** 2n)).toBe(5439216n);
-    // SymPy: 4935779; prime powers p**e (e >= 3) above the table size are not supported
-    expect(() => binomialMod(100n, 30n, 211n ** 3n)).toThrow(RangeError);
-    expect(() => binomialMod(100n, 30n, 20_000_003n)).toThrow(RangeError);
+    expect(binomialMod(100n, 30n, 211n ** 3n)).toBe(4935779n);
+    expect(binomialMod(100n, 30n, 20_000_003n)).toBe(19868894n);
   });
   it('Carmichael numbers', () => {
     expect(findCarmichaelNumbersInRange(561, 3000)).toEqual([561n, 1105n, 1729n, 2465n, 2821n]);
