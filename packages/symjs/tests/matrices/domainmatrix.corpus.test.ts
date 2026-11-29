@@ -577,10 +577,10 @@ describe("sympy/polys/matrices/tests/test_domainmatrix.py", () => {
   it("test_DomainMatrix_init:45", () => {
     expect(sympyStr(ZZ)).toBe('ZZ');
   });
-  it.fails("test_DomainMatrix_init:47", () => {
+  it("test_DomainMatrix_init:47", () => {
     expect(() => new DomainMatrix(new DDM([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(4))]], [2, 2], ZZ), [2, 2], ZZ)).toThrow(TypeError);
   });
-  it.fails("test_DomainMatrix_init:48", () => {
+  it("test_DomainMatrix_init:48", () => {
     expect(() => new DomainMatrix(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(4))]], [2, 2], ZZ), [2, 2], ZZ)).toThrow(TypeError);
   });
   it("test_DomainMatrix_init:49", () => {

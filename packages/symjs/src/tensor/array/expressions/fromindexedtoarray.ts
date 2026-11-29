@@ -11,6 +11,7 @@ import { rebuild } from '../../../core/traverse';
 import { add } from '../../../core/ops';
 import { at, first } from '../../../core/guard';
 import { NotImplementedError } from '../../../core/errors';
+import { FiniteSet } from '../../../sets/sets';
 import { MatrixElementNode } from '../../../matrices/expressions/matexpr';
 import { ArrayElement, ArrayElementwiseApplyFunc, ArrayAdd, ArrayContraction, ArrayDiagonal, ArrayTensorProduct, OneArray, PermuteDims, getShape, remainingAxes } from './arrayexpressions';
 
@@ -31,7 +32,8 @@ function repeatedIndices(result: IndexedResult): IndexedResult {
   if (!repeated.length) return result;
   return { expression: new ArrayDiagonal(result.expression, ...repeated), indices: [...remainingAxes(result.indices.length, repeated).map((i) => at(result.indices, i)), ...repeated.map((g) => at(result.indices, first(g)))] };
 }
-function align(result: IndexedResult, requested: readonly Expr[]): IndexedResult {
+function align(result: IndexedResult, requestedIn: readonly Expr[]): IndexedResult {
+  const requested = requestedIn.map((i) => result.indices.find((j) => sameIndex(j, i)) ?? i);
   const order = [...requested.filter((i) => result.indices.some((j) => i.key === j.key)), ...result.indices.filter((i) => !requested.some((j) => i.key === j.key))];
   const permutation = order.map((i) => result.indices.findIndex((j) => i.key === j.key));
   return { expression: permutation.every((v, i) => v === i) ? result.expression : new PermuteDims(result.expression, permutation).doit(), indices: order };
@@ -40,7 +42,11 @@ const hasIndexed = (expr: Expr): boolean => expr instanceof Indexed || expr inst
 const hasShiftedIndices = (expr: Expr): boolean => expr instanceof Indexed || expr instanceof ArrayElement || expr instanceof MatrixElementNode
   ? expr.indices.some((i) => !(i instanceof Sym || i instanceof Rational && i.isInteger))
   : expr.args.some(hasShiftedIndices);
+const isKroneckerDelta = (expr: Expr): expr is Fn => expr instanceof Fn && expr.name === 'KroneckerDelta';
+/** The index or the set of indices that Kronecker deltas identify it with (SymPy kronecker_delta_repl). */
+const sameIndex = (a: Expr, b: Expr): boolean => a.key === b.key || (a instanceof FiniteSet && a.args.some((x) => x.key === b.key));
 function parseIndexed(expr: Expr, ranges: readonly IndexRange[] = []): IndexedResult {
+  if (isKroneckerDelta(expr)) return { expression: expr, indices: expr.args };
   if (!hasIndexed(expr)) {
     const dependent = ranges.filter(([v]) => expr.has(v));
     return dependent.length ? { expression: new ArrayComprehensionNode(expr, ...dependent).doit(), indices: dependent.map(([v]) => v) } : { expression: expr, indices: [] };
@@ -60,7 +66,20 @@ function parseIndexed(expr: Expr, ranges: readonly IndexRange[] = []): IndexedRe
   }
   if (expr instanceof Mul) {
     const parts = expr.args.map((a) => parseIndexed(a, ranges));
-    return { expression: new ArrayTensorProduct(...parts.map((r) => r.expression)).doit(), indices: parts.flatMap((r) => [...r.indices]) };
+    // Kronecker deltas identify their indices: the factors are diagonalized over the merged index sets
+    const merged = new Map<string, Expr[]>();
+    for (const { expression } of parts) {
+      if (!isKroneckerDelta(expression)) continue;
+      const group = new Map(expression.args.flatMap((i) => (merged.get(i.key) ?? [i]).map((x) => [x.key, x] as const)));
+      const members = [...group.values()];
+      for (const x of members) merged.set(x.key, members);
+    }
+    const token = (i: Expr): Expr => { const g = merged.get(i.key); return g ? new FiniteSet(g) : i; };
+    const kept = parts.filter((r) => !isKroneckerDelta(r.expression));
+    const product = { expression: new ArrayTensorProduct(...kept.map((r) => r.expression)).doit(), indices: kept.flatMap((r) => r.indices.map(token)) };
+    if (!merged.size) return product;
+    const diagonal = repeatedIndices(product);
+    return { expression: diagonal.expression instanceof ArrayDiagonal ? diagonal.expression.doit() : diagonal.expression, indices: diagonal.indices };
   }
   if (expr instanceof Add) {
     const parts = expr.args.map((a) => repeatedIndices(parseIndexed(a, ranges)));
@@ -86,7 +105,7 @@ function parseIndexed(expr: Expr, ranges: readonly IndexRange[] = []): IndexedRe
     for (const limit of expr.limits) local.set(first(limit).key, limit);
     let result = repeatedIndices(parseIndexed(expr.function, [...local.values()]));
     for (const [variable, lower, upper] of expr.limits) {
-      const axis = result.indices.findIndex((i) => i.key === variable.key);
+      const axis = result.indices.findIndex((i) => sameIndex(i, variable));
       if (axis < 0) throw new RangeError('summation index is not present in the array entries');
       if (lower.key !== '0' || add(upper, 1).key !== at(getShape(result.expression), axis).key) throw new RangeError('array conversion requires summation over a complete axis');
       result = { expression: new ArrayContraction(result.expression, [axis]).doit(), indices: result.indices.filter((_, k) => k !== axis) };

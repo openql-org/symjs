@@ -21,7 +21,7 @@ describe("doctests of sympy.plotting.plot", () => {
 });
 
 describe("sympy/plotting/tests/test_plot.py", () => {
-  it.fails("test_plot_and_save_1:120", () => {
+  it("test_plot_and_save_1:120", () => {
     const [x, y] = symbols('x y');
     expect(() => plot(x, y)).toThrow(RangeError);
   });

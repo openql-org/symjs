@@ -7,7 +7,7 @@ import { at } from '../../core/guard';
 import { add, mul } from '../../core/ops';
 import type { Expr, ExprLike } from '../../core/nodes';
 import { str } from '../../printing/str';
-import { type Module, type ModuleElement, SubModule, QuotientModule, type ModuleInput } from './modules';
+import { Module, type ModuleElement, SubModule, QuotientModule, type ModuleInput } from './modules';
 
 /**
  * A linear map given by the images of the ambient coordinate vectors.
@@ -46,6 +46,7 @@ export class ModuleHomomorphism {
    * @param domain - Module on which the map acts.
    * @param codomain - Target of the homomorphism.
    * @param matrix - Matrix giving the images of the ambient coordinate vectors.
+   * @throws TypeError when the source or the target is not a module.
    * @throws RangeError when the modules have different coefficient rings or the coordinate images do
    *   not define a map into the codomain that respects the domain relations.
    */
@@ -62,6 +63,8 @@ export class ModuleHomomorphism {
      * @see SymPy `sympy.polys.agca.homomorphisms.ModuleHomomorphism.codomain`
      */
     readonly codomain: Module, matrix: readonly ModuleInput[]) {
+    if (!(domain instanceof Module)) throw new TypeError(`Source must be a module, got ${String(domain)}`);
+    if (!(codomain instanceof Module)) throw new TypeError(`Target must be a module, got ${String(codomain)}`);
     if (!domain.ring.equals(codomain.ring)) throw new RangeError('homomorphism modules must have the same ring');
     if (matrix.length !== domain.rank) throw new RangeError('one image is required per ambient domain coordinate');
     this.matrix = Object.freeze(matrix.map((v) => codomain.ambient.convert(v)));

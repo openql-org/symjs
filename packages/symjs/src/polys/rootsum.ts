@@ -20,7 +20,8 @@ import { cancel, fraction, together } from '../simplify/rational';
 import { expandMul } from '../simplify/expand';
 import { roots } from './poly';
 import { Poly, PolificationFailed, factor, factorListExpr, preprocessRoots } from './sympoly';
-import { NotImplementedError, NotInvertible } from '../core/errors';
+import { DomainError, NotImplementedError, NotInvertible, PolynomialError } from '../core/errors';
+import { nroots } from './nroots';
 import { NoMatch, isNoMatch, type NoMatchResult } from '../core/truth';
 
 /**
@@ -127,6 +128,24 @@ export class RootSumNode extends ExtensionExpr {
    * @returns The root-sum derivative.
    * @see SymPy `sympy.polys.rootoftools.RootSum._eval_derivative`
    */
+  /**
+   * Evaluates the function at the numerical roots of the polynomial and adds the values.
+   *
+   * @param evalfArg - Numerically evaluates a subexpression.
+   * @param dps - The precision in decimal digits.
+   * @returns The numerical sum, or `undefined` when the roots cannot be computed numerically.
+   * @see SymPy `sympy.polys.rootoftools.RootSum._eval_evalf`
+   */
+  override evalfSelf(evalfArg: (e: Expr) => Expr, dps: number): Expr | undefined {
+    let rs: Expr[];
+    try {
+      rs = nroots(Poly.from(this.poly, [cast(this.variable, Sym, 'RootSum variable')]), dps);
+    } catch (error) {
+      if (error instanceof DomainError || error instanceof PolynomialError) return undefined;
+      throw error;
+    }
+    return evalfArg(add(...rs.map((r) => this.fun.call(r))));
+  }
   override diffSelf(x: Expr, d: (e: Expr, x: Expr) => Expr): Expr | undefined {
     if (this.poly.has(x) && this.variable.key !== x.key) return undefined;
     const fun = this.fun;

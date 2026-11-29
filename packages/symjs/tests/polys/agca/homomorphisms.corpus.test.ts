@@ -313,7 +313,7 @@ describe("sympy/polys/agca/tests/test_homomorphisms.py", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => homomorphism({ container: { convert: (_p0) => undefined }, submodule: () => undefined }, asInstance(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), FreeModule), [[1, 0], [0, 1], [-1, -1]])).toThrow(TypeError);
   });
-  it.fails("test_creation:91", () => {
+  it("test_creation:91", () => {
     const x = new Sym('x');
     // @ts-expect-error -- the public types reject the call as well
     expect(() => homomorphism(asInstance(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3), FreeModule), { container: { convert: (_p0) => undefined }, submodule: () => undefined }, [[1, 0], [0, 1], [-1, -1]])).toThrow(TypeError);

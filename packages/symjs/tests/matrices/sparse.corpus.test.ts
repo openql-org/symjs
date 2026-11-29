@@ -173,7 +173,7 @@ describe("sympy/matrices/tests/test_sparse.py", () => {
   it("test_sparse_matrix:96", () => {
     expect(sympyStr(new MutableSparseMatrix(3, 2, [[rational(7), rational(2)], [rational(6), rational(6)], [rational(18), rational(0)]]).get(2, 1))).toBe('0');
   });
-  it.fails("test_sparse_matrix:113", () => {
+  it("test_sparse_matrix:113", () => {
     const x = new Sym('x');
     const v1 = new MutableSparseMatrix(2, 2, [[rational(1), rational(2)], [rational(3), rational(0)]]).mul(x);
     expect(v1 instanceof MutableSparseMatrix).toBe(true);
@@ -194,7 +194,7 @@ describe("sympy/matrices/tests/test_sparse.py", () => {
     const x = new Sym('x');
     expect(sympyStr(new MutableSparseMatrix(2, 2, [[x, new Mul([rational(2), x])], [new Mul([rational(3), x]), rational(0)]]).get(1, 1))).toBe('0');
   });
-  it.fails("test_sparse_matrix:120", () => {
+  it("test_sparse_matrix:120", () => {
     const v1 = new MutableSparseMatrix(2, 2, [[rational(1), rational(2)], [rational(3), rational(0)]]).mul(rational(5));
     expect(v1 instanceof MutableSparseMatrix).toBe(true);
   });

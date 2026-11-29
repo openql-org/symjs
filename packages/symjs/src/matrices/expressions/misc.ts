@@ -362,6 +362,8 @@ export class MatrixSetNode extends SetExpr {
       if ([...x.shape, r, c].some((d) => !isInt(d))) return 'unknown';
       return false;
     }
+    // SymPy iterates the entries by a single index, which a symbolic column count does not allow: no entries
+    if (!isInt(x.cols)) return true;
     let result: Truth = true;
     for (const e of x.asExplicit().data) {
       const t = containsQ(this.set, e);

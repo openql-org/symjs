@@ -225,7 +225,7 @@ describe("sympy/matrices/expressions/tests/test_sets.py", () => {
   it("test_MatrixSet:26", () => {
     expect(() => MatrixSet(rational(2), rational(2), Reals).contains(rational(1))).toThrow(TypeError);
   });
-  it.fails("test_MatrixSet:28", () => {
+  it("test_MatrixSet:28", () => {
     const n = new Sym('n', { integer: true });
     const m = new Sym('m', { integer: true });
     expect(sympyStr(MatrixSet(n, m, Reals).contains(new MatrixSymbol('A', n, m)))).toBe('True');

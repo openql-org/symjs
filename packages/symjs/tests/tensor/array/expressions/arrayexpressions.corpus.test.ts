@@ -156,11 +156,11 @@ describe("sympy/tensor/array/expressions/tests/test_array_expressions.py", () =>
     const k = new Sym('k');
     expect(sympyStr(new ArrayContraction(new ArrayTensorProduct(new ArraySymbol('A', [k, k]), new ArraySymbol('B', [k, k])), [1, 0]).doit())).toBe('ArrayContraction(ArrayTensorProduct(A, B), (0, 1))');
   });
-  it.fails("test_arrayexpr_contraction_construction:137", () => {
+  it("test_arrayexpr_contraction_construction:137", () => {
     const k = new Sym('k');
     expect(sympyStr(new ArrayContraction(new ArraySymbol('a', [k, rational(1)]), [1]).doit())).toBe('a');
   });
-  it.fails("test_arrayexpr_contraction_construction:138", () => {
+  it("test_arrayexpr_contraction_construction:138", () => {
     const k = new Sym('k');
     expect(sympyStr(new ArrayContraction(new ArrayTensorProduct(new ArraySymbol('a', [k, rational(1)]), new ArraySymbol('b', [k, rational(1)])), [0, 2], [1], [3]).doit())).toBe('ArrayContraction(ArrayTensorProduct(a, b), (0, 2))');
   });

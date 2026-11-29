@@ -68,9 +68,12 @@ export class DomainMatrix {
    * @param shape - Row and column counts.
    * @param domain - Coefficient domain for the values.
    * @param opts - Use `fmt` to choose dense or sparse storage.
+   * @throws TypeError when a dense or sparse representation comes with a shape.
    */
   constructor(rows: DomainMatrixRows | DDM | SDM, shape?: Shape, domain?: Domain, opts: { fmt?: 'dense' | 'sparse' } = {}) {
     if (rows instanceof DDM || rows instanceof SDM) {
+      // SymPy DomainMatrix(rep, shape, domain) rejects a representation: from_rep builds from it
+      if (shape !== undefined) throw new TypeError('Use fromRep to initialise from SDM/DDM');
       this.rep = rows;
       return;
     }

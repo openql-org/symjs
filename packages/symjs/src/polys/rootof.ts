@@ -57,6 +57,17 @@ class CRootOfNode extends ExtensionExpr {
   override diffSelf(): Expr {
     return S.Zero;
   }
+  /**
+   * The conjugate root: a real root itself, a nonreal root the other member of its conjugate pair.
+   *
+   * @returns The conjugate root.
+   * @see SymPy `sympy.polys.rootoftools.ComplexRootOf._eval_conjugate`
+   */
+  override conjugateSelf(): Expr {
+    if (this.isRealRoot) return this;
+    // the member with the negative imaginary part comes first in each pair
+    return new CRootOfNode(this.poly, this.index + (this.getInterval().by.p <= 0n ? 1 : -1));
+  }
   static realRoots(p: Poly): Expr[] {
     return p.realRoots({ radicals: false });
   }

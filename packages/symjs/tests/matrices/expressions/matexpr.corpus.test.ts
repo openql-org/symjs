@@ -781,7 +781,7 @@ describe("sympy/matrices/expressions/tests/test_matexpr.py", () => {
   it("test_matrix_symbol_creation:38", () => {
     expect(() => MatrixSymbol('A', new Float(2), rational(2))).toThrow(RangeError);
   });
-  it.fails("test_matrix_symbol_creation:39", () => {
+  it("test_matrix_symbol_creation:39", () => {
     expect(() => MatrixSymbol('A', new Mul([Float.fromPrec({ man: 1n, exp: 1n }, 53), I]), rational(2))).toThrow(RangeError);
   });
   it("test_matrix_symbol_creation:40", () => {
@@ -790,7 +790,7 @@ describe("sympy/matrices/expressions/tests/test_matexpr.py", () => {
   it("test_matrix_symbol_creation:41", () => {
     expect(() => MatrixSymbol('A', rational(2), new Float(2))).toThrow(RangeError);
   });
-  it.fails("test_matrix_symbol_creation:42", () => {
+  it("test_matrix_symbol_creation:42", () => {
     expect(() => MatrixSymbol('A', rational(2), new Mul([Float.fromPrec({ man: 1n, exp: 1n }, 53), I]))).toThrow(RangeError);
   });
   it("test_matrix_symbol_creation:47", () => {
@@ -1519,11 +1519,11 @@ describe("sympy/matrices/expressions/tests/test_matexpr.py", () => {
   it("test_exp:530", () => {
     expect(sympyStr(new Mul([new Pow(E, new MatrixSymbol('A', rational(2), rational(2))), new Pow(E, new MatrixSymbol('B', rational(2), rational(2)))]).sub(new Mul([new Pow(E, new MatrixSymbol('B', rational(2), rational(2))), new Pow(E, new MatrixSymbol('A', rational(2), rational(2)))])))).not.toBe('0');
   });
-  it.fails("test_exp:531", () => {
+  it("test_exp:531", () => {
     const v1 = new Pow(E, new MatrixSymbol('A', rational(2), rational(2))).mul(new Pow(E, new MatrixSymbol('B', rational(2), rational(2))));
     expect(isInstance(v1, 'exp')).toBe(false);
   });
-  it.fails("test_exp:532", () => {
+  it("test_exp:532", () => {
     const v1 = new Pow(E, new MatrixSymbol('B', rational(2), rational(2))).mul(new Pow(E, new MatrixSymbol('A', rational(2), rational(2))));
     expect(isInstance(v1, 'exp')).toBe(false);
   });
@@ -1565,7 +1565,7 @@ describe("sympy/matrices/expressions/tests/test_matexpr.py", () => {
   it("test_MatrixSet:568", () => {
     expect(() => MatrixSet(rational(2), rational(2), Reals).contains(rational(1))).toThrow(TypeError);
   });
-  it.fails("test_MatrixSet:570", () => {
+  it("test_MatrixSet:570", () => {
     const n = new Sym('n', { integer: true });
     const m = new Sym('m', { integer: true });
     expect(sympyStr(MatrixSet(n, m, Reals).contains(new MatrixSymbol('A', n, m)))).toBe('True');
@@ -2382,7 +2382,7 @@ describe("sympy/matrices/expressions/tests/test_special.py", () => {
   it("test_zero_matrix_creation:22", () => {
     expect(() => ZeroMatrix(new Float(2), rational(2))).toThrow(RangeError);
   });
-  it.fails("test_zero_matrix_creation:23", () => {
+  it("test_zero_matrix_creation:23", () => {
     expect(() => ZeroMatrix(new Mul([Float.fromPrec({ man: 1n, exp: 1n }, 53), I]), rational(2))).toThrow(RangeError);
   });
   it("test_zero_matrix_creation:24", () => {
@@ -2391,7 +2391,7 @@ describe("sympy/matrices/expressions/tests/test_special.py", () => {
   it("test_zero_matrix_creation:25", () => {
     expect(() => ZeroMatrix(rational(2), new Float(2))).toThrow(RangeError);
   });
-  it.fails("test_zero_matrix_creation:26", () => {
+  it("test_zero_matrix_creation:26", () => {
     expect(() => ZeroMatrix(rational(2), new Mul([Float.fromPrec({ man: 1n, exp: 1n }, 53), I]))).toThrow(RangeError);
   });
   it("test_zero_matrix_creation:29", () => {
@@ -2444,7 +2444,7 @@ describe("sympy/matrices/expressions/tests/test_special.py", () => {
   it("test_identity_matrix_creation:61", () => {
     expect(() => Identity(new Float(2))).toThrow(RangeError);
   });
-  it.fails("test_identity_matrix_creation:62", () => {
+  it("test_identity_matrix_creation:62", () => {
     expect(() => Identity(new Mul([Float.fromPrec({ man: 1n, exp: 1n }, 53), I]))).toThrow(RangeError);
   });
   it("test_identity_matrix_creation:67", () => {
@@ -2499,7 +2499,7 @@ describe("sympy/matrices/expressions/tests/test_special.py", () => {
   it("test_one_matrix_creation:99", () => {
     expect(() => OneMatrix(new Float(2), rational(2))).toThrow(RangeError);
   });
-  it.fails("test_one_matrix_creation:100", () => {
+  it("test_one_matrix_creation:100", () => {
     expect(() => OneMatrix(new Mul([Float.fromPrec({ man: 1n, exp: 1n }, 53), I]), rational(2))).toThrow(RangeError);
   });
   it("test_one_matrix_creation:101", () => {
@@ -2508,7 +2508,7 @@ describe("sympy/matrices/expressions/tests/test_special.py", () => {
   it("test_one_matrix_creation:102", () => {
     expect(() => OneMatrix(rational(2), new Float(2))).toThrow(RangeError);
   });
-  it.fails("test_one_matrix_creation:103", () => {
+  it("test_one_matrix_creation:103", () => {
     expect(() => OneMatrix(rational(2), new Mul([Float.fromPrec({ man: 1n, exp: 1n }, 53), I]))).toThrow(RangeError);
   });
   it("test_one_matrix_creation:108", () => {
@@ -2590,7 +2590,7 @@ describe("sympy/matrices/expressions/tests/test_special.py", () => {
     const m = new Sym('m', { integer: true });
     expect(sympyMatches(OneMatrix(n, m).shape, '(n, m)')).toBe(true);
   });
-  it.fails("test_OneMatrix:149", () => {
+  it("test_OneMatrix:149", () => {
     const n = new Sym('n', { integer: true });
     const m = new Sym('m', { integer: true });
     const v1 = new MatrixSymbol('A', n, m).add(OneMatrix(n, m));
@@ -3099,10 +3099,10 @@ describe("sympy/matrices/tests/test_immutable.py", () => {
   it("test_Equality:120", () => {
     expect(sympyStr(Relational(ImmutableDenseMatrix(Matrix.of([[rational(1), rational(2), rational(3)], [rational(4), rational(5), rational(6)], [rational(7), rational(8), rational(9)]])), ImmutableDenseMatrix(Matrix.of([[rational(2), rational(2), rational(3)], [rational(4), rational(5), rational(6)], [rational(7), rational(8), rational(9)]])), '!=', { evaluate: true }))).toBe('True');
   });
-  it.fails("test_Equality:121", () => {
+  it("test_Equality:121", () => {
     expect(sympyStr(Relational(ImmutableDenseMatrix(Matrix.of([[rational(1), rational(2), rational(3)], [rational(4), rational(5), rational(6)], [rational(7), rational(8), rational(9)]])), rational(2), '==', { evaluate: true }))).toBe('False');
   });
-  it.fails("test_Equality:122", () => {
+  it("test_Equality:122", () => {
     expect(sympyStr(Relational(ImmutableDenseMatrix(Matrix.of([[rational(1), rational(2), rational(3)], [rational(4), rational(5), rational(6)], [rational(7), rational(8), rational(9)]])), rational(2), '!=', { evaluate: true }))).toBe('True');
   });
   it("test_Equality:124", () => {

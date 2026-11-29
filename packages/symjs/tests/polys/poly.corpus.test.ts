@@ -172,7 +172,7 @@ describe("sympy/polys/tests/test_polyroots.py", () => {
     const v1 = Poly.from(new Add([rational(2), new Pow(x, rational(6)), new Mul([rational(3), new Pow(x, rational(3))])]), [x], { domain: 'ZZ', pure: false }).allRoots();
     expect(sympyStr(allRootsInvariant([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5)]))).toBe('True');
   });
-  it.fails("test_issue_8289:129", () => {
+  it("test_issue_8289:129", () => {
     const x = new Sym('x');
     const v1 = Poly.from(new Add([rational(1), new Pow(x, rational(6)), new Mul([rational(-1), x])]), [x], { domain: 'ZZ', pure: false }).allRoots();
     expect(sympyStr(allRootsInvariant([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5)]))).toBe('True');

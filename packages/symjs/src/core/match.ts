@@ -377,9 +377,9 @@ const REL_TYPES: Readonly<Record<string, RelOp>> = {
 export function isInstance(e: Expr, type: string): boolean {
   switch (type) {
     case 'Add':
-      return e instanceof Add;
+      return isAddLike(e);
     case 'Mul':
-      return e instanceof Mul;
+      return isMulLike(e);
     case 'Pow':
       return e instanceof Pow && !isExpPow(e);
     case 'Symbol':

@@ -54,7 +54,7 @@ describe("sympy/matrices/expressions/tests/test_fourier.py", () => {
   it("test_dft_creation:18", () => {
     expect(() => DFT(new Float(2))).toThrow(RangeError);
   });
-  it.fails("test_dft_creation:19", () => {
+  it("test_dft_creation:19", () => {
     expect(() => DFT(new Add([Float.fromPrec({ man: 1n, exp: 1n }, 53), new Mul([Float.fromPrec({ man: 1n, exp: 0n }, 53), I])]))).toThrow(RangeError);
   });
   it("test_dft_creation:24", () => {
@@ -102,7 +102,7 @@ describe("sympy/matrices/expressions/tests/test_funcmatrix.py", () => {
     const [i, j] = symbols('i j');
     expect(() => FunctionMatrix(new Float(2), rational(0), Lambda([i, j], rational(0)))).toThrow(RangeError);
   });
-  it.fails("test_funcmatrix_creation:16", () => {
+  it("test_funcmatrix_creation:16", () => {
     const [i, j] = symbols('i j');
     expect(() => FunctionMatrix(new Mul([Float.fromPrec({ man: 1n, exp: 1n }, 53), I]), rational(0), Lambda([i, j], rational(0)))).toThrow(RangeError);
   });
@@ -114,7 +114,7 @@ describe("sympy/matrices/expressions/tests/test_funcmatrix.py", () => {
     const [i, j] = symbols('i j');
     expect(() => FunctionMatrix(rational(0), new Float(2), Lambda([i, j], rational(0)))).toThrow(RangeError);
   });
-  it.fails("test_funcmatrix_creation:19", () => {
+  it("test_funcmatrix_creation:19", () => {
     const [i, j] = symbols('i j');
     expect(() => FunctionMatrix(rational(0), new Mul([Float.fromPrec({ man: 1n, exp: 1n }, 53), I]), Lambda([i, j], rational(0)))).toThrow(RangeError);
   });

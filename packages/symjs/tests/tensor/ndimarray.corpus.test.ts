@@ -623,7 +623,7 @@ describe("sympy/tensor/array/tests/test_mutable_ndim_array.py", () => {
   it("test_ndim_array_converting:225", () => {
     expect(sympyStr(MutableSparseNDimArray([rational(1), rational(2), rational(3), rational(4)], [2, 2]).tolist())).toBe('[[1, 2], [3, 4]]');
   });
-  it.fails("test_ndim_array_converting:228", () => {
+  it("test_ndim_array_converting:228", () => {
     const v1 = MutableSparseNDimArray([rational(1), rational(2), rational(3), rational(4)], [2, 2]).tomatrix();
     expect(v1 instanceof MutableSparseMatrix).toBe(true);
   });

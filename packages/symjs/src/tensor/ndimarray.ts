@@ -40,6 +40,7 @@ import { isNoMatch } from '../core/truth';
 import { diff as diffExpr } from '../calculus/diff';
 import { conjugate as conjugateExpr } from '../functions/elementary/elementary';
 import { Matrix } from '../matrices/matrix';
+import { MutableSparseMatrix } from '../matrices/sparse';
 import { ImmutableMatrixNode } from '../matrices/expressions/matexpr';
 import { MatrixKind } from '../matrices/kind';
 import { evalf as evalfExpr } from '../numeric/evalf';
@@ -1332,6 +1333,17 @@ export class MutableDenseNDimArray extends DenseNDimArray {
  */
 export abstract class SparseNDimArray extends NDimArray {
   protected readonly sparse: Map<number, Expr>;
+  /**
+   * Converts a rank-two array to a sparse matrix.
+   *
+   * @returns A sparse matrix with the same rows and columns.
+   * @throws RangeError when the input does not have dimension two.
+   * @see SymPy `sympy.tensor.array.sparse_ndim_array.SparseNDimArray.tomatrix`
+   */
+  override tomatrix(): MutableSparseMatrix {
+    const m = super.tomatrix();
+    return new MutableSparseMatrix(m.rows, m.cols, m.data);
+  }
   /**
    * Constructs an instance of `SparseNDimArray`.
    *

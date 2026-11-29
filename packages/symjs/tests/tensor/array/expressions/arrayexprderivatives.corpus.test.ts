@@ -506,7 +506,7 @@ describe("sympy/tensor/array/expressions/tests/test_convert_array_to_matrix.py",
     const k = new Sym('k');
     expect(sympyStr(MatMul(new MatrixSymbol('a', k, rational(1)), ElementwiseApplyFunction(Lambda([new Dummy('d', {}, 1000001)], fn('cos', [new Dummy('d', {}, 1000001)], { evaluate: false })), MatMul(Transpose(new MatrixSymbol('a', k, rational(1))), new MatrixSymbol('b', k, rational(1)))), Transpose(new MatrixSymbol('b', k, rational(1)))).dummyEq(MatMul(new MatrixSymbol('a', k, rational(1)), ElementwiseApplyFunction(Lambda([new Dummy('d', {}, 1000000)], fn('cos', [new Dummy('d', {}, 1000000)], { evaluate: false })), MatMul(Transpose(new MatrixSymbol('a', k, rational(1))), new MatrixSymbol('b', k, rational(1)))), Transpose(new MatrixSymbol('b', k, rational(1))))))).toBe('True');
   });
-  it.fails("test_arrayexpr_convert_array_contraction_tp_additions:274", () => {
+  it("test_arrayexpr_convert_array_contraction_tp_additions:274", () => {
     const k = new Sym('k');
     expect(sympyStr(new ArrayContraction(new ArrayTensorProduct(new MatrixSymbol('P', k, k), new ArrayAdd(new ArrayTensorProduct(new MatrixSymbol('M', k, k), new MatrixSymbol('N', k, k)), new ArrayTensorProduct(new MatrixSymbol('N', k, k), new MatrixSymbol('M', k, k))), new MatrixSymbol('Q', k, k)), [3, 4]).doit())).toBe('ArrayTensorProduct(P, ArrayAdd(ArrayContraction(ArrayTensorProduct(M, N), (1, 2)), ArrayContraction(ArrayTensorProduct(N, M), (1, 2))), Q)');
   });
@@ -514,7 +514,7 @@ describe("sympy/tensor/array/expressions/tests/test_convert_array_to_matrix.py",
     const k = new Sym('k');
     expect(sympyStr(convertArrayToMatrix(new ArrayTensorProduct(new MatrixSymbol('P', k, k), new ArrayAdd(new ArrayContraction(new ArrayTensorProduct(new MatrixSymbol('M', k, k), new MatrixSymbol('N', k, k)), [1, 2]), new ArrayContraction(new ArrayTensorProduct(new MatrixSymbol('N', k, k), new MatrixSymbol('M', k, k)), [1, 2])), new MatrixSymbol('Q', k, k))))).toBe('ArrayTensorProduct(P, M*N + N*M, Q)');
   });
-  it.fails("test_arrayexpr_convert_array_contraction_tp_additions:287", () => {
+  it("test_arrayexpr_convert_array_contraction_tp_additions:287", () => {
     const k = new Sym('k');
     expect(sympyStr(new ArrayContraction(new ArrayTensorProduct(new MatrixSymbol('P', k, k), new ArrayAdd(new ArrayTensorProduct(new MatrixSymbol('M', k, k), new MatrixSymbol('N', k, k)), new ArrayTensorProduct(new MatrixSymbol('N', k, k), new MatrixSymbol('M', k, k))), new MatrixSymbol('Q', k, k)), [1, 2], [3, 4], [5, 6]).doit())).toBe('ArrayContraction(ArrayTensorProduct(ArrayAdd(ArrayContraction(ArrayTensorProduct(M, N), (1, 2)), ArrayContraction(ArrayTensorProduct(N, M), (1, 2))), P, Q), (0, 3), (1, 4))');
   });

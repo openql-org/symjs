@@ -180,6 +180,16 @@ export class MutableSparseMatrix extends MutableDenseMatrix {
     const { rows, cols, cells } = denseEntries(args);
     super(rows, cols, cells);
   }
+  /**
+   * Multiplies every entry by a scalar, keeping the sparse class.
+   * @param k - The scalar factor.
+   * @returns The scaled sparse matrix.
+   * @see SymPy `sympy.matrices.sparse.MutableSparseMatrix.__mul__`
+   */
+  override scale(k: ExprLike): MutableSparseMatrix {
+    const m = super.scale(k);
+    return new MutableSparseMatrix(m.rows, m.cols, m.data);
+  }
 }
 
 /**

@@ -451,6 +451,10 @@ export class ArrayContraction extends ArrayExpr {
       const contracted = new ArrayContraction(inner.expr, ...groups).doit();
       return new PermuteDims(contracted, desired.map((i) => actual.indexOf(i))).doit();
     }
+    // SymPy _canonicalize: a single-index contraction of an axis of length one is dropped
+    const shape = getShape(this.expr);
+    const kept = this.contractionIndices.filter((g) => g.length > 1 || at(shape, first(g)).key !== S.One.key);
+    if (kept.length < this.contractionIndices.length) return kept.length ? new ArrayContraction(this.expr, ...kept).doit() : this.expr;
     if (this.expr instanceof ArrayTensorProduct) {
       const inner = this.expr.doit();
       if (inner.key !== this.expr.key) return new ArrayContraction(inner, ...this.contractionIndices).doit();
@@ -459,7 +463,7 @@ export class ArrayContraction extends ArrayExpr {
         const a = at(blocks, i).every((k) => taken.has(k)), b = at(blocks, j).every((k) => taken.has(k));
         return a && b ? compareKeys(sortKey(at(this.expr.args, i)), sortKey(at(this.expr.args, j))) : Number(b) - Number(a);
       });
-      return reorderContraction(this, order);
+      return lowerContractionToAddends(reorderContraction(this, order));
     }
     return this;
   }
@@ -520,6 +524,22 @@ export class ArrayContraction extends ArrayExpr {
 export function factorBlocks(expr: ArrayTensorProduct): number[][] {
   let offset = 0;
   return expr.args.map((a) => { const block = indices(getRank(a)).map((i) => i + offset); offset += block.length; return block; });
+}
+/** Move the contractions that lie within one summand factor into that sum (SymPy `_lower_contraction_to_addends`). */
+function lowerContractionToAddends(expr: ArrayContraction): Expr {
+  const product = cast(expr.expr, ArrayTensorProduct), blocks = factorBlocks(product);
+  const inner: (readonly number[])[][] = product.args.map(() => []);
+  const remaining: (readonly number[])[] = [], moved = new Set<number>();
+  for (const group of expr.contractionIndices) {
+    const j = product.args.findIndex((a, k) => a instanceof ArrayAdd && group.every((i) => at(blocks, k).includes(i)));
+    if (j < 0) { remaining.push(group); continue; }
+    at(inner, j).push(group.map((i) => i - first(at(blocks, j))));
+    group.forEach((i) => moved.add(i));
+  }
+  if (!moved.size) return expr;
+  const shift = (i: number): number => indices(i + 1).filter((k) => moved.has(k)).length;
+  const lowered = new ArrayTensorProduct(...product.args.map((a, j) => at(inner, j).length ? new ArrayContraction(a, ...at(inner, j)).doit() : a)).doit();
+  return remaining.length ? new ArrayContraction(lowered, ...remaining.map((g) => g.map((i) => i - shift(i)))) : lowered;
 }
 /** Reorder whole factor blocks and update every contracted axis. @internal */
 export function reorderContraction(expr: ArrayContraction, order: readonly number[]): ArrayContraction {

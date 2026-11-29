@@ -153,14 +153,17 @@ export function parsePlotArguments(args: readonly unknown[], nexpr: number, npar
   const ranges = values.filter(isPlotRange), labels = values.filter((v): v is string => typeof v === 'string');
   const input = values.filter((v) => !isPlotRange(v) && typeof v !== 'string' && !isOptions(v));
   if (!input.length) return { series: [], options };
-  const groups = input.every(isExpression) ? nexpr === 1 ? input.map((v) => [v]) : [input] : input.map((v) => { if (!Array.isArray(v)) throw new TypeError('Expected an expression or a series tuple.'); return v; });
+  const plain = input.every(isExpression);
+  // SymPy _check_arguments: expressions without tuples share the ranges of all their free symbols
+  const shared = plain ? createRanges(input, ranges, npar, options.params) : ranges;
+  const groups = plain ? nexpr === 1 ? input.map((v) => [v]) : [input] : input.map((v) => { if (!Array.isArray(v)) throw new TypeError('Expected an expression or a series tuple.'); return v; });
   const series = groups.map((group, i) => {
     const expressions = group.filter(isExpression), localRanges = group.filter(isPlotRange), localLabels = group.filter((v): v is string => typeof v === 'string');
     if (expressions.length !== nexpr) throw new RangeError(`Expected ${nexpr} expressions per series.`);
     const label = options.label;
     const localRendering = group.find(isOptions);
     const rendering = localRendering ? localRendering.renderingKw ?? renderingOptions(localRendering) : options.renderingKw ?? {};
-    return { exprs: expressions, ranges: createRanges(expressions, localRanges.length ? localRanges : ranges, npar, options.params), label: localLabels[0] ?? labels[0] ?? (typeof label === 'string' ? label : label?.[i]) ?? NoMatch, renderingKw: rendering };
+    return { exprs: expressions, ranges: createRanges(expressions, localRanges.length ? localRanges : shared, npar, options.params), label: localLabels[0] ?? labels[0] ?? (typeof label === 'string' ? label : label?.[i]) ?? NoMatch, renderingKw: rendering };
   });
   return { series, options };
 }

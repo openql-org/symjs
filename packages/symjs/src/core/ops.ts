@@ -635,7 +635,8 @@ export function mul(...xs: ExprLike[]): Expr {
       const [b2, e2] = asBaseExp(e);
       // SymPy: combine only when the new exponent is not an Add (A**x*A**y and exp(A)*exp(B) stay apart)
       const ne = b1.key === b2.key ? add(e1, e2) : undefined;
-      if (ne && !(ne instanceof Add)) {
+      // a MatAdd exponent is an Add too (SymPy MatAdd.is_Add)
+      if (ne && !isAddLike(ne)) {
         ncPart.pop();
         const r = pow(b1, ne);
         if (!(r instanceof Rational && r.isOne)) pushNc(r);

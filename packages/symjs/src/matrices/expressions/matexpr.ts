@@ -23,7 +23,8 @@ import { at, cast, last } from '../../core/guard';
 import { LambdaNode } from '../../core/lambda';
 import type { ExprLike , Expr} from '../../core/nodes';
 import { Add, Dummy, ExtensionExpr, Float, Mul, Pow, Rational, S, Sym, impl, registerArithmetic, registerFromiter, registerHead } from '../../core/nodes';
-import { isIntegerQ, isNegative, isPositive, isZero } from '../../core/assumptions';
+import { isIntegerQ, isPositive, isZero } from '../../core/assumptions';
+import { fact } from '../../core/exprfacts';
 import { and } from '../../core/boolalg';
 import { Eq } from '../../core/logic';
 import { add, mul, pow, sympify } from '../../core/ops';
@@ -91,7 +92,7 @@ export function toMatrix(x: MatArg, message?: string): MatrixExpr {
 export function checkDim(d: Expr): Expr {
   let bad = d instanceof Float;
   if (d instanceof Rational) bad = !d.isInteger || d.isNegative;
-  else if (!bad) bad = isIntegerQ(d) === false || isNegative(d) === true;
+  else if (!bad) bad = fact(d, 'integer') === false || fact(d, 'nonnegative') === false;
   if (bad) throw new RangeError(`The dimension specification ${str(d)} should be a nonnegative integer.`);
   return d;
 }
@@ -2612,6 +2613,8 @@ function matMul(...args: MatArg[]): Expr {
 // retain an unevaluated relation, just as scalar expressions do.
 const previousRelation = impl.relational?.bind(impl);
 impl.relational = (op, a, b) => {
+  // SymPy _eval_is_eq(MatrixExpr, Expr): a matrix never equals a scalar
+  if ((op === 'Eq' || op === 'Ne') && (a instanceof MatrixExpr) !== (b instanceof MatrixExpr)) return op === 'Eq' ? S.false : S.true;
   if ((op === 'Eq' || op === 'Ne') && a instanceof MatrixExpr && b instanceof MatrixExpr
       && !(a instanceof GenericIdentityNode || b instanceof GenericIdentityNode || a instanceof GenericZeroMatrixNode || b instanceof GenericZeroMatrixNode)) {
     const dims = [Eq(a.rows, b.rows), Eq(a.cols, b.cols)];
