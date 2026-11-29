@@ -6536,11 +6536,11 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_sequences:4832", () => {
+  it("test_pretty_sequences:4832", () => {
     const [a, x] = symbols('a x');
     expect(() => pretty(SeqFormula(new Pow(a, rational(2)), [a, rational(0), x]), { useUnicode: false, wrapLine: false })).toThrow(NotImplementedError);
   });
-  it.fails("test_pretty_sequences:4833", () => {
+  it("test_pretty_sequences:4833", () => {
     const [a, x] = symbols('a x');
     expect(() => pretty(SeqFormula(new Pow(a, rational(2)), [a, rational(0), x]), { useUnicode: true, wrapLine: false })).toThrow(NotImplementedError);
   });

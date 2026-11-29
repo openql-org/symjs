@@ -25,7 +25,7 @@ import { exptrigsimp, trigsimp } from './trigsimp';
 import { at, first } from '../core/guard';
 import { nsimplify, nfloat } from '../numeric/nfloat';
 import { simplifyRelation } from '../core/relational';
-import { isNegative, isIntegerQ } from '../core/assumptions';
+import { isNegative, isIntegerQ, isZero } from '../core/assumptions';
 import type { Truth } from '../core/truth';
 import { simplifyLogic } from '../logic/minimize';
 import { toNnf } from '../logic/normalforms';
@@ -446,6 +446,8 @@ export function simplify(ex: ExprLike | AlgebraicNumber, opts: SimplifyOptions =
   // (SymPy first returns 0 for an expression known to be zero; the assumptions here decide that only
   // for expressions that evaluate to 0)
   if (sympified.isAtom) return done(sympified);
+  // an integral known to be zero (SymPy Integral._eval_is_zero: equal limits or a zero integrand)
+  if (sympified instanceof Integral && (isZero(sympified.integrand) === true || (sympified.limits !== undefined && sympified.limits[0].equals(sympified.limits[1])))) return S.Zero;
   // Integral and Sum have their own _eval_simplify in SymPy: simplify the
   // bound expression without forcing evaluation of the outer operator.
   if (sympified instanceof Integral) {

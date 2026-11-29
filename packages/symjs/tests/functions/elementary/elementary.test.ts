@@ -964,3 +964,8 @@ it('keeps the logarithm of a sum with a polar number (SymPy log(1 - exp_polar(4*
   expect(String(sj.log(add(1, mul(rational(-1, 2), w))))).toBe('log(1 - exp_polar(4*I*pi/3)/2)');
   expect(String(sj.log(add(1, mul(rational(-1, 2), sj.polarLift(I)))))).toBe('log(1 - exp_polar(I*pi/2)/2)');
 });
+
+it('rejects the Abs of a truth value (SymPy test_issue_8571)', () => {
+  expect(() => abs(S.true)).toThrow(TypeError);
+  expect(() => abs(S.false)).toThrow(TypeError);
+});

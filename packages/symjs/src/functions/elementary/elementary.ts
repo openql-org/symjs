@@ -377,6 +377,8 @@ function isEven(e: Expr): boolean {
 
 const evalAbs: Evaluator = (x) => {
   if (x.kind === 'Set') throw new TypeError('Abs requires an expression');
+  // SymPy: Bad argument type for Abs(): BooleanAtom
+  if (x.kind === 'Bool') throw new TypeError('Abs requires an expression, not a truth value');
   if (isNum(x)) return numAbs(x);
   if (!isNonNegative(x) && !isNegative(x)) {
     const sg = numericSign(x);

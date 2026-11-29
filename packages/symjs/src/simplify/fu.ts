@@ -1339,7 +1339,8 @@ export function nodeCount(e: Expr): number {
   if (e instanceof Float) return 0.5;
   if (e instanceof Pow && eq(e.base, S.E)) return 1 + nodeCount(e.exp);
   // (SymPy _nodes: a derivative counts its expression and the orders of differentiation)
-  if (e instanceof Derivative) return nodeCount(e.expr) + e.variableCount.reduce((n, [, k]) => n + k, 0);
+  // (a symbolic order counts its nodes)
+  if (e instanceof Derivative) return nodeCount(e.expr) + e.variableOrders.reduce((n, [, k]) => n + (k instanceof Rational ? k.toNumber() : nodeCount(k)), 0);
   let n = 1;
   for (const a of e.args) n += nodeCount(a);
   return n;

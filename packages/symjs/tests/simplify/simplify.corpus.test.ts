@@ -1739,7 +1739,7 @@ describe("sympy/simplify/tests/test_simplify.py", () => {
     const x = new Sym('x');
     expect(sympyStr(integral(x, [x, rational(1), rational(1)]))).not.toBe('0');
   });
-  it.fails("test_issue_7971_21740:925", () => {
+  it("test_issue_7971_21740:925", () => {
     const x = new Sym('x');
     expect(sympyStr(simplify(integral(x, [x, rational(1), rational(1)]), { inverse: false, rational: false, doit: true }))).toBe('0');
   });
@@ -1878,7 +1878,7 @@ describe("sympy/simplify/tests/test_simplify.py", () => {
     const x = new Sym('x');
     expect(sympyStr(simplify(Poly.from(rational(0), [x], { domain: 'ZZ', pure: false }).asExpr()))).toBe('0');
   });
-  it.fails("test_issue_22210:1078", () => {
+  it("test_issue_22210:1078", () => {
     const x = new Sym('x');
     const d = new Sym('d', { integer: true });
     expect(sympyStr(simplify(new Mul([rational(2), derivative(fn('sin', [x], { evaluate: false }), [[x, d]])])))).toBe('2*Derivative(sin(x), (x, d))');

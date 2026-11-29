@@ -1032,9 +1032,9 @@ describe('pretty of sequences, Range, products of sets, regions and special func
     expect(pretty(build(), { useUnicode: false })).toBe(ascii);
     expect(pretty(build(), { useUnicode: true })).toBe(unicode);
   });
-  it('a sequence with a symbolic bound prints as its str form', () => {
+  it('a sequence with a symbolic bound is not pretty printed', () => {
     // SymPy raises NotImplementedError("Pretty printing of sequences with symbolic bound not implemented")
-    expect(pretty(sj.SeqFormula(sj.pow(v.n, 2), [v.n, v.a, S.Infinity]))).toBe('SeqFormula(n**2, (n, a, oo))');
+    expect(() => pretty(sj.SeqFormula(sj.pow(v.n, 2), [v.n, v.a, S.Infinity]))).toThrow(sj.NotImplementedError);
   });
   it('meijerg with parameter counts of different widths', () => {
     // SymPy pretty(meijerg([list(range(1, 11)), []], [[], [0]], z))
@@ -1151,3 +1151,4 @@ it('prints tensor products, symmetric differences and Fourier series with explic
   expect(pretty(series(sj.pow(k, -1), S.Zero), { useUnicode: false })).toContain('...');
   expect(pretty(series(S.Zero, sj.pow(n, -1)), { useUnicode: false })).toContain('...');
 });
+
