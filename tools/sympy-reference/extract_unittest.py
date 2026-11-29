@@ -179,6 +179,15 @@ OPERATORS = {"==": operator.eq, "!=": operator.ne, "is": operator.is_, "is not":
 FLOAT_STORAGE = ("_prec", "_mpf_")
 # An assertion on every element of a longer comprehension is not expanded into one case per element.
 MAX_COMPREHENSION_ITEMS = 1000
+# The functions of sympy.polys.matrices.dense whose names start with this prefix write their result into their arguments.
+IN_PLACE_PREFIX = "ddm_i"
+IN_PLACE_MODULE = "sympy.polys.matrices.dense"
+
+
+def in_place_function(node, function):
+    """function(...) with the names of the arguments an in-place function may write into."""
+    names = getattr(node, "in_place_names", None)
+    return function if names is None else call_hook("in_place", function, ast.Constant(names))
 
 
 def call_hook(name, *args):
@@ -367,6 +376,11 @@ class Instrument(ast.NodeTransformer):
             self.asserted.update(extra)
         if xfail:
             node.body = guard_statements(node.body, self.module)
+        for call in ast.walk(node):
+            # ddm_iadd(a, b) and the other in-place dense matrix functions store their result in their arguments
+            if (isinstance(call, ast.Call) and isinstance(call.func, ast.Name) and call.func.id.startswith(IN_PLACE_PREFIX)
+                    and any(isinstance(a, ast.Name) for a in call.args)):
+                call.in_place_names = tuple(a.id if isinstance(a, ast.Name) else None for a in call.args)
         self.generic_visit(node)
         self.owner, self.asserted, self.marked, self.numeric_names = before, asserted, marked, before_names
         return node
@@ -420,10 +434,17 @@ class Instrument(ast.NodeTransformer):
                 body = node.args[0].body
                 if isinstance(body, ast.Call) and isinstance(body.func, ast.Attribute) and body.func.attr == "print_nonzero":
                     body.func = call_hook("capture_printer", site, body.func.value, ast.Constant(body.func.attr))
+            if (isinstance(node.func, ast.Name) and node.func.id == "next" and len(node.args) == 1 and not node.keywords
+                    and isinstance(iterated := node.args[0], (ast.Name, ast.Call))):
+                # next(e): the next item of an iterator that a measured call produced
+                source = iterated if isinstance(iterated, ast.Name) else self.measured(iterated, site)
+                if source is not None:
+                    name = ast.Constant(iterated.id if isinstance(iterated, ast.Name) else None)
+                    return ast.copy_location(call_hook("next_item", site, node.func, name, source), node)
             if isinstance(node.func, ast.Attribute):
                 prepared = call_hook("method", site, node.func.value, ast.Constant(node.func.attr))
             else:
-                prepared = call_hook("function", site, inline_lambdify(node.func))
+                prepared = call_hook("function", site, in_place_function(node, inline_lambdify(node.func)))
             return ast.copy_location(ast.Call(prepared, node.args, node.keywords), node)
         syn = self.synthetic(node)
         if syn is not None:
@@ -444,7 +465,7 @@ class Instrument(ast.NodeTransformer):
         if isinstance(value.func, ast.Attribute):
             prepared = call_hook("bind_method", label, value.func.value, ast.Constant(value.func.attr))
         else:
-            prepared = call_hook("bind_function", label, inline_lambdify(value.func))
+            prepared = call_hook("bind_function", label, in_place_function(value, inline_lambdify(value.func)))
         return ast.copy_location(ast.Call(prepared, value.args, value.keywords), value)
 
     def visit_Assign(self, node):
@@ -468,6 +489,14 @@ class Instrument(ast.NodeTransformer):
         value = node.value
         if self.ddm_indices(target := node.targets[0]):
             return ast.copy_location(ast.Expr(call_hook("ddm_write", value, target.value.value, target.value.slice, target.slice)), node)
+        if (len(node.targets) == 1 and isinstance(target, ast.Subscript) and isinstance(target.value, ast.Name)
+                and target.value.id in self.asserted):
+            # M[i, j] = v: an item assignment that changes the bound value in place
+            part = lambda k: slice_call(k) if isinstance(k, ast.Slice) else k
+            key = (ast.Tuple([part(k) for k in target.slice.elts], ast.Load()) if isinstance(target.slice, ast.Tuple)
+                   else part(target.slice))
+            return ast.copy_location(ast.Expr(call_hook("mutation_setitem", ast.Constant(target.value.id), target.value, key,
+                                                        self.visit(value))), node)
         if (self.module == "sympy.geometry.tests.test_util" and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name)
                 and isinstance(value, ast.Attribute) and value.attr == "coordinates" and isinstance(value.value, ast.Subscript)
                 and isinstance(value.value.slice, ast.Constant) and value.value.slice.value == 0
@@ -529,6 +558,22 @@ class Instrument(ast.NodeTransformer):
             receiver = call.func.value
             node.value = call_hook("coset_mutation", ast.Constant(receiver.id), receiver, ast.Constant(call.func.attr))
             return node
+        if isinstance(call, ast.Call) and not raises_call(call):
+            if hasattr(call, "in_place_names"):
+                node.value = ast.copy_location(ast.Call(call_hook("mutating_call", in_place_function(call, call.func)),
+                                                        call.args, call.keywords), call)
+                return node
+            if (isinstance(call.func, ast.Name) and call.func.id == "next" and len(call.args) == 1 and not call.keywords
+                    and isinstance(call.args[0], ast.Name)):
+                node.value = call_hook("next_item", ast.Constant(None), call.func, ast.Constant(call.args[0].id), call.args[0])
+                return node
+            if (isinstance(call.func, ast.Attribute) and isinstance(call.func.value, ast.Name)
+                    and call.func.value.id in self.asserted and not call.func.attr.startswith("_")):
+                # M.row_op(...): a method that can change the bound value in place
+                receiver = call.func.value
+                node.value = ast.copy_location(ast.Call(call_hook("mutation_method", ast.Constant(receiver.id), receiver,
+                                                                  ast.Constant(call.func.attr)), call.args, call.keywords), call)
+                return node
         return self.generic_visit(node)
 
     def observed(self, node, site):
@@ -861,6 +906,15 @@ class Instrument(ast.NodeTransformer):
             # (f(x), g(x)) == (a, b) compares the items in order
             return self.split(node, [ast.copy_location(ast.Compare(a, [ast.Eq()], [b]), test)
                                      for a, b in zip(test.left.elts, test.comparators[0].elts)])
+        if (isinstance(test, ast.BoolOp) and isinstance(test.op, ast.Or)
+                and all(isinstance(v, ast.Compare) and len(v.ops) == 1 and isinstance(v.ops[0], ast.Eq) for v in test.values)
+                and len({ast.dump(v.left) for v in test.values}) == 1 and not isinstance(test.values[0].left, ast.Call)
+                and not any(isinstance(n, (ast.NamedExpr, ast.Await, ast.Yield, ast.YieldFrom)) for n in ast.walk(test))):
+            # J == A or J == B: the value is one of the alternatives
+            member = ast.copy_location(ast.Compare(test.values[0].left, [ast.In()],
+                                                   [ast.List([v.comparators[0] for v in test.values], ast.Load())]), test)
+            member.shared_member = True
+            node.test = test = member
         if isinstance(test, ast.BoolOp) and isinstance(test.op, ast.And):
             return self.split(node, test.values)
         if isinstance(test, ast.Compare) and len(test.ops) > 1:
@@ -952,6 +1006,13 @@ class Instrument(ast.NodeTransformer):
                     ast.Lambda(ast.arguments([], [], None, [], [], None, []), right),
                     ast.Lambda(ast.arguments([], [], None, [], [], None, []), plain)), node.test)
                 return node
+        if (op in ("==", "!=") and isinstance(lhs, ast.Call) and isinstance(lhs.func, ast.Name) and lhs.func.id == "sum"
+                and len(lhs.args) == 1 and not lhs.keywords and isinstance(lhs.args[0], (ast.GeneratorExp, ast.ListComp))
+                and isinstance(rhs, ast.Call) and not needs_caller_frame(rhs)
+                and (right := self.measured(rhs, site)) is not None):
+            # sum(f(n) for n in ...) == summation(f(n), ...): the Python sum is the expected value of the public call
+            node.test = ast.copy_location(call_hook("check_reversed", site, lhs, right, ast.Constant(op)), node.test)
+            return node
         derived = self.derived(lhs, site, op, rhs)
         if derived is not None:
             node.test = ast.copy_location(derived, node.test)
@@ -967,6 +1028,9 @@ class Instrument(ast.NodeTransformer):
             form = type(lhs).__name__ if not projected else f"{projected[0]}:{type(projected[1]).__name__}"
             if isinstance(lhs, ast.Attribute) and lhs.attr.startswith("_"):
                 form = "private-attribute:" + lhs.attr
+            elif projected and isinstance(projected[1], ast.Attribute) and projected[1].attr.startswith("_"):
+                # list(e._iterate_indices), len(sieve._list): a projection of a private attribute
+                form = "private-attribute:" + projected[1].attr
             omitted = call_hook("omit", site, ast.Constant("non-call-expression"), ast.Constant(form))
             return [ast.copy_location(ast.Expr(omitted), node), node]
         node.test = ast.copy_location(call_hook("check", site, ast.Constant(op), measured, rhs), node.test)
@@ -1836,6 +1900,8 @@ class Capture:
         self.transaction_start = 0
         self.integer_inputs = {}
         self.expanded = set()
+        self.in_place_calls = {}
+        self.iterator_positions = {}
 
     def lambdified_call(self, function, args, kwargs):
         """A call of a lambdified function as lambdify(params, expr) evaluated at the same numbers.
@@ -2499,6 +2565,7 @@ class Capture:
                 result = function(*args, **kwargs)
             if finish := record.pop("_finishIterator", None):
                 finish()
+            self.bind_mutated(function, record, args)
             if tables and "reason" not in record:
                 self.pending[site] = fill_tables(record, tables)
             if site in self.printers:
@@ -2594,6 +2661,135 @@ class Capture:
         if record.get("fn") in ("coset_enumeration_r", "coset_enumeration_c"):
             self.bind(label, {**record, "cosetSteps": [*record.get("cosetSteps", []), method]}, table)
         return result
+
+    def in_place(self, function, names):
+        """Remember the argument names of a call of an in-place dense matrix function."""
+        if getattr(function, "__module__", None) == IN_PLACE_MODULE:
+            self.in_place_calls[id(function)] = (function, names)
+        return function
+
+    def bind_mutated(self, function, record, args):
+        """Bind each named argument of an in-place call to that call, read back from the argument after it."""
+        entry = self.in_place_calls.pop(id(function), None)
+        if entry is None or entry[0] is not function:
+            return
+        for index, (name, value) in enumerate(zip(entry[1], args)):
+            if name is None or isinstance(value, sympy.Basic):
+                continue
+            plain = "reason" in record or any(key in record for key in ("pick", "post", "resultOperations"))
+            self.bind(name, record if plain else {**record, "mutatedArgument": index}, value)
+
+    def mutating_call(self, function):
+        """A call statement of an in-place function: its result is unused, its arguments are rebound."""
+        name = getattr(function, "__name__", "")
+        return lambda *args, **kw: self.bound_call((), name, None, function, args, kw)
+
+    def mutation_step(self, name, receiver, fn, args, kwargs):
+        """The fingerprint of a bound value before an in-place operation, and (binding record, operation) to replay."""
+        before = fingerprint(receiver)
+        record = self.binding_record(name, receiver)
+        public = isinstance(receiver, (sympy.Basic, sympy.MatrixBase)) or type(receiver).__module__.startswith("sympy.")
+        if "reason" in record:
+            # the binding already has no replay: its reason stays the reason of later assertions
+            return before, (record, None, None)
+        if record.get("exclusion") or not public or contains_iterator((args, kwargs)) or extract.large_sparse_array(receiver):
+            # (a large sparse array is compared by its own __eq__, see compare)
+            return before, None
+        try:
+            extract.DUMMY_IDS.clear()
+            extract.DUMMY_IDS.update(record.get("_dummyIds", {}))
+            step = {"fn": fn, "args": [extract.ser(a) for a in args],
+                    "kwargs": {key: extract.ser(v) for key, v in kwargs.items()}, "inPlace": True}
+            if custom_reason(step) or self.marked and marked_callback_issue((args, kwargs)):
+                return before, None
+            return before, (record, json_numbers(step), extract.DUMMY_IDS.copy())
+        except (extract.Timeout, TestDeadline):
+            raise
+        except Exception:
+            return before, None
+
+    def record_mutation(self, name, receiver, before, prepared):
+        """Append a replayable in-place operation to the binding of a value it changed."""
+        if fingerprint(receiver) == before or prepared is None:
+            # unchanged: the binding stays valid; unrecordable: the binding reports a changed value
+            return
+        record, step, dummies = prepared
+        if step is None:
+            if record.get("detail") not in ("unbound-name", "reassigned-name", "changed-value"):
+                self.bind(name, record, receiver)
+            return
+        record = dict(record)
+        for key in ("pick", "post", "brackets", "textOperands"):
+            if key in record:
+                step[key] = record.pop(key)
+        record["resultOperations"] = [*record.get("resultOperations", []), step]
+        record["_dummyIds"] = dummies
+        self.bind(name, record, receiver)
+
+    def mutation_method(self, name, receiver, method):
+        function = getattr(receiver, method)
+
+        def call(*args, **kwargs):
+            before, prepared = self.mutation_step(name, receiver, "." + method, args, kwargs)
+            result = function(*args, **kwargs)
+            self.record_mutation(name, receiver, before, prepared)
+            return result
+        return call
+
+    def mutation_setitem(self, name, receiver, key, value):
+        before, prepared = self.mutation_step(name, receiver, ".__setitem__", (key, value), {})
+        receiver[key] = value
+        self.record_mutation(name, receiver, before, prepared)
+
+    def next_item(self, site, builtin, name, iterator):
+        """next(e) of an iterator produced by a measured call: that call and the position of the item."""
+        if builtin is not builtins.next:
+            if site is not None:
+                self.pending[site] = {"reason": "non-call-expression", "detail": "shadowed-builtin"}
+            return builtin(iterator)
+        fresh = inspect.isgenerator(iterator) and inspect.getgeneratorstate(iterator) == inspect.GEN_CREATED
+        position, current = None, False
+        if name is None:
+            record = self.pending.get(site, {"reason": "stateful-iterator-input", "detail": "builtin:next"})
+            position = 0 if fresh or isinstance(iterator, Iterator) else None
+        else:
+            record = self.binding_record(name, iterator)
+            current = record.get("detail") not in ("unbound-name", "reassigned-name", "changed-value")
+            entry = self.iterator_positions.get(id(iterator))
+            position = entry[1] if entry and entry[0]() is iterator else 0 if fresh else None
+        if "reason" in record and record.get("detail") != "unbound-name":
+            pass
+        elif not isinstance(iterator, Iterator):
+            record = {"reason": "stateful-iterator-input", "detail": "next of a non-iterator"}
+        elif "reason" in record:
+            record = {"reason": "stateful-iterator-input", "detail": "builtin:next"}
+        elif position is None:
+            record = {"reason": "stateful-iterator-input", "detail": "iterator-position"}
+        elif "reason" not in record and any(key in record for key in ("pick", "post", "resultOperations", "mutatedArgument", "iteratorItem")):
+            record = {"reason": "stateful-iterator-input", "detail": "next item of a projected result"}
+        elif "reason" not in record:
+            record = {**record, "iteratorItem": position}
+        if site is not None:
+            self.pending[site] = record
+        try:
+            return next(iterator)
+        except (extract.Timeout, TestDeadline):
+            raise
+        except BaseException as error:
+            expected = self.exceptions.pop(site, None) if site is not None else None
+            if expected is not None and isinstance(error, expected):
+                self.finish(site, record, "is", None, raises=(type(error) if isinstance(expected, tuple) else expected).__name__)
+            elif site is not None:
+                self.omit(site, "reference-exception", type(error).__name__ + ": " + exception_summary(error))
+            if site is not None:
+                self.pending.pop(site, None)
+            raise
+        finally:
+            if position is not None:
+                self.iterator_positions[id(iterator)] = (held(iterator), position + 1)
+            if name is not None and current and (binding := self.bindings.get(name)) and binding[2]() is iterator:
+                # drawing an item is the only change to the bound iterator: its binding stays current
+                self.bindings[name] = (*binding[:3], fingerprint(iterator))
 
     def synthetic(self, site, name, receiver, *args):
         review = self.review.get(self.sites[site]["line"])
@@ -2707,6 +2903,17 @@ class Capture:
             if re.search(r"<[^<>\n]*\bat 0x[0-9a-fA-F]+>", text):
                 self.omit(site, "unstable-result-representation", type(expected).__name__)
                 return
+        if re.search(r"\bat 0x[0-9a-fA-F]+>", text):
+            # <...test_x.<locals>.Bar object at 0x...>: the default repr of an object of a class the test defines
+            sympified = None
+            if self.category == "matrices" and op == "==" and hasattr(expected, "_sympy_"):
+                with contextlib.suppress(Exception):
+                    sympified = sympy.sympify(expected)
+            if not isinstance(sympified, sympy.MatrixBase):
+                self.omit(site, "unstable-result-representation", "default repr of the test-defined object " + type(expected).__qualname__)
+                return
+            # compared through its _sympy_ matrix (expectedOperand below); the address is not part of the text
+            text = re.sub(r" at 0x[0-9a-fA-F]+>", ">", text)
         case = {**self.metadata(site), **{k: v for k, v in record.items() if k != "_dummyIds"}, "expected": text, "op": op, **extra}
         if record.get("self", {}).get("t") == "SingletonRegistry" and op in ("==", "!="):
             if type(expected) is bool:
@@ -3123,6 +3330,7 @@ class Capture:
             result = function(*args, **kwargs)
         if finish := record.pop("_finishIterator", None):
             finish()
+        self.bind_mutated(function, record, args)
         if record.get("fn") == "lambdify" and callable(result):
             self.lambdified.append((result, record, args))
         return self.bind(names, record, result)

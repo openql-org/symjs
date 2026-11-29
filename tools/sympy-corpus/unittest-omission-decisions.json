@@ -766,10 +766,22 @@
    "why": "SymPy 1.14 gives no usable expected value: the call raises or does not finish, the written XFAIL value is mathematically wrong, or the line does not run upstream (the detail says which)"
   },
   {
-   "group": "No SymPy reference",
+   "group": "Vacuous upstream assertions",
    "reason": "^unsupported-assertion$",
    "detail": "holds for any series",
    "why": "The upstream assertion ends in 'or' with a non-empty tuple, so it holds for any series and verifies nothing"
+  },
+  {
+   "group": "Python builtins and protocols",
+   "reason": "^unstable-result-representation$",
+   "detail": "^default repr of the test-defined object ",
+   "why": "The expected value is the default Python repr of an object of a class the test defines"
+  },
+  {
+   "group": "Vacuous upstream assertions",
+   "reason": "^non-call-expression$",
+   "detail": "^(IfExp|ListComp)$",
+   "why": "The upstream assertion verifies nothing: a list comprehension asserted for being non-empty, or a conditional expression whose other branch is a truthy constant"
   }
  ]
 }

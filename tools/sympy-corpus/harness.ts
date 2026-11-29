@@ -5854,6 +5854,8 @@ export const ADAPTERS: Record<string, Adapter> = {
     const variable = args[1] ?? kw['x'];
     const x = variable === undefined ? undefined : asSym(variable);
     const logx = kw['logx'] ?? args[5];
+    // n=None: SymPy's series is the lazy generator of its terms
+    if ((kw['n'] === null || args[3] === null) && x !== undefined && logx === undefined) return sj.lseries(e, x, asExpr(x0), dir);
     return sj.series(e, x, asExpr(x0), Number((asExpr(n) as sj.Rational).p), dir, logx === undefined ? {} : { logx: asExpr(logx) });
   },
   O: (args, kw) => (noKw(kw), orderNode(asExpr(args[0]), args.slice(1))),
@@ -7078,7 +7080,8 @@ const mutating =
   (args, kw, self) => {
     noKw(kw);
     if (!(self instanceof Matrix)) throw new Unsupported('expected a Matrix');
-    f(sj.MutableDenseMatrix.from(self), args);
+    // a mutable receiver is changed in place, as the Python method does
+    f(self instanceof sj.MutableDenseMatrix ? self : sj.MutableDenseMatrix.from(self), args);
     return null;
   };
 const lambdaArg = (v: unknown): ((...xs: Expr[]) => Expr) => {
@@ -7364,7 +7367,11 @@ type SampleView = { literal: number | boolean | number[] } | { path: number[]; v
 
 export interface Case {
   /** Public methods applied in order to the producing call before comparing its result. */
-  resultOperations?: Pick<Case, 'fn' | 'args' | 'kwargs' | 'pick' | 'post' | 'brackets' | 'textOperands'>[];
+  resultOperations?: (Pick<Case, 'fn' | 'args' | 'kwargs' | 'pick' | 'post' | 'brackets' | 'textOperands'> & { inPlace?: boolean })[];
+  /** The argument an in-place function wrote into, read back after the call instead of its result. */
+  mutatedArgument?: number;
+  /** The position of the item that next() drew from the iterator the call returned. */
+  iteratorItem?: number;
   /** In-place operations on an enumerated coset table before reading its rows or counting live cosets. */
   cosetSteps?: ('compress' | 'standardize')[];
   cosetResult?: 'table' | 'index';
@@ -8178,10 +8185,105 @@ function toJs(v: unknown, numbers: boolean, inArray = false): unknown {
   return v;
 }
 
+/** The number of items a replayed next() needs: a generator is materialized only that far. */
+let generatorLimit: number | undefined;
+
+const isIterator = (v: unknown): v is Iterator<unknown> & Iterable<unknown> =>
+  v !== null && typeof v === 'object' && typeof (v as { next?: unknown }).next === 'function' && typeof (v as { [Symbol.iterator]?: unknown })[Symbol.iterator] === 'function';
+
+/** The first `count` items of an iterator. */
+function takeItems(v: Iterator<unknown>, count: number): unknown[] {
+  const items: unknown[] = [];
+  while (items.length < count) {
+    const step = v.next();
+    if (step.done) break;
+    items.push(step.value);
+  }
+  return items;
+}
+
+/** Python's StopIteration: next() of an exhausted iterator. */
+class StopIteration extends Error {
+  override name = 'StopIteration';
+}
+
+/** The item at `position` of the iterator a call returned (a sequence stands for its iterator). */
+function iteratorItem(v: unknown, position: number): unknown {
+  const items = v instanceof JsList || v instanceof JsTuple ? v.items : isIterator(v) ? takeItems(v, position + 1) : undefined;
+  if (items === undefined) throw new Unsupported('next() of a result that is not iterable');
+  if (items.length <= position) throw new StopIteration();
+  return fromJs(items[position]);
+}
+
+/** The row or column positions an integer or slice selects from `n` positions (negative integers count from the end). */
+function matrixPositions(key: unknown, n: number): number[] | undefined {
+  if (key instanceof sj.Slice) return key.expand(n);
+  const i = intArg(key);
+  const position = i < 0 ? i + n : i;
+  if (position < 0 || position >= n) throw new RangeError('matrix index out of range');
+  return [position];
+}
+
+/** M[key] = value of a mutable matrix through its public element setter. */
+function setMatrixItem(m: sj.MutableDenseMatrix, key: unknown, value: unknown): void {
+  if (!(key instanceof JsTuple) || key.items.length !== 2) {
+    const flat = intArg(key);
+    const index = flat < 0 ? flat + m.rows * m.cols : flat;
+    if (index < 0 || index >= m.rows * m.cols) throw new RangeError('matrix index out of range');
+    m.set(Math.floor(index / m.cols), index % m.cols, asExpr(value));
+    return;
+  }
+  const rows = matrixPositions(key.items[0], m.rows)!;
+  const cols = matrixPositions(key.items[1], m.cols)!;
+  const block = value instanceof Matrix ? value : value instanceof JsList || value instanceof JsTuple
+    ? new Matrix(value.items.map((row) => (row instanceof JsList || row instanceof JsTuple ? row.items : [row]).map(asExpr))) : undefined;
+  if (block === undefined) {
+    if (rows.length !== 1 || cols.length !== 1) throw new Unsupported('scalar assigned to a matrix slice');
+    m.set(rows[0]!, cols[0]!, asExpr(value));
+    return;
+  }
+  if (block.rows !== rows.length || block.cols !== cols.length) throw new sj.ShapeError('the assigned matrix does not match the slice');
+  rows.forEach((i, r) => cols.forEach((j, k) => m.set(i, j, block.get(r, k))));
+}
+
+/**
+ * An in-place operation of the bound value (M[i, j] = v, M.row_op(...), A.setitem(...)): the value
+ * after it. A method whose symjs counterpart returns the changed matrix instead gives that matrix.
+ */
+function inPlaceOperation(v: unknown, fn: string, apply: (receiver: unknown) => unknown, args: unknown[]): unknown {
+  if (v instanceof Matrix) {
+    const m = v instanceof sj.MutableDenseMatrix ? v : sj.MutableDenseMatrix.from(v);
+    if (fn === '.__setitem__') {
+      setMatrixItem(m, args[0], args[1]);
+      return m;
+    }
+    const out = apply(m);
+    return out instanceof Matrix ? out : m;
+  }
+  if (v instanceof sj.DomainMatrix || v instanceof sj.DDM || v instanceof sj.SDM) {
+    if (fn === '.__setitem__') {
+      const key = args[0];
+      if (!(key instanceof JsTuple) || key.items.length !== 2) throw new Unsupported('domain matrix item key');
+      v.setitem(intArg(key.items[0]), intArg(key.items[1]), asExpr(args[1]));
+      return v;
+    }
+    apply(v);
+    return v;
+  }
+  if ((v instanceof sj.MutableDenseNDimArray || v instanceof sj.MutableSparseNDimArray) && fn === '.__setitem__') {
+    const key = args[0];
+    const index = (k: unknown): number | sj.Slice => (k instanceof sj.Slice ? k : intArg(k));
+    const keys = key instanceof JsTuple ? key.items.map(index) : [index(key)];
+    v.set(...keys, asExpr(args[1]));
+    return v;
+  }
+  throw new Unsupported(`in-place ${fn} of ${typeof v === 'object' && v !== null ? v.constructor.name : typeof v}`);
+}
+
 /** A JS result as the value the formatter compares (generators are materialized). */
 function fromJs(v: unknown): unknown {
-  if (v !== null && typeof v === 'object' && typeof (v as { next?: unknown }).next === 'function' && typeof (v as { [Symbol.iterator]?: unknown })[Symbol.iterator] === 'function') {
-    return new JsList([...(v as Iterable<unknown>)].map(fromJs));
+  if (isIterator(v)) {
+    return new JsList((generatorLimit === undefined ? [...v] : takeItems(v, generatorLimit)).map(fromJs));
   }
   if (Array.isArray(v)) return new JsList(v.map(fromJs));
   if (v instanceof Map && !(v instanceof JsDict)) return new JsDict([...v].map(([k, x]) => [keyFromJs(k), fromJs(x)]));
@@ -9880,7 +9982,9 @@ function autoAdapter(c: Case): Adapter | undefined {
   const isClass = /^class[\s{]/.test(Function.prototype.toString.call(f));
   return (args, kw) => {
     const a = placeArgs(f as (...a: unknown[]) => unknown, args, kw, conv);
-    return fromJs(isClass ? new (f as new (...a: unknown[]) => unknown)(...a) : (f as (...a: unknown[]) => unknown)(...a));
+    const result = isClass ? new (f as new (...a: unknown[]) => unknown)(...a) : (f as (...a: unknown[]) => unknown)(...a);
+    // an in-place function (ddm_iadd, ...) is read back from the argument it wrote into
+    return fromJs(c.mutatedArgument === undefined ? result : a[c.mutatedArgument]);
   };
 }
 
@@ -10191,6 +10295,7 @@ function replayInput(tree: Tree, c: Case): unknown {
 }
 
 function runCase0(c: Case, observe?: (event: CaseObservation) => void): Outcome {
+  generatorLimit = c.iteratorItem === undefined ? undefined : c.iteratorItem + 1;
   const port = portFor(c);
   if (port) {
     // a doctest that needs Python code (classes, lambdas) runs as its JavaScript translation
@@ -10363,6 +10468,16 @@ function runCase0(c: Case, observe?: (event: CaseObservation) => void): Outcome 
         throw fallbackError;
       }
     }
+    if (c.iteratorItem !== undefined) {
+      try {
+        v = iteratorItem(v, c.iteratorItem);
+      } catch (error) {
+        if (!(error instanceof Unsupported)) observe?.({ error });
+        throw error;
+      } finally {
+        generatorLimit = undefined;
+      }
+    }
     if (c.tensorData && v instanceof sj.TensExpr && ['list', 'tuple', 'str-items', 'iterated-length', 'set'].includes(c.post ?? '')) {
       const replacements = tensorReplacements(c.tensorData);
       const data = v.replaceWithArrays(replacements);
@@ -10372,12 +10487,14 @@ function runCase0(c: Case, observe?: (event: CaseObservation) => void): Outcome 
     for (const step of c.resultOperations ?? []) {
       if (step.pick !== undefined) v = pickResult(v, step.pick);
       if (step.post !== undefined) v = projectResult(v, step.post, step.brackets, step.textOperands);
-      const operation = ADAPTERS[step.fn] ?? autoAdapter({ ...c, ...step, self: undefined });
+      const itemAssignment: Adapter = () => null;
+      const operation = step.inPlace && step.fn === '.__setitem__' ? itemAssignment : ADAPTERS[step.fn] ?? autoAdapter({ ...c, ...step, self: undefined });
       if (!operation) throw new Unsupported(`no adapter for result method ${step.fn}`);
       const args = (step.args ?? []).map(deserialize);
       const options = Object.fromEntries(Object.entries(step.kwargs ?? {}).map(([key, tree]) => [key, deserialize(tree)]));
       try {
-        v = call(operation, args, options, v);
+        if (step.inPlace) v = inPlaceOperation(v, step.fn, (receiver) => call(operation, args, options, receiver), args);
+        else v = call(operation, args, options, v);
       } catch (error) {
         if (!(error instanceof Unsupported)) observe?.({ error });
         throw error;
