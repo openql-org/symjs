@@ -1545,8 +1545,7 @@ export class PrettyPrinter {
       const [fn, variable] = pair(e.args);
       if (!fn.has(variable)) return this.print(fn);
       // explicit coefficients (a0, an, bn) with zero cosine and sine formulas print as the constant term
-      const [a0, an, bn] = e.args.slice(8);
-      if (a0 && an?.args[0]?.equals(0) && bn?.args[0]?.equals(0)) return this.print(a0);
+      if (e.args.length === 11 && last(at(e.args, 9).args).equals(0) && last(at(e.args, 10).args).equals(0)) return this.print(at(e.args, 8));
       return PrettyForm.add(this.print(e.truncate()), new PrettyForm(u ? '…' : '...'));
     }
     if (e.name === 'FormalPowerSeries' && 'infinite' in e) return this.print(cast(e.infinite, Expr));
@@ -1640,7 +1639,7 @@ export class PrettyPrinter {
       case 'WedgeProduct':
         return this.printSeq(e.args, undefined, undefined, u ? '∧' : '/\\', (a) => a instanceof Expr && precedence(a) <= PREC.MUL);
       case 'TensorProduct':
-        return this.printSeq(e.args, undefined, undefined, u ? '⊗' : '.*', (a) => a instanceof Expr && precedence(a) <= PREC.MUL);
+        return this.printSeq(e.args, undefined, undefined, u ? '⊗' : '.*', (a) => precedence(cast(a, Expr)) <= PREC.MUL);
       case 'Probability':
         return this.printFunction('P', e.args);
       case 'Expectation':

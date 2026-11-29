@@ -54,7 +54,8 @@ describe('Point (SymPy test_point)', () => {
     expect(p1.contains(p2)).toBe(false);
     expect(Point(0, 0, 0, 0).contains(S.Zero)).toBe(true);
     expect(Point(0, 0, 0, 0).contains(S.One)).toBe(false);
-    expect(Point(0, 0, 0, 0).contains(0)).toBe(false);
+    // SymPy: 0 in Point(0, 0, 0, 0) is True (a number is compared with the coordinates)
+    expect(Point(0, 0, 0, 0).contains(0)).toBe(true);
     expect(p1.contains(1)).toBe(false);
     expect(s(p3.add(p4))).toBe('Point2D(1, 1)');
     expect(s(p2.sub(p1))).toBe('Point2D(-x1 + y1, -x2 + y2)');

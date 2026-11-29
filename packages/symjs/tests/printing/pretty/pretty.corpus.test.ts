@@ -10631,7 +10631,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_issue_21758:7932", () => {
+  it("test_issue_21758:7932", () => {
     const [x, k, n] = symbols('x k n');
     const unicode = pprintUseUnicode(false);
     try {
@@ -10640,7 +10640,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_issue_21758:7938", () => {
+  it("test_issue_21758:7938", () => {
     const [x, k, n] = symbols('x k n');
     const unicode = pprintUseUnicode(false);
     try {
