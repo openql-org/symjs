@@ -782,6 +782,18 @@
    "reason": "^non-call-expression$",
    "detail": "^(IfExp|ListComp)$",
    "why": "The upstream assertion verifies nothing: a list comprehension asserted for being non-empty, or a conditional expression whose other branch is a truthy constant"
+  },
+  {
+   "group": "Python builtins and protocols",
+   "reason": "^python-runtime-api$",
+   "detail": "^(?!.*the port's lambdify).*(Python|reflected operator dispatch)",
+   "why": "The assertion applies Python arithmetic, containers, truth values, introspection or operator reflection to the result, which is not a SymPy operation"
+  },
+  {
+   "group": "No SymPy reference",
+   "reason": "^reference-assertion-failed$",
+   "detail": "^XFAIL closed-form expectation",
+   "why": "SymPy keeps the hypergeometric function unexpanded, so the XFAIL check names no closed form to verify"
   }
  ]
 }
