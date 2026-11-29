@@ -800,6 +800,42 @@
    "reason": "^not-exported-api$",
    "detail": "a Python function of the test decorated with|Python item assignment|Python attribute assignment|a test driver that calls a Python callback|Python eval\\(\\)|a Python binary operator .* between a Set|Python integer arithmetic|pure-Python|a Python TypeError for a keyword|a Python value of the test",
    "why": "The helper is Python code of the test: decorated Python functions, Python assignments, eval, Python operators on non-SymPy operands or pure-Python expected values"
+  },
+  {
+   "group": "Python builtins and protocols",
+   "reason": "^(non-call-expression|stateful-iterator-input)$",
+   "detail": "Python|python|math\\.prod|itertools\\.islice|any\\(\\)|all\\(\\)|sorted\\(\\)|eval\\(\\)|test-local helper|__pos__|__bool__|identity",
+   "why": "The compared value is built by Python statements, builtins, identity or truth tests of the test, not by a SymPy operation"
+  },
+  {
+   "group": "SymPy internals that symjs does not port",
+   "reason": "^(non-call-expression|stateful-iterator-input)$",
+   "detail": "private|not ported|which symjs does not port|global factorization cache|_prec|_important_attrs",
+   "why": "The assertion reads a SymPy-internal object, cache or private attribute that the port does not have"
+  },
+  {
+   "group": "Vacuous upstream assertions",
+   "reason": "^non-call-expression$",
+   "detail": "holds for any result and verifies nothing",
+   "why": "The upstream assertion holds for any result"
+  },
+  {
+   "group": "Python builtins and protocols",
+   "reason": "^unsupported-raises$",
+   "detail": "Python (item|attribute) assignment|Python class definition|Python import|operator protocol|Python list mutation|Python eval\\(\\)",
+   "why": "The raises() body is a Python statement (assignment, class definition, import, eval) whose error Python raises"
+  },
+  {
+   "group": "Python builtins and protocols",
+   "reason": "^not-exported-api$",
+   "detail": "^sympy\\.core\\.basic\\.Basic\\.is_same: _aresame of (Python|a Python|Basic\\(Tuple)",
+   "why": "Structural identity of Python objects, not of SymPy expressions"
+  },
+  {
+   "group": "Vacuous upstream assertions",
+   "reason": "^unsupported-assertion$",
+   "detail": "^comprehension over no items",
+   "why": "The comprehension has no items, so the assertion verifies only that producing them does not raise"
   }
  ]
 }
