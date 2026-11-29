@@ -174,8 +174,9 @@ it('inverts positive symbolic bases, factored powers, and nested exponentials', 
   expect(show(solve(parse('a*(x+1)**y-(x+1)**y-2'), x))).toBe('[(2/(a - 1))**(1/y) - 1]');
   expect(show(solve(parse('(7**x)**x+pi'), x))).toBe('[-sqrt(log(pi) + I*pi)/sqrt(log(7)), sqrt(log(pi) + I*pi)/sqrt(log(7))]');
   expect(solve(parse('(2**x)**y'), x)).toEqual([]);
-  expect(() => solve(parse('((x+1)**x)**x-2'), x)).toThrow(NotImplementedError);
-  expect(() => solve(parse('((-2)**x)**x-2'), x)).toThrow(NotImplementedError);
+  // SymPy: [1] and [] (f(x)**g(x) = c by its candidates)
+  expect(show(solve(parse('((x+1)**x)**x-2'), x))).toBe('[1]');
+  expect(solve(parse('((-2)**x)**x-2'), x)).toEqual([]);
   const roots = solve(parse('x**3+y+z'), x);
   expect(roots).toHaveLength(3);
   expect(roots.some((root) => root.equals(parse('(-y-z)**(1/3)')))).toBe(true);
@@ -200,7 +201,8 @@ it('rejects unsupported atan2 inversions and coupled radical forms', () => {
   expect(() => solve(parse('atan2(x,x+1)-pi/4'), x)).toThrow(NotImplementedError);
   expect(() => solveForSymbols(new Fn('atan2', [x]), [x])).toThrow('index');
   expect(() => solve(parse('sqrt(x)+sqrt(x+1)+exp(x)'), x)).toThrow(NotImplementedError);
-  expect(() => solve(parse('sqrt(x)*sqrt(x+1)+sqrt(x+1)+sqrt(x+2)-4'), x)).toThrow(NotImplementedError);
+  // SymPy: the one real root of the radical-free octic
+  expect(show(solve(parse('sqrt(x)*sqrt(x+1)+sqrt(x+1)+sqrt(x+2)-4'), x))).toBe('[CRootOf(x**8 - 4*x**7 - 78*x**6 - 40*x**5 + 1387*x**4 + 3624*x**3 - 7918*x**2 - 34892*x + 25921, 0)]');
   expect(show(solve(parse('sqrt(x)+x-6'), x, { check: false, simplify: false }))).toBe('[4, 9]');
   expect(show(solve(parse('sqrt(x)-2'), x, { check: false, simplify: false }))).toBe('[4]');
   const result = solve(parse('sqrt(x)+sqrt(x+1/y)-3'), x, { check: false, simplify: false });
@@ -887,9 +889,12 @@ describe('unrad', () => {
     }
     expect(sj.unrad(x.add(1))).toBe(sj.NoMatch);
     expect(sj.unrad(parse('sqrt(x)'), sj.symbol('y'))).toBe(sj.NoMatch);
-    expect(() => sj.unrad(parse('sqrt(x) + (x+1)**(1/3) + 1'))).toThrow(sj.NotImplementedError);
-    expect(() => sj.unrad(parse('sin(sqrt(x)) + sqrt(x+1)'))).toThrow(sj.NotImplementedError);
-    expect(() => sj.unrad(parse('(x + 1)**(1/7)'))).toThrow(sj.NotImplementedError);
+    // SymPy unrad results
+    const pair = (r: ReturnType<typeof sj.unrad>): string => (sj.isNoMatch(r) ? 'None' : `(${String(r[0])}, [${r[1].map(String).join(', ')}])`);
+    expect(pair(sj.unrad(parse('sqrt(x) + (x+1)**(1/3) + 1')))).toBe('(_p**3 + 4*_p**2 + 3*_p + 2, [_p, _p**2 - x])');
+    expect(pair(sj.unrad(parse('sin(sqrt(x)) + sqrt(x+1)')))).toBe('(x - sin(sqrt(x))**2 + 1, [])');
+    expect(pair(sj.unrad(parse('(x + 1)**(1/7)')))).toBe('(x + 1, [])');
+    expect(pair(sj.unrad(parse('sqrt(x)*exp(sqrt(x)) + 1')))).toBe('None');
   });
   it('returns the change of variable for common-base radicals', () => {
     const result = sj.unrad(parse('sqrt(x) + x**(1/3) - 2'));
@@ -1122,4 +1127,43 @@ it('controls forced combination of logarithms in scalar equations', () => {
   const eq = parse('z-log(x)+log(y/x/(y**2/x**2-1))');
   expect(solve(eq, x, { force: true })).toHaveLength(2);
   expect(() => solve(eq, x, { force: false })).toThrow(NotImplementedError);
+});
+
+describe('SymPy _tsolve and unrad forms', () => {
+  const x = new Sym('x');
+  it('solves powers of a constant base that is not known to be positive', () => {
+    expect(show(solve(parse('z**x - y'), x))).toBe('[log(y)/log(z)]');
+    expect(show(solve(parse('b**x - b**2'), x))).toBe('[2]');
+    expect(show(solve(parse('(1 + I)**x - 2*I'), x))).toBe('[2]');
+    expect(show(solve(parse('(-sqrt(sqrt(2)))**x - 2'), x))).toBe('[4, log(2)/(log(2**(1/4)) + I*pi)]');
+    expect(show(solve(parse('(-2)**x - 3'), x))).toBe('[log(3)/(log(2) + I*pi)]');
+    expect(solve(parse('(-2)**x'), x)).toEqual([]);
+    // a rational exponent guess with a large numerator is not tried
+    expect(solve(parse('(-101/100)**x - (101/100)**1001'), x)).toHaveLength(1);
+    expect(solve(new Pow(S.Zero, x).add(-2), x)).toEqual([]);
+  });
+  it('solves f(x)**g(x) = c by its logarithmic form and candidates', () => {
+    expect(show(solve(parse('x**(x + 4) - 4'), x))).toBe('[-2]');
+    expect(show(solve(parse('x**(x + 1/2) - 4*sqrt(2)'), x))).toBe('[2]');
+    expect(show(solve(parse('(x**2 - 2*x - 1)**(x**2 - 3) - 1/(1 - 2*sqrt(2))'), x))).toBe('[sqrt(2)]');
+    expect(show(solve(parse('x**x - I'), x))).toBe('[exp(LambertW(I*pi/2))]');
+  });
+  it('removes radicals with SymPy unrad', () => {
+    const r = unrad(parse('(x**3 + 3*x**2 + 3*x + 1)**(1/3) + sqrt(x + 1) - 3'));
+    expect(isNoMatch(r) ? 'None' : `(${String(r[0])}, [${r[1].map(String).join(', ')}])`).toBe('(_p + (_p**6)**(1/3) - 3, [_p, _p**2 - x - 1])');
+    expect(show(solve(parse('sqrt(2*x + 9) - sqrt(x + 1) - sqrt(x + 4)'), x))).toBe('[0]');
+    expect(show(solve(parse('sqrt(x)*sqrt(x - 7) - 12'), x))).toBe('[16]');
+    expect(solve(parse('sqrt(x) - sqrt(x - 1) + sqrt(sqrt(x))'), x)).toEqual([]);
+    // the radical-free equation of degree 7 has irrational coefficients: it is not solved
+    const eq = parse('-x + (1/2 - sqrt(3)*I/2)*(3*x**3/2 - x*(3*x**2 - 34)/2 + sqrt((-3*x**3 + x*(3*x**2 - 34) + 90)**2/4 - 39304/27) - 45)**(1/3) + 34/(3*(1/2 - sqrt(3)*I/2)*(3*x**3/2 - x*(3*x**2 - 34)/2 + sqrt((-3*x**3 + x*(3*x**2 - 34) + 90)**2/4 - 39304/27) - 45)**(1/3))');
+    expect(() => solve(eq, x)).toThrow(NotImplementedError);
+    // no change of variable inverts either radical
+    expect(() => unrad(parse('(x + sin(x))**(1/3) + (x + cos(x))**(1/5) - 2'))).toThrow('no successful change of variable found');
+    expect(() => solve(parse('sqrt(x) + (x+1)**(1/3) + (x+2)**(1/5) - 1'), x)).toThrow(NotImplementedError);
+    // the second change of variable is the reverse one
+    expect(() => unrad(parse('(x**5 + x + 1)**(1/3) + (x**7 - x + 1)**(1/5) - 2'))).toThrow('no successful change of variable found');
+  });
+  it('solves x**x = c through its logarithmic form', () => {
+    expect(show(solve(parse('x**x - 2'), x))).toBe('[exp(LambertW(log(2)))]');
+  });
 });
