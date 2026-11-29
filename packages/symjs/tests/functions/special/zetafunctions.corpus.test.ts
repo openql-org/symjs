@@ -452,6 +452,10 @@ describe("sympy/functions/special/tests/test_zeta_functions.py", () => {
     const z = new Sym('z');
     expect(sympyStr(simplify(new Mul([new Pow(new Add([rational(1), new Mul([rational(-1), z])]), rational(3)), new Add([new Mul([z, new Pow(new Add([rational(1), new Mul([rational(-1), z])]), rational(-1))]), new Mul([rational(2), new Pow(z, rational(3)), new Pow(new Add([rational(1), new Mul([rational(-1), z])]), rational(-3))]), new Mul([rational(3), new Pow(z, rational(2)), new Pow(new Add([rational(1), new Mul([rational(-1), z])]), rational(-2))])])])))).toBe('z*(z + 1)');
   });
+  // a primitive result that no library call returned
+  //   assert myexpand(polylog(-5, z), None)
+  //   => True
+  it.todo("test_polylog_expansion:171");
   it("test_polylog_series:175", () => {
     const z = new Sym('z');
     expect(sympyStr(series(fn('polylog', [rational(1), z]), z, sympify(0), 5, '+', {}))).toBe('z + z**2/2 + z**3/3 + z**4/4 + O(z**5)');
@@ -732,6 +736,10 @@ describe("sympy/functions/special/tests/test_zeta_functions.py", () => {
     const [z, a] = symbols('z a');
     expect(sympyStr(expandFunc(fn('lerchphi', [z, rational(-1), a])).equals(new Add([new Mul([a, new Pow(new Add([rational(1), new Mul([rational(-1), z])]), rational(-1))]), new Mul([z, new Pow(new Add([rational(1), new Mul([rational(-1), z])]), rational(-2))])])))).toBe('True');
   });
+  // a primitive result that no library call returned
+  //   assert myexpand(lerchphi(z, -3, a), None)
+  //   => True
+  it.todo("test_lerchphi_expansion:213");
   it.fails("test_lerchphi_expansion:215", () => {
     const [z, s] = symbols('z s');
     expect(sympyStr(expandFunc(fn('lerchphi', [z, s, rational(1, 2)])).equals(new Mul([new Pow(rational(2), new Add([rational(-1), s])), new Add([new Mul([new Pow(z, rational(-1, 2)), fn('polylog', [s, new Pow(z, rational(1, 2))])]), new Mul([rational(-1), new Pow(z, rational(-1, 2)), fn('polylog', [s, new Mul([new Pow(z, rational(1, 2)), fn('exp_polar', [new Mul([pi, I])])])])])])])))).toBe('True');
@@ -740,10 +748,38 @@ describe("sympy/functions/special/tests/test_zeta_functions.py", () => {
     const [z, s] = symbols('z s');
     expect(sympyStr(expandFunc(fn('lerchphi', [z, s, rational(2)])).equals(new Add([new Mul([rational(-1), new Pow(z, rational(-1))]), new Mul([new Pow(z, rational(-2)), fn('polylog', [s, z])])])))).toBe('True');
   });
+  // a primitive result that no library call returned
+  //   assert myexpand(lerchphi(z, s, Rational(3, 2)), None)
+  //   => True
+  it.todo("test_lerchphi_expansion:219");
+  // a primitive result that no library call returned
+  //   assert myexpand(lerchphi(z, s, Rational(7, 3)), None)
+  //   => True
+  it.todo("test_lerchphi_expansion:220");
+  // a primitive result that no library call returned
+  //   assert myexpand(lerchphi(z, s, Rational(-1, 3)), None)
+  //   => True
+  it.todo("test_lerchphi_expansion:221");
+  // a primitive result that no library call returned
+  //   assert myexpand(lerchphi(z, s, Rational(-5, 2)), None)
+  //   => True
+  it.todo("test_lerchphi_expansion:222");
   it.fails("test_lerchphi_expansion:225", () => {
     const [s, a] = symbols('s a');
     expect(sympyStr(expandFunc(fn('lerchphi', [rational(-1), s, a])).equals(new Add([new Mul([new Pow(rational(2), new Mul([rational(-1), s])), fn('zeta', [s, new Mul([rational(1, 2), a])])]), new Mul([rational(-1), new Pow(rational(2), new Mul([rational(-1), s])), fn('zeta', [s, new Add([rational(1, 2), new Mul([rational(1, 2), a])])])])])))).toBe('True');
   });
+  // a primitive result that no library call returned
+  //   assert myexpand(lerchphi(I, s, a), None)
+  //   => True
+  it.todo("test_lerchphi_expansion:227");
+  // a primitive result that no library call returned
+  //   assert myexpand(lerchphi(-I, s, a), None)
+  //   => True
+  it.todo("test_lerchphi_expansion:228");
+  // a primitive result that no library call returned
+  //   assert myexpand(lerchphi(exp(I*pi*Rational(2, 5)), s, a), None)
+  //   => True
+  it.todo("test_lerchphi_expansion:229");
   // printed with head:stieltjes
   //   assert isinstance(stieltjes(x), stieltjes)
   //   => True

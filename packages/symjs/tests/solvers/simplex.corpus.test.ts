@@ -55,6 +55,10 @@ describe("doctests of sympy.solvers.simplex", () => {
 });
 
 describe("sympy/solvers/tests/test_simplex.py", () => {
+  it("test_lp:33", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(lpmax(new Add([new Mul([rational(-1), x]), new Mul([rational(-1), y]), new Mul([rational(-5), z])]), [Relational(new Add([y, new Mul([rational(2), z])]), rational(3), '<=', { evaluate: false }), Relational(new Add([new Mul([rational(-1), x]), new Mul([rational(-3), z])]), rational(-2), '<=', { evaluate: false }), Relational(new Add([y, new Mul([rational(2), x]), new Mul([rational(7), z])]), rational(5), '<=', { evaluate: false }), Relational(x, rational(0), '>=', { evaluate: false }), Relational(y, rational(0), '>=', { evaluate: false }), Relational(z, rational(0), '>=', { evaluate: false })]), 't')).toBe('(-2, {x: 2, y: 0, z: 0})');
+  });
   it("test_lp:34", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(subs(new Add([new Mul([rational(-1), x]), new Mul([rational(-1), y]), new Mul([rational(-5), z])]), new Map<Sym, Rational>([[x, rational(2)], [y, rational(0)], [z, rational(0)]])))).toBe('-2');
@@ -82,6 +86,10 @@ describe("sympy/solvers/tests/test_simplex.py", () => {
   it("test_lp:36 (6)", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(subs(Relational(z, rational(0), '>=', { evaluate: false }), new Map<Sym, Rational>([[x, rational(2)], [y, rational(0)], [z, rational(0)]])))).toBe('True');
+  });
+  it("test_lp:44", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(lpmax(new Add([new Mul([rational(-1), x]), new Mul([rational(-1), y]), new Mul([rational(-5), z])]), [Relational(new Add([x, new Mul([rational(-1), y]), new Mul([rational(2), z])]), rational(3), '<=', { evaluate: false }), Relational(new Add([new Mul([rational(-1), x]), new Mul([rational(-3), z]), new Mul([rational(2), y])]), rational(-2), '<=', { evaluate: false }), Relational(new Add([y, new Mul([rational(-7), z]), new Mul([rational(2), x])]), rational(-5), '<=', { evaluate: false }), Relational(x, rational(0), '>=', { evaluate: false }), Relational(y, rational(0), '>=', { evaluate: false }), Relational(z, rational(0), '>=', { evaluate: false })]), 't')).toBe('(-25/7, {x: 0, y: 0, z: 5/7})');
   });
   it("test_lp:45", () => {
     const [x, y, z] = symbols('x y z');
@@ -111,6 +119,10 @@ describe("sympy/solvers/tests/test_simplex.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(subs(Relational(z, rational(0), '>=', { evaluate: false }), new Map<Sym, Rational>([[x, rational(0)], [y, rational(0)], [z, rational(5, 7)]])))).toBe('True');
   });
+  it("test_lp:56", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(lpmax(new Add([rational(2), new Mul([rational(-1), x]), new Mul([rational(-1), y]), new Mul([rational(-5), z])]), [Relational(new Add([x, new Mul([rational(-1), y]), new Mul([rational(2), z])]), rational(-4), '<=', { evaluate: false }), Relational(new Add([new Mul([rational(-1), x]), new Mul([rational(-3), z]), new Mul([rational(2), y])]), rational(8), '<=', { evaluate: false }), Relational(new Add([y, new Mul([rational(-7), z]), new Mul([rational(2), x])]), rational(10), '<=', { evaluate: false }), Relational(x, rational(0), '>=', { evaluate: false }), Relational(y, rational(0), '>=', { evaluate: false }), Relational(z, rational(0), '>=', { evaluate: false })]), 't')).toBe('(-2, {x: 0, y: 4, z: 0})');
+  });
   it("test_lp:57", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(subs(new Add([rational(2), new Mul([rational(-1), x]), new Mul([rational(-1), y]), new Mul([rational(-5), z])]), new Map<Sym, Rational>([[x, rational(0)], [y, rational(4)], [z, rational(0)]])))).toBe('-2');
@@ -139,6 +151,10 @@ describe("sympy/solvers/tests/test_simplex.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(subs(Relational(z, rational(0), '>=', { evaluate: false }), new Map<Sym, Rational>([[x, rational(0)], [y, rational(4)], [z, rational(0)]])))).toBe('True');
   });
+  it("test_lp:71", () => {
+    const [x1, x4, x3, x2] = symbols('x1 x4 x3 x2');
+    expect(sympyStr(lpmax(new Add([x1, new Mul([rational(-1), x4]), new Mul([rational(-3), x3]), new Mul([rational(-2), x2])]), [Relational(new Add([x1, new Mul([rational(-1), x2]), new Mul([rational(-1), x4]), new Mul([rational(-2), x3])]), rational(4), '<=', { evaluate: false }), Relational(new Add([x3, new Mul([rational(-4), x4]), new Mul([rational(2), x1])]), rational(2), '<=', { evaluate: false }), Relational(new Add([x2, x4, new Mul([rational(-2), x1])]), rational(1), '<=', { evaluate: false }), Relational(x1, rational(0), '>=', { evaluate: false }), Relational(x2, rational(0), '>=', { evaluate: false }), Relational(x3, rational(0), '>=', { evaluate: false }), Relational(x4, rational(0), '>=', { evaluate: false })]), 't')).toBe('(4, {x1: 7, x2: 0, x3: 0, x4: 3})');
+  });
   it("test_lp:81", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(subs(new Add([new Mul([rational(-1), x]), new Mul([rational(-1), y]), new Mul([rational(-5), z])]), new Map<Sym, Rational>([[x, rational(0)], [y, rational(4)], [z, rational(0)]])))).toBe('-4');
@@ -166,6 +182,10 @@ describe("sympy/solvers/tests/test_simplex.py", () => {
   it("test_lp:83 (6)", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(subs(Relational(z, rational(0), '>=', { evaluate: false }), new Map<Sym, Rational>([[x, rational(0)], [y, rational(4)], [z, rational(0)]])))).toBe('True');
+  });
+  it("test_lp:123", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(lpmax(x, [Relational(x, y, '==', { evaluate: false }), Relational(y, z, '==', { evaluate: false }), Relational(z, rational(3), '<=', { evaluate: false })]), 't')).toBe('(3, {x: 3, y: 3, z: 3})');
   });
   it("test_lp:124", () => {
     const [x, y, z] = symbols('x y z');

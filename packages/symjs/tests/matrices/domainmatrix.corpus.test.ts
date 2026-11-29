@@ -2009,6 +2009,11 @@ describe("sympy/polys/matrices/tests/test_domainmatrix.py", () => {
   it("test_DomainMatrix_extract:1350 (4)", () => {
     expect(() => new DomainMatrix([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(4))]], [2, 2], ZZ, { fmt: 'sparse' }).extract([0], [-3])).toThrow(RangeError);
   });
+  it("test_DomainMatrix_setitem:1356", () => {
+    const v1 = new DomainMatrix(new Map([[2, new Map([[2, 1]])], [4, new Map([[4, 1]])]]), [5, 5], ZZ);
+    v1.setitem(2, 2, rational(2));
+    expect(sympyStr(v1)).toBe('DomainMatrix({2: {2: 2}, 4: {4: 1}}, (5, 5), ZZ)');
+  });
   it("test_DomainMatrix_fflu:1374", () => {
     expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
   });
@@ -3972,8 +3977,24 @@ describe("sympy/polys/matrices/tests/test_inverse.py", () => {
     expect(() => SDM.fromList([[QQ.fromSympy(rational(1)), QQ.fromSympy(rational(2)), QQ.fromSympy(rational(3))], [QQ.fromSympy(rational(4)), QQ.fromSympy(rational(5)), QQ.fromSympy(rational(6))], [QQ.fromSympy(rational(7)), QQ.fromSympy(rational(8)), QQ.fromSympy(rational(9))]], [3, 3], QQ).inv()).toThrow(DMNonInvertibleMatrixError);
   });
   it("test_dense_ddm_iinv:140", () => {
-    expect(sympyStr(new DDM([], [0, 0], QQ).copy())).toBe('[]');
+    expect(sympyStr(new DDM([], [0, 0], QQ))).toBe('[]');
   });
+  // the generated test does not reproduce the replay
+  //   assert A_result == A_inv
+  //   => [[1/2]]
+  it.todo("test_dense_ddm_iinv:140 (2)");
+  // the generated test does not reproduce the replay
+  //   assert A_result == A_inv
+  //   => [[1/2, 0], [0, 1/2]]
+  it.todo("test_dense_ddm_iinv:140 (3)");
+  // the generated test does not reproduce the replay
+  //   assert A_result == A_inv
+  //   => [[-2, 1], [3/2, -1/2]]
+  it.todo("test_dense_ddm_iinv:140 (4)");
+  // the generated test does not reproduce the replay
+  //   assert A_result == A_inv
+  //   => [[1/2, -1/2, 1/2], [0, 1/2, -1/2], [0, 0, 1/2]]
+  it.todo("test_dense_ddm_iinv:140 (5)");
   it("test_dense_ddm_iinv:142", () => {
     expect(() => ddmIinv(new DDM([[QQ.fromSympy(rational(1)), QQ.fromSympy(rational(2)), QQ.fromSympy(rational(3))], [QQ.fromSympy(rational(4)), QQ.fromSympy(rational(5)), QQ.fromSympy(rational(6))], [QQ.fromSympy(rational(7)), QQ.fromSympy(rational(8)), QQ.fromSympy(rational(9))]], [3, 3], QQ), new DDM([[QQ.fromSympy(rational(1)), QQ.fromSympy(rational(2)), QQ.fromSympy(rational(3))], [QQ.fromSympy(rational(4)), QQ.fromSympy(rational(5)), QQ.fromSympy(rational(6))], [QQ.fromSympy(rational(7)), QQ.fromSympy(rational(8)), QQ.fromSympy(rational(9))]], [3, 3], QQ), QQ)).toThrow(DMNonInvertibleMatrixError);
   });
@@ -4861,11 +4882,106 @@ describe("sympy/polys/matrices/tests/test_xxm.py", () => {
   it("test_XDM_getitem:357 (40)", () => {
     expect(() => SDM.fromList([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ).getitem(2, 2)).toThrow(RangeError);
   });
+  it("test_XDM_setitem:367", () => {
+    const v1 = DM([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)]], ZZ).toDdm();
+    v1.setitem(0, 0, 6);
+    expect(sympyStr(v1)).toBe('[[6, 1, 2], [3, 4, 5]]');
+  });
+  it("test_XDM_setitem:370", () => {
+    const v1 = DM([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)]], ZZ).toDdm();
+    v1.setitem(0, 0, 6);
+    v1.setitem(0, 1, 7);
+    expect(sympyStr(v1)).toBe('[[6, 7, 2], [3, 4, 5]]');
+  });
+  it("test_XDM_setitem:373", () => {
+    const v1 = DM([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)]], ZZ).toDdm();
+    v1.setitem(0, 0, 6);
+    v1.setitem(0, 1, 7);
+    v1.setitem(0, 2, 8);
+    expect(sympyStr(v1)).toBe('[[6, 7, 8], [3, 4, 5]]');
+  });
+  it("test_XDM_setitem:376", () => {
+    const v1 = DM([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)]], ZZ).toDdm();
+    v1.setitem(0, 0, 6);
+    v1.setitem(0, 1, 7);
+    v1.setitem(0, 2, 8);
+    v1.setitem(0, -1, 9);
+    expect(sympyStr(v1)).toBe('[[6, 7, 9], [3, 4, 5]]');
+  });
+  it("test_XDM_setitem:379", () => {
+    const v1 = DM([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)]], ZZ).toDdm();
+    v1.setitem(0, 0, 6);
+    v1.setitem(0, 1, 7);
+    v1.setitem(0, 2, 8);
+    v1.setitem(0, -1, 9);
+    v1.setitem(0, -2, 10);
+    expect(sympyStr(v1)).toBe('[[6, 10, 9], [3, 4, 5]]');
+  });
+  it("test_XDM_setitem:382", () => {
+    const v1 = DM([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)]], ZZ).toDdm();
+    v1.setitem(0, 0, 6);
+    v1.setitem(0, 1, 7);
+    v1.setitem(0, 2, 8);
+    v1.setitem(0, -1, 9);
+    v1.setitem(0, -2, 10);
+    v1.setitem(0, -3, 11);
+    expect(sympyStr(v1)).toBe('[[11, 10, 9], [3, 4, 5]]');
+  });
   it("test_XDM_setitem:384", () => {
     expect(() => new DDM([[ZZ.fromSympy(rational(11)), ZZ.fromSympy(rational(10)), ZZ.fromSympy(rational(9))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(4)), ZZ.fromSympy(rational(5))]], [2, 3], ZZ).setitem(0, 3, 12)).toThrow(RangeError);
   });
   it("test_XDM_setitem:385", () => {
     expect(() => new DDM([[ZZ.fromSympy(rational(11)), ZZ.fromSympy(rational(10)), ZZ.fromSympy(rational(9))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(4)), ZZ.fromSympy(rational(5))]], [2, 3], ZZ).setitem(0, -4, 13)).toThrow(RangeError);
+  });
+  it("test_XDM_setitem:388", () => {
+    const v1 = DM([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)]], ZZ).toDdm();
+    v1.setitem(0, 0, 6);
+    v1.setitem(0, 1, 7);
+    v1.setitem(0, 2, 8);
+    v1.setitem(0, -1, 9);
+    v1.setitem(0, -2, 10);
+    v1.setitem(0, -3, 11);
+    v1.setitem(1, 0, 14);
+    expect(sympyStr(v1)).toBe('[[11, 10, 9], [14, 4, 5]]');
+  });
+  it("test_XDM_setitem:391", () => {
+    const v1 = DM([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)]], ZZ).toDdm();
+    v1.setitem(0, 0, 6);
+    v1.setitem(0, 1, 7);
+    v1.setitem(0, 2, 8);
+    v1.setitem(0, -1, 9);
+    v1.setitem(0, -2, 10);
+    v1.setitem(0, -3, 11);
+    v1.setitem(1, 0, 14);
+    v1.setitem(1, 1, 15);
+    expect(sympyStr(v1)).toBe('[[11, 10, 9], [14, 15, 5]]');
+  });
+  it("test_XDM_setitem:394", () => {
+    const v1 = DM([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)]], ZZ).toDdm();
+    v1.setitem(0, 0, 6);
+    v1.setitem(0, 1, 7);
+    v1.setitem(0, 2, 8);
+    v1.setitem(0, -1, 9);
+    v1.setitem(0, -2, 10);
+    v1.setitem(0, -3, 11);
+    v1.setitem(1, 0, 14);
+    v1.setitem(1, 1, 15);
+    v1.setitem(-1, 1, 16);
+    expect(sympyStr(v1)).toBe('[[11, 10, 9], [14, 16, 5]]');
+  });
+  it("test_XDM_setitem:397", () => {
+    const v1 = DM([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)]], ZZ).toDdm();
+    v1.setitem(0, 0, 6);
+    v1.setitem(0, 1, 7);
+    v1.setitem(0, 2, 8);
+    v1.setitem(0, -1, 9);
+    v1.setitem(0, -2, 10);
+    v1.setitem(0, -3, 11);
+    v1.setitem(1, 0, 14);
+    v1.setitem(1, 1, 15);
+    v1.setitem(-1, 1, 16);
+    v1.setitem(-2, 1, 17);
+    expect(sympyStr(v1)).toBe('[[11, 17, 9], [14, 16, 5]]');
   });
   it("test_XDM_setitem:399", () => {
     expect(() => new DDM([[ZZ.fromSympy(rational(11)), ZZ.fromSympy(rational(17)), ZZ.fromSympy(rational(9))], [ZZ.fromSympy(rational(14)), ZZ.fromSympy(rational(16)), ZZ.fromSympy(rational(5))]], [2, 3], ZZ).setitem(2, 0, 18)).toThrow(RangeError);
@@ -4873,17 +4989,402 @@ describe("sympy/polys/matrices/tests/test_xxm.py", () => {
   it("test_XDM_setitem:400", () => {
     expect(() => new DDM([[ZZ.fromSympy(rational(11)), ZZ.fromSympy(rational(17)), ZZ.fromSympy(rational(9))], [ZZ.fromSympy(rational(14)), ZZ.fromSympy(rational(16)), ZZ.fromSympy(rational(5))]], [2, 3], ZZ).setitem(-3, 0, 19)).toThrow(RangeError);
   });
+  it("test_XDM_setitem:403", () => {
+    const v1 = DM([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)]], ZZ).toDdm();
+    v1.setitem(0, 0, 6);
+    v1.setitem(0, 1, 7);
+    v1.setitem(0, 2, 8);
+    v1.setitem(0, -1, 9);
+    v1.setitem(0, -2, 10);
+    v1.setitem(0, -3, 11);
+    v1.setitem(1, 0, 14);
+    v1.setitem(1, 1, 15);
+    v1.setitem(-1, 1, 16);
+    v1.setitem(-2, 1, 17);
+    v1.setitem(1, 2, 0);
+    expect(sympyStr(v1)).toBe('[[11, 17, 9], [14, 16, 0]]');
+  });
+  it("test_XDM_setitem:406", () => {
+    const v1 = DM([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)]], ZZ).toDdm();
+    v1.setitem(0, 0, 6);
+    v1.setitem(0, 1, 7);
+    v1.setitem(0, 2, 8);
+    v1.setitem(0, -1, 9);
+    v1.setitem(0, -2, 10);
+    v1.setitem(0, -3, 11);
+    v1.setitem(1, 0, 14);
+    v1.setitem(1, 1, 15);
+    v1.setitem(-1, 1, 16);
+    v1.setitem(-2, 1, 17);
+    v1.setitem(1, 2, 0);
+    v1.setitem(1, -2, 0);
+    expect(sympyStr(v1)).toBe('[[11, 17, 9], [14, 0, 0]]');
+  });
+  it("test_XDM_setitem:409", () => {
+    const v1 = DM([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)]], ZZ).toDdm();
+    v1.setitem(0, 0, 6);
+    v1.setitem(0, 1, 7);
+    v1.setitem(0, 2, 8);
+    v1.setitem(0, -1, 9);
+    v1.setitem(0, -2, 10);
+    v1.setitem(0, -3, 11);
+    v1.setitem(1, 0, 14);
+    v1.setitem(1, 1, 15);
+    v1.setitem(-1, 1, 16);
+    v1.setitem(-2, 1, 17);
+    v1.setitem(1, 2, 0);
+    v1.setitem(1, -2, 0);
+    v1.setitem(1, -3, 0);
+    expect(sympyStr(v1)).toBe('[[11, 17, 9], [0, 0, 0]]');
+  });
+  it("test_XDM_setitem:412", () => {
+    const v1 = DM([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)]], ZZ).toDdm();
+    v1.setitem(0, 0, 6);
+    v1.setitem(0, 1, 7);
+    v1.setitem(0, 2, 8);
+    v1.setitem(0, -1, 9);
+    v1.setitem(0, -2, 10);
+    v1.setitem(0, -3, 11);
+    v1.setitem(1, 0, 14);
+    v1.setitem(1, 1, 15);
+    v1.setitem(-1, 1, 16);
+    v1.setitem(-2, 1, 17);
+    v1.setitem(1, 2, 0);
+    v1.setitem(1, -2, 0);
+    v1.setitem(1, -3, 0);
+    v1.setitem(0, 0, 0);
+    expect(sympyStr(v1)).toBe('[[0, 17, 9], [0, 0, 0]]');
+  });
+  it("test_XDM_setitem:415", () => {
+    const v1 = DM([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)]], ZZ).toDdm();
+    v1.setitem(0, 0, 6);
+    v1.setitem(0, 1, 7);
+    v1.setitem(0, 2, 8);
+    v1.setitem(0, -1, 9);
+    v1.setitem(0, -2, 10);
+    v1.setitem(0, -3, 11);
+    v1.setitem(1, 0, 14);
+    v1.setitem(1, 1, 15);
+    v1.setitem(-1, 1, 16);
+    v1.setitem(-2, 1, 17);
+    v1.setitem(1, 2, 0);
+    v1.setitem(1, -2, 0);
+    v1.setitem(1, -3, 0);
+    v1.setitem(0, 0, 0);
+    v1.setitem(0, -1, 0);
+    expect(sympyStr(v1)).toBe('[[0, 17, 0], [0, 0, 0]]');
+  });
+  it("test_XDM_setitem:418", () => {
+    const v1 = DM([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)]], ZZ).toDdm();
+    v1.setitem(0, 0, 6);
+    v1.setitem(0, 1, 7);
+    v1.setitem(0, 2, 8);
+    v1.setitem(0, -1, 9);
+    v1.setitem(0, -2, 10);
+    v1.setitem(0, -3, 11);
+    v1.setitem(1, 0, 14);
+    v1.setitem(1, 1, 15);
+    v1.setitem(-1, 1, 16);
+    v1.setitem(-2, 1, 17);
+    v1.setitem(1, 2, 0);
+    v1.setitem(1, -2, 0);
+    v1.setitem(1, -3, 0);
+    v1.setitem(0, 0, 0);
+    v1.setitem(0, -1, 0);
+    expect(sympyStr(v1)).toBe('[[0, 17, 0], [0, 0, 0]]');
+  });
+  it("test_XDM_setitem:421", () => {
+    const v1 = DM([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)]], ZZ).toDdm();
+    v1.setitem(0, 0, 6);
+    v1.setitem(0, 1, 7);
+    v1.setitem(0, 2, 8);
+    v1.setitem(0, -1, 9);
+    v1.setitem(0, -2, 10);
+    v1.setitem(0, -3, 11);
+    v1.setitem(1, 0, 14);
+    v1.setitem(1, 1, 15);
+    v1.setitem(-1, 1, 16);
+    v1.setitem(-2, 1, 17);
+    v1.setitem(1, 2, 0);
+    v1.setitem(1, -2, 0);
+    v1.setitem(1, -3, 0);
+    v1.setitem(0, 0, 0);
+    v1.setitem(0, -1, 0);
+    v1.setitem(0, -2, 0);
+    expect(sympyStr(v1)).toBe('[[0, 0, 0], [0, 0, 0]]');
+  });
+  it("test_XDM_setitem:424", () => {
+    const v1 = DM([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)]], ZZ).toDdm();
+    v1.setitem(0, 0, 6);
+    v1.setitem(0, 1, 7);
+    v1.setitem(0, 2, 8);
+    v1.setitem(0, -1, 9);
+    v1.setitem(0, -2, 10);
+    v1.setitem(0, -3, 11);
+    v1.setitem(1, 0, 14);
+    v1.setitem(1, 1, 15);
+    v1.setitem(-1, 1, 16);
+    v1.setitem(-2, 1, 17);
+    v1.setitem(1, 2, 0);
+    v1.setitem(1, -2, 0);
+    v1.setitem(1, -3, 0);
+    v1.setitem(0, 0, 0);
+    v1.setitem(0, -1, 0);
+    v1.setitem(0, -2, 0);
+    v1.setitem(0, -3, 1);
+    expect(sympyStr(v1)).toBe('[[1, 0, 0], [0, 0, 0]]');
+  });
+  it("test_XDM_setitem:367 (2)", () => {
+    const v1 = DM([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)]], ZZ).toSdm();
+    v1.setitem(0, 0, 6);
+    expect(sympyMatches(v1, '{0: {0: 6, 1: 1, 2: 2}, 1: {0: 3, 1: 4, 2: 5}}')).toBe(true);
+  });
+  it("test_XDM_setitem:370 (2)", () => {
+    const v1 = DM([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)]], ZZ).toSdm();
+    v1.setitem(0, 0, 6);
+    v1.setitem(0, 1, 7);
+    expect(sympyMatches(v1, '{0: {0: 6, 1: 7, 2: 2}, 1: {0: 3, 1: 4, 2: 5}}')).toBe(true);
+  });
+  it("test_XDM_setitem:373 (2)", () => {
+    const v1 = DM([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)]], ZZ).toSdm();
+    v1.setitem(0, 0, 6);
+    v1.setitem(0, 1, 7);
+    v1.setitem(0, 2, 8);
+    expect(sympyMatches(v1, '{0: {0: 6, 1: 7, 2: 8}, 1: {0: 3, 1: 4, 2: 5}}')).toBe(true);
+  });
+  it("test_XDM_setitem:376 (2)", () => {
+    const v1 = DM([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)]], ZZ).toSdm();
+    v1.setitem(0, 0, 6);
+    v1.setitem(0, 1, 7);
+    v1.setitem(0, 2, 8);
+    v1.setitem(0, -1, 9);
+    expect(sympyMatches(v1, '{0: {0: 6, 1: 7, 2: 9}, 1: {0: 3, 1: 4, 2: 5}}')).toBe(true);
+  });
+  it("test_XDM_setitem:379 (2)", () => {
+    const v1 = DM([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)]], ZZ).toSdm();
+    v1.setitem(0, 0, 6);
+    v1.setitem(0, 1, 7);
+    v1.setitem(0, 2, 8);
+    v1.setitem(0, -1, 9);
+    v1.setitem(0, -2, 10);
+    expect(sympyMatches(v1, '{0: {0: 6, 1: 10, 2: 9}, 1: {0: 3, 1: 4, 2: 5}}')).toBe(true);
+  });
+  it("test_XDM_setitem:382 (2)", () => {
+    const v1 = DM([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)]], ZZ).toSdm();
+    v1.setitem(0, 0, 6);
+    v1.setitem(0, 1, 7);
+    v1.setitem(0, 2, 8);
+    v1.setitem(0, -1, 9);
+    v1.setitem(0, -2, 10);
+    v1.setitem(0, -3, 11);
+    expect(sympyMatches(v1, '{0: {0: 11, 1: 10, 2: 9}, 1: {0: 3, 1: 4, 2: 5}}')).toBe(true);
+  });
   it("test_XDM_setitem:384 (2)", () => {
     expect(() => SDM.fromList([[ZZ.fromSympy(rational(11)), ZZ.fromSympy(rational(10)), ZZ.fromSympy(rational(9))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(4)), ZZ.fromSympy(rational(5))]], [2, 3], ZZ).setitem(0, 3, 12)).toThrow(RangeError);
   });
   it("test_XDM_setitem:385 (2)", () => {
     expect(() => SDM.fromList([[ZZ.fromSympy(rational(11)), ZZ.fromSympy(rational(10)), ZZ.fromSympy(rational(9))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(4)), ZZ.fromSympy(rational(5))]], [2, 3], ZZ).setitem(0, -4, 13)).toThrow(RangeError);
   });
+  it("test_XDM_setitem:388 (2)", () => {
+    const v1 = DM([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)]], ZZ).toSdm();
+    v1.setitem(0, 0, 6);
+    v1.setitem(0, 1, 7);
+    v1.setitem(0, 2, 8);
+    v1.setitem(0, -1, 9);
+    v1.setitem(0, -2, 10);
+    v1.setitem(0, -3, 11);
+    v1.setitem(1, 0, 14);
+    expect(sympyMatches(v1, '{0: {0: 11, 1: 10, 2: 9}, 1: {0: 14, 1: 4, 2: 5}}')).toBe(true);
+  });
+  it("test_XDM_setitem:391 (2)", () => {
+    const v1 = DM([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)]], ZZ).toSdm();
+    v1.setitem(0, 0, 6);
+    v1.setitem(0, 1, 7);
+    v1.setitem(0, 2, 8);
+    v1.setitem(0, -1, 9);
+    v1.setitem(0, -2, 10);
+    v1.setitem(0, -3, 11);
+    v1.setitem(1, 0, 14);
+    v1.setitem(1, 1, 15);
+    expect(sympyMatches(v1, '{0: {0: 11, 1: 10, 2: 9}, 1: {0: 14, 1: 15, 2: 5}}')).toBe(true);
+  });
+  it("test_XDM_setitem:394 (2)", () => {
+    const v1 = DM([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)]], ZZ).toSdm();
+    v1.setitem(0, 0, 6);
+    v1.setitem(0, 1, 7);
+    v1.setitem(0, 2, 8);
+    v1.setitem(0, -1, 9);
+    v1.setitem(0, -2, 10);
+    v1.setitem(0, -3, 11);
+    v1.setitem(1, 0, 14);
+    v1.setitem(1, 1, 15);
+    v1.setitem(-1, 1, 16);
+    expect(sympyMatches(v1, '{0: {0: 11, 1: 10, 2: 9}, 1: {0: 14, 1: 16, 2: 5}}')).toBe(true);
+  });
+  it("test_XDM_setitem:397 (2)", () => {
+    const v1 = DM([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)]], ZZ).toSdm();
+    v1.setitem(0, 0, 6);
+    v1.setitem(0, 1, 7);
+    v1.setitem(0, 2, 8);
+    v1.setitem(0, -1, 9);
+    v1.setitem(0, -2, 10);
+    v1.setitem(0, -3, 11);
+    v1.setitem(1, 0, 14);
+    v1.setitem(1, 1, 15);
+    v1.setitem(-1, 1, 16);
+    v1.setitem(-2, 1, 17);
+    expect(sympyMatches(v1, '{0: {0: 11, 1: 17, 2: 9}, 1: {0: 14, 1: 16, 2: 5}}')).toBe(true);
+  });
   it("test_XDM_setitem:399 (2)", () => {
     expect(() => SDM.fromList([[ZZ.fromSympy(rational(11)), ZZ.fromSympy(rational(17)), ZZ.fromSympy(rational(9))], [ZZ.fromSympy(rational(14)), ZZ.fromSympy(rational(16)), ZZ.fromSympy(rational(5))]], [2, 3], ZZ).setitem(2, 0, 18)).toThrow(RangeError);
   });
   it("test_XDM_setitem:400 (2)", () => {
     expect(() => SDM.fromList([[ZZ.fromSympy(rational(11)), ZZ.fromSympy(rational(17)), ZZ.fromSympy(rational(9))], [ZZ.fromSympy(rational(14)), ZZ.fromSympy(rational(16)), ZZ.fromSympy(rational(5))]], [2, 3], ZZ).setitem(-3, 0, 19)).toThrow(RangeError);
+  });
+  it("test_XDM_setitem:403 (2)", () => {
+    const v1 = DM([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)]], ZZ).toSdm();
+    v1.setitem(0, 0, 6);
+    v1.setitem(0, 1, 7);
+    v1.setitem(0, 2, 8);
+    v1.setitem(0, -1, 9);
+    v1.setitem(0, -2, 10);
+    v1.setitem(0, -3, 11);
+    v1.setitem(1, 0, 14);
+    v1.setitem(1, 1, 15);
+    v1.setitem(-1, 1, 16);
+    v1.setitem(-2, 1, 17);
+    v1.setitem(1, 2, 0);
+    expect(sympyMatches(v1, '{0: {0: 11, 1: 17, 2: 9}, 1: {0: 14, 1: 16}}')).toBe(true);
+  });
+  it("test_XDM_setitem:406 (2)", () => {
+    const v1 = DM([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)]], ZZ).toSdm();
+    v1.setitem(0, 0, 6);
+    v1.setitem(0, 1, 7);
+    v1.setitem(0, 2, 8);
+    v1.setitem(0, -1, 9);
+    v1.setitem(0, -2, 10);
+    v1.setitem(0, -3, 11);
+    v1.setitem(1, 0, 14);
+    v1.setitem(1, 1, 15);
+    v1.setitem(-1, 1, 16);
+    v1.setitem(-2, 1, 17);
+    v1.setitem(1, 2, 0);
+    v1.setitem(1, -2, 0);
+    expect(sympyMatches(v1, '{0: {0: 11, 1: 17, 2: 9}, 1: {0: 14}}')).toBe(true);
+  });
+  it("test_XDM_setitem:409 (2)", () => {
+    const v1 = DM([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)]], ZZ).toSdm();
+    v1.setitem(0, 0, 6);
+    v1.setitem(0, 1, 7);
+    v1.setitem(0, 2, 8);
+    v1.setitem(0, -1, 9);
+    v1.setitem(0, -2, 10);
+    v1.setitem(0, -3, 11);
+    v1.setitem(1, 0, 14);
+    v1.setitem(1, 1, 15);
+    v1.setitem(-1, 1, 16);
+    v1.setitem(-2, 1, 17);
+    v1.setitem(1, 2, 0);
+    v1.setitem(1, -2, 0);
+    v1.setitem(1, -3, 0);
+    expect(sympyMatches(v1, '{0: {0: 11, 1: 17, 2: 9}}')).toBe(true);
+  });
+  it("test_XDM_setitem:412 (2)", () => {
+    const v1 = DM([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)]], ZZ).toSdm();
+    v1.setitem(0, 0, 6);
+    v1.setitem(0, 1, 7);
+    v1.setitem(0, 2, 8);
+    v1.setitem(0, -1, 9);
+    v1.setitem(0, -2, 10);
+    v1.setitem(0, -3, 11);
+    v1.setitem(1, 0, 14);
+    v1.setitem(1, 1, 15);
+    v1.setitem(-1, 1, 16);
+    v1.setitem(-2, 1, 17);
+    v1.setitem(1, 2, 0);
+    v1.setitem(1, -2, 0);
+    v1.setitem(1, -3, 0);
+    v1.setitem(0, 0, 0);
+    expect(sympyStr(v1)).toBe('{0: {1: 17, 2: 9}}');
+  });
+  it("test_XDM_setitem:415 (2)", () => {
+    const v1 = DM([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)]], ZZ).toSdm();
+    v1.setitem(0, 0, 6);
+    v1.setitem(0, 1, 7);
+    v1.setitem(0, 2, 8);
+    v1.setitem(0, -1, 9);
+    v1.setitem(0, -2, 10);
+    v1.setitem(0, -3, 11);
+    v1.setitem(1, 0, 14);
+    v1.setitem(1, 1, 15);
+    v1.setitem(-1, 1, 16);
+    v1.setitem(-2, 1, 17);
+    v1.setitem(1, 2, 0);
+    v1.setitem(1, -2, 0);
+    v1.setitem(1, -3, 0);
+    v1.setitem(0, 0, 0);
+    v1.setitem(0, -1, 0);
+    expect(sympyStr(v1)).toBe('{0: {1: 17}}');
+  });
+  it("test_XDM_setitem:418 (2)", () => {
+    const v1 = DM([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)]], ZZ).toSdm();
+    v1.setitem(0, 0, 6);
+    v1.setitem(0, 1, 7);
+    v1.setitem(0, 2, 8);
+    v1.setitem(0, -1, 9);
+    v1.setitem(0, -2, 10);
+    v1.setitem(0, -3, 11);
+    v1.setitem(1, 0, 14);
+    v1.setitem(1, 1, 15);
+    v1.setitem(-1, 1, 16);
+    v1.setitem(-2, 1, 17);
+    v1.setitem(1, 2, 0);
+    v1.setitem(1, -2, 0);
+    v1.setitem(1, -3, 0);
+    v1.setitem(0, 0, 0);
+    v1.setitem(0, -1, 0);
+    expect(sympyStr(v1)).toBe('{0: {1: 17}}');
+  });
+  it("test_XDM_setitem:421 (2)", () => {
+    const v1 = DM([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)]], ZZ).toSdm();
+    v1.setitem(0, 0, 6);
+    v1.setitem(0, 1, 7);
+    v1.setitem(0, 2, 8);
+    v1.setitem(0, -1, 9);
+    v1.setitem(0, -2, 10);
+    v1.setitem(0, -3, 11);
+    v1.setitem(1, 0, 14);
+    v1.setitem(1, 1, 15);
+    v1.setitem(-1, 1, 16);
+    v1.setitem(-2, 1, 17);
+    v1.setitem(1, 2, 0);
+    v1.setitem(1, -2, 0);
+    v1.setitem(1, -3, 0);
+    v1.setitem(0, 0, 0);
+    v1.setitem(0, -1, 0);
+    v1.setitem(0, -2, 0);
+    expect(sympyStr(v1)).toBe('{}');
+  });
+  it("test_XDM_setitem:424 (2)", () => {
+    const v1 = DM([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)]], ZZ).toSdm();
+    v1.setitem(0, 0, 6);
+    v1.setitem(0, 1, 7);
+    v1.setitem(0, 2, 8);
+    v1.setitem(0, -1, 9);
+    v1.setitem(0, -2, 10);
+    v1.setitem(0, -3, 11);
+    v1.setitem(1, 0, 14);
+    v1.setitem(1, 1, 15);
+    v1.setitem(-1, 1, 16);
+    v1.setitem(-2, 1, 17);
+    v1.setitem(1, 2, 0);
+    v1.setitem(1, -2, 0);
+    v1.setitem(1, -3, 0);
+    v1.setitem(0, 0, 0);
+    v1.setitem(0, -1, 0);
+    v1.setitem(0, -2, 0);
+    v1.setitem(0, -3, 1);
+    expect(sympyStr(v1)).toBe('{0: {0: 1}}');
   });
   it("test_XXM_extract_slice:438", () => {
     expect(sympyStr(new DDM([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(3))], [ZZ.fromSympy(rational(4)), ZZ.fromSympy(rational(5)), ZZ.fromSympy(rational(6))], [ZZ.fromSympy(rational(7)), ZZ.fromSympy(rational(8)), ZZ.fromSympy(rational(9))]], [3, 3], ZZ).extract([0, 1, 2], [0, 1, 2]))).toBe('[[1, 2, 3], [4, 5, 6], [7, 8, 9]]');

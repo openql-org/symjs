@@ -139,6 +139,10 @@ describe("sympy/solvers/tests/test_recurr.py", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(asInstance(at(asItems(rsolveHyper([rational(1), new Add([new Mul([rational(-2), new Pow(a, rational(-1))]), new Mul([rational(-2), n, new Pow(a, rational(-1))])]), rational(1)], rational(0), n)), 0), Rational))).toBe('0');
   });
+  it("test_rsolve_ratio_missed:83", () => {
+    const n = new Sym('n', { integer: true });
+    expect(sympyStr(asInstance(at(asItems(rsolveRatio([new Mul([rational(-1), n]), new Add([rational(2), n])], n, n)), 0), Mul))).not.toBe('None');
+  });
   it("test_rsolve_bulk:102", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(n)).toBe('n');

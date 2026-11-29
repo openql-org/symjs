@@ -359,6 +359,18 @@ describe("sympy/solvers/tests/test_constantsimp.py", () => {
     const [u2, _a, x, C1] = symbols('u2 _a x C1');
     expect(sympyStr(constantRenumber(Relational(new Add([new Mul([rational(-1), integral(new Mul([rational(-1), new Pow(u2, rational(-1)), new Pow(new Add([rational(1), new Mul([rational(-1), new Pow(u2, rational(2))])]), rational(-1, 2))]), [u2, _a, new Mul([x, new Pow(new AppliedUndef('f', [x]), rational(-1))])])]), fn('log', [new Mul([C1, new AppliedUndef('f', [x])])], { evaluate: false })]), rational(0), '==', { evaluate: false })))).toBe('Eq(log(C1*f(x)) - Integral(-1/(u2*sqrt(1 - u2**2)), (u2, _a, x/f(x))), 0)');
   });
+  it("test_ode_solutions:167", () => {
+    const [x, C1] = symbols('x C1');
+    expect(sympyStr(constantsimp(Relational(new AppliedUndef('f', [x]), new Pow(new Add([new Pow(x, rational(2)), new Mul([rational(-1), C1, x])]), rational(1, 2)), '==', { evaluate: false }), [C1]))).toBe('Eq(f(x), sqrt(x*(C1 + x)))');
+  });
+  it("test_ode_solutions:167 (2)", () => {
+    const [x, C1] = symbols('x C1');
+    expect(sympyStr(constantsimp(Relational(new AppliedUndef('f', [x]), new Mul([rational(-1), new Pow(new Add([new Pow(x, rational(2)), new Mul([rational(-1), C1, x])]), rational(1, 2))]), '==', { evaluate: false }), [C1]))).toBe('Eq(f(x), -sqrt(x*(C1 + x)))');
+  });
+  it.fails("test_nonlocal_simplification:173", () => {
+    const [C1, C2, x] = symbols('C1 C2 x');
+    expect(sympyStr(constantsimp(new Add([C1, C2, new Mul([C2, x])]), [C1, C2]))).toBe('C1 + C2*x');
+  });
   it("test_constant_Eq:178", () => {
     const [C1, x] = symbols('C1 x');
     expect(sympyStr(constantsimp(Relational(C1, new Add([rational(3), new Mul([x, new AppliedUndef('f', [x])])]), '==', { evaluate: false }), [C1]))).toBe('Eq(x*f(x), C1)');

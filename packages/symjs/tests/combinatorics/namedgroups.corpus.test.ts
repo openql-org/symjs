@@ -114,6 +114,186 @@ describe("sympy/combinatorics/tests/test_named_groups.py", () => {
   //   assert len(elements) == 60
   //   => 60
   it.todo("test_AlternatingGroup:55");
+  it("test_AlternatingGroup:56", () => {
+    expect(sympyStr(new Perm([0, 3, 1, 2, 4]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (2)", () => {
+    expect(sympyStr(new Perm([1, 3, 2, 0, 4]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (3)", () => {
+    expect(sympyStr(new Perm([2, 3, 0, 1, 4]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (4)", () => {
+    expect(sympyStr(new Perm([3, 4, 2, 0, 1]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (5)", () => {
+    expect(sympyStr(new Perm([4, 0, 3, 1, 2]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (6)", () => {
+    expect(sympyStr(new Perm([0, 1, 2, 3, 4]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (7)", () => {
+    expect(sympyStr(new Perm([1, 2, 0, 3, 4]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (8)", () => {
+    expect(sympyStr(new Perm([2, 0, 1, 3, 4]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (9)", () => {
+    expect(sympyStr(new Perm([3, 2, 0, 4, 1]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (10)", () => {
+    expect(sympyStr(new Perm([4, 3, 1, 0, 2]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (11)", () => {
+    expect(sympyStr(new Perm([0, 1, 3, 4, 2]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (12)", () => {
+    expect(sympyStr(new Perm([1, 2, 3, 4, 0]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (13)", () => {
+    expect(sympyStr(new Perm([2, 0, 3, 4, 1]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (14)", () => {
+    expect(sympyStr(new Perm([3, 2, 4, 1, 0]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (15)", () => {
+    expect(sympyStr(new Perm([4, 3, 0, 2, 1]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (16)", () => {
+    expect(sympyStr(new Perm([0, 1, 4, 2, 3]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (17)", () => {
+    expect(sympyStr(new Perm([1, 2, 4, 0, 3]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (18)", () => {
+    expect(sympyStr(new Perm([2, 0, 4, 1, 3]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (19)", () => {
+    expect(sympyStr(new Perm([3, 2, 1, 0, 4]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (20)", () => {
+    expect(sympyStr(new Perm([4, 3, 2, 1, 0]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (21)", () => {
+    expect(sympyStr(new Perm([0, 2, 1, 4, 3]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (22)", () => {
+    expect(sympyStr(new Perm([1, 0, 2, 4, 3]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (23)", () => {
+    expect(sympyStr(new Perm([2, 1, 0, 4, 3]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (24)", () => {
+    expect(sympyStr(new Perm([3, 0, 2, 1, 4]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (25)", () => {
+    expect(sympyStr(new Perm([4, 1, 3, 2, 0]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (26)", () => {
+    expect(sympyStr(new Perm([0, 3, 2, 4, 1]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (27)", () => {
+    expect(sympyStr(new Perm([1, 3, 0, 4, 2]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (28)", () => {
+    expect(sympyStr(new Perm([2, 3, 1, 4, 0]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (29)", () => {
+    expect(sympyStr(new Perm([3, 4, 0, 1, 2]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (30)", () => {
+    expect(sympyStr(new Perm([4, 0, 1, 2, 3]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (31)", () => {
+    expect(sympyStr(new Perm([0, 4, 3, 2, 1]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (32)", () => {
+    expect(sympyStr(new Perm([1, 4, 3, 0, 2]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (33)", () => {
+    expect(sympyStr(new Perm([2, 4, 3, 1, 0]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (34)", () => {
+    expect(sympyStr(new Perm([3, 1, 4, 0, 2]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (35)", () => {
+    expect(sympyStr(new Perm([4, 2, 0, 1, 3]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (36)", () => {
+    expect(sympyStr(new Perm([0, 2, 4, 3, 1]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (37)", () => {
+    expect(sympyStr(new Perm([1, 0, 4, 3, 2]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (38)", () => {
+    expect(sympyStr(new Perm([2, 1, 4, 3, 0]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (39)", () => {
+    expect(sympyStr(new Perm([3, 0, 1, 4, 2]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (40)", () => {
+    expect(sympyStr(new Perm([4, 1, 2, 0, 3]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (41)", () => {
+    expect(sympyStr(new Perm([0, 4, 1, 3, 2]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (42)", () => {
+    expect(sympyStr(new Perm([1, 4, 2, 3, 0]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (43)", () => {
+    expect(sympyStr(new Perm([2, 4, 0, 3, 1]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (44)", () => {
+    expect(sympyStr(new Perm([3, 1, 2, 4, 0]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (45)", () => {
+    expect(sympyStr(new Perm([4, 2, 3, 0, 1]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (46)", () => {
+    expect(sympyStr(new Perm([0, 4, 2, 1, 3]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (47)", () => {
+    expect(sympyStr(new Perm([1, 4, 0, 2, 3]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (48)", () => {
+    expect(sympyStr(new Perm([2, 4, 1, 0, 3]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (49)", () => {
+    expect(sympyStr(new Perm([3, 1, 0, 2, 4]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (50)", () => {
+    expect(sympyStr(new Perm([4, 2, 1, 3, 0]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (51)", () => {
+    expect(sympyStr(new Perm([0, 2, 3, 1, 4]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (52)", () => {
+    expect(sympyStr(new Perm([1, 0, 3, 2, 4]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (53)", () => {
+    expect(sympyStr(new Perm([2, 1, 3, 0, 4]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (54)", () => {
+    expect(sympyStr(new Perm([3, 0, 4, 2, 1]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (55)", () => {
+    expect(sympyStr(new Perm([4, 1, 0, 3, 2]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (56)", () => {
+    expect(sympyStr(new Perm([0, 3, 4, 1, 2]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (57)", () => {
+    expect(sympyStr(new Perm([1, 3, 4, 2, 0]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (58)", () => {
+    expect(sympyStr(new Perm([2, 3, 4, 0, 1]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (59)", () => {
+    expect(sympyStr(new Perm([3, 4, 1, 2, 0]).isEven)).toBe('True');
+  });
+  it("test_AlternatingGroup:56 (60)", () => {
+    expect(sympyStr(new Perm([4, 0, 2, 3, 1]).isEven)).toBe('True');
+  });
   it("test_AlternatingGroup:58", () => {
     expect(sympyStr(PermutationGroup([new Perm([0])]).order())).toBe('1');
   });

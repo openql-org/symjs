@@ -78,6 +78,10 @@ describe("sympy/polys/tests/test_polyoptions.py", () => {
     const x = new Sym('x');
     expect(() => Options.optionType('expand').preprocess(x)).toThrow(OptionError);
   });
+  // the generated test does not reproduce the replay
+  //   assert opt == {'expand': True}
+  //   => {'expand': True}
+  it.todo("test_Expand_postprocess:52");
   it("test_Gens_preprocess:56", () => {
     expect(sympyStr(Options.optionType('gens').preprocess([null]))).toBe('()');
   });
@@ -98,6 +102,10 @@ describe("sympy/polys/tests/test_polyoptions.py", () => {
     const a = new Sym('a', { commutative: false });
     expect(() => Options.optionType('gens').preprocess([x, y, a])).toThrow(GeneratorsError);
   });
+  // the generated test does not reproduce the replay
+  //   assert opt == {'gens': (x, y)}
+  //   => {'gens': (x, y)}
+  it.todo("test_Gens_postprocess:70");
   it("test_Wrt_preprocess:74", () => {
     const x = new Sym('x');
     expect(sympyStr(Options.optionType('wrt').preprocess(x))).toBe('[\'x\']');
@@ -136,6 +144,10 @@ describe("sympy/polys/tests/test_polyoptions.py", () => {
   it("test_Wrt_preprocess:86", () => {
     expect(() => Options.optionType('wrt').preprocess(0)).toThrow(OptionError);
   });
+  // the generated test does not reproduce the replay
+  //   assert opt == {'wrt': ['x']}
+  //   => {'wrt': ['x']}
+  it.todo("test_Wrt_postprocess:93");
   it("test_Sort_preprocess:97", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(Options.optionType('sort').preprocess([x, y, z]))).toBe('[\'x\', \'y\', \'z\']');
@@ -157,10 +169,18 @@ describe("sympy/polys/tests/test_polyoptions.py", () => {
     const [y, x, z] = symbols('y x z');
     expect(() => Options.optionType('sort').preprocess(new Set([y, x, z]))).toThrow(OptionError);
   });
+  // the generated test does not reproduce the replay
+  //   assert opt == {'sort': 'x > y'}
+  //   => {'sort': 'x > y'}
+  it.todo("test_Sort_postprocess:111");
   // a result object that did not come from the library
   //   assert Order.preprocess('lex') == lex
   //   => lex
   it.todo("test_Order_preprocess:115");
+  // the generated test does not reproduce the replay
+  //   assert opt == {'order': True}
+  //   => {'order': True}
+  it.todo("test_Order_postprocess:122");
   it("test_Field_preprocess:126", () => {
     expect(sympyStr(Options.optionType('field').preprocess(false))).toBe('False');
   });
@@ -177,6 +197,10 @@ describe("sympy/polys/tests/test_polyoptions.py", () => {
     const x = new Sym('x');
     expect(() => Options.optionType('field').preprocess(x)).toThrow(OptionError);
   });
+  // the generated test does not reproduce the replay
+  //   assert opt == {'field': True}
+  //   => {'field': True}
+  it.todo("test_Field_postprocess:139");
   it("test_Greedy_preprocess:143", () => {
     expect(sympyStr(Options.optionType('greedy').preprocess(false))).toBe('False');
   });
@@ -193,6 +217,10 @@ describe("sympy/polys/tests/test_polyoptions.py", () => {
     const x = new Sym('x');
     expect(() => Options.optionType('greedy').preprocess(x)).toThrow(OptionError);
   });
+  // the generated test does not reproduce the replay
+  //   assert opt == {'greedy': True}
+  //   => {'greedy': True}
+  it.todo("test_Greedy_postprocess:156");
   it("test_Domain_preprocess:160", () => {
     expect(sympyStr(ZZ)).toBe('ZZ');
   });
@@ -407,6 +435,13 @@ describe("sympy/polys/tests/test_polyoptions.py", () => {
     const x = new Sym('x');
     expect(() => Options.optionType('gaussian').preprocess(x)).toThrow(OptionError);
   });
+  // the arguments do not type-check against the public API
+  //   assert opt == {
+  //           'gaussian': True,
+  //           'domain': QQ_I,
+  //       }
+  //   => {'gaussian': True, 'domain': QQ_I}
+  it.todo("test_Gaussian_postprocess:260");
   it("test_Extension_preprocess:267", () => {
     expect(sympyStr(Options.optionType('extension').preprocess(true))).toBe('True');
   });
@@ -431,6 +466,17 @@ describe("sympy/polys/tests/test_polyoptions.py", () => {
   it("test_Extension_preprocess:278", () => {
     expect(() => Options.optionType('extension').preprocess(0)).toThrow(OptionError);
   });
+  // the arguments do not type-check against the public API
+  //   assert opt == {
+  //           'extension': {sqrt(2)},
+  //           'domain': QQ.algebraic_field(sqrt(2)),
+  //       }
+  //   => {'extension': {sqrt(2)}, 'domain': QQ<sqrt(2)>}
+  it.todo("test_Extension_postprocess:285");
+  // the arguments do not type-check against the public API
+  //   assert opt == {'extension': True}
+  //   => {'extension': True}
+  it.todo("test_Extension_postprocess:293");
   it("test_Modulus_preprocess:297", () => {
     expect(sympyStr(Options.optionType('modulus').preprocess(23))).toBe('23');
   });
@@ -444,6 +490,21 @@ describe("sympy/polys/tests/test_polyoptions.py", () => {
     const x = new Sym('x');
     expect(() => Options.optionType('modulus').preprocess(x)).toThrow(OptionError);
   });
+  // the arguments do not type-check against the public API
+  //   assert opt == {
+  //           'modulus': 5,
+  //           'domain': FF(5),
+  //       }
+  //   => {'modulus': 5, 'domain': GF(5)}
+  it.todo("test_Modulus_postprocess:308");
+  // the arguments do not type-check against the public API
+  //   assert opt == {
+  //           'modulus': 5,
+  //           'domain': FF(5, False),
+  //           'symmetric': False,
+  //       }
+  //   => {'modulus': 5, 'domain': GF(5), 'symmetric': False}
+  it.todo("test_Modulus_postprocess:316");
   it("test_Symmetric_preprocess:324", () => {
     expect(sympyStr(Options.optionType('symmetric').preprocess(false))).toBe('False');
   });
@@ -460,6 +521,10 @@ describe("sympy/polys/tests/test_polyoptions.py", () => {
     const x = new Sym('x');
     expect(() => Options.optionType('symmetric').preprocess(x)).toThrow(OptionError);
   });
+  // the generated test does not reproduce the replay
+  //   assert opt == {'symmetric': True}
+  //   => {'symmetric': True}
+  it.todo("test_Symmetric_postprocess:337");
   it("test_Strict_preprocess:341", () => {
     expect(sympyStr(Options.optionType('strict').preprocess(false))).toBe('False');
   });
@@ -476,6 +541,10 @@ describe("sympy/polys/tests/test_polyoptions.py", () => {
     const x = new Sym('x');
     expect(() => Options.optionType('strict').preprocess(x)).toThrow(OptionError);
   });
+  // the generated test does not reproduce the replay
+  //   assert opt == {'strict': True}
+  //   => {'strict': True}
+  it.todo("test_Strict_postprocess:354");
   it("test_Auto_preprocess:358", () => {
     expect(sympyStr(Options.optionType('auto').preprocess(false))).toBe('False');
   });
@@ -492,6 +561,10 @@ describe("sympy/polys/tests/test_polyoptions.py", () => {
     const x = new Sym('x');
     expect(() => Options.optionType('auto').preprocess(x)).toThrow(OptionError);
   });
+  // the arguments do not type-check against the public API
+  //   assert opt == {'auto': True}
+  //   => {'auto': True}
+  it.todo("test_Auto_postprocess:371");
   it("test_Frac_preprocess:375", () => {
     expect(sympyStr(Options.optionType('frac').preprocess(false))).toBe('False');
   });
@@ -508,6 +581,10 @@ describe("sympy/polys/tests/test_polyoptions.py", () => {
     const x = new Sym('x');
     expect(() => Options.optionType('frac').preprocess(x)).toThrow(OptionError);
   });
+  // the generated test does not reproduce the replay
+  //   assert opt == {'frac': True}
+  //   => {'frac': True}
+  it.todo("test_Frac_postprocess:388");
   it("test_Formal_preprocess:392", () => {
     expect(sympyStr(Options.optionType('formal').preprocess(false))).toBe('False');
   });
@@ -524,6 +601,10 @@ describe("sympy/polys/tests/test_polyoptions.py", () => {
     const x = new Sym('x');
     expect(() => Options.optionType('formal').preprocess(x)).toThrow(OptionError);
   });
+  // the generated test does not reproduce the replay
+  //   assert opt == {'formal': True}
+  //   => {'formal': True}
+  it.todo("test_Formal_postprocess:405");
   it("test_Polys_preprocess:409", () => {
     expect(sympyStr(Options.optionType('polys').preprocess(false))).toBe('False');
   });
@@ -540,6 +621,10 @@ describe("sympy/polys/tests/test_polyoptions.py", () => {
     const x = new Sym('x');
     expect(() => Options.optionType('polys').preprocess(x)).toThrow(OptionError);
   });
+  // the generated test does not reproduce the replay
+  //   assert opt == {'polys': True}
+  //   => {'polys': True}
+  it.todo("test_Polys_postprocess:422");
   it("test_Include_preprocess:426", () => {
     expect(sympyStr(Options.optionType('include').preprocess(false))).toBe('False');
   });
@@ -556,6 +641,10 @@ describe("sympy/polys/tests/test_polyoptions.py", () => {
     const x = new Sym('x');
     expect(() => Options.optionType('include').preprocess(x)).toThrow(OptionError);
   });
+  // the generated test does not reproduce the replay
+  //   assert opt == {'include': True}
+  //   => {'include': True}
+  it.todo("test_Include_postprocess:439");
   it("test_All_preprocess:443", () => {
     expect(sympyStr(Options.optionType('all').preprocess(false))).toBe('False');
   });
@@ -572,13 +661,29 @@ describe("sympy/polys/tests/test_polyoptions.py", () => {
     const x = new Sym('x');
     expect(() => Options.optionType('all').preprocess(x)).toThrow(OptionError);
   });
+  // the generated test does not reproduce the replay
+  //   assert opt == {'all': True}
+  //   => {'all': True}
+  it.todo("test_All_postprocess:456");
+  // the generated test does not reproduce the replay
+  //   assert opt == {'gen': x}
+  //   => {'gen': x}
+  it.todo("test_Gen_postprocess:463");
   it("test_Symbols_preprocess:467", () => {
     const x = new Sym('x');
     expect(() => Options.optionType('symbols').preprocess(x)).toThrow(OptionError);
   });
+  // the generated test does not reproduce the replay
+  //   assert opt == {'symbols': [x, y, z]}
+  //   => {'symbols': [x, y, z]}
+  it.todo("test_Symbols_postprocess:474");
   it("test_Method_preprocess:478", () => {
     expect(() => Options.optionType('method').preprocess(10)).toThrow(OptionError);
   });
+  // the generated test does not reproduce the replay
+  //   assert opt == {'method': 'f5b'}
+  //   => {'method': 'f5b'}
+  it.todo("test_Method_postprocess:485");
 });
 
 describe("sympy/polys/tests/test_polyutils.py", () => {

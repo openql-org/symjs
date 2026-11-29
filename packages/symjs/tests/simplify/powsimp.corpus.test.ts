@@ -319,6 +319,15 @@ describe("sympy/simplify/tests/test_powsimp.py", () => {
   it("test_powsimp:104 (2)", () => {
     expect(sympyStr(isMul(new Mul([new Pow(new Dummy('Dummy_64063172753235', { imaginary: true }, 1000000), rational(1, 2)), new Pow(new Dummy('Dummy_64063172753236', { imaginary: true }, 1000001), rational(1, 2)), new Pow(new Dummy('Dummy_64063172753237', { imaginary: true }, 1000002), rational(1, 2))])))).toBe('True');
   });
+  it("test_powsimp:106", () => {
+    const a = new Sym('a');
+    const x = new Sym('x', { nonnegative: true });
+    expect(sympyStr(powsimp(new Pow(new Pow(x, a), rational(1, 2)), {}))).toBe('sqrt(x**a)');
+  });
+  it("test_powsimp:106 (2)", () => {
+    const x = new Sym('x', { nonnegative: true });
+    expect(sympyStr(powsimp(x, {}))).toBe('x');
+  });
   it("test_powsimp:109", () => {
     const unicode = pprintUseUnicode(false);
     try {

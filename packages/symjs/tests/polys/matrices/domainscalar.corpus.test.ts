@@ -90,6 +90,20 @@ describe("sympy/polys/matrices/tests/test_domainscalar.py", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => new DomainScalar(asInstance(ZZ.fromSympy(rational(5)), Rational), ZZ).mod(new Float(1.5))).toThrow(TypeError);
   });
+  it("test_DomainScalar_divmod:104", () => {
+    const v1 = new DomainScalar(ZZ.fromSympy(rational(5)), ZZ);
+    const v2 = new DomainScalar(QQ.fromSympy(rational(2)), QQ);
+    expect(sympyStr([v1.floordiv(v2), v1.mod(v2)], 't')).toBe('(MPQ(5,2), MPQ(0,1))');
+  });
+  it("test_DomainScalar_divmod:106", () => {
+    const v1 = new DomainScalar(ZZ.fromSympy(rational(5)), ZZ);
+    const v2 = new DomainScalar(ZZ.fromSympy(rational(2)), ZZ);
+    expect(sympyStr([v1.floordiv(v2), v1.mod(v2)], 't')).toBe('(2, 1)');
+  });
+  it("test_DomainScalar_divmod:108", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => new DomainScalar(asInstance(ZZ.fromSympy(rational(5)), Rational), ZZ).floordiv(new Float(1.5))).toThrow(TypeError);
+  });
   it("test_DomainScalar_pow:114", () => {
     expect(sympyStr(new DomainScalar(ZZ.fromSympy(rational(-5)), ZZ).pow(2))).toBe('25');
   });

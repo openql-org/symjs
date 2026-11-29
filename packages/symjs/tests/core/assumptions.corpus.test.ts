@@ -1204,6 +1204,10 @@ describe("sympy/core/tests/test_assumptions.py", () => {
     const x = new Sym('x', { positive: false });
     expect(sympyStr(isNonzero(new Mul([rational(2), x])))).toBe('None');
   });
+  it.fails("test_symbol_infinitereal_mul:481", () => {
+    const ix = new Sym('ix', { infinite: true, extendedReal: true });
+    expect(sympyStr(isExtendedPositive(new Mul([rational(-1), ix])))).toBe('None');
+  });
   it("test_neg_symbol_falsepositive:486", () => {
     const x = new Sym('x', { positive: false });
     expect(sympyStr(isPositive(new Mul([rational(-1), x])))).toBe('None');
@@ -1327,6 +1331,22 @@ describe("sympy/core/tests/test_assumptions.py", () => {
   it("test_neg_symbol_falsenonnegative:539", () => {
     const x = new Sym('x', { nonnegative: false });
     expect(sympyStr(isPositive(new Mul([rational(-1), x])))).toBe('None');
+  });
+  it.fails("test_neg_symbol_falsenonnegative:540", () => {
+    const x = new Sym('x', { nonnegative: false });
+    expect(sympyStr(isNonpositive(new Mul([rational(-1), x])))).toBe('False');
+  });
+  it("test_neg_symbol_falsenonnegative:541", () => {
+    const x = new Sym('x', { nonnegative: false });
+    expect(sympyStr(isNegative(new Mul([rational(-1), x])))).toBe('False');
+  });
+  it("test_neg_symbol_falsenonnegative:542", () => {
+    const x = new Sym('x', { nonnegative: false });
+    expect(sympyStr(isNonnegative(new Mul([rational(-1), x])))).toBe('None');
+  });
+  it("test_neg_symbol_falsenonnegative:543", () => {
+    const x = new Sym('x', { nonnegative: false });
+    expect(sympyStr(isZero(new Mul([rational(-1), x])))).toBe('False');
   });
   it("test_symbol_falsenonnegative_real:549", () => {
     const x = new Sym('x', { nonnegative: false, real: true });
@@ -2301,6 +2321,9 @@ describe("sympy/core/tests/test_assumptions.py", () => {
   it("test_special_is_rational:1022", () => {
     expect(sympyStr(new AssumptionsWrapper(fn('sin', [fn('asin', [rational(3)], { evaluate: false })], { evaluate: false })).isRational)).toBe('True');
   });
+  it.fails("test_issue_6275:1033", () => {
+    expect(sympyStr(rational(0).isZero)).toBe('None');
+  });
   it("test_sanitize_assumptions:1040", () => {
     const x = new Sym('x', { real: true, positive: false });
     expect(sympyStr(isReal(x))).toBe('True');
@@ -2399,6 +2422,21 @@ describe("sympy/core/tests/test_assumptions.py", () => {
     const n = new Sym('n', { negative: true });
     expect(sympyStr(isImaginary(new Add([new Mul([rational(-3), I]), new Mul([I, n]), new Mul([rational(-1), pi, I])])))).toBe('True');
   });
+  it("test_issue_4149:1086", () => {
+    expect(sympyStr(isImaginary(rational(1)))).toBe('False');
+  });
+  it("test_issue_4149:1086 (2)", () => {
+    const i = new Sym('i', { imaginary: true });
+    expect(sympyStr(isImaginary(i))).toBe('True');
+  });
+  it("test_issue_4149:1086 (3)", () => {
+    const i = new Sym('i', { imaginary: true });
+    expect(sympyStr(isImaginary(new Pow(i, rational(2))))).toBe('False');
+  });
+  it("test_issue_4149:1086 (4)", () => {
+    const i = new Sym('i', { imaginary: true });
+    expect(sympyStr(isImaginary(new Pow(i, rational(3))))).toBe('True');
+  });
   it("test_issue_4149:1091", () => {
     expect(sympyStr(isReal(new Add([new Mul([Float.fromPrec({ man: 3900231685776983n, exp: -52n }, 53), I]), new Mul([rational(-1, 2), I, new Pow(rational(3), rational(1, 2))])])))).toBe('False');
   });
@@ -2420,6 +2458,9 @@ describe("sympy/core/tests/test_assumptions.py", () => {
   it("test_issue_7899:1104", () => {
     const x = new Sym('x', { real: true });
     expect(sympyStr(isReal(new Mul([new Add([rational(-1), x]), new Add([x, new Mul([rational(-1), I])])])))).toBe('None');
+  });
+  it.fails("test_issue_7993:1111", () => {
+    expect(sympyStr(isZero(new Add([new Mul([rational(-1), new Dummy('Dummy_79960163390793', { noninteger: true }, 1000000)]), new Dummy('Dummy_79960163390792', { integer: true }, 1000001)])))).toBe('False');
   });
   it("test_issue_8075:1115", () => {
     expect(() => Dummy({ zero: true, finite: false })).toThrow(InconsistentAssumptions);
@@ -2591,6 +2632,10 @@ describe("sympy/core/tests/test_assumptions.py", () => {
     const x = new Sym('x');
     expect(sympyStr(assumptions(x))).toBe('{\'commutative\': True}');
   });
+  // a primitive result that no library call returned
+  //   assert assumptions(1)['positive']
+  //   => True
+  it.todo("test_assumptions_copy:1237");
   it("test_assumptions_copy:1238", () => {
     expect(sympyStr(assumptions(new Add([rational(3), I])))).toBe('{\'algebraic\': True, \'commutative\': True, \'complex\': True, \'composite\': False, \'even\': False, \'extended_negative\': False, \'extended_nonnegative\': False, \'extended_nonpositive\': False, \'extended_nonzero\': False, \'extended_positive\': False, \'extended_real\': False, \'finite\': True, \'imaginary\': False, \'infinite\': False, \'integer\': False, \'irrational\': False, \'negative\': False, \'noninteger\': False, \'nonnegative\': False, \'nonpositive\': False, \'nonzero\': False, \'odd\': False, \'positive\': False, \'prime\': False, \'rational\': False, \'real\': False, \'transcendental\': False, \'zero\': False}');
   });
@@ -2726,6 +2771,26 @@ describe("sympy/core/tests/test_facts.py", () => {
   //   => {'d': True}
   it.todo("test_FactRules_deduce:189");
   // a value without provenance ([object Object] )
+  //   assert D({'e': T}) == {                                'e': T}
+  //   => {'e': True}
+  it.todo("test_FactRules_deduce:190");
+  // a value without provenance ([object Object] )
+  //   assert D({'a': F}) == {'a': F                                }
+  //   => {'a': False}
+  it.todo("test_FactRules_deduce:192");
+  // a value without provenance ([object Object] )
+  //   assert D({'b': F}) == {'a': F, 'b': F                        }
+  //   => {'a': False, 'b': False}
+  it.todo("test_FactRules_deduce:193");
+  // a value without provenance ([object Object] )
+  //   assert D({'c': F}) == {'a': F, 'b': F, 'c': F                }
+  //   => {'a': False, 'b': False, 'c': False}
+  it.todo("test_FactRules_deduce:194");
+  // a value without provenance ([object Object] )
+  //   assert D({'d': F}) == {'a': F, 'b': F,         'd': F        }
+  //   => {'a': False, 'b': False, 'd': False}
+  it.todo("test_FactRules_deduce:195");
+  // a value without provenance ([object Object] )
   //   assert D({'pos': T}) == {'pos': T, 'neg': F, 'z': F}
   //   => {'pos': True, 'neg': False, 'z': False}
   it.todo("test_FactRules_deduce2:209");
@@ -2734,6 +2799,22 @@ describe("sympy/core/tests/test_facts.py", () => {
   //   => {'pos': False}
   it.todo("test_FactRules_deduce2:210");
   // a value without provenance ([object Object] )
+  //   assert D({'neg': T}) == {'pos': F, 'neg': T        }
+  //   => {'pos': False, 'neg': True}
+  it.todo("test_FactRules_deduce2:211");
+  // a value without provenance ([object Object] )
+  //   assert D({'neg': F}) == {          'neg': F        }
+  //   => {'neg': False}
+  it.todo("test_FactRules_deduce2:212");
+  // a value without provenance ([object Object] )
+  //   assert D({'z': T}) == {'pos': F,           'z': T}
+  //   => {'pos': False, 'z': True}
+  it.todo("test_FactRules_deduce2:213");
+  // a value without provenance ([object Object] )
+  //   assert D({'z': F}) == {                    'z': F}
+  //   => {'z': False}
+  it.todo("test_FactRules_deduce2:214");
+  // a value without provenance ([object Object] )
   //   assert D({'pos': T}) == {'pos': T, 'neg': F, 'z': F}
   //   => {'pos': True, 'neg': False, 'z': False}
   it.todo("test_FactRules_deduce2:219");
@@ -2741,6 +2822,22 @@ describe("sympy/core/tests/test_facts.py", () => {
   //   assert D({'pos': F}) == {'pos': F                  }
   //   => {'pos': False}
   it.todo("test_FactRules_deduce2:220");
+  // a value without provenance ([object Object] )
+  //   assert D({'neg': T}) == {'pos': F, 'neg': T, 'z': F}
+  //   => {'pos': False, 'neg': True, 'z': False}
+  it.todo("test_FactRules_deduce2:221");
+  // a value without provenance ([object Object] )
+  //   assert D({'neg': F}) == {          'neg': F        }
+  //   => {'neg': False}
+  it.todo("test_FactRules_deduce2:222");
+  // a value without provenance ([object Object] )
+  //   assert D({'z': T}) == {'pos': F, 'neg': F, 'z': T}
+  //   => {'pos': False, 'neg': False, 'z': True}
+  it.todo("test_FactRules_deduce2:223");
+  // a value without provenance ([object Object] )
+  //   assert D({'z': F}) == {                    'z': F}
+  //   => {'z': False}
+  it.todo("test_FactRules_deduce2:224");
   // a value without provenance ([object Object] )
   //   assert D({'real': T}) == {'real': T}
   //   => {'real': True}

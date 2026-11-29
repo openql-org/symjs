@@ -265,4 +265,9 @@ describe("sympy/series/tests/test_limitseq.py", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(limitSeq(new Pow(fn('gamma', [new Add([rational(1, 2), n])]), rational(-1)), n))).toBe('0');
   });
+  it.fails("test_limit_seq_fail:160", () => {
+    const n = new Sym('n', { integer: true });
+    const k = new Sym('k', { integer: true });
+    expect(sympyStr(limitSeq(new Mul([new Pow(n, rational(-1)), new Pow(Sum(new Mul([new Pow(k, rational(-1)), fn('harmonic', [k])]), [k, rational(1), n]), rational(-1)), new Pow(fn('harmonic', [n]), rational(3)), Sum(new Pow(fn('harmonic', [k]), rational(-1)), [k, rational(1), n])]), n))).toBe('2');
+  });
 });

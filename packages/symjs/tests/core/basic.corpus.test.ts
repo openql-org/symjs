@@ -815,12 +815,6 @@ describe("sympy/core/tests/test_basic.py", () => {
   it("test_equality:62", () => {
     expect(sympyStr(Basic().equals(rational(0)))).toBe('False');
   });
-  it("test_equality:74", () => {
-    expect(sympyStr(Basic())).not.toBe('<sympy.core.tests.test_basic.test_equality.<locals>.Foo object at 0x10d1b1d00>');
-  });
-  it.fails("test_equality:96", () => {
-    expect(sympyStr(Basic())).toBe('<sympy.core.tests.test_basic.test_equality.<locals>.Bar object at 0x10d1b3f20>');
-  });
   it("test_matches_basic:108", () => {
     expect(sympyStr(new Map())).toBe('{}');
   });

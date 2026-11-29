@@ -668,6 +668,11 @@ describe("sympy/matrices/expressions/tests/test_indexing.py", () => {
     const i = new Sym('i', { integer: true, nonnegative: true });
     expect(sympyMatches(BlockMatrix(Matrix.of([[new MatrixSymbol('A1', n, n), new MatrixSymbol('A2', n, m), new MatrixSymbol('A3', n, k)], [new MatrixSymbol('A4', m, n), new MatrixSymbol('A5', m, m), new MatrixSymbol('A6', m, k)], [new MatrixSymbol('A7', k, n), new MatrixSymbol('A8', k, m), new MatrixSymbol('A9', k, k)]])).at(new Add([i, n]), new Add([i, n])), 'Matrix([\n[A1, A2, A3],\n[A4, A5, A6],\n[A7, A8, A9]])[i + n, i + n]')).toBe(true);
   });
+  it.fails("test_block_index_symbolic_fail:175", () => {
+    const n = new Sym('n', { integer: true });
+    const m = new Sym('m', { integer: true });
+    expect(sympyStr(BlockMatrix([[new MatrixSymbol('A1', n, rational(1))], [new MatrixSymbol('A2', m, rational(1))]]).at(new Mul([rational(2), n]), 0))).toBe('A2[n, 0]');
+  });
   // the arguments do not type-check against the public API
   //   raises(IndexError, lambda: Identity(2)[1, 2, 3, 4, 5])
   //   => None

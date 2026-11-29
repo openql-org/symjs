@@ -211,6 +211,10 @@ describe("sympy/utilities/tests/test_misc.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  // a primitive result that no library call returned
+  //   assert (u in translate(abc, 'a', u, u)) is True
+  //   => True
+  it.todo("test_translate:25");
   it("test_replace:29", () => {
     const unicode = pprintUseUnicode(false);
     try {
@@ -319,6 +323,142 @@ describe("sympy/utilities/tests/test_misc.py", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(ordinal(200))).toBe('200th');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_ordinal:47", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(ordinal(-220))).toBe('-220th');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_ordinal:47 (2)", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(ordinal(-219))).toBe('-219th');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_ordinal:47 (3)", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(ordinal(-218))).toBe('-218th');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_ordinal:47 (4)", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(ordinal(-217))).toBe('-217th');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_ordinal:47 (5)", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(ordinal(-216))).toBe('-216th');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_ordinal:47 (6)", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(ordinal(-215))).toBe('-215th');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_ordinal:47 (7)", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(ordinal(-214))).toBe('-214th');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_ordinal:47 (8)", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(ordinal(-213))).toBe('-213th');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_ordinal:47 (9)", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(ordinal(-212))).toBe('-212th');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_ordinal:47 (10)", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(ordinal(-211))).toBe('-211th');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_ordinal:47 (11)", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(ordinal(-210))).toBe('-210th');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_ordinal:47 (12)", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(ordinal(-209))).toBe('-209th');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_ordinal:47 (13)", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(ordinal(-208))).toBe('-208th');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_ordinal:47 (14)", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(ordinal(-207))).toBe('-207th');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_ordinal:47 (15)", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(ordinal(-206))).toBe('-206th');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_ordinal:47 (16)", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(ordinal(-205))).toBe('-205th');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_ordinal:47 (17)", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(ordinal(-204))).toBe('-204th');
     } finally {
       pprintUseUnicode(unicode);
     }

@@ -753,6 +753,9 @@ describe("sympy/assumptions/tests/test_matrices.py", () => {
   it("test_singular:42", () => {
     expect(sympyStr(ask(Q.singular(new MatrixSymbol('X', rational(2), rational(2))), not(Q.invertible(new MatrixSymbol('X', rational(2), rational(2))))))).toBe('True');
   });
+  it("test_invertible_fullrank:46", () => {
+    expect(sympyStr(ask(Q.invertible(new MatrixSymbol('X', rational(2), rational(2))), Q.fullrank(new MatrixSymbol('X', rational(2), rational(2)))))).toBe('True');
+  });
   it("test_invertible_BlockMatrix:50", () => {
     expect(sympyStr(ask(Q.invertible(BlockMatrix(Matrix.of([[Identity(rational(3))]]))), true))).toBe('True');
   });
@@ -7446,6 +7449,10 @@ describe("sympy/assumptions/tests/test_rel_queries.py", () => {
   it("test_lra_satask:28", () => {
     const x = new Sym('x', { real: true });
     expect(sympyStr(lraSatask(Q.gt(x, rational(0)), true))).toBe('None');
+  });
+  it("test_lra_satask:29", () => {
+    const x = new Sym('x', { real: true });
+    expect(() => lraSatask(Q.gt(x, rational(0)), false)).toThrow(RangeError);
   });
   it("test_lra_satask:33", () => {
     const im = new Sym('im', { imaginary: true });

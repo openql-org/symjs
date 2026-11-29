@@ -97,12 +97,14 @@ async function round(recheck: boolean): Promise<number> {
     writeJson(NARROWED, { narrowed: [], rejected: [], numbers: [] });
   }
   for (const f of generatedFiles(TESTS)) rmSync(f);
+  // the largest generated files need more than the default heap
+  const runHeap = `${process.env['NODE_OPTIONS'] ?? ''} --max-old-space-size=${process.env['CORPUS_RUN_HEAP_MB'] ?? 8192}`.trim();
   const parts = await Promise.all(Array.from({ length: SHARDS }, (_, i) => runShard(i)));
   const ranges = new Map(parts.flatMap((p) => p.ranges));
   const typeErrorCases = new Set(parts.flatMap((p) => p.typeErrorCases));
 
   // type-check every emitted file once; a case with a type error moves one step
-  const tsc = spawnSync(`${root}node_modules/.bin/tsc`, ['--noEmit', '-p', root], { encoding: 'utf8', maxBuffer: 1 << 28, cwd: root });
+  const tsc = spawnSync(`${root}node_modules/.bin/tsc`, ['--noEmit', '-p', root], { encoding: 'utf8', maxBuffer: 1 << 28, cwd: root, env: { ...process.env, NODE_OPTIONS: runHeap } });
   const bad = new Set<string>();
   const log: string[] = [];
   const outside: string[] = [];
@@ -143,7 +145,7 @@ async function round(recheck: boolean): Promise<number> {
 
   const report = `${root}node_modules/.corpus-tests.json`;
   rmSync(report, { force: true });
-  spawnSync(vitest, ['run', '--reporter=json', `--outputFile=${report}`, '--includeTaskLocation', '.corpus.test.ts', ...args], { cwd: root, stdio: 'inherit' });
+    spawnSync(vitest, ['run', '--reporter=json', `--outputFile=${report}`, '--includeTaskLocation', '.corpus.test.ts', ...args], { cwd: root, stdio: 'inherit', env: { ...process.env, NODE_OPTIONS: runHeap } });
   const unreproduced = readJson<string[]>(UNREPRODUCED, []);
   const results = JSON.parse(readFileSync(report, 'utf8')) as { testResults: { name: string; message?: string; assertionResults: { status: string; location?: { line: number } }[] }[] };
   rmSync(report);

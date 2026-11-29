@@ -1414,6 +1414,18 @@ describe("sympy/parsing/tests/test_latex_lark.py", () => {
   it.todo("test_product_expressions:815 (4)");
   // a value that depends on itself
   //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
+  //   => f(x, y)
+  it.todo("test_applied_function_expressions:825");
+  // a value that depends on itself
+  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
+  //   => f(x, y, z)
+  it.todo("test_applied_function_expressions:825 (2)");
+  // a value that depends on itself
+  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
+  //   => h_{theta}(x_{0}, x_{1})
+  it.todo("test_applied_function_expressions:825 (3)");
+  // a value that depends on itself
+  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
   //   => Abs(x)
   it.todo("test_common_function_expressions:831");
   // a value that depends on itself

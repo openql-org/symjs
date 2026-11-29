@@ -179,6 +179,54 @@ describe("sympy/combinatorics/tests/test_graycode.py", () => {
   it("test_graycode:39", () => {
     expect(sympyStr(new GrayCode(6, { start: '000110' }).rank)).toBe('4');
   });
+  it("test_graycode:40", () => {
+    expect(sympyStr(new GrayCode(4, { start: '0000' }).rank)).toBe('0');
+  });
+  it("test_graycode:40 (2)", () => {
+    expect(sympyStr(new GrayCode(4, { start: '0001' }).rank)).toBe('1');
+  });
+  it("test_graycode:40 (3)", () => {
+    expect(sympyStr(new GrayCode(4, { start: '0011' }).rank)).toBe('2');
+  });
+  it("test_graycode:40 (4)", () => {
+    expect(sympyStr(new GrayCode(4, { start: '0010' }).rank)).toBe('3');
+  });
+  it("test_graycode:40 (5)", () => {
+    expect(sympyStr(new GrayCode(4, { start: '0110' }).rank)).toBe('4');
+  });
+  it("test_graycode:40 (6)", () => {
+    expect(sympyStr(new GrayCode(4, { start: '0111' }).rank)).toBe('5');
+  });
+  it("test_graycode:40 (7)", () => {
+    expect(sympyStr(new GrayCode(4, { start: '0101' }).rank)).toBe('6');
+  });
+  it("test_graycode:40 (8)", () => {
+    expect(sympyStr(new GrayCode(4, { start: '0100' }).rank)).toBe('7');
+  });
+  it("test_graycode:40 (9)", () => {
+    expect(sympyStr(new GrayCode(4, { start: '1100' }).rank)).toBe('8');
+  });
+  it("test_graycode:40 (10)", () => {
+    expect(sympyStr(new GrayCode(4, { start: '1101' }).rank)).toBe('9');
+  });
+  it("test_graycode:40 (11)", () => {
+    expect(sympyStr(new GrayCode(4, { start: '1111' }).rank)).toBe('10');
+  });
+  it("test_graycode:40 (12)", () => {
+    expect(sympyStr(new GrayCode(4, { start: '1110' }).rank)).toBe('11');
+  });
+  it("test_graycode:40 (13)", () => {
+    expect(sympyStr(new GrayCode(4, { start: '1010' }).rank)).toBe('12');
+  });
+  it("test_graycode:40 (14)", () => {
+    expect(sympyStr(new GrayCode(4, { start: '1011' }).rank)).toBe('13');
+  });
+  it("test_graycode:40 (15)", () => {
+    expect(sympyStr(new GrayCode(4, { start: '1001' }).rank)).toBe('14');
+  });
+  it("test_graycode:40 (16)", () => {
+    expect(sympyStr(new GrayCode(4, { start: '1000' }).rank)).toBe('15');
+  });
   it("test_graycode:44", () => {
     const unicode = pprintUseUnicode(false);
     try {

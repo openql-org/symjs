@@ -609,6 +609,11 @@ describe("sympy/geometry/tests/test_line.py", () => {
     const [y, x] = symbols('y x');
     expect(() => Line(new Add([y, new Pow(new Add([rational(1), x]), rational(2))]))).toThrow(RangeError);
   });
+  // a primitive result that no library call returned
+  //   assert feq(Line.angle_between(Line(Point(0, 0), Point(1, 1)),
+  //                                     Line(Point(0, 0), Point(5, 0))).evalf(), pi.evalf() / 4)
+  //   => True
+  it.todo("test_angle_between:64");
   it("test_angle_between:66", () => {
     expect(sympyStr(Line(Point(rational(1), rational(2), rational(3), rational(4), { evaluate: false }), Point(rational(0), rational(0), rational(0), rational(0), { evaluate: false })).angleBetween(Line(Point(rational(-2), rational(1), rational(0), rational(0), { evaluate: false }), Point(rational(0), rational(0), rational(0), rational(0), { evaluate: false }))))).toBe('pi/2');
   });

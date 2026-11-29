@@ -71,6 +71,18 @@ describe("sympy/polys/tests/test_monomials.py", () => {
   //   assert set(itermonomials([], 2, 0)) == {S.One}
   //   => {1}
   it.todo("test_monomials:27");
+  // the error comes from the replay, not from the library
+  //   raises(StopIteration, lambda: next(itermonomials([], 0, 1)))
+  //   => None
+  it.todo("test_monomials:29");
+  // the error comes from the replay, not from the library
+  //   raises(StopIteration, lambda: next(itermonomials([], 0, 2)))
+  //   => None
+  it.todo("test_monomials:30");
+  // the error comes from the replay, not from the library
+  //   raises(StopIteration, lambda: next(itermonomials([], 0, 3)))
+  //   => None
+  it.todo("test_monomials:31");
   // printed with set
   //   assert set(itermonomials([], 0, 1)) == set()
   //   => set()

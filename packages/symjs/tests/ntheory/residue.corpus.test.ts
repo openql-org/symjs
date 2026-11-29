@@ -5,11 +5,29 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, Dummy, Float, Mul, Pow, Sym, binomialMod, discreteLog, fn, isNthpowResidue, isPrimitiveRoot, isQuadResidue, nOrder, nthrootMod, polynomialCongruence, primitiveRoot, quadraticCongruence, quadraticResidues, rational, sqrtMod, sqrtModIter } from '../../src';
-import { pyItems, sympyStr } from '../sympy-str';
+import { pyItems, pyLen, sympyStr } from '../sympy-str';
 
 describe("sympy/ntheory/tests/test_residue.py", () => {
   it("test_residue:22", () => {
     expect(sympyStr(nOrder(rational(2), rational(13)))).toBe('12');
+  });
+  it("test_residue:23", () => {
+    expect(sympyStr(nOrder(rational(1), rational(7)))).toBe('1');
+  });
+  it("test_residue:23 (2)", () => {
+    expect(sympyStr(nOrder(rational(2), rational(7)))).toBe('3');
+  });
+  it("test_residue:23 (3)", () => {
+    expect(sympyStr(nOrder(rational(3), rational(7)))).toBe('6');
+  });
+  it("test_residue:23 (4)", () => {
+    expect(sympyStr(nOrder(rational(4), rational(7)))).toBe('3');
+  });
+  it("test_residue:23 (5)", () => {
+    expect(sympyStr(nOrder(rational(5), rational(7)))).toBe('6');
+  });
+  it("test_residue:23 (6)", () => {
+    expect(sympyStr(nOrder(rational(6), rational(7)))).toBe('2');
   });
   it("test_residue:25", () => {
     expect(sympyStr(nOrder(rational(5), rational(17)))).toBe('16');
@@ -1310,6 +1328,48 @@ describe("sympy/ntheory/tests/test_residue.py", () => {
   it("test_residue:79", () => {
     expect(sympyStr(isQuadResidue(rational(13122380800), rational(13604889600)))).toBe('True');
   });
+  it("test_residue:80", () => {
+    expect(sympyStr(isQuadResidue(rational(0), rational(14)))).toBe('True');
+  });
+  it("test_residue:80 (2)", () => {
+    expect(sympyStr(isQuadResidue(rational(1), rational(14)))).toBe('True');
+  });
+  it("test_residue:80 (3)", () => {
+    expect(sympyStr(isQuadResidue(rational(2), rational(14)))).toBe('True');
+  });
+  it("test_residue:80 (4)", () => {
+    expect(sympyStr(isQuadResidue(rational(3), rational(14)))).toBe('False');
+  });
+  it("test_residue:80 (5)", () => {
+    expect(sympyStr(isQuadResidue(rational(4), rational(14)))).toBe('True');
+  });
+  it("test_residue:80 (6)", () => {
+    expect(sympyStr(isQuadResidue(rational(5), rational(14)))).toBe('False');
+  });
+  it("test_residue:80 (7)", () => {
+    expect(sympyStr(isQuadResidue(rational(6), rational(14)))).toBe('False');
+  });
+  it("test_residue:80 (8)", () => {
+    expect(sympyStr(isQuadResidue(rational(7), rational(14)))).toBe('True');
+  });
+  it("test_residue:80 (9)", () => {
+    expect(sympyStr(isQuadResidue(rational(8), rational(14)))).toBe('True');
+  });
+  it("test_residue:80 (10)", () => {
+    expect(sympyStr(isQuadResidue(rational(9), rational(14)))).toBe('True');
+  });
+  it("test_residue:80 (11)", () => {
+    expect(sympyStr(isQuadResidue(rational(10), rational(14)))).toBe('False');
+  });
+  it("test_residue:80 (12)", () => {
+    expect(sympyStr(isQuadResidue(rational(11), rational(14)))).toBe('True');
+  });
+  it("test_residue:80 (13)", () => {
+    expect(sympyStr(isQuadResidue(rational(12), rational(14)))).toBe('False');
+  });
+  it("test_residue:80 (14)", () => {
+    expect(sympyStr(isQuadResidue(rational(13), rational(14)))).toBe('False');
+  });
   it("test_residue:82", () => {
     expect(() => isQuadResidue(new Float(1.1), rational(2))).toThrow(RangeError);
   });
@@ -1327,6 +1387,63 @@ describe("sympy/ntheory/tests/test_residue.py", () => {
   });
   it("test_residue:88", () => {
     expect(sympyStr(quadraticResidues(rational(13)))).toBe('[0, 1, 3, 4, 9, 10, 12]');
+  });
+  it("test_residue:89", () => {
+    expect(pyLen(quadraticResidues(rational(1)))).toBe(1);
+  });
+  it("test_residue:89 (2)", () => {
+    expect(pyLen(quadraticResidues(rational(2)))).toBe(2);
+  });
+  it("test_residue:89 (3)", () => {
+    expect(pyLen(quadraticResidues(rational(3)))).toBe(2);
+  });
+  it("test_residue:89 (4)", () => {
+    expect(pyLen(quadraticResidues(rational(4)))).toBe(2);
+  });
+  it("test_residue:89 (5)", () => {
+    expect(pyLen(quadraticResidues(rational(5)))).toBe(3);
+  });
+  it("test_residue:89 (6)", () => {
+    expect(pyLen(quadraticResidues(rational(6)))).toBe(4);
+  });
+  it("test_residue:89 (7)", () => {
+    expect(pyLen(quadraticResidues(rational(7)))).toBe(4);
+  });
+  it("test_residue:89 (8)", () => {
+    expect(pyLen(quadraticResidues(rational(8)))).toBe(3);
+  });
+  it("test_residue:89 (9)", () => {
+    expect(pyLen(quadraticResidues(rational(9)))).toBe(4);
+  });
+  it("test_residue:89 (10)", () => {
+    expect(pyLen(quadraticResidues(rational(10)))).toBe(6);
+  });
+  it("test_residue:89 (11)", () => {
+    expect(pyLen(quadraticResidues(rational(11)))).toBe(6);
+  });
+  it("test_residue:89 (12)", () => {
+    expect(pyLen(quadraticResidues(rational(12)))).toBe(4);
+  });
+  it("test_residue:89 (13)", () => {
+    expect(pyLen(quadraticResidues(rational(13)))).toBe(7);
+  });
+  it("test_residue:89 (14)", () => {
+    expect(pyLen(quadraticResidues(rational(14)))).toBe(8);
+  });
+  it("test_residue:89 (15)", () => {
+    expect(pyLen(quadraticResidues(rational(15)))).toBe(6);
+  });
+  it("test_residue:89 (16)", () => {
+    expect(pyLen(quadraticResidues(rational(16)))).toBe(4);
+  });
+  it("test_residue:89 (17)", () => {
+    expect(pyLen(quadraticResidues(rational(17)))).toBe(9);
+  });
+  it("test_residue:89 (18)", () => {
+    expect(pyLen(quadraticResidues(rational(18)))).toBe(8);
+  });
+  it("test_residue:89 (19)", () => {
+    expect(pyLen(quadraticResidues(rational(19)))).toBe(10);
   });
   it("test_residue:92", () => {
     expect(sympyStr(pyItems([sqrtModIter(rational(6), rational(2)).next().value]))).toBe('[0]');

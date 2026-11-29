@@ -600,10 +600,11 @@ describe("sympy/polys/numberfields/tests/test_minpoly.py", () => {
     const [x, y] = symbols('x y');
     expect(() => minimalPolynomial(new Pow(x, rational(1, 2)), y, { compose: false, polys: false })).toThrow(NotImplementedError);
   });
-  it.fails("test_minpoly_fraction_field_slow:407", () => {
-    const [x, z] = symbols('x z');
-    expect(sympyStr(minimalPolynomial(new Add([rational(-4), new Pow(new Add([rational(-1), new Pow(x, rational(1, 5))]), rational(5)), new Mul([rational(-1), x]), new Mul([rational(5), new Pow(x, rational(1, 5))]), new Mul([rational(5), new Pow(new Add([rational(-1), new Pow(x, rational(1, 5))]), rational(4))]), new Mul([rational(10), new Pow(new Add([rational(-1), new Pow(x, rational(1, 5))]), rational(2))]), new Mul([rational(10), new Pow(new Add([rational(-1), new Pow(x, rational(1, 5))]), rational(3))])]), z, { compose: true, polys: false }))).toBe('z');
-  });
+  // the case takes more than 4 seconds
+  //   assert minimal_polynomial(minimal_polynomial(sqrt(x**Rational(1,5) - 1),
+  //           y).subs(y, sqrt(x**Rational(1,5) - 1)), z) == z
+  //   => z
+  it.todo("test_minpoly_fraction_field_slow:407");
   it("test_minpoly_domain:411", () => {
     const x = new Sym('x');
     expect(sympyStr(minimalPolynomial(new Pow(rational(2), rational(1, 2)), x, { compose: true, polys: false, domain: QQ.algebraicField(new Pow(rational(2), rational(1, 2))) }))).toBe('x - sqrt(2)');

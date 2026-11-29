@@ -304,6 +304,11 @@ describe("sympy/matrices/expressions/tests/test_adjoint.py", () => {
     const l = new Sym('l', { integer: true });
     expect(sympyMatches(Adjoint(MatMul(new MatrixSymbol('A', n, m), new MatrixSymbol('B', m, l))).shape, '(l, n)')).toBe(true);
   });
+  it("test_adjoint:17", () => {
+    const n = new Sym('n', { integer: true });
+    const m = new Sym('m', { integer: true });
+    expect(sympyStr(adjoint(Adjoint(new MatrixSymbol('A', n, m))))).toBe('A');
+  });
   // printed with class:Adjoint
   //   assert isinstance(Adjoint(Adjoint(A)), Adjoint)
   //   => True
@@ -326,6 +331,10 @@ describe("sympy/matrices/expressions/tests/test_adjoint.py", () => {
   });
   it("test_adjoint:27", () => {
     expect(sympyStr(Adjoint(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]])).doit())).toBe('Matrix([[1, 3], [2, 4]])');
+  });
+  it("test_adjoint:29", () => {
+    const n = new Sym('n', { integer: true });
+    expect(sympyStr(adjoint(Trace(new MatrixSymbol('Sq', n, n))))).toBe('conjugate(Trace(Sq))');
   });
   it("test_adjoint:30", () => {
     const n = new Sym('n', { integer: true });
@@ -1600,6 +1609,31 @@ describe("sympy/matrices/expressions/tests/test_matmul.py", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(asInstance(asInstance(MatMul(new MatrixSymbol('C', n, n), new MatrixSymbol('C', n, n)), MatMul).doit({ deep: false }), MatPow))).toBe('C**2');
   });
+  it("test_adjoint:30", () => {
+    const n = new Sym('n', { integer: true });
+    const m = new Sym('m', { integer: true });
+    const l = new Sym('l', { integer: true });
+    expect(sympyStr(adjoint(MatMul(new MatrixSymbol('A', n, m), new MatrixSymbol('B', m, l))))).toBe('Adjoint(B)*Adjoint(A)');
+  });
+  it("test_adjoint:31", () => {
+    const n = new Sym('n', { integer: true });
+    const m = new Sym('m', { integer: true });
+    const l = new Sym('l', { integer: true });
+    expect(sympyStr(adjoint(MatMul(rational(2), new MatrixSymbol('A', n, m), new MatrixSymbol('B', m, l))))).toBe('2*Adjoint(B)*Adjoint(A)');
+  });
+  it("test_adjoint:32", () => {
+    const n = new Sym('n', { integer: true });
+    expect(sympyStr(adjoint(MatMul(new Mul([rational(2), I]), new MatrixSymbol('C', n, n))))).toBe('-(2*I)*Adjoint(C)');
+  });
+  it("test_adjoint:36", () => {
+    expect(sympyStr(Matrix.of([[rational(1), new Add([rational(2), I])], [rational(3), rational(4)]]).dagger())).toBe('Matrix([[1, 3], [2 - I, 4]])');
+  });
+  it("test_adjoint:37", () => {
+    expect(sympyStr(Matrix.of([[rational(2), new Add([rational(4), new Mul([rational(2), I])])], [rational(6), rational(8)]]).dagger())).toBe('Matrix([[2, 6], [4 - 2*I, 8]])');
+  });
+  it("test_adjoint:38", () => {
+    expect(sympyStr(adjoint(MatMul(rational(2), Matrix.of([[rational(1), new Add([rational(2), I])], [rational(3), rational(4)]]))))).toBe('Matrix([[2, 6], [4 - 2*I, 8]])');
+  });
   it("test_transpose:42", () => {
     const n = new Sym('n', { integer: true });
     const m = new Sym('m', { integer: true });
@@ -2301,6 +2335,10 @@ describe("sympy/matrices/expressions/tests/test_slice.py", () => {
   it("test_exceptions:47", () => {
     expect(() => MatrixSlice(new MatrixSymbol('x', rational(10), rational(20)), [-1, 5], sympify(2))).toThrow(RangeError);
   });
+  // a value that depends on itself
+  //   assert Y.T == X[5:, :5]
+  //   => x[5:, :5]
+  it.todo("test_symmetry:54");
   it("test_slice_of_slice:58", () => {
     expect(sympyStr(asInstance(asInstance(MatrixSlice(new MatrixSymbol('x', rational(10), rational(10)), [rational(2), rational(3), rational(1)], [rational(3), rational(4), rational(1)]), MatrixSlice).at(0, 0), MatrixElement))).toBe('x[2, 3]');
   });
@@ -2705,6 +2743,10 @@ describe("sympy/matrices/expressions/tests/test_trace.py", () => {
   it("test_Trace:25", () => {
     expect(sympyStr(trace(MutableDenseMatrix.from(Matrix.of([[rational(1), rational(2), rational(3)], [rational(4), rational(5), rational(6)], [rational(7), rational(8), rational(9)]]))))).toBe('15');
   });
+  it("test_Trace:27", () => {
+    const n = new Sym('n', { integer: true });
+    expect(sympyStr(adjoint(Trace(new MatrixSymbol('A', n, n))))).toBe('conjugate(Trace(A))');
+  });
   it("test_Trace:28", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(conjugate(Trace(new MatrixSymbol('A', n, n))))).toBe('conjugate(Trace(A))');
@@ -2856,6 +2898,11 @@ describe("sympy/matrices/expressions/tests/test_transpose.py", () => {
   //   assert isinstance(Transpose(Transpose(A)), Transpose)
   //   => True
   it.todo("test_transpose:22");
+  it("test_transpose:24", () => {
+    const n = new Sym('n', { integer: true });
+    const m = new Sym('m', { integer: true });
+    expect(sympyStr(adjoint(Transpose(new MatrixSymbol('A', n, m))))).toBe('Adjoint(A.T)');
+  });
   it("test_transpose:25", () => {
     const n = new Sym('n', { integer: true });
     const m = new Sym('m', { integer: true });
@@ -3067,5 +3114,41 @@ describe("sympy/matrices/tests/test_immutable.py", () => {
   it("test_integrate:134", () => {
     const x = new Sym('x');
     expect(sympyMatches(Matrix.of([[x, new Mul([rational(2), x]), new Mul([rational(3), x])], [new Mul([rational(4), x]), new Mul([rational(5), x]), new Mul([rational(6), x])], [new Mul([rational(7), x]), new Mul([rational(8), x]), new Mul([rational(9), x])]]).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_integrate:135", () => {
+    const x = new Sym('x');
+    expect(sympyStr(Matrix.of([[x, new Mul([rational(2), x]), new Mul([rational(3), x])], [new Mul([rational(4), x]), new Mul([rational(5), x]), new Mul([rational(6), x])], [new Mul([rational(7), x]), new Mul([rational(8), x]), new Mul([rational(9), x])]]).get(0, 0))).toBe('x');
+  });
+  it("test_integrate:135 (2)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(Matrix.of([[x, new Mul([rational(2), x]), new Mul([rational(3), x])], [new Mul([rational(4), x]), new Mul([rational(5), x]), new Mul([rational(6), x])], [new Mul([rational(7), x]), new Mul([rational(8), x]), new Mul([rational(9), x])]]).get(0, 1))).toBe('2*x');
+  });
+  it("test_integrate:135 (3)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(Matrix.of([[x, new Mul([rational(2), x]), new Mul([rational(3), x])], [new Mul([rational(4), x]), new Mul([rational(5), x]), new Mul([rational(6), x])], [new Mul([rational(7), x]), new Mul([rational(8), x]), new Mul([rational(9), x])]]).get(0, 2))).toBe('3*x');
+  });
+  it("test_integrate:135 (4)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(Matrix.of([[x, new Mul([rational(2), x]), new Mul([rational(3), x])], [new Mul([rational(4), x]), new Mul([rational(5), x]), new Mul([rational(6), x])], [new Mul([rational(7), x]), new Mul([rational(8), x]), new Mul([rational(9), x])]]).get(1, 0))).toBe('4*x');
+  });
+  it("test_integrate:135 (5)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(Matrix.of([[x, new Mul([rational(2), x]), new Mul([rational(3), x])], [new Mul([rational(4), x]), new Mul([rational(5), x]), new Mul([rational(6), x])], [new Mul([rational(7), x]), new Mul([rational(8), x]), new Mul([rational(9), x])]]).get(1, 1))).toBe('5*x');
+  });
+  it("test_integrate:135 (6)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(Matrix.of([[x, new Mul([rational(2), x]), new Mul([rational(3), x])], [new Mul([rational(4), x]), new Mul([rational(5), x]), new Mul([rational(6), x])], [new Mul([rational(7), x]), new Mul([rational(8), x]), new Mul([rational(9), x])]]).get(1, 2))).toBe('6*x');
+  });
+  it("test_integrate:135 (7)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(Matrix.of([[x, new Mul([rational(2), x]), new Mul([rational(3), x])], [new Mul([rational(4), x]), new Mul([rational(5), x]), new Mul([rational(6), x])], [new Mul([rational(7), x]), new Mul([rational(8), x]), new Mul([rational(9), x])]]).get(2, 0))).toBe('7*x');
+  });
+  it("test_integrate:135 (8)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(Matrix.of([[x, new Mul([rational(2), x]), new Mul([rational(3), x])], [new Mul([rational(4), x]), new Mul([rational(5), x]), new Mul([rational(6), x])], [new Mul([rational(7), x]), new Mul([rational(8), x]), new Mul([rational(9), x])]]).get(2, 1))).toBe('8*x');
+  });
+  it("test_integrate:135 (9)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(Matrix.of([[x, new Mul([rational(2), x]), new Mul([rational(3), x])], [new Mul([rational(4), x]), new Mul([rational(5), x]), new Mul([rational(6), x])], [new Mul([rational(7), x]), new Mul([rational(8), x]), new Mul([rational(9), x])]]).get(2, 2))).toBe('9*x');
   });
 });

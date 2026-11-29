@@ -276,6 +276,10 @@ describe("sympy/polys/matrices/tests/test_ddm.py", () => {
   it("test_DDM_mul:169", () => {
     expect(sympyStr(new DDM([[ZZ.fromSympy(rational(1))]], [1, 1], ZZ).mul(rational(2)))).toBe('[[2]]');
   });
+  // the arguments do not type-check against the public API
+  //   assert ZZ(2) * A == A2
+  //   => [[2]]
+  it.todo("test_DDM_mul:170");
   it("test_DDM_mul:172", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => new DDM([[asInstance(ZZ.fromSympy(rational(1)), Rational)]], [1, 1], ZZ).mul([[1]])).toThrow(TypeError);
@@ -522,6 +526,13 @@ describe("sympy/polys/matrices/tests/test_ddm.py", () => {
   });
   it("test_DDM_getitem:431", () => {
     expect(() => new DDM([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(3))], [ZZ.fromSympy(rational(4)), ZZ.fromSympy(rational(5)), ZZ.fromSympy(rational(6))], [ZZ.fromSympy(rational(7)), ZZ.fromSympy(rational(8)), ZZ.fromSympy(rational(9))]], [3, 3], ZZ).getitem(3, 3)).toThrow(RangeError);
+  });
+  it("test_DDM_setitem:439", () => {
+    const v1 = DDM.zeros([3, 3], ZZ);
+    v1.setitem(0, 0, 1);
+    v1.setitem(1, -2, 1);
+    v1.setitem(-1, -1, 1);
+    expect(sympyStr(v1)).toBe('[[1, 0, 0], [0, 1, 0], [0, 0, 1]]');
   });
   it("test_DDM_setitem:441", () => {
     expect(() => new DDM([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))]], [3, 3], ZZ).setitem(3, 3, 0)).toThrow(RangeError);

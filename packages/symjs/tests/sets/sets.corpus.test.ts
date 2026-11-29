@@ -1850,6 +1850,60 @@ describe("sympy/sets/tests/test_sets.py", () => {
     const x = new Sym('x');
     expect(sympyStr(Complement(Reals, finiteSet(rational(0), x)))).toBe('Complement(Union(Interval.open(-oo, 0), Interval.open(0, oo)), {x})');
   });
+  it("test_complement:434", () => {
+    expect(sympyStr(ProductSet(interval(rational(0), rational(1), false, false), interval(rational(0), rational(1), false, false)).hasElement(Tuple(sympify(0), sympify(0))))).toBe('True');
+  });
+  it("test_complement:434 (2)", () => {
+    expect(sympyStr(ProductSet(interval(rational(0), rational(1), false, false), interval(rational(0), rational(1), false, false)).hasElement(Tuple(new Float(0.5), new Float(0.5))))).toBe('True');
+  });
+  it("test_complement:434 (3)", () => {
+    expect(sympyStr(ProductSet(interval(rational(0), rational(1), false, false), interval(rational(0), rational(1), false, false)).hasElement(Tuple(sympify(1), sympify(0))))).toBe('True');
+  });
+  it("test_complement:434 (4)", () => {
+    expect(sympyStr(ProductSet(interval(rational(0), rational(1), false, false), interval(rational(0), rational(1), false, false)).hasElement(Tuple(sympify(1), sympify(1))))).toBe('True');
+  });
+  it("test_complement:435", () => {
+    expect(sympyStr(new SetOp('Union', [ProductSet(Reals, new SetOp('Union', [interval(S.NegativeInfinity, rational(0), true, true), interval(rational(1), oo, true, true)])), ProductSet(new SetOp('Union', [interval(S.NegativeInfinity, rational(0), true, true), interval(rational(1), oo, true, true)]), Reals)]).hasElement(Tuple(sympify(0), sympify(0))))).toBe('False');
+  });
+  it("test_complement:435 (2)", () => {
+    expect(sympyStr(new SetOp('Union', [ProductSet(Reals, new SetOp('Union', [interval(S.NegativeInfinity, rational(0), true, true), interval(rational(1), oo, true, true)])), ProductSet(new SetOp('Union', [interval(S.NegativeInfinity, rational(0), true, true), interval(rational(1), oo, true, true)]), Reals)]).hasElement(Tuple(new Float(0.5), new Float(0.5))))).toBe('False');
+  });
+  it("test_complement:435 (3)", () => {
+    expect(sympyStr(new SetOp('Union', [ProductSet(Reals, new SetOp('Union', [interval(S.NegativeInfinity, rational(0), true, true), interval(rational(1), oo, true, true)])), ProductSet(new SetOp('Union', [interval(S.NegativeInfinity, rational(0), true, true), interval(rational(1), oo, true, true)]), Reals)]).hasElement(Tuple(sympify(1), sympify(0))))).toBe('False');
+  });
+  it("test_complement:435 (4)", () => {
+    expect(sympyStr(new SetOp('Union', [ProductSet(Reals, new SetOp('Union', [interval(S.NegativeInfinity, rational(0), true, true), interval(rational(1), oo, true, true)])), ProductSet(new SetOp('Union', [interval(S.NegativeInfinity, rational(0), true, true), interval(rational(1), oo, true, true)]), Reals)]).hasElement(Tuple(sympify(1), sympify(1))))).toBe('False');
+  });
+  it("test_complement:437", () => {
+    expect(sympyStr(ProductSet(interval(rational(0), rational(1), false, false), interval(rational(0), rational(1), false, false)).hasElement(Tuple(sympify(-1), sympify(0))))).toBe('False');
+  });
+  it("test_complement:437 (2)", () => {
+    expect(sympyStr(ProductSet(interval(rational(0), rational(1), false, false), interval(rational(0), rational(1), false, false)).hasElement(Tuple(new Float(1.5), new Float(0.5))))).toBe('False');
+  });
+  it("test_complement:437 (3)", () => {
+    expect(sympyStr(ProductSet(interval(rational(0), rational(1), false, false), interval(rational(0), rational(1), false, false)).hasElement(Tuple(sympify(10), sympify(10))))).toBe('False');
+  });
+  it("test_complement:438", () => {
+    expect(sympyStr(new SetOp('Union', [ProductSet(Reals, new SetOp('Union', [interval(S.NegativeInfinity, rational(0), true, true), interval(rational(1), oo, true, true)])), ProductSet(new SetOp('Union', [interval(S.NegativeInfinity, rational(0), true, true), interval(rational(1), oo, true, true)]), Reals)]).hasElement(Tuple(sympify(-1), sympify(0))))).toBe('True');
+  });
+  it("test_complement:438 (2)", () => {
+    expect(sympyStr(new SetOp('Union', [ProductSet(Reals, new SetOp('Union', [interval(S.NegativeInfinity, rational(0), true, true), interval(rational(1), oo, true, true)])), ProductSet(new SetOp('Union', [interval(S.NegativeInfinity, rational(0), true, true), interval(rational(1), oo, true, true)]), Reals)]).hasElement(Tuple(new Float(1.5), new Float(0.5))))).toBe('True');
+  });
+  it("test_complement:438 (3)", () => {
+    expect(sympyStr(new SetOp('Union', [ProductSet(Reals, new SetOp('Union', [interval(S.NegativeInfinity, rational(0), true, true), interval(rational(1), oo, true, true)])), ProductSet(new SetOp('Union', [interval(S.NegativeInfinity, rational(0), true, true), interval(rational(1), oo, true, true)]), Reals)]).hasElement(Tuple(sympify(10), sympify(10))))).toBe('True');
+  });
+  it("test_intersect1:442", () => {
+    expect(sympyStr(Intersection(Integers, Naturals))).toBe('Naturals');
+  });
+  it("test_intersect1:442 (2)", () => {
+    expect(sympyStr(Intersection(Integers, Naturals0))).toBe('Naturals0');
+  });
+  it("test_intersect1:444", () => {
+    expect(sympyStr(Intersection(Naturals, Integers))).toBe('Naturals');
+  });
+  it("test_intersect1:444 (2)", () => {
+    expect(sympyStr(Intersection(Naturals0, Integers))).toBe('Naturals0');
+  });
   it("test_intersect1:447", () => {
     expect(sympyStr(Intersection(Naturals, Naturals0))).toBe('Naturals');
   });
@@ -2996,6 +3050,46 @@ describe("sympy/sets/tests/test_sets.py", () => {
   it("test_contains:859", () => {
     expect(sympyStr(finiteSet(new Pow(new Add([rational(-1), new Pow(rational(2), rational(1, 3))]), rational(1, 3))).sub(finiteSet(new Add([new Mul([rational(-1, 3), new Pow(rational(6), rational(1, 3))]), new Mul([rational(1, 3), new Pow(rational(3), rational(1, 3))]), new Mul([rational(1, 3), new Pow(rational(2), rational(2, 3)), new Pow(rational(3), rational(1, 3))])]))))).toBe('EmptySet');
   });
+  it("test_contains:863", () => {
+    const ham = new Sym('ham');
+    expect(sympyStr(finiteSet(Float.fromPrec({ man: -2476979795053773n, exp: -51n }, 53), rational(1), rational(2), oo, ham).hasElement(rational(1)))).toBe('True');
+  });
+  it("test_contains:863 (2)", () => {
+    const ham = new Sym('ham');
+    expect(sympyStr(finiteSet(Float.fromPrec({ man: -2476979795053773n, exp: -51n }, 53), rational(1), rational(2), oo, ham).hasElement(rational(2)))).toBe('True');
+  });
+  it("test_contains:863 (3)", () => {
+    const ham = new Sym('ham');
+    expect(sympyStr(finiteSet(Float.fromPrec({ man: -2476979795053773n, exp: -51n }, 53), rational(1), rational(2), oo, ham).hasElement(oo))).toBe('True');
+  });
+  it("test_contains:863 (4)", () => {
+    const ham = new Sym('ham');
+    expect(sympyStr(finiteSet(Float.fromPrec({ man: -2476979795053773n, exp: -51n }, 53), rational(1), rational(2), oo, ham).hasElement(ham))).toBe('True');
+  });
+  it("test_contains:863 (5)", () => {
+    const ham = new Sym('ham');
+    expect(sympyStr(finiteSet(Float.fromPrec({ man: -2476979795053773n, exp: -51n }, 53), rational(1), rational(2), oo, ham).hasElement(new Float(-1.1)))).toBe('True');
+  });
+  it("test_contains:864", () => {
+    const ham = new Sym('ham');
+    expect(sympyStr(contains(finiteSet(Float.fromPrec({ man: -2476979795053773n, exp: -51n }, 53), rational(1), rational(2), oo, ham), rational(1)))).toBe('True');
+  });
+  it("test_contains:864 (2)", () => {
+    const ham = new Sym('ham');
+    expect(sympyStr(contains(finiteSet(Float.fromPrec({ man: -2476979795053773n, exp: -51n }, 53), rational(1), rational(2), oo, ham), rational(2)))).toBe('True');
+  });
+  it("test_contains:864 (3)", () => {
+    const ham = new Sym('ham');
+    expect(sympyStr(contains(finiteSet(Float.fromPrec({ man: -2476979795053773n, exp: -51n }, 53), rational(1), rational(2), oo, ham), oo))).toBe('True');
+  });
+  it("test_contains:864 (4)", () => {
+    const ham = new Sym('ham');
+    expect(sympyStr(contains(finiteSet(Float.fromPrec({ man: -2476979795053773n, exp: -51n }, 53), rational(1), rational(2), oo, ham), ham))).toBe('True');
+  });
+  it("test_contains:864 (5)", () => {
+    const ham = new Sym('ham');
+    expect(sympyStr(contains(finiteSet(Float.fromPrec({ man: -2476979795053773n, exp: -51n }, 53), rational(1), rational(2), oo, ham), new Float(-1.1)))).toBe('True');
+  });
   it("test_contains:866", () => {
     expect(sympyStr(contains(new SetOp('Union', [interval(rational(0), rational(1), false, false), interval(rational(2), rational(5), false, false)]), rational(3)))).toBe('True');
   });
@@ -3083,6 +3177,24 @@ describe("sympy/sets/tests/test_sets.py", () => {
   it("test_union_contains:912", () => {
     const x = new Sym('x');
     expect(sympyStr(Or(And(Relational(rational(0), x, '<=', { evaluate: false }), Relational(x, rational(1), '<=', { evaluate: false })), And(Relational(rational(2), x, '<=', { evaluate: false }), Relational(x, rational(3), '<=', { evaluate: false }))).subs(x, new Float(3.5)))).toBe('False');
+  });
+  it("test_union_contains:915", () => {
+    expect(sympyStr(new SetOp('Union', [finiteSet(rational(-1), rational(5), rational(6)), interval(rational(0), rational(2), true, false), interval(rational(10), oo, false, true)]).hasElement(rational(0)))).toBe('False');
+  });
+  it("test_union_contains:915 (2)", () => {
+    expect(sympyStr(new SetOp('Union', [finiteSet(rational(-1), rational(5), rational(6)), interval(rational(0), rational(2), true, false), interval(rational(10), oo, false, true)]).hasElement(rational(4)))).toBe('False');
+  });
+  it("test_union_contains:915 (3)", () => {
+    expect(sympyStr(new SetOp('Union', [finiteSet(rational(-1), rational(5), rational(6)), interval(rational(0), rational(2), true, false), interval(rational(10), oo, false, true)]).hasElement(S.NegativeInfinity))).toBe('False');
+  });
+  it("test_union_contains:916", () => {
+    expect(sympyStr(new SetOp('Union', [finiteSet(rational(-1), rational(5), rational(6)), interval(rational(0), rational(2), true, false), interval(rational(10), oo, false, true)]).hasElement(rational(2)))).toBe('True');
+  });
+  it("test_union_contains:916 (2)", () => {
+    expect(sympyStr(new SetOp('Union', [finiteSet(rational(-1), rational(5), rational(6)), interval(rational(0), rational(2), true, false), interval(rational(10), oo, false, true)]).hasElement(rational(5)))).toBe('True');
+  });
+  it("test_union_contains:916 (3)", () => {
+    expect(sympyStr(new SetOp('Union', [finiteSet(rational(-1), rational(5), rational(6)), interval(rational(0), rational(2), true, false), interval(rational(10), oo, false, true)]).hasElement(rational(10)))).toBe('True');
   });
   it("test_is_number:920", () => {
     expect(sympyStr(interval(rational(0), rational(1), false, false).isNumber)).toBe('False');
@@ -3182,6 +3294,10 @@ describe("sympy/sets/tests/test_sets.py", () => {
   it("test_Complement_as_relational:991", () => {
     const x = new Sym('x');
     expect(sympyStr(asRelational(new SetOp('Complement', [interval(rational(0), rational(1), false, false), finiteSet(rational(2))]), x))).toBe('(0 <= x) & (x <= 1) & Ne(x, 2)');
+  });
+  it("test_Complement_as_relational_fail:1001", () => {
+    const x = new Sym('x');
+    expect(equivalent(sympyStr(asRelational(new SetOp('Complement', [interval(rational(0), rational(1), false, false), finiteSet(rational(2))]), x)), '(x >= 0) & (x <= 1) & Ne(x, 2)', [x], { fn: '.as_relational', input: 'Complement(Interval(0, 1), {2})' })).toBe(true);
   });
   it.fails("test_SymmetricDifference_as_relational:1008", () => {
     const x = new Sym('x');
@@ -3347,7 +3463,98 @@ describe("sympy/sets/tests/test_sets.py", () => {
   //   assert len(S.EmptySet*coin) == 0
   //   => 0
   it.todo("test_product_basic:1086");
+  it("test_real:1100", () => {
+    expect(sympyStr(isSubset(interval(rational(0), rational(5), false, false), Reals))).toBe('True');
+  });
+  it("test_real:1100 (2)", () => {
+    expect(sympyStr(isSubset(interval(rational(10), rational(20), false, false), Reals))).toBe('True');
+  });
+  it("test_real:1100 (3)", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(isSubset(finiteSet(rational(1), rational(2), rational(30), pi, x), Reals))).toBe('True');
+  });
+  it("test_real:1100 (4)", () => {
+    expect(sympyStr(isSubset(finiteSet(rational(-4), rational(0)), Reals))).toBe('True');
+  });
+  it("test_real:1100 (5)", () => {
+    expect(sympyStr(isSubset(finiteSet(rational(100)), Reals))).toBe('True');
+  });
   it("test_real:1101", () => {
+    const [Eggs, Ham] = symbols('Eggs Ham');
+    expect(sympyStr(isSubset(finiteSet(Eggs, Ham), Reals))).toBe('None');
+  });
+  it("test_real:1102", () => {
+    expect(sympyStr(isSubset(interval(rational(0), rational(5), false, false), Reals))).toBe('True');
+  });
+  it("test_real:1102 (2)", () => {
+    expect(sympyStr(isSubset(new SetOp('Union', [interval(rational(0), rational(5), false, false), interval(rational(10), rational(20), false, false)]), Reals))).toBe('True');
+  });
+  it("test_real:1102 (3)", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(isSubset(new SetOp('Union', [interval(rational(0), rational(5), false, false), finiteSet(rational(30), x)]), Reals))).toBe('True');
+  });
+  it("test_real:1102 (4)", () => {
+    expect(sympyStr(isSubset(new SetOp('Union', [finiteSet(rational(-4)), interval(rational(0), rational(5), false, false)]), Reals))).toBe('True');
+  });
+  it("test_real:1102 (5)", () => {
+    expect(sympyStr(isSubset(new SetOp('Union', [interval(rational(0), rational(5), false, false), finiteSet(rational(100))]), Reals))).toBe('True');
+  });
+  it("test_real:1102 (6)", () => {
+    expect(sympyStr(isSubset(interval(rational(10), rational(20), false, false), Reals))).toBe('True');
+  });
+  it("test_real:1102 (7)", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(isSubset(new SetOp('Union', [interval(rational(10), rational(20), false, false), finiteSet(rational(1), rational(2), rational(30), pi, x)]), Reals))).toBe('True');
+  });
+  it("test_real:1102 (8)", () => {
+    expect(sympyStr(isSubset(new SetOp('Union', [finiteSet(rational(-4), rational(0)), interval(rational(10), rational(20), false, false)]), Reals))).toBe('True');
+  });
+  it("test_real:1102 (9)", () => {
+    expect(sympyStr(isSubset(new SetOp('Union', [interval(rational(10), rational(20), false, false), finiteSet(rational(100))]), Reals))).toBe('True');
+  });
+  it("test_real:1102 (10)", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(isSubset(finiteSet(rational(1), rational(2), rational(30), pi, x), Reals))).toBe('True');
+  });
+  it("test_real:1102 (11)", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(isSubset(finiteSet(rational(-4), rational(0), rational(1), rational(2), rational(30), pi, x), Reals))).toBe('True');
+  });
+  it("test_real:1102 (12)", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(isSubset(finiteSet(rational(1), rational(2), rational(30), rational(100), pi, x), Reals))).toBe('True');
+  });
+  it("test_real:1102 (13)", () => {
+    expect(sympyStr(isSubset(finiteSet(rational(-4), rational(0)), Reals))).toBe('True');
+  });
+  it("test_real:1102 (14)", () => {
+    expect(sympyStr(isSubset(finiteSet(rational(-4), rational(0), rational(100)), Reals))).toBe('True');
+  });
+  it("test_real:1102 (15)", () => {
+    expect(sympyStr(isSubset(finiteSet(rational(100)), Reals))).toBe('True');
+  });
+  it("test_real:1103", () => {
+    const [Eggs, Ham] = symbols('Eggs Ham');
+    expect(sympyStr(isSubset(new SetOp('Union', [interval(rational(0), rational(5), false, false), finiteSet(Eggs, Ham)]), Reals))).toBe('None');
+  });
+  it("test_real:1103 (2)", () => {
+    const [Eggs, Ham] = symbols('Eggs Ham');
+    expect(sympyStr(isSubset(new SetOp('Union', [interval(rational(10), rational(20), false, false), finiteSet(Eggs, Ham)]), Reals))).toBe('None');
+  });
+  it("test_real:1103 (3)", () => {
+    const [Eggs, Ham] = symbols('Eggs Ham');
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(isSubset(finiteSet(rational(1), rational(2), rational(30), pi, Eggs, Ham, x), Reals))).toBe('None');
+  });
+  it("test_real:1103 (4)", () => {
+    const [Eggs, Ham] = symbols('Eggs Ham');
+    expect(sympyStr(isSubset(finiteSet(rational(-4), rational(0), Eggs, Ham), Reals))).toBe('None');
+  });
+  it("test_real:1103 (5)", () => {
+    const [Eggs, Ham] = symbols('Eggs Ham');
+    expect(sympyStr(isSubset(finiteSet(rational(100), Eggs, Ham), Reals))).toBe('None');
+  });
+  it("test_real:1103 (6)", () => {
     const [Eggs, Ham] = symbols('Eggs Ham');
     expect(sympyStr(isSubset(finiteSet(Eggs, Ham), Reals))).toBe('None');
   });
@@ -3515,6 +3722,18 @@ describe("sympy/sets/tests/test_sets.py", () => {
   it("test_boundary:1220", () => {
     expect(sympyStr(finiteSet(rational(1)))).toBe('{1}');
   });
+  it("test_boundary:1221", () => {
+    expect(sympyStr(interval(rational(0), rational(1), true, true).boundary)).toBe('{0, 1}');
+  });
+  it("test_boundary:1221 (2)", () => {
+    expect(sympyStr(interval(rational(0), rational(1), true, false).boundary)).toBe('{0, 1}');
+  });
+  it("test_boundary:1221 (3)", () => {
+    expect(sympyStr(interval(rational(0), rational(1), false, true).boundary)).toBe('{0, 1}');
+  });
+  it("test_boundary:1221 (4)", () => {
+    expect(sympyStr(interval(rational(0), rational(1), false, false).boundary)).toBe('{0, 1}');
+  });
   it("test_boundary_Union:1226", () => {
     expect(sympyStr(new SetOp('Union', [interval(rational(0), rational(1), false, false), interval(rational(2), rational(3), false, false)]).boundary)).toBe('{0, 1, 2, 3}');
   });
@@ -3532,6 +3751,9 @@ describe("sympy/sets/tests/test_sets.py", () => {
   });
   it("test_boundary_Union:1236", () => {
     expect(sympyStr(new SetOp('Union', [interval(rational(0), rational(10), true, true), interval(rational(10), rational(15), true, true)]).boundary)).toBe('{0, 10, 15}');
+  });
+  it.fails("test_union_boundary_of_joining_sets:1244", () => {
+    expect(sympyStr(new SetOp('Union', [interval(rational(0), rational(10), false, false), interval(rational(10), rational(15), false, false)]).boundary)).toBe('{0, 15}');
   });
   it("test_boundary_ProductSet:1250", () => {
     expect(sympyStr(ProductSet(interval(rational(0), rational(1), true, true), interval(rational(0), rational(1), true, true)).boundary)).toBe('Union(ProductSet({0, 1}, Interval(0, 1)), ProductSet(Interval(0, 1), {0, 1}))');
@@ -3926,6 +4148,10 @@ describe("sympy/sets/tests/test_sets.py", () => {
   it("test_Union_contains:1545", () => {
     expect(sympyStr(new SetOp('Union', [interval(S.NegativeInfinity, rational(0), true, true), interval(rational(0), oo, true, true)]).hasElement(zoo))).toBe('False');
   });
+  it.fails("test_issue_16878b:1554", () => {
+    const x = new Sym('x');
+    expect(sympyStr(isSubset(new ImageSet(x, Tuple(x, x), Reals), ProductSet(Reals, Reals)))).toBe('True');
+  });
   it("test_DisjointUnion:1557", () => {
     expect(sympyStr(rewrite(DisjointUnion(finiteSet(rational(1), rational(2), rational(3)), finiteSet(rational(1), rational(2), rational(3)), finiteSet(rational(1), rational(2), rational(3))), 'Union', { pattern: [], deep: true, hints: {} }))).toBe('ProductSet({1, 2, 3}, {0, 1, 2})');
   });
@@ -4205,6 +4431,14 @@ describe("sympy/sets/tests/test_sets.py", () => {
   //   assert isinstance(Intersection(Range(100), Interval(1, n)), Intersection)
   //   => True
   it.todo("test_intersection_symbolic:1720");
+  it.fails("test_intersection_symbolic_failing:1726", () => {
+    const n = new Sym('n', { integer: true, positive: true });
+    expect(sympyStr(Intersection(Range.of(rational(10), n, rational(1)), Range.of(rational(4), rational(504), rational(5))))).toBe('Intersection(Range(14, 504, 5), Range(14, n, 1))');
+  });
+  it.fails("test_intersection_symbolic_failing:1728", () => {
+    const n = new Sym('n', { integer: true, positive: true });
+    expect(sympyStr(Intersection(interval(rational(10), n, false, false), Range.of(rational(4), rational(504), rational(5))))).toBe('Intersection(Interval(14, n), Range(14, 504, 5))');
+  });
   it("test_issue_20379:1735", () => {
     expect(sympyStr(finiteSet(new Add([Float.fromPrec({ man: -7074237752028433n, exp: -51n }, 53), pi])).evalf(2, {}))).toBe('{3.2e-15}');
   });

@@ -89758,11 +89758,19 @@ describe("sympy/ntheory/tests/test_generate.py", () => {
   it("test_generate:209", () => {
     expect(sympyStr(mr(rational(1), [2]))).toBe('False');
   });
+  // the generated test does not reproduce the replay
+  //   assert next(cycle_length(func, 4)) == (6, 3)
+  //   => (6, 3)
+  it.todo("test_generate:212");
   // a callback parameter outside its callback
   //   assert list(cycle_length(func, 4, values=True)) == \
   //           [4, 17, 35, 2, 5, 26, 14, 44, 50, 2, 5, 26, 14]
   //   => [4, 17, 35, 2, 5, 26, 14, 44, 50, 2, 5, 26, 14]
   it.todo("test_generate:213");
+  // a primitive result that no library call returned
+  //   assert next(cycle_length(func, 4, nmax=5)) == (5, None)
+  //   => (5, None)
+  it.todo("test_generate:215");
   // a callback parameter outside its callback
   //   assert list(cycle_length(func, 4, nmax=5, values=True)) == \
   //           [4, 17, 35, 2, 5]

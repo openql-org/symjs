@@ -564,9 +564,13 @@ describe("sympy/core/tests/test_function.py", () => {
     const [w, x] = symbols('w x');
     expect(sympyStr(new Mul([new Pow(rational(5), rational(1, 2)), new Pow(new Mul([rational(-1), fn('log', [w], { evaluate: false })]), rational(1, 2))]).subs(fn('log', [w], { evaluate: false }), new Mul([rational(-1), x])))).toBe('sqrt(5)*sqrt(x)');
   });
+  it("test_general_function:65", () => {
+    const x = new Sym('x');
+    expect(sympyStr((SymFunction('nu', {}))(x))).toBe('nu(x)');
+  });
   it("test_general_function:66", () => {
     const x = new Sym('x');
-    expect(sympyStr(diff(new AppliedUndef('nu', [x]), x, 1))).not.toBe('nu(x)');
+    expect(diff(new AppliedUndef('nu', [x]), x, 1).equals(new AppliedUndef('nu', [x]))).toBe(false);
   });
   it("test_general_function:67", () => {
     const x = new Sym('x');
@@ -584,9 +588,12 @@ describe("sympy/core/tests/test_function.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(diff(derivative(new AppliedUndef('nu', [x]), [[x, 1]]), y, 1))).toBe('0');
   });
+  it("test_general_function_nullary:78", () => {
+    expect(sympyStr((SymFunction('nu', {}))())).toBe('nu()');
+  });
   it("test_general_function_nullary:79", () => {
     const x = new Sym('x');
-    expect(sympyStr(diff(new AppliedUndef('nu', []), x, 1))).not.toBe('nu()');
+    expect(diff(new AppliedUndef('nu', []), x, 1).equals(new AppliedUndef('nu', []))).toBe(false);
   });
   it("test_general_function_nullary:80", () => {
     const x = new Sym('x');
@@ -664,9 +671,25 @@ describe("sympy/core/tests/test_function.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(diff(diff(diff(new AppliedUndef('f', [x, y, z]), x, 1), x, 1), x, 1))).toBe('Derivative(f(x, y, z), (x, 3))');
   });
+  it("test_diff_symbols:118 (2)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(derivative(new AppliedUndef('f', [x, y, z]), [[x, 1], [x, 1], [x, 1]]))).toBe('Derivative(f(x, y, z), (x, 3))');
+  });
   it("test_diff_symbols:119", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(diff(new AppliedUndef('f', [x, y, z]), x, 3))).toBe('Derivative(f(x, y, z), (x, 3))');
+  });
+  it("test_diff_symbols:122", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(diff(new Add([new Mul([rational(-1), z]), new Mul([x, new Pow(y, rational(-1))])]), z, 1))).toBe('-1');
+  });
+  it("test_diff_symbols:122 (2)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(diff(new Add([new Mul([rational(-1), z]), new Mul([x, new Pow(y, rational(-1))])]), x, 1))).toBe('1/y');
+  });
+  it("test_diff_symbols:122 (3)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(diff(new Add([new Mul([rational(-1), z]), new Mul([x, new Pow(y, rational(-1))])]), y, 1))).toBe('-x/y**2');
   });
   it("test_diff_symbols:123", () => {
     const [x, y, z] = symbols('x y z');
@@ -675,6 +698,14 @@ describe("sympy/core/tests/test_function.py", () => {
   it("test_diff_symbols:124", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(derivative(new AppliedUndef('f', [x, y, z]), [[x, 1], [y, 1], [z, 2]]))).toBe('Derivative(f(x, y, z), x, y, (z, 2))');
+  });
+  it("test_diff_symbols:126", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(diff(derivative(new AppliedUndef('f', [x, y, z]), [[x, 1], [y, 1], [z, 1]]), z, 1))).toBe('Derivative(f(x, y, z), x, y, (z, 2))');
+  });
+  it("test_diff_symbols:128", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(diff(derivative(new AppliedUndef('f', [x, y, z]), [[x, 1], [y, 1]]), z, 1))).toBe('Derivative(f(x, y, z), x, y, z)');
   });
   // a function that did not come from the library
   //   raises(TypeError, lambda: cos(x).diff((x, y)).variables)
@@ -1353,6 +1384,27 @@ describe("sympy/core/tests/test_function.py", () => {
   it("test_suppressed_evaluation:498", () => {
     expect(sympyStr(fn('sin', [rational(0)], { evaluate: false }).args, 't')).toBe('(0,)');
   });
+  it("test_function_evalf:504", () => {
+    expect(sympyStr(rational(15).isInteger)).toBe('True');
+  });
+  it("test_function_evalf:505", () => {
+    expect(sympyStr(rational(25).isInteger)).toBe('True');
+  });
+  it("test_function_evalf:507", () => {
+    expect(sympyStr(rational(15).isInteger)).toBe('True');
+  });
+  it("test_function_evalf:509", () => {
+    expect(sympyStr(rational(15).isInteger)).toBe('True');
+  });
+  it("test_function_evalf:511", () => {
+    expect(sympyStr(rational(15).isInteger)).toBe('True');
+  });
+  it("test_function_evalf:513", () => {
+    expect(sympyStr(rational(15).isInteger)).toBe('True');
+  });
+  it("test_function_evalf:515", () => {
+    expect(sympyStr(rational(15).isInteger)).toBe('True');
+  });
   it("test_function_non_commutative:529", () => {
     const x = new Sym('x', { commutative: false });
     expect(sympyStr(new AppliedUndef('f', [x]).isCommutative)).toBe('False');
@@ -2016,6 +2068,14 @@ describe("sympy/core/tests/test_function.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(diff(diff(diff(diff(diff(new AppliedUndef('f', [x, y]), y, 1), y, 1), x, 1), y, 1), x, 1))).toBe('Derivative(f(x, y), (x, 2), (y, 3))');
   });
+  // a value that depends on itself
+  //   assert diff(eq, x, y, f(x), z) == Derivative(eq, f(x))
+  //   => Derivative(MyExpr(f(x), y, z), f(x))
+  it.todo("test_unhandled:910");
+  // a value without provenance ([object Object] RecordedExtension)
+  //   assert diff(eq, f(x), x) == Derivative(eq, f(x))
+  //   => Derivative(MyExpr(f(x), y, z), f(x))
+  it.todo("test_unhandled:911");
   it("test_unhandled:912", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(diff(diff(new AppliedUndef('f', [x, y]), x, 1), [y, z]))).toBe('Derivative(f(x, y), x, (y, z))');
@@ -2051,6 +2111,18 @@ describe("sympy/core/tests/test_function.py", () => {
     const x = new Sym('x');
     expect(sympyStr(nfloat(fn('cos', [new Add([x, new Pow(rational(2), rational(1, 2))])], { evaluate: false }), 15, false))).toBe('cos(x + 1.4142135623731)');
   });
+  // the printed result differs (false)
+  //   assert not any(a.free_symbols for a in solveset(f.subs(x, -0.139)))
+  //   => False
+  it.todo("test_nfloat:936");
+  // the printed result differs (false)
+  //   assert not any(a.free_symbols for a in solveset(f.subs(x, -0.139)))
+  //   => False
+  it.todo("test_nfloat:936 (2)");
+  // the printed result differs (false)
+  //   assert not any(a.free_symbols for a in solveset(f.subs(x, -0.139)))
+  //   => False
+  it.todo("test_nfloat:936 (3)");
   it("test_nfloat:939", () => {
     expect(equivalent(sympyStr(nfloat(new Add([rational(5000000001), new Mul([rational(-100000), new Pow(rational(2500000001), rational(1, 2))])]), 15, false)), '9.999999998e-11', [], { fn: 'nfloat', input: '5000000001 - 100000*sqrt(2500000001)' })).toBe(true);
   });
@@ -2292,6 +2364,10 @@ describe("sympy/core/tests/test_function.py", () => {
   //   assert f != f_real
   //   => f
   it.todo("test_function_assumptions:1234");
+  it("test_function_assumptions:1235", () => {
+    const x = new Sym('x');
+    expect((SymFunction('f', {}))(x).equals((SymFunction('f', { assumptions: { complex: true, extendedReal: true, finite: true, hermitian: true, imaginary: false, infinite: false, real: true } }))(x))).toBe(false);
+  });
   it("test_function_assumptions:1237", () => {
     const x = new Sym('x');
     expect(sympyStr(isReal(new AppliedUndef('f', [x])))).toBe('None');
@@ -2459,6 +2535,18 @@ describe("sympy/core/tests/test_function.py", () => {
   it("test_noncommutative_issue_15131:1366", () => {
     const t = new Sym('t', { commutative: false });
     expect(sympyStr(derivative((SymFunction('Ft', { assumptions: { algebraic: false, commutative: false, complex: false, composite: false, even: false, extendedNegative: false, extendedNonnegative: false, extendedNonpositive: false, extendedNonzero: false, extendedPositive: false, extendedReal: false, imaginary: false, integer: false, irrational: false, negative: false, noninteger: false, nonnegative: false, nonpositive: false, nonzero: false, odd: false, positive: false, prime: false, rational: false, real: false, transcendental: false, zero: false } }))(t), [[t, 1]]))).toBe('Derivative(Ft(t), t)');
+  });
+  it("test_Subs_Derivative:1379", () => {
+    const x = new Sym('x');
+    expect(sympyStr(expand(new Mul([new Add([new Mul([rational(-1), new Pow(x, rational(-2))]), new Mul([rational(3), new Pow(x, rational(2))])]), new Pow(E, new Add([new Pow(x, rational(-1)), new Pow(x, rational(3))]))]), {}))).toBe('3*x**2*exp(1/x)*exp(x**3) - exp(1/x)*exp(x**3)/x**2');
+  });
+  it("test_Subs_Derivative:1379 (2)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(expand(new Add([new Mul([rational(-1), new Pow(x, rational(-2)), new Pow(E, new Add([new Pow(x, rational(-1)), new Pow(x, rational(3))]))]), new Mul([rational(3), new Pow(x, rational(2)), new Pow(E, new Add([new Pow(x, rational(-1)), new Pow(x, rational(3))]))])]), {}))).toBe('3*x**2*exp(1/x)*exp(x**3) - exp(1/x)*exp(x**3)/x**2');
+  });
+  it("test_Subs_Derivative:1380", () => {
+    const x = new Sym('x');
+    expect(sympyStr(expand(new Add([new Mul([rational(-1), new Pow(x, rational(-2)), new Pow(E, new Add([new Pow(x, rational(-1)), new Pow(x, rational(3))]))]), new Mul([rational(3), new Pow(x, rational(2)), new Pow(E, new Add([new Pow(x, rational(-1)), new Pow(x, rational(3))]))])]), {}))).toBe('3*x**2*exp(1/x)*exp(x**3) - exp(1/x)*exp(x**3)/x**2');
   });
   // a primitive result that no library call returned
   //   assert f.name == 'f'

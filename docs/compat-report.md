@@ -50,222 +50,230 @@ Fails: translated, the result differs. Todo: not translated yet.
 | Category | Rate | Exact rate | Exact | Equivalent | Fails | Todo | Stale |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | algebras | 98.68% | 98.68% | 150 | 0 | 0 | 2 | 0 |
-| assumptions | 98.77% | 98.68% | 2246 | 2 | 15 | 13 | 0 |
-| calculus | 96.27% | 96.09% | 541 | 1 | 5 | 16 | 0 |
+| assumptions | 98.68% | 98.60% | 2248 | 2 | 17 | 13 | 0 |
+| calculus | 95.97% | 95.80% | 547 | 1 | 7 | 16 | 0 |
 | categories | 92.14% | 92.14% | 340 | 0 | 0 | 29 | 0 |
 | codegen | 97.18% | 91.55% | 65 | 4 | 0 | 2 | 0 |
-| combinatorics | 92.60% | 92.60% | 2490 | 0 | 1 | 198 | 0 |
-| concrete | 93.51% | 88.21% | 965 | 58 | 43 | 28 | 0 |
-| core | 88.79% | 87.49% | 10274 | 153 | 294 | 1022 | 0 |
+| combinatorics | 91.14% | 91.14% | 2632 | 0 | 4 | 252 | 0 |
+| concrete | 93.72% | 88.26% | 970 | 60 | 41 | 28 | 0 |
+| core | 92.68% | 91.75% | 21077 | 214 | 321 | 1360 | 0 |
 | crypto | 99.84% | 99.84% | 5062 | 0 | 0 | 8 | 0 |
-| diffgeom | 91.47% | 88.63% | 187 | 6 | 0 | 18 | 0 |
-| discrete | 100.00% | 99.48% | 191 | 1 | 0 | 0 | 0 |
-| functions | 79.95% | 67.56% | 9580 | 1756 | 119 | 2724 | 0 |
-| geometry | 94.73% | 94.25% | 1360 | 7 | 14 | 62 | 0 |
+| diffgeom | 91.93% | 89.24% | 199 | 6 | 0 | 18 | 0 |
+| discrete | 100.00% | 99.62% | 261 | 1 | 0 | 0 | 0 |
+| functions | 78.44% | 66.35% | 9703 | 1769 | 129 | 3024 | 0 |
+| geometry | 93.97% | 93.50% | 1381 | 7 | 14 | 75 | 0 |
 | holonomic | 95.26% | 95.26% | 181 | 0 | 0 | 9 | 0 |
-| integrals | 82.95% | 78.34% | 1769 | 104 | 72 | 313 | 0 |
-| liealgebras | 94.62% | 93.55% | 87 | 1 | 0 | 5 | 0 |
-| logic | 99.08% | 99.07% | 15160 | 2 | 45 | 96 | 0 |
-| matrices | 91.98% | 91.53% | 5195 | 26 | 27 | 428 | 0 |
-| ntheory | 98.79% | 98.79% | 70348 | 0 | 777 | 82 | 0 |
-| parsing | 70.42% | 69.95% | 745 | 5 | 6 | 309 | 0 |
-| plotting | 46.48% | 46.24% | 387 | 2 | 23 | 425 | 0 |
-| polys | 90.98% | 90.35% | 13112 | 92 | 60 | 1249 | 0 |
-| printing | 90.04% | 90.02% | 3680 | 1 | 24 | 383 | 0 |
-| series | 96.36% | 95.14% | 1802 | 23 | 9 | 60 | 0 |
-| sets | 95.43% | 95.30% | 2087 | 3 | 37 | 63 | 0 |
-| simplify | 93.82% | 91.52% | 1511 | 38 | 4 | 98 | 0 |
-| solvers | 87.65% | 85.97% | 4719 | 92 | 207 | 471 | 0 |
-| stats | 95.88% | 94.62% | 2092 | 28 | 3 | 88 | 0 |
+| integrals | 82.49% | 77.83% | 1836 | 110 | 76 | 337 | 0 |
+| liealgebras | 94.74% | 93.68% | 89 | 1 | 0 | 5 | 0 |
+| logic | 98.97% | 98.96% | 15170 | 2 | 45 | 113 | 0 |
+| matrices | 91.83% | 91.38% | 5324 | 26 | 28 | 448 | 0 |
+| ntheory | 99.33% | 99.33% | 130471 | 0 | 783 | 102 | 0 |
+| parsing | 70.22% | 69.76% | 745 | 5 | 6 | 312 | 0 |
+| plotting | 39.49% | 39.30% | 402 | 2 | 26 | 593 | 0 |
+| polys | 89.60% | 88.99% | 13456 | 92 | 100 | 1472 | 0 |
+| printing | 89.76% | 89.74% | 3682 | 1 | 27 | 393 | 0 |
+| series | 94.01% | 92.85% | 1845 | 23 | 21 | 98 | 0 |
+| sets | 95.13% | 94.95% | 2162 | 4 | 42 | 69 | 0 |
+| simplify | 43.50% | 42.47% | 1601 | 39 | 19 | 2111 | 0 |
+| solvers | 85.39% | 83.71% | 4876 | 98 | 265 | 586 | 0 |
+| stats | 95.58% | 94.33% | 2113 | 28 | 3 | 96 | 0 |
 | strategies | 90.00% | 90.00% | 9 | 0 | 0 | 1 | 0 |
-| tensor | 88.56% | 88.48% | 2236 | 2 | 51 | 238 | 0 |
-| unify | 78.95% | 78.95% | 30 | 0 | 1 | 7 | 0 |
-| utilities | 75.40% | 74.68% | 519 | 5 | 11 | 160 | 0 |
-| vector | 87.96% | 87.96% | 672 | 0 | 4 | 88 | 0 |
-| **all** | **93.89%** | **92.50%** | 159792 | 2412 | 1852 | 8695 | 0 |
+| tensor | 88.58% | 88.50% | 2247 | 2 | 51 | 239 | 0 |
+| unify | 76.92% | 76.92% | 30 | 0 | 1 | 8 | 0 |
+| utilities | 70.84% | 69.25% | 653 | 15 | 63 | 212 | 0 |
+| vector | 87.68% | 87.68% | 676 | 0 | 4 | 91 | 0 |
+| **all** | **94.29%** | **93.28%** | 232203 | 2512 | 2093 | 12122 | 0 |
 
 ## Unit-test extraction by source site
 
-A site is a line of SymPy's test source with assertions (65211 assertions on 63763 lines), counted once however often a loop runs it. To extract: the line has no case yet, only omitted records (a site with several reasons counts under each). Out of scope: the line has no case, and its assertion is about SymPy's internals, Python's runtime or an optional library, which no public symjs call can establish (the groups below). Partly omitted: the line has cases, and other inputs of it are omitted. Unrecorded: no record at all (the replay never reached it).
+A site is a line of SymPy's test source with assertions (65828 assertions on 63763 lines), counted once however often a loop runs it. To extract: the line has no case yet, only omitted records (a site with several reasons counts under each). Waiting for a symjs API: SymPy's public API has the operation or input form the assertion uses and symjs does not yet. Out of scope: the line has no case, and its assertion is about SymPy's internals, Python's runtime or an optional library, which no public symjs call can establish (the groups below). Partly omitted: the line has cases, and other inputs of it are omitted. Unrecorded: no record at all (the replay never reached it).
 
 | Sites | Count |
 | --- | ---: |
 | in the test source | 63763 |
-| with extracted cases | 57887 |
-| to extract | 4493 |
-| out of scope | 1383 |
-| partly omitted | 1441 |
+| with extracted cases | 59617 |
+| to extract | 22 |
+| waiting for a symjs API | 121 |
+| out of scope | 4003 |
+| partly omitted | 1753 |
 | unrecorded | 0 |
 
-| Omission reason | To extract | Out of scope | Partly omitted |
-| --- | ---: | ---: | ---: |
-| not-exported-api | 1662 | 0 | 57 |
-| unserializable-input | 759 | 0 | 3 |
-| non-call-expression | 717 | 0 | 35 |
-| stateful-iterator-input | 303 | 0 | 21 |
-| python-runtime-api | 242 | 140 | 29 |
-| reference-assertion-failed | 183 | 0 | 2 |
-| test-exception:AssertionError | 166 | 0 | 0 |
-| not-executed | 84 | 0 | 0 |
-| private-api | 73 | 676 | 8 |
-| unsupported-assertion | 47 | 0 | 4 |
-| reference-exception | 29 | 0 | 1 |
-| optional-dependency | 25 | 363 | 0 |
-| test-utility | 24 | 24 | 1 |
-| test-exception:TypeError | 19 | 0 | 0 |
-| not-collected | 18 | 0 | 0 |
-| unsupported-raises | 18 | 0 | 0 |
-| upstream-skip | 17 | 18 | 0 |
-| marked-xfail | 16 | 6 | 0 |
-| test-exception:NotImplementedError | 16 | 0 | 0 |
-| marked-tooslow | 13 | 0 | 0 |
-| serialization-error | 12 | 0 | 1 |
-| Python test class sympy.functions.special.tests.test_hyper.test_hyperrep.<locals>.myrep requires Python method execution | 8 | 0 | 0 |
-| test-exception:AttributeError | 8 | 0 | 0 |
-| test-timeout | 6 | 0 | 0 |
-| reference-did-not-raise | 4 | 0 | 0 |
-| test-exception:Failed | 4 | 0 | 0 |
-| Python test class sympy.printing.tests.test_latex.test_print_basic.<locals>.UnimplementedExpr requires Python method execution | 3 | 0 | 0 |
-| test-exception:ValueError | 3 | 0 | 0 |
-| marked-skip | 2 | 14 | 0 |
-| non-boolean-assertion | 2 | 0 | 0 |
-| Python test class sympy.core.tests.test_function.test_Function.<locals>.myfunc requires Python method execution | 2 | 0 | 0 |
-| Python test class sympy.core.tests.test_function.test_issue_14719_10150.<locals>.V requires Python method execution | 2 | 0 | 0 |
-| Python test class sympy.core.tests.test_function.test_issue_14719_10150.<locals>.X requires Python method execution | 2 | 0 | 0 |
-| Python test class sympy.integrals.tests.test_integrals.test_diff_wrt.<locals>.Test requires Python method execution | 2 | 0 | 0 |
-| Python test class sympy.matrices.tests.test_commonmatrix.PropertiesOnlyMatrix requires Python method execution | 2 | 0 | 0 |
-| test-exception:UnhandledInput | 2 | 0 | 0 |
-| Python test class sympy.core.tests.test_constructor_postprocessor.SubclassSymbolInMulOnce requires Python method execution | 1 | 6 | 0 |
-| Python test class sympy.core.tests.test_constructor_postprocessor.SymbolInMulOnce requires Python method execution | 1 | 6 | 0 |
-| deprecated-api | 1 | 4 | 0 |
-| Python test class sympy.core.tests.test_singleton.test_Singleton.<locals>.MySingleton requires Python method execution | 1 | 1 | 0 |
-| Python test class sympy.core.tests.test_singleton.test_Singleton.<locals>.MySingleton_sub requires Python method execution | 1 | 1 | 0 |
-| Python test class sympy.plotting.tests.test_plot.DummyBackendNotOk requires Python method execution | 1 | 0 | 0 |
-| Python test class sympy.plotting.tests.test_plot.DummyBackendOk requires Python method execution | 1 | 0 | 0 |
-| Python test class sympy.polys.tests.test_partfrac.test_noncommutative_pseudomultivariate.<locals>.foo requires Python method execution | 1 | 0 | 0 |
-| test-exception:PolynomialError | 1 | 0 | 0 |
-| test-exception:RecursionError | 1 | 0 | 0 |
-| unstable-result-representation | 1 | 0 | 0 |
-| marked-slow | 0 | 25 | 0 |
-| Python test class sympy.core.tests.test_expr.NonArithmetic requires Python method execution | 0 | 22 | 0 |
-| Python test class sympy.core.tests.test_numbers.test_comparisons_with_unknown_type.<locals>.Bar requires Python method execution | 0 | 14 | 0 |
-| Python test class sympy.core.tests.test_numbers.test_comparisons_with_unknown_type.<locals>.Foo requires Python method execution | 0 | 11 | 0 |
-| Python test class sympy.core.tests.test_cache.test_cached_property.<locals>.A requires Python method execution | 0 | 6 | 0 |
-| Python test class sympy.core.tests.test_relational.test_is_ge_le.<locals>.PowTest requires Python method execution | 0 | 4 | 0 |
-| Python test class sympy.utilities.tests.test_decorator.deprecated.<locals>.deprecated_decorator.<locals>.wrapper requires Python method execution | 0 | 4 | 0 |
-| Python test class sympy.core.tests.test_basic.test_equality.<locals>.Bar requires Python method execution | 0 | 3 | 0 |
-| Python test class sympy.core.tests.test_basic.test_equality.<locals>.Foo requires Python method execution | 0 | 3 | 0 |
-| Python test class sympy.core.tests.test_expr.test_SAGE2.<locals>.MyInt requires Python method execution | 0 | 3 | 0 |
-| Python test class sympy.core.tests.test_operations.test_AssocOp_flatten.<locals>.MyAssoc requires Python method execution | 0 | 3 | 0 |
-| Python test class sympy.core.tests.test_relational.test_EvalEq.<locals>.PowTest requires Python method execution | 0 | 3 | 0 |
-| Python test class sympy.core.tests.test_relational.test_is_eq.<locals>.PowTest requires Python method execution | 0 | 3 | 0 |
-| Python test class sympy.core.tests.test_constructor_postprocessor.SubclassSymbolRemovesOtherSymbols requires Python method execution | 0 | 2 | 0 |
-| Python test class sympy.core.tests.test_constructor_postprocessor.SymbolRemovesOtherSymbols requires Python method execution | 0 | 2 | 0 |
-| Python test class sympy.core.tests.test_expr.test_non_string_equality.<locals>.BadRepr requires Python method execution | 0 | 2 | 0 |
-| Python test class sympy.core.tests.test_singleton.test_singleton_redefinition.<locals>.TestSingleton requires Python method execution | 0 | 2 | 0 |
-| Python test class sympy.matrices.tests.test_matrices.test_issue_3981.<locals>.Index1 requires Python method execution | 0 | 2 | 0 |
-| Python test class sympy.matrices.tests.test_matrices.test_issue_3981.<locals>.Index2 requires Python method execution | 0 | 2 | 0 |
-| Python test class sympy.matrices.tests.test_matrixbase.test_issue_3981.<locals>.Index1 requires Python method execution | 0 | 2 | 0 |
-| Python test class sympy.matrices.tests.test_matrixbase.test_issue_3981.<locals>.Index2 requires Python method execution | 0 | 2 | 0 |
-| Python test class sympy.printing.tests.test_latex.test_emptyPrinter.<locals>.MyObject requires Python method execution | 0 | 2 | 0 |
-| Python test class sympy.assumptions.tests.test_refine.test_eval_refine.<locals>.MockExpr requires Python method execution | 0 | 1 | 0 |
-| Python test class sympy.core.tests.test_arit.test_issue_3531b.<locals>.Foo requires Python method execution | 0 | 1 | 0 |
-| Python test class sympy.core.tests.test_equal.test_cmp_bug1.<locals>.T requires Python method execution | 0 | 1 | 0 |
-| Python test class sympy.core.tests.test_equal.test_cmp_bug2.<locals>.T requires Python method execution | 0 | 1 | 0 |
-| Python test class sympy.core.tests.test_expr.SpecialOp requires Python method execution | 0 | 1 | 0 |
-| Python test class sympy.core.tests.test_expr.test_extractions.<locals>.sign_invariant requires Python method execution | 0 | 1 | 0 |
-| Python test class sympy.core.tests.test_expr.test_SAGE3.<locals>.MySymbol requires Python method execution | 0 | 1 | 0 |
-| Python test class sympy.core.tests.test_function.test_diff_wrt_intlike.<locals>.Two requires Python method execution | 0 | 1 | 0 |
-| Python test class sympy.core.tests.test_function.test_extensibility_eval.<locals>.MyFunc requires Python method execution | 0 | 1 | 0 |
-| Python test class sympy.core.tests.test_operations.test_add_dispatcher.<locals>.NewBase requires Python method execution | 0 | 1 | 0 |
-| Python test class sympy.core.tests.test_operations.test_mul_dispatcher.<locals>.NewBase requires Python method execution | 0 | 1 | 0 |
-| Python test class sympy.core.tests.test_sympify.test_int_float.<locals>.I5 requires Python method execution | 0 | 1 | 0 |
-| Python test class sympy.core.tests.test_sympify.test_int_float.<locals>.I5b requires Python method execution | 0 | 1 | 0 |
-| Python test class sympy.core.tests.test_sympify.test_issue_16859.<locals>.no requires Python method execution | 0 | 1 | 0 |
-| Python test class sympy.printing.pretty.tests.test_pretty.test_pretty_class.<locals>.C requires Python method execution | 0 | 1 | 0 |
-| Python test class sympy.printing.pretty.tests.test_pretty.test_pretty_class.<locals>.D requires Python method execution | 0 | 1 | 0 |
-| Python test class sympy.printing.tests.test_mathml.test_print_AssocOp.<locals>.TestAssocOp requires Python method execution | 0 | 1 | 0 |
-| Python test class sympy.utilities.tests.test_decorator.test_memoize_property.<locals>.TestMemoize requires Python method execution | 0 | 1 | 0 |
-| Python test class sympy.utilities.tests.test_iterables.test_iterable.<locals>.Test1 requires Python method execution | 0 | 1 | 0 |
-| Python test class sympy.utilities.tests.test_iterables.test_iterable.<locals>.Test2 requires Python method execution | 0 | 1 | 0 |
-| Python test class sympy.utilities.tests.test_iterables.test_iterable.<locals>.Test3 requires Python method execution | 0 | 1 | 0 |
-| Python test class sympy.utilities.tests.test_iterables.test_iterable.<locals>.Test4 requires Python method execution | 0 | 1 | 0 |
-| Python test class sympy.utilities.tests.test_iterables.test_iterable.<locals>.Test5 requires Python method execution | 0 | 1 | 0 |
-| Python test class sympy.utilities.tests.test_iterables.test_iterable.<locals>.Test6 requires Python method execution | 0 | 1 | 0 |
-| Python test class sympy.utilities.tests.test_lambdify.test_lambdify_Derivative_custom_printer.<locals>.MyPrinter requires Python method execution | 0 | 1 | 0 |
-| duplicate | 0 | 0 | 1291 |
-| Python test class sympy.combinatorics.tests.test_permutations.test_Permutation_subclassing.<locals>.CustomPermutation requires Python method execution | 0 | 0 | 7 |
+| Omission reason | To extract | Waiting for a symjs API | Out of scope | Partly omitted |
+| --- | ---: | ---: | ---: | ---: |
+| stateful-iterator-input | 11 | 0 | 72 | 3 |
+| unsupported-assertion | 6 | 5 | 16 | 5 |
+| non-call-expression | 3 | 0 | 313 | 27 |
+| python-runtime-api | 1 | 9 | 409 | 33 |
+| deprecated-api | 1 | 0 | 4 | 0 |
+| not-exported-api | 0 | 93 | 745 | 78 |
+| unserializable-input | 0 | 11 | 663 | 3 |
+| optional-dependency | 0 | 3 | 385 | 0 |
+| private-api | 0 | 0 | 766 | 8 |
+| not-executed | 0 | 0 | 87 | 257 |
+| marked-xfail | 0 | 0 | 86 | 0 |
+| reference-exception | 0 | 0 | 53 | 1 |
+| test-utility | 0 | 0 | 51 | 1 |
+| reference-assertion-failed | 0 | 0 | 39 | 2 |
+| upstream-skip | 0 | 0 | 35 | 0 |
+| marked-slow | 0 | 0 | 25 | 0 |
+| Python test class sympy.core.tests.test_expr.NonArithmetic requires Python method execution | 0 | 0 | 24 | 0 |
+| not-collected | 0 | 0 | 18 | 0 |
+| unsupported-raises | 0 | 0 | 17 | 0 |
+| marked-skip | 0 | 0 | 16 | 0 |
+| Python test class sympy.core.tests.test_numbers.test_comparisons_with_unknown_type.<locals>.Bar requires Python method execution | 0 | 0 | 16 | 0 |
+| test-exception:AssertionError | 0 | 0 | 14 | 0 |
+| marked-tooslow | 0 | 0 | 12 | 0 |
+| Python test class sympy.core.tests.test_numbers.test_comparisons_with_unknown_type.<locals>.Foo requires Python method execution | 0 | 0 | 12 | 0 |
+| test-exception:TypeError | 0 | 0 | 10 | 0 |
+| Python test class sympy.functions.special.tests.test_hyper.test_hyperrep.<locals>.myrep requires Python method execution | 0 | 0 | 8 | 0 |
+| Python test class sympy.core.tests.test_constructor_postprocessor.SubclassSymbolInMulOnce requires Python method execution | 0 | 0 | 7 | 0 |
+| Python test class sympy.core.tests.test_constructor_postprocessor.SymbolInMulOnce requires Python method execution | 0 | 0 | 7 | 0 |
+| Python test class sympy.core.tests.test_cache.test_cached_property.<locals>.A requires Python method execution | 0 | 0 | 6 | 0 |
+| unstable-result-representation | 0 | 0 | 6 | 0 |
+| reference-did-not-raise | 0 | 0 | 5 | 0 |
+| test-exception:AttributeError | 0 | 0 | 5 | 0 |
+| test-timeout | 0 | 0 | 5 | 0 |
+| Python test class sympy.core.tests.test_relational.test_is_ge_le.<locals>.PowTest requires Python method execution | 0 | 0 | 4 | 0 |
+| Python test class sympy.utilities.tests.test_decorator.deprecated.<locals>.deprecated_decorator.<locals>.wrapper requires Python method execution | 0 | 0 | 4 | 0 |
+| test-exception:NotImplementedError | 0 | 0 | 4 | 0 |
+| Python test class sympy.core.tests.test_basic.test_equality.<locals>.Bar requires Python method execution | 0 | 0 | 3 | 0 |
+| Python test class sympy.core.tests.test_basic.test_equality.<locals>.Foo requires Python method execution | 0 | 0 | 3 | 0 |
+| Python test class sympy.core.tests.test_expr.test_SAGE2.<locals>.MyInt requires Python method execution | 0 | 0 | 3 | 0 |
+| Python test class sympy.core.tests.test_operations.test_AssocOp_flatten.<locals>.MyAssoc requires Python method execution | 0 | 0 | 3 | 0 |
+| Python test class sympy.core.tests.test_relational.test_EvalEq.<locals>.PowTest requires Python method execution | 0 | 0 | 3 | 0 |
+| Python test class sympy.core.tests.test_relational.test_is_eq.<locals>.PowTest requires Python method execution | 0 | 0 | 3 | 0 |
+| Python test class sympy.matrices.tests.test_commonmatrix.OperationsOnlyMatrix requires Python method execution | 0 | 0 | 3 | 0 |
+| Python test class sympy.printing.tests.test_latex.test_print_basic.<locals>.UnimplementedExpr requires Python method execution | 0 | 0 | 3 | 0 |
+| test-exception:ValueError | 0 | 0 | 3 | 0 |
+| non-boolean-assertion | 0 | 0 | 2 | 0 |
+| Python test class sympy.core.tests.test_constructor_postprocessor.SubclassSymbolRemovesOtherSymbols requires Python method execution | 0 | 0 | 2 | 0 |
+| Python test class sympy.core.tests.test_constructor_postprocessor.SymbolRemovesOtherSymbols requires Python method execution | 0 | 0 | 2 | 0 |
+| Python test class sympy.core.tests.test_equal.test_cmp_bug2.<locals>.T requires Python method execution | 0 | 0 | 2 | 0 |
+| Python test class sympy.core.tests.test_expr.test_non_string_equality.<locals>.BadRepr requires Python method execution | 0 | 0 | 2 | 0 |
+| Python test class sympy.core.tests.test_function.test_Function.<locals>.myfunc requires Python method execution | 0 | 0 | 2 | 0 |
+| Python test class sympy.core.tests.test_function.test_issue_14719_10150.<locals>.V requires Python method execution | 0 | 0 | 2 | 0 |
+| Python test class sympy.core.tests.test_function.test_issue_14719_10150.<locals>.X requires Python method execution | 0 | 0 | 2 | 0 |
+| Python test class sympy.core.tests.test_singleton.test_singleton_redefinition.<locals>.TestSingleton requires Python method execution | 0 | 0 | 2 | 0 |
+| Python test class sympy.core.tests.test_singleton.test_Singleton.<locals>.MySingleton requires Python method execution | 0 | 0 | 2 | 0 |
+| Python test class sympy.core.tests.test_singleton.test_Singleton.<locals>.MySingleton_sub requires Python method execution | 0 | 0 | 2 | 0 |
+| Python test class sympy.integrals.tests.test_integrals.test_diff_wrt.<locals>.Test requires Python method execution | 0 | 0 | 2 | 0 |
+| Python test class sympy.matrices.tests.test_commonmatrix.PropertiesOnlyMatrix requires Python method execution | 0 | 0 | 2 | 0 |
+| Python test class sympy.matrices.tests.test_matrices.test_issue_3981.<locals>.Index1 requires Python method execution | 0 | 0 | 2 | 0 |
+| Python test class sympy.matrices.tests.test_matrices.test_issue_3981.<locals>.Index2 requires Python method execution | 0 | 0 | 2 | 0 |
+| Python test class sympy.matrices.tests.test_matrixbase.test_issue_3981.<locals>.Index1 requires Python method execution | 0 | 0 | 2 | 0 |
+| Python test class sympy.matrices.tests.test_matrixbase.test_issue_3981.<locals>.Index2 requires Python method execution | 0 | 0 | 2 | 0 |
+| Python test class sympy.polys.tests.test_partfrac.test_noncommutative_pseudomultivariate.<locals>.foo requires Python method execution | 0 | 0 | 2 | 0 |
+| Python test class sympy.printing.tests.test_latex.test_emptyPrinter.<locals>.MyObject requires Python method execution | 0 | 0 | 2 | 0 |
+| test-exception:UnhandledInput | 0 | 0 | 2 | 0 |
+| Python test class OperationsOnlyMatrix: its replace with map=True maps each entry to a (value, mapping) pair, unlike Matrix.replace | 0 | 0 | 1 | 0 |
+| Python test class sympy.assumptions.tests.test_refine.test_eval_refine.<locals>.MockExpr requires Python method execution | 0 | 0 | 1 | 0 |
+| Python test class sympy.core.tests.test_arit.test_issue_3531b.<locals>.Foo requires Python method execution | 0 | 0 | 1 | 0 |
+| Python test class sympy.core.tests.test_equal.test_cmp_bug1.<locals>.T requires Python method execution | 0 | 0 | 1 | 0 |
+| Python test class sympy.core.tests.test_expr.SpecialOp requires Python method execution | 0 | 0 | 1 | 0 |
+| Python test class sympy.core.tests.test_expr.test_extractions.<locals>.sign_invariant requires Python method execution | 0 | 0 | 1 | 0 |
+| Python test class sympy.core.tests.test_expr.test_SAGE3.<locals>.MySymbol requires Python method execution | 0 | 0 | 1 | 0 |
+| Python test class sympy.core.tests.test_function.test_diff_wrt_intlike.<locals>.Two requires Python method execution | 0 | 0 | 1 | 0 |
+| Python test class sympy.core.tests.test_function.test_extensibility_eval.<locals>.MyFunc requires Python method execution | 0 | 0 | 1 | 0 |
+| Python test class sympy.core.tests.test_operations.test_add_dispatcher.<locals>.NewBase requires Python method execution | 0 | 0 | 1 | 0 |
+| Python test class sympy.core.tests.test_operations.test_mul_dispatcher.<locals>.NewBase requires Python method execution | 0 | 0 | 1 | 0 |
+| Python test class sympy.core.tests.test_sympify.test_int_float.<locals>.I5 requires Python method execution | 0 | 0 | 1 | 0 |
+| Python test class sympy.core.tests.test_sympify.test_int_float.<locals>.I5b requires Python method execution | 0 | 0 | 1 | 0 |
+| Python test class sympy.core.tests.test_sympify.test_issue_16859.<locals>.no requires Python method execution | 0 | 0 | 1 | 0 |
+| Python test class sympy.plotting.tests.test_plot.DummyBackendNotOk requires Python method execution | 0 | 0 | 1 | 0 |
+| Python test class sympy.plotting.tests.test_plot.DummyBackendOk requires Python method execution | 0 | 0 | 1 | 0 |
+| Python test class sympy.printing.pretty.tests.test_pretty.test_pretty_class.<locals>.C requires Python method execution | 0 | 0 | 1 | 0 |
+| Python test class sympy.printing.pretty.tests.test_pretty.test_pretty_class.<locals>.D requires Python method execution | 0 | 0 | 1 | 0 |
+| Python test class sympy.printing.tests.test_mathml.test_print_AssocOp.<locals>.TestAssocOp requires Python method execution | 0 | 0 | 1 | 0 |
+| Python test class sympy.utilities.tests.test_decorator.test_memoize_property.<locals>.TestMemoize requires Python method execution | 0 | 0 | 1 | 0 |
+| Python test class sympy.utilities.tests.test_iterables.test_iterable.<locals>.Test1 requires Python method execution | 0 | 0 | 1 | 0 |
+| Python test class sympy.utilities.tests.test_iterables.test_iterable.<locals>.Test2 requires Python method execution | 0 | 0 | 1 | 0 |
+| Python test class sympy.utilities.tests.test_iterables.test_iterable.<locals>.Test3 requires Python method execution | 0 | 0 | 1 | 0 |
+| Python test class sympy.utilities.tests.test_iterables.test_iterable.<locals>.Test4 requires Python method execution | 0 | 0 | 1 | 0 |
+| Python test class sympy.utilities.tests.test_iterables.test_iterable.<locals>.Test5 requires Python method execution | 0 | 0 | 1 | 0 |
+| Python test class sympy.utilities.tests.test_iterables.test_iterable.<locals>.Test6 requires Python method execution | 0 | 0 | 1 | 0 |
+| Python test class sympy.utilities.tests.test_lambdify.test_lambdify_Derivative_custom_printer.<locals>.MyPrinter requires Python method execution | 0 | 0 | 1 | 0 |
+| test-exception:RecursionError | 0 | 0 | 1 | 0 |
+| duplicate | 0 | 0 | 0 | 1347 |
+| Python test class sympy.combinatorics.tests.test_permutations.test_Permutation_subclassing.<locals>.CustomPermutation requires Python method execution | 0 | 0 | 0 | 7 |
 
-| Out-of-scope group | Reason | Sites | Why |
-| --- | --- | ---: | --- |
-| Canonicalization machinery | private-api | 114 | A correct expression does not establish the ordering or internal witness requested here |
-| Equation recognition and solver bookkeeping | private-api | 100 | Different valid solution algorithms can disagree on every intermediate classification |
-| ODE algorithm selection and coefficient data | private-api | 92 | Neither a hint nor a solution verifies the intermediate dictionary or trial set |
-| Array converter intermediates | private-api | 91 | A final matrix can agree with different intermediate index maps |
-| NumPy coercion, arithmetic dispatch and dtype | optional-dependency | 79 | The foreign scalar/array type is the stimulus |
-| numpy lambdify backend | optional-dependency | 53 | Correct JS arithmetic would not verify compilation or execution against this library |
-| Host scalar/container classes | python-runtime-api | 45 | Exclude the native-type assertion itself |
-| Default object truth | python-runtime-api | 44 | An object being truthy supplies no symbolic expected value |
-| NumPy, SciPy sparse and mpmath matrix interchange | optional-dependency | 40 | Plain arrays would bypass the interoperability regression |
-| Generator ordering | private-api | 39 | Exclude the standalone sorting service |
-| Rewrite and integration machinery | private-api | 38 | The intermediate property requires its own interface |
-| Unknown-object comparison mocks | Python test class | 35 | Overriding a JS method would not intercept the upstream language operator |
-| Matplotlib axes, figure or backend lifecycle | optional-dependency | 34 | Replaying sampled coordinates cannot verify the renderer |
-| Group and sieve internals | private-api | 31 | The intermediate property requires its own interface |
-| Polynomial algorithm intermediates | private-api | 30 | The intermediate property requires its own interface |
-| Python operator and construction dispatch | Python test class | 29 | A TS subclass alone does not reproduce Python language dispatch |
-| FLINT/GMPY storage, conversion and repr | optional-dependency | 28 | Different storage is allowed for the same mathematical matrix |
-| CPython metadata, numeric ABCs and caches | python-runtime-api | 27 | Neither the module cache nor the interpreter’s class registration is a symbolic result |
-| Matrix storage and construction | private-api | 27 | The intermediate property requires its own interface |
-| scipy lambdify backend | optional-dependency | 27 | Correct JS arithmetic would not verify compilation or execution against this library |
-| FLINT-selected DomainMatrix storage | optional-dependency | 26 | Domain and entries cannot prove which backend was selected |
-| Comparator self-tests | test-utility | 23 | Calling a test-local matcher would only test the matcher |
-| Root isolation state | marked-slow | 22 | Keep the interval/cache implementation assertions separate from numerical accuracy |
-| Host representations and storage | private-api | 21 | The assertion depends on the host object layout or display protocol |
-| Solver and logic internals | private-api | 20 | The intermediate property requires its own interface |
-| Postprocessor/dispatcher registration | Python test class | 18 | A hand-built product would skip the registration and precedence being tested |
-| NumPy/SciPy and optional PyMC sampling adapters | optional-dependency | 17 | A JS draw cannot certify the selected library or its state |
-| Descriptors, decorators and metaclasses | Python test class | 15 | A manually cached TS value would test the fixture implementation |
-| Python numeric/index protocols | Python test class | 15 | Calling an explicit conversion would bypass the protocol being tested |
-| tensorflow lambdify backend | optional-dependency | 15 | Correct JS arithmetic would not verify compilation or execution against this library |
-| Coefficient-preserving construction | private-api | 14 | Internal construction switches and their precise tree shape are the assertion |
-| Fu rule intermediates | private-api | 12 | The private step is independently selectable only inside the port |
-| Parser transformation registry | python-runtime-api | 12 | Parsing an expression cannot certify callback identity |
-| Core construction and predicate helpers | private-api | 10 | The intermediate property requires its own interface |
-| Upstream group-test utilities | private-api | 10 | The boolean oracle itself is under test |
-| User-defined comparisons | Python test class | 10 | A hand-computed boolean would bypass dispatch |
-| Abstract base constructor round trips | marked-skip | 9 | Upstream explicitly marks these abstract |
-| GMPY/FLINT implementation repr | optional-dependency | 9 | These strings identify the Python backend |
-| Lazy imports and tracing | python-runtime-api | 9 | These assertions bind to host instrumentation |
-| FLINT-dependent modular ordering | optional-dependency | 8 | The upstream branches deliberately require different outcomes |
-| Random LRA cross-check | upstream-skip | 8 | Replaying a SAT boolean drops the conflict/minimality assertions |
-| Simplex tableaux and dispatch | private-api | 8 | An optimal objective cannot verify the asserted primal/dual basis |
-| Host printer and repr fixtures | Python test class | 6 | Rendering a normal symbolic expression would skip the foreign class or custom printer |
-| Iterable marker and exclusion protocols | Python test class | 6 | The marker/dunder interaction distinguishes these cases |
-| numexpr lambdify backend | optional-dependency | 6 | Correct JS arithmetic would not verify compilation or execution against this library |
-| Plot argument preprocessing and vector kind dispatch | private-api | 6 | The intermediate property requires its own interface |
-| Z3 backend | upstream-skip | 6 | The named external solver is the subject |
-| cupy lambdify backend | optional-dependency | 5 | Correct JS arithmetic would not verify compilation or execution against this library |
-| jax lambdify backend | optional-dependency | 5 | Correct JS arithmetic would not verify compilation or execution against this library |
-| Python-only strict conversion | private-api | 5 | A constructed symbolic complex or Range would bypass the conversion being tested |
-| Endpoint helper errors | private-api | 4 | Substituting or taking a limit cannot reproduce this private method’s error conditions |
-| GMPY2 and python-flint object conversion | optional-dependency | 4 | Constructing a JS rational would skip the conversion being asserted |
-| Matplotlib-guarded deprecated setters | optional-dependency | 4 | The compatibility path itself is the behavior |
-| mpmath representation | marked-xfail | 4 | These assertions target a foreign runtime representation |
-| PyMC sampling | upstream-skip | 4 | These checks run through the PyMC integration |
-| Hanging or recursive Wester cases | marked-skip | 3 | The skipped assertions lack a usable reference result |
-| Meijer integration lookup table | marked-slow | 3 | A final antiderivative cannot establish coverage of the rule table |
-| Orthogonality validation | private-api | 3 | Successful frame construction alone cannot verify the isolated validator |
-| RawMatrix ring attribute | deprecated-api | 3 | These three sites exercise deprecated ring inference |
-| Improper integrals at an interior pole | marked-xfail | 2 | Both expectations conflate distinct results |
-| NumPy scalar precision in Poisson | optional-dependency | 2 | Replacing the foreign scalar loses the constructor regression |
-| Worker-thread isolation | python-runtime-api | 2 | A truthy result in a single thread would skip the isolation check |
-| Arbitrary Python tuple return | Python test class | 1 | A symbolic Tuple changes the native return-type assertion |
-| Bare Set construction | marked-skip | 1 | Upstream questions whether this instantiation is meaningful |
-| Function implementation details | private-api | 1 | The intermediate property requires its own interface |
-| Internal Meijer rewrite oracle | test-utility | 1 | Testing the input against itself or a final antiderivative would lose the rule under test |
-| minidom object properties | python-runtime-api | 1 | A DOM implementation supplies these values independently of the symbolic printer |
-| numba lambdify backend | optional-dependency | 1 | Correct JS arithmetic would not verify compilation or execution against this library |
-| Poly as a Matrix element | deprecated-api | 1 | Replacing Poly by an expression removes the regression under test |
-| Refine hook mock | Python test class | 1 | A truthy expression alone does not verify that the mock method ran |
-| Unimplemented Shor gate | marked-skip | 1 | Upstream marks the gate unimplemented |
+| Out-of-scope group | Sites | Why |
+| --- | ---: | --- |
+| Python builtins and protocols | 1242 | The input is Python code or a Python runtime object that only the Python interpreter can execute |
+| SymPy internals that symjs does not port | 484 | The assertion is about a SymPy-internal object or helper that the port does not have; a public result does not establish it |
+| Outside the base package | 404 | sympy.physics and sympy.codegen are outside the base package |
+| No SymPy reference | 357 | SymPy 1.14 gives no usable expected value: the call raises or does not finish, the written XFAIL value is mathematically wrong, or the line does not run upstream (the detail says which) |
+| Canonicalization machinery | 114 | A correct expression does not establish the ordering or internal witness requested here |
+| Equation recognition and solver bookkeeping | 100 | Different valid solution algorithms can disagree on every intermediate classification |
+| ODE algorithm selection and coefficient data | 92 | Neither a hint nor a solution verifies the intermediate dictionary or trial set |
+| Array converter intermediates | 91 | A final matrix can agree with different intermediate index maps |
+| Python callables composed into rules | 87 | The rule is built from Python functions of the test and called as a Python function |
+| NumPy coercion, arithmetic dispatch and dtype | 79 | The foreign scalar/array type is the stimulus |
+| numpy lambdify backend | 53 | Correct JS arithmetic would not verify compilation or execution against this library |
+| Host scalar/container classes | 45 | Exclude the native-type assertion itself |
+| Default object truth | 44 | An object being truthy supplies no symbolic expected value |
+| NumPy, SciPy sparse and mpmath matrix interchange | 40 | Plain arrays would bypass the interoperability regression |
+| Generator ordering | 39 | Exclude the standalone sorting service |
+| Rewrite and integration machinery | 38 | The intermediate property requires its own interface |
+| Unknown-object comparison mocks | 35 | Overriding a JS method would not intercept the upstream language operator |
+| Matplotlib axes, figure or backend lifecycle | 34 | Replaying sampled coordinates cannot verify the renderer |
+| Group and sieve internals | 31 | The intermediate property requires its own interface |
+| Vacuous upstream assertions | 31 | The upstream assertion verifies nothing: a list comprehension asserted for being non-empty, or a conditional expression whose other branch is a truthy constant |
+| Polynomial algorithm intermediates | 30 | The intermediate property requires its own interface |
+| Python operator and construction dispatch | 29 | A TS subclass alone does not reproduce Python language dispatch |
+| FLINT/GMPY storage, conversion and repr | 28 | Different storage is allowed for the same mathematical matrix |
+| CPython metadata, numeric ABCs and caches | 27 | Neither the module cache nor the interpreter’s class registration is a symbolic result |
+| Matrix storage and construction | 27 | The intermediate property requires its own interface |
+| scipy lambdify backend | 27 | Correct JS arithmetic would not verify compilation or execution against this library |
+| FLINT-selected DomainMatrix storage | 26 | Domain and entries cannot prove which backend was selected |
+| Comparator self-tests | 23 | Calling a test-local matcher would only test the matcher |
+| Root isolation state | 22 | Keep the interval/cache implementation assertions separate from numerical accuracy |
+| Host representations and storage | 21 | The assertion depends on the host object layout or display protocol |
+| Solver and logic internals | 20 | The intermediate property requires its own interface |
+| stats sample | 20 | symjs does not provide stats sample() |
+| Postprocessor/dispatcher registration | 18 | A hand-built product would skip the registration and precedence being tested |
+| NumPy/SciPy and optional PyMC sampling adapters | 17 | A JS draw cannot certify the selected library or its state |
+| Descriptors, decorators and metaclasses | 15 | A manually cached TS value would test the fixture implementation |
+| Python numeric/index protocols | 15 | Calling an explicit conversion would bypass the protocol being tested |
+| tensorflow lambdify backend | 15 | Correct JS arithmetic would not verify compilation or execution against this library |
+| Coefficient-preserving construction | 14 | Internal construction switches and their precise tree shape are the assertion |
+| Fu rule intermediates | 12 | The private step is independently selectable only inside the port |
+| Parser transformation registry | 12 | Parsing an expression cannot certify callback identity |
+| Core construction and predicate helpers | 10 | The intermediate property requires its own interface |
+| Upstream group-test utilities | 10 | The boolean oracle itself is under test |
+| User-defined comparisons | 10 | A hand-computed boolean would bypass dispatch |
+| Abstract base constructor round trips | 9 | Upstream explicitly marks these abstract |
+| GMPY/FLINT implementation repr | 9 | These strings identify the Python backend |
+| Lazy imports and tracing | 9 | These assertions bind to host instrumentation |
+| FLINT-dependent modular ordering | 8 | The upstream branches deliberately require different outcomes |
+| Random LRA cross-check | 8 | Replaying a SAT boolean drops the conflict/minimality assertions |
+| Simplex tableaux and dispatch | 8 | An optimal objective cannot verify the asserted primal/dual basis |
+| Host printer and repr fixtures | 6 | Rendering a normal symbolic expression would skip the foreign class or custom printer |
+| Iterable marker and exclusion protocols | 6 | The marker/dunder interaction distinguishes these cases |
+| numexpr lambdify backend | 6 | Correct JS arithmetic would not verify compilation or execution against this library |
+| Plot argument preprocessing and vector kind dispatch | 6 | The intermediate property requires its own interface |
+| Z3 backend | 6 | The named external solver is the subject |
+| cupy lambdify backend | 5 | Correct JS arithmetic would not verify compilation or execution against this library |
+| jax lambdify backend | 5 | Correct JS arithmetic would not verify compilation or execution against this library |
+| Python-only strict conversion | 5 | A constructed symbolic complex or Range would bypass the conversion being tested |
+| Endpoint helper errors | 4 | Substituting or taking a limit cannot reproduce this private method’s error conditions |
+| GMPY2 and python-flint object conversion | 4 | Constructing a JS rational would skip the conversion being asserted |
+| Matplotlib-guarded deprecated setters | 4 | The compatibility path itself is the behavior |
+| mpmath representation | 4 | These assertions target a foreign runtime representation |
+| PyMC sampling | 4 | These checks run through the PyMC integration |
+| Foreign library values | 3 | The input is a NumPy value |
+| Hanging or recursive Wester cases | 3 | The skipped assertions lack a usable reference result |
+| Meijer integration lookup table | 3 | A final antiderivative cannot establish coverage of the rule table |
+| Orthogonality validation | 3 | Successful frame construction alone cannot verify the isolated validator |
+| RawMatrix ring attribute | 3 | These three sites exercise deprecated ring inference |
+| Improper integrals at an interior pole | 2 | Both expectations conflate distinct results |
+| NumPy scalar precision in Poisson | 2 | Replacing the foreign scalar loses the constructor regression |
+| Worker-thread isolation | 2 | A truthy result in a single thread would skip the isolation check |
+| Arbitrary Python tuple return | 1 | A symbolic Tuple changes the native return-type assertion |
+| Bare Set construction | 1 | Upstream questions whether this instantiation is meaningful |
+| Function implementation details | 1 | The intermediate property requires its own interface |
+| Internal Meijer rewrite oracle | 1 | Testing the input against itself or a final antiderivative would lose the rule under test |
+| minidom object properties | 1 | A DOM implementation supplies these values independently of the symbolic printer |
+| numba lambdify backend | 1 | Correct JS arithmetic would not verify compilation or execution against this library |
+| Poly as a Matrix element | 1 | Replacing Poly by an expression removes the regression under test |
+| Refine hook mock | 1 | A truthy expression alone does not verify that the mock method ran |
+| Unimplemented Shor gate | 1 | Upstream marks the gate unimplemented |

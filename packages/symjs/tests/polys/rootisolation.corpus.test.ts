@@ -1246,6 +1246,12 @@ describe("sympy/polys/tests/test_rootisolation.py", () => {
   //           [((0, -6), (6, 0)), ((0, 0), (6, 6))]
   //   => [((0, -6), (6, 0)), ((0, 0), (6, 6))]
   it.todo("test_dup_isolate_complex_roots_sqf:776");
+  it("test_dup_isolate_complex_roots_sqf:778", () => {
+    expect(sympyMatches(ComplexInterval.fromRectangle([rational(1), rational(-2), rational(3)], [rational(0), rational(0)], [rational(6), rational(6)], true).asTuple(), '((0, -6), (6, 0))')).toBe(true);
+  });
+  it("test_dup_isolate_complex_roots_sqf:778 (2)", () => {
+    expect(sympyMatches(ComplexInterval.fromRectangle([rational(1), rational(-2), rational(3)], [rational(0), rational(0)], [rational(6), rational(6)], false).asTuple(), '((0, 0), (6, 6))')).toBe(true);
+  });
   // a result object that did not come from the library
   //   assert R.dup_isolate_complex_roots_sqf(f, eps=QQ(1, 10)) == \
   //           [((QQ(15, 16), -QQ(3, 2)), (QQ(33, 32), -QQ(45, 32))),

@@ -622,7 +622,7 @@ describe("sympy/solvers/ode/tests/test_systems.py", () => {
     const [t, C1, C2] = symbols('t C1 C2');
     expect(sympyStr(checksysodesol([Relational(derivative(new AppliedUndef('x', [t]), [[t, 1]]), new Mul([rational(3), new AppliedUndef('x', [t])]), '==', { evaluate: false }), Relational(derivative(new AppliedUndef('y', [t]), [[t, 1]]), new AppliedUndef('y', [t]), '==', { evaluate: false })], [Relational(new AppliedUndef('x', [t]), new Mul([C1, new Pow(E, new Mul([rational(3), t]))]), '==', { evaluate: false }), Relational(new AppliedUndef('y', [t]), new Mul([C2, new Pow(E, t)]), '==', { evaluate: false })]), 't')).toBe('(True, [0, 0])');
   });
-  // an equivalent form that the declared symbols do not confirm
+  // the case takes more than 4 seconds
   //   assert dsolve(eqs1) == sol1
   //   => [Eq(Z0(t), C1*k10/k01 - C2*(k10 - k30)*exp(-k30*t)/(k01 + k10 - k30) - C3*(k10*(k20 + k21 - k30) - k20**2 - k20*(k21 + k23 - k30) + k23*k30)*exp(-t*(k20 + k21 + k23))/(k23*(-k01 - k10 + k20 + k21 + k23)) - C4*exp(-t*(k01 + k10))), Eq(Z1(t), C1 - C2*k01*exp(-k30*t)/(k01 + k10 - k30) + C3*(-k01*(k20 + k21 - k30) + k20*k21 + k21**2 + k21*(k23 - k30))*exp(-t*(k20 + k21 + k23))/(k23*(-k01 - k10 + k20 + k21 + k23)) + C4*exp(-t*(k01 + k10))), Eq(Z2(t), -C3*(k20 + k21 + k23 - k30)*exp(-t*(k20 + k21 + k23))/k23), Eq(Z3(t), C2*exp(-k30*t) + C3*exp(-t*(k20 + k21 + k23)))]
   it.todo("test_sysode_linear_neq_order1_type1_slow:708");

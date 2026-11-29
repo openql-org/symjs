@@ -84,10 +84,22 @@ describe("sympy/stats/tests/test_compound_rv.py", () => {
     const [Y, X] = symbols('Y X');
     expect(sympyStr(P(Relational(new RandomSymbol(Y, new CompoundPSpace([Y, new CompoundDistribution([new BernoulliDistribution([new RandomSymbol(X, new SingleContinuousPSpace([X, new UniformDistribution([rational(0), rational(1)])])), rational(1), rational(0)])])])), rational(1), '==', { evaluate: false })))).toBe('1/2');
   });
+  // a primitive result that no library call returned
+  //   assert streq(density(X)(x), ans)
+  //   => True
+  it.todo("test_unevaluated_CompoundDist:85");
+  // a primitive result that no library call returned
+  //   assert streq(E(X, evaluate=False).rewrite(Integral), expre)
+  //   => True
+  it.todo("test_unevaluated_CompoundDist:91");
   it("test_unevaluated_CompoundDist:98", () => {
     const [Z, Y, X, x] = symbols('Z Y X x');
     expect(sympyStr(new DiscreteDistributionHandmade([Lambda([Z], Sum(new Mul([new Pow(fn('factorial', [Z]), rational(-1)), new Pow(new RandomSymbol(Y, new CompoundPSpace([Y, new CompoundDistribution([new PoissonDistribution([new RandomSymbol(X, new SingleDiscretePSpace([X, new PoissonDistribution([rational(1)])]))])])])), Z), Sum(new Mul([new Pow(fn('factorial', [new RandomSymbol(X, new SingleDiscretePSpace([X, new PoissonDistribution([rational(1)])]))]), rational(-1)), new Pow(fn('factorial', [new RandomSymbol(Y, new CompoundPSpace([Y, new CompoundDistribution([new PoissonDistribution([new RandomSymbol(X, new SingleDiscretePSpace([X, new PoissonDistribution([rational(1)])]))])])]))]), rational(-1)), new Pow(new RandomSymbol(X, new SingleDiscretePSpace([X, new PoissonDistribution([rational(1)])])), new RandomSymbol(Y, new CompoundPSpace([Y, new CompoundDistribution([new PoissonDistribution([new RandomSymbol(X, new SingleDiscretePSpace([X, new PoissonDistribution([rational(1)])]))])])]))), new Pow(E, rational(-1)), new Pow(E, new Mul([rational(-1), new RandomSymbol(X, new SingleDiscretePSpace([X, new PoissonDistribution([rational(1)])]))]))]), [new RandomSymbol(X, new SingleDiscretePSpace([X, new PoissonDistribution([rational(1)])])), rational(0), oo]), new Pow(E, new Mul([rational(-1), new RandomSymbol(Y, new CompoundPSpace([Y, new CompoundDistribution([new PoissonDistribution([new RandomSymbol(X, new SingleDiscretePSpace([X, new PoissonDistribution([rational(1)])]))])])]))]))]), [new RandomSymbol(Y, new CompoundPSpace([Y, new CompoundDistribution([new PoissonDistribution([new RandomSymbol(X, new SingleDiscretePSpace([X, new PoissonDistribution([rational(1)])]))])])])), rational(0), oo])), Naturals0]).call(x))).toBe('Sum(exp(-Y)*Y**x*Sum(exp(-1)*exp(-X)*X**Y/(factorial(X)*factorial(Y)), (X, 0, oo))/factorial(x), (Y, 0, oo))');
   });
+  // a primitive result that no library call returned
+  //   assert streq(density(D, evaluate=False)(x), exprd)
+  //   => True
+  it.todo("test_unevaluated_CompoundDist:106");
   it("test_Compound_Distribution:113", () => {
     const X = new Sym('X');
     expect(sympyStr(new CompoundDistribution([new NormalDistribution([new RandomSymbol(X, new SingleContinuousPSpace([X, new NormalDistribution([rational(2), rational(4)])])), rational(4)])]).isContinuous)).toBe('True');

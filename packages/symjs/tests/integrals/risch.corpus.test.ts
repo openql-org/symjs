@@ -449,6 +449,14 @@ describe("sympy/integrals/tests/test_risch.py", () => {
     const x = new Sym('x');
     expect(sympyStr(factor(new Mul([new Pow(new Add([new Mul([rational(-1), x]), new Mul([rational(2), new Pow(x, rational(3))]), new Mul([new Add([rational(-1), new Mul([rational(2), new Pow(x, rational(2))])]), new Pow(E, new Pow(x, rational(2)))])]), rational(-1)), new Add([new Mul([rational(-1), x, fn('log', [x], { evaluate: false })]), fn('log', [x], { evaluate: false })])]), { deep: false, gaussian: false, fraction: true, expand: true, gens: [] }))).toBe('-(x - 1)*log(x)/((x + exp(x**2))*(2*x**2 - 1))');
   });
+  // a result object that did not come from the library
+  //   assert (nonelem, b) == (NonElementaryIntegral(exp(x**2)/(exp(x**2) + 1), x), False)
+  //   => Integral(exp(x**2)/(exp(x**2) + 1), x)
+  it.todo("test_integrate_hyperexponential:314");
+  it("test_integrate_hyperexponential:314 (2)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new Pow(x, rational(-1)).base.isNumber)).toBe('False');
+  });
   // a value that depends on itself
   //   assert integrate_hyperexponential_polynomial(p, DE, z) == (
   //           Poly((x - t0)*t1**2 + (-2*t0 + 2*x)*t1, t1), Poly(-2*x*t0 + x**2 +

@@ -354,6 +354,18 @@ describe("sympy/integrals/tests/test_heurisch.py", () => {
     const x = new Sym('x');
     expect(sympyStr(heurisch(new AppliedUndef('f', [x]), x))).toBe('None');
   });
+  it.fails("test_heurisch_function_derivative:227", () => {
+    const x = new Sym('x');
+    expect(sympyStr(heurisch(new Mul([derivative(new AppliedUndef('f', [x]), [[x, 1]]), new AppliedUndef('f', [x])]), x))).toBe('f(x)**2/2');
+  });
+  it.fails("test_heurisch_function_derivative:228", () => {
+    const x = new Sym('x');
+    expect(sympyStr(heurisch(new Mul([new Pow(new AppliedUndef('f', [x]), rational(2)), derivative(new AppliedUndef('f', [x]), [[x, 1]])]), x))).toBe('f(x)**3/3');
+  });
+  it.fails("test_heurisch_function_derivative:229", () => {
+    const x = new Sym('x');
+    expect(sympyStr(heurisch(new Mul([new Pow(new AppliedUndef('f', [x]), rational(-1)), derivative(new AppliedUndef('f', [x]), [[x, 1]])]), x))).toBe('log(f(x))');
+  });
   it("test_heurisch_wrapper:234", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(heurischWrapper(new Pow(new Add([x, y]), rational(-1)), x))).toBe('log(x + y)');

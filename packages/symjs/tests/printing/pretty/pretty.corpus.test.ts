@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { DiagramGrid } from '../../../src/categories';
 import { BaseScalarField, CoordSystem, Differential, Manifold, Patch, R2R, WedgeProduct } from '../../../src/diffgeom';
-import { Add, Adjoint, And, AppliedUndef, Array, Basic, BasicNode, BlockMatrix, CRootOf, CartesianComplexRegion, Category, Complexes, CompositeMorphism, ConditionSet, ConditionalFiniteDomain, Contains, CoordSys3D, CovarianceNode, Cross, Curl, Cycle, Determinant, Diagram, Dict, DiracDelta, Divergence, Dot, DotProduct, Dummy, E, ElementwiseApplyFunction, EmptySet, Equivalent, ExpectationNode, Expr, Float, FourierSeries, FracField, GF, Gradient, GroebnerBasis, HadamardPower, Heaviside, I, ITE, Identity, IdentityMorphism, ImageSet, ImmutableSparseNDimArray, Implies, Integers, Inverse, KroneckerDelta, KroneckerProduct, Lambda, LambertW, Laplacian, Limit, MatAdd, MatMul, MatPow, Matrix, MatrixElement, MatrixSlice, MatrixSymbol, Mod, Mul, MutableDenseMatrix, MutableDenseNDimArray, MutableSparseNDimArray, NamedMorphism, Nand, Naturals, Naturals0, Nor, NormalDistribution, NotImplementedError, O, OneMatrix, Or, PartialDerivative, Perm, Point2D, PolarComplexRegion, PolyRing, PolynomialRingBase, Pow, PrettyTuple, ProbabilityNode, Product, ProductContinuousDomain, ProductSet, QQ, QuotientModule, QuotientRing, RR, RandomSymbol, Range, Rational, Ray2D, Reals, Relational, RootSumNode, S, Segment2D, SeqAddNode, SeqFormula, SeqMulNode, SeqPer, SetExpression, SetOp, SingleContinuousDomain, SingleContinuousPSpace, SingleFiniteDomain, SingularityFunction, SubModule, Subs, Sum, Sym, SymFunction, SymObject, SymmetricDifferenceNode, TensAdd, Tensor, TensorElement, TensorHead, TensorIndex, TensorIndexType, TensorSymmetry, Trace, Transpose, Tuple, UnevaluatedExpr, UniversalSet, VarianceNode, VectorAdd, VectorMul, Xor, ZZ, ZeroMatrix, bell, center, centerAccent, derivative, finiteSet, fn, fps, homomorphism, hyper, integral, interval, meijerg, mul, not, oo, pi, piecewise, pprintUseUnicode, pretty, rational, rebuild, sstr, str, symbols, sympifyMatrix, xreplace } from '../../../src';
+import { Add, Adjoint, And, AppliedUndef, Array, Basic, BasicNode, BlockMatrix, CRootOf, CartesianComplexRegion, Category, Complexes, CompositeMorphism, ConditionSet, ConditionalFiniteDomain, Contains, CoordSys3D, CovarianceNode, Cross, Curl, Cycle, Determinant, Diagram, Dict, DiracDelta, Divergence, Dot, DotProduct, Dummy, E, ElementwiseApplyFunction, EmptySet, Equivalent, ExpectationNode, Expr, Float, FourierSeries, FracField, GF, Gradient, GroebnerBasis, HadamardPower, Heaviside, I, ITE, Identity, IdentityMorphism, ImageSet, ImmutableSparseNDimArray, Implies, Integers, Inverse, KroneckerDelta, KroneckerProduct, Lambda, LambertW, Laplacian, Limit, MatAdd, MatMul, MatPow, Matrix, MatrixElement, MatrixSlice, MatrixSymbol, Mod, Mul, MutableDenseMatrix, MutableDenseNDimArray, MutableSparseNDimArray, NamedMorphism, Nand, Naturals, Naturals0, Nor, NormalDistribution, NotImplementedError, O, OneMatrix, Or, PartialDerivative, Perm, Point2D, PolarComplexRegion, PolyRing, PolynomialRingBase, Pow, PrettyTuple, ProbabilityNode, Product, ProductContinuousDomain, ProductSet, QQ, QuotientModule, QuotientRing, RR, RandomSymbol, Range, Rational, Ray2D, Reals, Relational, RootSumNode, S, Segment2D, SeqAddNode, SeqFormula, SeqMulNode, SeqPer, SetExpression, SetOp, SingleContinuousDomain, SingleContinuousPSpace, SingleFiniteDomain, SingularityFunction, SubModule, Subs, Sum, Sym, SymFunction, SymObject, SymmetricDifferenceNode, TensAdd, Tensor, TensorElement, TensorHead, TensorIndex, TensorIndexType, TensorProduct, TensorSymmetry, Trace, Transpose, Tuple, UnevaluatedExpr, UniversalSet, VarianceNode, VectorAdd, VectorMul, Xor, ZZ, ZeroMatrix, bell, center, centerAccent, derivative, finiteSet, fn, fps, homomorphism, hyper, integral, interval, meijerg, mul, not, oo, pi, piecewise, pprintUseUnicode, pretty, rational, rebuild, sstr, str, symbols, sympifyMatrix, xreplace } from '../../../src';
 import { at, text } from '../../sympy-str';
 
 describe("sympy/printing/pretty/tests/test_pretty.py", () => {
@@ -4204,6 +4204,22 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  it.fails("test_tensor_TensorProduct:3700", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(TensorProduct(new MatrixSymbol('A', rational(3), rational(3)), new MatrixSymbol('B', rational(3), rational(3))), { useUnicode: true, wrapLine: false }))).toBe('A\u2297B');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it.fails("test_tensor_TensorProduct:3701", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(TensorProduct(new MatrixSymbol('A', rational(3), rational(3)), new MatrixSymbol('B', rational(3), rational(3)), new MatrixSymbol('A', rational(3), rational(3))), { useUnicode: true, wrapLine: false }))).toBe('A\u2297B\u2297A');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_diffgeom_print_WedgeProduct:3708", () => {
     const unicode = pprintUseUnicode(false);
     try {
@@ -6867,7 +6883,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const [x, y] = symbols('x y');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(new GroebnerBasis([], [x, y], 'ZZ', 'lex'), { useUnicode: false, wrapLine: false }))).toBe('GroebnerBasis([], x, y, domain=ZZ, order=lex)');
+      expect(text(pretty(new GroebnerBasis([], [x, y], 'ZZ', 'lex', false), { useUnicode: false, wrapLine: false }))).toBe('GroebnerBasis([], x, y, domain=ZZ, order=lex)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -6876,7 +6892,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const [x, y] = symbols('x y');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(new GroebnerBasis([], [x, y], 'ZZ', 'lex'), { useUnicode: true, wrapLine: false }))).toBe('GroebnerBasis([], x, y, domain=\u2124, order=lex)');
+      expect(text(pretty(new GroebnerBasis([], [x, y], 'ZZ', 'lex', false), { useUnicode: true, wrapLine: false }))).toBe('GroebnerBasis([], x, y, domain=\u2124, order=lex)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -6885,7 +6901,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const [x, y] = symbols('x y');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(new GroebnerBasis([new Add([rational(1), new Pow(x, rational(2)), new Mul([rational(-1), x]), new Mul([rational(-3), y])]), new Add([rational(-1), y, new Pow(y, rational(2)), new Mul([rational(-2), x])])], [x, y], 'ZZ', 'grlex'), { useUnicode: false, wrapLine: false }))).toBe('             /[ 2                 2              ]                              \\\nGroebnerBasis\\[x  - x - 3*y + 1, y  - 2*x + y - 1], x, y, domain=ZZ, order=grlex/');
+      expect(text(pretty(new GroebnerBasis([new Add([rational(1), new Pow(x, rational(2)), new Mul([rational(-1), x]), new Mul([rational(-3), y])]), new Add([rational(-1), y, new Pow(y, rational(2)), new Mul([rational(-2), x])])], [x, y], 'ZZ', 'grlex', false), { useUnicode: false, wrapLine: false }))).toBe('             /[ 2                 2              ]                              \\\nGroebnerBasis\\[x  - x - 3*y + 1, y  - 2*x + y - 1], x, y, domain=ZZ, order=grlex/');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -6894,7 +6910,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const [x, y] = symbols('x y');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(new GroebnerBasis([new Add([rational(1), new Pow(x, rational(2)), new Mul([rational(-1), x]), new Mul([rational(-3), y])]), new Add([rational(-1), y, new Pow(y, rational(2)), new Mul([rational(-2), x])])], [x, y], 'ZZ', 'grlex'), { useUnicode: true, wrapLine: false }))).toBe('             \u239b\u23a1 2                 2              \u23a4                             \u239e\nGroebnerBasis\u239d\u23a3x  - x - 3\u22c5y + 1, y  - 2\u22c5x + y - 1\u23a6, x, y, domain=\u2124, order=grlex\u23a0');
+      expect(text(pretty(new GroebnerBasis([new Add([rational(1), new Pow(x, rational(2)), new Mul([rational(-1), x]), new Mul([rational(-3), y])]), new Add([rational(-1), y, new Pow(y, rational(2)), new Mul([rational(-2), x])])], [x, y], 'ZZ', 'grlex', false), { useUnicode: true, wrapLine: false }))).toBe('             \u239b\u23a1 2                 2              \u23a4                             \u239e\nGroebnerBasis\u239d\u23a3x  - x - 3\u22c5y + 1, y  - 2\u22c5x + y - 1\u23a6, x, y, domain=\u2124, order=grlex\u23a0');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -6903,7 +6919,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const [y, x] = symbols('y x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(new GroebnerBasis([new Add([rational(1), new Mul([rational(-1), y]), new Mul([rational(-1), new Pow(y, rational(2))]), new Mul([rational(2), x])]), new Add([rational(7), new Pow(y, rational(4)), new Mul([rational(-16), y]), new Mul([rational(-3), new Pow(y, rational(2))]), new Mul([rational(2), new Pow(y, rational(3))])])], [x, y], 'ZZ', 'lex'), { useUnicode: false, wrapLine: false }))).toBe('             /[       2           4      3      2           ]                            \\\nGroebnerBasis\\[2*x - y  - y + 1, y  + 2*y  - 3*y  - 16*y + 7], x, y, domain=ZZ, order=lex/');
+      expect(text(pretty(new GroebnerBasis([new Add([rational(1), new Mul([rational(-1), y]), new Mul([rational(-1), new Pow(y, rational(2))]), new Mul([rational(2), x])]), new Add([rational(7), new Pow(y, rational(4)), new Mul([rational(-16), y]), new Mul([rational(-3), new Pow(y, rational(2))]), new Mul([rational(2), new Pow(y, rational(3))])])], [x, y], 'ZZ', 'lex', false), { useUnicode: false, wrapLine: false }))).toBe('             /[       2           4      3      2           ]                            \\\nGroebnerBasis\\[2*x - y  - y + 1, y  + 2*y  - 3*y  - 16*y + 7], x, y, domain=ZZ, order=lex/');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -6912,7 +6928,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const [y, x] = symbols('y x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(new GroebnerBasis([new Add([rational(1), new Mul([rational(-1), y]), new Mul([rational(-1), new Pow(y, rational(2))]), new Mul([rational(2), x])]), new Add([rational(7), new Pow(y, rational(4)), new Mul([rational(-16), y]), new Mul([rational(-3), new Pow(y, rational(2))]), new Mul([rational(2), new Pow(y, rational(3))])])], [x, y], 'ZZ', 'lex'), { useUnicode: true, wrapLine: false }))).toBe('             \u239b\u23a1       2           4      3      2           \u23a4                           \u239e\nGroebnerBasis\u239d\u23a32\u22c5x - y  - y + 1, y  + 2\u22c5y  - 3\u22c5y  - 16\u22c5y + 7\u23a6, x, y, domain=\u2124, order=lex\u23a0');
+      expect(text(pretty(new GroebnerBasis([new Add([rational(1), new Mul([rational(-1), y]), new Mul([rational(-1), new Pow(y, rational(2))]), new Mul([rational(2), x])]), new Add([rational(7), new Pow(y, rational(4)), new Mul([rational(-16), y]), new Mul([rational(-3), new Pow(y, rational(2))]), new Mul([rational(2), new Pow(y, rational(3))])])], [x, y], 'ZZ', 'lex', false), { useUnicode: true, wrapLine: false }))).toBe('             \u239b\u23a1       2           4      3      2           \u23a4                           \u239e\nGroebnerBasis\u239d\u23a32\u22c5x - y  - y + 1, y  + 2\u22c5y  - 3\u22c5y  - 16\u22c5y + 7\u23a6, x, y, domain=\u2124, order=lex\u23a0');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -10422,6 +10438,26 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  // no adapter for is_combining
+  //   assert [is_combining(sym) for sym in line] == \
+  //           [False, True, False, False]
+  //   => False
+  it.todo("test_is_combining:7827");
+  // no adapter for is_combining
+  //   assert [is_combining(sym) for sym in line] == \
+  //           [False, True, False, False]
+  //   => True
+  it.todo("test_is_combining:7827 (2)");
+  // no adapter for is_combining
+  //   assert [is_combining(sym) for sym in line] == \
+  //           [False, True, False, False]
+  //   => False
+  it.todo("test_is_combining:7827 (3)");
+  // no adapter for is_combining
+  //   assert [is_combining(sym) for sym in line] == \
+  //           [False, True, False, False]
+  //   => False
+  it.todo("test_is_combining:7827 (4)");
   it("test_issue_17616:7832", () => {
     const unicode = pprintUseUnicode(false);
     try {

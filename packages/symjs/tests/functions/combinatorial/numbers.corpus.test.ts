@@ -2640,6 +2640,36 @@ describe("sympy/functions/combinatorial/tests/test_comb_factorials.py", () => {
     const x = new Sym('x');
     expect(sympyStr(simplify(new Add([rational(1), new Mul([rational(-1), fn('polygamma', [rational(0), new Add([rational(2), x])])]), new Mul([x, fn('polygamma', [rational(0), new Add([rational(1), x])])]), new Mul([rational(-1), x, fn('polygamma', [rational(0), new Add([rational(2), x])])]), fn('polygamma', [rational(0), new Add([rational(1), x])])]), { inverse: false, rational: false, doit: true }))).toBe('0');
   });
+  it("test_subfactorial:611", () => {
+    expect(sympyStr(fn('subfactorial', [rational(0)], { evaluate: true }))).toBe('1');
+  });
+  it("test_subfactorial:611 (2)", () => {
+    expect(sympyStr(fn('subfactorial', [rational(1)], { evaluate: true }))).toBe('0');
+  });
+  it("test_subfactorial:611 (3)", () => {
+    expect(sympyStr(fn('subfactorial', [rational(2)], { evaluate: true }))).toBe('1');
+  });
+  it("test_subfactorial:611 (4)", () => {
+    expect(sympyStr(fn('subfactorial', [rational(3)], { evaluate: true }))).toBe('2');
+  });
+  it("test_subfactorial:611 (5)", () => {
+    expect(sympyStr(fn('subfactorial', [rational(4)], { evaluate: true }))).toBe('9');
+  });
+  it("test_subfactorial:611 (6)", () => {
+    expect(sympyStr(fn('subfactorial', [rational(5)], { evaluate: true }))).toBe('44');
+  });
+  it("test_subfactorial:611 (7)", () => {
+    expect(sympyStr(fn('subfactorial', [rational(6)], { evaluate: true }))).toBe('265');
+  });
+  it("test_subfactorial:611 (8)", () => {
+    expect(sympyStr(fn('subfactorial', [rational(7)], { evaluate: true }))).toBe('1854');
+  });
+  it("test_subfactorial:611 (9)", () => {
+    expect(sympyStr(fn('subfactorial', [rational(8)], { evaluate: true }))).toBe('14833');
+  });
+  it("test_subfactorial:611 (10)", () => {
+    expect(sympyStr(fn('subfactorial', [rational(9)], { evaluate: true }))).toBe('133496');
+  });
   it.fails("test_subfactorial:613", () => {
     expect(sympyStr(fn('subfactorial', [oo], { evaluate: true }))).toBe('oo');
   });
@@ -2799,6 +2829,10 @@ describe("sympy/functions/combinatorial/tests/test_comb_numbers.py", () => {
     const x = new Sym('x');
     expect(sympyStr(fn('bernoulli', [rational(3), x], { evaluate: true }))).toBe('x**3 - 3*x**2/2 + x/2');
   });
+  // the case takes more than 4 seconds
+  //   assert b.p % 10**10 == 7950421099
+  //   => 7950421099
+  it.todo("test_bernoulli:58");
   it("test_bernoulli:59", () => {
     expect(sympyStr(rational(-182431047386618872545726402568577888793383368670429060521971581576411262572624911158657472577321069709615489924627495522908087488299539455188791856758224155166849269724418491401224257983095561709862992465225174097919156372263614283427805489710022810454653084411613723506969202201162441791760680262602019620260255790058416539271332852806000966628467639068343422638070295122610811666617281581715702361188930366816683991915637976838778456901148431227534274268805917998837802553382786645786602185045895962670442011443630321460259486764674312436994856054301765557425137115021340105105840867987476635295274917873497367685983470762388163462514714899425128781905743235312990704069303094773892517387054176806531183648189451892725726445949589759600705334767585389769924857630972963997636483244264351262207385878011073153983309981755577513600811117079762505973229513088849006701133391676419537939945123776103061984293109331214632141683542607746641232089854815064629129596536997380608256428801978490989730165826880920355503069284615191706946560725764114918719765109055159668403124118455436505930214028492216913418528197912335893019941012291773441794027493574651881059432274494354092231954894280742068472714619294213343605461147540486788631325011439968153275323642929062590934110003913683363121389156217015359548140842087942416654922942707733476055878415765927582014214726584822236443691314366097570085473354584000998591519058404733793433129733940339271957909399584231274683687116967497864609134118725271669900471262221093459338473589242309517183798837432563465487604170316077418754242710065269818190591271690695446633836120374525551526708821838399633016420340373236533335212033827202131971800359942204589948764600183502703856341178077687451616229338340631455056219106004731529642292049578901n, 342999030).q)).toBe('342999030');
   });
@@ -2917,8 +2951,56 @@ describe("sympy/functions/combinatorial/tests/test_comb_numbers.py", () => {
     const n = new Sym('n', { integer: true, nonnegative: true });
     expect(sympyStr(rewrite(fn('bernoulli', [new Add([rational(1), n]), x]), 'zeta', { pattern: [], deep: true, hints: {} }))).toBe('(-n - 1)*zeta(-n, x)');
   });
+  it("test_fibonacci:98", () => {
+    expect(sympyStr(fn('fibonacci', [rational(-3)], { evaluate: true }))).toBe('2');
+  });
+  it("test_fibonacci:98 (2)", () => {
+    expect(sympyStr(fn('fibonacci', [rational(-2)], { evaluate: true }))).toBe('-1');
+  });
+  it("test_fibonacci:98 (3)", () => {
+    expect(sympyStr(fn('fibonacci', [rational(-1)], { evaluate: true }))).toBe('1');
+  });
+  it("test_fibonacci:98 (4)", () => {
+    expect(sympyStr(fn('fibonacci', [rational(0)], { evaluate: true }))).toBe('0');
+  });
+  it("test_fibonacci:98 (5)", () => {
+    expect(sympyStr(fn('fibonacci', [rational(1)], { evaluate: true }))).toBe('1');
+  });
+  it("test_fibonacci:98 (6)", () => {
+    expect(sympyStr(fn('fibonacci', [rational(2)], { evaluate: true }))).toBe('1');
+  });
+  it("test_fibonacci:98 (7)", () => {
+    expect(sympyStr(fn('fibonacci', [rational(3)], { evaluate: true }))).toBe('2');
+  });
+  it("test_fibonacci:98 (8)", () => {
+    expect(sympyStr(fn('fibonacci', [rational(4)], { evaluate: true }))).toBe('3');
+  });
   it("test_fibonacci:99", () => {
     expect(sympyStr(fn('fibonacci', [rational(100)], { evaluate: true }))).toBe('354224848179261915075');
+  });
+  it("test_fibonacci:100", () => {
+    expect(sympyStr(fn('lucas', [rational(-3)], { evaluate: true }))).toBe('-4');
+  });
+  it("test_fibonacci:100 (2)", () => {
+    expect(sympyStr(fn('lucas', [rational(-2)], { evaluate: true }))).toBe('3');
+  });
+  it("test_fibonacci:100 (3)", () => {
+    expect(sympyStr(fn('lucas', [rational(-1)], { evaluate: true }))).toBe('-1');
+  });
+  it("test_fibonacci:100 (4)", () => {
+    expect(sympyStr(fn('lucas', [rational(0)], { evaluate: true }))).toBe('2');
+  });
+  it("test_fibonacci:100 (5)", () => {
+    expect(sympyStr(fn('lucas', [rational(1)], { evaluate: true }))).toBe('1');
+  });
+  it("test_fibonacci:100 (6)", () => {
+    expect(sympyStr(fn('lucas', [rational(2)], { evaluate: true }))).toBe('3');
+  });
+  it("test_fibonacci:100 (7)", () => {
+    expect(sympyStr(fn('lucas', [rational(3)], { evaluate: true }))).toBe('4');
+  });
+  it("test_fibonacci:100 (8)", () => {
+    expect(sympyStr(fn('lucas', [rational(4)], { evaluate: true }))).toBe('7');
   });
   it("test_fibonacci:101", () => {
     expect(sympyStr(fn('lucas', [rational(100)], { evaluate: true }))).toBe('792070839848372253127');
@@ -2963,6 +3045,30 @@ describe("sympy/functions/combinatorial/tests/test_comb_numbers.py", () => {
   it("test_fibonacci:121", () => {
     const x = new Sym('x');
     expect(() => fn('fibonacci', [rational(-3), x], { evaluate: true })).toThrow(RangeError);
+  });
+  it("test_tribonacci:125", () => {
+    expect(sympyStr(fn('tribonacci', [rational(0)], { evaluate: true }))).toBe('0');
+  });
+  it("test_tribonacci:125 (2)", () => {
+    expect(sympyStr(fn('tribonacci', [rational(1)], { evaluate: true }))).toBe('1');
+  });
+  it("test_tribonacci:125 (3)", () => {
+    expect(sympyStr(fn('tribonacci', [rational(2)], { evaluate: true }))).toBe('1');
+  });
+  it("test_tribonacci:125 (4)", () => {
+    expect(sympyStr(fn('tribonacci', [rational(3)], { evaluate: true }))).toBe('2');
+  });
+  it("test_tribonacci:125 (5)", () => {
+    expect(sympyStr(fn('tribonacci', [rational(4)], { evaluate: true }))).toBe('4');
+  });
+  it("test_tribonacci:125 (6)", () => {
+    expect(sympyStr(fn('tribonacci', [rational(5)], { evaluate: true }))).toBe('7');
+  });
+  it("test_tribonacci:125 (7)", () => {
+    expect(sympyStr(fn('tribonacci', [rational(6)], { evaluate: true }))).toBe('13');
+  });
+  it("test_tribonacci:125 (8)", () => {
+    expect(sympyStr(fn('tribonacci', [rational(7)], { evaluate: true }))).toBe('24');
   });
   it("test_tribonacci:126", () => {
     expect(sympyStr(fn('tribonacci', [rational(100)], { evaluate: true }))).toBe('98079530178586034536500564');
@@ -3009,6 +3115,30 @@ describe("sympy/functions/combinatorial/tests/test_comb_numbers.py", () => {
   it("test_tribonacci:153", () => {
     const x = new Sym('x');
     expect(() => fn('tribonacci', [rational(-1), x], { evaluate: true })).toThrow(RangeError);
+  });
+  it("test_bell:158", () => {
+    expect(sympyStr(fn('bell', [rational(0)], { evaluate: true }))).toBe('1');
+  });
+  it("test_bell:158 (2)", () => {
+    expect(sympyStr(fn('bell', [rational(1)], { evaluate: true }))).toBe('1');
+  });
+  it("test_bell:158 (3)", () => {
+    expect(sympyStr(fn('bell', [rational(2)], { evaluate: true }))).toBe('2');
+  });
+  it("test_bell:158 (4)", () => {
+    expect(sympyStr(fn('bell', [rational(3)], { evaluate: true }))).toBe('5');
+  });
+  it("test_bell:158 (5)", () => {
+    expect(sympyStr(fn('bell', [rational(4)], { evaluate: true }))).toBe('15');
+  });
+  it("test_bell:158 (6)", () => {
+    expect(sympyStr(fn('bell', [rational(5)], { evaluate: true }))).toBe('52');
+  });
+  it("test_bell:158 (7)", () => {
+    expect(sympyStr(fn('bell', [rational(6)], { evaluate: true }))).toBe('203');
+  });
+  it("test_bell:158 (8)", () => {
+    expect(sympyStr(fn('bell', [rational(7)], { evaluate: true }))).toBe('877');
   });
   it("test_bell:160", () => {
     const x = new Sym('x');
@@ -3173,6 +3303,9 @@ describe("sympy/functions/combinatorial/tests/test_comb_numbers.py", () => {
   });
   it.fails("test_harmonic:241", () => {
     expect(sympyStr(fn('harmonic', [oo, new Pow(new Dummy('Dummy_67706865689679', { even: true, positive: true }, 1000000), rational(-1))], { evaluate: true }))).toBe('oo');
+  });
+  it("test_harmonic:242", () => {
+    expect(sympyStr(fn('harmonic', [oo, new Add([rational(1), new Dummy('Dummy_67706865689679', { even: true, positive: true }, 1000000)])], { evaluate: true }))).toBe('zeta(_Dummy_67706865689679 + 1)');
   });
   it("test_harmonic:244", () => {
     const m = new Sym('m');
@@ -16838,6 +16971,2294 @@ describe("sympy/functions/combinatorial/tests/test_comb_numbers.py", () => {
   it("test_nC_nP_nT:1057 (100)", () => {
     expect(sympyStr(nT('upmscii'))).toBe('566');
   });
+  // the generated test does not reproduce the replay
+  //   assert [stirling(9, i, kind=1) for i in range(11)] == [
+  //           0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1, 0]
+  //   => 0
+  it.todo("test_nC_nP_nT:1064");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(9, i, kind=1) for i in range(11)] == [
+  //           0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1, 0]
+  //   => 40320
+  it.todo("test_nC_nP_nT:1064 (2)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(9, i, kind=1) for i in range(11)] == [
+  //           0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1, 0]
+  //   => 109584
+  it.todo("test_nC_nP_nT:1064 (3)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(9, i, kind=1) for i in range(11)] == [
+  //           0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1, 0]
+  //   => 118124
+  it.todo("test_nC_nP_nT:1064 (4)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(9, i, kind=1) for i in range(11)] == [
+  //           0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1, 0]
+  //   => 67284
+  it.todo("test_nC_nP_nT:1064 (5)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(9, i, kind=1) for i in range(11)] == [
+  //           0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1, 0]
+  //   => 22449
+  it.todo("test_nC_nP_nT:1064 (6)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(9, i, kind=1) for i in range(11)] == [
+  //           0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1, 0]
+  //   => 4536
+  it.todo("test_nC_nP_nT:1064 (7)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(9, i, kind=1) for i in range(11)] == [
+  //           0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1, 0]
+  //   => 546
+  it.todo("test_nC_nP_nT:1064 (8)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(9, i, kind=1) for i in range(11)] == [
+  //           0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1, 0]
+  //   => 36
+  it.todo("test_nC_nP_nT:1064 (9)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(9, i, kind=1) for i in range(11)] == [
+  //           0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1, 0]
+  //   => 1
+  it.todo("test_nC_nP_nT:1064 (10)");
+  it("test_nC_nP_nT:1064 (11)", () => {
+    expect(sympyStr(stirling(9, 10, undefined, { kind: 1 }))).toBe('0');
+  });
+  // the arguments do not type-check against the public API
+  //   assert [stirling(n, k, signed=1)
+  //           for n in range(10) for k in range(1, n + 1)] == [
+  //               1, -1,
+  //               1, 2, -3,
+  //               1, -6, 11, -6,
+  //               1, 24, -50, 35, -10,
+  //               1, -120, 274, -225, 85, -15,
+  //               1, 720, -1764, 1624, -735, 175, -21,
+  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
+  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
+  //   => 1
+  it.todo("test_nC_nP_nT:1071");
+  // the arguments do not type-check against the public API
+  //   assert [stirling(n, k, signed=1)
+  //           for n in range(10) for k in range(1, n + 1)] == [
+  //               1, -1,
+  //               1, 2, -3,
+  //               1, -6, 11, -6,
+  //               1, 24, -50, 35, -10,
+  //               1, -120, 274, -225, 85, -15,
+  //               1, 720, -1764, 1624, -735, 175, -21,
+  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
+  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
+  //   => -1
+  it.todo("test_nC_nP_nT:1071 (2)");
+  // the arguments do not type-check against the public API
+  //   assert [stirling(n, k, signed=1)
+  //           for n in range(10) for k in range(1, n + 1)] == [
+  //               1, -1,
+  //               1, 2, -3,
+  //               1, -6, 11, -6,
+  //               1, 24, -50, 35, -10,
+  //               1, -120, 274, -225, 85, -15,
+  //               1, 720, -1764, 1624, -735, 175, -21,
+  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
+  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
+  //   => 1
+  it.todo("test_nC_nP_nT:1071 (3)");
+  // the arguments do not type-check against the public API
+  //   assert [stirling(n, k, signed=1)
+  //           for n in range(10) for k in range(1, n + 1)] == [
+  //               1, -1,
+  //               1, 2, -3,
+  //               1, -6, 11, -6,
+  //               1, 24, -50, 35, -10,
+  //               1, -120, 274, -225, 85, -15,
+  //               1, 720, -1764, 1624, -735, 175, -21,
+  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
+  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
+  //   => 2
+  it.todo("test_nC_nP_nT:1071 (4)");
+  // the arguments do not type-check against the public API
+  //   assert [stirling(n, k, signed=1)
+  //           for n in range(10) for k in range(1, n + 1)] == [
+  //               1, -1,
+  //               1, 2, -3,
+  //               1, -6, 11, -6,
+  //               1, 24, -50, 35, -10,
+  //               1, -120, 274, -225, 85, -15,
+  //               1, 720, -1764, 1624, -735, 175, -21,
+  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
+  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
+  //   => -3
+  it.todo("test_nC_nP_nT:1071 (5)");
+  // the arguments do not type-check against the public API
+  //   assert [stirling(n, k, signed=1)
+  //           for n in range(10) for k in range(1, n + 1)] == [
+  //               1, -1,
+  //               1, 2, -3,
+  //               1, -6, 11, -6,
+  //               1, 24, -50, 35, -10,
+  //               1, -120, 274, -225, 85, -15,
+  //               1, 720, -1764, 1624, -735, 175, -21,
+  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
+  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
+  //   => 1
+  it.todo("test_nC_nP_nT:1071 (6)");
+  // the arguments do not type-check against the public API
+  //   assert [stirling(n, k, signed=1)
+  //           for n in range(10) for k in range(1, n + 1)] == [
+  //               1, -1,
+  //               1, 2, -3,
+  //               1, -6, 11, -6,
+  //               1, 24, -50, 35, -10,
+  //               1, -120, 274, -225, 85, -15,
+  //               1, 720, -1764, 1624, -735, 175, -21,
+  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
+  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
+  //   => -6
+  it.todo("test_nC_nP_nT:1071 (7)");
+  // the arguments do not type-check against the public API
+  //   assert [stirling(n, k, signed=1)
+  //           for n in range(10) for k in range(1, n + 1)] == [
+  //               1, -1,
+  //               1, 2, -3,
+  //               1, -6, 11, -6,
+  //               1, 24, -50, 35, -10,
+  //               1, -120, 274, -225, 85, -15,
+  //               1, 720, -1764, 1624, -735, 175, -21,
+  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
+  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
+  //   => 11
+  it.todo("test_nC_nP_nT:1071 (8)");
+  // the arguments do not type-check against the public API
+  //   assert [stirling(n, k, signed=1)
+  //           for n in range(10) for k in range(1, n + 1)] == [
+  //               1, -1,
+  //               1, 2, -3,
+  //               1, -6, 11, -6,
+  //               1, 24, -50, 35, -10,
+  //               1, -120, 274, -225, 85, -15,
+  //               1, 720, -1764, 1624, -735, 175, -21,
+  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
+  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
+  //   => -6
+  it.todo("test_nC_nP_nT:1071 (9)");
+  // the arguments do not type-check against the public API
+  //   assert [stirling(n, k, signed=1)
+  //           for n in range(10) for k in range(1, n + 1)] == [
+  //               1, -1,
+  //               1, 2, -3,
+  //               1, -6, 11, -6,
+  //               1, 24, -50, 35, -10,
+  //               1, -120, 274, -225, 85, -15,
+  //               1, 720, -1764, 1624, -735, 175, -21,
+  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
+  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
+  //   => 1
+  it.todo("test_nC_nP_nT:1071 (10)");
+  // the arguments do not type-check against the public API
+  //   assert [stirling(n, k, signed=1)
+  //           for n in range(10) for k in range(1, n + 1)] == [
+  //               1, -1,
+  //               1, 2, -3,
+  //               1, -6, 11, -6,
+  //               1, 24, -50, 35, -10,
+  //               1, -120, 274, -225, 85, -15,
+  //               1, 720, -1764, 1624, -735, 175, -21,
+  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
+  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
+  //   => 24
+  it.todo("test_nC_nP_nT:1071 (11)");
+  // the arguments do not type-check against the public API
+  //   assert [stirling(n, k, signed=1)
+  //           for n in range(10) for k in range(1, n + 1)] == [
+  //               1, -1,
+  //               1, 2, -3,
+  //               1, -6, 11, -6,
+  //               1, 24, -50, 35, -10,
+  //               1, -120, 274, -225, 85, -15,
+  //               1, 720, -1764, 1624, -735, 175, -21,
+  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
+  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
+  //   => -50
+  it.todo("test_nC_nP_nT:1071 (12)");
+  // the arguments do not type-check against the public API
+  //   assert [stirling(n, k, signed=1)
+  //           for n in range(10) for k in range(1, n + 1)] == [
+  //               1, -1,
+  //               1, 2, -3,
+  //               1, -6, 11, -6,
+  //               1, 24, -50, 35, -10,
+  //               1, -120, 274, -225, 85, -15,
+  //               1, 720, -1764, 1624, -735, 175, -21,
+  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
+  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
+  //   => 35
+  it.todo("test_nC_nP_nT:1071 (13)");
+  // the arguments do not type-check against the public API
+  //   assert [stirling(n, k, signed=1)
+  //           for n in range(10) for k in range(1, n + 1)] == [
+  //               1, -1,
+  //               1, 2, -3,
+  //               1, -6, 11, -6,
+  //               1, 24, -50, 35, -10,
+  //               1, -120, 274, -225, 85, -15,
+  //               1, 720, -1764, 1624, -735, 175, -21,
+  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
+  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
+  //   => -10
+  it.todo("test_nC_nP_nT:1071 (14)");
+  // the arguments do not type-check against the public API
+  //   assert [stirling(n, k, signed=1)
+  //           for n in range(10) for k in range(1, n + 1)] == [
+  //               1, -1,
+  //               1, 2, -3,
+  //               1, -6, 11, -6,
+  //               1, 24, -50, 35, -10,
+  //               1, -120, 274, -225, 85, -15,
+  //               1, 720, -1764, 1624, -735, 175, -21,
+  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
+  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
+  //   => 1
+  it.todo("test_nC_nP_nT:1071 (15)");
+  // the arguments do not type-check against the public API
+  //   assert [stirling(n, k, signed=1)
+  //           for n in range(10) for k in range(1, n + 1)] == [
+  //               1, -1,
+  //               1, 2, -3,
+  //               1, -6, 11, -6,
+  //               1, 24, -50, 35, -10,
+  //               1, -120, 274, -225, 85, -15,
+  //               1, 720, -1764, 1624, -735, 175, -21,
+  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
+  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
+  //   => -120
+  it.todo("test_nC_nP_nT:1071 (16)");
+  // the arguments do not type-check against the public API
+  //   assert [stirling(n, k, signed=1)
+  //           for n in range(10) for k in range(1, n + 1)] == [
+  //               1, -1,
+  //               1, 2, -3,
+  //               1, -6, 11, -6,
+  //               1, 24, -50, 35, -10,
+  //               1, -120, 274, -225, 85, -15,
+  //               1, 720, -1764, 1624, -735, 175, -21,
+  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
+  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
+  //   => 274
+  it.todo("test_nC_nP_nT:1071 (17)");
+  // the arguments do not type-check against the public API
+  //   assert [stirling(n, k, signed=1)
+  //           for n in range(10) for k in range(1, n + 1)] == [
+  //               1, -1,
+  //               1, 2, -3,
+  //               1, -6, 11, -6,
+  //               1, 24, -50, 35, -10,
+  //               1, -120, 274, -225, 85, -15,
+  //               1, 720, -1764, 1624, -735, 175, -21,
+  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
+  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
+  //   => -225
+  it.todo("test_nC_nP_nT:1071 (18)");
+  // the arguments do not type-check against the public API
+  //   assert [stirling(n, k, signed=1)
+  //           for n in range(10) for k in range(1, n + 1)] == [
+  //               1, -1,
+  //               1, 2, -3,
+  //               1, -6, 11, -6,
+  //               1, 24, -50, 35, -10,
+  //               1, -120, 274, -225, 85, -15,
+  //               1, 720, -1764, 1624, -735, 175, -21,
+  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
+  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
+  //   => 85
+  it.todo("test_nC_nP_nT:1071 (19)");
+  // the arguments do not type-check against the public API
+  //   assert [stirling(n, k, signed=1)
+  //           for n in range(10) for k in range(1, n + 1)] == [
+  //               1, -1,
+  //               1, 2, -3,
+  //               1, -6, 11, -6,
+  //               1, 24, -50, 35, -10,
+  //               1, -120, 274, -225, 85, -15,
+  //               1, 720, -1764, 1624, -735, 175, -21,
+  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
+  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
+  //   => -15
+  it.todo("test_nC_nP_nT:1071 (20)");
+  // the arguments do not type-check against the public API
+  //   assert [stirling(n, k, signed=1)
+  //           for n in range(10) for k in range(1, n + 1)] == [
+  //               1, -1,
+  //               1, 2, -3,
+  //               1, -6, 11, -6,
+  //               1, 24, -50, 35, -10,
+  //               1, -120, 274, -225, 85, -15,
+  //               1, 720, -1764, 1624, -735, 175, -21,
+  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
+  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
+  //   => 1
+  it.todo("test_nC_nP_nT:1071 (21)");
+  // the arguments do not type-check against the public API
+  //   assert [stirling(n, k, signed=1)
+  //           for n in range(10) for k in range(1, n + 1)] == [
+  //               1, -1,
+  //               1, 2, -3,
+  //               1, -6, 11, -6,
+  //               1, 24, -50, 35, -10,
+  //               1, -120, 274, -225, 85, -15,
+  //               1, 720, -1764, 1624, -735, 175, -21,
+  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
+  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
+  //   => 720
+  it.todo("test_nC_nP_nT:1071 (22)");
+  // the arguments do not type-check against the public API
+  //   assert [stirling(n, k, signed=1)
+  //           for n in range(10) for k in range(1, n + 1)] == [
+  //               1, -1,
+  //               1, 2, -3,
+  //               1, -6, 11, -6,
+  //               1, 24, -50, 35, -10,
+  //               1, -120, 274, -225, 85, -15,
+  //               1, 720, -1764, 1624, -735, 175, -21,
+  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
+  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
+  //   => -1764
+  it.todo("test_nC_nP_nT:1071 (23)");
+  // the arguments do not type-check against the public API
+  //   assert [stirling(n, k, signed=1)
+  //           for n in range(10) for k in range(1, n + 1)] == [
+  //               1, -1,
+  //               1, 2, -3,
+  //               1, -6, 11, -6,
+  //               1, 24, -50, 35, -10,
+  //               1, -120, 274, -225, 85, -15,
+  //               1, 720, -1764, 1624, -735, 175, -21,
+  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
+  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
+  //   => 1624
+  it.todo("test_nC_nP_nT:1071 (24)");
+  // the arguments do not type-check against the public API
+  //   assert [stirling(n, k, signed=1)
+  //           for n in range(10) for k in range(1, n + 1)] == [
+  //               1, -1,
+  //               1, 2, -3,
+  //               1, -6, 11, -6,
+  //               1, 24, -50, 35, -10,
+  //               1, -120, 274, -225, 85, -15,
+  //               1, 720, -1764, 1624, -735, 175, -21,
+  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
+  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
+  //   => -735
+  it.todo("test_nC_nP_nT:1071 (25)");
+  // the arguments do not type-check against the public API
+  //   assert [stirling(n, k, signed=1)
+  //           for n in range(10) for k in range(1, n + 1)] == [
+  //               1, -1,
+  //               1, 2, -3,
+  //               1, -6, 11, -6,
+  //               1, 24, -50, 35, -10,
+  //               1, -120, 274, -225, 85, -15,
+  //               1, 720, -1764, 1624, -735, 175, -21,
+  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
+  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
+  //   => 175
+  it.todo("test_nC_nP_nT:1071 (26)");
+  // the arguments do not type-check against the public API
+  //   assert [stirling(n, k, signed=1)
+  //           for n in range(10) for k in range(1, n + 1)] == [
+  //               1, -1,
+  //               1, 2, -3,
+  //               1, -6, 11, -6,
+  //               1, 24, -50, 35, -10,
+  //               1, -120, 274, -225, 85, -15,
+  //               1, 720, -1764, 1624, -735, 175, -21,
+  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
+  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
+  //   => -21
+  it.todo("test_nC_nP_nT:1071 (27)");
+  // the arguments do not type-check against the public API
+  //   assert [stirling(n, k, signed=1)
+  //           for n in range(10) for k in range(1, n + 1)] == [
+  //               1, -1,
+  //               1, 2, -3,
+  //               1, -6, 11, -6,
+  //               1, 24, -50, 35, -10,
+  //               1, -120, 274, -225, 85, -15,
+  //               1, 720, -1764, 1624, -735, 175, -21,
+  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
+  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
+  //   => 1
+  it.todo("test_nC_nP_nT:1071 (28)");
+  // the arguments do not type-check against the public API
+  //   assert [stirling(n, k, signed=1)
+  //           for n in range(10) for k in range(1, n + 1)] == [
+  //               1, -1,
+  //               1, 2, -3,
+  //               1, -6, 11, -6,
+  //               1, 24, -50, 35, -10,
+  //               1, -120, 274, -225, 85, -15,
+  //               1, 720, -1764, 1624, -735, 175, -21,
+  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
+  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
+  //   => -5040
+  it.todo("test_nC_nP_nT:1071 (29)");
+  // the arguments do not type-check against the public API
+  //   assert [stirling(n, k, signed=1)
+  //           for n in range(10) for k in range(1, n + 1)] == [
+  //               1, -1,
+  //               1, 2, -3,
+  //               1, -6, 11, -6,
+  //               1, 24, -50, 35, -10,
+  //               1, -120, 274, -225, 85, -15,
+  //               1, 720, -1764, 1624, -735, 175, -21,
+  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
+  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
+  //   => 13068
+  it.todo("test_nC_nP_nT:1071 (30)");
+  // the arguments do not type-check against the public API
+  //   assert [stirling(n, k, signed=1)
+  //           for n in range(10) for k in range(1, n + 1)] == [
+  //               1, -1,
+  //               1, 2, -3,
+  //               1, -6, 11, -6,
+  //               1, 24, -50, 35, -10,
+  //               1, -120, 274, -225, 85, -15,
+  //               1, 720, -1764, 1624, -735, 175, -21,
+  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
+  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
+  //   => -13132
+  it.todo("test_nC_nP_nT:1071 (31)");
+  // the arguments do not type-check against the public API
+  //   assert [stirling(n, k, signed=1)
+  //           for n in range(10) for k in range(1, n + 1)] == [
+  //               1, -1,
+  //               1, 2, -3,
+  //               1, -6, 11, -6,
+  //               1, 24, -50, 35, -10,
+  //               1, -120, 274, -225, 85, -15,
+  //               1, 720, -1764, 1624, -735, 175, -21,
+  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
+  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
+  //   => 6769
+  it.todo("test_nC_nP_nT:1071 (32)");
+  // the arguments do not type-check against the public API
+  //   assert [stirling(n, k, signed=1)
+  //           for n in range(10) for k in range(1, n + 1)] == [
+  //               1, -1,
+  //               1, 2, -3,
+  //               1, -6, 11, -6,
+  //               1, 24, -50, 35, -10,
+  //               1, -120, 274, -225, 85, -15,
+  //               1, 720, -1764, 1624, -735, 175, -21,
+  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
+  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
+  //   => -1960
+  it.todo("test_nC_nP_nT:1071 (33)");
+  // the arguments do not type-check against the public API
+  //   assert [stirling(n, k, signed=1)
+  //           for n in range(10) for k in range(1, n + 1)] == [
+  //               1, -1,
+  //               1, 2, -3,
+  //               1, -6, 11, -6,
+  //               1, 24, -50, 35, -10,
+  //               1, -120, 274, -225, 85, -15,
+  //               1, 720, -1764, 1624, -735, 175, -21,
+  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
+  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
+  //   => 322
+  it.todo("test_nC_nP_nT:1071 (34)");
+  // the arguments do not type-check against the public API
+  //   assert [stirling(n, k, signed=1)
+  //           for n in range(10) for k in range(1, n + 1)] == [
+  //               1, -1,
+  //               1, 2, -3,
+  //               1, -6, 11, -6,
+  //               1, 24, -50, 35, -10,
+  //               1, -120, 274, -225, 85, -15,
+  //               1, 720, -1764, 1624, -735, 175, -21,
+  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
+  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
+  //   => -28
+  it.todo("test_nC_nP_nT:1071 (35)");
+  // the arguments do not type-check against the public API
+  //   assert [stirling(n, k, signed=1)
+  //           for n in range(10) for k in range(1, n + 1)] == [
+  //               1, -1,
+  //               1, 2, -3,
+  //               1, -6, 11, -6,
+  //               1, 24, -50, 35, -10,
+  //               1, -120, 274, -225, 85, -15,
+  //               1, 720, -1764, 1624, -735, 175, -21,
+  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
+  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
+  //   => 1
+  it.todo("test_nC_nP_nT:1071 (36)");
+  // the arguments do not type-check against the public API
+  //   assert [stirling(n, k, signed=1)
+  //           for n in range(10) for k in range(1, n + 1)] == [
+  //               1, -1,
+  //               1, 2, -3,
+  //               1, -6, 11, -6,
+  //               1, 24, -50, 35, -10,
+  //               1, -120, 274, -225, 85, -15,
+  //               1, 720, -1764, 1624, -735, 175, -21,
+  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
+  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
+  //   => 40320
+  it.todo("test_nC_nP_nT:1071 (37)");
+  // the arguments do not type-check against the public API
+  //   assert [stirling(n, k, signed=1)
+  //           for n in range(10) for k in range(1, n + 1)] == [
+  //               1, -1,
+  //               1, 2, -3,
+  //               1, -6, 11, -6,
+  //               1, 24, -50, 35, -10,
+  //               1, -120, 274, -225, 85, -15,
+  //               1, 720, -1764, 1624, -735, 175, -21,
+  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
+  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
+  //   => -109584
+  it.todo("test_nC_nP_nT:1071 (38)");
+  // the arguments do not type-check against the public API
+  //   assert [stirling(n, k, signed=1)
+  //           for n in range(10) for k in range(1, n + 1)] == [
+  //               1, -1,
+  //               1, 2, -3,
+  //               1, -6, 11, -6,
+  //               1, 24, -50, 35, -10,
+  //               1, -120, 274, -225, 85, -15,
+  //               1, 720, -1764, 1624, -735, 175, -21,
+  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
+  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
+  //   => 118124
+  it.todo("test_nC_nP_nT:1071 (39)");
+  // the arguments do not type-check against the public API
+  //   assert [stirling(n, k, signed=1)
+  //           for n in range(10) for k in range(1, n + 1)] == [
+  //               1, -1,
+  //               1, 2, -3,
+  //               1, -6, 11, -6,
+  //               1, 24, -50, 35, -10,
+  //               1, -120, 274, -225, 85, -15,
+  //               1, 720, -1764, 1624, -735, 175, -21,
+  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
+  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
+  //   => -67284
+  it.todo("test_nC_nP_nT:1071 (40)");
+  // the arguments do not type-check against the public API
+  //   assert [stirling(n, k, signed=1)
+  //           for n in range(10) for k in range(1, n + 1)] == [
+  //               1, -1,
+  //               1, 2, -3,
+  //               1, -6, 11, -6,
+  //               1, 24, -50, 35, -10,
+  //               1, -120, 274, -225, 85, -15,
+  //               1, 720, -1764, 1624, -735, 175, -21,
+  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
+  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
+  //   => 22449
+  it.todo("test_nC_nP_nT:1071 (41)");
+  // the arguments do not type-check against the public API
+  //   assert [stirling(n, k, signed=1)
+  //           for n in range(10) for k in range(1, n + 1)] == [
+  //               1, -1,
+  //               1, 2, -3,
+  //               1, -6, 11, -6,
+  //               1, 24, -50, 35, -10,
+  //               1, -120, 274, -225, 85, -15,
+  //               1, 720, -1764, 1624, -735, 175, -21,
+  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
+  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
+  //   => -4536
+  it.todo("test_nC_nP_nT:1071 (42)");
+  // the arguments do not type-check against the public API
+  //   assert [stirling(n, k, signed=1)
+  //           for n in range(10) for k in range(1, n + 1)] == [
+  //               1, -1,
+  //               1, 2, -3,
+  //               1, -6, 11, -6,
+  //               1, 24, -50, 35, -10,
+  //               1, -120, 274, -225, 85, -15,
+  //               1, 720, -1764, 1624, -735, 175, -21,
+  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
+  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
+  //   => 546
+  it.todo("test_nC_nP_nT:1071 (43)");
+  // the arguments do not type-check against the public API
+  //   assert [stirling(n, k, signed=1)
+  //           for n in range(10) for k in range(1, n + 1)] == [
+  //               1, -1,
+  //               1, 2, -3,
+  //               1, -6, 11, -6,
+  //               1, 24, -50, 35, -10,
+  //               1, -120, 274, -225, 85, -15,
+  //               1, 720, -1764, 1624, -735, 175, -21,
+  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
+  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
+  //   => -36
+  it.todo("test_nC_nP_nT:1071 (44)");
+  // the arguments do not type-check against the public API
+  //   assert [stirling(n, k, signed=1)
+  //           for n in range(10) for k in range(1, n + 1)] == [
+  //               1, -1,
+  //               1, 2, -3,
+  //               1, -6, 11, -6,
+  //               1, 24, -50, 35, -10,
+  //               1, -120, 274, -225, 85, -15,
+  //               1, 720, -1764, 1624, -735, 175, -21,
+  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
+  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
+  //   => 1
+  it.todo("test_nC_nP_nT:1071 (45)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 1
+  it.todo("test_nC_nP_nT:1082");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 0
+  it.todo("test_nC_nP_nT:1082 (2)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 1
+  it.todo("test_nC_nP_nT:1082 (3)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 0
+  it.todo("test_nC_nP_nT:1082 (4)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 1
+  it.todo("test_nC_nP_nT:1082 (5)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 1
+  it.todo("test_nC_nP_nT:1082 (6)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 0
+  it.todo("test_nC_nP_nT:1082 (7)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 2
+  it.todo("test_nC_nP_nT:1082 (8)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 3
+  it.todo("test_nC_nP_nT:1082 (9)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 1
+  it.todo("test_nC_nP_nT:1082 (10)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 0
+  it.todo("test_nC_nP_nT:1082 (11)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 6
+  it.todo("test_nC_nP_nT:1082 (12)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 11
+  it.todo("test_nC_nP_nT:1082 (13)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 6
+  it.todo("test_nC_nP_nT:1082 (14)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 1
+  it.todo("test_nC_nP_nT:1082 (15)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 0
+  it.todo("test_nC_nP_nT:1082 (16)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 24
+  it.todo("test_nC_nP_nT:1082 (17)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 50
+  it.todo("test_nC_nP_nT:1082 (18)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 35
+  it.todo("test_nC_nP_nT:1082 (19)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 10
+  it.todo("test_nC_nP_nT:1082 (20)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 1
+  it.todo("test_nC_nP_nT:1082 (21)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 0
+  it.todo("test_nC_nP_nT:1082 (22)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 120
+  it.todo("test_nC_nP_nT:1082 (23)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 274
+  it.todo("test_nC_nP_nT:1082 (24)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 225
+  it.todo("test_nC_nP_nT:1082 (25)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 85
+  it.todo("test_nC_nP_nT:1082 (26)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 15
+  it.todo("test_nC_nP_nT:1082 (27)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 1
+  it.todo("test_nC_nP_nT:1082 (28)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 0
+  it.todo("test_nC_nP_nT:1082 (29)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 720
+  it.todo("test_nC_nP_nT:1082 (30)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 1764
+  it.todo("test_nC_nP_nT:1082 (31)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 1624
+  it.todo("test_nC_nP_nT:1082 (32)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 735
+  it.todo("test_nC_nP_nT:1082 (33)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 175
+  it.todo("test_nC_nP_nT:1082 (34)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 21
+  it.todo("test_nC_nP_nT:1082 (35)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 1
+  it.todo("test_nC_nP_nT:1082 (36)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 0
+  it.todo("test_nC_nP_nT:1082 (37)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 5040
+  it.todo("test_nC_nP_nT:1082 (38)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 13068
+  it.todo("test_nC_nP_nT:1082 (39)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 13132
+  it.todo("test_nC_nP_nT:1082 (40)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 6769
+  it.todo("test_nC_nP_nT:1082 (41)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 1960
+  it.todo("test_nC_nP_nT:1082 (42)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 322
+  it.todo("test_nC_nP_nT:1082 (43)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 28
+  it.todo("test_nC_nP_nT:1082 (44)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 1
+  it.todo("test_nC_nP_nT:1082 (45)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 0
+  it.todo("test_nC_nP_nT:1082 (46)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 40320
+  it.todo("test_nC_nP_nT:1082 (47)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 109584
+  it.todo("test_nC_nP_nT:1082 (48)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 118124
+  it.todo("test_nC_nP_nT:1082 (49)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 67284
+  it.todo("test_nC_nP_nT:1082 (50)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 22449
+  it.todo("test_nC_nP_nT:1082 (51)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 4536
+  it.todo("test_nC_nP_nT:1082 (52)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 546
+  it.todo("test_nC_nP_nT:1082 (53)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 36
+  it.todo("test_nC_nP_nT:1082 (54)");
+  // the generated test does not reproduce the replay
+  //   assert  [stirling(n, k, kind=1)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 2, 3, 1,
+  //               0, 6, 11, 6, 1,
+  //               0, 24, 50, 35, 10, 1,
+  //               0, 120, 274, 225, 85, 15, 1,
+  //               0, 720, 1764, 1624, 735, 175, 21, 1,
+  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
+  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
+  //   => 1
+  it.todo("test_nC_nP_nT:1082 (55)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 1
+  it.todo("test_nC_nP_nT:1095");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 0
+  it.todo("test_nC_nP_nT:1095 (2)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 1
+  it.todo("test_nC_nP_nT:1095 (3)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 0
+  it.todo("test_nC_nP_nT:1095 (4)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 1
+  it.todo("test_nC_nP_nT:1095 (5)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 1
+  it.todo("test_nC_nP_nT:1095 (6)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 0
+  it.todo("test_nC_nP_nT:1095 (7)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 1
+  it.todo("test_nC_nP_nT:1095 (8)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 3
+  it.todo("test_nC_nP_nT:1095 (9)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 1
+  it.todo("test_nC_nP_nT:1095 (10)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 0
+  it.todo("test_nC_nP_nT:1095 (11)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 1
+  it.todo("test_nC_nP_nT:1095 (12)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 7
+  it.todo("test_nC_nP_nT:1095 (13)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 6
+  it.todo("test_nC_nP_nT:1095 (14)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 1
+  it.todo("test_nC_nP_nT:1095 (15)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 0
+  it.todo("test_nC_nP_nT:1095 (16)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 1
+  it.todo("test_nC_nP_nT:1095 (17)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 15
+  it.todo("test_nC_nP_nT:1095 (18)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 25
+  it.todo("test_nC_nP_nT:1095 (19)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 10
+  it.todo("test_nC_nP_nT:1095 (20)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 1
+  it.todo("test_nC_nP_nT:1095 (21)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 0
+  it.todo("test_nC_nP_nT:1095 (22)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 1
+  it.todo("test_nC_nP_nT:1095 (23)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 31
+  it.todo("test_nC_nP_nT:1095 (24)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 90
+  it.todo("test_nC_nP_nT:1095 (25)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 65
+  it.todo("test_nC_nP_nT:1095 (26)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 15
+  it.todo("test_nC_nP_nT:1095 (27)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 1
+  it.todo("test_nC_nP_nT:1095 (28)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 0
+  it.todo("test_nC_nP_nT:1095 (29)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 1
+  it.todo("test_nC_nP_nT:1095 (30)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 63
+  it.todo("test_nC_nP_nT:1095 (31)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 301
+  it.todo("test_nC_nP_nT:1095 (32)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 350
+  it.todo("test_nC_nP_nT:1095 (33)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 140
+  it.todo("test_nC_nP_nT:1095 (34)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 21
+  it.todo("test_nC_nP_nT:1095 (35)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 1
+  it.todo("test_nC_nP_nT:1095 (36)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 0
+  it.todo("test_nC_nP_nT:1095 (37)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 1
+  it.todo("test_nC_nP_nT:1095 (38)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 127
+  it.todo("test_nC_nP_nT:1095 (39)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 966
+  it.todo("test_nC_nP_nT:1095 (40)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 1701
+  it.todo("test_nC_nP_nT:1095 (41)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 1050
+  it.todo("test_nC_nP_nT:1095 (42)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 266
+  it.todo("test_nC_nP_nT:1095 (43)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 28
+  it.todo("test_nC_nP_nT:1095 (44)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 1
+  it.todo("test_nC_nP_nT:1095 (45)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 0
+  it.todo("test_nC_nP_nT:1095 (46)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 1
+  it.todo("test_nC_nP_nT:1095 (47)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 255
+  it.todo("test_nC_nP_nT:1095 (48)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 3025
+  it.todo("test_nC_nP_nT:1095 (49)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 7770
+  it.todo("test_nC_nP_nT:1095 (50)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 6951
+  it.todo("test_nC_nP_nT:1095 (51)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 2646
+  it.todo("test_nC_nP_nT:1095 (52)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 462
+  it.todo("test_nC_nP_nT:1095 (53)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 36
+  it.todo("test_nC_nP_nT:1095 (54)");
+  // the generated test does not reproduce the replay
+  //   assert [stirling(n, k, kind=2)
+  //           for n in range(10) for k in range(n+1)] == [
+  //               1,
+  //               0, 1,
+  //               0, 1, 1,
+  //               0, 1, 3, 1,
+  //               0, 1, 7, 6, 1,
+  //               0, 1, 15, 25, 10, 1,
+  //               0, 1, 31, 90, 65, 15, 1,
+  //               0, 1, 63, 301, 350, 140, 21, 1,
+  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
+  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
+  //   => 1
+  it.todo("test_nC_nP_nT:1095 (55)");
   it("test_nC_nP_nT:1107", () => {
     expect(sympyStr(stirling(3, 4, undefined, { kind: 1 }))).toBe('0');
   });
@@ -17096,6 +19517,24 @@ describe("sympy/functions/combinatorial/tests/test_comb_numbers.py", () => {
   });
   it("test_nD_derangements:1220", () => {
     expect(sympyStr(nD('112', {}))).toBe('0');
+  });
+  it("test_nD_derangements:1221", () => {
+    expect(sympyStr(nD(undefined, { n: 0 }))).toBe('0');
+  });
+  it("test_nD_derangements:1221 (2)", () => {
+    expect(sympyStr(nD(undefined, { n: 1 }))).toBe('0');
+  });
+  it("test_nD_derangements:1221 (3)", () => {
+    expect(sympyStr(nD(undefined, { n: 2 }))).toBe('1');
+  });
+  it("test_nD_derangements:1221 (4)", () => {
+    expect(sympyStr(nD(undefined, { n: 3 }))).toBe('2');
+  });
+  it("test_nD_derangements:1221 (5)", () => {
+    expect(sympyStr(nD(undefined, { n: 4 }))).toBe('9');
+  });
+  it("test_nD_derangements:1221 (6)", () => {
+    expect(sympyStr(nD(undefined, { n: 5 }))).toBe('44');
   });
   it("test_nD_derangements:1222", () => {
     expect(sympyStr(nD([0, 1, 2, 3], {}))).toBe('9');
@@ -18859,6 +21298,18 @@ describe("sympy/functions/elementary/tests/test_integers.py", () => {
   it("test_frac_leading_term:637", () => {
     const x = new Sym('x');
     expect(sympyStr(asLeadingTerm(frac(new Add([rational(5), fn('sin', [new Pow(x, rational(2))], { evaluate: false })])), x, { cdir: rational(-1) }))).toBe('x**2');
+  });
+  it("test_issue_4149:642", () => {
+    const y = new Sym('y', { real: true });
+    expect(equivalent(sympyStr(fn('floor', [new Add([rational(3), new Mul([pi, I]), new Mul([I, y])])], { evaluate: true })), 'I*floor(y + pi) + 3', [y], { fn: 'floor', input: 'I*y + 3 + I*pi' })).toBe(true);
+  });
+  it("test_issue_4149:643", () => {
+    const y = new Sym('y', { real: true });
+    expect(equivalent(sympyStr(fn('floor', [new Add([new Mul([rational(3), I]), new Mul([pi, I]), new Mul([I, y])])], { evaluate: true })), 'I*(floor(y + pi) + 3)', [y], { fn: 'floor', input: 'I*y + 3*I + I*pi' })).toBe(true);
+  });
+  it("test_issue_4149:644", () => {
+    const y = new Sym('y', { real: true });
+    expect(equivalent(sympyStr(fn('floor', [new Add([rational(3), E, new Mul([pi, I]), new Mul([I, y])])], { evaluate: true })), 'I*floor(y + pi) + 5', [y], { fn: 'floor', input: 'I*y + E + 3 + I*pi' })).toBe(true);
   });
   // printed with head:floor
   //   assert isinstance(floor(exp), floor)

@@ -2127,6 +2127,14 @@ describe("sympy/logic/tests/test_boolalg.py", () => {
     expect(sympyStr(Xor(A, B))).toBe('A ^ B');
   });
   // a primitive result that no library call returned
+  //   assert true == True
+  //   => True
+  it.todo("test_true_false:738");
+  // a primitive result that no library call returned
+  //   assert false == False
+  //   => True
+  it.todo("test_true_false:739");
+  // a primitive result that no library call returned
   //   assert not (true == False)
   //   => False
   it.todo("test_true_false:740");
@@ -2396,6 +2404,12 @@ describe("sympy/logic/tests/test_boolalg.py", () => {
   it("test_true_false:842", () => {
     expect(sympyStr(Implies(true, true))).toBe('True');
   });
+  it("test_true_false:862", () => {
+    expect(sympyStr(simplify(S['true']))).toBe('True');
+  });
+  it("test_true_false:862 (2)", () => {
+    expect(sympyStr(simplify(S['false']))).toBe('False');
+  });
   it("test_bool_as_set:866", () => {
     const y = new Sym('y');
     expect(sympyStr(asSet(ITE(Relational(y, rational(0), '<=', { evaluate: false }), S['false'], Relational(y, rational(1), '>=', { evaluate: false }), { evaluate: false })))).toBe('Interval(1, oo)');
@@ -2527,6 +2541,14 @@ describe("sympy/logic/tests/test_boolalg.py", () => {
   //              [([0, 0], False), ([0, 1], False), ([1, 0], False), ([1, 1], True)]
   //   => [([0, 0], False), ([0, 1], False), ([1, 0], False), ([1, 1], True)]
   it.todo("test_truth_table:956");
+  // the error comes from the replay, not from the library
+  //   raises(TypeError, lambda: -t)
+  //   => None
+  it.todo("test_issue_8571:963");
+  // a function that did not come from the library
+  //   raises(TypeError, lambda: abs(t))
+  //   => None
+  it.todo("test_issue_8571:964");
   // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o + t)
   //   => None
@@ -2671,6 +2693,14 @@ describe("sympy/logic/tests/test_boolalg.py", () => {
   //   raises(TypeError, lambda: o ** t)
   //   => None
   it.todo("test_issue_8571:975 (6)");
+  // the error comes from the replay, not from the library
+  //   raises(TypeError, lambda: -t)
+  //   => None
+  it.todo("test_issue_8571:963 (2)");
+  // a function that did not come from the library
+  //   raises(TypeError, lambda: abs(t))
+  //   => None
+  it.todo("test_issue_8571:964 (2)");
   // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o + t)
   //   => None
@@ -2833,6 +2863,34 @@ describe("sympy/logic/tests/test_boolalg.py", () => {
   });
   it("test_issue_12717:990", () => {
     expect(sympyStr(S['false'].isAtom)).toBe('True');
+  });
+  it("test_as_Boolean:995", () => {
+    expect(sympyStr(asBoolean(true))).toBe('True');
+  });
+  it("test_as_Boolean:995 (2)", () => {
+    expect(sympyStr(asBoolean(rational(1)))).toBe('True');
+  });
+  it("test_as_Boolean:995 (3)", () => {
+    const nz = new Sym('nz', { nonzero: true });
+    expect(sympyStr(asBoolean(nz))).toBe('True');
+  });
+  it("test_as_Boolean:997", () => {
+    expect(sympyStr(asBoolean(false))).toBe('False');
+  });
+  it("test_as_Boolean:997 (2)", () => {
+    expect(sympyStr(asBoolean(rational(0)))).toBe('False');
+  });
+  // a function that did not come from the library
+  //   assert all(as_Boolean(i) is S.false for i in (False, S.false, 0, z))
+  //   => False
+  it.todo("test_as_Boolean:997 (3)");
+  it("test_as_Boolean:998", () => {
+    const x = new Sym('x');
+    expect(sympyStr(asBoolean(x))).toBe('x');
+  });
+  it("test_as_Boolean:998 (2)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(asBoolean(Relational(x, rational(0), '<', { evaluate: false })))).toBe('x < 0');
   });
   it("test_as_Boolean:1000", () => {
     expect(() => asBoolean(rational(2))).toThrow(TypeError);

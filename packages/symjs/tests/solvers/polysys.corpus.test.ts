@@ -220,9 +220,37 @@ describe("sympy/solvers/tests/test_polysys.py", () => {
     const [x, y, r, x1] = symbols('x y r x1');
     expect(pyLen(solvePolySystem([new Add([new Pow(new Add([rational(-1), x]), rational(2)), new Pow(new Add([rational(-2), y]), rational(2)), new Mul([rational(-1), new Pow(r, rational(2))])]), new Add([new Pow(new Add([rational(-1), y]), rational(2)), new Pow(new Add([x, new Mul([rational(-1), x1])]), rational(2)), new Mul([rational(-1), new Pow(r, rational(2))])])], [x, y], { rationalOnly: false, strict: false, distinguishInconsistent: true }))).toBe(2);
   });
+  it("test_solve_biquadratic:129", () => {
+    expect(sympyStr(Rational.of(1))).toBe('1');
+  });
+  it("test_solve_biquadratic:129 (2)", () => {
+    expect(sympyStr(Rational.of(1))).toBe('1');
+  });
+  it("test_solve_biquadratic:129 (3)", () => {
+    expect(sympyStr(Rational.of(1))).toBe('1');
+  });
+  it("test_solve_biquadratic:129 (4)", () => {
+    expect(sympyStr(Rational.of(1))).toBe('1');
+  });
   it("test_solve_biquadratic:136", () => {
     const [x, x0, y, y0, r, x1, y1] = symbols('x x0 y y0 r x1 y1');
     expect(pyLen(solvePolySystem([new Add([new Pow(new Add([x, new Mul([rational(-1), x0])]), rational(2)), new Pow(new Add([y, new Mul([rational(-1), y0])]), rational(2)), new Mul([rational(-1), new Pow(r, rational(2))])]), new Add([new Pow(new Add([x, new Mul([rational(-1), x1])]), rational(2)), new Pow(new Add([y, new Mul([rational(-1), y1])]), rational(2)), new Mul([rational(-1), new Pow(r, rational(2))])])], [x, y], { rationalOnly: false, strict: false, distinguishInconsistent: true }))).toBe(2);
+  });
+  it("test_solve_biquadratic:137", () => {
+    const [x0, x1, y0, y1, r] = symbols('x0 x1 y0 y1 r');
+    expect(pyLen(new Set([new Pow(new Mul([rational(-1), new Add([new Pow(x0, rational(2)), new Pow(x1, rational(2)), new Pow(y0, rational(2)), new Pow(y1, rational(2)), new Mul([rational(-2), x0, x1]), new Mul([rational(-2), y0, y1])]), new Add([new Pow(x0, rational(2)), new Pow(x1, rational(2)), new Pow(y0, rational(2)), new Pow(y1, rational(2)), new Mul([rational(-4), new Pow(r, rational(2))]), new Mul([rational(-2), x0, x1]), new Mul([rational(-2), y0, y1])])]), rational(1, 2))]))).toBe(1);
+  });
+  it("test_solve_biquadratic:137 (2)", () => {
+    const [x0, x1, y0, y1, r] = symbols('x0 x1 y0 y1 r');
+    expect(pyLen(new Set([new Pow(new Mul([rational(-1), new Add([new Pow(x0, rational(2)), new Pow(x1, rational(2)), new Pow(y0, rational(2)), new Pow(y1, rational(2)), new Mul([rational(-2), x0, x1]), new Mul([rational(-2), y0, y1])]), new Add([new Pow(x0, rational(2)), new Pow(x1, rational(2)), new Pow(y0, rational(2)), new Pow(y1, rational(2)), new Mul([rational(-4), new Pow(r, rational(2))]), new Mul([rational(-2), x0, x1]), new Mul([rational(-2), y0, y1])])]), rational(1, 2))]))).toBe(1);
+  });
+  it("test_solve_biquadratic:137 (3)", () => {
+    const [x0, x1, y0, y1, r] = symbols('x0 x1 y0 y1 r');
+    expect(pyLen(new Set([new Pow(new Mul([rational(-1), new Add([new Pow(x0, rational(2)), new Pow(x1, rational(2)), new Pow(y0, rational(2)), new Pow(y1, rational(2)), new Mul([rational(-2), x0, x1]), new Mul([rational(-2), y0, y1])]), new Add([new Pow(x0, rational(2)), new Pow(x1, rational(2)), new Pow(y0, rational(2)), new Pow(y1, rational(2)), new Mul([rational(-4), new Pow(r, rational(2))]), new Mul([rational(-2), x0, x1]), new Mul([rational(-2), y0, y1])])]), rational(1, 2))]))).toBe(1);
+  });
+  it("test_solve_biquadratic:137 (4)", () => {
+    const [x0, x1, y0, y1, r] = symbols('x0 x1 y0 y1 r');
+    expect(pyLen(new Set([new Pow(new Mul([rational(-1), new Add([new Pow(x0, rational(2)), new Pow(x1, rational(2)), new Pow(y0, rational(2)), new Pow(y1, rational(2)), new Mul([rational(-2), x0, x1]), new Mul([rational(-2), y0, y1])]), new Add([new Pow(x0, rational(2)), new Pow(x1, rational(2)), new Pow(y0, rational(2)), new Pow(y1, rational(2)), new Mul([rational(-4), new Pow(r, rational(2))]), new Mul([rational(-2), x0, x1]), new Mul([rational(-2), y0, y1])])]), rational(1, 2))]))).toBe(1);
   });
   // a function that did not come from the library
   //   assert solve(s1) == [{x: 1}, {x: 0, y: 0}]

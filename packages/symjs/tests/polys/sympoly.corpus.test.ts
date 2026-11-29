@@ -11,19 +11,19 @@ import { equivalent } from '../sympy-equivalent';
 describe("doctests of sympy.polys.polytools", () => {
   it("G.contains(f)", () => {
     const [y, x] = symbols('y x');
-    expect(sympyStr(new GroebnerBasis([add(pow(y, 3), mul(-1, y), mul(2, x)), add(4, pow(y, 4), mul(-1, pow(y, 2)))], [x, y], 'ZZ', 'lex').contains(add(pow(y, 3), mul(2, pow(x, 3)), mul(3, y))))).toBe('True');
+    expect(sympyStr(new GroebnerBasis([add(pow(y, 3), mul(-1, y), mul(2, x)), add(4, pow(y, 4), mul(-1, pow(y, 2)))], [x, y], 'ZZ', 'lex', false).contains(add(pow(y, 3), mul(2, pow(x, 3)), mul(3, y))))).toBe('True');
   });
   it("G.contains(f + 1)", () => {
     const [y, x] = symbols('y x');
-    expect(sympyStr(new GroebnerBasis([add(pow(y, 3), mul(-1, y), mul(2, x)), add(4, pow(y, 4), mul(-1, pow(y, 2)))], [x, y], 'ZZ', 'lex').contains(add(1, pow(y, 3), mul(2, pow(x, 3)), mul(3, y))))).toBe('False');
+    expect(sympyStr(new GroebnerBasis([add(pow(y, 3), mul(-1, y), mul(2, x)), add(4, pow(y, 4), mul(-1, pow(y, 2)))], [x, y], 'ZZ', 'lex', false).contains(add(1, pow(y, 3), mul(2, pow(x, 3)), mul(3, y))))).toBe('False');
   });
   it("G.reduce(f)", () => {
     const [x, y] = symbols('x y');
-    expect(sympyStr(new GroebnerBasis([add(pow(x, 3), mul(-1, x)), add(pow(y, 3), mul(-1, y))], [x, y], 'ZZ', 'lex').reduce(add(pow(y, 2), pow(y, 3), mul(-1, pow(x, 2)), mul(2, pow(x, 4)))), 't')).toBe('([2*x, 1], x**2 + y**2 + y)');
+    expect(sympyStr(new GroebnerBasis([add(pow(x, 3), mul(-1, x)), add(pow(y, 3), mul(-1, y))], [x, y], 'ZZ', 'lex', false).reduce(add(pow(y, 2), pow(y, 3), mul(-1, pow(x, 2)), mul(2, pow(x, 4)))), 't')).toBe('([2*x, 1], x**2 + y**2 + y)');
   });
   it("G.reduce(f_poly)", () => {
     const [x, y] = symbols('x y');
-    const v1 = new GroebnerBasis([add(pow(x, 3), mul(-1, x)), add(pow(y, 3), mul(-1, y))], [x, y], 'ZZ', 'lex');
+    const v1 = new GroebnerBasis([add(pow(x, 3), mul(-1, x)), add(pow(y, 3), mul(-1, y))], [x, y], 'ZZ', 'lex', false);
     const v2 = v1.reduce(Poly.from(add(pow(y, 2), pow(y, 3), mul(-1, pow(x, 2)), mul(2, pow(x, 4))), [x, y], { domain: 'ZZ', pure: false }).asExpr());
     const v3 = parallelPolyFromExpr([at(at(v2, 0), 0), at(at(v2, 0), 1), at(v2, 1)], [at(v1.gens, 0), at(v1.gens, 1)]);
     expect(sympyStr([[at(at(v3, 0), 0), at(at(v3, 0), 1)], at(at(v3, 0), 2)], 't')).toBe('([Poly(2*x, x, y, domain=\'ZZ\'), Poly(1, x, y, domain=\'ZZ\')], Poly(x**2 + y**2 + y, x, y, domain=\'ZZ\'))');
@@ -2082,6 +2082,11 @@ describe("sympy/polys/tests/test_polytools.py", () => {
     const x = new Sym('x');
     expect(sympyStr(Poly.from(new Add([rational(1), new Mul([rational(2, 5), x]), new Mul([rational(3, 5), new Pow(x, rational(2))])]), [x], { domain: 'QQ', pure: false }).allCoeffs())).toBe('[3/5, 2/5, 1]');
   });
+  // a primitive result that no library call returned
+  //   assert _epsilon_eq(
+  //           Poly(3*x**2/5 + x*Rational(2, 5) + 1, domain='RR').all_coeffs(), [0.6, 0.4, 1.0])
+  //   => True
+  it.todo("test_Poly__new__:422");
   it("test_Poly__new__:425", () => {
     const x = new Sym('x');
     expect(sympyStr(Poly.from(new Add([rational(1), new Mul([rational(2), x]), new Mul([rational(3), new Pow(x, rational(2))])]), [x], { domain: 'ZZ', pure: false }).allCoeffs())).toBe('[3, 2, 1]');
@@ -2734,6 +2739,12 @@ describe("sympy/polys/tests/test_polytools.py", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => asInstance(Poly.from(new Add([rational(1), new Mul([x, y])]), [x, y], { domain: 'ZZ', pure: false }), Poly).pow(x)).toThrow(TypeError);
   });
+  it("test_Poly_divmod:837", () => {
+    const x = new Sym('x');
+    const v1 = Poly.from(new Pow(x, rational(2)), [x], { domain: 'ZZ', pure: false });
+    const v2 = Poly.from(x, [x], { domain: 'ZZ', pure: false });
+    expect(sympyStr([v1.quo(v2), v1.rem(v2)], 't')).toBe('(Poly(x, x, domain=\'ZZ\'), Poly(0, x, domain=\'ZZ\'))');
+  });
   it("test_Poly_divmod:838", () => {
     const x = new Sym('x');
     expect(sympyStr(Poly.from(new Pow(x, rational(2)), [x], { domain: 'ZZ', pure: false }).quo(Poly.from(x, [x], { domain: 'ZZ', pure: false })))).toBe('Poly(x, x, domain=\'ZZ\')');
@@ -2741,6 +2752,12 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   it("test_Poly_divmod:839", () => {
     const x = new Sym('x');
     expect(sympyStr(Poly.from(new Pow(x, rational(2)), [x], { domain: 'ZZ', pure: false }).rem(Poly.from(x, [x], { domain: 'ZZ', pure: false })))).toBe('Poly(0, x, domain=\'ZZ\')');
+  });
+  it("test_Poly_divmod:841", () => {
+    const x = new Sym('x');
+    const v1 = Poly.from(new Pow(x, rational(2)), [x], { domain: 'ZZ', pure: false });
+    const v2 = x;
+    expect(sympyStr([v1.quo(Poly.from(v2, [at(v1.gens, 0)])), v1.rem(Poly.from(v2, [at(v1.gens, 0)]))], 't')).toBe('(Poly(x, x, domain=\'ZZ\'), Poly(0, x, domain=\'ZZ\'))');
   });
   it("test_Poly_divmod:842", () => {
     const x = new Sym('x');
@@ -2751,6 +2768,12 @@ describe("sympy/polys/tests/test_polytools.py", () => {
     const x = new Sym('x');
     const v1 = Poly.from(new Pow(x, rational(2)), [x], { domain: 'ZZ', pure: false });
     expect(sympyStr(v1.rem(Poly.from(x, [at(v1.gens, 0)])))).toBe('Poly(0, x, domain=\'ZZ\')');
+  });
+  it("test_Poly_divmod:847", () => {
+    const x = new Sym('x');
+    const v1 = rational(2);
+    const v2 = Poly.from(x, [x], { domain: 'ZZ', pure: false });
+    expect(sympyStr([Poly.from(v1, [at(v2.gens, 0)], { domain: 'ZZ' }).quo(v2), Poly.from(v1, [at(v2.gens, 0)], { domain: 'ZZ' }).rem(v2)], 't')).toBe('(Poly(0, x, domain=\'ZZ\'), Poly(2, x, domain=\'ZZ\'))');
   });
   it("test_Poly_divmod:848", () => {
     const x = new Sym('x');
@@ -7210,6 +7233,42 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   it("test_intervals:2931", () => {
     expect(sympyStr([])).toBe('[]');
   });
+  it("test_intervals:2932", () => {
+    expect(sympyStr(Lt(rational(-40, 7), Float.fromPrec({ man: -933822506204099n, exp: -51n }, 53)))).toBe('True');
+  });
+  it("test_intervals:2932 (2)", () => {
+    expect(sympyStr(Lt(Float.fromPrec({ man: -933822506204099n, exp: -51n }, 53), 0))).toBe('True');
+  });
+  it("test_intervals:2932 (3)", () => {
+    expect(sympyStr(Lt(rational(-40, 7), Float.fromPrec({ man: -5493673716191261n, exp: -53n }, 53)))).toBe('True');
+  });
+  it("test_intervals:2932 (4)", () => {
+    expect(sympyStr(Lt(Float.fromPrec({ man: -5493673716191261n, exp: -53n }, 53), 0))).toBe('True');
+  });
+  it("test_intervals:2932 (5)", () => {
+    expect(sympyStr(Lt(0, Float.fromPrec({ man: 5493673716191261n, exp: -53n }, 53)))).toBe('True');
+  });
+  it("test_intervals:2932 (6)", () => {
+    expect(sympyStr(Lt(Float.fromPrec({ man: 5493673716191261n, exp: -53n }, 53), rational(40, 7)))).toBe('True');
+  });
+  it("test_intervals:2932 (7)", () => {
+    expect(sympyStr(Lt(0, Float.fromPrec({ man: 1994918269531325n, exp: -50n }, 53)))).toBe('True');
+  });
+  it("test_intervals:2932 (8)", () => {
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1994918269531325n, exp: -50n }, 53), rational(40, 7)))).toBe('True');
+  });
+  it("test_intervals:2932 (9)", () => {
+    expect(sympyStr(Lt(rational(-40, 7), Float.fromPrec({ man: -204572093357081n, exp: -47n }, 53)))).toBe('True');
+  });
+  it("test_intervals:2932 (10)", () => {
+    expect(sympyStr(Lt(Float.fromPrec({ man: -204572093357081n, exp: -47n }, 53), 0))).toBe('True');
+  });
+  it("test_intervals:2932 (11)", () => {
+    expect(sympyStr(Lt(0, Float.fromPrec({ man: 204572093357081n, exp: -47n }, 53)))).toBe('True');
+  });
+  it("test_intervals:2932 (12)", () => {
+    expect(sympyStr(Lt(Float.fromPrec({ man: 204572093357081n, exp: -47n }, 53), rational(40, 7)))).toBe('True');
+  });
   it("test_intervals:2935", () => {
     const z = new Sym('z');
     const v1 = Poly.from(new Add([rational(20), new Mul([rational(-19), new Pow(z, rational(3))]), new Mul([rational(7), new Pow(z, rational(4))]), new Mul([rational(17), z]), new Mul([rational(20), new Pow(z, rational(2))])]), []).intervals(undefined, { fast: false, all: true });
@@ -7217,6 +7276,42 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   });
   it("test_intervals:2942", () => {
     expect(sympyStr([])).toBe('[]');
+  });
+  it("test_intervals:2943", () => {
+    expect(sympyStr(Lt(rational(-25, 56), Float.fromPrec({ man: -933822506204099n, exp: -51n }, 53)))).toBe('True');
+  });
+  it("test_intervals:2943 (2)", () => {
+    expect(sympyStr(Lt(Float.fromPrec({ man: -933822506204099n, exp: -51n }, 53), rational(-5, 14)))).toBe('True');
+  });
+  it("test_intervals:2943 (3)", () => {
+    expect(sympyStr(Lt(rational(-5, 8), Float.fromPrec({ man: -5493673716191261n, exp: -53n }, 53)))).toBe('True');
+  });
+  it("test_intervals:2943 (4)", () => {
+    expect(sympyStr(Lt(Float.fromPrec({ man: -5493673716191261n, exp: -53n }, 53), rational(-15, 28)))).toBe('True');
+  });
+  it("test_intervals:2943 (5)", () => {
+    expect(sympyStr(Lt(rational(15, 28), Float.fromPrec({ man: 5493673716191261n, exp: -53n }, 53)))).toBe('True');
+  });
+  it("test_intervals:2943 (6)", () => {
+    expect(sympyStr(Lt(Float.fromPrec({ man: 5493673716191261n, exp: -53n }, 53), rational(5, 8)))).toBe('True');
+  });
+  it("test_intervals:2943 (7)", () => {
+    expect(sympyStr(Lt(rational(95, 56), Float.fromPrec({ man: 1994918269531325n, exp: -50n }, 53)))).toBe('True');
+  });
+  it("test_intervals:2943 (8)", () => {
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1994918269531325n, exp: -50n }, 53), rational(25, 14)))).toBe('True');
+  });
+  it("test_intervals:2943 (9)", () => {
+    expect(sympyStr(Lt(rational(-85, 56), Float.fromPrec({ man: -204572093357081n, exp: -47n }, 53)))).toBe('True');
+  });
+  it("test_intervals:2943 (10)", () => {
+    expect(sympyStr(Lt(Float.fromPrec({ man: -204572093357081n, exp: -47n }, 53), rational(-10, 7)))).toBe('True');
+  });
+  it("test_intervals:2943 (11)", () => {
+    expect(sympyStr(Lt(rational(10, 7), Float.fromPrec({ man: 204572093357081n, exp: -47n }, 53)))).toBe('True');
+  });
+  it("test_intervals:2943 (12)", () => {
+    expect(sympyStr(Lt(Float.fromPrec({ man: 204572093357081n, exp: -47n }, 53), rational(85, 56)))).toBe('True');
   });
   it("test_intervals:2946", () => {
     const x = new Sym('x');
@@ -8226,18 +8321,37 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   });
   it("test_reduced:3547", () => {
     const [x, y] = symbols('x y');
-    expect(sympyStr(new GroebnerBasis([new Add([new Pow(x, rational(3)), new Mul([rational(-1), x])]), new Add([new Pow(y, rational(3)), new Mul([rational(-1), y])])], [x, y], 'ZZ', 'lex').reduce(new Add([new Pow(y, rational(2)), new Pow(y, rational(3)), new Mul([rational(-1), new Pow(x, rational(2))]), new Mul([rational(2), new Pow(x, rational(4))])])), 't')).toBe('([2*x, 1], x**2 + y**2 + y)');
+    expect(sympyStr(new GroebnerBasis([new Add([new Pow(x, rational(3)), new Mul([rational(-1), x])]), new Add([new Pow(y, rational(3)), new Mul([rational(-1), y])])], [x, y], 'ZZ', 'lex', false).reduce(new Add([new Pow(y, rational(2)), new Pow(y, rational(3)), new Mul([rational(-1), new Pow(x, rational(2))]), new Mul([rational(2), new Pow(x, rational(4))])])), 't')).toBe('([2*x, 1], x**2 + y**2 + y)');
+  });
+  it("test_reduced:3552", () => {
+    const [y, x] = symbols('y x');
+    const v1 = new Add([new Pow(x, rational(3)), new Mul([rational(-1), x])]);
+    const v2 = new Add([new Pow(y, rational(3)), new Mul([rational(-1), y])]);
+    const v3 = asItems(sortGens([asInstance(at(asItems(asInstance(Poly.from(v1, undefined, {}), Poly).gens), 0), Sym), asInstance(at(asItems(asInstance(Poly.from(v2, undefined, {}), Poly).gens), 0), Sym)]));
+    const v4 = asInstance(Poly.from(new Add([new Pow(y, rational(2)), new Pow(y, rational(3)), new Mul([rational(-1), new Pow(x, rational(2))]), new Mul([rational(2), new Pow(x, rational(4))])]), [asInstance(at(v3, 0), Sym), asInstance(at(v3, 1), Sym)], {}), Poly);
+    expect(sympyStr(asInstance(Poly.from(asInstance(at(asItems(reduced(asInstance(v4.asExpr(), Add), [asInstance(asInstance(Poly.from(v1, [asInstance(at(v3, 0), Sym), asInstance(at(v3, 1), Sym)], {}), Poly).asExpr(), Add), asInstance(asInstance(Poly.from(v2, [asInstance(at(v3, 0), Sym), asInstance(at(v3, 1), Sym)], {}), Poly).asExpr(), Add)], [asInstance(at(asItems(v4.gens), 0), Sym), asInstance(at(asItems(v4.gens), 1), Sym)])), 1), Add), [asInstance(at(asItems(v4.gens), 0), Sym), asInstance(at(asItems(v4.gens), 1), Sym)]), Poly).eq(asInstance(Poly.from(new Add([y, new Pow(x, rational(2)), new Pow(y, rational(2))]), [x, y], { domain: 'ZZ', pure: false }), Poly), { strict: true }))).toBe('True');
+  });
+  it("test_reduced:3553", () => {
+    const [y, x] = symbols('y x');
+    const v1 = x;
+    const v2 = y;
+    const v3 = asInstance(Poly.from(new Add([new Pow(y, rational(2)), new Pow(y, rational(3)), new Mul([rational(-1), new Pow(x, rational(2))]), new Mul([rational(2), new Pow(x, rational(4))])]), [v1, v2], {}), Poly);
+    expect(sympyStr(asInstance(Poly.from(asInstance(at(asItems(reduced(asInstance(v3.asExpr(), Add), [asInstance(asInstance(Poly.from(new Add([new Pow(x, rational(3)), new Mul([rational(-1), x])]), [v1, v2], {}), Poly).asExpr(), Add), asInstance(asInstance(Poly.from(new Add([new Pow(y, rational(3)), new Mul([rational(-1), y])]), [v1, v2], {}), Poly).asExpr(), Add)], [asInstance(at(asItems(v3.gens), 0), Sym), asInstance(at(asItems(v3.gens), 1), Sym)])), 1), Add), [asInstance(at(asItems(v3.gens), 0), Sym), asInstance(at(asItems(v3.gens), 1), Sym)]), Poly).eq(asInstance(Poly.from(new Add([y, new Pow(x, rational(2)), new Pow(y, rational(2))]), [x, y], { domain: 'ZZ', pure: false }), Poly), { strict: true }))).toBe('True');
+  });
+  it("test_reduced:3557", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(new GroebnerBasis([new Add([new Pow(x, rational(3)), new Mul([rational(-1), x])]), new Add([new Pow(y, rational(3)), new Mul([rational(-1), y])])], [x, y], 'ZZ', 'lex', true).returnPolys)).toBe('True');
   });
   it("test_reduced:3565", () => {
     const [y, x] = symbols('y x');
-    const v1 = new GroebnerBasis([new Add([new Pow(y, rational(3)), new Mul([rational(-1), y]), new Mul([rational(2), x])]), new Add([rational(4), new Pow(y, rational(4)), new Mul([rational(-1), new Pow(y, rational(2))])])], [x, y], 'ZZ', 'lex');
+    const v1 = new GroebnerBasis([new Add([new Pow(y, rational(3)), new Mul([rational(-1), y]), new Mul([rational(2), x])]), new Add([rational(4), new Pow(y, rational(4)), new Mul([rational(-1), new Pow(y, rational(2))])])], [x, y], 'ZZ', 'lex', false);
     const v2 = asItems(sortGens([asInstance(at(asItems(asInstance(Poly.from(asInstance(at(asItems(v1.exprs), 0), Add), undefined, {}), Poly).gens), 0), Sym), asInstance(at(asItems(asInstance(Poly.from(asInstance(at(asItems(v1.exprs), 1), Add), undefined, {}), Poly).gens), 0), Sym)]));
     const v3 = asInstance(Poly.from(new Add([new Pow(y, rational(3)), new Mul([rational(2), new Pow(x, rational(3))]), new Mul([rational(3), y])]), [asInstance(at(v2, 0), Sym), asInstance(at(v2, 1), Sym)], {}), Poly);
     expect(sympyStr(asItems(reduced(asInstance(v3.asExpr(), Add), [asInstance(asInstance(Poly.from(asInstance(at(asItems(v1.exprs), 0), Add), [asInstance(at(v2, 0), Sym), asInstance(at(v2, 1), Sym)], {}), Poly).asExpr(), Add), asInstance(asInstance(Poly.from(asInstance(at(asItems(v1.exprs), 1), Add), [asInstance(at(v2, 0), Sym), asInstance(at(v2, 1), Sym)], {}), Poly).asExpr(), Add)], [asInstance(at(asItems(v3.gens), 0), Sym), asInstance(at(asItems(v3.gens), 1), Sym)])), 't')).toBe('([x**2 - x*y**3/2 + x*y/2 + y**6/4 - y**4/2 + y**2/4, -y**5/4 + y**3/2 + 3*y/4], 0)');
   });
   it("test_reduced:3566", () => {
     const [y, x] = symbols('y x');
-    expect(sympyStr(new GroebnerBasis([new Add([new Pow(y, rational(3)), new Mul([rational(-1), y]), new Mul([rational(2), x])]), new Add([rational(4), new Pow(y, rational(4)), new Mul([rational(-1), new Pow(y, rational(2))])])], [x, y], 'ZZ', 'lex').reduce(new Add([new Pow(y, rational(3)), new Mul([rational(2), new Pow(x, rational(3))]), new Mul([rational(3), y])])), 't')).toBe('([x**2 - x*y**3/2 + x*y/2 + y**6/4 - y**4/2 + y**2/4, -y**5/4 + y**3/2 + 3*y/4], 0)');
+    expect(sympyStr(new GroebnerBasis([new Add([new Pow(y, rational(3)), new Mul([rational(-1), y]), new Mul([rational(2), x])]), new Add([rational(4), new Pow(y, rational(4)), new Mul([rational(-1), new Pow(y, rational(2))])])], [x, y], 'ZZ', 'lex', false).reduce(new Add([new Pow(y, rational(3)), new Mul([rational(2), new Pow(x, rational(3))]), new Mul([rational(3), y])])), 't')).toBe('([x**2 - x*y**3/2 + x*y/2 + y**6/4 - y**4/2 + y**2/4, -y**5/4 + y**3/2 + 3*y/4], 0)');
   });
   it("test_reduced:3568", () => {
     const [y, x] = symbols('y x');
@@ -8249,11 +8363,11 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   });
   it("test_reduced:3571", () => {
     const [y, x] = symbols('y x');
-    expect(sympyStr(new GroebnerBasis([new Add([new Pow(y, rational(3)), new Mul([rational(-1), y]), new Mul([rational(2), x])]), new Add([rational(4), new Pow(y, rational(4)), new Mul([rational(-1), new Pow(y, rational(2))])])], [x, y], 'ZZ', 'lex').contains(new Add([new Pow(y, rational(3)), new Mul([rational(2), new Pow(x, rational(3))]), new Mul([rational(3), y])])))).toBe('True');
+    expect(sympyStr(new GroebnerBasis([new Add([new Pow(y, rational(3)), new Mul([rational(-1), y]), new Mul([rational(2), x])]), new Add([rational(4), new Pow(y, rational(4)), new Mul([rational(-1), new Pow(y, rational(2))])])], [x, y], 'ZZ', 'lex', false).contains(new Add([new Pow(y, rational(3)), new Mul([rational(2), new Pow(x, rational(3))]), new Mul([rational(3), y])])))).toBe('True');
   });
   it("test_reduced:3572", () => {
     const [y, x] = symbols('y x');
-    expect(sympyStr(new GroebnerBasis([new Add([new Pow(y, rational(3)), new Mul([rational(-1), y]), new Mul([rational(2), x])]), new Add([rational(4), new Pow(y, rational(4)), new Mul([rational(-1), new Pow(y, rational(2))])])], [x, y], 'ZZ', 'lex').contains(new Add([rational(1), new Pow(y, rational(3)), new Mul([rational(2), new Pow(x, rational(3))]), new Mul([rational(3), y])])))).toBe('False');
+    expect(sympyStr(new GroebnerBasis([new Add([new Pow(y, rational(3)), new Mul([rational(-1), y]), new Mul([rational(2), x])]), new Add([rational(4), new Pow(y, rational(4)), new Mul([rational(-1), new Pow(y, rational(2))])])], [x, y], 'ZZ', 'lex', false).contains(new Add([rational(1), new Pow(y, rational(3)), new Mul([rational(2), new Pow(x, rational(3))]), new Mul([rational(3), y])])))).toBe('False');
   });
   it("test_reduced:3574", () => {
     const x = new Sym('x');
@@ -8267,7 +8381,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   it.todo("test_reduced:3575");
   it("test_reduced:3584", () => {
     const [y, x] = symbols('y x');
-    const v1 = new GroebnerBasis([new Add([new Pow(y, rational(3)), new Mul([rational(-1), y]), new Mul([rational(2), x])]), new Add([rational(4), new Pow(y, rational(4)), new Mul([rational(-1), new Pow(y, rational(2))])])], [x, y], 'ZZ', 'lex');
+    const v1 = new GroebnerBasis([new Add([new Pow(y, rational(3)), new Mul([rational(-1), y]), new Mul([rational(2), x])]), new Add([rational(4), new Pow(y, rational(4)), new Mul([rational(-1), new Pow(y, rational(2))])])], [x, y], 'ZZ', 'lex', true);
     const v2 = v1.reduce(Poly.from(new Add([new Pow(y, rational(3)), new Mul([rational(2), new Pow(x, rational(3))]), new Mul([rational(3), y])]), [x, y], { domain: 'ZZ', pure: false }).asExpr());
     const v3 = parallelPolyFromExpr([at(at(v2, 0), 0), at(at(v2, 0), 1), at(v2, 1)], [at(v1.gens, 0), at(v1.gens, 1)]);
     expect(sympyStr([[at(at(v3, 0), 0), at(at(v3, 0), 1)], at(at(v3, 0), 2)], 't')).toBe('([Poly(x**2 - 1/2*x*y**3 + 1/2*x*y + 1/4*y**6 - 1/2*y**4 + 1/4*y**2, x, y, domain=\'QQ\'), Poly(-1/4*y**5 + 1/2*y**3 + 3/4*y, x, y, domain=\'QQ\')], Poly(0, x, y, domain=\'QQ\'))');
@@ -8291,6 +8405,10 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   it("test_reduced:3601", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(Poly.from(rational(1), [x, y], { domain: 'ZZ', pure: false }).asExpr())).toBe('1');
+  });
+  it("test_reduced:3602", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(Poly.from(rational(0), [x, y], { domain: 'ZZ', pure: false }).isZero)).toBe('True');
   });
   it("test_groebner:3606", () => {
     const [x, y, z] = symbols('x y z');
@@ -8367,7 +8485,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   });
   it("test_fglm:3666", () => {
     const [d, c, b, a] = symbols('d c b a');
-    expect(sympyMatches(new GroebnerBasis([new Add([new Pow(d, rational(6)), new Mul([rational(-1), new Pow(c, rational(2))]), new Mul([rational(-3), new Pow(d, rational(2))]), new Mul([rational(3), b, c])]), new Add([new Mul([rational(-1), b]), new Mul([rational(-1), c]), new Mul([rational(-1), new Pow(d, rational(5))]), new Mul([rational(-4), d]), new Mul([rational(3), new Pow(c, rational(2)), new Pow(d, rational(3))])]), new Add([new Mul([rational(-1), b]), new Mul([rational(2), c]), new Mul([rational(2), d]), new Mul([rational(2), new Pow(d, rational(5))]), new Mul([rational(3), c, new Pow(d, rational(4))])]), new Add([rational(-2), new Pow(c, rational(4)), new Mul([rational(-1), new Pow(d, rational(4))]), new Mul([rational(2), new Pow(c, rational(2)), new Pow(d, rational(2))])]), new Add([rational(1), new Pow(d, rational(4)), new Mul([c, new Pow(d, rational(3))]), new Mul([d, new Pow(c, rational(3))])]), new Add([new Mul([rational(-1), new Pow(c, rational(3))]), new Mul([rational(-1), new Pow(d, rational(3))]), new Mul([b, new Pow(c, rational(2))]), new Mul([rational(-1), d, new Pow(c, rational(2))]), new Mul([rational(-2), c, new Pow(d, rational(2))])]), new Add([new Pow(b, rational(2)), new Mul([rational(-1), new Pow(c, rational(2))])]), new Add([new Pow(c, rational(2)), new Pow(d, rational(2)), new Mul([b, d]), new Mul([c, d])]), new Add([a, b, c, d])], [a, b, c, d], 'ZZ', 'grlex').fglm('lex'), '[4*a + 3*d**9 - 4*d**5 - 3*d, 4*b + 4*c - 3*d**9 + 4*d**5 + 7*d, 4*c**2 + 3*d**10 - 4*d**6 - 3*d**2, 4*c*d**4 + 4*c - d**9 + 4*d**5 + 5*d, d**12 - d**8 - d**4 + 1]')).toBe(true);
+    expect(sympyMatches(new GroebnerBasis([new Add([new Pow(d, rational(6)), new Mul([rational(-1), new Pow(c, rational(2))]), new Mul([rational(-3), new Pow(d, rational(2))]), new Mul([rational(3), b, c])]), new Add([new Mul([rational(-1), b]), new Mul([rational(-1), c]), new Mul([rational(-1), new Pow(d, rational(5))]), new Mul([rational(-4), d]), new Mul([rational(3), new Pow(c, rational(2)), new Pow(d, rational(3))])]), new Add([new Mul([rational(-1), b]), new Mul([rational(2), c]), new Mul([rational(2), d]), new Mul([rational(2), new Pow(d, rational(5))]), new Mul([rational(3), c, new Pow(d, rational(4))])]), new Add([rational(-2), new Pow(c, rational(4)), new Mul([rational(-1), new Pow(d, rational(4))]), new Mul([rational(2), new Pow(c, rational(2)), new Pow(d, rational(2))])]), new Add([rational(1), new Pow(d, rational(4)), new Mul([c, new Pow(d, rational(3))]), new Mul([d, new Pow(c, rational(3))])]), new Add([new Mul([rational(-1), new Pow(c, rational(3))]), new Mul([rational(-1), new Pow(d, rational(3))]), new Mul([b, new Pow(c, rational(2))]), new Mul([rational(-1), d, new Pow(c, rational(2))]), new Mul([rational(-2), c, new Pow(d, rational(2))])]), new Add([new Pow(b, rational(2)), new Mul([rational(-1), new Pow(c, rational(2))])]), new Add([new Pow(c, rational(2)), new Pow(d, rational(2)), new Mul([b, d]), new Mul([c, d])]), new Add([a, b, c, d])], [a, b, c, d], 'ZZ', 'grlex', false).fglm('lex'), '[4*a + 3*d**9 - 4*d**5 - 3*d, 4*b + 4*c - 3*d**9 + 4*d**5 + 7*d, 4*c**2 + 3*d**10 - 4*d**6 - 3*d**2, 4*c*d**4 + 4*c - d**9 + 4*d**5 + 5*d, d**12 - d**8 - d**4 + 1]')).toBe(true);
   });
   it("test_fglm:3680", () => {
     const [x, t] = symbols('x t');
@@ -8375,7 +8493,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   });
   it("test_fglm:3681", () => {
     const [x, t] = symbols('x t');
-    expect(sympyMatches(new GroebnerBasis([new Add([rational(491415766049290828263547447204320n), new Mul([rational(-376489148215544860816777794440400n), x]), new Mul([rational(93306376973815067714704354532400n), new Pow(x, rational(3))]), new Mul([rational(126454277444740962722944296957680n), new Pow(x, rational(2))]), new Mul([rational(400525075565826918738306870715391n), new Pow(t, rational(2))]), new Mul([rational(905203448399292714482633351163252n), t]), new Mul([rational(-266142631707696506857644805958400n), t, x]), new Mul([rational(65588004588343772154567856412880n), t, new Pow(x, rational(3))]), new Mul([rational(92736649219516758868087697419860n), t, new Pow(x, rational(2))])]), new Add([rational(-137904692865097339501336034248080n), new Mul([rational(-954999427118592213676706779987956n), t]), new Mul([rational(-893317848242027535684156517102823n), new Pow(t, rational(2))]), new Mul([rational(-261287464124028269771690814168560n), new Pow(x, rational(2))]), new Mul([rational(65588004588343772154567856412880n), new Pow(x, rational(4))]), new Mul([rational(178374205002976017525104781142800n), x]), new Mul([rational(228673757924352631133544280530000n), new Pow(x, rational(3))]), new Mul([rational(-149719013206125313582504934527380n), t, new Pow(x, rational(2))]), new Mul([rational(651773539636490214466617010346880n), t, x])]), new Add([rational(6741285967234470356055690702517343798620497990240n), new Mul([rational(-525478521616249070660359567090428614824653777840n), new Pow(x, rational(2))]), new Mul([rational(-472383886607043806613791286996678200759886932400n), x]), new Mul([rational(10004810092814516244168720856654213231743291600n), new Pow(x, rational(3))]), new Mul([rational(6181602434684500013861803532023368318792317987401n), new Pow(t, rational(3))]), new Mul([rational(19673805994620453005618033254505700256704276224169n), new Pow(t, rational(2))]), new Mul([rational(20158787395406464804372334338070821169482829203404n), t]), new Mul([rational(-342832829380330342319269372843610951118608265220n), t, new Pow(x, rational(2))]), new Mul([rational(-324519880929164603642742763794243947105097495600n), t, x])]), new Add([rational(-408547241543005432724011112160n), new Mul([rational(-752259798313805696213429919516n), t]), new Mul([rational(-328102159947190563240891957213n), new Pow(t, rational(2))]), new Mul([rational(-50093985790744332693719153040n), new Pow(x, rational(2))]), new Mul([rational(3763609641688601634554242480n), new Pow(x, rational(3))]), new Mul([rational(690273505148020700067453415920n), x]), new Mul([rational(-34655525995148072724405092860n), t, new Pow(x, rational(2))]), new Mul([rational(364377803268576511969821424516n), x, new Pow(t, rational(2))]), new Mul([rational(1010364262049528903049683345712n), t, x])])], [t, x], 'ZZ', 'grlex').fglm('lex'), '[203577793572507451707*t + 627982239411707112*x**7 - 666924143779443762*x**6 - 10874593056632447619*x**5 + 5119998792707079562*x**4 + 72917161949456066376*x**3 + 20362663855832380362*x**2 - 142079311455258371571*x + 183756699868981873194, 9*x**8 + 36*x**7 - 32*x**6 - 252*x**5 - 78*x**4 + 468*x**3 + 288*x**2 - 108*x + 9]')).toBe(true);
+    expect(sympyMatches(new GroebnerBasis([new Add([rational(491415766049290828263547447204320n), new Mul([rational(-376489148215544860816777794440400n), x]), new Mul([rational(93306376973815067714704354532400n), new Pow(x, rational(3))]), new Mul([rational(126454277444740962722944296957680n), new Pow(x, rational(2))]), new Mul([rational(400525075565826918738306870715391n), new Pow(t, rational(2))]), new Mul([rational(905203448399292714482633351163252n), t]), new Mul([rational(-266142631707696506857644805958400n), t, x]), new Mul([rational(65588004588343772154567856412880n), t, new Pow(x, rational(3))]), new Mul([rational(92736649219516758868087697419860n), t, new Pow(x, rational(2))])]), new Add([rational(-137904692865097339501336034248080n), new Mul([rational(-954999427118592213676706779987956n), t]), new Mul([rational(-893317848242027535684156517102823n), new Pow(t, rational(2))]), new Mul([rational(-261287464124028269771690814168560n), new Pow(x, rational(2))]), new Mul([rational(65588004588343772154567856412880n), new Pow(x, rational(4))]), new Mul([rational(178374205002976017525104781142800n), x]), new Mul([rational(228673757924352631133544280530000n), new Pow(x, rational(3))]), new Mul([rational(-149719013206125313582504934527380n), t, new Pow(x, rational(2))]), new Mul([rational(651773539636490214466617010346880n), t, x])]), new Add([rational(6741285967234470356055690702517343798620497990240n), new Mul([rational(-525478521616249070660359567090428614824653777840n), new Pow(x, rational(2))]), new Mul([rational(-472383886607043806613791286996678200759886932400n), x]), new Mul([rational(10004810092814516244168720856654213231743291600n), new Pow(x, rational(3))]), new Mul([rational(6181602434684500013861803532023368318792317987401n), new Pow(t, rational(3))]), new Mul([rational(19673805994620453005618033254505700256704276224169n), new Pow(t, rational(2))]), new Mul([rational(20158787395406464804372334338070821169482829203404n), t]), new Mul([rational(-342832829380330342319269372843610951118608265220n), t, new Pow(x, rational(2))]), new Mul([rational(-324519880929164603642742763794243947105097495600n), t, x])]), new Add([rational(-408547241543005432724011112160n), new Mul([rational(-752259798313805696213429919516n), t]), new Mul([rational(-328102159947190563240891957213n), new Pow(t, rational(2))]), new Mul([rational(-50093985790744332693719153040n), new Pow(x, rational(2))]), new Mul([rational(3763609641688601634554242480n), new Pow(x, rational(3))]), new Mul([rational(690273505148020700067453415920n), x]), new Mul([rational(-34655525995148072724405092860n), t, new Pow(x, rational(2))]), new Mul([rational(364377803268576511969821424516n), x, new Pow(t, rational(2))]), new Mul([rational(1010364262049528903049683345712n), t, x])])], [t, x], 'ZZ', 'grlex', false).fglm('lex'), '[203577793572507451707*t + 627982239411707112*x**7 - 666924143779443762*x**6 - 10874593056632447619*x**5 + 5119998792707079562*x**4 + 72917161949456066376*x**3 + 20362663855832380362*x**2 - 142079311455258371571*x + 183756699868981873194, 9*x**8 + 36*x**7 - 32*x**6 - 252*x**5 - 78*x**4 + 468*x**3 + 288*x**2 - 108*x + 9]')).toBe(true);
   });
   it("test_fglm:3691", () => {
     const [x, y] = symbols('x y');
@@ -8383,7 +8501,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   });
   it("test_fglm:3692", () => {
     const [y, x] = symbols('y x');
-    expect(sympyMatches(new GroebnerBasis([new Add([rational(1), new Mul([rational(-1), y]), new Mul([rational(-1), new Pow(y, rational(2))]), new Mul([rational(2), x])]), new Add([rational(7), new Pow(y, rational(4)), new Mul([rational(-16), y]), new Mul([rational(-3), new Pow(y, rational(2))]), new Mul([rational(2), new Pow(y, rational(3))])])], [x, y], 'ZZ', 'lex').fglm('grlex'), '[x**2 - x - 3*y + 1, -2*x + y**2 + y - 1]')).toBe(true);
+    expect(sympyMatches(new GroebnerBasis([new Add([rational(1), new Mul([rational(-1), y]), new Mul([rational(-1), new Pow(y, rational(2))]), new Mul([rational(2), x])]), new Add([rational(7), new Pow(y, rational(4)), new Mul([rational(-16), y]), new Mul([rational(-3), new Pow(y, rational(2))]), new Mul([rational(2), new Pow(y, rational(3))])])], [x, y], 'ZZ', 'lex', false).fglm('grlex'), '[x**2 - x - 3*y + 1, -2*x + y**2 + y - 1]')).toBe(true);
   });
   it("test_is_zero_dimensional:3696", () => {
     const [x, y] = symbols('x y');
@@ -8449,21 +8567,37 @@ describe("sympy/polys/tests/test_polytools.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr([new Add([new Pow(x, rational(2)), new Mul([rational(-2), new Pow(y, rational(2))])]), new Add([new Mul([rational(-2), y]), new Mul([x, y])])])).toBe('[x**2 - 2*y**2, x*y - 2*y]');
   });
+  // a primitive result that no library call returned
+  //   assert G[1:] == H[1:] and not any(g.is_Poly for g in G[1:])
+  //   => False
+  it.todo("test_GroebnerBasis:3725 (2)");
+  // a primitive result that no library call returned
+  //   assert G[1:] == H[1:] and not any(g.is_Poly for g in G[1:])
+  //   => False
+  it.todo("test_GroebnerBasis:3725 (3)");
   it("test_GroebnerBasis:3726", () => {
     const [y, x] = symbols('y x');
     expect(sympyStr([new Add([new Pow(y, rational(3)), new Mul([rational(-2), y])]), new Add([new Pow(x, rational(2)), new Mul([rational(-2), new Pow(y, rational(2))])])])).toBe('[y**3 - 2*y, x**2 - 2*y**2]');
   });
+  // a primitive result that no library call returned
+  //   assert G[:2] == H[:2] and not any(g.is_Poly for g in G[1:])
+  //   => False
+  it.todo("test_GroebnerBasis:3726 (2)");
+  // a primitive result that no library call returned
+  //   assert G[:2] == H[:2] and not any(g.is_Poly for g in G[1:])
+  //   => False
+  it.todo("test_GroebnerBasis:3726 (3)");
   it("test_GroebnerBasis:3728", () => {
     const [y, x] = symbols('y x');
-    expect(sympyStr(new GroebnerBasis([new Add([new Pow(y, rational(3)), new Mul([rational(-2), y])]), new Add([new Pow(x, rational(2)), new Mul([rational(-2), new Pow(y, rational(2))])]), new Add([new Mul([rational(-2), y]), new Mul([x, y])])], [x, y], 'ZZ', 'grevlex').exprs)).toBe('[y**3 - 2*y, x**2 - 2*y**2, x*y - 2*y]');
+    expect(sympyStr(new GroebnerBasis([new Add([new Pow(y, rational(3)), new Mul([rational(-2), y])]), new Add([new Pow(x, rational(2)), new Mul([rational(-2), new Pow(y, rational(2))])]), new Add([new Mul([rational(-2), y]), new Mul([x, y])])], [x, y], 'ZZ', 'grevlex', false).exprs)).toBe('[y**3 - 2*y, x**2 - 2*y**2, x*y - 2*y]');
   });
   it("test_GroebnerBasis:3729", () => {
     const [y, x] = symbols('y x');
-    expect(sympyStr(new GroebnerBasis([new Add([new Pow(y, rational(3)), new Mul([rational(-2), y])]), new Add([new Pow(x, rational(2)), new Mul([rational(-2), new Pow(y, rational(2))])]), new Add([new Mul([rational(-2), y]), new Mul([x, y])])], [x, y], 'ZZ', 'grevlex').polys)).toBe('[Poly(y**3 - 2*y, x, y, domain=\'ZZ\'), Poly(x**2 - 2*y**2, x, y, domain=\'ZZ\'), Poly(x*y - 2*y, x, y, domain=\'ZZ\')]');
+    expect(sympyStr(new GroebnerBasis([new Add([new Pow(y, rational(3)), new Mul([rational(-2), y])]), new Add([new Pow(x, rational(2)), new Mul([rational(-2), new Pow(y, rational(2))])]), new Add([new Mul([rational(-2), y]), new Mul([x, y])])], [x, y], 'ZZ', 'grevlex', false).polys)).toBe('[Poly(y**3 - 2*y, x, y, domain=\'ZZ\'), Poly(x**2 - 2*y**2, x, y, domain=\'ZZ\'), Poly(x*y - 2*y, x, y, domain=\'ZZ\')]');
   });
   it("test_GroebnerBasis:3730", () => {
     const [y, x] = symbols('y x');
-    expect(sympyMatches(new GroebnerBasis([new Add([new Pow(y, rational(3)), new Mul([rational(-2), y])]), new Add([new Pow(x, rational(2)), new Mul([rational(-2), new Pow(y, rational(2))])]), new Add([new Mul([rational(-2), y]), new Mul([x, y])])], [x, y], 'ZZ', 'grevlex').gens, '(x, y)')).toBe(true);
+    expect(sympyMatches(new GroebnerBasis([new Add([new Pow(y, rational(3)), new Mul([rational(-2), y])]), new Add([new Pow(x, rational(2)), new Mul([rational(-2), new Pow(y, rational(2))])]), new Add([new Mul([rational(-2), y]), new Mul([x, y])])], [x, y], 'ZZ', 'grevlex', false).gens, '(x, y)')).toBe(true);
   });
   // a result object that did not come from the library
   //   assert G.domain == ZZ
@@ -8495,7 +8629,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   });
   it("test_GroebnerBasis:3743", () => {
     const [y, x] = symbols('y x');
-    const v1 = new GroebnerBasis([new Add([new Pow(y, rational(3)), new Mul([rational(-2), y])]), new Add([new Pow(x, rational(2)), new Mul([rational(-2), new Pow(y, rational(2))])]), new Add([new Mul([rational(-2), y]), new Mul([x, y])])], [x, y], 'ZZ', 'grevlex');
+    const v1 = new GroebnerBasis([new Add([new Pow(y, rational(3)), new Mul([rational(-2), y])]), new Add([new Pow(x, rational(2)), new Mul([rational(-2), new Pow(y, rational(2))])]), new Add([new Mul([rational(-2), y]), new Mul([x, y])])], [x, y], 'ZZ', 'grevlex', true);
     expect(sympyStr(Poly.from(at(v1.exprs, 0), [at(v1.gens, 0), at(v1.gens, 1)], { domain: 'ZZ' }))).toBe('Poly(y**3 - 2*y, x, y, domain=\'ZZ\')');
   });
   // a primitive result that no library call returned
@@ -8504,7 +8638,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   it.todo("test_GroebnerBasis:3743 (2)");
   it("test_GroebnerBasis:3744", () => {
     const [y, x] = symbols('y x');
-    const v1 = new GroebnerBasis([new Add([new Pow(y, rational(3)), new Mul([rational(-2), y])]), new Add([new Pow(x, rational(2)), new Mul([rational(-2), new Pow(y, rational(2))])]), new Add([new Mul([rational(-2), y]), new Mul([x, y])])], [x, y], 'ZZ', 'grevlex');
+    const v1 = new GroebnerBasis([new Add([new Pow(y, rational(3)), new Mul([rational(-2), y])]), new Add([new Pow(x, rational(2)), new Mul([rational(-2), new Pow(y, rational(2))])]), new Add([new Mul([rational(-2), y]), new Mul([x, y])])], [x, y], 'ZZ', 'grevlex', true);
     expect(sympyStr(Poly.from(at(v1.exprs, 1), [at(v1.gens, 0), at(v1.gens, 1)], { domain: 'ZZ' }))).toBe('Poly(x**2 - 2*y**2, x, y, domain=\'ZZ\')');
   });
   // a primitive result that no library call returned
@@ -8513,7 +8647,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   it.todo("test_GroebnerBasis:3744 (2)");
   it("test_GroebnerBasis:3745", () => {
     const [y, x] = symbols('y x');
-    const v1 = new GroebnerBasis([new Add([new Pow(y, rational(3)), new Mul([rational(-2), y])]), new Add([new Pow(x, rational(2)), new Mul([rational(-2), new Pow(y, rational(2))])]), new Add([new Mul([rational(-2), y]), new Mul([x, y])])], [x, y], 'ZZ', 'grevlex');
+    const v1 = new GroebnerBasis([new Add([new Pow(y, rational(3)), new Mul([rational(-2), y])]), new Add([new Pow(x, rational(2)), new Mul([rational(-2), new Pow(y, rational(2))])]), new Add([new Mul([rational(-2), y]), new Mul([x, y])])], [x, y], 'ZZ', 'grevlex', true);
     expect(sympyStr(Poly.from(at(v1.exprs, 2), [at(v1.gens, 0), at(v1.gens, 1)], { domain: 'ZZ' }))).toBe('Poly(x*y - 2*y, x, y, domain=\'ZZ\')');
   });
   // a primitive result that no library call returned
@@ -8522,14 +8656,30 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   it.todo("test_GroebnerBasis:3745 (2)");
   it("test_GroebnerBasis:3747", () => {
     const [y, x] = symbols('y x');
-    const v1 = new GroebnerBasis([new Add([new Pow(y, rational(3)), new Mul([rational(-2), y])]), new Add([new Pow(x, rational(2)), new Mul([rational(-2), new Pow(y, rational(2))])]), new Add([new Mul([rational(-2), y]), new Mul([x, y])])], [x, y], 'ZZ', 'grevlex');
+    const v1 = new GroebnerBasis([new Add([new Pow(y, rational(3)), new Mul([rational(-2), y])]), new Add([new Pow(x, rational(2)), new Mul([rational(-2), new Pow(y, rational(2))])]), new Add([new Mul([rational(-2), y]), new Mul([x, y])])], [x, y], 'ZZ', 'grevlex', true);
     expect(sympyStr([Poly.from(at(v1.exprs, 1), [at(v1.gens, 0), at(v1.gens, 1)], { domain: 'ZZ' }), Poly.from(at(v1.exprs, 2), [at(v1.gens, 0), at(v1.gens, 1)], { domain: 'ZZ' })])).toBe('[Poly(x**2 - 2*y**2, x, y, domain=\'ZZ\'), Poly(x*y - 2*y, x, y, domain=\'ZZ\')]');
   });
+  // a primitive result that no library call returned
+  //   assert G[1:] == P[1:] and all(g.is_Poly for g in G[1:])
+  //   => True
+  it.todo("test_GroebnerBasis:3747 (2)");
+  // a primitive result that no library call returned
+  //   assert G[1:] == P[1:] and all(g.is_Poly for g in G[1:])
+  //   => True
+  it.todo("test_GroebnerBasis:3747 (3)");
   it("test_GroebnerBasis:3748", () => {
     const [y, x] = symbols('y x');
-    const v1 = new GroebnerBasis([new Add([new Pow(y, rational(3)), new Mul([rational(-2), y])]), new Add([new Pow(x, rational(2)), new Mul([rational(-2), new Pow(y, rational(2))])]), new Add([new Mul([rational(-2), y]), new Mul([x, y])])], [x, y], 'ZZ', 'grevlex');
+    const v1 = new GroebnerBasis([new Add([new Pow(y, rational(3)), new Mul([rational(-2), y])]), new Add([new Pow(x, rational(2)), new Mul([rational(-2), new Pow(y, rational(2))])]), new Add([new Mul([rational(-2), y]), new Mul([x, y])])], [x, y], 'ZZ', 'grevlex', true);
     expect(sympyStr([Poly.from(at(v1.exprs, 0), [at(v1.gens, 0), at(v1.gens, 1)], { domain: 'ZZ' }), Poly.from(at(v1.exprs, 1), [at(v1.gens, 0), at(v1.gens, 1)], { domain: 'ZZ' })])).toBe('[Poly(y**3 - 2*y, x, y, domain=\'ZZ\'), Poly(x**2 - 2*y**2, x, y, domain=\'ZZ\')]');
   });
+  // a primitive result that no library call returned
+  //   assert G[:2] == P[:2] and all(g.is_Poly for g in G[1:])
+  //   => True
+  it.todo("test_GroebnerBasis:3748 (2)");
+  // a primitive result that no library call returned
+  //   assert G[:2] == P[:2] and all(g.is_Poly for g in G[1:])
+  //   => True
+  it.todo("test_GroebnerBasis:3748 (3)");
   it("test_poly:3752", () => {
     const x = new Sym('x');
     expect(sympyStr(Poly.fromExpr(x, []))).toBe('Poly(x, x, domain=\'ZZ\')');

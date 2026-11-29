@@ -1188,6 +1188,10 @@ describe("sympy/series/tests/test_limits.py", () => {
     const x = new Sym('x');
     expect(sympyStr(limit(new Add([S.NegativeInfinity, x, new Pow(x, rational(-1))]), x, oo, '+'))).toBe('Limit(x - oo + 1/x, x, oo, dir=\'-\')');
   });
+  it.fails("test_order_oo:531", () => {
+    const x = new Sym('x', { positive: true });
+    expect(sympyStr(limit(new Mul([oo, new Pow(new Add([rational(-4), new Pow(x, rational(2))]), rational(-1))]), x, oo, '+'))).toBe('oo');
+  });
   it("test_issue_5436:535", () => {
     const [x, y] = symbols('x y');
     expect(() => limit(new Pow(E, new Mul([x, y])), x, oo, '+')).toThrow(NotImplementedError);
@@ -1255,6 +1259,18 @@ describe("sympy/series/tests/test_limits.py", () => {
   it("test_issue_6560:579", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(limit(new Add([new Mul([rational(-3, 4), x]), new Mul([rational(5, 4), new Pow(x, rational(3))]), new Mul([new Pow(new Add([rational(2), new Mul([rational(2), y])]), rational(-1)), new Add([rational(3, 8), new Mul([rational(-15, 4), new Pow(x, rational(2))]), new Mul([rational(35, 8), new Pow(x, rational(4))]), new Mul([y, new Add([rational(-1, 2), new Mul([rational(3, 2), new Pow(x, rational(2))])])])])])]), y, oo, '+'))).toBe('5*x**3/4 + 3*x**2/4 - 3*x/4 - 1/4');
+  });
+  it.fails("test_issue_5172:592", () => {
+    const n = new Sym('n');
+    const m = new Sym('m', { negative: true });
+    const r = new Sym('r', { positive: true });
+    expect(sympyStr(limit(new Mul([new Pow(new Add([new Pow(n, new Add([rational(1), m])), new Mul([rational(-1), n])]), rational(-1)), new Add([new Pow(new Mul([rational(2), n, new Pow(new Add([n, new Mul([r, new Add([rational(1), n, new Mul([rational(-1), r])])])]), rational(-1)), new Add([rational(1), n, new Mul([rational(-1), r])])]), new Add([rational(1), m])), new Mul([rational(-1), n]), new Mul([new Pow(new Mul([n, new Pow(new Add([n, new Mul([r, new Add([rational(1), n, new Mul([rational(-1), r])])])]), rational(-1)), new Add([rational(2), n, new Mul([rational(-1), r])])]), new Add([rational(1), m])), new Add([rational(-1), r])])])]), n, oo, '+'))).toBe('1');
+  });
+  it.fails("test_issue_5172:593", () => {
+    const n = new Sym('n');
+    const p = new Sym('p', { positive: true });
+    const r = new Sym('r', { positive: true });
+    expect(sympyStr(simplify(limit(new Mul([new Pow(new Add([new Pow(n, new Add([rational(1), p])), new Mul([rational(-1), n])]), rational(-1)), new Add([new Pow(new Mul([rational(2), n, new Pow(new Add([n, new Mul([r, new Add([rational(1), n, new Mul([rational(-1), r])])])]), rational(-1)), new Add([rational(1), n, new Mul([rational(-1), r])])]), new Add([rational(1), p])), new Mul([rational(-1), n]), new Mul([new Pow(new Mul([n, new Pow(new Add([n, new Mul([r, new Add([rational(1), n, new Mul([rational(-1), r])])])]), rational(-1)), new Add([rational(2), n, new Mul([rational(-1), r])])]), new Add([rational(1), p])), new Add([rational(-1), r])])])]), n, oo, '+')))).toBe('(r + 1)**(-p - 1)*(2**(p + 1) + r - 1)');
   });
   it("test_issue_7088:599", () => {
     const [x, a] = symbols('x a');

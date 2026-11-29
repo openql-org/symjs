@@ -27,6 +27,9 @@ const EXPR_LIKE = new Set(['add', 'mul', 'pow', 'sub', 'div', 'neg', 'sqrt', 'ex
 
 const isObjectLike = (v: unknown): v is object => (typeof v === 'object' && v !== null) || typeof v === 'function';
 
+/** The names the package entry exports: another entry's export of the same name is imported under an alias. */
+export const indexNames = new Set<string>();
+
 /** A program under construction: the imports it needs and its statements. */
 export class Program {
   readonly imports = new Map<string, Set<string>>();
@@ -264,7 +267,7 @@ export class Program {
 
   /** The statements of the test: symbol declarations first, then the program with the symbols named. */
   finish(statements: string[]): string[] {
-    const taken = new Set<string>([...this.imports.values()].flatMap((set) => [...set]));
+    const taken = new Set<string>([...this.imports.values()].flatMap((set) => [...set].map((n) => n.split(' as ').pop() ?? n)));
     const plain: string[] = [];
     const named = new Map<string, string>();
     const decls: string[] = [];
@@ -309,8 +312,13 @@ export class Program {
   private ref(module: string, name: string): string {
     let set = this.imports.get(module);
     if (set === undefined) this.imports.set(module, (set = new Set()));
-    set.add(name);
-    return name;
+    if (module === 'index' || !indexNames.has(name)) {
+      set.add(name);
+      return name;
+    }
+    const alias = `${module}${name.charAt(0).toUpperCase()}${name.slice(1)}`;
+    set.add(`${name} as ${alias}`);
+    return alias;
   }
 
   private callback(info: CallbackInfo): string {

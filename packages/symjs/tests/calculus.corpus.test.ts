@@ -392,6 +392,14 @@ describe("sympy/series/tests/test_nseries.py", () => {
     const x = new Sym('x');
     expect(sympyStr(nseries(x, x, rational(0), 2, { dir: '+', cdir: 0 }))).toBe('x');
   });
+  it("test_series1_failing:137", () => {
+    const x = new Sym('x');
+    expect(sympyStr(nseries(x, x, rational(0), 0, { dir: '+', cdir: 0 }))).toBe('O(1)');
+  });
+  it("test_series1_failing:138", () => {
+    const x = new Sym('x');
+    expect(sympyStr(nseries(x, x, rational(0), 1, { dir: '+', cdir: 0 }))).toBe('O(x)');
+  });
   it("test_seriesbug1:142", () => {
     const x = new Sym('x');
     expect(sympyStr(nseries(new Pow(x, rational(-1)), x, rational(0), 3, { dir: '+', cdir: 0 }))).toBe('1/x');

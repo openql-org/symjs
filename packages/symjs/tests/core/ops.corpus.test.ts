@@ -563,6 +563,10 @@ describe("sympy/core/tests/test_power.py", () => {
   it("test_large_rational:41", () => {
     expect(sympyStr(rational(12851148325148319202290986523113367702042946191583598614675456n, 7).pow(rational(1, 3)))).toBe('234232585392159195136*7**(2/3)/7');
   });
+  // a primitive result that no library call returned
+  //   assert feq(S.One / Float(-0.5), -Integer(2))
+  //   => True
+  it.todo("test_negative_real:48");
   it("test_expand:52", () => {
     const x = new Sym('x');
     expect(sympyStr(expand(new Pow(rational(2), new Add([rational(-1), new Mul([rational(-1), x])])), {}))).toBe('1/(2*2**x)');
@@ -951,6 +955,38 @@ describe("sympy/core/tests/test_power.py", () => {
     const y = new Sym('y');
     expect(equivalent(sympyStr(rewrite(new Pow(y, new Add([rational(5), new Mul([rational(6), I])])), 'exp', { pattern: [], deep: true, hints: {} })), 'E**((5 + 6*I)*log(y))', [y], { fn: '.rewrite', input: 'y**(5 + 6*I)' })).toBe(true);
   });
+  it("test_power_rewrite_exp:255", () => {
+    const x = new Sym('x');
+    expect(equivalent(sympyStr(rewrite(new Pow(fn('sin', [x], { evaluate: false }), rational(-1)), 'exp', { pattern: [], deep: true, hints: {} })), '2*I/(E**(I*x) - 1/E**(I*x))', [x], { fn: '.rewrite', input: '1/sin(x)' })).toBe(true);
+  });
+  it("test_power_rewrite_exp:255 (2)", () => {
+    const x = new Sym('x');
+    expect(equivalent(sympyStr(rewrite(new Pow(fn('cos', [x], { evaluate: false }), rational(-1)), 'exp', { pattern: [], deep: true, hints: {} })), '1/(E**(I*x)/2 + 1/(2*E**(I*x)))', [x], { fn: '.rewrite', input: '1/cos(x)' })).toBe(true);
+  });
+  it("test_power_rewrite_exp:255 (3)", () => {
+    const x = new Sym('x');
+    expect(equivalent(sympyStr(rewrite(new Pow(fn('tan', [x], { evaluate: false }), rational(-1)), 'exp', { pattern: [], deep: true, hints: {} })), '-I*(E**(I*x) + E**(-I*x))/(-E**(I*x) + E**(-I*x))', [x], { fn: '.rewrite', input: '1/tan(x)' })).toBe(true);
+  });
+  it("test_power_rewrite_exp:255 (4)", () => {
+    const x = new Sym('x');
+    expect(equivalent(sympyStr(rewrite(new Pow(fn('sec', [x], { evaluate: false }), rational(-1)), 'exp', { pattern: [], deep: true, hints: {} })), 'E**(I*x)/2 + 1/(2*E**(I*x))', [x], { fn: '.rewrite', input: '1/sec(x)' })).toBe(true);
+  });
+  it("test_power_rewrite_exp:255 (5)", () => {
+    const x = new Sym('x');
+    expect(equivalent(sympyStr(rewrite(new Pow(fn('csc', [x], { evaluate: false }), rational(-1)), 'exp', { pattern: [], deep: true, hints: {} })), '-I*(E**(I*x) - 1/E**(I*x))/2', [x], { fn: '.rewrite', input: '1/csc(x)' })).toBe(true);
+  });
+  it("test_power_rewrite_exp:255 (6)", () => {
+    const x = new Sym('x');
+    expect(equivalent(sympyStr(rewrite(new Pow(fn('sinh', [x], { evaluate: false }), rational(-1)), 'exp', { pattern: [], deep: true, hints: {} })), '1/(E**x/2 - 1/(2*E**x))', [x], { fn: '.rewrite', input: '1/sinh(x)' })).toBe(true);
+  });
+  it("test_power_rewrite_exp:255 (7)", () => {
+    const x = new Sym('x');
+    expect(equivalent(sympyStr(rewrite(new Pow(fn('cosh', [x], { evaluate: false }), rational(-1)), 'exp', { pattern: [], deep: true, hints: {} })), '1/(E**x/2 + 1/(2*E**x))', [x], { fn: '.rewrite', input: '1/cosh(x)' })).toBe(true);
+  });
+  it("test_power_rewrite_exp:255 (8)", () => {
+    const x = new Sym('x');
+    expect(equivalent(sympyStr(rewrite(new Pow(fn('tanh', [x], { evaluate: false }), rational(-1)), 'exp', { pattern: [], deep: true, hints: {} })), '(E**x + E**(-x))/(E**x - 1/E**x)', [x], { fn: '.rewrite', input: '1/tanh(x)' })).toBe(true);
+  });
   it("test_power_rewrite_exp:223 (2)", () => {
     expect(sympyStr(rewrite(new Pow(I, I), 'exp', { pattern: [], deep: true, hints: {} }))).toBe('exp(-pi/2)');
   });
@@ -990,6 +1026,38 @@ describe("sympy/core/tests/test_power.py", () => {
   it("test_power_rewrite_exp:253 (2)", () => {
     const y = new Sym('y');
     expect(sympyStr(rewrite(new Pow(y, new Add([rational(5), new Mul([rational(6), I])])), 'exp', { pattern: [], deep: true, hints: {} }))).toBe('exp((5 + 6*I)*log(y))');
+  });
+  it("test_power_rewrite_exp:255 (9)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(rewrite(new Pow(fn('sin', [x], { evaluate: false }), rational(-1)), 'exp', { pattern: [], deep: true, hints: {} }))).toBe('2*I/(exp(I*x) - exp(-I*x))');
+  });
+  it("test_power_rewrite_exp:255 (10)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(rewrite(new Pow(fn('cos', [x], { evaluate: false }), rational(-1)), 'exp', { pattern: [], deep: true, hints: {} }))).toBe('1/(exp(I*x)/2 + exp(-I*x)/2)');
+  });
+  it("test_power_rewrite_exp:255 (11)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(rewrite(new Pow(fn('tan', [x], { evaluate: false }), rational(-1)), 'exp', { pattern: [], deep: true, hints: {} }))).toBe('-I*(exp(I*x) + exp(-I*x))/(-exp(I*x) + exp(-I*x))');
+  });
+  it("test_power_rewrite_exp:255 (12)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(rewrite(new Pow(fn('sec', [x], { evaluate: false }), rational(-1)), 'exp', { pattern: [], deep: true, hints: {} }))).toBe('exp(I*x)/2 + exp(-I*x)/2');
+  });
+  it("test_power_rewrite_exp:255 (13)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(rewrite(new Pow(fn('csc', [x], { evaluate: false }), rational(-1)), 'exp', { pattern: [], deep: true, hints: {} }))).toBe('-I*(exp(I*x) - exp(-I*x))/2');
+  });
+  it("test_power_rewrite_exp:255 (14)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(rewrite(new Pow(fn('sinh', [x], { evaluate: false }), rational(-1)), 'exp', { pattern: [], deep: true, hints: {} }))).toBe('1/(exp(x)/2 - exp(-x)/2)');
+  });
+  it("test_power_rewrite_exp:255 (15)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(rewrite(new Pow(fn('cosh', [x], { evaluate: false }), rational(-1)), 'exp', { pattern: [], deep: true, hints: {} }))).toBe('1/(exp(x)/2 + exp(-x)/2)');
+  });
+  it("test_power_rewrite_exp:255 (16)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(rewrite(new Pow(fn('tanh', [x], { evaluate: false }), rational(-1)), 'exp', { pattern: [], deep: true, hints: {} }))).toBe('(exp(x) + exp(-x))/(exp(x) - exp(-x))');
   });
   it("test_zero:260", () => {
     const x = new Sym('x');
@@ -1093,6 +1161,10 @@ describe("sympy/core/tests/test_power.py", () => {
     expect(sympyStr(nseries(new Pow(new Add([rational(-3), x, new Mul([rational(-1), I, new Pow(x, rational(2))])]), rational(1, 3)), x, rational(0), 4, { dir: '+', cdir: -1 }))).toBe('-(-1)**(2/3)*3**(1/3) + (-1)**(2/3)*3**(1/3)*x/9 - (-1)**(2/3)*3**(1/3)*x**2*(-1/81 + I/9) - (-1)**(2/3)*3**(1/3)*x**3*(-5/2187 + 2*I/81) + O(x**4)');
   });
   it("test_issue_6100_12942_4473:314", () => {
+    const x = new Sym('x');
+    expect(x.pow(new Float(1)).equals(x)).toBe(false);
+  });
+  it("test_issue_6100_12942_4473:315", () => {
     const x = new Sym('x');
     expect(x.pow(new Float(1)).equals(x)).toBe(false);
   });
@@ -1607,6 +1679,45 @@ describe("sympy/core/tests/test_power.py", () => {
   it("test_rational_powers_larger_than_one:617", () => {
     expect(sympyStr(rational(3, 7).pow(rational(7, 3)))).toBe('9*3**(1/3)*7**(2/3)/343');
   });
+  it("test_powers_of_I:646", () => {
+    expect(sympyStr(new Pow(I, rational(1, 2)).pow(0))).toBe('1');
+  });
+  it("test_powers_of_I:646 (2)", () => {
+    expect(sympyStr(new Pow(I, rational(1, 2)).pow(1))).toBe('sqrt(I)');
+  });
+  it("test_powers_of_I:646 (3)", () => {
+    expect(sympyStr(new Pow(I, rational(1, 2)).pow(2))).toBe('I');
+  });
+  it("test_powers_of_I:646 (4)", () => {
+    expect(sympyStr(new Pow(I, rational(1, 2)).pow(3))).toBe('I**(3/2)');
+  });
+  it("test_powers_of_I:646 (5)", () => {
+    expect(sympyStr(new Pow(I, rational(1, 2)).pow(4))).toBe('-1');
+  });
+  it("test_powers_of_I:646 (6)", () => {
+    expect(equivalent(sympyStr(new Pow(I, rational(1, 2)).pow(5)), '-sqrt(I)', [], { fn: '.__pow__', input: 'sqrt(I)' })).toBe(true);
+  });
+  it("test_powers_of_I:646 (7)", () => {
+    expect(sympyStr(new Pow(I, rational(1, 2)).pow(6))).toBe('-I');
+  });
+  it("test_powers_of_I:646 (8)", () => {
+    expect(equivalent(sympyStr(new Pow(I, rational(1, 2)).pow(7)), '-I**(3/2)', [], { fn: '.__pow__', input: 'sqrt(I)' })).toBe(true);
+  });
+  it("test_powers_of_I:646 (9)", () => {
+    expect(sympyStr(new Pow(I, rational(1, 2)).pow(8))).toBe('1');
+  });
+  it("test_powers_of_I:646 (10)", () => {
+    expect(equivalent(sympyStr(new Pow(I, rational(1, 2)).pow(9)), 'sqrt(I)', [], { fn: '.__pow__', input: 'sqrt(I)' })).toBe(true);
+  });
+  it("test_powers_of_I:646 (11)", () => {
+    expect(sympyStr(new Pow(I, rational(1, 2)).pow(10))).toBe('I');
+  });
+  it("test_powers_of_I:646 (12)", () => {
+    expect(equivalent(sympyStr(new Pow(I, rational(1, 2)).pow(11)), 'I**(3/2)', [], { fn: '.__pow__', input: 'sqrt(I)' })).toBe(true);
+  });
+  it("test_powers_of_I:646 (13)", () => {
+    expect(sympyStr(new Pow(I, rational(1, 2)).pow(12))).toBe('-1');
+  });
   it("test_powers_of_I:649", () => {
     expect(equivalent(sympyStr(new Pow(I, rational(1, 2)).pow(rational(9, 2))), '-I**(1/4)', [], { fn: '.__pow__', input: 'sqrt(I)' })).toBe(true);
   });
@@ -1843,6 +1954,10 @@ describe("sympy/core/tests/test_sympify.py", () => {
   //   assert sympify(['1', '2', ['3', '4']]) == [S(1), S(2), [S(3), S(4)]]
   //   => [1, 2, [3, 4]]
   it.todo("test_sympify_iterables:187");
+  // a function that did not come from the library
+  //   assert sympify(('.3', '.2'), rational=True) == Tuple(*ans)
+  //   => (3/10, 1/5)
+  it.todo("test_issue_16772:197");
   it("test_sympify4:213", () => {
     const x = new Sym('x');
     expect(sympyStr(x.pow(3))).toBe('x**3');
@@ -2247,6 +2362,10 @@ describe("sympy/core/tests/test_sympify.py", () => {
   it("test_sympify_set:606", () => {
     expect(sympyStr(finiteSet())).toBe('EmptySet');
   });
+  // a function that did not come from the library
+  //   assert sympify({'.3', '.2'}, rational=True) == FiniteSet(*ans)
+  //   => {1/5, 3/10}
+  it.todo("test_sympify_rational_numbers_set:670");
   // a value without provenance ([object Object] HookBase)
   //   assert sympify(a()) == Integer(1)
   //   => 1

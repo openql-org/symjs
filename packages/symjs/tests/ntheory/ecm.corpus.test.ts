@@ -48,16 +48,16 @@ describe("sympy/ntheory/tests/test_ecm.py", () => {
     expect(sympyMatches(ecm(rational(398883434337287)), '{99476569, 4009823}')).toBe(true);
   });
   it("test_ecm:11", () => {
-    expect(sympyMatches(ecm(rational(64211816600515193n)), '{359641, 281719, 633767}')).toBe(true);
+    expect(sympyMatches(ecm(rational(64211816600515193n)), '{633767, 359641, 281719}')).toBe(true);
   });
   it("test_ecm:12", () => {
     expect(sympyMatches(ecm(rational(4269021180054189416198169786894227n)), '{241603, 333331, 477973, 618619, 184039, 974123}')).toBe(true);
   });
   it("test_ecm:13", () => {
-    expect(sympyMatches(ecm(rational(4516511326451341281684513n)), '{3, 95542348571, 39869, 131743543}')).toBe(true);
+    expect(sympyMatches(ecm(rational(4516511326451341281684513n)), '{95542348571, 3, 39869, 131743543}')).toBe(true);
   });
   it("test_ecm:14", () => {
-    expect(sympyMatches(ecm(rational(4132846513818654136451n)), '{2802377, 195692803, 47, 160343}')).toBe(true);
+    expect(sympyMatches(ecm(rational(4132846513818654136451n)), '{2802377, 195692803, 160343, 47}')).toBe(true);
   });
   it("test_ecm:15", () => {
     expect(sympyMatches(ecm(rational(168541512131094651323n)), '{113, 1714635721, 11011069, 79}')).toBe(true);

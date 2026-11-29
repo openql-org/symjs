@@ -979,6 +979,18 @@ describe("sympy/geometry/tests/test_point.py", () => {
   it("test_arguments:426", () => {
     expect(equivalent(sympyStr(Point(Float.fromPrec({ man: 3602879701896397n, exp: -55n }, 53), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), rational(0), rational(0), { evaluate: false }).args, 't'), '(0.1, 0.2, 0, 0)', [], { fn: '.args', input: 'Point(0.1, 0.2, 0, 0)' })).toBe(true);
   });
+  it("test_arguments:427", () => {
+    expect(sympyStr(isFloat(Float.fromPrec({ man: 3602879701896397n, exp: -55n }, 53)))).toBe('True');
+  });
+  it("test_arguments:427 (2)", () => {
+    expect(sympyStr(isFloat(Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53)))).toBe('True');
+  });
+  it("test_arguments:429", () => {
+    expect(sympyStr(isFloat(Float.fromPrec({ man: 3602879701896397n, exp: -55n }, 53)))).toBe('True');
+  });
+  it("test_arguments:429 (2)", () => {
+    expect(sympyStr(isFloat(Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53)))).toBe('True');
+  });
   // the printed result differs (false)
   //   assert Point(dim=3, on_morph='error')
   //   => True

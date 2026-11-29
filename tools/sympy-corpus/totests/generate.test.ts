@@ -25,7 +25,7 @@ import { fileURLToPath } from 'node:url';
 import { expect, it, vi } from 'vitest';
 import { readCases } from '../corpus';
 import type { Tree } from '../harness';
-import type { ResultOf } from './program';
+import { indexNames, type ResultOf } from './program';
 import type { Node as TraceNode } from './trace';
 
 vi.mock('../../../packages/symjs/src', async (orig) => (await import('./trace')).traceModule(await orig(), 'index'));
@@ -124,6 +124,7 @@ const RAISES: Readonly<Record<string, string>> = {
 const caseId = (c: CorpusCase): string => `${c.module}:${c.test ?? ''}:${c.line ?? ''} #${createHash('sha256').update(JSON.stringify(c)).digest('hex').slice(0, 20)}`;
 
 it('converts the corpora', async () => {
+  for (const name of Object.keys(await import('../../../packages/symjs/src'))) indexNames.add(name);
   const H = await import('../harness');
   const T = await import('../unittest-harness');
   const tr = await import('./trace');

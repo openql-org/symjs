@@ -465,6 +465,22 @@ describe("sympy/polys/tests/test_fields.py", () => {
     const v2 = v1['new'](v1.ring.fromExpr(x), v1.ring.fromExpr(rational(1)));
     expect(sympyStr(v2.field.fieldNew(rational(3, 7)).add(v2.field.fieldNew(v2)))).toBe('(7*x + 3)/7');
   });
+  // printed with dict
+  //   assert dict(f.numer) == {(1, 0, 0, 0): 1, (0, 0, 0, 0): u*v}
+  //   => {(1, 0, 0, 0): 1, (0, 0, 0, 0): u*v}
+  it.todo("test_FracElement___add__:200");
+  // printed with dict
+  //   assert dict(f.denom) == {(0, 1, 0, 0): 1, (0, 0, 0, 0): u*v}
+  //   => {(0, 1, 0, 0): 1, (0, 0, 0, 0): u*v}
+  it.todo("test_FracElement___add__:201");
+  // printed with dict
+  //   assert dict(f.numer) == {(1, 0, 0, 0): 1, (0, 0, 0, 0): u*v}
+  //   => {(1, 0, 0, 0): 1, (0, 0, 0, 0): u*v}
+  it.todo("test_FracElement___add__:207");
+  // printed with dict
+  //   assert dict(f.denom) == {(0, 1, 0, 0): 1, (0, 0, 0, 0): u*v}
+  //   => {(0, 1, 0, 0): 1, (0, 0, 0, 0): u*v}
+  it.todo("test_FracElement___add__:208");
   it("test_FracElement___sub__:214", () => {
     const [x, y] = symbols('x y');
     const v1 = new FracField([x, y], QQ, 'lex');
@@ -505,6 +521,22 @@ describe("sympy/polys/tests/test_fields.py", () => {
     const v1 = new FracField([x, y], ZZ, 'lex');
     expect(sympyStr(v1['new'](v1.ring.fromExpr(new Add([rational(3), new Mul([rational(-7), x])])), v1.ring.fromExpr(rational(7))).neg())).toBe('(7*x - 3)/7');
   });
+  // printed with dict
+  //   assert dict(f.numer) == {(1, 0, 0, 0):-1, (0, 0, 0, 0): u*v}
+  //   => {(1, 0, 0, 0): -1, (0, 0, 0, 0): u*v}
+  it.todo("test_FracElement___sub__:226");
+  // printed with dict
+  //   assert dict(f.denom) == {(0, 1, 0, 0): 1, (0, 0, 0, 0):-u*v}
+  //   => {(0, 1, 0, 0): 1, (0, 0, 0, 0): -u*v}
+  it.todo("test_FracElement___sub__:227");
+  // printed with dict
+  //   assert dict(f.numer) == {(1, 0, 0, 0):-1, (0, 0, 0, 0): u*v}
+  //   => {(1, 0, 0, 0): -1, (0, 0, 0, 0): u*v}
+  it.todo("test_FracElement___sub__:233");
+  // printed with dict
+  //   assert dict(f.denom) == {(0, 1, 0, 0): 1, (0, 0, 0, 0):-u*v}
+  //   => {(0, 1, 0, 0): 1, (0, 0, 0, 0): -u*v}
+  it.todo("test_FracElement___sub__:234");
   it("test_FracElement___mul__:240", () => {
     const [x, y] = symbols('x y');
     const v1 = new FracField([x, y], QQ, 'lex');
@@ -554,6 +586,22 @@ describe("sympy/polys/tests/test_fields.py", () => {
     const v2 = v1['new'](v1.ring.fromExpr(x), v1.ring.fromExpr(rational(1)));
     expect(sympyStr(v2.field.fieldNew(rational(3, 7)).mul(v2.field.fieldNew(v2)))).toBe('3*x/7');
   });
+  // printed with dict
+  //   assert dict(f.numer) == {(1, 1, 0, 0): u + 1, (0, 0, 0, 0): 1}
+  //   => {(1, 1, 0, 0): u + 1, (0, 0, 0, 0): 1}
+  it.todo("test_FracElement___mul__:252");
+  // printed with dict
+  //   assert dict(f.denom) == {(0, 0, 1, 0): v - 1, (0, 0, 0, 1): -u*v, (0, 0, 0, 0): -1}
+  //   => {(0, 0, 1, 0): v - 1, (0, 0, 0, 1): -u*v, (0, 0, 0, 0): -1}
+  it.todo("test_FracElement___mul__:253");
+  // printed with dict
+  //   assert dict(f.numer) == {(1, 1, 0, 0): u + 1, (0, 0, 0, 0): 1}
+  //   => {(1, 1, 0, 0): u + 1, (0, 0, 0, 0): 1}
+  it.todo("test_FracElement___mul__:259");
+  // printed with dict
+  //   assert dict(f.denom) == {(0, 0, 1, 0): v - 1, (0, 0, 0, 1): -u*v, (0, 0, 0, 0): -1}
+  //   => {(0, 0, 1, 0): v - 1, (0, 0, 0, 1): -u*v, (0, 0, 0, 0): -1}
+  it.todo("test_FracElement___mul__:260");
   it("test_FracElement___truediv__:266", () => {
     const [x, y] = symbols('x y');
     const v1 = new FracField([x, y], QQ, 'lex');
@@ -615,6 +663,38 @@ describe("sympy/polys/tests/test_fields.py", () => {
     const v4 = new FracField([x, y], ZZ, 'lex');
     expect(() => v3.div(v3.field.fieldNew(v4['new'](v4.ring.fromExpr(rational(0)), v4.ring.fromExpr(rational(1)))))).toThrow(RangeError);
   });
+  // printed with dict
+  //   assert dict(f.numer) == {(0, 0, 0, 0): u*v}
+  //   => {(0, 0, 0, 0): u*v}
+  it.todo("test_FracElement___truediv__:282");
+  // printed with dict
+  //   assert dict(f.denom) == {(1, 1, 0, 0): 1}
+  //   => {(1, 1, 0, 0): 1}
+  it.todo("test_FracElement___truediv__:283");
+  // printed with dict
+  //   assert dict(g.numer) == {(1, 1, 0, 0): 1}
+  //   => {(1, 1, 0, 0): 1}
+  it.todo("test_FracElement___truediv__:286");
+  // printed with dict
+  //   assert dict(g.denom) == {(0, 0, 0, 0): u*v}
+  //   => {(0, 0, 0, 0): u*v}
+  it.todo("test_FracElement___truediv__:287");
+  // printed with dict
+  //   assert dict(f.numer) == {(0, 0, 0, 0): u*v}
+  //   => {(0, 0, 0, 0): u*v}
+  it.todo("test_FracElement___truediv__:293");
+  // printed with dict
+  //   assert dict(f.denom) == {(1, 1, 0, 0): 1}
+  //   => {(1, 1, 0, 0): 1}
+  it.todo("test_FracElement___truediv__:294");
+  // printed with dict
+  //   assert dict(g.numer) == {(1, 1, 0, 0): 1}
+  //   => {(1, 1, 0, 0): 1}
+  it.todo("test_FracElement___truediv__:297");
+  // printed with dict
+  //   assert dict(g.denom) == {(0, 0, 0, 0): u*v}
+  //   => {(0, 0, 0, 0): u*v}
+  it.todo("test_FracElement___truediv__:298");
   it("test_FracElement___pow__:305", () => {
     const [x, y] = symbols('x y');
     const v1 = new FracField([x, y], QQ, 'lex');

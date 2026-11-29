@@ -44,8 +44,8 @@ const percent = (n: number, t: Tally): string => (total(t) === 0 ? '-' : `${((10
 
 interface SiteRecord { module: string; line?: number; reason?: string; detail?: unknown }
 
-interface OutOfScopeGroup { reason: string; group: string; why?: string; sites?: Record<string, string> }
-interface OutOfScopeRule { group: string; reason: string; detail: string; why: string }
+interface OutOfScopeGroup { reason: string; group: string; why?: string; status?: string; sites?: Record<string, string> }
+interface OutOfScopeRule { group: string; reason: string; detail: string; why: string; status?: string }
 
 /**
  * The omitted unit-test sites that symjs does not verify (unittest-omission-decisions.json): an assertion about SymPy's
@@ -64,7 +64,7 @@ function outOfScope(): (reason: string, site: string, detail: string) => OutOfSc
       }
     }
   }
-  const matchers = rules.map((r) => ({ reason: new RegExp(r.reason), detail: new RegExp(r.detail), group: { reason: r.reason.replace(/^\^|\$$/g, ''), group: r.group, why: r.why } }));
+  const matchers = rules.map((r) => ({ reason: new RegExp(r.reason), detail: new RegExp(r.detail), group: { reason: r.reason.replace(/^\^|\$$/g, ''), group: r.group, why: r.why, ...(r.status === undefined ? {} : { status: r.status }) } }));
   // a reason of a test-defined Python class names the class: its line decisions are those of all such classes
   return (reason, site, detail) =>
     bySite.get(`${reason.startsWith('Python test class ') ? 'Python test class' : reason}\t${site}`)
@@ -81,6 +81,8 @@ function unitSites(): string[] {
   // omitted: lines without any case (to extract, or out of scope); partly omitted: lines with cases and omitted records of other inputs
   const omitted = new Map<string, Set<string>>();
   const excluded = new Map<string, Set<string>>();
+  // lines that wait for a public symjs API that SymPy has
+  const gaps = new Map<string, Set<string>>();
   const partly = new Map<string, Set<string>>();
   const groupSites = new Map<string, { group: OutOfScopeGroup; sites: Set<string> }>();
   const add = (into: Map<string, Set<string>>, reason: string, site: string): void => {
@@ -96,6 +98,7 @@ function unitSites(): string[] {
       else {
         const group = decisionOf(reason, site, typeof o.detail === 'string' ? o.detail : '');
         if (group === undefined) add(omitted, reason, site);
+        else if (group.status === 'api gap') add(gaps, reason, site);
         else {
           add(excluded, reason, site);
           const entry = groupSites.get(group.group) ?? { group, sites: new Set<string>() };
@@ -111,25 +114,28 @@ function unitSites(): string[] {
   const excludedSites = union(excluded);
   // a line with a reason still to extract is not out of scope, even when another of its reasons is
   const toExtract = union(omitted);
-  for (const site of toExtract) excludedSites.delete(site);
+  const gapSites = union(gaps);
+  for (const site of toExtract) gapSites.delete(site);
+  for (const site of [...toExtract, ...gapSites]) excludedSites.delete(site);
   const partlySites = union(partly);
-  const unrecorded = sources - extracted.size - toExtract.size - excludedSites.size;
+  const unrecorded = sources - extracted.size - toExtract.size - gapSites.size - excludedSites.size;
   const size = (m: Map<string, Set<string>>, reason: string): number => m.get(reason)?.size ?? 0;
-  const reasons = [...new Set([...omitted.keys(), ...excluded.keys(), ...partly.keys()])]
-    .sort((a, b) => size(omitted, b) - size(omitted, a) || size(excluded, b) - size(excluded, a) || size(partly, b) - size(partly, a) || a.localeCompare(b));
+  const reasons = [...new Set([...omitted.keys(), ...gaps.keys(), ...excluded.keys(), ...partly.keys()])]
+    .sort((a, b) => size(omitted, b) - size(omitted, a) || size(gaps, b) - size(gaps, a) || size(excluded, b) - size(excluded, a) || size(partly, b) - size(partly, a) || a.localeCompare(b));
   const groups = [...groupSites.values()].sort((a, b) => b.sites.size - a.sites.size || a.group.group.localeCompare(b.group.group));
   return [
     '', '## Unit-test extraction by source site', '',
-    `A site is a line of SymPy's test source with assertions (${assertions} assertions on ${sources} lines), counted once however often a loop runs it. To extract: the line has no case yet, only omitted records (a site with several reasons counts under each). Out of scope: the line has no case, and its assertion is about SymPy's internals, Python's runtime or an optional library, which no public symjs call can establish (the groups below). Partly omitted: the line has cases, and other inputs of it are omitted. Unrecorded: no record at all (the replay never reached it).`, '',
+    `A site is a line of SymPy's test source with assertions (${assertions} assertions on ${sources} lines), counted once however often a loop runs it. To extract: the line has no case yet, only omitted records (a site with several reasons counts under each). Waiting for a symjs API: SymPy's public API has the operation or input form the assertion uses and symjs does not yet. Out of scope: the line has no case, and its assertion is about SymPy's internals, Python's runtime or an optional library, which no public symjs call can establish (the groups below). Partly omitted: the line has cases, and other inputs of it are omitted. Unrecorded: no record at all (the replay never reached it).`, '',
     '| Sites | Count |', '| --- | ---: |',
     `| in the test source | ${sources} |`,
     `| with extracted cases | ${extracted.size} |`,
     `| to extract | ${toExtract.size} |`,
+    `| waiting for a symjs API | ${gapSites.size} |`,
     `| out of scope | ${excludedSites.size} |`,
     `| partly omitted | ${partlySites.size} |`,
     `| unrecorded | ${unrecorded} |`,
-    '', '| Omission reason | To extract | Out of scope | Partly omitted |', '| --- | ---: | ---: | ---: |',
-    ...reasons.map((reason) => `| ${reason} | ${size(omitted, reason)} | ${size(excluded, reason)} | ${size(partly, reason)} |`),
+    '', '| Omission reason | To extract | Waiting for a symjs API | Out of scope | Partly omitted |', '| --- | ---: | ---: | ---: | ---: |',
+    ...reasons.map((reason) => `| ${reason} | ${size(omitted, reason)} | ${size(gaps, reason)} | ${size(excluded, reason)} | ${size(partly, reason)} |`),
     '', '| Out-of-scope group | Sites | Why |', '| --- | ---: | --- |',
     ...groups.map(({ group: g, sites }) => `| ${g.group} | ${sites.size} | ${g.why ?? ''} |`),
   ];

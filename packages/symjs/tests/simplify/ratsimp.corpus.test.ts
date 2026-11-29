@@ -21,17 +21,33 @@ describe("doctests of sympy.simplify.ratsimp", () => {
 describe("sympy/simplify/tests/test_ratsimp.py", () => {
   it("test_ratsimp:14", () => {
     const [x, y] = symbols('x y');
+    expect(sympyStr(!new Add([new Pow(x, rational(-1)), new Pow(y, rational(-1))]).equals(new Mul([new Pow(x, rational(-1)), new Pow(y, rational(-1)), new Add([x, y])])))).toBe('True');
+  });
+  it("test_ratsimp:14 (2)", () => {
+    const [x, y] = symbols('x y');
     expect(sympyStr(ratsimp(new Add([new Pow(x, rational(-1)), new Pow(y, rational(-1))])))).toBe('(x + y)/(x*y)');
   });
   it("test_ratsimp:18", () => {
+    const x = new Sym('x');
+    expect(sympyStr(!new Pow(new Add([rational(1), new Pow(x, rational(-1))]), rational(-1)).equals(new Add([rational(1), new Mul([rational(-1), new Pow(new Add([rational(1), x]), rational(-1))])])))).toBe('True');
+  });
+  it("test_ratsimp:18 (2)", () => {
     const x = new Sym('x');
     expect(sympyStr(ratsimp(new Pow(new Add([rational(1), new Pow(x, rational(-1))]), rational(-1))))).toBe('1 - 1/(x + 1)');
   });
   it("test_ratsimp:22", () => {
     const [x, y] = symbols('x y');
+    expect(sympyStr(!new Add([new Mul([x, new Pow(new Add([x, y]), rational(-1))]), new Mul([y, new Pow(new Add([x, y]), rational(-1))])]).equals(rational(1)))).toBe('True');
+  });
+  it("test_ratsimp:22 (2)", () => {
+    const [x, y] = symbols('x y');
     expect(sympyStr(ratsimp(new Add([new Mul([x, new Pow(new Add([x, y]), rational(-1))]), new Mul([y, new Pow(new Add([x, y]), rational(-1))])])))).toBe('1');
   });
   it("test_ratsimp:26", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(!new Add([new Mul([rational(-1), x]), new Mul([rational(-1), y]), new Mul([new Pow(x, rational(2)), new Pow(new Add([x, y]), rational(-1))]), new Mul([rational(-1), new Pow(y, rational(2)), new Pow(new Add([x, y]), rational(-1))])]).equals(new Mul([rational(-2), y])))).toBe('True');
+  });
+  it("test_ratsimp:26 (2)", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(ratsimp(new Add([new Mul([rational(-1), x]), new Mul([rational(-1), y]), new Mul([new Pow(x, rational(2)), new Pow(new Add([x, y]), rational(-1))]), new Mul([rational(-1), new Pow(y, rational(2)), new Pow(new Add([x, y]), rational(-1))])])))).toBe('-2*y');
   });

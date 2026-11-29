@@ -317,6 +317,128 @@ describe("sympy/ntheory/tests/test_primetest.py", () => {
   it("test_is_extra_strong_lucas_prp:75", () => {
     expect(sympyStr(isExtraStrongLucasPrp(rational(169)))).toBe('False');
   });
+  it("test_prps:83", () => {
+    expect(sympyStr(mr(rational(65535), [2]))).toBe('False');
+  });
+  it("test_prps:83 (2)", () => {
+    expect(sympyStr(mr(rational(65281), [2]))).toBe('True');
+  });
+  it("test_prps:83 (3)", () => {
+    expect(sympyStr(mr(rational(99999), [2]))).toBe('False');
+  });
+  it("test_prps:83 (4)", () => {
+    expect(sympyStr(mr(rational(90751), [2]))).toBe('True');
+  });
+  it("test_prps:86", () => {
+    expect(sympyStr(mr(rational(65535), [3]))).toBe('False');
+  });
+  it("test_prps:86 (2)", () => {
+    expect(sympyStr(mr(rational(63139), [3]))).toBe('True');
+  });
+  it("test_prps:86 (3)", () => {
+    expect(sympyStr(mr(rational(99999), [3]))).toBe('False');
+  });
+  it("test_prps:86 (4)", () => {
+    expect(sympyStr(mr(rational(97567), [3]))).toBe('True');
+  });
+  it("test_prps:90", () => {
+    expect(sympyStr(mr(rational(65535), [325]))).toBe('False');
+  });
+  it("test_prps:90 (2)", () => {
+    expect(sympyStr(mr(rational(65441), [325]))).toBe('True');
+  });
+  it("test_prps:90 (3)", () => {
+    expect(sympyStr(mr(rational(99999), [325]))).toBe('False');
+  });
+  it("test_prps:90 (4)", () => {
+    expect(sympyStr(mr(rational(85879), [325]))).toBe('True');
+  });
+  it("test_prps:97", () => {
+    expect(sympyStr(mr(rational(65535), [9345883071009581737n]))).toBe('False');
+  });
+  it("test_prps:97 (2)", () => {
+    expect(sympyStr(mr(rational(99999), [9345883071009581737n]))).toBe('False');
+  });
+  // at 1: no adapter for is_lucas_prp
+  //   assert [n for n in oddcomposites if is_lucas_prp(n)] == [
+  //           323, 377, 1159, 1829, 3827, 5459, 5777, 9071, 9179, 10877,
+  //           11419, 11663, 13919, 14839, 16109, 16211, 18407, 18971,
+  //           19043, 22499, 23407, 24569, 25199, 25877, 26069, 27323,
+  //           32759, 34943, 35207, 39059, 39203, 39689, 40309, 44099,
+  //           46979, 47879, 50183, 51983, 53663, 56279, 58519, 60377,
+  //           63881, 69509, 72389, 73919, 75077, 77219, 79547, 79799,
+  //           82983, 84419, 86063, 90287, 94667, 97019, 97439]
+  //   => False
+  it.todo("test_prps:98");
+  // at 323: no adapter for is_lucas_prp
+  //   assert [n for n in oddcomposites if is_lucas_prp(n)] == [
+  //           323, 377, 1159, 1829, 3827, 5459, 5777, 9071, 9179, 10877,
+  //           11419, 11663, 13919, 14839, 16109, 16211, 18407, 18971,
+  //           19043, 22499, 23407, 24569, 25199, 25877, 26069, 27323,
+  //           32759, 34943, 35207, 39059, 39203, 39689, 40309, 44099,
+  //           46979, 47879, 50183, 51983, 53663, 56279, 58519, 60377,
+  //           63881, 69509, 72389, 73919, 75077, 77219, 79547, 79799,
+  //           82983, 84419, 86063, 90287, 94667, 97019, 97439]
+  //   => True
+  it.todo("test_prps:98 (2)");
+  // at 65541: no adapter for is_lucas_prp
+  //   assert [n for n in oddcomposites if is_lucas_prp(n)] == [
+  //           323, 377, 1159, 1829, 3827, 5459, 5777, 9071, 9179, 10877,
+  //           11419, 11663, 13919, 14839, 16109, 16211, 18407, 18971,
+  //           19043, 22499, 23407, 24569, 25199, 25877, 26069, 27323,
+  //           32759, 34943, 35207, 39059, 39203, 39689, 40309, 44099,
+  //           46979, 47879, 50183, 51983, 53663, 56279, 58519, 60377,
+  //           63881, 69509, 72389, 73919, 75077, 77219, 79547, 79799,
+  //           82983, 84419, 86063, 90287, 94667, 97019, 97439]
+  //   => False
+  it.todo("test_prps:98 (3)");
+  // at 69509: no adapter for is_lucas_prp
+  //   assert [n for n in oddcomposites if is_lucas_prp(n)] == [
+  //           323, 377, 1159, 1829, 3827, 5459, 5777, 9071, 9179, 10877,
+  //           11419, 11663, 13919, 14839, 16109, 16211, 18407, 18971,
+  //           19043, 22499, 23407, 24569, 25199, 25877, 26069, 27323,
+  //           32759, 34943, 35207, 39059, 39203, 39689, 40309, 44099,
+  //           46979, 47879, 50183, 51983, 53663, 56279, 58519, 60377,
+  //           63881, 69509, 72389, 73919, 75077, 77219, 79547, 79799,
+  //           82983, 84419, 86063, 90287, 94667, 97019, 97439]
+  //   => True
+  it.todo("test_prps:98 (4)");
+  // at 1: no adapter for is_strong_lucas_prp
+  //   assert [n for n in oddcomposites if is_strong_lucas_prp(n)] == [
+  //           5459, 5777, 10877, 16109, 18971, 22499, 24569, 25199, 40309,
+  //           58519, 75077, 97439]
+  //   => False
+  it.todo("test_prps:106");
+  // at 5459: no adapter for is_strong_lucas_prp
+  //   assert [n for n in oddcomposites if is_strong_lucas_prp(n)] == [
+  //           5459, 5777, 10877, 16109, 18971, 22499, 24569, 25199, 40309,
+  //           58519, 75077, 97439]
+  //   => True
+  it.todo("test_prps:106 (2)");
+  // at 65541: no adapter for is_strong_lucas_prp
+  //   assert [n for n in oddcomposites if is_strong_lucas_prp(n)] == [
+  //           5459, 5777, 10877, 16109, 18971, 22499, 24569, 25199, 40309,
+  //           58519, 75077, 97439]
+  //   => False
+  it.todo("test_prps:106 (3)");
+  // at 75077: no adapter for is_strong_lucas_prp
+  //   assert [n for n in oddcomposites if is_strong_lucas_prp(n)] == [
+  //           5459, 5777, 10877, 16109, 18971, 22499, 24569, 25199, 40309,
+  //           58519, 75077, 97439]
+  //   => True
+  it.todo("test_prps:106 (4)");
+  it("test_prps:109", () => {
+    expect(sympyStr(isExtraStrongLucasPrp(rational(65535)))).toBe('False');
+  });
+  it("test_prps:109 (2)", () => {
+    expect(sympyStr(isExtraStrongLucasPrp(rational(39059)))).toBe('True');
+  });
+  it("test_prps:109 (3)", () => {
+    expect(sympyStr(isExtraStrongLucasPrp(rational(99999)))).toBe('False');
+  });
+  it("test_prps:109 (4)", () => {
+    expect(sympyStr(isExtraStrongLucasPrp(rational(75077)))).toBe('True');
+  });
   it("test_proth_test:126", () => {
     expect(() => prothTest(rational(0))).toThrow(RangeError);
   });
@@ -1106,6 +1228,81 @@ describe("sympy/ntheory/tests/test_primetest.py", () => {
   it("test_isprime:150 (4)", () => {
     expect(sympyStr(isprime(99991))).toBe('True');
   });
+  it("test_is_square:217", () => {
+    expect(sympyStr(isSquare(rational(0)))).toBe('True');
+  });
+  it("test_is_square:217 (2)", () => {
+    expect(sympyStr(isSquare(rational(1)))).toBe('True');
+  });
+  it("test_is_square:217 (3)", () => {
+    expect(sympyStr(isSquare(rational(2)))).toBe('False');
+  });
+  it("test_is_square:217 (4)", () => {
+    expect(sympyStr(isSquare(rational(3)))).toBe('False');
+  });
+  it("test_is_square:217 (5)", () => {
+    expect(sympyStr(isSquare(rational(4)))).toBe('True');
+  });
+  it("test_is_square:217 (6)", () => {
+    expect(sympyStr(isSquare(rational(5)))).toBe('False');
+  });
+  it("test_is_square:217 (7)", () => {
+    expect(sympyStr(isSquare(rational(6)))).toBe('False');
+  });
+  it("test_is_square:217 (8)", () => {
+    expect(sympyStr(isSquare(rational(7)))).toBe('False');
+  });
+  it("test_is_square:217 (9)", () => {
+    expect(sympyStr(isSquare(rational(8)))).toBe('False');
+  });
+  it("test_is_square:217 (10)", () => {
+    expect(sympyStr(isSquare(rational(9)))).toBe('True');
+  });
+  it("test_is_square:217 (11)", () => {
+    expect(sympyStr(isSquare(rational(10)))).toBe('False');
+  });
+  it("test_is_square:217 (12)", () => {
+    expect(sympyStr(isSquare(rational(11)))).toBe('False');
+  });
+  it("test_is_square:217 (13)", () => {
+    expect(sympyStr(isSquare(rational(12)))).toBe('False');
+  });
+  it("test_is_square:217 (14)", () => {
+    expect(sympyStr(isSquare(rational(13)))).toBe('False');
+  });
+  it("test_is_square:217 (15)", () => {
+    expect(sympyStr(isSquare(rational(14)))).toBe('False');
+  });
+  it("test_is_square:217 (16)", () => {
+    expect(sympyStr(isSquare(rational(15)))).toBe('False');
+  });
+  it("test_is_square:217 (17)", () => {
+    expect(sympyStr(isSquare(rational(16)))).toBe('True');
+  });
+  it("test_is_square:217 (18)", () => {
+    expect(sympyStr(isSquare(rational(17)))).toBe('False');
+  });
+  it("test_is_square:217 (19)", () => {
+    expect(sympyStr(isSquare(rational(18)))).toBe('False');
+  });
+  it("test_is_square:217 (20)", () => {
+    expect(sympyStr(isSquare(rational(19)))).toBe('False');
+  });
+  it("test_is_square:217 (21)", () => {
+    expect(sympyStr(isSquare(rational(20)))).toBe('False');
+  });
+  it("test_is_square:217 (22)", () => {
+    expect(sympyStr(isSquare(rational(21)))).toBe('False');
+  });
+  it("test_is_square:217 (23)", () => {
+    expect(sympyStr(isSquare(rational(22)))).toBe('False');
+  });
+  it("test_is_square:217 (24)", () => {
+    expect(sympyStr(isSquare(rational(23)))).toBe('False');
+  });
+  it("test_is_square:217 (25)", () => {
+    expect(sympyStr(isSquare(rational(24)))).toBe('False');
+  });
   it("test_is_square:220", () => {
     expect(sympyStr(isSquare(rational(216000)))).toBe('False');
   });
@@ -1132,5 +1329,14 @@ describe("sympy/ntheory/tests/test_primetest.py", () => {
   });
   it("test_is_gaussianprime:230", () => {
     expect(sympyStr(isGaussianPrime(new Add([rational(2), new Mul([rational(2), I])])))).toBe('False');
+  });
+  it("test_issue_27145:235", () => {
+    expect(sympyStr(mr(rational(1), [2, 3, 5, 7]))).toBe('False');
+  });
+  it("test_issue_27145:235 (2)", () => {
+    expect(sympyStr(mr(rational(2), [2, 3, 5, 7]))).toBe('True');
+  });
+  it("test_issue_27145:235 (3)", () => {
+    expect(sympyStr(mr(rational(6), [2, 3, 5, 7]))).toBe('False');
   });
 });

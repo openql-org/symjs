@@ -138,6 +138,42 @@ describe("sympy/matrices/expressions/tests/test_diagonal.py", () => {
     const [n, m] = symbols('n m');
     expect(sympyStr(DiagonalMatrix(new MatrixSymbol('x', n, m)).at(m, 4))).not.toBe('0');
   });
+  it("test_DiagonalMatrix:61", () => {
+    expect(sympyStr(DiagonalMatrix(new MatrixSymbol('x', rational(3), rational(4))).at(rational(0)))).toBe('x[0, 0]');
+  });
+  it("test_DiagonalMatrix:61 (2)", () => {
+    expect(sympyStr(DiagonalMatrix(new MatrixSymbol('x', rational(3), rational(4))).at(rational(1)))).toBe('0');
+  });
+  it("test_DiagonalMatrix:61 (3)", () => {
+    expect(sympyStr(DiagonalMatrix(new MatrixSymbol('x', rational(3), rational(4))).at(rational(2)))).toBe('0');
+  });
+  it("test_DiagonalMatrix:61 (4)", () => {
+    expect(sympyStr(DiagonalMatrix(new MatrixSymbol('x', rational(3), rational(4))).at(rational(3)))).toBe('0');
+  });
+  it("test_DiagonalMatrix:61 (5)", () => {
+    expect(sympyStr(DiagonalMatrix(new MatrixSymbol('x', rational(3), rational(4))).at(rational(4)))).toBe('0');
+  });
+  it("test_DiagonalMatrix:61 (6)", () => {
+    expect(sympyStr(DiagonalMatrix(new MatrixSymbol('x', rational(3), rational(4))).at(rational(5)))).toBe('x[1, 1]');
+  });
+  it("test_DiagonalMatrix:61 (7)", () => {
+    expect(sympyStr(DiagonalMatrix(new MatrixSymbol('x', rational(3), rational(4))).at(rational(6)))).toBe('0');
+  });
+  it("test_DiagonalMatrix:61 (8)", () => {
+    expect(sympyStr(DiagonalMatrix(new MatrixSymbol('x', rational(3), rational(4))).at(rational(7)))).toBe('0');
+  });
+  it("test_DiagonalMatrix:61 (9)", () => {
+    expect(sympyStr(DiagonalMatrix(new MatrixSymbol('x', rational(3), rational(4))).at(rational(8)))).toBe('0');
+  });
+  it("test_DiagonalMatrix:61 (10)", () => {
+    expect(sympyStr(DiagonalMatrix(new MatrixSymbol('x', rational(3), rational(4))).at(rational(9)))).toBe('0');
+  });
+  it("test_DiagonalMatrix:61 (11)", () => {
+    expect(sympyStr(DiagonalMatrix(new MatrixSymbol('x', rational(3), rational(4))).at(rational(10)))).toBe('x[2, 2]');
+  });
+  it("test_DiagonalMatrix:61 (12)", () => {
+    expect(sympyStr(DiagonalMatrix(new MatrixSymbol('x', rational(3), rational(4))).at(rational(11)))).toBe('0');
+  });
   it("test_DiagonalMatrix:65", () => {
     expect(sympyMatches(asItems(asInstance(MatMul(asInstance(DiagonalMatrix(new MatrixSymbol('x', rational(3), rational(4))), DiagonalMatrix), asInstance(DiagonalMatrix(new MatrixSymbol('x', rational(4), rational(2))), DiagonalMatrix)), MatMul).shape), '(3, 2)')).toBe(true);
   });
@@ -181,6 +217,22 @@ describe("sympy/matrices/expressions/tests/test_diagonal.py", () => {
   });
   it("test_DiagonalOf:88", () => {
     expect(sympyStr([rational(3), S.One], 't')).toBe('(3, 1)');
+  });
+  it("test_DiagonalOf:90", () => {
+    const [n, m] = symbols('n m');
+    expect(sympyStr(DiagonalOf(new MatrixSymbol('x', n, m)).at(rational(0)))).toBe('x[0, 0]');
+  });
+  it("test_DiagonalOf:90 (2)", () => {
+    const [n, m] = symbols('n m');
+    expect(sympyStr(DiagonalOf(new MatrixSymbol('x', n, m)).at(rational(1)))).toBe('x[1, 1]');
+  });
+  it("test_DiagonalOf:90 (3)", () => {
+    const [n, m] = symbols('n m');
+    expect(sympyStr(DiagonalOf(new MatrixSymbol('x', n, m)).at(rational(2)))).toBe('x[2, 2]');
+  });
+  it("test_DiagonalOf:90 (4)", () => {
+    const [n, m] = symbols('n m');
+    expect(sympyStr(DiagonalOf(new MatrixSymbol('x', n, m)).at(rational(3)))).toBe('x[3, 3]');
   });
   it("test_DiagMatrix:97", () => {
     const n = new Sym('n');

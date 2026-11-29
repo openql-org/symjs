@@ -679,6 +679,12 @@ describe("sympy/tensor/tests/test_indexed.py", () => {
     const j = new Sym('j', { integer: true });
     expect(sympyStr(new Indexed([a, i, j]))).toBe('a[i, j]');
   });
+  it("test_IndexedBase_sugar:185", () => {
+    expect(sympyStr(rational(1).isInteger)).toBe('True');
+  });
+  it("test_IndexedBase_sugar:185 (2)", () => {
+    expect(sympyStr(rational(0).isInteger)).toBe('True');
+  });
   it("test_IndexedBase_subs:193", () => {
     const a = new Sym('a');
     const i = new Sym('i', { integer: true });

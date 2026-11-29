@@ -267,6 +267,18 @@ describe("sympy/discrete/tests/test_convolutions.py", () => {
   it("test_cyclic_convolution:157", () => {
     expect(() => convolution([1, 2, 3], [4, 5, 6], { cycle: -1 })).toThrow(RangeError);
   });
+  it("test_convolution_fft:161", () => {
+    expect(sympyStr([])).toBe('[]');
+  });
+  it("test_convolution_fft:161 (2)", () => {
+    expect(sympyStr([])).toBe('[]');
+  });
+  it("test_convolution_fft:161 (3)", () => {
+    expect(sympyStr([])).toBe('[]');
+  });
+  it("test_convolution_fft:161 (4)", () => {
+    expect(sympyStr([])).toBe('[]');
+  });
   it("test_convolution_fft:162", () => {
     expect(sympyStr(convolutionFft([1, 2, 3], [4, 5, 6]))).toBe('[4, 13, 28, 27, 18]');
   });
@@ -305,6 +317,24 @@ describe("sympy/discrete/tests/test_convolutions.py", () => {
   it("test_convolution_fft:187", () => {
     const [x, y] = symbols('x y');
     expect(() => convolutionFft([x, y], [y, x])).toThrow(RangeError);
+  });
+  it("test_convolution_ntt:198", () => {
+    expect(sympyStr([])).toBe('[]');
+  });
+  it("test_convolution_ntt:198 (2)", () => {
+    expect(sympyStr([])).toBe('[]');
+  });
+  it("test_convolution_ntt:198 (3)", () => {
+    expect(sympyStr([])).toBe('[]');
+  });
+  it("test_convolution_ntt:198 (4)", () => {
+    expect(sympyStr([])).toBe('[]');
+  });
+  it("test_convolution_ntt:198 (5)", () => {
+    expect(sympyStr([])).toBe('[]');
+  });
+  it("test_convolution_ntt:198 (6)", () => {
+    expect(sympyStr([])).toBe('[]');
   });
   it("test_convolution_ntt:199", () => {
     expect(sympyStr(convolutionNtt([2], [3], 1000000007))).toBe('[6]');

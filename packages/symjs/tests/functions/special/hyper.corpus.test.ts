@@ -543,6 +543,51 @@ describe("sympy/functions/special/tests/test_hyper.py", () => {
   it("test_hyper_unpolarify:238", () => {
     expect(sympyStr(rational(1))).toBe('1');
   });
+  // a value that depends on itself
+  //   assert t(HyperRep_atanh(z), hyper([S.Half, 1], [Rational(3, 2)], z), z)
+  //   => True
+  it.todo("test_hyperrep:317");
+  // a callback parameter outside its callback
+  //   assert t(HyperRep_power1(a, z), hyper([-a], [], z), z)
+  //   => True
+  it.todo("test_hyperrep:318");
+  // a callback parameter outside its callback
+  //   assert t(HyperRep_power2(a, z), hyper([a, a - S.Half], [2*a], z), z)
+  //   => True
+  it.todo("test_hyperrep:319");
+  // a callback parameter outside its callback
+  //   assert t(HyperRep_log1(z), -z*hyper([1, 1], [2], z), z)
+  //   => True
+  it.todo("test_hyperrep:320");
+  // a value that depends on itself
+  //   assert t(HyperRep_asin1(z), hyper([S.Half, S.Half], [Rational(3, 2)], z), z)
+  //   => True
+  it.todo("test_hyperrep:321");
+  // a callback parameter outside its callback
+  //   assert t(HyperRep_asin2(z), hyper([1, 1], [Rational(3, 2)], z), z)
+  //   => True
+  it.todo("test_hyperrep:322");
+  // a value that depends on itself
+  //   assert t(HyperRep_sqrts1(a, z), hyper([-a, S.Half - a], [S.Half], z), z)
+  //   => True
+  it.todo("test_hyperrep:323");
+  // a value that depends on itself
+  //   assert t(HyperRep_sqrts2(a, z),
+  //                -2*z/(2*a + 1)*hyper([-a - S.Half, -a], [S.Half], z).diff(z), z)
+  //   => True
+  it.todo("test_hyperrep:324");
+  // a callback parameter outside its callback
+  //   assert t(HyperRep_log2(z), -z/4*hyper([Rational(3, 2), 1, 1], [2, 2], z), z)
+  //   => True
+  it.todo("test_hyperrep:326");
+  // a value that depends on itself
+  //   assert t(HyperRep_cosasin(a, z), hyper([-a, a], [S.Half], z), z)
+  //   => True
+  it.todo("test_hyperrep:327");
+  // a callback parameter outside its callback
+  //   assert t(HyperRep_sinasin(a, z), 2*a*z*hyper([1 - a, 1 + a], [Rational(3, 2)], z), z)
+  //   => True
+  it.todo("test_hyperrep:328");
   it.fails("test_meijerg_eval:360", () => {
     expect(sympyStr(new Add([meijerg([Float.fromPrec({ man: 1n, exp: -1n }, 53)], [], [rational(0), Float.fromPrec({ man: 1n, exp: -1n }, 53), Float.fromPrec({ man: 1n, exp: -1n }, 53)], [], new Mul([rational(1, 4), fn('exp_polar', [new Mul([pi, I])])])), meijerg([Float.fromPrec({ man: 1n, exp: -1n }, 53)], [], [rational(0), Float.fromPrec({ man: 1n, exp: -1n }, 53), Float.fromPrec({ man: 1n, exp: -1n }, 53)], [], new Mul([rational(1, 4), fn('exp_polar', [new Mul([rational(-1), pi, I])])]))]).div(new Mul([rational(2), new Pow(pi, rational(1, 2))])).sub(new Mul([pi, new Pow(E, rational(-1))])).evalf(15, { chop: true }))).toBe('0');
   });

@@ -237,6 +237,30 @@ describe("sympy/geometry/tests/test_curve.py", () => {
     const x = new Sym('x', { real: true });
     expect(sympyStr(Curve([x, new Pow(x, rational(2))], [x, rational(0), rational(1)]).scale(2, 3, [4, 5]))).toBe('Curve((2*x - 4, 3*x**2 - 10), (x, 0, 1))');
   });
+  it("test_transform:87", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(Curve([x, new Pow(x, rational(2))], [x, rational(0), rational(1)]).subs(x, rational(0)))).toBe('Point2D(0, 0)');
+  });
+  it("test_transform:87 (2)", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(Curve([x, new Pow(x, rational(2))], [x, rational(0), rational(1)]).subs(x, rational(1, 2)))).toBe('Point2D(1/2, 1/4)');
+  });
+  it("test_transform:87 (3)", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(Curve([x, new Pow(x, rational(2))], [x, rational(0), rational(1)]).subs(x, rational(1)))).toBe('Point2D(1, 1)');
+  });
+  it("test_transform:88", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(Curve([new Add([rational(-4), new Mul([rational(2), x])]), new Add([rational(-10), new Mul([rational(3), new Pow(x, rational(2))])])], [x, rational(0), rational(1)]).subs(x, rational(0)))).toBe('Point2D(-4, -10)');
+  });
+  it("test_transform:88 (2)", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(Curve([new Add([rational(-4), new Mul([rational(2), x])]), new Add([rational(-10), new Mul([rational(3), new Pow(x, rational(2))])])], [x, rational(0), rational(1)]).subs(x, rational(1, 2)))).toBe('Point2D(-3, -37/4)');
+  });
+  it("test_transform:88 (3)", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(Curve([new Add([rational(-4), new Mul([rational(2), x])]), new Add([rational(-10), new Mul([rational(3), new Pow(x, rational(2))])])], [x, rational(0), rational(1)]).subs(x, rational(1)))).toBe('Point2D(-2, -7)');
+  });
   it("test_transform:89", () => {
     const x = new Sym('x', { real: true });
     const y = new Sym('y', { real: true });

@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { BaseScalarField, CoordSystem, Manifold, Patch } from '../../src/diffgeom';
-import { AccumBounds, Add, And, AppliedUndef, Array, ArrayElement, ArraySymbol, Category, Circle, Complement, Concrete, CovarianceNode, Cycle, Dict, DieDistribution, Dummy, E, ElementwiseApplyFunction, Ellipse, Equivalent, ExpectationNode, ExponentialDistribution, Expr, Float, Fn, FracField, Heaviside, I, Identity, IdentityMorphism, IndependentProductPSpace, Lambda, Limit, MatAdd, MatMul, Matrix, MatrixElement, MatrixSlice, MatrixSymbol, Mul, MutableSparseMatrix, NamedMorphism, Naturals, NormalDistribution, O, OneMatrix, Or, PSpace, Partition, Perm, Point2D, Poly, PolyRing, Polygon, Pow, ProbabilityNode, Product, PythonMPQ, Q, QQ, QQ_I, Quaternion, RandomSymbol, Rational, Reals, Relational, RootSum, RootSumNode, S, SingleContinuousPSpace, SingleFinitePSpace, Str, StrPrinter, Subs, Sum, Sym, SymObject, SymmetricDifference, Transpose, Triangle, Tuple, UnevaluatedExpr, UniversalSet, VarianceNode, Wild, WildFunction, Xor, ZZ, ZZ_I, ZeroMatrix, abs, add, derivative, doitConcrete, exp, factor, finiteSet, float, fn, groebner, integral, interval, nan, not, oo, pi, pprintUseUnicode, precedence, rational, rationalFromString, rootof, round, series, sin, sqrt, sstr, sstrrepr, symbols, sympify, where, xreplace, zoo } from '../../src';
+import { AccumBounds, Add, And, AppliedUndef, Array, ArrayElement, ArraySymbol, Category, Circle, Complement, Concrete, CovarianceNode, Cycle, Dict, DieDistribution, Dummy, E, ElementwiseApplyFunction, Ellipse, Equivalent, ExpectationNode, ExponentialDistribution, Expr, Float, Fn, FracField, Heaviside, I, Identity, IdentityMorphism, IndependentProductPSpace, Lambda, Limit, MatAdd, MatMul, Matrix, MatrixElement, MatrixSlice, MatrixSymbol, Mul, MutableSparseMatrix, NamedMorphism, Naturals, NormalDistribution, O, OneMatrix, Or, PSpace, Partition, Perm, Point2D, Poly, PolyRing, Polygon, Pow, ProbabilityNode, Product, PythonMPQ, Q, QQ, QQ_I, Quaternion, RandomSymbol, Rational, Reals, Relational, RootSum, RootSumNode, S, SingleContinuousPSpace, SingleFinitePSpace, Str, StrPrinter, Subs, Sum, Sym, SymFunction, SymObject, SymmetricDifference, Transpose, Triangle, Tuple, UnevaluatedExpr, UniversalSet, VarianceNode, Wild, WildFunction, Xor, ZZ, ZZ_I, ZeroMatrix, abs, add, derivative, doitConcrete, exp, factor, finiteSet, float, fn, groebner, integral, interval, nan, not, oo, pi, pprintUseUnicode, precedence, rational, rationalFromString, rootof, round, series, sin, sqrt, sstr, sstrrepr, symbols, sympify, where, xreplace, zoo } from '../../src';
 import { asInstance, pyStr, sympyStr, text } from '../sympy-str';
 
 describe("doctests of sympy.printing.str", () => {
@@ -614,6 +614,15 @@ describe("sympy/printing/tests/test_str.py", () => {
   //   assert str(f) == "f"
   //   => f
   it.todo("test_Function:161");
+  it("test_Function:162", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(pyStr((SymFunction('f', {}))(x))).toBe('f(x)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_Function:163", () => {
     const unicode = pprintUseUnicode(false);
     try {

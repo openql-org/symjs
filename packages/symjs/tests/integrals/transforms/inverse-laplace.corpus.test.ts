@@ -878,6 +878,307 @@ describe("sympy/integrals/tests/test_laplace.py", () => {
   //   assert LT(Mt, t, s, legacy_matrix=False, noconds=True) == Ms
   //   => Matrix([[1/(s - 1), (s + 1)**(-2)], [(s + 1)**(-2), 1/(s - 1)]])
   it.todo("test_laplace_transform:488");
+  it("test_inverse_laplace_transform:513", () => {
+    const s = new Sym('s');
+    const a = new Sym('a', { positive: true });
+    const t = new Sym('t', { real: true });
+    expect(sympyStr(laplaceCorrespondence(inverseLaplaceTransform(new Mul([new AppliedUndef('F', [s]), new Pow(E, new Mul([rational(-1), s, a]))]), s, t), new Map([[SymFunction('f', {}), SymFunction('F', {})]])))).toBe('f(-a + t)');
+  });
+  it("test_inverse_laplace_transform:514", () => {
+    const s = new Sym('s');
+    const k = new Sym('k', { real: true });
+    const a = new Sym('a', { positive: true });
+    const t = new Sym('t', { real: true });
+    expect(sympyStr(laplaceCorrespondence(inverseLaplaceTransform(new Mul([k, new AppliedUndef('F', [new Add([s, new Mul([rational(-1), a])])])]), s, t), new Map([[SymFunction('f', {}), SymFunction('F', {})]])))).toBe('k*f(t)*exp(-a*t)');
+  });
+  it("test_inverse_laplace_transform:515", () => {
+    const s = new Sym('s');
+    const t = new Sym('t', { real: true });
+    expect(sympyStr(laplaceCorrespondence(inverseLaplaceTransform(derivative(new AppliedUndef('F', [s]), [[s, 3]]), s, t), new Map([[SymFunction('f', {}), SymFunction('F', {})]])))).toBe('-t**3*f(t)');
+  });
+  it("test_inverse_laplace_transform:516", () => {
+    const s = new Sym('s');
+    const t = new Sym('t', { real: true });
+    expect(sympyStr(laplaceCorrespondence(inverseLaplaceTransform(derivative(new AppliedUndef('F', [s]), [[s, 4]]), s, t), new Map([[SymFunction('f', {}), SymFunction('F', {})]])))).toBe('t**4*f(t)');
+  });
+  it("test_inverse_laplace_transform:521", () => {
+    const s = new Sym('s');
+    const t = new Sym('t', { real: true });
+    expect(sympyStr(inverseLaplaceTransform(rational(2), s, t))).toBe('2*DiracDelta(t)');
+  });
+  it("test_inverse_laplace_transform:522", () => {
+    const s = new Sym('s');
+    const t = new Sym('t', { real: true });
+    expect(sympyStr(inverseLaplaceTransform(new Pow(s, rational(-1)), s, t))).toBe('Heaviside(t)');
+  });
+  it("test_inverse_laplace_transform:523", () => {
+    const s = new Sym('s');
+    const t = new Sym('t', { real: true });
+    expect(sympyStr(inverseLaplaceTransform(new Pow(s, rational(-2)), s, t))).toBe('t*Heaviside(t)');
+  });
+  it("test_inverse_laplace_transform:524", () => {
+    const s = new Sym('s');
+    const t = new Sym('t', { real: true });
+    expect(sympyStr(inverseLaplaceTransform(new Pow(s, rational(-5)), s, t))).toBe('t**4*Heaviside(t)/24');
+  });
+  it("test_inverse_laplace_transform:525", () => {
+    const s = new Sym('s');
+    const n = new Sym('n', { real: true });
+    const t = new Sym('t', { real: true });
+    expect(sympyStr(inverseLaplaceTransform(new Pow(s, new Mul([rational(-1), n])), s, t))).toBe('t**(n - 1)*Heaviside(t)/gamma(n)');
+  });
+  it("test_inverse_laplace_transform:526", () => {
+    const s = new Sym('s');
+    const a = new Sym('a', { positive: true });
+    const t = new Sym('t', { real: true });
+    expect(sympyStr(inverseLaplaceTransform(new Mul([a, new Pow(new Add([s, a]), rational(-1))]), s, t))).toBe('a*exp(-a*t)*Heaviside(t)');
+  });
+  it("test_inverse_laplace_transform:527", () => {
+    const s = new Sym('s');
+    const a = new Sym('a', { positive: true });
+    const t = new Sym('t', { real: true });
+    expect(sympyStr(inverseLaplaceTransform(new Mul([s, new Pow(new Add([s, a]), rational(-1))]), s, t))).toBe('-a*exp(-a*t)*Heaviside(t) + DiracDelta(t)');
+  });
+  it("test_inverse_laplace_transform:528", () => {
+    const s = new Sym('s');
+    const b = new Sym('b', { positive: true });
+    const a = new Sym('a', { positive: true });
+    const t = new Sym('t', { real: true });
+    expect(sympyStr(inverseLaplaceTransform(new Mul([s, b, new Pow(new Add([s, a]), rational(-2))]), s, t))).toBe('b*(-a*t*exp(-a*t)*Heaviside(t) + exp(-a*t)*Heaviside(t))');
+  });
+  it("test_inverse_laplace_transform:530", () => {
+    const s = new Sym('s');
+    const c = new Sym('c', { positive: true });
+    const a = new Sym('a', { positive: true });
+    const b = new Sym('b', { positive: true });
+    const t = new Sym('t', { real: true });
+    expect(sympyStr(inverseLaplaceTransform(new Mul([c, new Pow(new Add([s, a]), rational(-1)), new Pow(new Add([s, b]), rational(-1))]), s, t, undefined, { simplify: true }))).toBe('c*(exp(a*t) - exp(b*t))*exp(-t*(a + b))*Heaviside(t)/(a - b)');
+  });
+  it("test_inverse_laplace_transform:532", () => {
+    const s = new Sym('s');
+    const c = new Sym('c', { positive: true });
+    const a = new Sym('a', { positive: true });
+    const b = new Sym('b', { positive: true });
+    const t = new Sym('t', { real: true });
+    expect(sympyStr(inverseLaplaceTransform(new Mul([s, c, new Pow(new Add([s, a]), rational(-1)), new Pow(new Add([s, b]), rational(-1))]), s, t, undefined, { simplify: true }))).toBe('c*(a*exp(b*t) - b*exp(a*t))*exp(-t*(a + b))*Heaviside(t)/(a - b)');
+  });
+  it("test_inverse_laplace_transform:534", () => {
+    const s = new Sym('s');
+    const a = new Sym('a', { positive: true });
+    const t = new Sym('t', { real: true });
+    expect(sympyStr(inverseLaplaceTransform(new Mul([s, new Pow(new Add([s, a]), rational(-3))]), s, t, undefined, { simplify: true }))).toBe('t*(-a*t + 2)*exp(-a*t)*Heaviside(t)/2');
+  });
+  it("test_inverse_laplace_transform:535", () => {
+    const s = new Sym('s');
+    const a = new Sym('a', { positive: true });
+    const t = new Sym('t', { real: true });
+    expect(sympyStr(inverseLaplaceTransform(new Mul([new Pow(s, rational(-1)), new Pow(new Add([s, a]), rational(-3))]), s, t, undefined, { simplify: true }))).toBe('(-a**2*t**2 - 2*a*t + 2*exp(a*t) - 2)*exp(-a*t)*Heaviside(t)/(2*a**3)');
+  });
+  it("test_inverse_laplace_transform:537", () => {
+    const s = new Sym('s');
+    const a = new Sym('a', { positive: true });
+    const n = new Sym('n', { real: true });
+    const t = new Sym('t', { real: true });
+    expect(equivalent(sympyStr(inverseLaplaceTransform(new Mul([new Pow(s, rational(-1)), new Pow(new Add([s, a]), new Mul([rational(-1), n]))]), s, t)), 'Heaviside(t)*lowergamma(n, a*t)/(a**n*gamma(n))', [s, a, n, t], { fn: 'inverse_laplace_transform', input: '1/(s*(a + s)**n)' })).toBe(true);
+  });
+  it("test_inverse_laplace_transform:539", () => {
+    const s = new Sym('s');
+    const a = new Sym('a', { positive: true });
+    const b = new Sym('b', { positive: true });
+    const t = new Sym('t', { real: true });
+    expect(sympyStr(inverseLaplaceTransform(new Pow(new Add([s, new Mul([rational(-1), a])]), new Mul([rational(-1), b])), s, t))).toBe('t**(b - 1)*exp(a*t)*Heaviside(t)/gamma(b)');
+  });
+  it("test_inverse_laplace_transform:540", () => {
+    const s = new Sym('s');
+    const a = new Sym('a', { positive: true });
+    const t = new Sym('t', { real: true });
+    expect(sympyStr(inverseLaplaceTransform(new Pow(new Add([s, a]), rational(-2)), s, t))).toBe('t*exp(-a*t)*Heaviside(t)');
+  });
+  it("test_inverse_laplace_transform:541", () => {
+    const s = new Sym('s');
+    const a = new Sym('a', { positive: true });
+    const t = new Sym('t', { real: true });
+    expect(sympyStr(inverseLaplaceTransform(new Pow(new Add([s, a]), rational(-5)), s, t))).toBe('t**4*exp(-a*t)*Heaviside(t)/24');
+  });
+  it("test_inverse_laplace_transform:542", () => {
+    const s = new Sym('s');
+    const t = new Sym('t', { real: true });
+    expect(sympyStr(inverseLaplaceTransform(new Mul([new Pow(s, rational(2)), new Pow(new Add([rational(1), new Pow(s, rational(2))]), rational(-1))]), s, t))).toBe('-sin(t)*Heaviside(t) + DiracDelta(t)');
+  });
+  it("test_inverse_laplace_transform:543", () => {
+    const s = new Sym('s');
+    const t = new Sym('t', { real: true });
+    expect(sympyStr(inverseLaplaceTransform(new Add([rational(1), new Mul([rational(-1), new Pow(new Add([rational(1), new Pow(s, rational(2))]), rational(-1))])]), s, t))).toBe('-sin(t)*Heaviside(t) + DiracDelta(t)');
+  });
+  it("test_inverse_laplace_transform:544", () => {
+    const s = new Sym('s');
+    const a = new Sym('a', { positive: true });
+    const t = new Sym('t', { real: true });
+    expect(sympyStr(inverseLaplaceTransform(new Mul([a, new Pow(new Add([new Pow(s, rational(2)), new Pow(a, rational(2))]), rational(-1))]), s, t))).toBe('sin(a*t)*Heaviside(t)');
+  });
+  it("test_inverse_laplace_transform:545", () => {
+    const s = new Sym('s');
+    const a = new Sym('a', { positive: true });
+    const t = new Sym('t', { real: true });
+    expect(sympyStr(inverseLaplaceTransform(new Mul([s, new Pow(new Add([new Pow(s, rational(2)), new Pow(a, rational(2))]), rational(-1))]), s, t))).toBe('cos(a*t)*Heaviside(t)');
+  });
+  it("test_inverse_laplace_transform:546", () => {
+    const s = new Sym('s');
+    const b = new Sym('b', { positive: true });
+    const a = new Sym('a', { positive: true });
+    const t = new Sym('t', { real: true });
+    expect(sympyStr(inverseLaplaceTransform(new Mul([b, new Pow(new Add([new Pow(b, rational(2)), new Pow(new Add([s, a]), rational(2))]), rational(-1))]), s, t))).toBe('exp(-a*t)*sin(b*t)*Heaviside(t)');
+  });
+  it("test_inverse_laplace_transform:547", () => {
+    const s = new Sym('s');
+    const b = new Sym('b', { positive: true });
+    const a = new Sym('a', { positive: true });
+    const t = new Sym('t', { real: true });
+    expect(sympyStr(inverseLaplaceTransform(new Mul([s, b, new Pow(new Add([new Pow(b, rational(2)), new Pow(new Add([s, a]), rational(2))]), rational(-1))]), s, t))).toBe('b*(-a*exp(-a*t)*sin(b*t)/b + exp(-a*t)*cos(b*t))*Heaviside(t)');
+  });
+  it("test_inverse_laplace_transform:549", () => {
+    const s = new Sym('s');
+    const t = new Sym('t', { real: true });
+    expect(sympyStr(inverseLaplaceTransform(new Mul([new Pow(s, rational(-2)), new Pow(new Add([rational(1), new Pow(s, rational(2))]), rational(-1))]), s, t))).toBe('t*Heaviside(t) - sin(t)*Heaviside(t)');
+  });
+  it("test_inverse_laplace_transform:550", () => {
+    const s = new Sym('s');
+    const c = new Sym('c', { positive: true });
+    const b = new Sym('b', { positive: true });
+    const d = new Sym('d', { positive: true });
+    const a = new Sym('a', { positive: true });
+    const t = new Sym('t', { real: true });
+    expect(sympyStr(inverseLaplaceTransform(new Mul([s, c, new Pow(new Add([new Pow(b, rational(2)), new Mul([new Pow(d, rational(2)), new Pow(new Add([s, a]), rational(2))])]), rational(-1))]), s, t, undefined, { simplify: true }))).toBe('c*(-a*d*sin(b*t/d) + b*cos(b*t/d))*exp(-a*t)*Heaviside(t)/(b*d**2)');
+  });
+  it("test_inverse_laplace_transform:552", () => {
+    const s = new Sym('s');
+    const a = new Sym('a', { positive: true });
+    const d = new Sym('d', { positive: true });
+    const b = new Sym('b', { positive: true });
+    const t = new Sym('t', { real: true });
+    expect(sympyStr(inverseLaplaceTransform(new Mul([new Pow(new Add([new Pow(s, rational(2)), new Pow(a, rational(2))]), rational(-2)), new Add([d, new Mul([b, new Pow(s, rational(2))])])]), s, t, undefined, { simplify: true }))).toBe('(2*a**2*b*sin(a*t) + (a**2*b - d)*(a*t*cos(a*t) - sin(a*t)))*Heaviside(t)/(2*a**3)');
+  });
+  it("test_inverse_laplace_transform:555", () => {
+    const s = new Sym('s');
+    const b = new Sym('b', { positive: true });
+    const a = new Sym('a', { positive: true });
+    const t = new Sym('t', { real: true });
+    expect(sympyStr(inverseLaplaceTransform(new Mul([b, new Pow(new Add([new Pow(s, rational(2)), new Mul([rational(-1), new Pow(a, rational(2))])]), rational(-1))]), s, t, undefined, { simplify: true }))).toBe('b*sinh(a*t)*Heaviside(t)/a');
+  });
+  it("test_inverse_laplace_transform:556", () => {
+    const s = new Sym('s');
+    const b = new Sym('b', { positive: true });
+    const a = new Sym('a', { positive: true });
+    const t = new Sym('t', { real: true });
+    expect(sympyStr(inverseLaplaceTransform(new Mul([b, new Pow(new Add([new Pow(s, rational(2)), new Mul([rational(-1), new Pow(a, rational(2))])]), rational(-1))]), s, t))).toBe('b*(exp(a*t)*Heaviside(t)/(2*a) - exp(-a*t)*Heaviside(t)/(2*a))');
+  });
+  it("test_inverse_laplace_transform:558", () => {
+    const s = new Sym('s');
+    const b = new Sym('b', { positive: true });
+    const a = new Sym('a', { positive: true });
+    const t = new Sym('t', { real: true });
+    expect(sympyStr(inverseLaplaceTransform(new Mul([s, b, new Pow(new Add([new Pow(s, rational(2)), new Mul([rational(-1), new Pow(a, rational(2))])]), rational(-1))]), s, t, undefined, { simplify: true }))).toBe('b*cosh(a*t)*Heaviside(t)');
+  });
+  it("test_inverse_laplace_transform:559", () => {
+    const s = new Sym('s');
+    const b = new Sym('b', { positive: true });
+    const a = new Sym('a', { positive: true });
+    const t = new Sym('t', { real: true });
+    expect(sympyStr(inverseLaplaceTransform(new Mul([b, new Pow(s, rational(-1)), new Pow(new Add([s, a]), rational(-1))]), s, t))).toBe('b*(Heaviside(t)/a - exp(-a*t)*Heaviside(t)/a)');
+  });
+  it("test_inverse_laplace_transform:562", () => {
+    const s = new Sym('s');
+    const t = new Sym('t', { real: true });
+    expect(sympyStr(inverseLaplaceTransform(new Mul([new Pow(new Add([rational(2), s]), rational(-1)), new Pow(new Add([rational(10), new Pow(s, rational(2)), new Mul([rational(2), s])]), rational(-1)), new Add([rational(8), s])]), s, t, undefined, { simplify: true }))).toBe('((8*sin(3*t) - 9*cos(3*t))*exp(t) + 9)*exp(-2*t)*Heaviside(t)/15');
+  });
+  it("test_inverse_laplace_transform:566", () => {
+    const s = new Sym('s');
+    const c = new Sym('c', { positive: true });
+    const b = new Sym('b', { positive: true });
+    const a = new Sym('a', { positive: true });
+    const t = new Sym('t', { real: true });
+    expect(sympyStr(inverseLaplaceTransform(new Pow(new Add([c, new Mul([s, b]), new Mul([a, new Pow(s, rational(2))])]), rational(-1)), s, t))).toBe('2*exp(-b*t/(2*a))*sin(t*sqrt(4*a*c - b**2)/(2*a))*Heaviside(t)/sqrt(4*a*c - b**2)');
+  });
+  it("test_inverse_laplace_transform:571", () => {
+    const s = new Sym('s');
+    const a = new Sym('a', { positive: true });
+    const b = new Sym('b', { positive: true });
+    const t = new Sym('t', { real: true });
+    expect(equivalent(sympyStr(inverseLaplaceTransform(new Mul([new Pow(s, rational(-1, 2)), new Pow(new Add([new Mul([rational(-1), a]), new Mul([s, b])]), rational(-1))]), s, t)), 'exp(a*t/b)*Heaviside(t)*erf(sqrt(a)*sqrt(t)/sqrt(b))/(sqrt(a)*sqrt(b))', [s, a, b, t], { fn: 'inverse_laplace_transform', input: '1/(sqrt(s)*(-a + b*s))' })).toBe(true);
+  });
+  it("test_inverse_laplace_transform:574", () => {
+    const s = new Sym('s');
+    const k = new Sym('k', { real: true });
+    const a = new Sym('a', { positive: true });
+    const c = new Sym('c', { positive: true });
+    const t = new Sym('t', { real: true });
+    expect(sympyStr(inverseLaplaceTransform(new Mul([new Pow(s, rational(-1)), new Pow(new Mul([s, k]), rational(-1, 2)), new Pow(new Add([new Mul([rational(-1), a]), new Mul([s, c])]), rational(-1))]), s, t))).toBe('(-2*c*sqrt(t)/(sqrt(pi)*a) + c**(3/2)*exp(a*t/c)*erf(sqrt(a)*sqrt(t)/sqrt(c))/a**(3/2))*Heaviside(t)/(c*sqrt(k))');
+  });
+  it("test_inverse_laplace_transform:579", () => {
+    const s = new Sym('s');
+    const a = new Sym('a', { positive: true });
+    const c = new Sym('c', { positive: true });
+    const t = new Sym('t', { real: true });
+    expect(sympyStr(inverseLaplaceTransform(new Pow(new Add([a, new Mul([new Pow(s, rational(1, 2)), new Pow(c, rational(1, 2))])]), rational(-1)), s, t))).toBe('(-a*exp(a**2*t/c)*erfc(a*sqrt(t)/sqrt(c))/c + 1/(sqrt(pi)*sqrt(c)*sqrt(t)))*Heaviside(t)');
+  });
+  it("test_inverse_laplace_transform:582", () => {
+    const s = new Sym('s');
+    const a = new Sym('a', { positive: true });
+    const b = new Sym('b', { positive: true });
+    const t = new Sym('t', { real: true });
+    expect(sympyStr(inverseLaplaceTransform(new Mul([a, new Pow(s, rational(-1)), new Pow(new Add([a, new Mul([b, new Pow(s, rational(1, 2))])]), rational(-1))]), s, t))).toBe('(-exp(a**2*t/b**2)*erfc(a*sqrt(t)/b) + 1)*Heaviside(t)');
+  });
+  it.fails("test_inverse_laplace_transform:585", () => {
+    const s = new Sym('s');
+    const b = new Sym('b', { positive: true });
+    const a = new Sym('a', { positive: true });
+    const t = new Sym('t', { real: true });
+    expect(sympyStr(inverseLaplaceTransform(new Mul([new Pow(s, rational(1, 2)), new Pow(new Add([s, new Mul([rational(-1), b])]), rational(-1)), new Pow(new Add([new Pow(s, rational(1, 2)), new Pow(a, rational(1, 2))]), rational(-1)), new Add([a, new Mul([rational(-1), b])])]), s, t))).toBe('(sqrt(a)*sqrt(b)*exp(b*t)*erfc(sqrt(b)*sqrt(t)) + a*exp(a*t)*erfc(sqrt(a)*sqrt(t)) - b*exp(b*t))*Heaviside(t)');
+  });
+  it("test_inverse_laplace_transform:589", () => {
+    const s = new Sym('s');
+    const a = new Sym('a', { positive: true });
+    const b = new Sym('b', { positive: true });
+    const t = new Sym('t', { real: true });
+    expect(equivalent(sympyStr(inverseLaplaceTransform(new Mul([new Pow(s, rational(-1, 2)), new Pow(new Add([a, new Mul([new Pow(s, rational(1, 2)), new Pow(b, rational(1, 2))])]), rational(-1))]), s, t)), 'exp(a**2*t/b)*Heaviside(t)*erfc(a*sqrt(t)/sqrt(b))/sqrt(b)', [s, a, b, t], { fn: 'inverse_laplace_transform', input: '1/(sqrt(s)*(a + sqrt(b)*sqrt(s)))' })).toBe(true);
+  });
+  it("test_inverse_laplace_transform:592", () => {
+    const s = new Sym('s');
+    const a = new Sym('a', { positive: true });
+    const t = new Sym('t', { real: true });
+    expect(sympyStr(inverseLaplaceTransform(new Mul([new Pow(s, rational(-3, 2)), new Pow(a, rational(2)), new Pow(new Add([a, new Pow(s, rational(1, 2))]), rational(-1))]), s, t))).toBe('(2*a*sqrt(t)/sqrt(pi) + exp(a**2*t)*erfc(a*sqrt(t)) - 1)*Heaviside(t)');
+  });
+  it("test_inverse_laplace_transform:596", () => {
+    const s = new Sym('s');
+    const b = new Sym('b', { positive: true });
+    const a = new Sym('a', { positive: true });
+    const t = new Sym('t', { real: true });
+    expect(sympyStr(inverseLaplaceTransform(new Mul([new Pow(s, rational(-1, 2)), new Pow(b, rational(1, 2)), new Pow(new Add([s, new Mul([rational(-1), b])]), rational(-1)), new Pow(new Add([new Pow(s, rational(1, 2)), new Pow(a, rational(1, 2))]), rational(-1)), new Add([a, new Mul([rational(-1), b])])]), s, t))).toBe('(sqrt(a)*exp(b*t)*erf(sqrt(b)*sqrt(t)) + sqrt(b)*exp(a*t)*erfc(sqrt(a)*sqrt(t)) - sqrt(b)*exp(b*t))*Heaviside(t)');
+  });
+  it("test_inverse_laplace_transform:601", () => {
+    const s = new Sym('s');
+    const a = new Sym('a', { positive: true });
+    const t = new Sym('t', { real: true });
+    expect(sympyStr(inverseLaplaceTransform(new Pow(new Add([new Pow(s, rational(1, 2)), new Pow(a, rational(1, 2))]), rational(-2)), s, t))).toBe('(-2*sqrt(a)*sqrt(t)/sqrt(pi) + (-2*a*t + 1)*(erf(sqrt(a)*sqrt(t)) - 1)*exp(a*t) + 1)*Heaviside(t)');
+  });
+  it("test_inverse_laplace_transform:606", () => {
+    const s = new Sym('s');
+    const a = new Sym('a', { positive: true });
+    const t = new Sym('t', { real: true });
+    expect(sympyStr(inverseLaplaceTransform(new Mul([new Pow(s, rational(-1)), new Pow(new Add([new Pow(s, rational(1, 2)), new Pow(a, rational(1, 2))]), rational(-2))]), s, t))).toBe('((2*t - 1/a)*exp(a*t)*erfc(sqrt(a)*sqrt(t)) + 1/a - 2*sqrt(t)/(sqrt(pi)*sqrt(a)))*Heaviside(t)');
+  });
+  it("test_inverse_laplace_transform:610", () => {
+    const s = new Sym('s');
+    const a = new Sym('a', { positive: true });
+    const t = new Sym('t', { real: true });
+    expect(sympyStr(inverseLaplaceTransform(new Mul([new Pow(s, rational(-1, 2)), new Pow(new Add([a, new Pow(s, rational(1, 2))]), rational(-2))]), s, t))).toBe('(-2*a*t*exp(a**2*t)*erfc(a*sqrt(t)) + 2*sqrt(t)/sqrt(pi))*Heaviside(t)');
+  });
+  it("test_inverse_laplace_transform:614", () => {
+    const s = new Sym('s');
+    const a = new Sym('a', { positive: true });
+    const t = new Sym('t', { real: true });
+    expect(sympyStr(inverseLaplaceTransform(new Pow(new Add([a, new Pow(s, rational(1, 2))]), rational(-3)), s, t))).toBe('(-a*t*(2*a**2*t + 3)*exp(a**2*t)*erfc(a*sqrt(t)) + 2*sqrt(t)*(a**2*t + 1)/sqrt(pi))*Heaviside(t)');
+  });
   it("test_inverse_laplace_transform:625", () => {
     const t = new Sym('t', { real: true });
     const a = new Sym('a', { positive: true });
@@ -892,6 +1193,55 @@ describe("sympy/integrals/tests/test_laplace.py", () => {
     const t = new Sym('t', { real: true });
     const a = new Sym('a', { positive: true });
     expect(sympyStr(factorTerms(new Mul([rational(3), new Add([new Mul([rational(-2, 3), new Pow(pi, rational(-1, 2)), new Pow(t, rational(5, 2)), new Pow(a, rational(3)), new Add([rational(5), new Mul([rational(2), t, new Pow(a, rational(2))])])]), new Mul([rational(1, 3), t, new Add([rational(3), new Mul([rational(4), new Pow(t, rational(2)), new Pow(a, rational(4))]), new Mul([rational(12), t, new Pow(a, rational(2))])]), fn('erfc', [new Mul([a, new Pow(t, rational(1, 2))])]), new Pow(E, new Mul([t, new Pow(a, rational(2))]))])]), Heaviside(t, rational(1, 2))]), {}))).toBe('(-2*a**3*t**(5/2)*(2*a**2*t + 5)/sqrt(pi) + t*(4*a**4*t**2 + 12*a**2*t + 3)*exp(a**2*t)*erfc(a*sqrt(t)))*Heaviside(t)');
+  });
+  it("test_inverse_laplace_transform:640", () => {
+    const s = new Sym('s');
+    const a = new Sym('a', { positive: true });
+    const t = new Sym('t', { real: true });
+    expect(sympyStr(inverseLaplaceTransform(new Mul([new Pow(s, rational(-1)), new Pow(new Add([a, new Pow(s, rational(1, 2))]), rational(-1)), new Add([new Pow(s, rational(1, 2)), new Mul([rational(-1), a])])]), s, t))).toBe('(2*exp(a**2*t)*erfc(a*sqrt(t)) - 1)*Heaviside(t)');
+  });
+  it("test_inverse_laplace_transform:643", () => {
+    const s = new Sym('s');
+    const a = new Sym('a', { positive: true });
+    const t = new Sym('t', { real: true });
+    expect(sympyStr(inverseLaplaceTransform(new Mul([new Pow(s, rational(-1)), new Pow(new Add([a, new Pow(s, rational(1, 2))]), rational(-2)), new Pow(new Add([new Pow(s, rational(1, 2)), new Mul([rational(-1), a])]), rational(2))]), s, t))).toBe('(8*a**2*t*exp(a**2*t)*erfc(a*sqrt(t)) - 8*a*sqrt(t)/sqrt(pi) + 1)*Heaviside(t)');
+  });
+  it("test_inverse_laplace_transform:647", () => {
+    const s = new Sym('s');
+    const a = new Sym('a', { positive: true });
+    const t = new Sym('t', { real: true });
+    expect(sympyStr(inverseLaplaceTransform(new Mul([new Pow(s, rational(-1)), new Pow(new Add([a, new Pow(s, rational(1, 2))]), rational(-3)), new Pow(new Add([new Pow(s, rational(1, 2)), new Mul([rational(-1), a])]), rational(3))]), s, t))).toBe('(-8*a*sqrt(t)*(2*a**2*t + 1)/sqrt(pi) + (16*a**4*t**2 + 16*a**2*t + 2)*exp(a**2*t)*erfc(a*sqrt(t)) - 1)*Heaviside(t)');
+  });
+  it("test_inverse_laplace_transform:651", () => {
+    const s = new Sym('s');
+    const a = new Sym('a', { positive: true });
+    const b = new Sym('b', { positive: true });
+    const t = new Sym('t', { real: true });
+    expect(sympyStr(inverseLaplaceTransform(new Mul([new Pow(new Add([s, a]), rational(1, 2)), new Pow(new Add([s, b]), rational(-1))]), s, t))).toBe('(sqrt(a - b)*exp(-b*t)*erf(sqrt(t)*sqrt(a - b)) + exp(-a*t)/(sqrt(pi)*sqrt(t)))*Heaviside(t)');
+  });
+  it("test_inverse_laplace_transform:655", () => {
+    const s = new Sym('s');
+    const a = new Sym('a', { positive: true });
+    const b = new Sym('b', { positive: true });
+    const t = new Sym('t', { real: true });
+    expect(equivalent(sympyStr(inverseLaplaceTransform(new Mul([new Pow(new Add([s, a]), rational(-1)), new Pow(new Add([s, b]), rational(-1, 2))]), s, t)), 'exp(-a*t)*Heaviside(t)*erf(sqrt(t)*sqrt(-a + b))/sqrt(-a + b)', [s, a, b, t], { fn: 'inverse_laplace_transform', input: '1/((a + s)*sqrt(b + s))' })).toBe(true);
+  });
+  it("test_inverse_laplace_transform:658", () => {
+    const s = new Sym('s');
+    const a = new Sym('a', { positive: true });
+    const t = new Sym('t', { real: true });
+    expect(equivalent(sympyStr(inverseLaplaceTransform(new Pow(new Add([new Pow(s, rational(2)), new Pow(a, rational(2))]), rational(-1, 2)), s, t)), 'Heaviside(t)*besselj(0, a*t)', [s, a, t], { fn: 'inverse_laplace_transform', input: '1/sqrt(a**2 + s**2)' })).toBe(true);
+  });
+  it("test_inverse_laplace_transform:661", () => {
+    const s = new Sym('s');
+    const a = new Sym('a', { positive: true });
+    const t = new Sym('t', { real: true });
+    expect(equivalent(sympyStr(inverseLaplaceTransform(new Pow(new Add([new Pow(s, rational(2)), new Mul([rational(-1), new Pow(a, rational(2))])]), rational(-1, 2)), s, t)), 'Heaviside(t)*besseli(0, a*t)', [s, a, t], { fn: 'inverse_laplace_transform', input: '1/sqrt(-a**2 + s**2)' })).toBe(true);
+  });
+  it("test_inverse_laplace_transform:667", () => {
+    const s = new Sym('s');
+    const t = new Sym('t', { real: true });
+    expect(sympyStr(simplify(inverseLaplaceTransform(new Mul([new Pow(s, rational(-1)), new Pow(new Add([rational(1), new Pow(s, rational(2))]), rational(-1)), new Add([rational(-4), new Mul([rational(4), new Pow(E, s)]), new Mul([new Pow(s, rational(2)), new Pow(E, new Mul([rational(2), s]))])]), new Pow(E, new Mul([rational(-2), s]))]), s, t).neg().add(new Mul([Heaviside(t, rational(1, 2)), fn('cos', [t], { evaluate: false })])).add(new Mul([rational(4), Heaviside(new Add([rational(-2), t]), rational(1, 2)), fn('cos', [new Add([rational(-2), t])], { evaluate: false })])).sub(new Mul([rational(4), Heaviside(new Add([rational(-1), t]), rational(1, 2)), fn('cos', [new Add([rational(-1), t])], { evaluate: false })])).sub(new Mul([rational(4), Heaviside(new Add([rational(-2), t]), rational(1, 2))])).add(new Mul([rational(4), Heaviside(new Add([rational(-1), t]), rational(1, 2))]))))).toBe('0');
   });
   it("test_inverse_laplace_transform_old:688", () => {
     const [s, t] = symbols('s t');

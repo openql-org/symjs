@@ -242,6 +242,19 @@ describe("sympy/vector/tests/test_vector.py", () => {
   //   assert isinstance(av[0], VectorAdd)
   //   => True
   it.todo("test_vectoradd:108");
+  // printed with class:BaseVector
+  //   assert isinstance(i, BaseVector)
+  //   => True
+  it.todo("test_vector:112");
+  it("test_vector:113", () => {
+    expect(sympyStr(at(CoordSys3D('C', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 0))).not.toBe('C.j');
+  });
+  it("test_vector:114", () => {
+    expect(sympyStr(at(CoordSys3D('C', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 1))).not.toBe('C.k');
+  });
+  it("test_vector:115", () => {
+    expect(sympyStr(at(CoordSys3D('C', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 2))).not.toBe('C.i');
+  });
   it("test_vector:116", () => {
     expect(sympyStr(Vector.zero)).toBe('0');
   });

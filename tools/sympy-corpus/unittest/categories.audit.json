@@ -1,7 +1,7 @@
 {"omitted":[
-{"module":"sympy.categories.tests.test_baseclasses","category":"categories","test":"test_diagram","line":123,"src":"assert hash(d1) == hash(d11)","reason":"not-exported-api","detail":"builtins.hash","count":1},
-{"module":"sympy.categories.tests.test_drawing","category":"categories","test":"test_ArrowStringDescription","line":632,"src":"assert str(astr) == \"\\\\ar@(r,u)@{-->}[dr]_{f}\"","reason":"non-call-expression","detail":"changed-value","count":1},
-{"module":"sympy.categories.tests.test_drawing","category":"categories","test":"test_ArrowStringDescription","line":636,"src":"assert str(astr) == \"\\\\ar@/_12cm/@{-->}[dr]_{f}\"","reason":"non-call-expression","detail":"changed-value","count":1}
+{"module":"sympy.categories.tests.test_baseclasses","category":"categories","test":"test_diagram","line":123,"src":"assert hash(d1) == hash(d11)","reason":"not-exported-api","detail":"builtins.hash: Python hash() of an object: CPython hashing, not part of the symjs API","count":1},
+{"module":"sympy.categories.tests.test_drawing","category":"categories","test":"test_ArrowStringDescription","line":632,"src":"assert str(astr) == \"\\\\ar@(r,u)@{-->}[dr]_{f}\"","reason":"non-call-expression","detail":"str of an ArrowStringDescription after Python attribute assignments to it","count":1},
+{"module":"sympy.categories.tests.test_drawing","category":"categories","test":"test_ArrowStringDescription","line":636,"src":"assert str(astr) == \"\\\\ar@/_12cm/@{-->}[dr]_{f}\"","reason":"non-call-expression","detail":"str of an ArrowStringDescription after Python attribute assignments to it","count":1}
 ],"tests":[
 {"module":"sympy.categories.tests.test_baseclasses","test":"test_morphisms","parameter":0,"status":"completed"},
 {"module":"sympy.categories.tests.test_baseclasses","test":"test_diagram","parameter":0,"status":"completed"},

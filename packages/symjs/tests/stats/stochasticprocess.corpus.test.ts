@@ -88,6 +88,10 @@ describe("sympy/stats/tests/test_stochastic_process.py", () => {
   //   assert isinstance(Y.transition_probabilities, MatrixSymbol)
   //   => True
   it.todo("test_DiscreteMarkovChain:73 (3)");
+  // an error outside the library
+  //   assert Y.state_space == state_spaces[i] or Y.state_space == FiniteSet(*state_spaces[i])
+  //   => True
+  it.todo("test_DiscreteMarkovChain:74");
   it("test_DiscreteMarkovChain:75 (3)", () => {
     expect(sympyStr(rational(3))).toBe('3');
   });
@@ -103,6 +107,10 @@ describe("sympy/stats/tests/test_stochastic_process.py", () => {
   //   assert isinstance(Y.transition_probabilities, MatrixSymbol)
   //   => True
   it.todo("test_DiscreteMarkovChain:73 (4)");
+  // the printed result differs (false)
+  //   assert Y.state_space == state_spaces[i] or Y.state_space == FiniteSet(*state_spaces[i])
+  //   => True
+  it.todo("test_DiscreteMarkovChain:74 (2)");
   it("test_DiscreteMarkovChain:75 (4)", () => {
     expect(sympyStr(rational(3))).toBe('3');
   });

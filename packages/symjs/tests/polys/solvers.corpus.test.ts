@@ -39,6 +39,14 @@ describe("sympy/polys/tests/test_solvers.py", () => {
     const [x1, x2] = symbols('x1 x2');
     expect(sympyMatches(solveLinSys([new PolyRing([x1, x2], QQ, 'lex').fromExpr(xreplace(new Add([rational(-5), x1, x2]), [])), new PolyRing([x1, x2], QQ, 'lex').fromExpr(xreplace(new Add([new Mul([rational(-1), x2]), new Mul([rational(2), x1])]), []))], new PolyRing([x1, x2], QQ, 'lex')), '{x1: MPQ(5,3), x2: MPQ(10,3)}')).toBe(true);
   });
+  it("test_solve_lin_sys_2x2_one:16 (2)", () => {
+    const [x1, x2] = symbols('x1 x2');
+    expect(sympyStr(new PolyRing([x1, x2], QQ, 'lex'))).toBe('Polynomial ring in x1, x2 over QQ with lex order');
+  });
+  it("test_solve_lin_sys_2x2_one:16 (3)", () => {
+    const [x1, x2] = symbols('x1 x2');
+    expect(sympyStr(new PolyRing([x1, x2], QQ, 'lex'))).toBe('Polynomial ring in x1, x2 over QQ with lex order');
+  });
   it("test_solve_lin_sys_2x4_none:24", () => {
     const [x1, x2] = symbols('x1 x2');
     expect(sympyStr(solveLinSys([new PolyRing([x1, x2], QQ, 'lex').fromExpr(xreplace(new Add([rational(-1), x1]), [])), new PolyRing([x1, x2], QQ, 'lex').fromExpr(xreplace(new Add([x1, new Mul([rational(-1), x2])]), [])), new PolyRing([x1, x2], QQ, 'lex').fromExpr(xreplace(new Add([x1, new Mul([rational(-2), x2])]), [])), new PolyRing([x1, x2], QQ, 'lex').fromExpr(xreplace(new Add([rational(-1), x2]), []))], new PolyRing([x1, x2], QQ, 'lex')))).toBe('None');

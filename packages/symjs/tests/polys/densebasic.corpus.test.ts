@@ -344,6 +344,9 @@ describe("sympy/polys/tests/test_densebasic.py", () => {
   it("test_dmp_true_LT:95", () => {
     expect(sympyMatches(dmpTrueLT([[1, 0], []], 1, ZZ), '((1, 1), 1)')).toBe(true);
   });
+  it("test_dup_degree:100", () => {
+    expect(sympyMatches(dupDegree([]), '-inf')).toBe(true);
+  });
   it("test_dup_degree:101", () => {
     expect(sympyStr(dupDegree([1]))).toBe('0');
   });
@@ -353,11 +356,26 @@ describe("sympy/polys/tests/test_densebasic.py", () => {
   it("test_dup_degree:103", () => {
     expect(sympyStr(dupDegree([1, 0, 0, 0, 1]))).toBe('4');
   });
+  it("test_dmp_degree:107", () => {
+    expect(sympyMatches(dmpDegree([[]], 1), '-inf')).toBe(true);
+  });
+  it("test_dmp_degree:108", () => {
+    expect(sympyMatches(dmpDegree([[[]]], 2), '-inf')).toBe(true);
+  });
   it("test_dmp_degree:110", () => {
     expect(sympyStr(dmpDegree([[1]], 1))).toBe('0');
   });
   it("test_dmp_degree:111", () => {
     expect(sympyStr(dmpDegree([[2], [1]], 1))).toBe('1');
+  });
+  it("test_dmp_degree_in:115", () => {
+    expect(sympyMatches(dmpDegreeIn([[[]]], 0, 2), '-inf')).toBe(true);
+  });
+  it("test_dmp_degree_in:116", () => {
+    expect(sympyMatches(dmpDegreeIn([[[]]], 1, 2), '-inf')).toBe(true);
+  });
+  it("test_dmp_degree_in:117", () => {
+    expect(sympyMatches(dmpDegreeIn([[[]]], 2, 2), '-inf')).toBe(true);
   });
   it("test_dmp_degree_in:119", () => {
     expect(sympyStr(dmpDegreeIn([[[1]]], 0, 2))).toBe('0');

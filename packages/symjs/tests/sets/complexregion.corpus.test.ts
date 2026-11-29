@@ -2324,6 +2324,36 @@ describe("sympy/sets/tests/test_fancysets.py", () => {
   it("test_intersections:697", () => {
     expect(sympyStr(Range.of(S.NegativeInfinity, rational(4), rational(1)).hasElement(rational(-5)))).toBe('True');
   });
+  it("test_intersections:698", () => {
+    expect(sympyStr(rational(3).isInteger)).toBe('True');
+  });
+  it("test_intersections:698 (2)", () => {
+    expect(sympyStr(rational(4).isInteger)).toBe('True');
+  });
+  it("test_intersections:698 (3)", () => {
+    expect(sympyStr(rational(5).isInteger)).toBe('True');
+  });
+  it("test_intersections:698 (4)", () => {
+    expect(sympyStr(rational(6).isInteger)).toBe('True');
+  });
+  it("test_intersections:698 (5)", () => {
+    expect(sympyStr(rational(7).isInteger)).toBe('True');
+  });
+  it("test_intersections:698 (6)", () => {
+    expect(sympyStr(rational(8).isInteger)).toBe('True');
+  });
+  it("test_intersections:698 (7)", () => {
+    expect(sympyStr(rational(9).isInteger)).toBe('True');
+  });
+  it("test_intersections:698 (8)", () => {
+    expect(sympyStr(rational(10).isInteger)).toBe('True');
+  });
+  it("test_intersections:698 (9)", () => {
+    expect(sympyStr(rational(11).isInteger)).toBe('True');
+  });
+  it("test_intersections:698 (10)", () => {
+    expect(sympyStr(rational(12).isInteger)).toBe('True');
+  });
   it("test_infinitely_indexed_set_1:704", () => {
     const x = new Sym('x');
     const v1 = x;
@@ -3080,6 +3110,10 @@ describe("sympy/sets/tests/test_fancysets.py", () => {
     const x = new Sym('x');
     expect(sympyStr(Intersection(new ImageSet(x, new Add([rational(-3), x]), Integers), Integers))).toBe('Integers');
   });
+  it.fails("test_issue_16871b:1240", () => {
+    const x = new Sym('x');
+    expect(sympyStr(isSubset(new ImageSet(x, new Add([rational(-3), x]), Integers), Integers))).toBe('True');
+  });
   it("test_issue_18050:1244", () => {
     const x = new Sym('x');
     const v1 = x;
@@ -3156,6 +3190,30 @@ describe("sympy/sets/tests/test_fancysets.py", () => {
   it("test_Rationals:1282", () => {
     expect(sympyStr(Rationals.isClosed)).toBe('False');
   });
+  // no adapter for .is_Union
+  //   assert all(u.is_Union is False for u in unions)
+  //   => False
+  it.todo("test_NZQRC_unions:1290");
+  // no adapter for .is_Union
+  //   assert all(u.is_Union is False for u in unions)
+  //   => False
+  it.todo("test_NZQRC_unions:1290 (2)");
+  // no adapter for .is_Union
+  //   assert all(u.is_Union is False for u in unions)
+  //   => False
+  it.todo("test_NZQRC_unions:1290 (3)");
+  // no adapter for .is_Union
+  //   assert all(u.is_Union is False for u in unions)
+  //   => False
+  it.todo("test_NZQRC_unions:1290 (4)");
+  // no adapter for .is_Union
+  //   assert all(u.is_Union is False for u in unions)
+  //   => False
+  it.todo("test_NZQRC_unions:1290 (5)");
+  // no adapter for .is_Union
+  //   assert all(u.is_Union is False for u in unions)
+  //   => False
+  it.todo("test_NZQRC_unions:1290 (6)");
   it("test_imageset_intersection:1297", () => {
     expect(sympyStr(Intersection(new ImageSet(new Dummy('Dummy_234772402418727', {}, 1000000), new Add([new Mul([rational(-1, 4), pi]), new Mul([rational(2), pi, new Dummy('Dummy_234772402418727', {}, 1000000)])]), Integers), Reals))).toBe('ImageSet(Lambda(_Dummy_234772402418727, 2*_Dummy_234772402418727*pi + 7*pi/4), Integers)');
   });

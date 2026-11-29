@@ -397,26 +397,23 @@ describe("sympy/integrals/tests/test_transforms.py", () => {
     const x = new Sym('x');
     expect(sympyStr(simplify(new Mul([rational(1, 2), new Pow(x, rational(-1)), new Add([rational(1, 2), new Mul([rational(1, 2), new Pow(x, rational(2))])]), Heaviside(new Add([rational(1), new Mul([rational(-1), x])]), rational(1, 2))]), { inverse: false, rational: false, doit: true }))).toBe('(x**2 + 1)*Heaviside(1 - x)/(4*x)');
   });
-  // the arguments do not type-check against the public API
-  //   assert IMT(1/(s**2 - 1), s, x, (-1, None)) == \
-  //           -x*Heaviside(-x + 1)/2 - Heaviside(x - 1)/(2*x)
-  //   => -x*Heaviside(1 - x)/2 - Heaviside(x - 1)/(2*x)
-  it.todo("test_inverse_mellin_transform:324");
-  // the arguments do not type-check against the public API
-  //   assert IMT(1/(s**2 - 1), s, x, (None, 1)) == \
-  //           -x*Heaviside(-x + 1)/2 - Heaviside(x - 1)/(2*x)
-  //   => -x*Heaviside(1 - x)/2 - Heaviside(x - 1)/(2*x)
-  it.todo("test_inverse_mellin_transform:326");
+  it("test_inverse_mellin_transform:324", () => {
+    const [s, x] = symbols('s x');
+    expect(sympyStr(inverseMellinTransform(new Pow(new Add([rational(-1), new Pow(s, rational(2))]), rational(-1)), s, x, [rational(-1), undefined], {}))).toBe('-x*Heaviside(1 - x)/2 - Heaviside(x - 1)/(2*x)');
+  });
+  it("test_inverse_mellin_transform:326", () => {
+    const [s, x] = symbols('s x');
+    expect(sympyStr(inverseMellinTransform(new Pow(new Add([rational(-1), new Pow(s, rational(2))]), rational(-1)), s, x, [undefined, rational(1)], {}))).toBe('-x*Heaviside(1 - x)/2 - Heaviside(x - 1)/(2*x)');
+  });
   it("test_inverse_mellin_transform:330", () => {
     const [s, x] = symbols('s x');
     expect(sympyStr(inverseMellinTransform(new Add([fn('gamma', [s]), fn('gamma', [new Add([rational(-1), s])])]), s, x, [1, oo]))).toBe('(x + 1)*exp(-x)/x');
   });
-  // the arguments do not type-check against the public API
-  //   assert IMT(1/(s**2 + 1), s, exp(-x), (None, oo)
-  //                 ).subs(x, r).rewrite(sin).simplify() \
-  //           == sin(r)*Heaviside(1 - exp(-r))
-  //   => sin(r)*Heaviside(1 - exp(-r))
-  it.todo("test_inverse_mellin_transform:334");
+  it("test_inverse_mellin_transform:334", () => {
+    const [s, x] = symbols('s x');
+    const r = new Sym('r', { real: true });
+    expect(sympyStr(asInstance(simplify(asInstance(rewrite(asInstance(asInstance(inverseMellinTransform(new Pow(new Add([rational(1), new Pow(s, rational(2))]), rational(-1)), s, new Pow(E, new Mul([rational(-1), x])), [undefined, oo], {}), Mul).subs(x, r), Mul), 'sin', { pattern: [], deep: true, hints: {} }), Mul)), Mul))).toBe('sin(r)*Heaviside(1 - exp(-r))');
+  });
   it("test_inverse_mellin_transform:340", () => {
     const [s, x] = symbols('s x');
     const b = new Sym('b', { positive: true });
@@ -429,14 +426,32 @@ describe("sympy/integrals/tests/test_transforms.py", () => {
     const b = new Sym('b', { positive: true });
     expect(sympyStr(inverseMellinTransform(new Mul([new Pow(new Add([s, a]), rational(-1)), fn('factorial', [new Add([new Mul([s, new Pow(b, rational(-1))]), new Mul([a, new Pow(b, rational(-1))])])])]), s, x, [new Mul([rational(-1), a]), oo]))).toBe('x**a*exp(-x**b)');
   });
-  // the arguments do not type-check against the public API
-  //   assert IMT(-1/(nu + s), s, x, (-oo, None)) == x**nu*Heaviside(x - 1)
-  //   => x**nu*Heaviside(x - 1)
-  it.todo("test_inverse_mellin_transform:350");
-  // the arguments do not type-check against the public API
-  //   assert IMT(1/(nu + s), s, x, (None, oo)) == x**nu*Heaviside(1 - x)
-  //   => x**nu*Heaviside(1 - x)
-  it.todo("test_inverse_mellin_transform:351");
+  it("test_inverse_mellin_transform:350", () => {
+    const [s, x] = symbols('s x');
+    const nu = new Sym('nu', { real: true });
+    expect(sympyStr(inverseMellinTransform(new Mul([rational(-1), new Pow(new Add([s, nu]), rational(-1))]), s, x, [S.NegativeInfinity, undefined], {}))).toBe('x**nu*Heaviside(x - 1)');
+  });
+  it("test_inverse_mellin_transform:351", () => {
+    const [s, x] = symbols('s x');
+    const nu = new Sym('nu', { real: true });
+    expect(sympyStr(inverseMellinTransform(new Pow(new Add([s, nu]), rational(-1)), s, x, [undefined, oo], {}))).toBe('x**nu*Heaviside(1 - x)');
+  });
+  // a function that did not come from the library
+  //   assert simp_pows(IMT(gamma(beta)*gamma(s)/gamma(s + beta), s, x, (0, oo))) \
+  //           == (1 - x)**(beta - 1)*Heaviside(1 - x)
+  //   => (1 - x)**(beta - 1)*Heaviside(1 - x)
+  it.todo("test_inverse_mellin_transform:352");
+  // a function that did not come from the library
+  //   assert simp_pows(IMT(gamma(beta)*gamma(1 - beta - s)/gamma(1 - s),
+  //                            s, x, (-oo, None))) \
+  //           == (x - 1)**(beta - 1)*Heaviside(x - 1)
+  //   => (x - 1)**(beta - 1)*Heaviside(x - 1)
+  it.todo("test_inverse_mellin_transform:354");
+  // a function that did not come from the library
+  //   assert simp_pows(IMT(gamma(s)*gamma(rho - s)/gamma(rho), s, x, (0, None))) \
+  //           == (1/(x + 1))**rho
+  //   => (1/(x + 1))**rho
+  it.todo("test_inverse_mellin_transform:357");
   // a function that did not come from the library
   //   assert powsimp(expand_mul(expr, deep=False)).replace(exp_polar, exp).simplify() \
   //           == (-d**c + x**c)/(-d + x)

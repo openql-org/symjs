@@ -702,6 +702,9 @@ describe("sympy/logic/tests/test_inference.py", () => {
   it("test_satisfiable_bool:290", () => {
     expect(sympyStr(satisfiable(false))).toBe('False');
   });
+  it("test_satisfiable_all_models:295", () => {
+    expect(sympyStr(satisfiable(false, { allModels: true }).next().value)).toBe('False');
+  });
   it("test_satisfiable_all_models:296", () => {
     const A = new Sym('A');
     expect(sympyStr(pyItems([satisfiable(And(A, Implies(A, not(A))), { allModels: true }).next().value]))).toBe('[False]');
@@ -715,6 +718,46 @@ describe("sympy/logic/tests/test_inference.py", () => {
   //       [{A: False, B: False}, {A: True, B: True}]
   //   => [{A: False, B: False}, {A: True, B: True}]
   it.todo("test_satisfiable_all_models:306");
+  // a primitive result that no library call returned
+  //   assert next(result)
+  //   => True
+  it.todo("test_satisfiable_all_models:323");
+  // a primitive result that no library call returned
+  //   assert next(result)
+  //   => True
+  it.todo("test_satisfiable_all_models:323 (2)");
+  // a primitive result that no library call returned
+  //   assert next(result)
+  //   => True
+  it.todo("test_satisfiable_all_models:323 (3)");
+  // a primitive result that no library call returned
+  //   assert next(result)
+  //   => True
+  it.todo("test_satisfiable_all_models:323 (4)");
+  // a primitive result that no library call returned
+  //   assert next(result)
+  //   => True
+  it.todo("test_satisfiable_all_models:323 (5)");
+  // a primitive result that no library call returned
+  //   assert next(result)
+  //   => True
+  it.todo("test_satisfiable_all_models:323 (6)");
+  // a primitive result that no library call returned
+  //   assert next(result)
+  //   => True
+  it.todo("test_satisfiable_all_models:323 (7)");
+  // a primitive result that no library call returned
+  //   assert next(result)
+  //   => True
+  it.todo("test_satisfiable_all_models:323 (8)");
+  // a primitive result that no library call returned
+  //   assert next(result)
+  //   => True
+  it.todo("test_satisfiable_all_models:323 (9)");
+  // a primitive result that no library call returned
+  //   assert next(result)
+  //   => True
+  it.todo("test_satisfiable_all_models:323 (10)");
   it("test_issue_27733:396", () => {
     const [y, x] = symbols('y x');
     expect(sympyStr(satisfiable(new EncodedCNF([[-3, -2, 1], [-8, -6, -4, 5, 7], [-10, -9, -4, 10, 11], [-12, 13, 14], [-10, -6, -4, 9, 11], [-19, -17, -15, 16, 18], [-9, -6, 10, 11], [-10, -9, 9, 11], [-3, -1, 2], [-13, 12], [-17, -15, 3], [-17, -16, -15, 19], [-9, -6, -4, 10, 11], [-2, -1, 20], [-23, -22, -21], [-10, -9, 10, 11], [-10, -4, 9, 11], [-6, -4, 24], [-14, 12], [-10, -9, -6, 9, 11], [-27, -26, 25], [-18, -17, -15, 19], [-7, -6, -4, 5, 8], [-30, -29, 28], [12], [14]], [[Q.gt(y, rational(1)), 1], [Q.gt(y, rational(2)), 2], [Q.gt(y, rational(3)), 3], [Q.gt(y, rational(4)), 4], [Q.gt(y, rational(5)), 5], [Q.gt(y, rational(6)), 6], [Q.gt(y, rational(7)), 7], [Q.gt(y, rational(8)), 8], [Q.gt(y, rational(9)), 9], [Q.gt(y, rational(10)), 10], [Q.gt(y, rational(13)), 13], [Q.gt(y, rational(14)), 14], [Q.gt(y, rational(15)), 15], [Q.gt(y, rational(16)), 16], [Q.gt(y, rational(17)), 17], [Q.gt(y, rational(18)), 18], [Q.gt(y, rational(19)), 19], [Q.gt(y, rational(20)), 20], [Q.gt(y, rational(21)), 21], [Q.gt(y, rational(22)), 22], [Q.gt(y, rational(23)), 23], [Q.gt(y, rational(24)), 24], [Q.gt(y, rational(25)), 25], [Q.gt(y, rational(26)), 26], [Q.gt(y, rational(27)), 27], [Q.gt(y, rational(28)), 28], [Q.gt(y, rational(29)), 29], [Q.gt(y, rational(30)), 30], [Q.gt(x, rational(0)), 11], [Q.lt(x, rational(0)), 12]]), { useLraTheory: true }))).toBe('False');

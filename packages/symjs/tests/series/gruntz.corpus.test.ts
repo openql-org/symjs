@@ -902,6 +902,12 @@ describe("sympy/series/tests/test_gruntz.py", () => {
     const r = new Sym('r', { positive: true });
     expect(sympyStr(gruntz(new Mul([new Pow(new Add([new Pow(n, new Add([rational(1), m])), new Mul([rational(-1), n])]), rational(-1)), new Add([new Pow(new Mul([rational(2), n, new Pow(new Add([n, new Mul([r, new Add([rational(1), n, new Mul([rational(-1), r])])])]), rational(-1)), new Add([rational(1), n, new Mul([rational(-1), r])])]), new Add([rational(1), m])), new Mul([rational(-1), n]), new Mul([new Pow(new Mul([n, new Pow(new Add([n, new Mul([r, new Add([rational(1), n, new Mul([rational(-1), r])])])]), rational(-1)), new Add([rational(2), n, new Mul([rational(-1), r])])]), new Add([rational(1), m])), new Add([rational(-1), r])])])]), n, oo))).toBe('1');
   });
+  it.fails("test_issue_5172:461", () => {
+    const n = new Sym('n');
+    const p = new Sym('p', { positive: true });
+    const r = new Sym('r', { positive: true });
+    expect(sympyStr(gruntz(new Mul([new Pow(new Add([new Pow(n, new Add([rational(1), p])), new Mul([rational(-1), n])]), rational(-1)), new Add([new Pow(new Mul([rational(2), n, new Pow(new Add([n, new Mul([r, new Add([rational(1), n, new Mul([rational(-1), r])])])]), rational(-1)), new Add([rational(1), n, new Mul([rational(-1), r])])]), new Add([rational(1), p])), new Mul([rational(-1), n]), new Mul([new Pow(new Mul([n, new Pow(new Add([n, new Mul([r, new Add([rational(1), n, new Mul([rational(-1), r])])])]), rational(-1)), new Add([rational(2), n, new Mul([rational(-1), r])])]), new Add([rational(1), p])), new Add([rational(-1), r])])])]), n, oo))).toBe('(r + 1)**(-p - 1)*(2**(p + 1) + r - 1)');
+  });
   it("test_issue_4109:466", () => {
     const x = new Sym('x', { real: true });
     expect(sympyStr(gruntz(new Pow(fn('gamma', [x]), rational(-1)), x, rational(0)))).toBe('0');

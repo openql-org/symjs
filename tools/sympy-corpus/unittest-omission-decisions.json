@@ -836,6 +836,49 @@
    "reason": "^unsupported-assertion$",
    "detail": "^comprehension over no items",
    "why": "The comprehension has no items, so the assertion verifies only that producing them does not raise"
+  },
+  {
+   "group": "symjs API gaps",
+   "status": "api gap",
+   "reason": "",
+   "detail": "symjs has no|has no symjs counterpart|^sympy\\.polys\\.polytools\\.Poly\\.same_root|symjs FactRules\\.deduce takes|symjs PrettyForm has no",
+   "why": "SymPy's public API has the operation or input form, symjs does not yet: the site is extracted once symjs has it"
+  },
+  {
+   "group": "Python builtins and protocols",
+   "reason": "^(not-exported-api|unstable-result-representation|non-boolean-assertion|non-call-expression)$",
+   "detail": "^(_operator\\.|copy\\.copy|inspect\\.getsource)|Python operator and construction dispatch|a Python predicate defined by the test|Python lambda callbacks|identity of the Python function|the truth of a non-empty Python list|asserts only the truth of|unbound-name:global|parameters of a test-local conversion helper",
+   "why": "The assertion applies a Python operator, copy or introspection, or tests the truth or identity of Python objects of the test"
+  },
+  {
+   "group": "No SymPy reference",
+   "reason": "",
+   "detail": "^SymPy 1\\.14 gives no usable expected value",
+   "why": "SymPy 1.14 gives no usable expected value (the detail says why)"
+  },
+  {
+   "group": "Outside the base package",
+   "reason": "",
+   "detail": "matchpy|symjs plotting has no rendering backends|the LaTeX parser is outside the base package",
+   "why": "The matchpy connector, plot rendering backends and the LaTeX parser are outside the base package"
+  },
+  {
+   "group": "Foreign library values",
+   "reason": "",
+   "detail": "NumPy scalars|NumPy ndarray|NumPy arrays as",
+   "why": "The input is a NumPy value"
+  },
+  {
+   "group": "Python builtins and protocols",
+   "reason": "^not-exported-api$",
+   "detail": "^<dynamic>\\._lambdifygenerated: (a generated or Python callable|implemented function requires its Python callback)",
+   "why": "The lambdified function wraps Python code of the test (a Python callable or an implemented function's Python callback)"
+  },
+  {
+   "group": "SymPy internals that symjs does not port",
+   "reason": "^(unsupported-raises|unsupported-assertion)$",
+   "detail": "_sorted_args|private representation _rep",
+   "why": "The assertion reads a private attribute of SymPy's internal representation"
   }
  ]
 }

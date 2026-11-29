@@ -81,6 +81,18 @@ describe("doctests of sympy.discrete.transforms", () => {
 });
 
 describe("sympy/discrete/tests/test_transforms.py", () => {
+  it("test_fft_ifft:9", () => {
+    expect(sympyStr([])).toBe('[]');
+  });
+  it("test_fft_ifft:9 (2)", () => {
+    expect(sympyStr(fft([rational(5, 3)]))).toBe('[5/3]');
+  });
+  it("test_fft_ifft:9 (3)", () => {
+    expect(sympyStr([])).toBe('[]');
+  });
+  it("test_fft_ifft:9 (4)", () => {
+    expect(sympyStr(ifft([rational(5, 3)]))).toBe('[5/3]');
+  });
   it("test_fft_ifft:18", () => {
     expect(sympyStr(fft([0, 1, 2, 3, 4, 5]))).toBe('[15, -7*sqrt(2)/2 - 4 - sqrt(2)*I/2 + 2*I, 2 + 3*I, -4 + 7*sqrt(2)/2 - 2*I - sqrt(2)*I/2, -3, -4 + 7*sqrt(2)/2 + sqrt(2)*I/2 + 2*I, 2 - 3*I, -7*sqrt(2)/2 - 4 - 2*I + sqrt(2)*I/2]');
   });
@@ -101,6 +113,18 @@ describe("sympy/discrete/tests/test_transforms.py", () => {
   it("test_fft_ifft:29", () => {
     const x = new Sym('x', { real: true });
     expect(() => ifft([x, new Mul([rational(2), x]), new Mul([rational(3), new Pow(x, rational(2))]), new Mul([rational(4), new Pow(x, rational(3))])])).toThrow(RangeError);
+  });
+  it("test_ntt_intt:39", () => {
+    expect(sympyStr([])).toBe('[]');
+  });
+  it("test_ntt_intt:39 (2)", () => {
+    expect(sympyStr(ntt([5], 998244353))).toBe('[5]');
+  });
+  it("test_ntt_intt:39 (3)", () => {
+    expect(sympyStr([])).toBe('[]');
+  });
+  it("test_ntt_intt:39 (4)", () => {
+    expect(sympyStr(intt([5], 998244353))).toBe('[5]');
   });
   it("test_ntt_intt:46", () => {
     expect(sympyStr(ntt([0, 1, 2, 3, 4, 5], 998244353))).toBe('[15, 801133602, 738493201, 334102277, 998244350, 849020224, 259751156, 12232587]');
@@ -131,6 +155,18 @@ describe("sympy/discrete/tests/test_transforms.py", () => {
   });
   it("test_ntt_intt:58", () => {
     expect(() => ntt([new Float(1), new Float(2), new Float(3)], 998244353)).toThrow(RangeError);
+  });
+  it("test_fwht_ifwht:62", () => {
+    expect(sympyStr([])).toBe('[]');
+  });
+  it("test_fwht_ifwht:62 (2)", () => {
+    expect(sympyStr(fwht([rational(7, 4)]))).toBe('[7/4]');
+  });
+  it("test_fwht_ifwht:62 (3)", () => {
+    expect(sympyStr([])).toBe('[]');
+  });
+  it("test_fwht_ifwht:62 (4)", () => {
+    expect(sympyStr(ifwht([rational(7, 4)]))).toBe('[7/4]');
   });
   it("test_fwht_ifwht:68", () => {
     expect(sympyStr(fwht([213, 321, 43235, 5325, 312, 53]))).toBe('[49459, 38061, -47661, -37759, 48729, 37543, -48391, -38277]');
@@ -167,6 +203,30 @@ describe("sympy/discrete/tests/test_transforms.py", () => {
   });
   it("test_fwht_ifwht:106", () => {
     expect(sympyStr(fwht([0, 1, 2, 3, 4, 5]))).toBe('[15, -3, 5, -1, -3, -1, -13, 1]');
+  });
+  it("test_mobius_transform:110", () => {
+    expect(sympyStr([])).toBe('[]');
+  });
+  it("test_mobius_transform:110 (2)", () => {
+    expect(sympyStr([])).toBe('[]');
+  });
+  it("test_mobius_transform:110 (3)", () => {
+    expect(sympyStr([])).toBe('[]');
+  });
+  it("test_mobius_transform:110 (4)", () => {
+    expect(sympyStr([])).toBe('[]');
+  });
+  it("test_mobius_transform:110 (5)", () => {
+    expect(sympyStr(mobiusTransform([rational(7, 4)], { subset: true }))).toBe('[7/4]');
+  });
+  it("test_mobius_transform:110 (6)", () => {
+    expect(sympyStr(inverseMobiusTransform([rational(7, 4)], { subset: true }))).toBe('[7/4]');
+  });
+  it("test_mobius_transform:110 (7)", () => {
+    expect(sympyStr(mobiusTransform([rational(7, 4)], { subset: false }))).toBe('[7/4]');
+  });
+  it("test_mobius_transform:110 (8)", () => {
+    expect(sympyStr(inverseMobiusTransform([rational(7, 4)], { subset: false }))).toBe('[7/4]');
   });
   it("test_mobius_transform:116", () => {
     const [x, y] = symbols('x y');

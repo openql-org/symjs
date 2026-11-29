@@ -236,6 +236,11 @@ describe("sympy/combinatorics/tests/test_fp_groups.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  it("test_subgroup_presentations:122", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new FreeGroup([x, y]);
+    expect(sympyMatches(reidemeisterPresentation(new FpGroup(v1, [new FreeGroup([x, y]).dtype([[x, 3]]), new FreeGroup([x, y]).dtype([[y, 5]]), v1.dtype([[x, 1], [y, 1], [x, 1], [y, 1]])]), [new FreeGroup([x, y]).dtype([[x, 1], [y, 1]]), new FreeGroup([x, y]).dtype([[x, -1], [y, -1], [x, 1], [y, 1], [x, 1]])]), '((y_1, y_2), (y_1**2, y_2**3, y_2*y_1*y_2*y_1*y_2*y_1))')).toBe(true);
+  });
   it("test_subgroup_presentations:127", () => {
     const [x, y] = symbols('x y');
     const unicode = pprintUseUnicode(false);
@@ -314,6 +319,11 @@ describe("sympy/combinatorics/tests/test_fp_groups.py", () => {
     const v2 = new FreeGroup([x, y]);
     expect(sympyStr(new GroupHomomorphism(new FpGroup(v1, [v1.dtype([[y_0, 4]])]), new FpGroup(v2, [new FreeGroup([x, y]).dtype([[x, 4]]), new FreeGroup([x, y]).dtype([[y, 2]]), v2.dtype([[x, 1], [y, 1], [x, -1], [y, 1]])]), [[new FreeGroup([y_0]).dtype([[y_0, 1]]), new FreeGroup([x, y]).dtype([[y, 1], [x, -1]])]]).apply([new FreeGroup([y_0]).dtype([[y_0, 1]])]))).toBe('[y*x**-1]');
   });
+  it("test_fp_subgroup:174", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new FreeGroup([x, y]);
+    expect(sympyStr(new FpSubgroup(new FpGroup(v1, [new FreeGroup([x, y]).dtype([[x, 4]]), new FreeGroup([x, y]).dtype([[y, 2]]), v1.dtype([[x, 1], [y, 1], [x, -1], [y, 1]])]), [new FreeGroup([x, y]).dtype([[x, 1], [y, 1]])], false).contains(new FreeGroup([x, y]).dtype([[y, 1], [x, -1]])))).toBe('True');
+  });
   it("test_fp_subgroup:175", () => {
     const [y_0, x, y] = symbols('y_0 x y');
     const v1 = new FreeGroup([y_0]);
@@ -341,6 +351,11 @@ describe("sympy/combinatorics/tests/test_fp_groups.py", () => {
     const v2 = new FreeGroup([x, y]);
     expect(sympyStr(new GroupHomomorphism(new FpGroup(v1, [v1.dtype([[y_0, 2]])]), new FpGroup(v2, [new FreeGroup([x, y]).dtype([[x, 4]]), new FreeGroup([x, y]).dtype([[y, 2]]), v2.dtype([[x, 1], [y, 1], [x, -1], [y, 1]])]), [[new FreeGroup([y_0]).dtype([[y_0, 1]]), new FreeGroup([x, y]).dtype([[y, 1]])]]).apply(new FreeGroup([y_0]).dtype([[y_0, 3]])))).toBe('y**3');
   });
+  it("test_fp_subgroup:174 (2)", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new FreeGroup([x, y]);
+    expect(sympyStr(new FpSubgroup(new FpGroup(v1, [new FreeGroup([x, y]).dtype([[x, 4]]), new FreeGroup([x, y]).dtype([[y, 2]]), v1.dtype([[x, 1], [y, 1], [x, -1], [y, 1]])]), [new FreeGroup([x, y]).dtype([[x, -1], [y, 1], [x, 1]])], false).contains(new FreeGroup([x, y]).dtype([[y, 1]])))).toBe('True');
+  });
   it("test_fp_subgroup:175 (2)", () => {
     const [y_0, x, y] = symbols('y_0 x y');
     const v1 = new FreeGroup([y_0]);
@@ -351,6 +366,16 @@ describe("sympy/combinatorics/tests/test_fp_groups.py", () => {
     const [x, y] = symbols('x y');
     const v1 = new FreeGroup([x, y]);
     expect(sympyStr(new FpSubgroup(new FpGroup(v1, [new FreeGroup([x, y]).dtype([[x, 4]]), new FreeGroup([x, y]).dtype([[y, 2]]), v1.dtype([[x, 1], [y, 1], [x, -1], [y, 1]])]), [new FreeGroup([x, y]).dtype([[y, 1]])], false).order())).toBe('2');
+  });
+  it("test_fp_subgroup:174 (3)", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new FreeGroup([x, y]);
+    expect(sympyStr(new FpSubgroup(new FpGroup(v1, [new FreeGroup([x, y]).dtype([[x, 3]]), new FreeGroup([x, y]).dtype([[y, 5]]), v1.dtype([[x, 1], [y, 1], [x, 1], [y, 1]])]), [new FreeGroup([x, y]).dtype([[x, 1], [y, 1]]), new FreeGroup([x, y]).dtype([[x, -1], [y, -1], [x, 1], [y, 1], [x, 1]])], false).contains(new FreeGroup([x, y]).dtype([[x, 1], [y, 1]])))).toBe('True');
+  });
+  it("test_fp_subgroup:174 (4)", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new FreeGroup([x, y]);
+    expect(sympyStr(new FpSubgroup(new FpGroup(v1, [new FreeGroup([x, y]).dtype([[x, 3]]), new FreeGroup([x, y]).dtype([[y, 5]]), v1.dtype([[x, 1], [y, 1], [x, 1], [y, 1]])]), [new FreeGroup([x, y]).dtype([[x, 1], [y, 1]]), new FreeGroup([x, y]).dtype([[x, -1], [y, -1], [x, 1], [y, 1], [x, 1]])], false).contains(new FreeGroup([x, y]).dtype([[x, -1], [y, 2], [x, -1]])))).toBe('True');
   });
   it("test_fp_subgroup:175 (3)", () => {
     const [y_1, y_2, x, y] = symbols('y_1 y_2 x y');

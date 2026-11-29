@@ -220,6 +220,10 @@ describe("sympy/calculus/tests/test_util.py", () => {
     const x = new Sym('x');
     expect(() => functionRange(new Mul([rational(1, 2), fn('sin', [x], { evaluate: false })]), x, Naturals)).toThrow(NotImplementedError);
   });
+  it.fails("test_function_range1:71", () => {
+    const x = new Sym('x');
+    expect(sympyStr(functionRange(new Add([rational(1), new Pow(fn('tan', [x], { evaluate: false }), rational(2)), new Pow(fn('tan', [new Mul([rational(3), x])], { evaluate: false }), rational(2))]), x, Reals))).toBe('Interval(1, oo)');
+  });
   it("test_continuous_domain:75", () => {
     const x = new Sym('x');
     expect(sympyStr(continuousDomain(fn('sin', [x], { evaluate: false }), x, interval(rational(0), new Mul([rational(2), pi]), false, false)))).toBe('Interval(0, 2*pi)');
@@ -369,6 +373,10 @@ describe("sympy/calculus/tests/test_util.py", () => {
   it("test_continuous_domain:135", () => {
     const x = new Sym('x');
     expect(sympyStr(continuousDomain(new Add([x, fn('gamma', [pi])]), x, Reals))).toBe('Reals');
+  });
+  it.fails("test_continuous_domain_neg_power:149", () => {
+    const x = new Sym('x');
+    expect(sympyStr(continuousDomain(new Pow(new Add([rational(-2), x]), new Add([rational(1), new Mul([rational(-1), x])])), x, Reals))).toBe('Interval.open(2, oo)');
   });
   it("test_not_empty_in:153", () => {
     const x = new Sym('x');
@@ -598,6 +606,30 @@ describe("sympy/calculus/tests/test_util.py", () => {
   it("test_periodicity:230", () => {
     const x = new Sym('x');
     expect(sympyStr(periodicity(fn('abs', [fn('sin', [fn('abs', [fn('sin', [x], { evaluate: false })], { evaluate: false })], { evaluate: false })], { evaluate: false }), x))).toBe('pi');
+  });
+  it("test_periodicity:231", () => {
+    const x = new Sym('x');
+    expect(sympyStr(periodicity(fn('abs', [fn('cos', [x], { evaluate: false })], { evaluate: false }), x))).toBe('pi');
+  });
+  it("test_periodicity:231 (2)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(periodicity(fn('abs', [fn('sin', [x], { evaluate: false })], { evaluate: false }), x))).toBe('pi');
+  });
+  it("test_periodicity:231 (3)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(periodicity(fn('abs', [fn('sec', [x], { evaluate: false })], { evaluate: false }), x))).toBe('pi');
+  });
+  it("test_periodicity:231 (4)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(periodicity(fn('abs', [fn('csc', [x], { evaluate: false })], { evaluate: false }), x))).toBe('pi');
+  });
+  it("test_periodicity:231 (5)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(periodicity(fn('abs', [fn('tan', [x], { evaluate: false })], { evaluate: false }), x))).toBe('pi');
+  });
+  it("test_periodicity:231 (6)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(periodicity(fn('abs', [fn('cot', [x], { evaluate: false })], { evaluate: false }), x))).toBe('pi');
   });
   it("test_periodicity:233", () => {
     const x = new Sym('x');

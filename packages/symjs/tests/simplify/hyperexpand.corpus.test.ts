@@ -96,6 +96,38 @@ describe("sympy/simplify/tests/test_hyperexpand.py", () => {
   //   assert isinstance(Sum(binomial(2, z)*z**2, (z, 0, a)).doit(), Expr)
   //   => True
   it.todo("test_hyperexpand:54");
+  // a callback parameter outside its callback
+  //   assert can_do([S.Half], [Rational(9, 2)])
+  //   => True
+  it.todo("test_roach:83");
+  // a callback parameter outside its callback
+  //   assert can_do([], [1, Rational(5, 2), 4])
+  //   => True
+  it.todo("test_roach:84");
+  // a callback parameter outside its callback
+  //   assert can_do([Rational(-1, 2), 1, 2], [3, 4])
+  //   => True
+  it.todo("test_roach:85");
+  // a callback parameter outside its callback
+  //   assert can_do([Rational(1, 3)], [Rational(-2, 3), Rational(-1, 2), S.Half, 1])
+  //   => True
+  it.todo("test_roach:86");
+  // a callback parameter outside its callback
+  //   assert can_do([Rational(-3, 2), Rational(-1, 2)], [Rational(-5, 2), 1])
+  //   => True
+  it.todo("test_roach:87");
+  // a callback parameter outside its callback
+  //   assert can_do([Rational(-3, 2), ], [Rational(-1, 2), S.Half])
+  //   => True
+  it.todo("test_roach:88");
+  // a callback parameter outside its callback
+  //   assert can_do([Rational(-3, 2), Rational(-1, 2)], [2])
+  //   => True
+  it.todo("test_roach:89");
+  // a callback parameter outside its callback
+  //   assert can_do([Rational(-1, 2), S.Half, 1], [Rational(3, 2), Rational(5, 2)])
+  //   => True
+  it.todo("test_roach_fail:96");
   it("test_polynomial:105", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpand(hyper([], [rational(-1)], z, { evaluate: false })))).toBe('oo');
@@ -108,6 +140,10 @@ describe("sympy/simplify/tests/test_hyperexpand.py", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpand(hyper([rational(0), rational(0)], [rational(-1)], z, { evaluate: false })))).toBe('1');
   });
+  // a callback parameter outside its callback
+  //   assert can_do([-5, -2, randcplx(), randcplx()], [-10, randcplx()])
+  //   => True
+  it.todo("test_polynomial:108");
   it("test_polynomial:109", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpand(hyper([rational(-1), rational(1)], [rational(-2)], z, { evaluate: false })))).toBe('z/2 + 1');
@@ -328,6 +364,18 @@ describe("sympy/simplify/tests/test_hyperexpand.py", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpand(meijerg([], [], [rational(0)], [rational(1, 2)], new Mul([rational(1, 4), new Pow(z, rational(2))]))))).toBe('cos(z)/sqrt(pi)');
   });
+  // a callback parameter outside its callback
+  //   assert can_do_meijer([], [a], [a - 1, a - S.Half], [])
+  //   => True
+  it.todo("test_meijerg_expand:376");
+  // a primitive result that no library call returned
+  //   assert can_do_meijer([], [], [a/2], [-a/2], False)
+  //   => True
+  it.todo("test_meijerg_expand:377");
+  // a callback parameter outside its callback
+  //   assert can_do_meijer([a], [b], [a], [b, a - 1])
+  //   => True
+  it.todo("test_meijerg_expand:378");
   it("test_meijerg_expand:381", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpand(meijerg([rational(1)], [], [], [rational(0)], z)))).toBe('Piecewise((0, Abs(z) < 1), (1, 1/Abs(z) < 1), (meijerg(((1,), ()), ((), (0,)), z), True))');
@@ -335,6 +383,70 @@ describe("sympy/simplify/tests/test_hyperexpand.py", () => {
   it("test_meijerg_expand:384", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpand(meijerg([], [rational(1)], [rational(0)], [], z)))).toBe('Piecewise((1, Abs(z) < 1), (0, 1/Abs(z) < 1), (meijerg(((), (1,)), ((0,), ()), z), True))');
+  });
+  // a callback parameter outside its callback
+  //   assert can_do_meijer([], [], [a + b/2], [a, a - b/2, a + S.Half])
+  //   => True
+  it.todo("test_meijerg_expand:389");
+  // a primitive result that no library call returned
+  //   assert can_do_meijer(
+  //           [], [], [a], [b], False)
+  //   => True
+  it.todo("test_meijerg_expand:390");
+  // a callback parameter outside its callback
+  //   assert can_do_meijer([], [S.Half], [a], [-a])
+  //   => True
+  it.todo("test_meijerg_expand:392");
+  // a callback parameter outside its callback
+  //   assert can_do_meijer([], [], [a, b], [])
+  //   => True
+  it.todo("test_meijerg_expand:393");
+  // a callback parameter outside its callback
+  //   assert can_do_meijer([], [], [a, b], [])
+  //   => True
+  it.todo("test_meijerg_expand:394");
+  // a callback parameter outside its callback
+  //   assert can_do_meijer([], [], [a, a + S.Half], [b, b + S.Half])
+  //   => True
+  it.todo("test_meijerg_expand:395");
+  // a primitive result that no library call returned
+  //   assert can_do_meijer([], [], [a, -a], [0, S.Half], False)
+  //   => True
+  it.todo("test_meijerg_expand:396");
+  // a callback parameter outside its callback
+  //   assert can_do_meijer([], [], [a, a + S.Half, b, b + S.Half], [])
+  //   => True
+  it.todo("test_meijerg_expand:397");
+  // a callback parameter outside its callback
+  //   assert can_do_meijer([S.Half], [], [0], [a, -a])
+  //   => True
+  it.todo("test_meijerg_expand:398");
+  // a primitive result that no library call returned
+  //   assert can_do_meijer([S.Half], [], [a], [0, -a], False)
+  //   => True
+  it.todo("test_meijerg_expand:399");
+  // a primitive result that no library call returned
+  //   assert can_do_meijer([], [a - S.Half], [a, b], [a - S.Half], False)
+  //   => True
+  it.todo("test_meijerg_expand:400");
+  // a primitive result that no library call returned
+  //   assert can_do_meijer([], [a + S.Half], [a + b, a - b, a], [], False)
+  //   => True
+  it.todo("test_meijerg_expand:401");
+  // a primitive result that no library call returned
+  //   assert can_do_meijer([a + S.Half], [], [b, 2*a - b, a], [], False)
+  //   => True
+  it.todo("test_meijerg_expand:402");
+  it("test_meijerg_expand:405", () => {
+    const [a, b, z] = symbols('a b z');
+    const v1 = z;
+    const v2 = b;
+    const v3 = new Add([rational(2, 5), new Mul([rational(67, 50), I])]);
+    const v4 = a;
+    const v5 = new Add([rational(33, 50), new Mul([rational(12, 5), I])]);
+    const v6 = new Add([Float.fromPrec({ man: 1522015445431757n, exp: -49n }, 53), new Mul([Float.fromPrec({ man: -3936287719184617n, exp: -52n }, 53), I])]);
+    const v7 = evalf(subs(subs(evalf(subs(subs(meijerg([], [], [], [a, b], v1), [[v2, v3], [v4, v5]]), [[v1, v6]])), [[v2, v3], [v4, v5]]), [[v1, v6]]));
+    expect(sympyStr(comp(v7, v7, 0.000001))).toBe('True');
   });
   it.fails("test_meijerg_expand:408", () => {
     const z = new Sym('z');
@@ -364,6 +476,18 @@ describe("sympy/simplify/tests/test_hyperexpand.py", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpand(meijerg([rational(0)], [], [rational(0), rational(0)], [], z)))).toBe('exp(z)*expint(1, z)');
   });
+  // a callback parameter outside its callback
+  //   assert can_do_meijer([a], [], [b, a + 1], [])
+  //   => True
+  it.todo("test_meijerg_lookup:435");
+  // a callback parameter outside its callback
+  //   assert can_do_meijer([a], [], [b + 2, a], [])
+  //   => True
+  it.todo("test_meijerg_lookup:436");
+  // a callback parameter outside its callback
+  //   assert can_do_meijer([a], [], [b - 2, a], [])
+  //   => True
+  it.todo("test_meijerg_lookup:437");
   it("test_meijerg_lookup:439", () => {
     const [a, z] = symbols('a z');
     expect(sympyStr(hyperexpand(meijerg([a], [], [a, a, new Add([rational(-1, 2), a])], [], z)))).toBe('-sqrt(pi)*z**(a - 1/2)*(2*(Si(2*sqrt(z)) - pi/2)*cos(2*sqrt(z)) - 2*sin(2*sqrt(z))*Ci(2*sqrt(z)))');
@@ -372,6 +496,26 @@ describe("sympy/simplify/tests/test_hyperexpand.py", () => {
     const [z, a] = symbols('z a');
     expect(sympyStr(new Mul([rational(-1), new Pow(pi, rational(1, 2)), new Pow(z, new Add([rational(-1, 2), a]))]).mul(new Add([new Mul([rational(-2), fn('Ci', [new Mul([rational(2), new Pow(z, rational(1, 2))])]), fn('sin', [new Mul([rational(2), new Pow(z, rational(1, 2))])], { evaluate: false })]), new Mul([rational(2), new Add([new Mul([rational(-1, 2), pi]), fn('Si', [new Mul([rational(2), new Pow(z, rational(1, 2))])])]), fn('cos', [new Mul([rational(2), new Pow(z, rational(1, 2))])], { evaluate: false })])])))).toBe('-sqrt(pi)*z**(a - 1/2)*(2*(Si(2*sqrt(z)) - pi/2)*cos(2*sqrt(z)) - 2*sin(2*sqrt(z))*Ci(2*sqrt(z)))');
   });
+  // a callback parameter outside its callback
+  //   assert can_do_meijer([a - 1], [], [a + 2, a - Rational(3, 2), a + 1], [])
+  //   => True
+  it.todo("test_meijerg_lookup:444");
+  // a callback parameter outside its callback
+  //   assert can_do_meijer([], [], [a + S.Half], [a, a - b/2, a + b/2])
+  //   => True
+  it.todo("test_meijerg_expand_fail:453");
+  // a callback parameter outside its callback
+  //   assert can_do_meijer([], [], [3*a - S.Half, a, -a - S.Half], [a - S.Half])
+  //   => True
+  it.todo("test_meijerg_expand_fail:455");
+  // a callback parameter outside its callback
+  //   assert can_do_meijer([], [], [0, a - S.Half, -a - S.Half], [S.Half])
+  //   => True
+  it.todo("test_meijerg_expand_fail:456");
+  // a callback parameter outside its callback
+  //   assert can_do_meijer([S.Half], [], [-a, a], [0])
+  //   => True
+  it.todo("test_meijerg_expand_fail:459");
   it("test_meijerg:494", () => {
     expect(sympyMatches(new G_Function([new Add([rational(11, 25), new Mul([rational(-83, 25), I])])], [new Add([rational(7, 25), new Mul([rational(19, 50), I])]), new Add([rational(7, 25), new Mul([rational(17, 25), I])])], [new Add([rational(9, 25), new Mul([rational(163, 25), I])])], [new Add([rational(21, 50), new Mul([rational(14, 25), I])]), new Add([rational(19, 50), new Mul([rational(1, 2), I])])]).an, '(11/25 - 83*I/25,)')).toBe(true);
   });
@@ -386,6 +530,53 @@ describe("sympy/simplify/tests/test_hyperexpand.py", () => {
   //   assert set(niq.bq) == {b3, b4}
   //   => {21/50 + 14*I/25, 19/50 + I/2}
   it.todo("test_meijerg:497");
+  // a primitive result that no library call returned
+  //   assert t(meijerg([], [1, 1], [0, 0], [], z), -log(z), 0)
+  //   => True
+  it.todo("test_meijerg_confluence:550");
+  // a primitive result that no library call returned
+  //   assert t(meijerg(
+  //           [], [3, 1], [0, 0], [], z), -z**2/4 + z - log(z)/2 - Rational(3, 4), 0)
+  //   => True
+  it.todo("test_meijerg_confluence:551");
+  // a primitive result that no library call returned
+  //   assert t(meijerg([], [3, 1], [-1, 0], [], z),
+  //                z**2/12 - z/2 + log(z)/2 + Rational(1, 4) + 1/(6*z), 0)
+  //   => True
+  it.todo("test_meijerg_confluence:553");
+  // a primitive result that no library call returned
+  //   assert t(meijerg([], [1, 1, 1, 1], [0, 0, 0, 0], [], z), -log(z)**3/6, 0)
+  //   => True
+  it.todo("test_meijerg_confluence:555");
+  // a primitive result that no library call returned
+  //   assert t(meijerg([1, 1], [], [], [0, 0], z), 0, -log(1/z))
+  //   => True
+  it.todo("test_meijerg_confluence:556");
+  // a primitive result that no library call returned
+  //   assert t(meijerg([1, 1], [2, 2], [1, 1], [0, 0], z),
+  //                -z*log(z) + 2*z, -log(1/z) + 2)
+  //   => True
+  it.todo("test_meijerg_confluence:557");
+  // a primitive result that no library call returned
+  //   assert t(meijerg([S.Half], [1, 1], [0, 0], [Rational(3, 2)], z), log(z)/2 - 1, 0)
+  //   => True
+  it.todo("test_meijerg_confluence:559");
+  // a callback parameter outside its callback
+  //   assert u([], [1], [0, 0], [])
+  //   => True
+  it.todo("test_meijerg_confluence:567");
+  // a callback parameter outside its callback
+  //   assert u([1, 1], [], [], [0])
+  //   => True
+  it.todo("test_meijerg_confluence:568");
+  // a callback parameter outside its callback
+  //   assert u([1, 1], [2, 2, 5], [1, 1, 6], [0, 0])
+  //   => True
+  it.todo("test_meijerg_confluence:569");
+  // a callback parameter outside its callback
+  //   assert u([1, 1], [2, 2, 5], [1, 1, 6], [0])
+  //   => True
+  it.todo("test_meijerg_confluence:570");
   it("test_meijerg_with_Floats:579", () => {
     expect(sympyStr(RR.context.almosteq(Float.fromPrec({ man: 562949953421325n, exp: -49n }, 53), new Float(1), { relEps: new Float(1e-12) }))).toBe('True');
   });
@@ -433,6 +624,14 @@ describe("sympy/simplify/tests/test_hyperexpand.py", () => {
     const [a, z] = symbols('a z');
     expect(sympyStr(hyperexpand(hyper([rational(1), rational(3, 2), a], [rational(1, 2), new Add([rational(1), a])], z, { evaluate: false })))).toBe('-2*a/(z - 1) + (-2*a**2 + a)*lerchphi(z, 1, a)');
   });
+  // a callback parameter outside its callback
+  //   assert can_do([2, 2, 2], [1, 1])
+  //   => True
+  it.todo("test_lerchphi:610");
+  // a callback parameter outside its callback
+  //   assert can_do([1, 1, 1, b + 5], [2, 2, b], div=10)
+  //   => True
+  it.todo("test_lerchphi:614");
   // a primitive result that no library call returned
   //   assert can_do(
   //           [1, a, a, a, b + 5], [a + 1, a + 1, a + 1, b], numerical=False)
@@ -496,10 +695,7554 @@ describe("sympy/simplify/tests/test_hyperexpand.py", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(simplify(new Mul([new Pow(fn('gamma', [new Add([rational(2), n])]), rational(-1)), new Add([rational(1), n]), fn('gamma', [new Add([rational(1), n])]), fn('lowergamma', [new Add([rational(1), n]), z], { evaluate: false })]), { inverse: false, rational: false, doit: true }))).toBe('lowergamma(n + 1, z)');
   });
+  // a callback parameter outside its callback
+  //   assert can_do([1, (3 + I)/2, (3 - I)/2], [Rational(3, 2), 2])
+  //   => True
+  it.todo("test_prudnikov_misc:681");
+  // a callback parameter outside its callback
+  //   assert can_do([S.Half, a - 1], [Rational(3, 2), a + 1], lowerplane=True)
+  //   => True
+  it.todo("test_prudnikov_misc:682");
+  // a callback parameter outside its callback
+  //   assert can_do([], [b + 1])
+  //   => True
+  it.todo("test_prudnikov_misc:683");
+  // a callback parameter outside its callback
+  //   assert can_do([a], [a - 1, b + 1])
+  //   => True
+  it.todo("test_prudnikov_misc:684");
+  // a callback parameter outside its callback
+  //   assert can_do([a], [a - S.Half, 2*a])
+  //   => True
+  it.todo("test_prudnikov_misc:686");
+  // a callback parameter outside its callback
+  //   assert can_do([a], [a - S.Half, 2*a + 1])
+  //   => True
+  it.todo("test_prudnikov_misc:687");
+  // a callback parameter outside its callback
+  //   assert can_do([a], [a - S.Half, 2*a - 1])
+  //   => True
+  it.todo("test_prudnikov_misc:688");
+  // a callback parameter outside its callback
+  //   assert can_do([a], [a + S.Half, 2*a])
+  //   => True
+  it.todo("test_prudnikov_misc:689");
+  // a callback parameter outside its callback
+  //   assert can_do([a], [a + S.Half, 2*a + 1])
+  //   => True
+  it.todo("test_prudnikov_misc:690");
+  // a callback parameter outside its callback
+  //   assert can_do([a], [a + S.Half, 2*a - 1])
+  //   => True
+  it.todo("test_prudnikov_misc:691");
+  // a callback parameter outside its callback
+  //   assert can_do([S.Half], [b, 2 - b])
+  //   => True
+  it.todo("test_prudnikov_misc:692");
+  // a callback parameter outside its callback
+  //   assert can_do([S.Half], [b, 3 - b])
+  //   => True
+  it.todo("test_prudnikov_misc:693");
+  // a callback parameter outside its callback
+  //   assert can_do([1], [2, b])
+  //   => True
+  it.todo("test_prudnikov_misc:694");
+  // a callback parameter outside its callback
+  //   assert can_do([a, a + S.Half], [2*a, b, 2*a - b + 1])
+  //   => True
+  it.todo("test_prudnikov_misc:696");
+  // a callback parameter outside its callback
+  //   assert can_do([a, a + S.Half], [S.Half, 2*a, 2*a + S.Half])
+  //   => True
+  it.todo("test_prudnikov_misc:697");
+  // a callback parameter outside its callback
+  //   assert can_do([a], [a + 1], lowerplane=True)
+  //   => True
+  it.todo("test_prudnikov_misc:698");
+  // a callback parameter outside its callback
+  //   assert can_do([a, -a], [S.Half])
+  //   => True
+  it.todo("test_prudnikov_1:707");
+  // a callback parameter outside its callback
+  //   assert can_do([a, 1 - a], [S.Half])
+  //   => True
+  it.todo("test_prudnikov_1:708");
+  // a callback parameter outside its callback
+  //   assert can_do([a, 1 - a], [Rational(3, 2)])
+  //   => True
+  it.todo("test_prudnikov_1:709");
+  // a callback parameter outside its callback
+  //   assert can_do([a, 2 - a], [S.Half])
+  //   => True
+  it.todo("test_prudnikov_1:710");
+  // a callback parameter outside its callback
+  //   assert can_do([a, 2 - a], [Rational(3, 2)])
+  //   => True
+  it.todo("test_prudnikov_1:711");
+  // a callback parameter outside its callback
+  //   assert can_do([a, 2 - a], [Rational(3, 2)])
+  //   => True
+  it.todo("test_prudnikov_1:712");
+  // a callback parameter outside its callback
+  //   assert can_do([a, a + S.Half], [2*a - 1])
+  //   => True
+  it.todo("test_prudnikov_1:713");
+  // a callback parameter outside its callback
+  //   assert can_do([a, a + S.Half], [2*a])
+  //   => True
+  it.todo("test_prudnikov_1:714");
+  // a callback parameter outside its callback
+  //   assert can_do([a, a + S.Half], [2*a + 1])
+  //   => True
+  it.todo("test_prudnikov_1:715");
+  // a callback parameter outside its callback
+  //   assert can_do([a, a + S.Half], [S.Half])
+  //   => True
+  it.todo("test_prudnikov_1:716");
+  // a callback parameter outside its callback
+  //   assert can_do([a, a + S.Half], [Rational(3, 2)])
+  //   => True
+  it.todo("test_prudnikov_1:717");
+  // a callback parameter outside its callback
+  //   assert can_do([a, a/2 + 1], [a/2])
+  //   => True
+  it.todo("test_prudnikov_1:718");
+  // a callback parameter outside its callback
+  //   assert can_do([1, b], [2])
+  //   => True
+  it.todo("test_prudnikov_1:719");
   // a primitive result that no library call returned
   //   assert can_do([1, b], [b + 1], numerical=False)
   //   => True
   it.todo("test_prudnikov_1:720");
+  // a callback parameter outside its callback
+  //   assert can_do([a], [2*a])
+  //   => True
+  it.todo("test_prudnikov_1:723");
+  // a callback parameter outside its callback
+  //   assert can_do([a], [2*a + 1])
+  //   => True
+  it.todo("test_prudnikov_1:724");
+  // a callback parameter outside its callback
+  //   assert can_do([a], [2*a - 1])
+  //   => True
+  it.todo("test_prudnikov_1:725");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, -h], [h])
+  //   => True
+  it.todo("test_prudnikov_2:731");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, h], [3*h])
+  //   => True
+  it.todo("test_prudnikov_2:732");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, h], [5*h])
+  //   => True
+  it.todo("test_prudnikov_2:733");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, h], [7*h])
+  //   => True
+  it.todo("test_prudnikov_2:734");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, 1], [h])
+  //   => True
+  it.todo("test_prudnikov_2:735");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (2)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (3)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (4)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (5)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (6)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (7)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (8)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (9)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (10)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (11)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (12)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (13)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (14)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (15)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (16)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (17)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (18)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (19)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (20)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (21)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (22)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (23)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (24)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (25)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (26)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (27)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (28)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (29)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (30)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (31)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (32)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (33)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (34)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (35)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (36)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (37)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (38)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (39)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (40)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (41)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (42)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (43)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (44)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (45)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:743");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:743 (2)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:743 (3)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:743 (4)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:743 (5)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:743 (6)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:743 (7)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:743 (8)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:743 (9)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:743 (10)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:743 (11)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:743 (12)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:743 (13)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:743 (14)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:743 (15)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:743 (16)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (46)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (47)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (48)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (49)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (50)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (51)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (52)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (53)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (54)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (55)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (56)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (57)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (58)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (59)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (60)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (61)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (62)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (63)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (64)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (65)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (66)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (67)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (68)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (69)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (70)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (71)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (72)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (73)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (74)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (75)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (76)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (77)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (78)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (79)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (80)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (81)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (82)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (83)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (84)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (85)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (86)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (87)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (88)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (89)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:740 (90)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:743 (17)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:743 (18)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:743 (19)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:743 (20)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:743 (21)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:743 (22)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:743 (23)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:743 (24)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:743 (25)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:743 (26)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:743 (27)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:743 (28)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:743 (29)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:743 (30)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:743 (31)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, n], [m])
+  //   => True
+  it.todo("test_prudnikov_2:743 (32)");
+  // a callback parameter outside its callback
+  //   assert can_do([Rational(1, 4), Rational(3, 4)], [h])
+  //   => True
+  it.todo("test_prudnikov_3:748");
+  // a callback parameter outside its callback
+  //   assert can_do([Rational(1, 4), Rational(3, 4)], [3*h])
+  //   => True
+  it.todo("test_prudnikov_3:749");
+  // a callback parameter outside its callback
+  //   assert can_do([Rational(1, 3), Rational(2, 3)], [3*h])
+  //   => True
+  it.todo("test_prudnikov_3:750");
+  // a callback parameter outside its callback
+  //   assert can_do([Rational(3, 4), Rational(5, 4)], [h])
+  //   => True
+  it.todo("test_prudnikov_3:751");
+  // a callback parameter outside its callback
+  //   assert can_do([Rational(3, 4), Rational(5, 4)], [3*h])
+  //   => True
+  it.todo("test_prudnikov_3:752");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (2)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (3)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (4)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (5)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (6)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (7)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (8)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (9)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (10)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (11)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (12)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (13)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (14)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (15)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (16)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (17)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (18)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (19)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (20)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (21)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (22)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (23)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (24)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (25)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (26)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (27)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (28)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (29)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (30)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (31)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (32)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (33)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (34)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (35)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (36)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (37)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (38)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (39)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (40)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (41)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (42)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (43)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (44)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (45)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (46)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (47)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (48)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (49)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (50)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (51)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (52)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (53)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (54)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (55)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (56)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (57)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (58)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (59)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (60)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (61)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (62)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (63)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (64)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (65)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (66)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (67)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (68)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (69)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (70)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (71)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (72)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (73)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (74)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (75)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (76)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (77)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (78)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (79)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (80)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (81)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (82)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (83)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (84)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (85)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (86)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (87)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (88)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (89)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (90)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (91)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (92)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (93)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (94)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (95)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (96)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (97)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (98)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (99)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (100)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (101)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (102)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (103)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (104)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (105)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (106)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (107)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (108)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (109)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (110)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (111)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (112)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (113)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (114)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (115)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (116)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (117)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (118)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (119)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (120)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (121)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (122)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (123)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (124)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (125)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (126)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (127)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (128)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (129)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (130)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (131)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (132)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (133)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (134)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (135)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (136)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (137)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (138)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (139)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (140)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (141)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (142)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (143)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (144)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (145)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (146)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (147)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (148)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (149)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (150)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (151)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (152)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (153)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (154)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (155)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (156)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (157)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (158)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (159)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (160)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (161)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (162)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (163)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (164)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (165)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (166)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (167)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (168)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (169)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (170)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (171)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (172)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (173)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (174)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (175)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (176)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (177)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (178)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (179)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (180)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (181)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (182)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (183)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (184)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (185)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (186)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (187)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (188)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (189)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (190)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (191)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (192)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (193)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (194)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (195)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (196)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (197)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (198)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (199)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (200)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (201)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (202)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (203)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (204)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (205)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (206)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (207)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (208)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (209)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (210)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (211)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (212)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (213)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (214)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (215)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (216)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (217)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (218)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (219)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (220)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (221)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (222)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (223)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (224)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (225)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (226)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (227)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (228)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (229)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (230)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (231)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (232)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (233)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (234)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (235)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (236)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (237)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (238)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (239)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (240)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (241)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (242)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (243)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (244)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (245)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (246)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (247)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (248)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (249)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (250)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (251)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (252)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (253)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (254)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (255)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (256)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (257)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (258)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (259)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (260)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (261)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (262)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (263)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (264)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (265)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (266)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (267)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (268)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (269)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (270)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (271)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (272)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (273)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (274)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (275)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (276)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (277)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (278)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (279)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_3_slow:765 (280)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (2)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (3)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (4)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (5)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (6)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (7)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (8)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (9)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (10)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (11)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (12)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (13)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (14)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (15)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (16)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (17)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (18)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (19)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (20)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (21)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (22)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (23)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (24)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (25)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (26)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (27)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (28)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (29)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (30)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:777");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:777 (2)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:777 (3)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:777 (4)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:777 (5)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:777 (6)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:777 (7)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:777 (8)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:777 (9)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:777 (10)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:777 (11)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:777 (12)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (31)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (32)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (33)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (34)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (35)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (36)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (37)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (38)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (39)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (40)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (41)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (42)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (43)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (44)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (45)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (46)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (47)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (48)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (49)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (50)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (51)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (52)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (53)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (54)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (55)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (56)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (57)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (58)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (59)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (60)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:777 (13)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:777 (14)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:777 (15)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:777 (16)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:777 (17)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:777 (18)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:777 (19)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:777 (20)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:777 (21)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:777 (22)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:777 (23)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:777 (24)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (61)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (62)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (63)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (64)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (65)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (66)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (67)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (68)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (69)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (70)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (71)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (72)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (73)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (74)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (75)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (76)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (77)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (78)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (79)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (80)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (81)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (82)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (83)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (84)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (85)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (86)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (87)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (88)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (89)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:774 (90)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:777 (25)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:777 (26)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:777 (27)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:777 (28)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:777 (29)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:777 (30)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:777 (31)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:777 (32)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:777 (33)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:777 (34)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:777 (35)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_4:777 (36)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:788");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:788 (2)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:788 (3)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:788 (4)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:788 (5)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:788 (6)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:788 (7)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:788 (8)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:788 (9)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:788 (10)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:788 (11)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:788 (12)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:788 (13)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:788 (14)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:788 (15)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:788 (16)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:788 (17)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:788 (18)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:788 (19)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:788 (20)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:788 (21)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:788 (22)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:788 (23)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:788 (24)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:788 (25)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:788 (26)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:788 (27)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:788 (28)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:788 (29)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:788 (30)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:788 (31)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:788 (32)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:788 (33)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:788 (34)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:788 (35)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:788 (36)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (2)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (3)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (4)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (5)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (6)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (7)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (8)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (9)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (10)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (11)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (12)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (13)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (14)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (15)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (16)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (17)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (18)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (19)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (20)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (21)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (22)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (23)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (24)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (25)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (26)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (27)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (28)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (29)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (30)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (31)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (32)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (33)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (34)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (35)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (36)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (37)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (38)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (39)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (40)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (41)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (42)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (43)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (44)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (45)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (46)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (47)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (48)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (49)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (50)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (51)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (52)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (53)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (54)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (55)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (56)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (57)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (58)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (59)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (60)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (61)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (62)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (63)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (64)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (65)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (66)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (67)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (68)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (69)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (70)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (71)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (72)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (73)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (74)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (75)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (76)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (77)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (78)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (79)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (80)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (81)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (82)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (83)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:795 (84)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (2)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (3)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (4)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (5)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (6)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (7)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (8)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (9)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (10)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (11)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (12)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (13)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (14)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (15)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (16)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (17)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (18)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (19)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (20)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (21)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (22)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (23)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (24)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (25)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (26)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (27)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (28)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (29)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (30)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (31)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (32)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (33)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (34)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (35)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (36)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (37)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (38)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (39)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (40)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (41)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (42)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (43)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (44)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (45)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (46)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (47)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (48)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (49)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (50)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (51)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (52)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (53)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (54)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (55)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (56)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (57)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (58)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (59)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (60)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (61)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (62)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (63)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (64)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (65)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (66)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (67)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (68)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (69)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (70)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (71)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (72)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (73)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (74)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (75)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (76)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (77)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (78)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (79)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (80)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (81)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (82)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (83)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (84)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (85)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (86)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (87)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (88)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (89)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (90)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (91)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (92)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (93)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (94)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (95)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (96)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (97)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (98)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (99)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (100)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (101)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (102)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (103)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (104)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (105)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (106)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (107)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (108)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (109)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (110)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (111)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (112)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (113)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (114)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (115)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (116)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (117)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (118)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (119)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (120)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (121)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (122)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (123)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (124)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (125)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (126)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (127)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (128)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (129)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (130)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (131)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (132)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (133)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (134)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (135)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (136)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (137)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (138)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (139)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (140)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (141)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (142)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (143)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (144)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (145)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (146)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (147)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (148)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (149)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (150)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (151)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (152)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (153)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (154)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (155)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (156)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (157)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (158)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (159)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (160)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (161)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h, p, q], [r, s])
+  //   => True
+  it.todo("test_prudnikov_5:801 (162)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (2)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (3)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (4)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (5)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (6)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (7)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (8)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (9)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:815");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:815 (2)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:815 (3)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:815 (4)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:815 (5)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:815 (6)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (10)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (11)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (12)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (13)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (14)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (15)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (16)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (17)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (18)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:815 (7)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:815 (8)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:815 (9)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:815 (10)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:815 (11)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:815 (12)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (19)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (20)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (21)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (22)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (23)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (24)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (25)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (26)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (27)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:815 (13)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:815 (14)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:815 (15)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:815 (16)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:815 (17)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:815 (18)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (28)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (29)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (30)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (31)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (32)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (33)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (34)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (35)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (36)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:815 (19)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:815 (20)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:815 (21)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:815 (22)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:815 (23)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:815 (24)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (37)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (38)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (39)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (40)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (41)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (42)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (43)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (44)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (45)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:815 (25)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:815 (26)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:815 (27)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:815 (28)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:815 (29)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:815 (30)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (46)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (47)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (48)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (49)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (50)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (51)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (52)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (53)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:812 (54)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:815 (31)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:815 (32)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:815 (33)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:815 (34)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:815 (35)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:815 (36)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (2)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (3)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (4)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (5)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (6)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (7)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (8)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (9)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (10)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (11)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (12)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (13)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (14)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (15)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (16)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (17)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (18)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (19)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (20)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (21)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (22)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (23)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (24)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (25)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (26)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (27)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (28)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (29)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (30)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (31)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (32)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (33)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (34)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (35)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (36)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (37)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (38)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (39)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (40)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (41)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (42)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (43)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (44)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (45)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (46)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (47)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (48)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (49)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (50)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (51)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (52)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (53)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, q, p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_6:821 (54)");
+  // a callback parameter outside its callback
+  //   assert can_do([h, h, 5*h], [3*h, 3*h])
+  //   => True
+  it.todo("test_prudnikov_6:823");
+  // a callback parameter outside its callback
+  //   assert can_do([h, 1, 5*h], [3*h, 3*h])
+  //   => True
+  it.todo("test_prudnikov_6:824");
+  // a callback parameter outside its callback
+  //   assert can_do([h, 2, 2], [1, 3])
+  //   => True
+  it.todo("test_prudnikov_6:825");
+  // a callback parameter outside its callback
+  //   assert can_do([3], [6])
+  //   => True
+  it.todo("test_prudnikov_7:832");
+  // a callback parameter outside its callback
+  //   assert can_do([-h], [n])
+  //   => True
+  it.todo("test_prudnikov_7:836");
+  // a callback parameter outside its callback
+  //   assert can_do([-h], [n])
+  //   => True
+  it.todo("test_prudnikov_7:836 (2)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h], [n])
+  //   => True
+  it.todo("test_prudnikov_7:836 (3)");
+  // a callback parameter outside its callback
+  //   assert can_do([-h], [n])
+  //   => True
+  it.todo("test_prudnikov_7:836 (4)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (2)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (3)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (4)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (5)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (6)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (7)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (8)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (9)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (10)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (11)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (12)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (13)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (14)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (15)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (16)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (17)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (18)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (19)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (20)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (21)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (22)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (23)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (24)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (25)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (26)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (27)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (28)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (29)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (30)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (31)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (32)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (33)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (34)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (35)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (36)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (37)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (38)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (39)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (40)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (41)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (42)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (43)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (44)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (45)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (46)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (47)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (48)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (49)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (50)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (51)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (52)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (53)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (54)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (55)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (56)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (57)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (58)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (59)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (60)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (61)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (62)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (63)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (64)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (65)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (66)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (67)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (68)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (69)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (70)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (71)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (72)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (73)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (74)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (75)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (76)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (77)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (78)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (79)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (80)");
+  // a callback parameter outside its callback
+  //   assert can_do([m], [n])
+  //   => True
+  it.todo("test_prudnikov_7:839 (81)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (2)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (3)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (4)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (5)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (6)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (7)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (8)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (9)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (10)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (11)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (12)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (13)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (14)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (15)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (16)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (17)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (18)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (2)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (3)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (4)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (5)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (6)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (7)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (8)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (9)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (10)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (11)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (12)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (13)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (14)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (15)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (16)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (17)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (18)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (19)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (20)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (21)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (22)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (23)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (24)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (25)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (26)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (27)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (28)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (29)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (30)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (31)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (32)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (33)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (34)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (35)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (36)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (19)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (20)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (21)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (22)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (23)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (24)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (25)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (26)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (27)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (28)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (29)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (30)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (31)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (32)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (33)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (34)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (35)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (36)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (37)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (38)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (39)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (40)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (41)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (42)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (43)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (44)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (45)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (46)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (47)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (48)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (49)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (50)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (51)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (52)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (53)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (54)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (37)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (38)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (39)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (40)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (41)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (42)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (43)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (44)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (45)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (46)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (47)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (48)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (49)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (50)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (51)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (52)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (53)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (54)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (55)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (56)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (57)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (58)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (59)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (60)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (61)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (62)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (63)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (64)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (65)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (66)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (67)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (68)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (69)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (70)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (71)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (72)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (55)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (56)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (57)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (58)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (59)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (60)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (61)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (62)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (63)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (64)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (65)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (66)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (67)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (68)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (69)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (70)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (71)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (72)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (73)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (74)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (75)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (76)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (77)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (78)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (79)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (80)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (81)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (82)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (83)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (84)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (85)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (86)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (87)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (88)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (89)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (90)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (91)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (92)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (93)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (94)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (95)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (96)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (97)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (98)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (99)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (100)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (101)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (102)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (103)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (104)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (105)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (106)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (107)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:851 (108)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (73)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (74)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (75)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (76)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (77)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (78)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (79)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (80)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (81)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (82)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (83)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (84)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (85)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (86)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (87)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (88)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (89)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (90)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (91)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (92)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (93)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (94)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (95)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (96)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (97)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (98)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (99)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (100)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (101)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (102)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (103)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (104)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (105)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (106)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (107)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:855 (108)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (2)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (3)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (4)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (5)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (6)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (7)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (8)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (9)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (10)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (11)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (12)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (13)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (14)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (15)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (16)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (17)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (18)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (19)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (20)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (21)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (22)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (23)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (24)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (25)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (26)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (27)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (28)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (29)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (30)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (31)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (32)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (33)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (34)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (35)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (36)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (37)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (38)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (39)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (40)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (41)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (42)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (43)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (44)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (45)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (46)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (47)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (48)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (49)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (50)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (51)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (52)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (53)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (54)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (2)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (3)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (4)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (5)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (6)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (7)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (8)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (9)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (10)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (11)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (12)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (13)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (14)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (15)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (16)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (17)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (18)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (19)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (20)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (21)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (22)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (23)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (24)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (25)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (26)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (27)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (28)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (29)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (30)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (31)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (32)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (33)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (34)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (35)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (36)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (55)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (56)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (57)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (58)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (59)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (60)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (61)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (62)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (63)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (64)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (65)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (66)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (67)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (68)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (69)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (70)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (71)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (72)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (73)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (74)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (75)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (76)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (77)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (78)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (79)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (80)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (81)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (82)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (83)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (84)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (85)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (86)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (87)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (88)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (89)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (90)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (91)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (92)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (93)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (94)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (95)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (96)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (97)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (98)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (99)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (100)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (101)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (102)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (103)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (104)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (105)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (106)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (107)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (108)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (37)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (38)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (39)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (40)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (41)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (42)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (43)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (44)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (45)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (46)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (47)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (48)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (49)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (50)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (51)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (52)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (53)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (54)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (55)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (56)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (57)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (58)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (59)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (60)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (61)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (62)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (63)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (64)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (65)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (66)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (67)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (68)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (69)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (70)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (71)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (72)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (109)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (110)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (111)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (112)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (113)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (114)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (115)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (116)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (117)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (118)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (119)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (120)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (121)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (122)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (123)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (124)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (125)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (126)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (127)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (128)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (129)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (130)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (131)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (132)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (133)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (134)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (135)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (136)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (137)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (138)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (139)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (140)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (141)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (142)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (143)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (144)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (145)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (146)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (147)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (148)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (149)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (150)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (151)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (152)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (153)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (154)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (155)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (156)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (157)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (158)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (159)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (160)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (161)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (162)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (73)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (74)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (75)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (76)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (77)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (78)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (79)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (80)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (81)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (82)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (83)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (84)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (85)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (86)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (87)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (88)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (89)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (90)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (91)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (92)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (93)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (94)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (95)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (96)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (97)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (98)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (99)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (100)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (101)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (102)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (103)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (104)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (105)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (106)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (107)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (108)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (163)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (164)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (165)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (166)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (167)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (168)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (169)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (170)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (171)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (172)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (173)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (174)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (175)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (176)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (177)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (178)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (179)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (180)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (181)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (182)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (183)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (184)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (185)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (186)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (187)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (188)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (189)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (190)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (191)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (192)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (193)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (194)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (195)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (196)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (197)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (198)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (199)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (200)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (201)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (202)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (203)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (204)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (205)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (206)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (207)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (208)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (209)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (210)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (211)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (212)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (213)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (214)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (215)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:861 (216)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (109)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (110)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (111)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (112)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (113)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (114)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (115)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (116)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (117)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (118)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (119)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (120)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (121)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (122)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (123)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (124)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (125)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (126)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (127)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (128)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (129)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (130)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (131)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (132)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (133)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (134)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (135)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (136)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (137)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (138)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (139)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (140)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (141)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (142)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (143)");
+  // a callback parameter outside its callback
+  //   assert can_do([ai, bi], [ci, di])
+  //   => True
+  it.todo("test_prudnikov_8:866 (144)");
+  // a callback parameter outside its callback
+  //   assert can_do([], [(S(i) + 1)/2])
+  //   => True
+  it.todo("test_prudnikov_9:872");
+  // a callback parameter outside its callback
+  //   assert can_do([], [(S(i) + 1)/2])
+  //   => True
+  it.todo("test_prudnikov_9:872 (2)");
+  // a callback parameter outside its callback
+  //   assert can_do([], [(S(i) + 1)/2])
+  //   => True
+  it.todo("test_prudnikov_9:872 (3)");
+  // a callback parameter outside its callback
+  //   assert can_do([], [(S(i) + 1)/2])
+  //   => True
+  it.todo("test_prudnikov_9:872 (4)");
+  // a callback parameter outside its callback
+  //   assert can_do([], [(S(i) + 1)/2])
+  //   => True
+  it.todo("test_prudnikov_9:872 (5)");
+  // a callback parameter outside its callback
+  //   assert can_do([], [(S(i) + 1)/2])
+  //   => True
+  it.todo("test_prudnikov_9:872 (6)");
+  // a callback parameter outside its callback
+  //   assert can_do([], [(S(i) + 1)/2])
+  //   => True
+  it.todo("test_prudnikov_9:872 (7)");
+  // a callback parameter outside its callback
+  //   assert can_do([], [(S(i) + 1)/2])
+  //   => True
+  it.todo("test_prudnikov_9:872 (8)");
+  // a callback parameter outside its callback
+  //   assert can_do([], [(S(i) + 1)/2])
+  //   => True
+  it.todo("test_prudnikov_9:872 (9)");
+  // a callback parameter outside its callback
+  //   assert can_do([], [-(2*S(i) + 1)/2])
+  //   => True
+  it.todo("test_prudnikov_9:874");
+  // a callback parameter outside its callback
+  //   assert can_do([], [-(2*S(i) + 1)/2])
+  //   => True
+  it.todo("test_prudnikov_9:874 (2)");
+  // a callback parameter outside its callback
+  //   assert can_do([], [-(2*S(i) + 1)/2])
+  //   => True
+  it.todo("test_prudnikov_9:874 (3)");
+  // a callback parameter outside its callback
+  //   assert can_do([], [-(2*S(i) + 1)/2])
+  //   => True
+  it.todo("test_prudnikov_9:874 (4)");
+  // a callback parameter outside its callback
+  //   assert can_do([], [-(2*S(i) + 1)/2])
+  //   => True
+  it.todo("test_prudnikov_9:874 (5)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (2)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (3)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (4)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (5)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (6)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (7)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (8)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (9)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (10)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (11)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (12)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (13)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (14)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (15)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (16)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (17)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (18)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (19)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (20)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (21)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (22)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (23)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (24)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (25)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (26)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (27)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (28)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (29)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (30)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (31)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (32)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (33)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (34)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (35)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (36)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (37)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (38)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (39)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (40)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (41)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (42)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (43)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (44)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (45)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (46)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (47)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (48)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (49)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (50)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (51)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (52)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (53)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (54)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (55)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (56)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (57)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (58)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (59)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (60)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (61)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (62)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (63)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (64)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (65)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (66)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (67)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (68)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (69)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (70)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (71)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (72)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (73)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (74)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (75)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (76)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (77)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (78)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (79)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (80)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (81)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (82)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (83)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (84)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (85)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (86)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (87)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (88)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (89)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [m, n])
+  //   => True
+  it.todo("test_prudnikov_10:884 (90)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (2)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (3)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (4)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (5)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (6)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (7)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (8)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (9)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (10)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (11)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (12)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (13)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (14)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (15)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (16)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (17)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (18)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (19)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (20)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (21)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (22)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (23)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (24)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (25)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (26)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (27)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (28)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (29)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (30)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (31)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (32)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (33)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (34)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (35)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (36)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (37)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (38)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (39)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (40)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (41)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (42)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (43)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (44)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (45)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (46)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (47)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (48)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (49)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (50)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (51)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (52)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (53)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (54)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (55)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (56)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (57)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (58)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (59)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (60)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (61)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (62)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (63)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [n, m])
+  //   => True
+  it.todo("test_prudnikov_10:889 (64)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [h, m])
+  //   => True
+  it.todo("test_prudnikov_10:893");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [3*h, m])
+  //   => True
+  it.todo("test_prudnikov_10:894");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [h, m])
+  //   => True
+  it.todo("test_prudnikov_10:893 (2)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [3*h, m])
+  //   => True
+  it.todo("test_prudnikov_10:894 (2)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [h, m])
+  //   => True
+  it.todo("test_prudnikov_10:893 (3)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [3*h, m])
+  //   => True
+  it.todo("test_prudnikov_10:894 (3)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [h, m])
+  //   => True
+  it.todo("test_prudnikov_10:893 (4)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [3*h, m])
+  //   => True
+  it.todo("test_prudnikov_10:894 (4)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [h, m])
+  //   => True
+  it.todo("test_prudnikov_10:893 (5)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [3*h, m])
+  //   => True
+  it.todo("test_prudnikov_10:894 (5)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [h, m])
+  //   => True
+  it.todo("test_prudnikov_10:893 (6)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [3*h, m])
+  //   => True
+  it.todo("test_prudnikov_10:894 (6)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [h, m])
+  //   => True
+  it.todo("test_prudnikov_10:893 (7)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [3*h, m])
+  //   => True
+  it.todo("test_prudnikov_10:894 (7)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [h, m])
+  //   => True
+  it.todo("test_prudnikov_10:893 (8)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [3*h, m])
+  //   => True
+  it.todo("test_prudnikov_10:894 (8)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [h, m])
+  //   => True
+  it.todo("test_prudnikov_10:893 (9)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [3*h, m])
+  //   => True
+  it.todo("test_prudnikov_10:894 (9)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [h, m])
+  //   => True
+  it.todo("test_prudnikov_10:893 (10)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [3*h, m])
+  //   => True
+  it.todo("test_prudnikov_10:894 (10)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [h, m])
+  //   => True
+  it.todo("test_prudnikov_10:893 (11)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [3*h, m])
+  //   => True
+  it.todo("test_prudnikov_10:894 (11)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [h, m])
+  //   => True
+  it.todo("test_prudnikov_10:893 (12)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [3*h, m])
+  //   => True
+  it.todo("test_prudnikov_10:894 (12)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [h, m])
+  //   => True
+  it.todo("test_prudnikov_10:893 (13)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [3*h, m])
+  //   => True
+  it.todo("test_prudnikov_10:894 (13)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [h, m])
+  //   => True
+  it.todo("test_prudnikov_10:893 (14)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [3*h, m])
+  //   => True
+  it.todo("test_prudnikov_10:894 (14)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [h, m])
+  //   => True
+  it.todo("test_prudnikov_10:893 (15)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [3*h, m])
+  //   => True
+  it.todo("test_prudnikov_10:894 (15)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [h, m])
+  //   => True
+  it.todo("test_prudnikov_10:893 (16)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [3*h, m])
+  //   => True
+  it.todo("test_prudnikov_10:894 (16)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [h, m])
+  //   => True
+  it.todo("test_prudnikov_10:893 (17)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [3*h, m])
+  //   => True
+  it.todo("test_prudnikov_10:894 (17)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [h, m])
+  //   => True
+  it.todo("test_prudnikov_10:893 (18)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [3*h, m])
+  //   => True
+  it.todo("test_prudnikov_10:894 (18)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [h, m])
+  //   => True
+  it.todo("test_prudnikov_10:893 (19)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [3*h, m])
+  //   => True
+  it.todo("test_prudnikov_10:894 (19)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [h, m])
+  //   => True
+  it.todo("test_prudnikov_10:893 (20)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [3*h, m])
+  //   => True
+  it.todo("test_prudnikov_10:894 (20)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [h, m])
+  //   => True
+  it.todo("test_prudnikov_10:893 (21)");
+  // a callback parameter outside its callback
+  //   assert can_do([p], [3*h, m])
+  //   => True
+  it.todo("test_prudnikov_10:894 (21)");
+  // a callback parameter outside its callback
+  //   assert can_do([7*h], [5*h, m])
+  //   => True
+  it.todo("test_prudnikov_10:897");
+  // a callback parameter outside its callback
+  //   assert can_do([7*h], [5*h, m])
+  //   => True
+  it.todo("test_prudnikov_10:897 (2)");
+  // a callback parameter outside its callback
+  //   assert can_do([7*h], [5*h, m])
+  //   => True
+  it.todo("test_prudnikov_10:897 (3)");
+  // a callback parameter outside its callback
+  //   assert can_do([7*h], [5*h, m])
+  //   => True
+  it.todo("test_prudnikov_10:897 (4)");
+  // a callback parameter outside its callback
+  //   assert can_do([7*h], [5*h, m])
+  //   => True
+  it.todo("test_prudnikov_10:897 (5)");
+  // a callback parameter outside its callback
+  //   assert can_do([7*h], [5*h, m])
+  //   => True
+  it.todo("test_prudnikov_10:897 (6)");
+  // a callback parameter outside its callback
+  //   assert can_do([7*h], [5*h, m])
+  //   => True
+  it.todo("test_prudnikov_10:897 (7)");
+  // a callback parameter outside its callback
+  //   assert can_do([Rational(-1, 2)], [S.Half, S.Half])
+  //   => True
+  it.todo("test_prudnikov_10:899");
+  // a callback parameter outside its callback
+  //   assert can_do([a, a + S.Half], [2*a, b, 2*a - b])
+  //   => True
+  it.todo("test_prudnikov_11:904");
+  // a callback parameter outside its callback
+  //   assert can_do([a, a + S.Half], [Rational(3, 2), 2*a, 2*a - S.Half])
+  //   => True
+  it.todo("test_prudnikov_11:905");
+  // a callback parameter outside its callback
+  //   assert can_do([Rational(1, 4), Rational(3, 4)], [S.Half, S.Half, 1])
+  //   => True
+  it.todo("test_prudnikov_11:907");
+  // a callback parameter outside its callback
+  //   assert can_do([Rational(5, 4), Rational(3, 4)], [Rational(3, 2), S.Half, 2])
+  //   => True
+  it.todo("test_prudnikov_11:908");
+  // a callback parameter outside its callback
+  //   assert can_do([Rational(5, 4), Rational(3, 4)], [Rational(3, 2), Rational(3, 2), 1])
+  //   => True
+  it.todo("test_prudnikov_11:909");
+  // a callback parameter outside its callback
+  //   assert can_do([Rational(5, 4), Rational(7, 4)], [Rational(3, 2), Rational(5, 2), 2])
+  //   => True
+  it.todo("test_prudnikov_11:910");
+  // a callback parameter outside its callback
+  //   assert can_do([1, 1], [Rational(3, 2), 2, 2])
+  //   => True
+  it.todo("test_prudnikov_11:912");
   // a primitive result that no library call returned
   //   assert can_do(
   //           [], [a, a + S.Half, 2*a], False)
@@ -509,6 +8252,330 @@ describe("sympy/simplify/tests/test_hyperexpand.py", () => {
   //   assert can_do([], [a, a + S.Half, 2*a + 1], False)
   //   => True
   it.todo("test_prudnikov_12:919");
+  // a callback parameter outside its callback
+  //   assert can_do([], [S.Half, a, a + S.Half])
+  //   => True
+  it.todo("test_prudnikov_12:920");
+  // a callback parameter outside its callback
+  //   assert can_do([], [Rational(3, 2), a, a + S.Half])
+  //   => True
+  it.todo("test_prudnikov_12:921");
+  // a callback parameter outside its callback
+  //   assert can_do([], [Rational(1, 4), S.Half, Rational(3, 4)])
+  //   => True
+  it.todo("test_prudnikov_12:923");
+  // a callback parameter outside its callback
+  //   assert can_do([], [S.Half, S.Half, 1])
+  //   => True
+  it.todo("test_prudnikov_12:924");
+  // a callback parameter outside its callback
+  //   assert can_do([], [S.Half, Rational(3, 2), 1])
+  //   => True
+  it.todo("test_prudnikov_12:925");
+  // a callback parameter outside its callback
+  //   assert can_do([], [Rational(3, 4), Rational(3, 2), Rational(5, 4)])
+  //   => True
+  it.todo("test_prudnikov_12:926");
+  // a callback parameter outside its callback
+  //   assert can_do([], [1, 1, Rational(3, 2)])
+  //   => True
+  it.todo("test_prudnikov_12:927");
+  // a callback parameter outside its callback
+  //   assert can_do([], [1, 2, Rational(3, 2)])
+  //   => True
+  it.todo("test_prudnikov_12:928");
+  // a callback parameter outside its callback
+  //   assert can_do([], [1, Rational(3, 2), Rational(3, 2)])
+  //   => True
+  it.todo("test_prudnikov_12:929");
+  // a callback parameter outside its callback
+  //   assert can_do([], [Rational(5, 4), Rational(3, 2), Rational(7, 4)])
+  //   => True
+  it.todo("test_prudnikov_12:930");
+  // a callback parameter outside its callback
+  //   assert can_do([], [2, Rational(3, 2), Rational(3, 2)])
+  //   => True
+  it.todo("test_prudnikov_12:931");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_2F1:941");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_2F1:941 (2)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_2F1:941 (3)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_2F1:941 (4)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_2F1:941 (5)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_2F1:941 (6)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_2F1:941 (7)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_2F1:941 (8)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_2F1:941 (9)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_2F1:941 (10)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_2F1:941 (11)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_2F1:941 (12)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_2F1:941 (13)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_2F1:941 (14)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_2F1:941 (15)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_2F1:941 (16)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_2F1:941 (17)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_2F1:941 (18)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_2F1:941 (19)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_2F1:941 (20)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_2F1:941 (21)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_2F1:941 (22)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_2F1:941 (23)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_2F1:941 (24)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_2F1:941 (25)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_2F1:941 (26)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_2F1:941 (27)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_2F1:941 (28)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_2F1:941 (29)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_2F1:941 (30)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_2F1:941 (31)");
+  // a callback parameter outside its callback
+  //   assert can_do([p, m], [n])
+  //   => True
+  it.todo("test_prudnikov_2F1:941 (32)");
+  // a callback parameter outside its callback
+  //   assert can_do([-1, b], [c])
+  //   => True
+  it.todo("test_prudnikov_fail_2F1:947");
+  // a callback parameter outside its callback
+  //   assert can_do([o/8, 1], [o/8*9])
+  //   => True
+  it.todo("test_prudnikov_fail_2F1:973");
+  // a callback parameter outside its callback
+  //   assert can_do([o/6, 1], [o/6*7])
+  //   => True
+  it.todo("test_prudnikov_fail_2F1:974");
+  // a callback parameter outside its callback
+  //   assert can_do([o/6, 1], [o/6*13])
+  //   => True
+  it.todo("test_prudnikov_fail_2F1:975");
+  // a callback parameter outside its callback
+  //   assert can_do([o/5, 1], [o/5*6])
+  //   => True
+  it.todo("test_prudnikov_fail_2F1:976");
+  // a callback parameter outside its callback
+  //   assert can_do([o/5, 1], [o/5*11])
+  //   => True
+  it.todo("test_prudnikov_fail_2F1:977");
+  // a callback parameter outside its callback
+  //   assert can_do([o/4, 1], [o/4*5])
+  //   => True
+  it.todo("test_prudnikov_fail_2F1:978");
+  // a callback parameter outside its callback
+  //   assert can_do([o/4, 1], [o/4*9])
+  //   => True
+  it.todo("test_prudnikov_fail_2F1:979");
+  // a callback parameter outside its callback
+  //   assert can_do([o/3, 1], [o/3*4])
+  //   => True
+  it.todo("test_prudnikov_fail_2F1:980");
+  // a callback parameter outside its callback
+  //   assert can_do([o/3, 1], [o/3*7])
+  //   => True
+  it.todo("test_prudnikov_fail_2F1:981");
+  // a callback parameter outside its callback
+  //   assert can_do([o/8*3, 1], [o/8*11])
+  //   => True
+  it.todo("test_prudnikov_fail_2F1:982");
+  // a callback parameter outside its callback
+  //   assert can_do([o/5*2, 1], [o/5*7])
+  //   => True
+  it.todo("test_prudnikov_fail_2F1:983");
+  // a callback parameter outside its callback
+  //   assert can_do([o/5*2, 1], [o/5*12])
+  //   => True
+  it.todo("test_prudnikov_fail_2F1:984");
+  // a callback parameter outside its callback
+  //   assert can_do([o/5*3, 1], [o/5*8])
+  //   => True
+  it.todo("test_prudnikov_fail_2F1:985");
+  // a callback parameter outside its callback
+  //   assert can_do([o/5*3, 1], [o/5*13])
+  //   => True
+  it.todo("test_prudnikov_fail_2F1:986");
+  // a callback parameter outside its callback
+  //   assert can_do([o/8*5, 1], [o/8*13])
+  //   => True
+  it.todo("test_prudnikov_fail_2F1:987");
+  // a callback parameter outside its callback
+  //   assert can_do([o/4*3, 1], [o/4*7])
+  //   => True
+  it.todo("test_prudnikov_fail_2F1:988");
+  // a callback parameter outside its callback
+  //   assert can_do([o/4*3, 1], [o/4*11])
+  //   => True
+  it.todo("test_prudnikov_fail_2F1:989");
+  // a callback parameter outside its callback
+  //   assert can_do([o/3*2, 1], [o/3*5])
+  //   => True
+  it.todo("test_prudnikov_fail_2F1:990");
+  // a callback parameter outside its callback
+  //   assert can_do([o/3*2, 1], [o/3*8])
+  //   => True
+  it.todo("test_prudnikov_fail_2F1:991");
+  // a callback parameter outside its callback
+  //   assert can_do([o/5*4, 1], [o/5*9])
+  //   => True
+  it.todo("test_prudnikov_fail_2F1:992");
+  // a callback parameter outside its callback
+  //   assert can_do([o/5*4, 1], [o/5*14])
+  //   => True
+  it.todo("test_prudnikov_fail_2F1:993");
+  // a callback parameter outside its callback
+  //   assert can_do([o/6*5, 1], [o/6*11])
+  //   => True
+  it.todo("test_prudnikov_fail_2F1:994");
+  // a callback parameter outside its callback
+  //   assert can_do([o/6*5, 1], [o/6*17])
+  //   => True
+  it.todo("test_prudnikov_fail_2F1:995");
+  // a callback parameter outside its callback
+  //   assert can_do([o/8*7, 1], [o/8*15])
+  //   => True
+  it.todo("test_prudnikov_fail_2F1:996");
+  // a callback parameter outside its callback
+  //   assert can_do([Rational(-1, 2), S.Half, 1], [Rational(3, 2), Rational(3, 2)])
+  //   => True
+  it.todo("test_prudnikov_fail_3F2:1010");
+  // a callback parameter outside its callback
+  //   assert can_do([Rational(1, 8), Rational(3, 8), 1], [Rational(9, 8), Rational(11, 8)])
+  //   => True
+  it.todo("test_prudnikov_fail_3F2:1014");
+  // a callback parameter outside its callback
+  //   assert can_do([Rational(1, 8), Rational(5, 8), 1], [Rational(9, 8), Rational(13, 8)])
+  //   => True
+  it.todo("test_prudnikov_fail_3F2:1015");
+  // a callback parameter outside its callback
+  //   assert can_do([Rational(1, 8), Rational(7, 8), 1], [Rational(9, 8), Rational(15, 8)])
+  //   => True
+  it.todo("test_prudnikov_fail_3F2:1016");
+  // a callback parameter outside its callback
+  //   assert can_do([Rational(1, 6), Rational(1, 3), 1], [Rational(7, 6), Rational(4, 3)])
+  //   => True
+  it.todo("test_prudnikov_fail_3F2:1017");
+  // a callback parameter outside its callback
+  //   assert can_do([Rational(1, 6), Rational(2, 3), 1], [Rational(7, 6), Rational(5, 3)])
+  //   => True
+  it.todo("test_prudnikov_fail_3F2:1018");
+  // a callback parameter outside its callback
+  //   assert can_do([Rational(1, 6), Rational(2, 3), 1], [Rational(5, 3), Rational(13, 6)])
+  //   => True
+  it.todo("test_prudnikov_fail_3F2:1019");
+  // a callback parameter outside its callback
+  //   assert can_do([Rational(1, 4)], [S.Half, Rational(5, 4)])
+  //   => True
+  it.todo("test_prudnikov_fail_other:1034");
+  // a callback parameter outside its callback
+  //   assert can_do([Rational(3, 4)], [Rational(3, 2), Rational(7, 4)])
+  //   => True
+  it.todo("test_prudnikov_fail_other:1035");
+  // a callback parameter outside its callback
+  //   assert can_do([1], [Rational(1, 4), Rational(3, 4)])
+  //   => True
+  it.todo("test_prudnikov_fail_other:1036");
+  // a callback parameter outside its callback
+  //   assert can_do([1], [Rational(3, 4), Rational(5, 4)])
+  //   => True
+  it.todo("test_prudnikov_fail_other:1037");
+  // a callback parameter outside its callback
+  //   assert can_do([1], [Rational(5, 4), Rational(7, 4)])
+  //   => True
+  it.todo("test_prudnikov_fail_other:1038");
+  // a callback parameter outside its callback
+  //   assert can_do([], [a, a + S.Half, 2*a - 1])
+  //   => True
+  it.todo("test_prudnikov_fail_other:1051");
   it("test_bug:1056", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpand(hyper([rational(-1), rational(1)], [z], rational(-1), { evaluate: false })))).toBe('(z + 1)/z');

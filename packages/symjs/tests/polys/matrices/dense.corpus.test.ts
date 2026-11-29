@@ -55,26 +55,79 @@ describe("sympy/polys/matrices/tests/test_dense.py", () => {
   it("test_ddm_transpose:21", () => {
     expect(sympyStr(ddmTranspose([[1, 2], [3, 4]]))).toBe('[[1, 3], [2, 4]]');
   });
+  // a primitive result that no library call returned
+  //   assert a == [[6, 8], [10, 12]]
+  //   => [[6, 8], [10, 12]]
+  it.todo("test_ddm_iadd:28");
+  // a primitive result that no library call returned
+  //   assert a == [[-4, -4], [-4, -4]]
+  //   => [[-4, -4], [-4, -4]]
+  it.todo("test_ddm_isub:35");
+  // a primitive result that no library call returned
+  //   assert a == [[-1, -2], [-3, -4]]
+  //   => [[-1, -2], [-3, -4]]
+  it.todo("test_ddm_ineg:41");
+  // a primitive result that no library call returned
+  //   assert a == [[2, 4], [6, 8]]
+  //   => [[2, 4], [6, 8]]
+  it.todo("test_ddm_matmul:47");
+  // a primitive result that no library call returned
+  //   assert a == [[0, 0], [0, 0]]
+  //   => [[0, 0], [0, 0]]
+  it.todo("test_ddm_matmul:51");
+  // a function that did not come from the library
+  //   assert c1 == [[22, 28], [49, 64]]
+  //   => [[22, 28], [49, 64]]
+  it.todo("test_ddm_imatmul:60");
+  // a function that did not come from the library
+  //   assert c2 == [[9, 12, 15], [19, 26, 33], [29, 40, 51]]
+  //   => [[9, 12, 15], [19, 26, 33], [29, 40, 51]]
+  it.todo("test_ddm_imatmul:64");
+  // a function that did not come from the library
+  //   assert c3 == [[14], [32]]
+  //   => [[14], [32]]
+  it.todo("test_ddm_imatmul:69");
   it("test_ddm_irref:77", () => {
+    expect(sympyStr([])).toBe('[]');
+  });
+  it("test_ddm_irref:78", () => {
     expect(sympyStr([])).toBe('[]');
   });
   it("test_ddm_irref:84", () => {
     expect(sympyStr(ddmIrref([[rational(0), rational(1)], [rational(1), rational(1)]]))).toBe('[0, 1]');
   });
+  it.fails("test_ddm_irref:85", () => {
+    expect(sympyStr([[rational(0), rational(1)], [rational(1), rational(1)]])).toBe('[[MPQ(1,1), MPQ(0,1)], [MPQ(0,1), MPQ(1,1)]]');
+  });
   it("test_ddm_irref:91", () => {
     expect(sympyStr(ddmIrref([[rational(1), rational(2), rational(1)], [rational(3), rational(4), rational(1)]]))).toBe('[0, 1]');
+  });
+  it.fails("test_ddm_irref:92", () => {
+    expect(sympyStr([[rational(1), rational(2), rational(1)], [rational(3), rational(4), rational(1)]])).toBe('[[MPQ(1,1), MPQ(0,1), MPQ(-1,1)], [MPQ(0,1), MPQ(1,1), MPQ(1,1)]]');
   });
   it("test_ddm_irref:98", () => {
     expect(sympyStr(ddmIrref([[rational(3), rational(4), rational(1)], [rational(1), rational(2), rational(1)]]))).toBe('[0, 1]');
   });
+  it.fails("test_ddm_irref:99", () => {
+    expect(sympyStr([[rational(3), rational(4), rational(1)], [rational(1), rational(2), rational(1)]])).toBe('[[MPQ(1,1), MPQ(0,1), MPQ(-1,1)], [MPQ(0,1), MPQ(1,1), MPQ(1,1)]]');
+  });
   it("test_ddm_irref:105", () => {
     expect(sympyStr(ddmIrref([[rational(1), rational(0)], [rational(1), rational(3)], [rational(0), rational(1)]]))).toBe('[0, 1]');
+  });
+  it.fails("test_ddm_irref:106", () => {
+    expect(sympyStr([[rational(1), rational(0)], [rational(1), rational(3)], [rational(0), rational(1)]])).toBe('[[MPQ(1,1), MPQ(0,1)], [MPQ(0,1), MPQ(1,1)], [MPQ(0,1), MPQ(0,1)]]');
   });
   it("test_ddm_irref:112", () => {
     expect(sympyStr(ddmIrref([[rational(1), rational(0), rational(1)], [rational(3), rational(0), rational(1)]]))).toBe('[0, 2]');
   });
+  it.fails("test_ddm_irref:113", () => {
+    expect(sympyStr([[rational(1), rational(0), rational(1)], [rational(3), rational(0), rational(1)]])).toBe('[[MPQ(1,1), MPQ(0,1), MPQ(0,1)], [MPQ(0,1), MPQ(0,1), MPQ(1,1)]]');
+  });
   it("test_ddm_irref:119", () => {
     expect(sympyStr(ddmIrref([[rational(0), rational(1)], [rational(0), rational(2)], [rational(1), rational(0)]]))).toBe('[0, 1]');
+  });
+  it.fails("test_ddm_irref:120", () => {
+    expect(sympyStr([[rational(0), rational(1)], [rational(0), rational(2)], [rational(1), rational(0)]])).toBe('[[MPQ(1,1), MPQ(0,1)], [MPQ(0,1), MPQ(1,1)], [MPQ(0,1), MPQ(0,1)]]');
   });
   it("test_ddm_idet:125", () => {
     expect(sympyStr(ddmIdet([], ZZ))).toBe('1');
@@ -94,54 +147,126 @@ describe("sympy/polys/matrices/tests/test_dense.py", () => {
   it("test_ddm_idet:140", () => {
     expect(sympyStr(ddmIdet([[rational(1, 2), rational(1, 2)], [rational(1, 3), rational(1, 4)]], QQ))).toBe('-1/24');
   });
+  it("test_ddm_inv:147", () => {
+    expect(sympyStr([])).toBe('[]');
+  });
   it("test_ddm_inv:151", () => {
     expect(() => ddmIinv([], [], ZZ)).toThrow(DMDomainError);
   });
   it("test_ddm_inv:155", () => {
     expect(() => ddmIinv([[rational(0), rational(0)]], [[rational(1), rational(2)]], QQ)).toThrow(DMNonSquareMatrixError);
   });
+  it.fails("test_ddm_inv:161", () => {
+    expect(sympyStr([[rational(0), rational(0)], [rational(0), rational(0)]])).toBe('[[MPQ(-2,1), MPQ(1,1)], [MPQ(3,2), MPQ(-1,2)]]');
+  });
   it("test_ddm_inv:165", () => {
     expect(() => ddmIinv([[rational(0), rational(0)], [rational(0), rational(0)]], [[rational(1), rational(2)], [rational(2), rational(4)]], QQ)).toThrow(DMNonInvertibleMatrixError);
+  });
+  it("test_ddm_ilu:172", () => {
+    expect(sympyStr([])).toBe('[]');
   });
   it("test_ddm_ilu:173", () => {
     expect(sympyStr([])).toBe('[]');
   });
+  it("test_ddm_ilu:178", () => {
+    expect(sympyStr([[]])).toBe('[[]]');
+  });
   it("test_ddm_ilu:179", () => {
     expect(sympyStr([])).toBe('[]');
+  });
+  it.fails("test_ddm_ilu:184", () => {
+    expect(sympyStr([[rational(1), rational(2)], [rational(3), rational(4)]])).toBe('[[MPQ(1,1), MPQ(2,1)], [MPQ(3,1), MPQ(-2,1)]]');
   });
   it("test_ddm_ilu:185", () => {
     expect(sympyStr([])).toBe('[]');
   });
+  it.fails("test_ddm_ilu:190", () => {
+    expect(sympyStr([[rational(0), rational(2)], [rational(3), rational(4)]])).toBe('[[MPQ(3,1), MPQ(4,1)], [MPQ(0,1), MPQ(2,1)]]');
+  });
   it("test_ddm_ilu:191", () => {
     expect(sympyMatches(ddmIlu([[rational(0), rational(2)], [rational(3), rational(4)]]), '[(0, 1)]')).toBe(true);
+  });
+  it.fails("test_ddm_ilu:196", () => {
+    expect(sympyStr([[rational(1), rational(2), rational(3)], [rational(4), rational(5), rational(6)], [rational(7), rational(8), rational(9)]])).toBe('[[MPQ(1,1), MPQ(2,1), MPQ(3,1)], [MPQ(4,1), MPQ(-3,1), MPQ(-6,1)], [MPQ(7,1), MPQ(2,1), MPQ(0,1)]]');
   });
   it("test_ddm_ilu:197", () => {
     expect(sympyStr([])).toBe('[]');
   });
+  it.fails("test_ddm_ilu:202", () => {
+    expect(sympyStr([[rational(0), rational(1), rational(2)], [rational(0), rational(1), rational(3)], [rational(1), rational(1), rational(2)]])).toBe('[[MPQ(1,1), MPQ(1,1), MPQ(2,1)], [MPQ(0,1), MPQ(1,1), MPQ(3,1)], [MPQ(0,1), MPQ(1,1), MPQ(-1,1)]]');
+  });
   it("test_ddm_ilu:203", () => {
     expect(sympyMatches(ddmIlu([[rational(0), rational(1), rational(2)], [rational(0), rational(1), rational(3)], [rational(1), rational(1), rational(2)]]), '[(0, 2)]')).toBe(true);
+  });
+  it.fails("test_ddm_ilu:208", () => {
+    expect(sympyStr([[rational(1), rational(2), rational(3)], [rational(4), rational(5), rational(6)]])).toBe('[[MPQ(1,1), MPQ(2,1), MPQ(3,1)], [MPQ(4,1), MPQ(-3,1), MPQ(-6,1)]]');
   });
   it("test_ddm_ilu:209", () => {
     expect(sympyStr([])).toBe('[]');
   });
+  it.fails("test_ddm_ilu:214", () => {
+    expect(sympyStr([[rational(1), rational(2)], [rational(3), rational(4)], [rational(5), rational(6)]])).toBe('[[MPQ(1,1), MPQ(2,1)], [MPQ(3,1), MPQ(-2,1)], [MPQ(5,1), MPQ(2,1)]]');
+  });
   it("test_ddm_ilu:215", () => {
+    expect(sympyStr([])).toBe('[]');
+  });
+  it("test_ddm_ilu_split:224", () => {
+    expect(sympyStr([])).toBe('[]');
+  });
+  it("test_ddm_ilu_split:225", () => {
     expect(sympyStr([])).toBe('[]');
   });
   it("test_ddm_ilu_split:226", () => {
     expect(sympyStr([])).toBe('[]');
   });
+  it("test_ddm_ilu_split:233", () => {
+    expect(sympyStr([[]])).toBe('[[]]');
+  });
+  it("test_ddm_ilu_split:234", () => {
+    expect(sympyMatches([[rational(1)]], '[[MPQ(1,1)]]')).toBe(true);
+  });
   it("test_ddm_ilu_split:235", () => {
     expect(sympyStr([])).toBe('[]');
+  });
+  it.fails("test_ddm_ilu_split:242", () => {
+    expect(sympyStr([[rational(1), rational(2)], [rational(3), rational(4)]])).toBe('[[MPQ(1,1), MPQ(2,1)], [MPQ(0,1), MPQ(-2,1)]]');
+  });
+  it.fails("test_ddm_ilu_split:243", () => {
+    expect(sympyStr([[rational(1), rational(0)], [rational(0), rational(1)]])).toBe('[[MPQ(1,1), MPQ(0,1)], [MPQ(3,1), MPQ(1,1)]]');
   });
   it("test_ddm_ilu_split:244", () => {
     expect(sympyStr([])).toBe('[]');
   });
+  it.fails("test_ddm_ilu_split:251", () => {
+    expect(sympyStr([[rational(1), rational(2), rational(3)], [rational(4), rational(5), rational(6)]])).toBe('[[MPQ(1,1), MPQ(2,1), MPQ(3,1)], [MPQ(0,1), MPQ(-3,1), MPQ(-6,1)]]');
+  });
+  it.fails("test_ddm_ilu_split:252", () => {
+    expect(sympyStr([[rational(1), rational(0)], [rational(0), rational(1)]])).toBe('[[MPQ(1,1), MPQ(0,1)], [MPQ(4,1), MPQ(1,1)]]');
+  });
   it("test_ddm_ilu_split:253", () => {
     expect(sympyStr([])).toBe('[]');
+  });
+  it.fails("test_ddm_ilu_split:260", () => {
+    expect(sympyStr([[rational(1), rational(2)], [rational(3), rational(4)], [rational(5), rational(6)]])).toBe('[[MPQ(1,1), MPQ(2,1)], [MPQ(0,1), MPQ(-2,1)], [MPQ(0,1), MPQ(0,1)]]');
+  });
+  it.fails("test_ddm_ilu_split:261", () => {
+    expect(sympyStr([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]])).toBe('[[MPQ(1,1), MPQ(0,1), MPQ(0,1)], [MPQ(3,1), MPQ(1,1), MPQ(0,1)], [MPQ(5,1), MPQ(2,1), MPQ(1,1)]]');
   });
   it("test_ddm_ilu_split:262", () => {
     expect(sympyStr([])).toBe('[]');
   });
+  // the generated test does not reproduce the replay
+  //   assert x == xexp
+  //   => [[0], [1/2]]
+  it.todo("test_ddm_ilu_solve:275");
+  // the generated test does not reproduce the replay
+  //   assert x == xexp
+  //   => [[0], [1/2]]
+  it.todo("test_ddm_ilu_solve:286");
+  // the generated test does not reproduce the replay
+  //   assert x == xexp
+  //   => [[0], [1/2]]
+  it.todo("test_ddm_ilu_solve:297");
   it("test_ddm_ilu_solve:301", () => {
     expect(() => ddmIluSolve(new DDM([[QQ.fromSympy(rational(0))], [QQ.fromSympy(rational(1, 2))]], [2, 1], QQ), [[rational(1), rational(0), rational(0)], [rational(3), rational(1), rational(0)], [rational(5), rational(2), rational(1)]], [[rational(1), rational(2)], [rational(0), rational(-2)], [rational(0), rational(0)]], [], new DDM([[QQ.fromSympy(rational(1))], [QQ.fromSympy(rational(2))], [QQ.fromSympy(rational(4))]], [3, 1], QQ))).toThrow(DMNonInvertibleMatrixError);
   });
@@ -156,6 +281,9 @@ describe("sympy/polys/matrices/tests/test_dense.py", () => {
   });
   it("test_ddm_ilu_solve:329", () => {
     expect(() => ddmIluSolve([[rational(1)]], [[rational(1)]], [[rational(1)]], [], [])).toThrow(DMShapeError);
+  });
+  it("test_ddm_ilu_solve:338", () => {
+    expect(sympyStr([])).toBe('[]');
   });
   it("test_ddm_charpoly:343", () => {
     expect(sympyStr(ddmBerk([], ZZ))).toBe('[[1]]');

@@ -161,6 +161,12 @@ describe("sympy/assumptions/tests/test_satask.py", () => {
   it("test_invertible:93", () => {
     expect(sympyStr(satask(Q.invertible(MatMul(new MatrixSymbol('A', rational(5), rational(5)), new MatrixSymbol('B', rational(5), rational(5)))), And(Q.invertible(new MatrixSymbol('A', rational(5), rational(5))), Q.invertible(new MatrixSymbol('B', rational(5), rational(5))))))).toBe('True');
   });
+  it.fails("test_invertible:94", () => {
+    expect(sympyStr(satask(Q.invertible(new MatrixSymbol('A', rational(5), rational(5))), Q.invertible(MatMul(new MatrixSymbol('A', rational(5), rational(5)), new MatrixSymbol('B', rational(5), rational(5))))))).toBe('True');
+  });
+  it.fails("test_invertible:95", () => {
+    expect(sympyStr(satask(And(Q.invertible(new MatrixSymbol('A', rational(5), rational(5))), Q.invertible(new MatrixSymbol('B', rational(5), rational(5)))), Q.invertible(MatMul(new MatrixSymbol('A', rational(5), rational(5)), new MatrixSymbol('B', rational(5), rational(5))))))).toBe('True');
+  });
   it("test_prime:99", () => {
     expect(sympyStr(satask(Q.prime(rational(5))))).toBe('True');
   });

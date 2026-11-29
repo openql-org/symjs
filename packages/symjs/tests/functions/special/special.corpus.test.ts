@@ -681,6 +681,22 @@ describe("sympy/functions/special/tests/test_gamma_functions.py", () => {
     const v2 = add(Float.fromPrec({ man: 6548488053058525n, exp: -51n }, 53), mul(Float.fromPrec({ man: 10553861056369n, exp: -50n }, 53), I));
     expect(sympyStr(comp(evalf(subs(fn('lowergamma', [sub(rational(1, 2), 3), x], { evaluate: false }), [[v1, v2]])), evalf(subs(lowergamma(sub(rational(1, 2), 3), x), [[v1, v2]])), 0.000001))).toBe('True');
   });
+  // a primitive result that no library call returned
+  //   assert tn_branch(-3, lowergamma)
+  //   => True
+  it.todo("test_lowergamma:140");
+  // a primitive result that no library call returned
+  //   assert tn_branch(-4, lowergamma)
+  //   => True
+  it.todo("test_lowergamma:141");
+  // a primitive result that no library call returned
+  //   assert tn_branch(Rational(1, 3), lowergamma)
+  //   => True
+  it.todo("test_lowergamma:142");
+  // a primitive result that no library call returned
+  //   assert tn_branch(pi, lowergamma)
+  //   => True
+  it.todo("test_lowergamma:143");
   it("test_lowergamma:144", () => {
     const x = new Sym('x');
     expect(equivalent(sympyStr(fn('lowergamma', [rational(3), new Mul([x, fn('exp_polar', [new Mul([rational(4), pi, I])])])], { evaluate: true })), '-2*(x**2/2 + x + 1)*exp(-x) + 2', [x], { fn: 'lowergamma', input: '3' })).toBe(true);
@@ -870,6 +886,22 @@ describe("sympy/functions/special/tests/test_gamma_functions.py", () => {
     const x = new Sym('x');
     expect(sympyStr(unchanged(uppergamma, x, rational(0)))).toBe('True');
   });
+  // a primitive result that no library call returned
+  //   assert tn_branch(-3, uppergamma)
+  //   => True
+  it.todo("test_uppergamma:215");
+  // a primitive result that no library call returned
+  //   assert tn_branch(-4, uppergamma)
+  //   => True
+  it.todo("test_uppergamma:216");
+  // a primitive result that no library call returned
+  //   assert tn_branch(Rational(1, 3), uppergamma)
+  //   => True
+  it.todo("test_uppergamma:217");
+  // a primitive result that no library call returned
+  //   assert tn_branch(pi, uppergamma)
+  //   => True
+  it.todo("test_uppergamma:218");
   it("test_uppergamma:219", () => {
     const x = new Sym('x');
     expect(equivalent(sympyStr(fn('uppergamma', [rational(3), new Mul([x, fn('exp_polar', [new Mul([rational(4), pi, I])])])], { evaluate: true })), '2*(x**2/2 + x + 1)*exp(-x)', [x], { fn: 'uppergamma', input: '3' })).toBe(true);
@@ -981,6 +1013,46 @@ describe("sympy/functions/special/tests/test_gamma_functions.py", () => {
   it("test_polygamma:269", () => {
     expect(sympyStr(fn('polygamma', [rational(11), rational(1, 2)], { evaluate: true }))).toBe('176896*pi**12');
   });
+  // a primitive result that no library call returned
+  //   assert t(1, 2)
+  //   => True
+  it.todo("test_polygamma:277");
+  // a primitive result that no library call returned
+  //   assert t(3, 2)
+  //   => True
+  it.todo("test_polygamma:278");
+  // a primitive result that no library call returned
+  //   assert t(-1, 2)
+  //   => True
+  it.todo("test_polygamma:279");
+  // a primitive result that no library call returned
+  //   assert t(1, 4)
+  //   => True
+  it.todo("test_polygamma:280");
+  // a primitive result that no library call returned
+  //   assert t(-3, 4)
+  //   => True
+  it.todo("test_polygamma:281");
+  // a primitive result that no library call returned
+  //   assert t(1, 3)
+  //   => True
+  it.todo("test_polygamma:282");
+  // a primitive result that no library call returned
+  //   assert t(4, 3)
+  //   => True
+  it.todo("test_polygamma:283");
+  // a primitive result that no library call returned
+  //   assert t(3, 4)
+  //   => True
+  it.todo("test_polygamma:284");
+  // a primitive result that no library call returned
+  //   assert t(2, 3)
+  //   => True
+  it.todo("test_polygamma:285");
+  // a primitive result that no library call returned
+  //   assert t(123, 5)
+  //   => True
+  it.todo("test_polygamma:286");
   it("test_polygamma:288", () => {
     const x = new Sym('x');
     expect(sympyStr(rewrite(fn('polygamma', [rational(0), x]), 'zeta', { pattern: [], deep: true, hints: {} }))).toBe('polygamma(0, x)');
@@ -1294,6 +1366,46 @@ describe("sympy/functions/special/tests/test_gamma_functions.py", () => {
   it("test_digamma:433", () => {
     expect(sympyStr(digamma(rational(7), { evaluate: true }))).toBe('49/20 - EulerGamma');
   });
+  // a primitive result that no library call returned
+  //   assert t(1, 2)
+  //   => True
+  it.todo("test_digamma:441");
+  // a primitive result that no library call returned
+  //   assert t(3, 2)
+  //   => True
+  it.todo("test_digamma:442");
+  // a primitive result that no library call returned
+  //   assert t(-1, 2)
+  //   => True
+  it.todo("test_digamma:443");
+  // a primitive result that no library call returned
+  //   assert t(1, 4)
+  //   => True
+  it.todo("test_digamma:444");
+  // a primitive result that no library call returned
+  //   assert t(-3, 4)
+  //   => True
+  it.todo("test_digamma:445");
+  // a primitive result that no library call returned
+  //   assert t(1, 3)
+  //   => True
+  it.todo("test_digamma:446");
+  // a primitive result that no library call returned
+  //   assert t(4, 3)
+  //   => True
+  it.todo("test_digamma:447");
+  // a primitive result that no library call returned
+  //   assert t(3, 4)
+  //   => True
+  it.todo("test_digamma:448");
+  // a primitive result that no library call returned
+  //   assert t(2, 3)
+  //   => True
+  it.todo("test_digamma:449");
+  // a primitive result that no library call returned
+  //   assert t(123, 5)
+  //   => True
+  it.todo("test_digamma:450");
   it("test_digamma:452", () => {
     const x = new Sym('x');
     expect(sympyStr(rewrite(fn('polygamma', [rational(0), x]), 'zeta', { pattern: [], deep: true, hints: {} }))).toBe('polygamma(0, x)');

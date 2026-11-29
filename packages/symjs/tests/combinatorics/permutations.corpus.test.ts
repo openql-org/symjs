@@ -486,6 +486,18 @@ describe("sympy/combinatorics/tests/test_permutations.py", () => {
   it("test_Permutation:21", () => {
     expect(() => new Perm([1])).toThrow(RangeError);
   });
+  it("test_Permutation:24", () => {
+    expect(sympyStr(new Perm([0, 1, 2, 3]).call(0))).toBe('0');
+  });
+  it("test_Permutation:24 (2)", () => {
+    expect(sympyStr(new Perm([0, 1, 2, 3]).call(1))).toBe('1');
+  });
+  it("test_Permutation:24 (3)", () => {
+    expect(sympyStr(new Perm([0, 1, 2, 3]).call(2))).toBe('2');
+  });
+  it("test_Permutation:24 (4)", () => {
+    expect(sympyStr(new Perm([0, 1, 2, 3]).call(3))).toBe('3');
+  });
   it("test_Permutation:26", () => {
     expect(sympyStr(new Perm([0, 1, 2, 3]).call([0, 1, 2, 3]))).toBe('[0, 1, 2, 3]');
   });
@@ -907,6 +919,22 @@ describe("sympy/combinatorics/tests/test_permutations.py", () => {
   //   assert [2, 3] == p([1, 2])
   //   => [2, 3]
   it.todo("test_Permutation_subclassing:261");
+  // Python test class sympy.combinatorics.tests.test_permutations.test_Permutation_subclassing.<locals>.CustomPermutation requires Python method execution
+  //   assert [p(i) for i in range(p.size)] == list(p)
+  //   => 0
+  it.todo("test_Permutation_subclassing:24");
+  // Python test class sympy.combinatorics.tests.test_permutations.test_Permutation_subclassing.<locals>.CustomPermutation requires Python method execution
+  //   assert [p(i) for i in range(p.size)] == list(p)
+  //   => 1
+  it.todo("test_Permutation_subclassing:24 (2)");
+  // Python test class sympy.combinatorics.tests.test_permutations.test_Permutation_subclassing.<locals>.CustomPermutation requires Python method execution
+  //   assert [p(i) for i in range(p.size)] == list(p)
+  //   => 2
+  it.todo("test_Permutation_subclassing:24 (3)");
+  // Python test class sympy.combinatorics.tests.test_permutations.test_Permutation_subclassing.<locals>.CustomPermutation requires Python method execution
+  //   assert [p(i) for i in range(p.size)] == list(p)
+  //   => 3
+  it.todo("test_Permutation_subclassing:24 (4)");
   // Python test class sympy.combinatorics.tests.test_permutations.test_Permutation_subclassing.<locals>.CustomPermutation requires Python method execution
   //   assert p(list(range(p.size))) == list(p)
   //   => [0, 1, 2, 3]
@@ -1455,6 +1483,21 @@ describe("sympy/combinatorics/tests/test_permutations.py", () => {
   it("test_ranking:294", () => {
     expect(sympyStr(new Perm([3, 2, 1, 0]).nextLex())).toBe('None');
   });
+  it("test_ranking:301", () => {
+    expect(sympyStr(new Perm([0, 1, 2, 3]).rankTrotterjohnson())).toBe('0');
+  });
+  it("test_ranking:301 (2)", () => {
+    expect(sympyStr(new Perm([0, 1, 3, 2]).rankTrotterjohnson())).toBe('1');
+  });
+  it("test_ranking:301 (3)", () => {
+    expect(sympyStr(new Perm([0, 3, 1, 2]).rankTrotterjohnson())).toBe('2');
+  });
+  it("test_ranking:301 (4)", () => {
+    expect(sympyStr(new Perm([3, 0, 1, 2]).rankTrotterjohnson())).toBe('3');
+  });
+  it("test_ranking:301 (5)", () => {
+    expect(sympyStr(new Perm([3, 0, 2, 1]).rankTrotterjohnson())).toBe('4');
+  });
   it("test_ranking:302", () => {
     expect(sympyStr(new Perm([0, 1, 2, 3]).nextTrotterjohnson())).toBe('(2 3)');
   });
@@ -1499,6 +1542,78 @@ describe("sympy/combinatorics/tests/test_permutations.py", () => {
   });
   it("test_ranking:356", () => {
     expect(sympyStr(new Perm([3, 2, 0, 1]).nextNonlex())).toBe('(0 1 3 2)');
+  });
+  it("test_ranking:357", () => {
+    expect(sympyStr(new Perm([1, 2, 3, 0]).rankNonlex())).toBe('0');
+  });
+  it("test_ranking:357 (2)", () => {
+    expect(sympyStr(new Perm([3, 2, 0, 1]).rankNonlex())).toBe('1');
+  });
+  it("test_ranking:357 (3)", () => {
+    expect(sympyStr(new Perm([1, 3, 0, 2]).rankNonlex())).toBe('2');
+  });
+  it("test_ranking:357 (4)", () => {
+    expect(sympyStr(new Perm([1, 2, 0, 3]).rankNonlex())).toBe('3');
+  });
+  it("test_ranking:357 (5)", () => {
+    expect(sympyStr(new Perm([2, 3, 1, 0]).rankNonlex())).toBe('4');
+  });
+  it("test_ranking:357 (6)", () => {
+    expect(sympyStr(new Perm([2, 0, 3, 1]).rankNonlex())).toBe('5');
+  });
+  it("test_ranking:357 (7)", () => {
+    expect(sympyStr(new Perm([3, 0, 1, 2]).rankNonlex())).toBe('6');
+  });
+  it("test_ranking:357 (8)", () => {
+    expect(sympyStr(new Perm([2, 0, 1, 3]).rankNonlex())).toBe('7');
+  });
+  it("test_ranking:357 (9)", () => {
+    expect(sympyStr(new Perm([1, 3, 2, 0]).rankNonlex())).toBe('8');
+  });
+  it("test_ranking:357 (10)", () => {
+    expect(sympyStr(new Perm([3, 0, 2, 1]).rankNonlex())).toBe('9');
+  });
+  it("test_ranking:357 (11)", () => {
+    expect(sympyStr(new Perm([1, 0, 3, 2]).rankNonlex())).toBe('10');
+  });
+  it("test_ranking:357 (12)", () => {
+    expect(sympyStr(new Perm([1, 0, 2, 3]).rankNonlex())).toBe('11');
+  });
+  it("test_ranking:357 (13)", () => {
+    expect(sympyStr(new Perm([2, 1, 3, 0]).rankNonlex())).toBe('12');
+  });
+  it("test_ranking:357 (14)", () => {
+    expect(sympyStr(new Perm([2, 3, 0, 1]).rankNonlex())).toBe('13');
+  });
+  it("test_ranking:357 (15)", () => {
+    expect(sympyStr(new Perm([3, 1, 0, 2]).rankNonlex())).toBe('14');
+  });
+  it("test_ranking:357 (16)", () => {
+    expect(sympyStr(new Perm([2, 1, 0, 3]).rankNonlex())).toBe('15');
+  });
+  it("test_ranking:357 (17)", () => {
+    expect(sympyStr(new Perm([3, 2, 1, 0]).rankNonlex())).toBe('16');
+  });
+  it("test_ranking:357 (18)", () => {
+    expect(sympyStr(new Perm([0, 2, 3, 1]).rankNonlex())).toBe('17');
+  });
+  it("test_ranking:357 (19)", () => {
+    expect(sympyStr(new Perm([0, 3, 1, 2]).rankNonlex())).toBe('18');
+  });
+  it("test_ranking:357 (20)", () => {
+    expect(sympyStr(new Perm([0, 2, 1, 3]).rankNonlex())).toBe('19');
+  });
+  it("test_ranking:357 (21)", () => {
+    expect(sympyStr(new Perm([3, 1, 2, 0]).rankNonlex())).toBe('20');
+  });
+  it("test_ranking:357 (22)", () => {
+    expect(sympyStr(new Perm([0, 3, 2, 1]).rankNonlex())).toBe('21');
+  });
+  it("test_ranking:357 (23)", () => {
+    expect(sympyStr(new Perm([0, 1, 3, 2]).rankNonlex())).toBe('22');
+  });
+  it("test_ranking:357 (24)", () => {
+    expect(sympyStr(new Perm([0, 1, 2, 3]).rankNonlex())).toBe('23');
   });
   it("test_mul:362", () => {
     expect(sympyStr(afRmul([0, 2, 1, 3], [0, 1, 3, 2]))).toBe('[0, 2, 3, 1]');
@@ -1918,6 +2033,10 @@ describe("sympy/combinatorics/tests/test_permutations.py", () => {
   it("test_permutation_apply:549", () => {
     const x = new Sym('x');
     expect(sympyStr(new Perm([1, 2, 0]).apply(x))).toBe('AppliedPermutation((0 1 2), x)');
+  });
+  it("test_permutation_apply:550", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new AppliedPermutation(new Perm([1, 2, 0]), x).subs(x, rational(0)))).toBe('1');
   });
   it("test_permutation_apply:553", () => {
     const x = new Sym('x', { integer: false });

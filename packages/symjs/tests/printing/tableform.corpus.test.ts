@@ -97,4 +97,108 @@ describe("sympy/printing/tests/test_tableform.py", () => {
   it("test_TableForm:94", () => {
     expect(() => new TableForm([[rational(1), rational(100)], [rational(100), rational(1)]], { alignments: 'clr' })).toThrow(RangeError);
   });
+  // the arguments do not type-check against the public API
+  //   assert s == (
+  //           '\\begin{tabular}{r l l}\n'
+  //           ' & 1 & 2 \\\\\n'
+  //           '\\hline\n'
+  //           '1 &   & $x^{3}$ \\\\\n'
+  //           '2 & $c$ & $\\frac{1}{4}$ \\\\\n'
+  //           '3 & $\\sqrt{x}$ & $\\sin{\\left(x^{2} \\right)}$ \\\\\n'
+  //           '\\end{tabular}'
+  //       )
+  //   => \begin{tabular}{r l l}
+  //    & 1 & 2 \\
+  //   \hline
+  //   1 &   & $x^{3}$ \\
+  //   2 & $c$ & $\frac{1}{4}$ \\
+  //   3 & $\sqrt{x}$ & $\sin{\left(x^{2} \right)}$ \\
+  //   \end{tabular}
+  it.todo("test_TableForm_latex:106");
+  // the arguments do not type-check against the public API
+  //   assert s == (
+  //           '\\begin{tabular}{r l l}\n'
+  //           ' & 1 & 2 \\\\\n'
+  //           '\\hline\n'
+  //           '1 &   & $x^{3}$ \\\\\n'
+  //           '2 & $c$ & $\\frac{1}{4}$ \\\\\n'
+  //           '3 & $\\sqrt{x}$ & $\\sin{\\left(x^{2} \\right)}$ \\\\\n'
+  //           '\\end{tabular}'
+  //       )
+  //   => \begin{tabular}{r l l}
+  //    & 1 & 2 \\
+  //   \hline
+  //   1 &   & $x^{3}$ \\
+  //   2 & $c$ & $\frac{1}{4}$ \\
+  //   3 & $\sqrt{x}$ & $\sin{\left(x^{2} \right)}$ \\
+  //   \end{tabular}
+  it.todo("test_TableForm_latex:117");
+  // the arguments do not type-check against the public API
+  //   assert s == (
+  //           '\\begin{tabular}{l l l}\n'
+  //           ' & 1 & 2 \\\\\n'
+  //           '\\hline\n'
+  //           '1 &   & $x^{3}$ \\\\\n'
+  //           '2 & $c$ & $\\frac{1}{4}$ \\\\\n'
+  //           '3 & $\\sqrt{x}$ & $\\sin{\\left(x^{2} \\right)}$ \\\\\n'
+  //           '\\end{tabular}'
+  //       )
+  //   => \begin{tabular}{l l l}
+  //    & 1 & 2 \\
+  //   \hline
+  //   1 &   & $x^{3}$ \\
+  //   2 & $c$ & $\frac{1}{4}$ \\
+  //   3 & $\sqrt{x}$ & $\sin{\left(x^{2} \right)}$ \\
+  //   \end{tabular}
+  it.todo("test_TableForm_latex:128");
+  // the arguments do not type-check against the public API
+  //   assert s == (
+  //           '\\begin{tabular}{r l l}\n'
+  //           ' & 1 & 2 \\\\\n'
+  //           '\\hline\n'
+  //           '1 & $a$ & $x^{3}$ \\\\\n'
+  //           '2 & $c$ & $\\frac{1}{4}$ \\\\\n'
+  //           '3 & $\\sqrt{x}$ & $\\sin{\\left(x^{2} \\right)}$ \\\\\n'
+  //           '\\end{tabular}'
+  //       )
+  //   => \begin{tabular}{r l l}
+  //    & 1 & 2 \\
+  //   \hline
+  //   1 & $a$ & $x^{3}$ \\
+  //   2 & $c$ & $\frac{1}{4}$ \\
+  //   3 & $\sqrt{x}$ & $\sin{\left(x^{2} \right)}$ \\
+  //   \end{tabular}
+  it.todo("test_TableForm_latex:139");
+  // a function that did not come from the library
+  //   assert s == (
+  //           '\\begin{tabular}{r l l}\n'
+  //           ' & 1 & 2 \\\\\n'
+  //           '\\hline\n'
+  //           '1 & (a) & $x^{3}$ \\\\\n'
+  //           '2 & (c) & $\\frac{1}{4}$ \\\\\n'
+  //           '3 & (sqrt(x)) & $\\sin{\\left(x^{2} \\right)}$ \\\\\n'
+  //           '\\end{tabular}'
+  //       )
+  //   => \begin{tabular}{r l l}
+  //    & 1 & 2 \\
+  //   \hline
+  //   1 & (a) & $x^{3}$ \\
+  //   2 & (c) & $\frac{1}{4}$ \\
+  //   3 & (sqrt(x)) & $\sin{\left(x^{2} \right)}$ \\
+  //   \end{tabular}
+  it.todo("test_TableForm_latex:150");
+  // the arguments do not type-check against the public API
+  //   assert s == (
+  //           '\\begin{tabular}{l l}\n'
+  //           '$a$ & $x^{3}$ \\\\\n'
+  //           '$c$ & $\\frac{1}{4}$ \\\\\n'
+  //           '$\\sqrt{x}$ & $\\sin{\\left(x^{2} \\right)}$ \\\\\n'
+  //           '\\end{tabular}'
+  //       )
+  //   => \begin{tabular}{l l}
+  //   $a$ & $x^{3}$ \\
+  //   $c$ & $\frac{1}{4}$ \\
+  //   $\sqrt{x}$ & $\sin{\left(x^{2} \right)}$ \\
+  //   \end{tabular}
+  it.todo("test_TableForm_latex:176");
 });

@@ -144,6 +144,14 @@ describe("sympy/liealgebras/tests/test_type_D.py", () => {
   it("test_type_D:13", () => {
     expect(sympyStr(CartanType('D4').simpleRoot(3))).toBe('[0, 0, 1, -1]');
   });
+  it("test_type_D:15", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(CartanType('D4').dynkinDiagram())).toBe('    3\n    0\n    |\n    |\n0---0---0\n1   2   4');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_type_D:16", () => {
     expect(sympyStr(CartanType('D4').positiveRoots())).toBe('{1: [1, -1, 0, 0], 2: [1, 1, 0, 0], 3: [1, 0, -1, 0], 4: [1, 0, 1, 0], 5: [1, 0, 0, -1], 6: [1, 0, 0, 1], 7: [0, 1, -1, 0], 8: [0, 1, 1, 0], 9: [0, 1, 0, -1], 10: [0, 1, 0, 1], 11: [0, 0, 1, -1], 12: [0, 0, 1, 1]}');
   });
@@ -234,6 +242,14 @@ describe("sympy/liealgebras/tests/test_type_G.py", () => {
   });
   it("test_type_G:12", () => {
     expect(sympyStr(CartanType('G2').dimension())).toBe('3');
+  });
+  it("test_type_G:14", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(CartanType('G2').dynkinDiagram())).toBe('0\u2261<\u22610\n1   2');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
   });
   it("test_type_G:15", () => {
     expect(sympyStr(CartanType('G2').positiveRoots())).toBe('{1: [0, 1, -1], 2: [1, -2, 1], 3: [1, -1, 0], 4: [1, 0, 1], 5: [1, 1, -2], 6: [2, -1, -1]}');
