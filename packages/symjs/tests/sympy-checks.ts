@@ -187,6 +187,157 @@ export function allClose(a: sj.Expr, b: sj.Expr, rtol = 1e-5, atol = 1e-8): bool
     && a.args.every((arg, i) => recur(arg, at(b.args, i)));
 }
 
+/** An operand of `dumeq`: an expression, a polynomial, or a tuple or list of operands. */
+export type DumeqOperand = sj.Expr | sj.Poly | readonly DumeqOperand[];
+
+/** The expression with the variables that its sets bind renamed to canonical dummies (SymPy `as_dummy`). */
+function canonicalDummies(e: sj.Expr): sj.Expr {
+  return e instanceof sj.ImageSet || e instanceof sj.ConditionSet || e instanceof sj.SetOp || e instanceof sj.SetExpressionNode ? e.asDummy() : e;
+}
+
+/**
+ * test_solveset's `dumeq(i, j)` and test_apart_list's `dummy_eq(i, j)`: tuples and lists compare item by item
+ * (over the shorter of the two, as `zip`), other values are equal (`i == j`) or equal up to the names of their
+ * dummy symbols (`i.dummy_eq(j)`).
+ */
+export function dumeq(i: DumeqOperand, j: DumeqOperand): boolean {
+  const sequence = (v: DumeqOperand): v is readonly DumeqOperand[] => Array.isArray(v);
+  if (sequence(i)) {
+    if (!sequence(j)) throw new TypeError('zip of a tuple and a value that is not a sequence');
+    const n = Math.min(i.length, j.length);
+    return i.slice(0, n).every((item, k) => dumeq(item, at(j, k)));
+  }
+  if (sequence(j)) return false;
+  if (i instanceof sj.Poly) return i.eq(j);
+  if (j instanceof sj.Poly) return false;
+  return i.equals(j) || sj.dummyEq(canonicalDummies(i), canonicalDummies(j));
+}
+
+/** An `unrad` result or answer: the equation and its change of variables. */
+export type UnradAnswer = readonly [sj.Expr, readonly sj.Expr[]];
+
+/**
+ * test_unrad1's `check(rv, ans)`: the changes of variables are both present or both absent. With one,
+ * `s_check` names every Dummy of the equation as the test's `s` and compares the expanded equations up to
+ * sign and the first two items of the changes of variables by their printed forms; without one, the
+ * expanded equations are equal up to sign and the changes of variables are equal.
+ */
+export function unradCheck(rv: UnradAnswer, ans: UnradAnswer, s: sj.Dummy): boolean {
+  const [equation, cover] = rv, [expected, expectedCover] = ans;
+  if ((cover.length > 0) !== (expectedCover.length > 0)) return false;
+  if (expectedCover.length === 0) {
+    const e = sj.expand(equation), a = sj.expand(expected);
+    return (e.equals(a) || e.equals(sj.neg(a))) && cover.length === 0;
+  }
+  const reps = sj.atoms(equation, sj.Dummy).map((d) => [d, s] as [sj.Expr, sj.Expr]);
+  const named = (e: sj.Expr): sj.Expr => sj.subs(e, reps);
+  const printed = (xs: readonly sj.Expr[]): string => `[${[at(xs, 0), at(xs, 1)].map((x) => sj.str(named(x))).join(', ')}]`;
+  const left = sj.str(sj.expand(named(equation))), right = sj.expand(named(expected));
+  return [sj.str(right), sj.str(sj.neg(right))].includes(left) && printed(cover) === printed(expectedCover);
+}
+
+/**
+ * test_unify's `iterdicteq(a, b)` of two sequences of substitutions: they have the same length and every
+ * substitution of `a` is one of `b` (Python's `==` of dicts: the same keys with equal values).
+ */
+export function iterdicteq(a: Iterable<ReadonlyMap<sj.Expr, sj.Expr>>, b: Iterable<ReadonlyMap<sj.Expr, sj.Expr>>): boolean {
+  const xs = [...a], ys = [...b];
+  const same = (p: ReadonlyMap<sj.Expr, sj.Expr>, q: ReadonlyMap<sj.Expr, sj.Expr>): boolean =>
+    p.size === q.size && [...p].every(([k, v]) => [...q].some(([l, w]) => k.equals(l) && v.equals(w)));
+  return xs.length === ys.length && xs.every((x) => ys.some((y) => same(x, y)));
+}
+
+/**
+ * A tensor head of a commutation group, created after the test set the group's commutation with other groups
+ * (SymPy `TensorManager.set_comm(group, other, relation)` for each rule, then `TensorHead(name, types,
+ * symmetry, group)`). A relation of `null` means the groups do not commute in any sense.
+ */
+export function commutingTensorHead(name: string, types: readonly sj.TensorIndexType[], symmetry: sj.TensorSymmetry, group: sj.Expr,
+  rules: readonly (readonly [sj.Expr, 0 | 1 | null])[]): sj.TensorHead {
+  for (const [other, relation] of rules) sj.TensorManager.setComm(group, other, relation);
+  return sj.TensorHead(name, [...types], symmetry, group);
+}
+
+const operatorOf = (x: sj.UnifyTerm, ops: readonly string[]): boolean => x instanceof sj.Compound && typeof x.op === 'string' && ops.includes(x.op);
+
+/**
+ * test_unify's `unify(a, b, s={})`: SymPy's core unify with the test's operators, of which `Add`, `Mul`, `CAdd`
+ * and `CMul` are associative and `CAdd` and `CMul` commutative (its `is_associative` and `is_commutative`).
+ */
+export function testUnify(a: sj.UnifyTerm, b: sj.UnifyTerm, s: ReadonlyMap<sj.UnifyTerm, sj.UnifyTerm> = new Map()): Generator<ReadonlyMap<sj.UnifyTerm, sj.UnifyTerm>, void, undefined> {
+  return sj.coreUnify(a, b, s, {
+    isAssociative: (x) => operatorOf(x, ['Add', 'Mul', 'CAdd', 'CMul']),
+    isCommutative: (x) => operatorOf(x, ['CAdd', 'CMul']),
+  });
+}
+
+/** Python's `==` of unification terms: sequences and dicts item by item, Variable and Compound by structure. */
+function unifyTermsEqual(a: sj.UnifyTerm, b: sj.UnifyTerm): boolean {
+  if (Array.isArray(a) || Array.isArray(b)) {
+    return Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((x: sj.UnifyTerm, i) => unifyTermsEqual(x, b[i]));
+  }
+  if (a instanceof Map || b instanceof Map) {
+    return a instanceof Map && b instanceof Map && a.size === b.size
+      && [...a].every(([k, v]: [sj.UnifyTerm, sj.UnifyTerm]) => [...b].some(([l, w]: [sj.UnifyTerm, sj.UnifyTerm]) => unifyTermsEqual(k, l) && unifyTermsEqual(v, w)));
+  }
+  if (a instanceof sj.Compound || a instanceof sj.Variable) return a.equals(b);
+  return a === b;
+}
+
+/** test_unify's `list(unify(...)) == expected`: the generated substitutions, in order, equal the expected ones. */
+export function unifyResultsEqual(results: Iterable<ReadonlyMap<sj.UnifyTerm, sj.UnifyTerm>>, expected: readonly sj.UnifyTerm[]): boolean {
+  return unifyTermsEqual([...results], expected);
+}
+
+/** test_diophantine's `diop_simplify(eq)`: `_mexpand(powsimp(_mexpand(eq)))`. */
+export function diopSimplify(eq: sj.Expr): sj.Expr {
+  const mexpand = (e: sj.Expr): sj.Expr => sj.expandMul(sj.expandMultinomial(e));
+  return mexpand(sj.powsimp(mexpand(eq)));
+}
+
+/**
+ * test_diophantine's `is_normal_transformation_ok(eq)`: after the substitution `(x, y, z) -> A*(x, y, z)` of
+ * `transformation_to_normal(eq)`, the simplified equation has no term in `X*Y`, `Y*Z` or `X*Z` (the
+ * dependent parts of its terms with respect to the new variables `X, Y, Z`).
+ */
+export function normalTransformationOk(eq: sj.Expr, x: sj.Expr, y: sj.Expr, z: sj.Expr): boolean {
+  const A = sj.transformationToNormal(eq);
+  if (sj.isNoMatch(A)) throw new TypeError("unsupported operand type(s) for *: 'NoneType' and 'MutableDenseMatrix'");
+  const [X, Y, Z] = A.multiply(sj.Matrix.of([[x], [y], [z]])).flat();
+  if (X === undefined || Y === undefined || Z === undefined) throw new RangeError('not enough values to unpack');
+  const simplified = diopSimplify(sj.subs(eq, [[x, X], [y, Y], [z, Z]]));
+  const dependent = simplified.args.map((t) => sj.asIndependent(t, X, Y, Z)[1]);
+  return ![sj.mul(X, Y), sj.mul(Y, Z), sj.mul(X, Z)].some((term) => dependent.some((d) => d.equals(term)));
+}
+
+/**
+ * test_diophantine's `is_pell_transformation_ok(eq)`: after the substitution of `transformation_to_DN(eq)`,
+ * the simplified equation has no term in `X*Y`, `X` or `Y`, and the coefficient of `X**2`, when it is not
+ * zero, divides those of `Y**2` and of the constant term.
+ */
+export function pellTransformationOk(eq: sj.Expr, x: sj.Expr, y: sj.Expr, X: sj.Expr, Y: sj.Expr): boolean {
+  const transformation = sj.transformationToDN(eq);
+  if (sj.isNoMatch(transformation)) throw new TypeError('cannot unpack non-iterable NoneType object');
+  const [A, B] = transformation;
+  const [u, v] = A.multiply(sj.Matrix.of([[X], [Y]])).add(B).flat();
+  if (u === undefined || v === undefined) throw new RangeError('index out of range');
+  const simplified = diopSimplify(sj.subs(eq, [[x, u], [y, v]]));
+  // dict([reversed(t.as_independent(X, Y)) for t in simplified.args]): the last term of a key wins
+  const coeff: [sj.Expr, sj.Expr][] = [];
+  for (const t of simplified.args) {
+    const [independent, dependent] = sj.asIndependent(t, X, Y);
+    const existing = coeff.findIndex(([k]) => k.equals(dependent));
+    if (existing >= 0) coeff.splice(existing, 1);
+    coeff.push([dependent, independent]);
+  }
+  const lookup = (term: sj.Expr): sj.Expr | undefined => coeff.find(([k]) => k.equals(term))?.[1];
+  if ([sj.mul(X, Y), X, Y].some((term) => lookup(term) !== undefined)) return false;
+  const [x2, y2, one] = [sj.pow(X, 2), sj.pow(Y, 2), sj.S.One].map((term) => lookup(term) ?? sj.S.Zero);
+  if (x2 === undefined || y2 === undefined || one === undefined) throw new RangeError('not enough values to unpack');
+  const divides = (a: sj.Expr, b: sj.Expr): boolean => sj.Mod(a, b).equals(sj.S.Zero);
+  return x2.equals(sj.S.Zero) || (divides(y2, x2) && divides(one, x2));
+}
+
 /** test_solvers' `guess_solve_strategy(eq, x)`: `solve(eq, x)` returns without TypeError or NotImplementedError. */
 export function guessSolveStrategy(eq: sj.ExprLike, x: sj.Expr): boolean {
   try {

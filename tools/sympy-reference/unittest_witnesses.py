@@ -37,8 +37,65 @@ def matrix_operand(value):
     return value
 
 
+def call_outcome(call):
+    """The value of a call, or the class of the exception it raises."""
+    try:
+        return "value", call()
+    except Exception as error:  # noqa: BLE001 - the class of any error is the outcome compared
+        return "error", type(error)
+
+
+def same_outcome(private, public):
+    """Both calls give equal values (Python ==), or raise the same exception class."""
+    (kind, value), (other_kind, other) = call_outcome(private), call_outcome(public)
+    if kind != other_kind:
+        return False
+    if kind == "error":
+        return value is other
+    try:
+        return bool(value == other)
+    except Exception:  # noqa: BLE001 - a comparison that cannot be decided is not the same result
+        return False
+
+
+def outcome_text(call):
+    kind, value = call_outcome(call)
+    return value.__name__ if kind == "error" else sympy.sstr(value)
+
+
+# Private operations whose public counterpart differs in general (Set.contains wraps an undecided
+# membership in Contains, solve_univariate_inequality and convert_array_to_matrix do more than one
+# step, doit evaluates the arguments first): the public call stands for the private one only at a
+# site where both give the same result in SymPy. name -> (public name, public call, owner of the private name).
+CHECKED_WITNESSES = {
+    "._contains": (".contains", lambda receiver, args, kw: receiver.contains(*args, **kw), "Set"),
+    "._canonicalize": (".doit", lambda receiver, args, kw: receiver.doit(*args, **kw), "the array expression"),
+    "_solve_inequality": ("solve_univariate_inequality",
+                          lambda receiver, args, kw: sympy.solve_univariate_inequality(*args, **kw), "sympy.solvers.inequalities"),
+    "_array2matrix": ("convert_array_to_matrix", lambda receiver, args, kw: __import__(
+        "sympy.tensor.array.expressions.from_array_to_matrix", fromlist=["convert_array_to_matrix"]).convert_array_to_matrix(*args, **kw),
+        "sympy.tensor.array.expressions.from_array_to_matrix"),
+}
+
+
+def checked_witness(name, receiver, args, kw, function):
+    """The public call of a CHECKED_WITNESSES entry, or the omission when its SymPy result differs."""
+    public_name, public, owner = CHECKED_WITNESSES[name]
+    private = (lambda: getattr(receiver, name[1:])(*args, **kw)) if name.startswith(".") else (lambda: function(*args, **kw))
+    if same_outcome(private, lambda: public(receiver, args, kw)):
+        return public_name, receiver if name.startswith(".") else None, args, kw
+    return {"reason": "private-api", "detail": (
+        f"{owner} {name.lstrip('.')} gives {outcome_text(private)[:80]} here, where the public "
+        f"{public_name.lstrip('.')} gives {outcome_text(lambda: public(receiver, args, kw))[:80]}: no public call has the private result")}
+
+
 def public_call(name, receiver, args, kw, function):
-    """Return the public operation with its own signature, or leave the call omitted."""
+    """Return the public operation with its own signature, or leave the call omitted.
+
+    A dict is the omission record of a private call whose public counterpart gives another result.
+    """
+    if name in CHECKED_WITNESSES and not (name == "_solve_inequality" and kw):
+        return checked_witness(name, receiver, args, kw, function)
     if name == "._eval_nseries":
         params = inspect.signature(function).bind(*args, **kw).arguments
         cdir = params.get("cdir", 0)
@@ -84,8 +141,6 @@ def public_call(name, receiver, args, kw, function):
             return "ternary_quadratic_solution_set", None, [eq], {}
     if name == "_invert" and getattr(function, "__module__", "") == "sympy.solvers.solvers":
         return "invert_equation", None, args, kw
-    if name == "_solve_inequality" and not kw:
-        return "solve_univariate_inequality", None, args, kw
     if name == "_mexpand" and args[0] is not None:
         return "expand_mul_multinomial", None, args, kw
     if name == "_create_ranges":
@@ -137,8 +192,7 @@ def public_call(name, receiver, args, kw, function):
         "_primepi": "primepi", "_nT": "nT", "_linsolve": "_linsolve",
         "_af_parity": "af_parity", "_af_rmul": "af_rmul", "_af_rmuln": "af_rmuln",
         "._eval_matrix_exp_jblock": ".exp", "._eval_matrix_log_jblock": ".log",
-        "._contains": ".contains", "_array2matrix": "convert_array_to_matrix",
-        "._extract_data": ".extract_data", "._canonicalize": ".doit",
+        "._extract_data": ".extract_data",
         "._do_poly_distance": ".distance", "._pow_multinomial": ".__pow__",
         "._from_fullform_to_fullformlist": "mathematica_tokenizer_chain",
         "_array_tensor_product": "evaluated_array_product", "_array_diagonal": "evaluated_array_diagonal",

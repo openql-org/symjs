@@ -1733,8 +1733,6 @@ HELPER_OMISSIONS = {
         "deduce_alpha_implications and rules_2prereq, SymPy-internal steps that compile FactRules, are not in the port",
     "sympy.core.tests.test_function.test_sort_variable.<locals>.vsort0":
         "Derivative._sort_variable_count, the SymPy-internal canonical order of derivative variables, is not in the port",
-    "sympy.solvers.diophantine.tests.test_diophantine.is_normal_transformation_ok":
-        "transformation_to_normal, public in sympy.solvers.diophantine, has no symjs counterpart",
     "sympy.solvers.diophantine.tests.test_diophantine.test_fail_holzer.<locals>.eq":
         "a test lambda of Python integer arithmetic (a*x**2 + b*y**2 - c*z**2 of Python ints), not a SymPy operation",
     "sympy.core.tests.test_cache.test_cacheit_unhashable.<locals>.testit":
@@ -1799,8 +1797,6 @@ HELPER_OMISSIONS = {
         "a Python binary operator (+, -, *, /, //, |, &, ^) between a Set and a non-set: Python operator dispatch",
     "sympy.printing.pretty.tests.test_pretty.pretty":
         "a Python TypeError for a keyword argument that the test's own helper does not accept",
-    "sympy.unify.tests.test_unify.unify":
-        "symjs has no sympy.unify.core.unify: the test's unify passes its Python predicates is_associative and is_commutative to it; symjs exports Compound and Variable but not the core unify",
     "sympy.unify.tests.test_unify.is_commutative":
         "a Python predicate defined by the test (isinstance of Compound and the op name in ('CAdd', 'CMul')), not a SymPy function; Python code of the test",
     "sympy.integrals.tests.test_integrals.NS":
@@ -2302,6 +2298,9 @@ REPLAY_CALLS = {
     "sympy.functions.elementary.tests.test_trigonometric._check_even_rewrite": "argument_negated",
     "sympy.functions.elementary.tests.test_trigonometric._check_odd_rewrite": "odd_rewrite_is_mul",
     "sympy.solvers.diophantine.tests.test_diophantine.is_pell_transformation_ok": "pell_transformation_ok",
+    "sympy.solvers.diophantine.tests.test_diophantine.is_normal_transformation_ok": "normal_transformation_ok",
+    # unify(a, b, s={}) is core.unify with the test's operator predicates (sympy-checks testUnify)
+    "sympy.unify.tests.test_unify.unify": "test_unify",
     "sympy.integrals.tests.test_laplace.test_inverse_laplace_transform.<locals>.ILTF": "inverse_laplace_correspondence",
     "sympy.functions.special.tests.test_hyper.test_hyperrep.<locals>.t": "hyperrep_valid",
     "sympy.matrices.tests.test_sparse.test_sparse_matrix.<locals>.sparse_zeros": "sparse_zeros",
@@ -2312,6 +2311,7 @@ REPLAY_CALLS = {
 # Names of the test that a replayed helper reads (its closure or module globals): their values follow its arguments.
 REPLAY_CONTEXT = {
     "sympy.solvers.diophantine.tests.test_diophantine.is_pell_transformation_ok": ("x", "y", "X", "Y"),
+    "sympy.solvers.diophantine.tests.test_diophantine.is_normal_transformation_ok": ("x", "y", "z"),
     "sympy.integrals.tests.test_laplace.test_inverse_laplace_transform.<locals>.ILTF": ("s", "t", "f", "F"),
     "sympy.integrals.tests.test_meijerint.test_probability.<locals>.E": ("x", "y", "rate", "mu1", "sigma1"),
 }
@@ -2401,6 +2401,26 @@ def captured_fact_rules(binding, function, facts):
     return "\n".join(statements) if same else None
 
 
+def unify_term(value):
+    """A term of sympy.unify.core as the harness's UnifyTerm tree (see unifyTerm in harness.ts)."""
+    from sympy.unify.core import Compound, CondVariable, Variable
+    if type(value) is str:
+        return {"str": value}
+    if type(value) is int:
+        return {"int": str(value)}
+    if type(value) in (tuple, list):
+        return {"tuple": [unify_term(v) for v in value]}
+    if type(value) is Variable:
+        return {"var": unify_term(value.arg)}
+    if type(value) is Compound:
+        return {"op": unify_term(value.op), "args": [unify_term(v) for v in value.args]}
+    if type(value) is dict:
+        return {"map": [[unify_term(k), unify_term(v)] for k, v in value.items()]}
+    if type(value) is CondVariable:
+        raise extract.Unsupported("a CondVariable, whose condition is a Python callable of the test")
+    raise extract.Unsupported("a unification term of type " + type(value).__name__)
+
+
 def replay_name(function, detail, args, kwargs):
     name = REPLAY_CALLS.get(detail)
     if name == "expanded_equals" and len(args) == 2 and args[1] is None and not kwargs:
@@ -2445,6 +2465,11 @@ def delegated_call(function, args, kwargs):
     upretty(expr) of the pretty-printing tests is pretty(expr, use_unicode=True, wrap_line=False): the
     case is the public call. Returns (function, receiver, args, kwargs), or None for any other function.
     """
+    owner = getattr(function, "__self__", None)
+    if (inspect.ismethod(function) and isinstance(owner, sympy.Poly) and not function.__name__.startswith("_")
+            and ".tests." not in (type(owner).__module__ or "")):
+        # eq = f.same_root; eq(r, r0): a public method of a polynomial, bound to it and called later
+        return function, owner, args, kwargs
     if not inspect.isfunction(function) or ".tests." not in (function.__module__ or ""):
         return None
     try:
@@ -2890,6 +2915,14 @@ class Capture:
     def snapshot(self, site, name, receiver, args, kwargs, *, function=None, synthetic=False):
         origin = None
         numeric_check, numeric_observer = None, observed_numeric_check
+        from sympy.core.logic import Logic
+        if (isinstance(function, type) and issubclass(function, Logic)
+                or any(isinstance(v, Logic) for v in (receiver, *args, *kwargs.values()))):
+            return {"reason": "not-exported-api", "detail": "sympy.core.logic.Logic (the fuzzy-logic terms of string atoms that"
+                    " the assumption rules compile) has no symjs counterpart: boolalg's And, Or and Not are another class"}
+        if sympy.core.parameters.global_parameters.exp_is_pow:
+            return {"reason": "private-api", "detail": "a call under SymPy's private _exp_is_pow(True) context, in which exp(x)"
+                    " is Pow(E, x): symjs has no such mode"}
         if name == ".__call__" and isinstance(receiver, sympy.core.function.UndefinedFunction):
             if getattr(receiver, "_imp_", None) is not None:
                 return {"reason": "python-runtime-api", "detail": "implemented function requires its Python callback"}
@@ -2962,6 +2995,8 @@ class Capture:
                                               " maps each entry to a (value, mapping) pair, unlike Matrix.replace")
                 receiver, args = matrix_operand(receiver), matrix_operand(args)
             if groups and (witness := public_call(name, receiver, args, kwargs, function)) is not None:
+                if isinstance(witness, dict):
+                    return witness
                 name, receiver, args, kwargs = witness
                 mapped = True
             if receiver is sympy.S and name == ".__call__" and args:
@@ -3089,6 +3124,17 @@ class Capture:
                     if name is None or contains_iterator((args, kwargs)):
                         return {"reason": "not-exported-api", "detail": origin}
             extract.DUMMY_IDS.clear()
+            if name == "test_unify":
+                # the terms of sympy.unify.core: Python strings, integers and tuples, Variable, Compound, a dict
+                bound = inspect.signature(function).bind(*args, **kwargs)
+                bound.apply_defaults()
+                predicates = [function.__globals__.get(n) for n in ("is_associative", "is_commutative")]
+                if any(getattr(p, "__module__", None) != "sympy.unify.tests.test_unify" for p in predicates):
+                    return {"reason": "not-exported-api", "detail": origin + ": operator predicates other than the module's"}
+                try:
+                    return {"fn": name, "args": [{"t": "UnifyTerm", "term": unify_term(a)} for a in bound.arguments.values()], "kwargs": {}}
+                except extract.Unsupported as error:
+                    return {"reason": "not-exported-api", "detail": origin + ": " + str(error)}
             record = {"fn": name, "args": [extract.ser(a) for a in args],
                       "kwargs": {k: extract.ser(v) for k, v in kwargs.items()}}
             if name == "printed_symbols":
@@ -3650,6 +3696,33 @@ class Capture:
                 rows = [[str(k), sorted(map(str, implied)), sorted(map(str, rejected))]
                         for k, (implied, rejected) in expected.items()]
                 expected = json.dumps(sorted(rows), separators=(",", ":"))
+        if (self.module == "sympy.solvers.diophantine.tests.test_diophantine" and op in ("==", "!=")
+                and type(expected) is set and not any(key in record for key in ("post", "pick", "resultOperations"))):
+            # a solution set (a Python set, or DiophantineSolutionSet, a set subclass) equals a set literal whatever
+            # the hash order of its printed items: Python's set() of the result is compared
+            record = {**record, "post": "set"}
+        if record.get("fn") == "test_unify" and op in ("==", "!=") and record.get("post") in ("list", "tuple"):
+            # Variable and Compound have no stable repr: list(unify(...)) == expected compares the generated
+            # substitutions with the expected terms (sympy-checks unifyResultsEqual)
+            try:
+                operand = {"t": "UnifyTerm", "term": unify_term(expected)}
+            except extract.Unsupported as error:
+                self.omit(site, "unserializable-result", str(error))
+                return
+            record = {k: v for k, v in record.items() if k != "post"}
+            record["resultOperations"] = [{"fn": "unify_results_equal", "args": [operand], "kwargs": {}}]
+            op, expected = "==", op == "=="
+        if (self.category == "geometry" and op == "==" and isinstance(expected, sympy.Polygon)
+                and not any(key in record for key in ("post", "pick", "resultOperations"))):
+            # Polygon.__eq__ compares the vertices up to rotation and direction, which the printed vertices do
+            # not show: the case is the public Polygon.equals of the result and the expected polygon
+            try:
+                operand = json_numbers(extract.ser(expected))
+            except (extract.Unsupported, extract.PythonRuntime) as error:
+                self.omit(site, "unserializable-result", "the expected polygon: " + str(error)[:80])
+                return
+            record = {**record, "resultOperations": [{"fn": ".equals", "args": [operand], "kwargs": {}}]}
+            expected = True
         review = self.review.get(self.sites[site]["line"])
         if review and review[2] and review[0].endswith("OnlyMatrix") and op in ("==", "!="):
             expected = matrix_operand(expected)
@@ -4218,15 +4291,8 @@ class Capture:
                     or not isinstance(dummy, sympy.Dummy) or type(expected) is not tuple):
                 self.pending[site] = {"reason": "not-exported-api", "detail": origin}
             else:
-                previous = extract.DUMMY_IDS
-                try:
-                    extract.DUMMY_IDS = dict(record.get("_dummyIds", {}))
-                    # the answer and the test's s, serialized together so that both name one Dummy
-                    self.pending[site] = {**record, "unradAnswer": json_numbers(extract.ser((expected, dummy)))}
-                except (extract.Unsupported, extract.PythonRuntime):
-                    self.pending[site] = {"reason": "not-exported-api", "detail": origin}
-                finally:
-                    extract.DUMMY_IDS = previous
+                # the answer and the test's s, serialized together so that both name one Dummy
+                self.pending[site] = self.compared_result(record, "unrad_check", (expected, dummy), origin)
             return function(value, expected)
         if not membership and origin not in ("sympy.solvers.tests.test_solveset.dumeq",
                                              "sympy.polys.tests.test_partfrac.test_apart_list.<locals>.dummy_eq"):
@@ -4239,17 +4305,37 @@ class Capture:
                 or membership and (record["fn"] != "unify" or type(expected) not in (list, tuple))):
             self.pending[site] = {"reason": "not-exported-api", "detail": origin}
         else:
-            try:
-                operand = json_numbers(extract.ser(expected))
-                if custom_reason(operand):
-                    raise extract.Unsupported("custom comparison operand")
-                if membership:
-                    self.pending[site] = {**record, "post": record.get("post", "tuple"), "expectedMembers": operand}
-                else:
-                    self.pending[site] = {**record, "dummyComparison": operand}
-            except (extract.Unsupported, extract.PythonRuntime):
-                self.pending[site] = {"reason": "not-exported-api", "detail": origin}
+            self.pending[site] = self.compared_result(record, "same_members" if membership else "dummy_comparison", expected, origin)
         return function(value, expected)
+
+    @staticmethod
+    def compared_result(record, check, operand, origin):
+        """The case with the comparison of a test helper applied to its result as the last result operation.
+
+        The projections of the case (pick, post) come before the comparison, as the helper reads the
+        projected result; the operand is serialized with the case's Dummy names.
+        """
+        previous = extract.DUMMY_IDS
+        try:
+            extract.DUMMY_IDS = dict(record.get("_dummyIds", {}))
+            tree = json_numbers(extract.ser(operand))
+            if custom_reason(tree):
+                raise extract.Unsupported("custom comparison operand")
+            checked = record.copy()
+            if check == "same_members" and checked.get("post") in ("tuple", "list"):
+                # iterdicteq takes tuple() of its operand itself: the generator is its operand
+                del checked["post"]
+            step = {"fn": check, "args": [tree]}
+            for key in ("pick", "post", "brackets", "textOperands"):
+                if key in checked:
+                    step[key] = checked.pop(key)
+            checked["resultOperations"] = [*checked.get("resultOperations", []), step]
+            checked["_dummyIds"] = extract.DUMMY_IDS.copy()
+            return checked
+        except (extract.Unsupported, extract.PythonRuntime):
+            return {"reason": "not-exported-api", "detail": origin}
+        finally:
+            extract.DUMMY_IDS = previous
 
     def instance_result(self, site, builtin, value, cls):
         result = builtin(value, cls)
