@@ -1390,6 +1390,24 @@ export function isMeromorphic(eIn: ExprLike, x: Expr, a: ExprLike): boolean | un
         if (isIntegerQ(order) === true && BESSEL_INTEGER_MEROMORPHIC.has(t.name)) return true;
         return zero === undefined ? undefined : !zero;
       }
+      // SymPy lowergamma._eval_is_meromorphic: lowergamma(s, z) = z**s*gamma(s)*gammastar(s, z) with
+      // gammastar entire, so the singularities are z = 0 and the poles of gamma(s)
+      if (t.name === 'lowergamma' && t.args.length === 2) {
+        const [s, z] = [at(t.args, 0), at(t.args, 1)];
+        const merom = [go(z), go(s)];
+        if (merom.includes(false)) return false;
+        if (merom.includes(undefined)) return undefined;
+        const z0 = subsAt(z);
+        const finite = (v: Expr): boolean | undefined => (isZoo(v) ? false : v.isNumber ? true : undefined);
+        if (isIntegerQ(s) === true) {
+          const positive = s instanceof Rational ? s.isPositive : undefined;
+          return positive === false || finite(z0) === false ? false : positive === true && finite(z0) === true ? true : undefined;
+        }
+        const s0 = subsAt(s);
+        const zero = isZeroValue(z0);
+        if (finite(s0) === false || finite(z0) === false || zero === true) return false;
+        return finite(s0) === true && finite(z0) === true && zero === false ? true : undefined;
+      }
       if (t.args.slice(1).some((u) => u.has(x))) return false;
       const arg0 = at(t.args, 0);
       if (!go(arg0)) return undefined;

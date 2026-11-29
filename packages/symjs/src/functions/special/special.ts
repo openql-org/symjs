@@ -179,6 +179,7 @@ function evalBinomial(n: Expr, k: Expr): Expr | undefined {
 }
 
 function evalFF(x: Expr, k: Expr): Expr | undefined {
+  if (x === S.NaN || k === S.NaN) return S.NaN;
   if (isInt(k)) {
     if (k.isZero) return S.One;
     if (k.isPositive) return mul(...Array.from({ length: Number(k.p) }, (_, i) => add(x, -i)));
@@ -190,6 +191,7 @@ function evalFF(x: Expr, k: Expr): Expr | undefined {
 }
 
 function evalRF(x: Expr, k: Expr): Expr | undefined {
+  if (x === S.NaN || k === S.NaN) return S.NaN;
   if (x instanceof Rational && x.isOne) return fn('factorial', [k]);
   if (isInt(k)) {
     if (k.isZero) return S.One;
@@ -201,6 +203,7 @@ function evalRF(x: Expr, k: Expr): Expr | undefined {
 }
 
 function evalSubfactorial(n: Expr): Expr | undefined {
+  if (n === S.NaN || n === S.Infinity) return n;
   if (!isInt(n) || n.isNegative) return undefined;
   // !n = n * !(n-1) + (-1)^n
   let d = 1n;
@@ -252,7 +255,7 @@ function evalHarmonic(n: Expr, m: Expr = S.One): Expr | undefined {
     if (isNegative(m) === true) return S.NaN;
     if (isPositive(add(m, -1)) === true) return fnN('zeta', m);
     // SymPy: oo for m <= 1
-    if (isPositive(add(m, -1)) === false) return S.Infinity;
+    if (isPositive(add(m, -1)) === false || impl.fact?.(add(m, -1), 'nonpositive') === true) return S.Infinity;
     return undefined;
   }
   // a nonpositive integer m: the Faulhaber sum (bernoulli(1 - m, n + 1) - bernoulli(1 - m))/(1 - m)
@@ -305,6 +308,8 @@ function gammaHalf(n: bigint): Expr {
 
 function evalGamma(x: Expr): Expr | undefined {
   if (isInt(x)) return x.isPositive ? R(factorialBig(x.p - 1n)) : S.ComplexInfinity;
+  // a pole at a Float nonpositive integer (SymPy: arg.is_integer and not positive)
+  if (x instanceof Float && !x.isPositive && Number.isInteger(x.toNumber())) return S.ComplexInfinity;
   if (x instanceof Rational && x.q === 2n) return gammaHalf((x.p - 1n) / 2n);
   if (isOo(x)) return S.Infinity;
   return undefined;

@@ -504,7 +504,7 @@ describe("sympy/functions/special/tests/test_beta_functions.py", () => {
 });
 
 describe("sympy/functions/special/tests/test_gamma_functions.py", () => {
-  it.fails("test_gamma:31", () => {
+  it("test_gamma:31", () => {
     expect(sympyStr(fn('gamma', [nan], { evaluate: true }))).toBe('nan');
   });
   it("test_gamma:32", () => {
@@ -516,7 +516,7 @@ describe("sympy/functions/special/tests/test_gamma_functions.py", () => {
   it("test_gamma:35", () => {
     expect(sympyStr(fn('gamma', [rational(0)], { evaluate: true }))).toBe('zoo');
   });
-  it.fails("test_gamma:36", () => {
+  it("test_gamma:36", () => {
     expect(sympyStr(fn('gamma', [new Float(-100)], { evaluate: true }))).toBe('zoo');
   });
   it("test_gamma:38", () => {
@@ -728,7 +728,7 @@ describe("sympy/functions/special/tests/test_gamma_functions.py", () => {
     const x = new Sym('x');
     expect(sympyStr(isMeromorphic(fn('lowergamma', [rational(1, 3), x], { evaluate: false }), x, rational(0)))).toBe('False');
   });
-  it.fails("test_lowergamma:156", () => {
+  it("test_lowergamma:156", () => {
     const x = new Sym('x');
     expect(sympyStr(isMeromorphic(fn('lowergamma', [rational(1), x], { evaluate: false }), x, rational(0)))).toBe('True');
   });
@@ -748,19 +748,19 @@ describe("sympy/functions/special/tests/test_gamma_functions.py", () => {
     const x = new Sym('x');
     expect(sympyStr(isMeromorphic(fn('lowergamma', [rational(0), new Add([rational(1), x])], { evaluate: false }), x, rational(0)))).toBe('False');
   });
-  it.fails("test_lowergamma:161", () => {
+  it("test_lowergamma:161", () => {
     const x = new Sym('x');
     expect(sympyStr(isMeromorphic(fn('lowergamma', [rational(1, 3), new Add([rational(1), x])], { evaluate: false }), x, rational(0)))).toBe('True');
   });
-  it.fails("test_lowergamma:162", () => {
+  it("test_lowergamma:162", () => {
     const x = new Sym('x');
     expect(sympyStr(isMeromorphic(fn('lowergamma', [rational(1), new Add([rational(1), x])], { evaluate: false }), x, rational(0)))).toBe('True');
   });
-  it.fails("test_lowergamma:163", () => {
+  it("test_lowergamma:163", () => {
     const x = new Sym('x');
     expect(sympyStr(isMeromorphic(fn('lowergamma', [x, new Add([rational(1), x])], { evaluate: false }), x, rational(0)))).toBe('True');
   });
-  it.fails("test_lowergamma:164", () => {
+  it("test_lowergamma:164", () => {
     const x = new Sym('x');
     expect(sympyStr(isMeromorphic(fn('lowergamma', [new Add([rational(1), x]), new Add([rational(1), x])], { evaluate: false }), x, rational(0)))).toBe('True');
   });
@@ -1596,7 +1596,7 @@ describe("sympy/functions/special/tests/test_gamma_functions.py", () => {
   it("test_loggamma:548", () => {
     expect(sympyStr(fn('loggamma', [zoo], { evaluate: true }))).toBe('zoo');
   });
-  it.fails("test_loggamma:549", () => {
+  it("test_loggamma:549", () => {
     expect(sympyStr(fn('loggamma', [nan], { evaluate: true }))).toBe('nan');
   });
   it("test_loggamma:553", () => {
@@ -1837,7 +1837,7 @@ describe("sympy/functions/special/tests/test_gamma_functions.py", () => {
     const p = new Sym('p', { positive: true });
     expect(sympyStr(dummyEq(new Mul([new Pow(pi, new Mul([rational(1, 4), p, new Add([rational(-1), p])])), Product(fn('gamma', [new Add([rational(1, 2), new Mul([rational(-1, 2), fn('conjugate', [new Dummy('k', {}, 1000001)], { evaluate: false })]), fn('conjugate', [x], { evaluate: false })])]), [new Dummy('k', {}, 1000001), rational(1), p])]), new Mul([new Pow(pi, new Mul([rational(1, 4), p, new Add([rational(-1), p])])), Product(fn('gamma', [new Add([rational(1, 2), new Mul([rational(-1, 2), fn('conjugate', [new Dummy('_k', {}, 1000000)], { evaluate: false })]), fn('conjugate', [x], { evaluate: false })])]), [new Dummy('_k', {}, 1000000), rational(1), p])])))).toBe('True');
   });
-  it.fails("test_multigamma:694", () => {
+  it("test_multigamma:694", () => {
     expect(sympyStr(fn('multigamma', [nan, rational(1)], { evaluate: true }))).toBe('nan');
   });
   it("test_multigamma:695", () => {

@@ -1299,58 +1299,60 @@ const numberOf = (e: Expr): { re: number; im: number } | undefined => {
   }
 };
 const iPi = (k: number): Expr => mul(k, S.I, S.Pi);
+/** The value at 0 as a complex number (NaN parts when it is not a number, which no rule accepts). */
+const valueOf = (e: Expr): { re: number; im: number } => numberOf(e) ?? { re: NaN, im: NaN };
 /** The corrections of SymPy's _eval_nseries on a branch cut, by the value at 0 and the direction. */
 const BRANCH_RULES: Readonly<Record<string, BranchRule>> = {
   atanh: (a, _r, i, res) => {
-    const v = numberOf(a);
-    if (v === undefined || v.im !== 0 || 1 - v.re ** 2 >= 0) return undefined;
+    const v = valueOf(a);
+    if (v.im !== 0 || 1 - v.re ** 2 >= 0) return undefined;
     if (i < 0 && v.re < 0) return add(res, iPi(-1));
     if (i > 0 && v.re > 0) return add(res, iPi(1));
     return undefined;
   },
   acoth: (a, _r, i, res) => {
-    const v = numberOf(a);
-    if (v === undefined || v.im !== 0 || 1 - v.re ** 2 <= 0) return undefined;
+    const v = valueOf(a);
+    if (v.im !== 0 || 1 - v.re ** 2 <= 0) return undefined;
     if (i < 0 && v.re > 0) return add(res, iPi(1));
     if (i > 0 && v.re < 0) return add(res, iPi(-1));
     return undefined;
   },
   atan: (a, r, _i, res) => {
-    const v = numberOf(a);
-    if (v === undefined || v.re !== 0 || 1 - v.im ** 2 >= 0) return undefined;
+    const v = valueOf(a);
+    if (v.re !== 0 || 1 - v.im ** 2 >= 0) return undefined;
     if (r < 0 && v.im > 0) return add(res, mul(-1, S.Pi));
     if (r > 0 && v.im < 0) return add(res, S.Pi);
     return undefined;
   },
   acot: (a, r, _i, res) => {
-    const v = numberOf(a);
-    if (v === undefined || v.re !== 0 || v.im === 0 || 1 - v.im ** 2 <= 0) return undefined;
+    const v = valueOf(a);
+    if (v.re !== 0 || v.im === 0 || 1 - v.im ** 2 <= 0) return undefined;
     if (r > 0 && v.im > 0) return add(res, S.Pi);
     if (r < 0 && v.im < 0) return add(res, mul(-1, S.Pi));
     return undefined;
   },
   asinh: (a, r, _i, res) => {
-    const v = numberOf(a);
-    if (v === undefined || v.re !== 0 || 1 - v.im ** 2 >= 0) return undefined;
+    const v = valueOf(a);
+    if (v.re !== 0 || 1 - v.im ** 2 >= 0) return undefined;
     if (r > 0 && v.im < 0) return add(mul(-1, res), iPi(-1));
     if (r < 0 && v.im > 0) return add(mul(-1, res), iPi(1));
     return undefined;
   },
   acsch: (a, r, _i, res) => {
-    const v = numberOf(a);
-    if (v === undefined || v.re !== 0 || v.im === 0 || 1 - v.im ** 2 <= 0) return undefined;
+    const v = valueOf(a);
+    if (v.re !== 0 || v.im === 0 || 1 - v.im ** 2 <= 0) return undefined;
     if (r > 0 && v.im > 0) return add(mul(-1, res), iPi(-1));
     if (r < 0 && v.im < 0) return add(mul(-1, res), iPi(1));
     return undefined;
   },
   acosh: (a, _r, i, res) => {
-    const v = numberOf(a);
-    if (v === undefined || v.im !== 0 || v.re - 1 >= 0 || i >= 0) return undefined;
+    const v = valueOf(a);
+    if (v.im !== 0 || v.re - 1 >= 0 || i >= 0) return undefined;
     return v.re + 1 < 0 ? add(res, iPi(-2)) : mul(-1, res);
   },
   asech: (a, _r, i, res) => {
-    const v = numberOf(a);
-    if (v === undefined || v.im !== 0 || !(v.re < 0 || 1 - v.re < 0) || i <= 0) return undefined;
+    const v = valueOf(a);
+    if (v.im !== 0 || !(v.re < 0 || 1 - v.re < 0) || i <= 0) return undefined;
     return v.re > 0 || v.re + 1 < 0 ? mul(-1, res) : add(res, iPi(-2));
   },
 };

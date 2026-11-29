@@ -927,7 +927,7 @@ export function pow(bx: ExprLike, ex: ExprLike): Expr {
   if (b instanceof Add && b.args.length === 2 && impl.fact !== undefined && b.args.some(mayBeInfinite)) {
     const fact = (x: Expr, name: string): boolean | undefined => impl.fact?.(x, name);
     if (b.args.some((t) => fact(t, 'infinite') === true) && fact(e, 'zero') === false && fact(add(e, -1), 'zero') === false) {
-      let [re, im] = b.args;
+      let [re, im] = pair(b.args);
       if (coeffOfI(re) !== undefined) [re, im] = [im, re];
       const ico = coeffOfI(im);
       if (ico !== undefined && fact(ico, 'extended_real') === true && fact(re, 'extended_real') === true) {
