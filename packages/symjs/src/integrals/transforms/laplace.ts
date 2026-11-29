@@ -815,12 +815,20 @@ function laplaceTransformIntegration(f: Expr, t: Sym, s: Expr): LaplaceTriple | 
  * Applies the Laplace transform rules term by term and combines the transformed terms, their
  * convergence abscissas and their validity conditions.
  */
+/** True when a SingularityFunction occurs in `e`. */
+const hasSingularity = (e: Expr): boolean => some(e, (u) => u instanceof ExtensionExpr && u.name === 'SingularityFunction');
+
 export function laplaceTransformImpl(fn: Expr, t: Sym, s: Expr, simplify: boolean): LaplaceTriple {
   const { sym: sv, back } = asSymbolVariable(s);
   const terms: [Expr, Expr][] = [];
   for (const ff of addArgs(fn)) {
     const [k, ft] = asIndependent(ff, [t], { asAdd: false });
-    if (ft instanceof Piecewise && !ft.has(DiracDelta(t))) {
+    if (hasSingularity(ft)) {
+      for (const term of addArgs(rewrite(ft, 'Heaviside'))) {
+        const [k1, f1] = asIndependent(term, [t], { asAdd: false });
+        terms.push([mul(k, k1), f1]);
+      }
+    } else if (ft instanceof Piecewise && !ft.has(DiracDelta(t))) {
       for (const term of addArgs(piecewiseToHeaviside(ft, t))) {
         const [k1, f1] = asIndependent(term, [t], { asAdd: false });
         terms.push([mul(k, k1), f1]);
@@ -834,7 +842,8 @@ export function laplaceTransformImpl(fn: Expr, t: Sym, s: Expr, simplify: boolea
   for (const [k, ft0] of terms) {
     let ft = ft0;
     if (ft.has(H) && !ft.has(DiracDelta(t))) ft = subs(ft, [[H, 1]]);
-    let r = laplaceApplySimpleRules(ft, t, sv) ?? laplaceApplyProgRules(ft, t, sv) ?? laplaceExpand(ft, t, sv);
+    let r = hasSingularity(ft) ? [new LaplaceTransform(ft, t, sv), S.NegativeInfinity, S.true] as LaplaceTriple
+      : laplaceApplySimpleRules(ft, t, sv) ?? laplaceApplyProgRules(ft, t, sv) ?? laplaceExpand(ft, t, sv);
     if (!r) {
       if (some(ft, (u) => u instanceof UndefFn && u.has(t))) r = [new LaplaceTransform(ft, t, sv), S.NegativeInfinity, S.true];
       else r = laplaceTransformIntegration(ft, t, sv) ?? [new LaplaceTransform(ft, t, sv), S.NegativeInfinity, S.true];
