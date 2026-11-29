@@ -787,7 +787,7 @@ function deserializeDomain(tree: Tree): sj.Domain | undefined {
   }
   // (a monomial order other than lex is given to the domain class itself)
   const order = typeof tree['order'] === 'string' && tree['order'] !== 'lex' ? tree['order'] : undefined;
-  if (order !== undefined && !name.endsWith(']')) return new sj.FractionField(base, symbols, order);
+  if (order !== undefined) return name.endsWith(']') ? new sj.PolynomialRing(base, symbols, order) : new sj.FractionField(base, symbols, order);
   return name.endsWith(']') ? base.polyRing(...symbols) : base.fracField(...symbols);
 }
 
@@ -1232,6 +1232,47 @@ function pythonItems(v: unknown): readonly unknown[] {
   throw new Unsupported('expected a list or tuple');
 }
 
+/** An operand of test_solveset's dumeq: tuples and lists as arrays, a Python set sympified (as SymPy's == does). */
+function dumeqOperand(v: unknown): sympyChecks.DumeqOperand {
+  if (v instanceof JsTuple || v instanceof JsList || Array.isArray(v)) return pythonItems(v).map(dumeqOperand);
+  if (v instanceof sj.Poly) return v;
+  return v instanceof JsSet ? expressionContainer(v) : asExpr(lambdaAsNode(v));
+}
+
+/**
+ * A term of sympy.unify.core recorded by the extractor: Python strings and integers, tuples (arrays), Variable,
+ * Compound, and a dict of bindings (a Map).
+ */
+function unifyTerm(t: unknown): sj.UnifyTerm {
+  if (typeof t !== 'object' || t === null) throw new Unsupported('unify term');
+  if ('str' in t && typeof t.str === 'string') return t.str;
+  if ('int' in t && typeof t.int === 'string') return Number(t.int);
+  if ('tuple' in t && Array.isArray(t.tuple)) return t.tuple.map(unifyTerm);
+  if ('var' in t) return new sj.Variable(unifyTerm(t.var));
+  if ('op' in t && 'args' in t && Array.isArray(t.args)) return new sj.Compound(unifyTerm(t.op), t.args.map(unifyTerm));
+  if ('map' in t && Array.isArray(t.map)) return new Map(t.map.map((pair: unknown) => {
+    if (!Array.isArray(pair) || pair.length !== 2) throw new Unsupported('unify binding');
+    return [unifyTerm(pair[0]), unifyTerm(pair[1])] as const;
+  }));
+  throw new Unsupported('unify term');
+}
+
+/** A substitution of unify: expressions for expressions. */
+function isSubstitution(m: ReadonlyMap<unknown, unknown>): m is ReadonlyMap<Expr, Expr> {
+  return [...m].every(([k, x]) => k instanceof Expr && x instanceof Expr);
+}
+
+/** A generator that unify returned (its items are the library's substitution maps). */
+function isSubstitutionIterator(v: unknown): v is Iterable<ReadonlyMap<Expr, Expr>> {
+  return isIterator(v) && !(v instanceof JsList || v instanceof JsTuple || Array.isArray(v));
+}
+
+/** An unrad result or answer: the equation and its change of variables. */
+function unradOperand(v: unknown): sympyChecks.UnradAnswer {
+  const [equation, cover] = pythonItems(v);
+  return [asExpr(equation), pythonItems(cover).map(asExpr)];
+}
+
 /** func(arg) for a recorded function class. */
 function functionOf(func: unknown, arg: unknown): Expr {
   if (!(func instanceof FnClass)) throw new Unsupported('function class');
@@ -1434,6 +1475,7 @@ export function deserialize(tree: Tree): unknown {
     case 'LatticeFixture': return tree['cls'] ? fixtureJoin : fixtureJoin(...(tree['args'] as Tree[]).map(t => asExpr(deserialize(t))));
     case 'QuantumTrace': return Tr(asExpr(deserialize(tree['operand'] as Tree)), (tree['indices'] as Tree[]).map(i => asExpr(deserialize(i))));
     case 'UnificationCompound': return sj.usympy.deconstruct(asExpr(deserialize(tree['expr'] as Tree)));
+    case 'UnifyTerm': return unifyTerm(tree['term']);
     case 'SingletonRegistry': return S;
     case 'BooleanAtom': return tree['v'] ? S.true : S.false;
     case 'NativeComplex': return deserialize(tree['expr'] as Tree);
@@ -1845,7 +1887,8 @@ export function deserialize(tree: Tree): unknown {
       const op = REL_OPS[tree['op'] as string];
       if (!op) throw new Unsupported(`relation ${tree['op']}`);
       const [a, b] = (tree['args'] as Tree[]).map(deserialize);
-      if (op === 'Eq' && a instanceof Matrix && b instanceof Matrix) return a.sub(b);
+      // an equation of two explicit matrices is a relation of their immutable nodes (SymPy sympifies them)
+      if (a instanceof Matrix && b instanceof Matrix) return sj.Relational(sj.ImmutableMatrix(a), sj.ImmutableMatrix(b), { Eq: '==', Ne: '!=', Lt: '<', Le: '<=', Gt: '>', Ge: '>=' }[op], { evaluate: false });
       // an explicit matrix compared with a matrix expression is its immutable node
       const side = (v: unknown, other: unknown): Expr => v instanceof Matrix && other instanceof sj.MatrixExpr ? sj.ImmutableMatrix(v) : asExpr(v);
       if (a instanceof Matrix !== b instanceof Matrix) return sj.Relational(side(a, b), side(b, a), { Eq: '==', Ne: '!=', Lt: '<', Le: '<=', Gt: '>', Ge: '>=' }[op], { evaluate: false });
@@ -1933,7 +1976,9 @@ export function deserialize(tree: Tree): unknown {
     case 'ModuleOrder':
       return new sj.ModuleOrder(deserialize(tree['o1'] as Tree) as sj.MonomialOrdering, deserialize(tree['o2'] as Tree) as sj.MonomialOrdering, tree['TOP'] === true);
     case 'ProductOrder':
-      return new sj.ProductOrder(...(tree['parts'] as [Tree, number[]][]).map(([order, positions]) => [deserialize(order) as sj.MonomialOrdering, positions] as const));
+      // (positions null: SymPy's None projection, the order of the whole monomial)
+      return new sj.ProductOrder(...(tree['parts'] as [Tree, number[] | null][]).map(([order, positions]) =>
+        positions === null ? [deserialize(order) as sj.MonomialOrdering] as const : [deserialize(order) as sj.MonomialOrdering, positions] as const));
     case 'PolyRing':
     case 'FracField': {
       // a polynomial ring or field of fractions: generators, domain (or its name) and order
@@ -2296,15 +2341,18 @@ export function deserialize(tree: Tree): unknown {
     }
     case 'TensorHead': {
       const group = tree['comm'] ? asExpr(deserialize(tree['comm'] as Tree)) : S.Zero;
-      for (const [other, relation] of tree['rules'] as [Tree, 0 | 1 | null][] ?? []) {
-        const target = asExpr(deserialize(other));
-        const manager = sj.TensorManager;
+      const types = (tree['types'] as Tree[]).map(t => deserialize(t) as sj.TensorIndexType);
+      const symmetry = deserialize(tree['symmetry'] as Tree) as sj.TensorSymmetry;
+      const recorded = tree['rules'] as [Tree, 0 | 1 | null][] | undefined;
+      if (!recorded?.length) return sj.TensorHead(String(tree['name']), types, symmetry, group);
+      // the commutation rules that the test set before (TensorManager.set_comm), then restored after the case
+      const manager = sj.TensorManager;
+      const rules = recorded.map(([other, relation]) => [asExpr(deserialize(other)), relation] as const);
+      for (const [target] of rules) {
         const previous = manager.getComm(manager.commSymbols2i(group), manager.commSymbols2i(target));
-        if (previous === (relation ?? 'none')) continue;
         tensorRuleRestorations?.push(() => manager.setComm(group, target, previous === 'none' ? null : previous));
-        manager.setComm(group, target, relation);
       }
-      return sj.TensorHead(String(tree['name']), (tree['types'] as Tree[]).map(t => deserialize(t) as sj.TensorIndexType), deserialize(tree['symmetry'] as Tree) as sj.TensorSymmetry, group);
+      return sympyChecks.commutingTensorHead(String(tree['name']), types, symmetry, group, rules);
     }
     case 'Tensor': return new sj.Tensor(deserialize(tree['head'] as Tree) as sj.TensorHead, (tree['indices'] as Tree[]).map((t) => deserialize(t) as sj.TensorIndex));
     case 'TensMul': return sj.mul(...(tree['args'] as Tree[]).map((t) => deserialize(t) as Expr));
@@ -2927,8 +2975,14 @@ const isLinearSystem = (eqs: Expr[], vars: Sym[]): boolean => {
   }
 };
 
+/**
+ * The public API's NoMatch or Unsolved, tested by class: the converter's recording then ends with the case's own
+ * calls, not with tests the replay makes of their results.
+ */
+const isAbsent = (v: unknown): boolean => v instanceof sj.NoMatchResult || v instanceof sj.UnsolvedResult;
+
 /** SymPy None for the public API's 'unknown', NoMatch and Unsolved. */
-const none = (v: unknown): unknown => (v === undefined || v === null || v === 'unknown' || sj.isNoMatch(v) || sj.isUnsolved(v) ? null : v);
+const none = (v: unknown): unknown => (v === undefined || v === null || v === 'unknown' || isAbsent(v) ? null : v);
 
 const FN_NAMES = ['sin', 'cos', 'tan', 'asin', 'acos', 'atan', 'sinh', 'cosh', 'tanh', 'log', 're', 'im', 'arg', 'conjugate', 'cot', 'sec', 'csc', 'acot', 'asec', 'acsc', 'coth', 'sech', 'csch', 'asinh', 'acosh', 'atanh', 'acoth', 'asech', 'acsch', 'sinc'] as const;
 
@@ -2948,7 +3002,9 @@ function polynomialGenerators(options: unknown): Sym[] {
 /** Python relation constructors use a keyword to preserve an unevaluated comparison. */
 function relationArgs(args: unknown[], kw: Record<string, unknown>, op: string): Expr {
   for (const key of Object.keys(kw)) if (key !== 'evaluate') throw new Unsupported(`kwargs ${key}`);
-  return sj.Relational(asExpr(args[0]), asExpr(args[1]), op, { evaluate: kw['evaluate'] !== false });
+  // an explicit matrix operand is sympified to its immutable node, as SymPy's relations do
+  const side = (v: unknown): Expr => v instanceof Matrix ? sj.ImmutableMatrix(v) : asExpr(v);
+  return sj.Relational(side(args[0]), side(args[1]), op, { evaluate: kw['evaluate'] !== false });
 }
 
 /** Split at the commas outside brackets and string literals. */
@@ -3080,8 +3136,7 @@ function evaluatePythonSource(source: string, leaf: (text: string) => unknown): 
 // The Diophantine test helper applies one multinomial expansion and one
 // product expansion on each side of powsimp (SymPy _mexpand's default).
 function diopSimplify(expr: Expr): Expr {
-  const expand = (e: Expr) => sj.expandMul(sj.expandMultinomial(e));
-  return expand(sj.powsimp(expand(expr)));
+  return sympyChecks.diopSimplify(expr);
 }
 
 function sparseModuleContains([generators, element, variables]: unknown[], kw: Record<string, unknown>, order: sj.SdmOrder): boolean {
@@ -3640,6 +3695,26 @@ export const ADAPTERS: Record<string, Adapter> = {
   },
   // test_polyroots' _check(roots): the real roots come first in sorted order and the others in conjugate pairs
   all_roots_invariant: (_args, kw, roots) => (noKw(kw), sympyChecks.allRootsInvariant(pythonItems(roots).map(asExpr))),
+  // test_solveset's dumeq(result, expected) and test_apart_list's dummy_eq(result, expected)
+  dummy_comparison: ([expected], kw, value) => (noKw(kw), sympyChecks.dumeq(dumeqOperand(value), dumeqOperand(expected))),
+  // test_unrad1's check(unrad(eq), ans), with the test's Dummy s recorded after the answer
+  unrad_check: ([recorded], kw, value) => {
+    noKw(kw);
+    const [answer, s] = pythonItems(recorded);
+    if (!(s instanceof sj.Dummy)) throw new Unsupported("the test's Dummy s");
+    return sympyChecks.unradCheck(unradOperand(value), unradOperand(answer), s);
+  },
+  // test_unify's iterdicteq(unify(...), expected): the generator of substitutions that the library returned
+  same_members: ([expected], kw, value) => {
+    noKw(kw);
+    // (a tuple or list of the generator's items when the test collected them first)
+    const substitutions = (v: unknown) => pythonItems(v).map((d) => {
+      if (d instanceof Map && isSubstitution(d)) return d;
+      if (!(d instanceof JsDict)) throw new Unsupported('expected a dict of substitutions');
+      return new Map(d.entries.map(([k, x]) => [asExpr(k), asExpr(x)]));
+    });
+    return sympyChecks.iterdicteq(isSubstitutionIterator(value) ? value : substitutions(value), substitutions(expected));
+  },
   // test_relational's rel_check(a, b): both are numbers, and in both orders == and != disagree, and the four order
   // relations are one of the three consistent patterns (with == required for a <= b and b <= a unless exactly one is a Float)
   relational_consistency: ([a0, b0], kw) => {
@@ -3851,29 +3926,20 @@ export const ADAPTERS: Record<string, Adapter> = {
   sdm_contains_lex: (args, kw) => sparseModuleContains(args, kw, sj.lex),
   sdm_contains_igrlex: (args, kw) => sparseModuleContains(args, kw, sj.igrlex),
   diop_simplify: ([eq], kw) => (noKw(kw), diopSimplify(asExpr(eq))),
-  // test_diophantine's is_pell_transformation_ok(eq): after the substitution of transformation_to_DN, the simplified
-  // equation has no X*Y, X or Y term, and the X**2 coefficient divides those of Y**2 and 1 when it is not zero
-  pell_transformation_ok: ([eq, x, y, X, Y], kw) => {
+  // test_unify's unify(a, b, s): the core unify with the test's associative and commutative operators
+  test_unify: ([a, b, s], kw) => {
     noKw(kw);
-    const transformation = sj.transformationToDN(asExpr(eq));
-    if (sj.isNoMatch(transformation)) throw new TypeError('cannot unpack non-iterable NoneType object');
-    const [A, B] = transformation;
-    const entry = (m: Matrix, i: number, j = 0) => definedOr(m.data[i * m.cols + j], 'matrix entry');
-    const [u, v] = [0, 1].map((i) => sj.add(sj.mul(entry(A, i, 0), asExpr(X)), sj.mul(entry(A, i, 1), asExpr(Y)), entry(B, i)));
-    const simplified = diopSimplify(sj.subs(asExpr(eq), [[asExpr(x), definedOr(u, 'u')], [asExpr(y), definedOr(v, 'v')]]));
-    const coeff: [Expr, Expr][] = [];
-    for (const t of simplified.args) {
-      const [independent, dependent] = sj.asIndependent(t, asExpr(X), asExpr(Y));
-      const existing = coeff.findIndex(([k]) => pyEquals(k, dependent));
-      if (existing >= 0) coeff.splice(existing, 1);
-      coeff.push([dependent, independent]);
-    }
-    const lookup = (term: Expr) => coeff.find(([k]) => pyEquals(k, term))?.[1];
-    if ([sj.mul(asExpr(X), asExpr(Y)), asExpr(X), asExpr(Y)].some((term) => lookup(term) !== undefined)) return false;
-    const [x2, y2, one] = [sj.pow(asExpr(X), 2), sj.pow(asExpr(Y), 2), S.One].map((term) => lookup(term) ?? S.Zero);
-    const divisible = (a: Expr | undefined, b: Expr | undefined) => pyEquals(sj.Mod(definedOr(a, 'coefficient'), definedOr(b, 'coefficient')), S.Zero);
-    return pyEquals(x2, S.Zero) || (divisible(y2, x2) && divisible(one, x2));
+    if (s !== undefined && !(s instanceof Map)) throw new Unsupported('unify bindings');
+    return sympyChecks.testUnify(a, b, s);
   },
+  unify_results_equal: ([expected], kw, value) => {
+    noKw(kw);
+    if (!isSubstitutionIterator(value) || !Array.isArray(expected)) throw new Unsupported('expected the iterator of substitutions');
+    return sympyChecks.unifyResultsEqual(value, expected);
+  },
+  // test_diophantine's is_normal_transformation_ok(eq) and is_pell_transformation_ok(eq)
+  normal_transformation_ok: ([eq, x, y, z], kw) => (noKw(kw), sympyChecks.normalTransformationOk(asExpr(eq), asExpr(x), asExpr(y), asExpr(z))),
+  pell_transformation_ok: ([eq, x, y, X, Y], kw) => (noKw(kw), sympyChecks.pellTransformationOk(asExpr(eq), asExpr(x), asExpr(y), asExpr(X), asExpr(Y))),
   // test_hyper's test_hyperrep t(func, hyp, z): the small representation of func agrees with hyp, the two small
   // representations across exp_polar(I*pi) agree, the representation across the cut is continuous at 1, and the big
   // representations of neighbouring sheets agree, each numerical check at its recorded point
@@ -7974,8 +8040,9 @@ function prettyArg(v: unknown): unknown {
   if (v instanceof JsTuple) return v.items.map(prettyArg);
   if (v instanceof JsList) return v.items.map(prettyArg);
   if (v instanceof JsDict) return new Map(v.entries.map(([k, x]) => [prettyArg(k), prettyArg(x)]));
-  if (v instanceof JsSet && v.items.every((item) => typeof item === 'function' && 'predicateName' in item)) return sj.FiniteSet.of(...v.items.map((item) => sj.symbol(String(item))));
+  if (v instanceof JsSet && v.items.length > 0 && v.items.every((item) => typeof item === 'function' && 'predicateName' in item)) return sj.FiniteSet.of(...v.items.map((item) => sj.symbol(String(item))));
   if (v instanceof JsSet) return new Set(v.items.map(prettyArg));
+  if (v instanceof JsFrozenSet) return printable(v);
   if (v instanceof FnClass || v instanceof UFnClass) return printable(v);
   return v;
 }
@@ -8735,7 +8802,7 @@ function fromJs(v: unknown): unknown {
   if (Array.isArray(v)) return new JsList(v.map(fromJs));
   if (v instanceof Map && !(v instanceof JsDict)) return new JsDict([...v].map(([k, x]) => [keyFromJs(k), fromJs(x)]));
   if (v instanceof Set) return new JsSet([...v].map(fromJs));
-  if (sj.isNoMatch(v) || sj.isUnsolved(v) || v === 'unknown') return null;
+  if (isAbsent(v) || v === 'unknown') return null;
   return v;
 }
 
@@ -9774,6 +9841,8 @@ function autoAdapter(c: Case): Adapter | undefined {
     if (!(self instanceof sj.DDM || self instanceof sj.SDM || self instanceof sj.DomainMatrix)) throw new TypeError('expected a domain matrix');
     for (const key of Object.keys(kw)) if (key !== 'delta') throw new Unsupported(`kwargs ${key}`);
     const matrix = self instanceof sj.DomainMatrix ? self : sj.DomainMatrix.fromRep(self);
+    // the public lll takes a Matrix, which has no domain: SymPy's DMDomainError for another domain is not reachable
+    if (matrix.domain !== sj.ZZ) throw new Unsupported(`LLL of a domain matrix over ${String(matrix.domain)}: the public lll of a Matrix has no domain`);
     const value = kw['delta'] ?? args[dense ? 1 : 0];
     const delta = value instanceof sj.PythonMPQ ? sj.Rational.of(value.numerator, value.denominator) : value === undefined ? undefined : asExpr(value);
     const wrap = (value: Matrix): unknown => {
@@ -10594,7 +10663,8 @@ function replayInput(tree: Tree, c: Case): unknown {
 
 function runCase0(c: Case, observe?: (event: CaseObservation) => void): Outcome {
   generatorLimit = c.iteratorItem === undefined ? undefined : c.iteratorItem + 1;
-  keepIterators = c.post === 'iterable';
+  // (the test_unify checks iterate the generator themselves)
+  keepIterators = c.post === 'iterable' || ['same_members', 'unify_results_equal'].includes(c.resultOperations?.at(-1)?.fn ?? '');
   const port = portFor(c);
   if (port) {
     // a doctest that needs Python code (classes, lambdas) runs as its JavaScript translation
@@ -10705,7 +10775,8 @@ function runCase0(c: Case, observe?: (event: CaseObservation) => void): Outcome 
     }
     // Tuple and tuple share a wire tag. A symbolic Tuple is a Basic container for gcd_terms.
     if (c.fn === 'gcd_terms' && /\bgcd_terms\(Tuple\(/.test(c.src)) args[0] = expressionContainer(args[0]);
-    if (c.fn === 'sstr' && args[0] instanceof JsSet && /\bsstr\(\s*frozenset\(/.test(c.src)) args[0] = new JsFrozenSet(args[0].items);
+    // the extractor serializes a frozenset like a set: the source names it
+    if (['sstr', 'pretty', 'pprint'].includes(c.fn) && args[0] instanceof JsSet && /\b(?:sstr|u?pretty|u?pprint)\(\s*frozenset\(/.test(c.src)) args[0] = new JsFrozenSet(args[0].items);
     if (c.fn === 'srepr' && typeof args[0] === 'boolean' && /\bsrepr\(\s*(?:true|false)\s*\)/.test(c.src)) args[0] = args[0] ? S.true : S.false;
     if (c.fn === 'sstrrepr' && typeof args[0] === 'string' && /\bsstrrepr\(\s*Str\(/.test(c.src)) args[0] = new sj.Str(args[0]);
     const kwargs = Object.fromEntries(Object.entries(c.kwargs ?? {}).map(([k, v]) => [k, coefficient(deserialize(v))]));
@@ -10831,6 +10902,8 @@ function runCase0(c: Case, observe?: (event: CaseObservation) => void): Outcome 
       if (ref === undefined) throw new Unsupported('identity operand unavailable');
       observe?.({ value: v, identityOperand: ref });
     } else observe?.({ value: v });
+    // an assertion that the call raises: a returned value is not printed (the call itself is the case)
+    if ((c as { raises?: unknown }).raises !== undefined) return { status: 'fail', got: 'did not raise' };
     if (c.memberLookup) return { status: 'fail', got: 'member exists' };
     if (c.sparseExpected) {
       const rhs = deserialize(c.sparseExpected);

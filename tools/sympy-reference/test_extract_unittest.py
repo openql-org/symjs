@@ -251,7 +251,8 @@ class UnitTestExtractorTests(unittest.TestCase):
         """)
         case, = corpus["cases"]
         self.assertEqual((case["fn"], case["op"]), ("solveset", "truthy"))
-        self.assertEqual(case["dummyComparison"]["t"], "FiniteSet")
+        step, = case["resultOperations"]
+        self.assertEqual((step["fn"], step["args"][0]["t"]), ("dummy_comparison", "FiniteSet"))
 
     def test_dummy_comparison_sympifies_a_python_set(self):
         corpus = self.extract("""
@@ -261,7 +262,8 @@ class UnitTestExtractorTests(unittest.TestCase):
                 assert dumeq(nonlinsolve([x - 1, y - 2], [x, y]), {(1, 2)})
         """)
         case, = corpus["cases"]
-        self.assertEqual((case["fn"], case["dummyComparison"]["t"]), ("nonlinsolve", "JsSet"))
+        self.assertEqual((case["fn"], case["resultOperations"][-1]["fn"], case["resultOperations"][-1]["args"][0]["t"]),
+                         ("nonlinsolve", "dummy_comparison", "JsSet"))
 
     def test_helper_check_applies_the_helper_to_the_measured_call_with_its_random_values(self):
         source = textwrap.dedent('''
@@ -1832,6 +1834,7 @@ def test_field():
 
 
 class PublicCounterpartTests(unittest.TestCase):
+    extract = UnitTestExtractorTests.extract
     def run_module(self, source, module="sympy.core.tests.test_fixture", category="core"):
         source = "from sympy import *\nfrom sympy.testing.pytest import raises\n" + textwrap.dedent(source)
         filename = "/fixture/" + module.replace(".", "/") + ".py"
@@ -2057,7 +2060,49 @@ class PublicCounterpartTests(unittest.TestCase):
         """, "sympy.solvers.tests.test_solvers", "solvers")
         case, = events
         self.assertEqual(case["fn"], "unrad")
-        self.assertEqual([a["t"] for a in case["unradAnswer"]["items"]], ["Tuple", "Dummy"])
+        step, = case["resultOperations"]
+        self.assertEqual((step["fn"], [a["t"] for a in step["args"][0]["items"]]), ("unrad_check", ["Tuple", "Dummy"]))
+
+    def test_iterdicteq_compares_the_generator_of_substitutions(self):
+        events = self.run_module("""
+            from sympy.unify.usympy import unify
+            def iterdicteq(a, b):
+                a = tuple(a)
+                b = tuple(b)
+                return len(a) == len(b) and all(x in b for x in a)
+            def test_unify():
+                a, b = symbols("a b")
+                result = tuple(unify(Basic(S(1), S(2)), Basic(a, b), {}, variables=(a, b)))
+                assert iterdicteq(result, [{a: 1, b: 2}])
+                assert iterdicteq(unify(Basic(S(1), S(2)), Basic(a, b), {}, variables=(a, b)), [{a: 1, b: 2}])
+        """, "sympy.unify.tests.test_sympy", "unify")
+        self.assertEqual([(c["fn"], "post" in c, [s["fn"] for s in c["resultOperations"]], "post" in c["resultOperations"][-1])
+                          for c in events], [("unify", False, ["same_members"], False)] * 2)
+
+    def test_a_call_under_exp_is_pow_is_omitted(self):
+        corpus = self.extract("""
+            from sympy.core.parameters import _exp_is_pow
+            def test_exp():
+                x = Symbol("x")
+                with _exp_is_pow(True):
+                    assert str(exp(x)) == "E**x"
+                assert str(exp(x)) == "exp(x)"
+        """)
+        self.assertEqual([c["fn"] for c in corpus["cases"]], ["exp"])
+        omitted, = corpus["extraction"]["omitted"]
+        self.assertIn("_exp_is_pow(True)", omitted["detail"])
+
+    def test_private_witnesses_stand_for_a_site_only_with_the_same_result(self):
+        from sympy.solvers.inequalities import _solve_inequality
+        from unittest_witnesses import public_call
+        x, r = sympy.Symbol("x"), sympy.Symbol("r", real=True)
+        self.assertEqual(public_call("_solve_inequality", None, (sympy.Eq(x, 3), x), {}, _solve_inequality)[0], "solve_univariate_inequality")
+        omitted = public_call("_solve_inequality", None, (x + 3 < 5, x), {}, _solve_inequality)
+        self.assertEqual(omitted["reason"], "private-api")
+        self.assertIn("gives x < 2 here", omitted["detail"])
+        image = sympy.imageset(x, (x, x), sympy.S.Reals)
+        self.assertEqual(public_call("._contains", image, ((1, 2),), {}, None)[:2], (".contains", image))
+        self.assertIn("gives None here", public_call("._contains", image, ((1, r),), {}, None)["detail"])
 
 
 

@@ -233,8 +233,8 @@ detail("printing.pretty.tests.test_pretty", (7965,), UNSERIALIZABLE,
        "prettyForm('s', unicode='s') and its .unicode attribute, deprecated since SymPy 1.13; symjs PrettyForm"
        " has no unicode keyword or attribute")
 detail("unify.tests.test_unify", (47,), UNSERIALIZABLE,
-       "symjs has no sympy.unify.core.unify: the membership is in the results of the test's unify, which passes"
-       " its Python predicates is_associative and is_commutative to the core unify")
+       "Python's `in` of a dict of Variable keys in a Python list that holds the generated results of the test's"
+       " unify: the list and the membership are Python operations on a name the test bound")
 detail("plotting.tests.test_series", (1437,), "reference-assertion-failed",
        "SymPy 1.14 gives no usable expected value: an XFAIL test whose np.allclose of two adaptive samplings fails,"
        " because SymPy's adaptive sampling is not deterministic")
@@ -355,9 +355,6 @@ detail("matrices.tests.test_sparse", (577,), RUNTIME,
 detail("utilities.tests.test_misc", (126,), RUNTIME, "the stderr text of a Python subprocess")
 detail("polys.tests.test_orderings", (97,), UNSERIALIZABLE,
        "ProductOrder with the Python callback projections lambda m: m[:2] and lambda m: m[2:]")
-detail("polys.tests.test_orderings", (98, 99), UNSERIALIZABLE,
-       "symjs has no ProductOrder with None projections (an order applied to all generators); symjs ProductOrder"
-       " takes generator positions")
 detail("core.tests.test_args", (883, 884), UNSERIALIZABLE,
        "IndexedIntegral (sympy.sandbox.indexed_integrals): the sandbox package is not ported")
 detail("matrices.tests.test_matrices", (966,), UNSERIALIZABLE,

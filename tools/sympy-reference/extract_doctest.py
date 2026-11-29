@@ -1730,9 +1730,10 @@ def _ser(o):
             top = o.args[0][1] is not _subs0
             o1, o2 = (o.args[1][0], o.args[0][0]) if top else (o.args[0][0], o.args[1][0])
             return {"t": "ModuleOrder", "o1": ser(o1), "o2": ser(o2), "TOP": top}
-        if type(o) is _ProductOrder and all(isinstance(key, _ItemGetter) for _, key in o.args):
-            # build_product_order: each component order applies to fixed generator positions
-            return {"t": "ProductOrder", "parts": [[ser(order), list(key.seq)] for order, key in o.args]}
+        if type(o) is _ProductOrder and all(key is None or isinstance(key, _ItemGetter) for _, key in o.args):
+            # build_product_order: each component order applies to fixed generator positions; a None
+            # projection applies the order to the whole monomial
+            return {"t": "ProductOrder", "parts": [[ser(order), None if key is None else list(key.seq)] for order, key in o.args]}
         if str(o) not in ("lex", "grlex", "grevlex", "ilex", "igrlex", "igrevlex"):
             raise Unsupported("ProductOrder")
         return {"t": "MonomialOrder", "name": str(o)}

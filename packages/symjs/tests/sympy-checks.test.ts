@@ -4,10 +4,10 @@
 /** The helper functions of SymPy's test modules that the generated corpus tests call (tests/sympy-checks.ts). */
 
 import { describe, expect, it } from 'vitest';
-import { Add, DM, Float, I, MathMLContentPrinter, Mul, QQ, ZZ, add, cos, exp, fn, lambdify, log, mul, pi, pow, rational, sin, sqrt, symbols } from '../src';
+import { Add, Compound, DM, Dummy, Float, I, ImageSet, Integers, MathMLContentPrinter, Mul, Poly, QQ, TensorIndexType, TensorManager, TensorSymmetry, Variable, ZZ, add, cos, exp, fn, lambdify, log, mul, pi, pow, rational, sin, sqrt, symbols } from '../src';
 import { LineOver1DRangeSeries } from '../src/plotting';
 import {
-  agreeAt, allClose, allRootsInvariant, complexClose, hyperexpandNumerically, hyperexpandsWithoutHyper, isInstanceOf, mathmlDom, mathmlSameXml,
+  agreeAt, allClose, allRootsInvariant, commutingTensorHead, complexClose, diopSimplify, dumeq, iterdicteq, normalTransformationOk, pellTransformationOk, testUnify, unradCheck, hyperexpandNumerically, hyperexpandsWithoutHyper, isInstanceOf, mathmlDom, mathmlSameXml,
   meijergExpandNumerically, meijergExpandsWithoutMeijerg, numpySample, pyHas, rrefPivots, sameTree, sampleChecks,
 } from './sympy-checks';
 
@@ -75,6 +75,61 @@ describe('sympy-checks', () => {
     expect(mathmlSameXml(node, [], printer.print(add(x, 1)))).toBe(true);
     expect(mathmlSameXml(node, [0], printer.print(x))).toBe(false);
     expect(() => mathmlDom(node, [9], 'nodeName')).toThrow(RangeError);
+  });
+
+  it('compares results up to dummy names as dumeq and dummy_eq', () => {
+    const n = new Dummy('n'), k = new Dummy('k');
+    const image = (d: Dummy) => new ImageSet(d, mul(2, pi, d), Integers);
+    expect(dumeq([x, image(n)], [x, image(k)])).toBe(true);
+    expect(dumeq([x, image(n), y], [x, image(k)])).toBe(true);
+    expect(dumeq(image(n), [image(k)])).toBe(false);
+    expect(() => dumeq([x], x)).toThrow(TypeError);
+    expect(dumeq(Poly.from(add(x, 1), [x]), Poly.from(add(x, 1), [x]))).toBe(true);
+    expect(dumeq(x, Poly.from(x, [x]))).toBe(false);
+    expect(dumeq(rational(1), rational(2))).toBe(false);
+  });
+
+  it("checks unrad results as test_unrad1's check", () => {
+    const s = new Dummy('s');
+    expect(unradCheck([add(x, -1), []], [add(1, mul(-1, x)), []], s)).toBe(true);
+    expect(unradCheck([add(x, -1), []], [add(x, -2), []], s)).toBe(false);
+    expect(unradCheck([add(x, -1), [x, x]], [add(x, -1), []], s)).toBe(false);
+    const d = new Dummy('d');
+    expect(unradCheck([add(pow(d, 2), -1), [d, add(pow(d, 2), mul(-1, x))]], [add(1, mul(-1, pow(s, 2))), [s, add(pow(s, 2), mul(-1, x))]], s)).toBe(true);
+  });
+
+  it('compares sequences of substitutions as iterdicteq', () => {
+    const one = new Map([[x, rational(1)]]), two = new Map([[x, rational(2)]]);
+    expect(iterdicteq([one, two], [two, one])).toBe(true);
+    expect(iterdicteq([one], [two])).toBe(false);
+    expect(iterdicteq([one], [one, two])).toBe(false);
+    expect(iterdicteq([new Map([[x, rational(1)], [y, rational(1)]])], [one])).toBe(false);
+  });
+
+  it("unifies with the test_unify operators", () => {
+    const v = new Variable('x'), w = new Variable('y');
+    expect([...testUnify('a', v)].map((m) => [...m])).toEqual([[[v, 'a']]]);
+    expect([...testUnify(new Compound('CAdd', [1, 2]), new Compound('CAdd', [v, w]))].length).toBe(2);
+    expect([...testUnify(new Compound('Add', [1, 2, 3]), new Compound('Add', [v, w]), new Map())].length).toBe(2);
+    expect([...testUnify(new Compound('Other', [1, 2, 3]), new Compound('Other', [v, w]))].length).toBe(0);
+  });
+
+  it('creates tensor heads of commutation groups', () => {
+    const L = TensorIndexType('L', { dummyName: 'L' });
+    const [g, h] = symbols('Gcheck Hcheck');
+    commutingTensorHead('G', [L], new TensorSymmetry(1, 0), g, [[h, 0]]);
+    expect(TensorManager.getComm(TensorManager.commSymbols2i(g), TensorManager.commSymbols2i(h))).toBe(0);
+  });
+
+  it('checks the transformations of diophantine equations', () => {
+    const [a, b, c, X, Y] = symbols('a b c X Y');
+    expect(diopSimplify(mul(add(a, 1), add(a, -1))).equals(add(pow(a, 2), -1))).toBe(true);
+    expect(normalTransformationOk(add(pow(a, 2), mul(3, pow(b, 2)), mul(-100, pow(c, 2))), a, b, c)).toBe(true);
+    expect(normalTransformationOk(add(pow(a, 2), mul(23, b, c)), a, b, c)).toBe(true);
+    expect(() => normalTransformationOk(a, a, b, c)).toThrow(TypeError);
+    expect(pellTransformationOk(add(pow(a, 2), mul(-2, pow(b, 2)), -1), a, b, X, Y)).toBe(true);
+    expect(pellTransformationOk(add(pow(a, 2), mul(-3, a, b), mul(-2, pow(b, 2)), -5), a, b, X, Y)).toBe(true);
+    expect(() => pellTransformationOk(a, a, b, X, Y)).toThrow(TypeError);
   });
 
   it('evaluates NumPy expressions of sampled series', () => {
