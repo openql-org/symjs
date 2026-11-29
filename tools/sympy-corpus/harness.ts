@@ -1347,12 +1347,18 @@ export function deserialize(tree: Tree): unknown {
     case 'PlotLineSeries': {
       const argument = (t: Tree): unknown => {
         if (t.t === 'RadiansToDegrees') return (x: number) => x * 180 / Math.PI;
+        // A list of Python floats (the excluded points) is a list of JS numbers.
+        if (t.t === 'Tuple' && (t['items'] as Tree[]).length && (t['items'] as Tree[]).every((item) => item.t === 'Float' && item['py'])) return (t['items'] as Tree[]).map(argument);
         const value = deserialize(t);
         if (t.t === 'Float' && t['py'] && value instanceof sj.Float) return value.value;
-        if (value instanceof JsLambda) return (...values: number[]) => {
-          const result = value.call(...values.map(x => sj.sympify(x))).toComplex();
-          return result.im === 0 ? result.re : result;
-        };
+        if (value instanceof JsLambda) {
+          const callback = (...values: number[]) => {
+            const result = value.call(...values.map(x => sj.sympify(x))).toComplex();
+            return result.im === 0 ? result.re : result;
+          };
+          // The series choose the coordinates passed to a callback by its arity, as SymPy does.
+          return Object.defineProperty(callback, 'length', { value: value.vars.length });
+        }
         return toJs(value, true);
       };
       const options = Object.fromEntries(Object.entries(tree['options'] as Record<string, Tree>).map(([k, t]) => {
@@ -3130,7 +3136,10 @@ export const ADAPTERS: Record<string, Adapter> = {
     if (!(values instanceof JsTuple)) throw new Unsupported('lambdified call arguments');
     const inputs = values.items.map((v) => v instanceof JsFloat ? v.v : asExpr(v).toComplex());
     const output = sj.lambdify(asExpr(expression), params)(...inputs);
-    return output.im === 0 ? output.re : output;
+    if (output.im === 0) return output.re;
+    // a Python complex result compares exactly with the expected complex number
+    const imaginary = sj.mul(sj.Float.fromPrec(output.im), S.I);
+    return output.re === 0 ? imaginary : sj.add(sj.Float.fromPrec(output.re), imaginary);
   },
   invert_equation: invertEquationAdapter,
   endpoint_difference: ([input, variable, left, right], kw) => {
@@ -7384,6 +7393,8 @@ export interface Case {
   self?: Tree;
   /** Index or nested index path selected by unpacking a call result into named targets. */
   sampleChecks?: ['Lt' | 'Gt' | 'Eq', SampleView, SampleView][];
+  /** A NumPy assertion over the arrays sampled by `self` (series 0) and the series in `args`. */
+  sampleExpr?: SampleExpr;
   ddmEdits?: [number, number, Tree][];
   coordinateReference?: number[];
   intervalBound?: ['start' | 'end', number, number];
@@ -8058,6 +8069,8 @@ const DUNDER: Readonly<Record<string, (self: unknown, args: unknown[]) => unknow
   // K(a): an element of a domain or a finite extension
   '.__call__': (a, args) => {
     if (a instanceof sj.Hyper_Function) return a.call(asExpr(args[0]));
+    // f(x) of f = Function('f'): the undefined function applied to its arguments
+    if (a instanceof UFnClass) return sj.SymFunction(a.name, { nargs: a.nargs, assumptions: a.assumptions })(...args.map(asExpr));
     if (a instanceof sj.LexOrder || a instanceof sj.GradedLexOrder || a instanceof sj.ReversedGradedLexOrder || a instanceof sj.InverseOrder || a instanceof sj.ProductOrder) {
       const tuple = (v: sj.MonomialKey): unknown => Array.isArray(v) ? new JsTuple(v.map(tuple)) : v;
       const monomial = args[0];
@@ -8308,6 +8321,175 @@ function rischAdapter(c: Case): Adapter | undefined {
 }
 
 /** Python receiver protocols whose public TypeScript representation has a different shape. */
+type SampleExpr =
+  | { literal: SampleValue }
+  | { data: number; path: number[] }
+  | { op: 'poles'; series: number }
+  | { op: 'evalColorFunc'; series: number; args: SampleExpr[] }
+  | { op: 'index'; args: [SampleExpr]; index: (number | { slice: (number | null)[] })[] }
+  | { op: 'Eq' | 'Ne' | 'Lt' | 'Gt' | 'Le' | 'Ge'; elementwise: boolean; args: [SampleExpr, SampleExpr] }
+  | { op: 'allclose' | 'isclose'; args: [SampleExpr, SampleExpr]; rtol: number; atol: number; equal_nan: boolean }
+  | { op: string; args: SampleExpr[] };
+type SampleValue = number | boolean | SampleValue[];
+
+/** NumPy's broadcasting of an elementwise operation over nested arrays. */
+function broadcastSample(a: SampleValue, b: SampleValue, f: (x: number | boolean, y: number | boolean) => SampleValue): SampleValue {
+  const rank = (v: SampleValue): number => Array.isArray(v) ? 1 + (v.length ? rank(at(v, 0)) : 0) : 0;
+  if (!Array.isArray(a) && !Array.isArray(b)) return f(a, b);
+  const ra = rank(a), rb = rank(b);
+  if (Array.isArray(a) && ra > rb) return a.map((x) => broadcastSample(x, b, f));
+  if (Array.isArray(b) && rb > ra) return b.map((y) => broadcastSample(a, y, f));
+  if (!Array.isArray(a) || !Array.isArray(b)) throw new TypeError('sample rank');
+  if (a.length === b.length) return a.map((x, i) => broadcastSample(x, at(b, i), f));
+  if (a.length === 1) return b.map((y) => broadcastSample(at(a, 0), y, f));
+  if (b.length === 1) return a.map((x) => broadcastSample(x, at(b, 0), f));
+  throw new TypeError('operands could not be broadcast together');
+}
+
+function mapSample(v: SampleValue, f: (x: number | boolean) => SampleValue): SampleValue {
+  return Array.isArray(v) ? v.map((x) => mapSample(x, f)) : f(v);
+}
+
+function flatSample(v: SampleValue): (number | boolean)[] {
+  return Array.isArray(v) ? v.flatMap(flatSample) : [v];
+}
+
+/** Evaluates a NumPy assertion of the unit-test corpus on arrays sampled by the series. */
+function evaluateSampleExpr(root: SampleExpr, series: plotting.BaseSeries[]): SampleValue {
+  const cache = new Map<number, SampleValue>();
+  const sampled = (k: number): SampleValue => {
+    const cached = cache.get(k);
+    if (cached !== undefined) return cached;
+    const s = definedOr(series[k], 'sampled series');
+    if (s instanceof plotting.Line2DBaseSeries) s.polesLocations = [];
+    const data = s.getData();
+    cache.set(k, data as SampleValue);
+    return data as SampleValue;
+  };
+  const num = (x: number | boolean): number => {
+    if (typeof x === 'boolean') return Number(x);
+    if (typeof x !== 'number') throw new TypeError('non-numeric sample value');
+    return x;
+  };
+  const truthy = (v: SampleValue): boolean => {
+    if (Array.isArray(v)) {
+      if (v.length !== 1) throw new TypeError('the truth value of an array with more than one element is ambiguous');
+      return truthy(at(v, 0));
+    }
+    return typeof v === 'boolean' ? v : v !== 0;
+  };
+  const close = (rtol: number, atol: number, equalNaN: boolean) => (x: number | boolean, y: number | boolean): boolean => {
+    const a = num(x), b = num(y);
+    if (Number.isNaN(a) || Number.isNaN(b)) return equalNaN && Number.isNaN(a) && Number.isNaN(b);
+    if (a === b) return true;
+    if (!Number.isFinite(a) || !Number.isFinite(b)) return false;
+    return Math.abs(a - b) <= atol + rtol * Math.abs(b);
+  };
+  const deepEqual = (a: SampleValue, b: SampleValue): boolean => Array.isArray(a) || Array.isArray(b)
+    ? Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((x, i) => deepEqual(x, at(b, i)))
+    : num(a) === num(b);
+  const compare = (op: string) => (x: number | boolean, y: number | boolean): boolean => {
+    const a = num(x), b = num(y);
+    switch (op) {
+      case 'Eq': return a === b;
+      case 'Ne': return a !== b;
+      case 'Lt': return a < b;
+      case 'Gt': return a > b;
+      case 'Le': return a <= b;
+      default: return a >= b;
+    }
+  };
+  const index = (v: SampleValue, items: (number | { slice: (number | null)[] })[]): SampleValue => {
+    if (!items.length) return v;
+    if (!Array.isArray(v)) throw new TypeError('too many indices for sample array');
+    const [item, ...rest] = items;
+    if (typeof item === 'number') return index(definedOr(v.at(item), 'sample index'), rest);
+    const [start, stop, step] = definedOr(item, 'sample index').slice;
+    if (step !== null && step !== undefined && step !== 1) throw new TypeError('strided sample slice');
+    return v.slice(start ?? 0, stop ?? v.length).map((x) => index(x, rest));
+  };
+  const evaluate = (node: SampleExpr): SampleValue => {
+    if ('literal' in node) return node.literal;
+    if ('data' in node) return node.path.reduce<SampleValue>((v, i) => {
+      if (!Array.isArray(v)) throw new TypeError('expected sample array');
+      return definedOr(v.at(i), 'sample');
+    }, sampled(node.data));
+    const args = 'args' in node ? node.args : [];
+    const [a, b] = args;
+    switch (node.op) {
+      case 'poles': {
+        sampled((node as { series: number }).series);
+        const s = definedOr(series[(node as { series: number }).series], 'sampled series');
+        if (!(s instanceof plotting.Line2DBaseSeries)) throw new TypeError('poles of a line series');
+        return [...s.polesLocations];
+      }
+      case 'evalColorFunc': {
+        const s = definedOr(series[(node as { series: number }).series], 'sampled series');
+        return s.evalColorFunc(...args.map((x) => evaluate(x) as plotting.NumericArray)) as SampleValue;
+      }
+      case 'index': return index(evaluate(definedOr(a, 'operand')), (node as { index: (number | { slice: (number | null)[] })[] }).index);
+      case 'shape': {
+        const shape: number[] = [];
+        for (let v = evaluate(definedOr(a, 'operand')); Array.isArray(v); v = v.length ? at(v, 0) : 0) shape.push(v.length);
+        return shape;
+      }
+      case 'len': {
+        const v = evaluate(definedOr(a, 'operand'));
+        if (!Array.isArray(v)) throw new TypeError('len() of a scalar');
+        return v.length;
+      }
+      case 'add': case 'sub': case 'mul': case 'div': {
+        const f = { add: (x: number, y: number) => x + y, sub: (x: number, y: number) => x - y, mul: (x: number, y: number) => x * y, div: (x: number, y: number) => x / y }[node.op];
+        return broadcastSample(evaluate(definedOr(a, 'operand')), evaluate(definedOr(b, 'operand')), (x, y) => f(num(x), num(y)));
+      }
+      case 'neg': return mapSample(evaluate(definedOr(a, 'operand')), (x) => -num(x));
+      case 'abs': return mapSample(evaluate(definedOr(a, 'operand')), (x) => Math.abs(num(x)));
+      case 'deg2rad': return mapSample(evaluate(definedOr(a, 'operand')), (x) => num(x) * Math.PI / 180);
+      case 'isnan': return mapSample(evaluate(definedOr(a, 'operand')), (x) => Number.isNaN(num(x)));
+      case 'ones': {
+        const shape = evaluate(definedOr(a, 'operand'));
+        const dims = Array.isArray(shape) ? shape.map((d) => num(d as number)) : [num(shape)];
+        const build = (k: number): SampleValue => k === dims.length ? 1 : Array.from({ length: at(dims, k) }, () => build(k + 1));
+        return build(0);
+      }
+      case 'min': case 'max': {
+        const values = flatSample(evaluate(definedOr(a, 'operand'))).map(num);
+        if (!values.length) throw new TypeError('zero-size array reduction');
+        return values.some(Number.isNaN) ? NaN : node.op === 'min' ? Math.min(...values) : Math.max(...values);
+      }
+      case 'all': return flatSample(evaluate(definedOr(a, 'operand'))).every((x) => num(x) !== 0);
+      case 'any': return flatSample(evaluate(definedOr(a, 'operand'))).some((x) => num(x) !== 0);
+      case 'count_nonzero': return flatSample(evaluate(definedOr(a, 'operand'))).filter((x) => num(x) !== 0).length;
+      case 'isclose': case 'allclose': {
+        const { rtol, atol, equal_nan: equalNaN } = node as { rtol: number; atol: number; equal_nan: boolean };
+        const result = broadcastSample(evaluate(definedOr(a, 'operand')), evaluate(definedOr(b, 'operand')), close(rtol, atol, equalNaN));
+        return node.op === 'isclose' ? result : flatSample(result).every((x) => x === true);
+      }
+      case 'not': return !truthy(evaluate(definedOr(a, 'operand')));
+      case 'bool': return truthy(evaluate(definedOr(a, 'operand')));
+      case 'and': {
+        let value: SampleValue = true;
+        for (const operand of args) if (!truthy(value = evaluate(operand))) return value;
+        return value;
+      }
+      case 'or': {
+        let value: SampleValue = false;
+        for (const operand of args) if (truthy(value = evaluate(operand))) return value;
+        return value;
+      }
+      case 'Eq': case 'Ne': case 'Lt': case 'Gt': case 'Le': case 'Ge': {
+        const left = evaluate(definedOr(a, 'operand')), right = evaluate(definedOr(b, 'operand'));
+        if ((node as { elementwise: boolean }).elementwise) return broadcastSample(left, right, compare(node.op));
+        if (node.op === 'Eq' || node.op === 'Ne') return deepEqual(left, right) === (node.op === 'Eq');
+        if (Array.isArray(left) || Array.isArray(right)) throw new TypeError('ordered comparison of sequences');
+        return compare(node.op)(left, right);
+      }
+      default: throw new TypeError(`unported sampling operation ${node.op}`);
+    }
+  };
+  return evaluate(root);
+}
+
 function serializedReceiverAdapter(c: Case): Adapter | undefined {
   if (c.fieldResult && c.fn !== '.__call__') {
     return (args, kw, self) => {
@@ -8493,6 +8675,16 @@ function serializedReceiverAdapter(c: Case): Adapter | undefined {
           ? left.length === right.length && left.every((x, i) => x === right[i]) : left === right;
         return typeof left === 'number' && typeof right === 'number' && (op === 'Lt' ? left < right : left > right);
       });
+    };
+  }
+  if (c.sampleExpr) {
+    const tree = c.sampleExpr;
+    return (others, _kw, first) => {
+      const series = [first, ...others].map((s) => {
+        if (!(s instanceof plotting.BaseSeries)) throw new TypeError('expected plot series');
+        return s;
+      });
+      return evaluateSampleExpr(tree, series);
     };
   }
   if (c.intervalBound) {

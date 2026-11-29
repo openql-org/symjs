@@ -294,3 +294,160 @@ def scalar_comparison(capture, site, success, local, global_):
     except (extract.Unsupported, extract.PythonRuntime, KeyError, TypeError, ValueError) as error:
         capture.omit(site, "python-runtime-api", str(error))
     return success
+
+
+# NumPy functions that the replay computes again on the arrays sampled by symjs.
+SAMPLE_FUNCTIONS = {"allclose", "isclose", "all", "any", "count_nonzero", "isnan", "abs", "deg2rad", "ones"}
+SAMPLE_OPS = {ast.Add: "add", ast.Sub: "sub", ast.Mult: "mul", ast.Div: "div"}
+SAMPLE_COMPARE = {ast.Eq: "Eq", ast.NotEq: "Ne", ast.Lt: "Lt", ast.Gt: "Gt", ast.LtE: "Le", ast.GtE: "Ge"}
+
+
+def sample_literal(value):
+    """A number, truth value or real array that does not depend on sampled data."""
+    import math
+    numpy = sys.modules.get("numpy")
+    if numpy is not None and isinstance(value, numpy.ndarray):
+        if value.dtype.kind not in "biuf":
+            raise extract.Unsupported("non-real NumPy array operand")
+        value = value.tolist()
+    if numpy is not None and isinstance(value, numpy.generic):
+        value = value.item()
+    if isinstance(value, (list, tuple)):
+        return [sample_literal(v) for v in value]
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, (int, float)) and math.isfinite(value):
+        return value
+    raise extract.Unsupported("operand of type " + type(value).__name__)
+
+
+def plot_expression(capture, site, result, local, global_):
+    """Replay a NumPy assertion on the arrays that one or more series sampled.
+
+    Each array operand is traced by identity to the get_data call that returned it, so the
+    replay samples the same series with symjs; operands that no series produced are literals.
+    """
+    if not result:
+        capture.omit(site, "reference-assertion-failed")
+        return result
+    numpy = sys.modules["numpy"]
+    test = ast.parse(capture.sites[site]["src"]).body[0].test
+    scope = ChainMap(local, global_, vars(builtins))
+    series = []
+
+    def series_index(record):
+        if "reason" in record:
+            raise extract.Unsupported(record.get("detail") or record["reason"])
+        for i, known in enumerate(series):
+            if known is record:
+                return i
+        series.append(record)
+        return len(series) - 1
+
+    def evaluate(node):
+        code = compile(ast.fix_missing_locations(ast.Expression(node)), "<sample>", "eval")
+        return eval(code, dict(global_), dict(local))
+
+    def sampled(name):
+        value = local.get(name)
+        return id(value) in capture.sampled or id(value) in capture.sampled_series
+
+    def depends(node):
+        return any(isinstance(n, ast.Name) and sampled(n.id) for n in ast.walk(node))
+
+    def index_item(node):
+        if isinstance(node, ast.Slice):
+            return {"slice": [None if part is None else sample_literal(evaluate(part)) for part in (node.lower, node.upper, node.step)]}
+        value = evaluate(node)
+        if type(value) is not int:
+            raise extract.Unsupported("non-integer sampling index")
+        return value
+
+    def numpy_call(func, node):
+        if any(isinstance(a, ast.Starred) for a in node.args):
+            raise extract.Unsupported("starred NumPy argument")
+        options = {}
+        for keyword in node.keywords:
+            if keyword.arg not in ("rtol", "atol", "equal_nan") or func not in ("allclose", "isclose"):
+                raise extract.Unsupported("NumPy option " + str(keyword.arg))
+            options[keyword.arg] = sample_literal(evaluate(keyword.value))
+        tree = {"op": func, "args": [build(a) for a in node.args]}
+        if func in ("allclose", "isclose"):
+            if len(node.args) != 2:
+                raise extract.Unsupported("positional NumPy tolerance")
+            tree.update({"rtol": 1e-05, "atol": 1e-08, "equal_nan": False, **options})
+        return tree
+
+    def substitute(node, name, value):
+        class Replace(ast.NodeTransformer):
+            def visit_Name(self, n):
+                return value if n.id == name else n
+        return Replace().visit(ast.parse(ast.unparse(node), mode="eval").body)
+
+    def build(node):
+        if not depends(node):
+            return {"literal": sample_literal(evaluate(node))}
+        if isinstance(node, ast.Name):
+            value = local[node.id]
+            if id(value) not in capture.sampled:
+                raise extract.Unsupported("plot series used as a value")
+            _, record, path = capture.sampled[id(value)]
+            return {"data": series_index(record), "path": list(path)}
+        if isinstance(node, ast.Subscript):
+            items = node.slice.elts if isinstance(node.slice, ast.Tuple) else [node.slice]
+            return {"op": "index", "args": [build(node.value)], "index": [index_item(i) for i in items]}
+        if isinstance(node, ast.Attribute):
+            if node.attr == "shape":
+                return {"op": "shape", "args": [build(node.value)]}
+            if node.attr == "poles_locations" and isinstance(node.value, ast.Name) and id(local[node.value.id]) in capture.sampled_series:
+                return {"op": "poles", "series": series_index(capture.sampled_series[id(local[node.value.id])])}
+            raise extract.Unsupported("sampled attribute " + node.attr)
+        if isinstance(node, ast.BinOp) and type(node.op) in SAMPLE_OPS:
+            return {"op": SAMPLE_OPS[type(node.op)], "args": [build(node.left), build(node.right)]}
+        if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.USub, ast.Not)):
+            return {"op": "neg" if isinstance(node.op, ast.USub) else "not", "args": [build(node.operand)]}
+        if isinstance(node, ast.BoolOp):
+            return {"op": "and" if isinstance(node.op, ast.And) else "or", "args": [build(v) for v in node.values]}
+        if isinstance(node, ast.Compare):
+            checks, left = [], node.left
+            for op, right in zip(node.ops, node.comparators):
+                if type(op) not in SAMPLE_COMPARE:
+                    raise extract.Unsupported("unported sampling comparison")
+                elementwise = any(isinstance(evaluate(side), numpy.ndarray) for side in (left, right))
+                checks.append({"op": SAMPLE_COMPARE[type(op)], "elementwise": elementwise, "args": [build(left), build(right)]})
+                left = right
+            return checks[0] if len(checks) == 1 else {"op": "and", "args": checks}
+        if isinstance(node, ast.Call):
+            func = node.func
+            if isinstance(func, ast.Name) and func.id == "len" and scope.get("len") is builtins.len and len(node.args) == 1:
+                return {"op": "len", "args": [build(node.args[0])]}
+            if (isinstance(func, ast.Name) and func.id in ("all", "any") and scope.get(func.id) is getattr(builtins, func.id)
+                    and len(node.args) == 1 and isinstance(generator := node.args[0], ast.GeneratorExp)
+                    and len(generator.generators) == 1 and not generator.generators[0].ifs
+                    and isinstance(loop := generator.generators[0], ast.comprehension) and isinstance(loop.target, ast.Name)
+                    and isinstance(loop.iter, (ast.List, ast.Tuple)) and loop.iter.elts):
+                # all(f(t) for t in [a, b]) over a literal display checks each listed operand
+                items = [substitute(generator.elt, loop.target.id, item) for item in loop.iter.elts]
+                return {"op": "and" if func.id == "all" else "or", "args": [{"op": "bool", "args": [build(i)]} for i in items]}
+            if (isinstance(func, ast.Attribute) and func.attr in ("min", "max", "any", "all") and not node.args
+                    and not node.keywords and isinstance(evaluate(func.value), numpy.ndarray)):
+                return {"op": func.attr, "args": [build(func.value)]}
+            if isinstance(func, ast.Attribute) and isinstance(func.value, ast.Name):
+                owner = scope.get(func.value.id)
+                if owner is numpy and func.attr in SAMPLE_FUNCTIONS:
+                    return numpy_call(func.attr, node)
+                if func.attr == "eval_color_func" and id(owner) in capture.sampled_series and not node.keywords:
+                    return {"op": "evalColorFunc", "series": series_index(capture.sampled_series[id(owner)]),
+                            "args": [build(a) for a in node.args]}
+        raise extract.Unsupported("sampling expression " + ast.unparse(node)[:60])
+
+    try:
+        tree = build(test)
+        if not series:
+            raise extract.Unsupported("no operand is an array returned by get_data (the arrays were derived from it by Python statements)")
+        first, *others = series
+        capture.finish(site, {"self": first["self"], "fn": ".get_data", "args": [r["self"] for r in others],
+                              "kwargs": {}, "sampleExpr": tree}, "==", True)
+    except (extract.Unsupported, extract.PythonRuntime, TypeError, ValueError, KeyError, NameError, AttributeError) as error:
+        capture.omit(site, "python-runtime-api", "Plot series sampling: " + str(error))
+    return result

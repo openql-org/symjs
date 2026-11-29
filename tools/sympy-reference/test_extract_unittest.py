@@ -1727,8 +1727,91 @@ class PublicCounterpartTests(unittest.TestCase):
         """, "sympy.utilities.tests.test_fixture", "utilities")
         case, nested, option = events
         self.assertEqual((case["fn"], case["args"][2]["t"]), ("lambdify_call", "Tuple"))
-        self.assertTrue(nested["detail"].endswith("lambdify arguments other than a flat list of symbols"))
+        self.assertIn("lambdify arguments other than a flat list of symbols", nested["detail"])
         self.assertTrue(option["detail"].endswith("lambdify options dummify are not in the port"))
+
+    def test_an_inline_lambdify_call_complex_result_and_arity_error_are_replayed(self):
+        events = self.run_module("""
+            def test_lambdified():
+                x, y = symbols("x y")
+                assert lambdify((x, y), Min(x, y))(1, 2) == 1
+                value = lambdify(x, x + 1)(2)
+                assert value == 3
+                f = lambdify(x, sqrt(x), "cmath")
+                assert f(-1) == 1j
+                g = lambdify([], 1)
+                raises(TypeError, lambda: g(-1))
+                assert g() == 1
+                h = lambdify(x, Tuple(x, x))
+                assert h(1) == (1, 1)
+        """, "sympy.utilities.tests.test_fixture", "utilities")
+        inline, assigned, complex_result, arity, nullary, pair = events
+        self.assertEqual([e.get("fn") for e in (inline, assigned, complex_result, arity, nullary)], ["lambdify_call"] * 5)
+        self.assertEqual(inline["args"][1]["t"], "Fn")
+        self.assertEqual(complex_result["expected"], "1j")
+        self.assertEqual((arity["raises"], arity["args"][2]["items"][0]["p"]), ("TypeError", "-1"))
+        self.assertIn("lambdified Tuple result", pair["detail"])
+
+    def test_numpy_assertions_on_sampled_series_keep_each_series_and_the_tolerance(self):
+        events = self.run_module("""
+            import numpy as np
+            from sympy.plotting.series import LineOver1DRangeSeries, List2DSeries
+
+            def check(data1, data2):
+                for d1, d2 in zip(data1, data2):
+                    assert np.allclose(d1, d2)
+
+            def test_sampling():
+                x = Symbol("x")
+                s1 = LineOver1DRangeSeries(cos(x), (x, -2, 2), adaptive=False, n=10)
+                s2 = LineOver1DRangeSeries(cos(x), (x, -2, 2), adaptive=False, n=10, tx=np.rad2deg)
+                x1, y1 = s1.get_data()
+                x2, y2 = s2.get_data()
+                assert np.allclose(x1, np.deg2rad(x2)) and not np.allclose(x1, x2, rtol=0.5)
+                assert np.isclose(x1[1] - x1[0], x1[-1] - x1[-2])
+                assert np.all(y1 <= 1) and xx.shape == (10,) if (xx := x1) is not None else False
+                assert all(not np.isnan(t).any() for t in [y1, y2])
+                check(s1.get_data(), LineOver1DRangeSeries(cos(x), (x, -2, 2), adaptive=False, n=10).get_data())
+                s3 = LineOver1DRangeSeries(cos(x), (x, -2, 2), adaptive=False, n=10, ty=lambda v: 2 * v)
+                x3, y3 = s3.get_data()
+                assert np.allclose(y3, 2 * y1)
+                u = np.linspace(0, 1, 5)
+                xs, ys = List2DSeries(u, u).get_data()
+                assert np.allclose(xs, u)
+        """, "sympy.plotting.tests.test_series", "plotting")
+        both, spacing, walrus, generator, first, second, callback, listed = events
+        self.assertEqual(both["fn"], ".get_data")
+        self.assertEqual((both["self"]["cls"], both["args"][0]["options"]["tx"]), ("LineOver1DRangeSeries", {"t": "RadiansToDegrees"}))
+        closeness, distinct = both["sampleExpr"]["args"]
+        self.assertEqual((closeness["op"], closeness["rtol"], closeness["atol"]), ("allclose", 1e-05, 1e-08))
+        self.assertEqual(closeness["args"], [{"data": 0, "path": [0]}, {"op": "deg2rad", "args": [{"data": 1, "path": [0]}]}])
+        self.assertEqual(distinct["args"][0]["rtol"], 0.5)
+        self.assertEqual(spacing["sampleExpr"]["args"][0]["args"][0]["index"], [1])
+        self.assertEqual((walrus["reason"], walrus["detail"][:41]), ("python-runtime-api", "Plot series sampling: sampling expression"))
+        self.assertEqual([check["op"] for check in generator["sampleExpr"]["args"]], ["bool", "bool"])
+        self.assertEqual((first["sampleExpr"]["args"][0]["path"], second["sampleExpr"]["args"][1]["path"]), ([0], [1]))
+        self.assertIn("is a Python callable other than numpy.rad2deg", callback["detail"])
+        self.assertEqual(listed["sampleExpr"]["args"][1], {"literal": [0.0, 0.25, 0.5, 0.75, 1.0]})
+
+    def test_an_undefined_function_call_is_the_public_function_class(self):
+        events = self.run_module("""
+            from sympy.utilities.lambdify import implemented_function
+            def test_applied():
+                x = Symbol("x")
+                f = Function("f")
+                g = implemented_function(Function("g"), lambda t: t + 1)
+                h = Function("h", real=True)
+                fx = f(x)
+                assert str(fx) == "f(x)"
+                assert f(x) != h(x)
+                assert str(g(x)) == "g(x)"
+                assert str(h(x)) == "h(x)"
+        """)
+        bound, distinct, implemented, assumed = events
+        self.assertEqual((bound["fn"], bound["self"], bound["post"]), (".__call__", {"t": "UFnClass", "name": "f"}, "str"))
+        self.assertEqual((distinct["op"], distinct["expectedOperand"]["assume"]["real"]), ("!=", True))
+        self.assertEqual(implemented["detail"], "implemented function requires its Python callback")
+        self.assertEqual(assumed["detail"], "assumptions of the applied function class")
 
     def test_can_do_keeps_the_values_of_its_numerical_check(self):
         events = self.run_module("""

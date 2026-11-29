@@ -40,6 +40,7 @@ import weakref
 from collections import Counter, defaultdict
 from collections.abc import Iterator
 
+import mpmath
 import sympy
 from sympy.external.pythonmpq import PythonMPQ
 from sympy.plotting.intervalmath.interval_membership import intervalMembership
@@ -182,6 +183,14 @@ MAX_COMPREHENSION_ITEMS = 1000
 
 def call_hook(name, *args):
     return ast.Call(ast.Attribute(ast.Name("_compat_capture", ast.Load()), name, ast.Load()), list(args), [])
+
+
+def inline_lambdify(func):
+    """In lambdify(args, expr)(values), observe the lambdify call that builds the callee."""
+    if (isinstance(func, ast.Call) and isinstance(func.func, ast.Name) and func.func.id == "lambdify"
+            and not any(isinstance(a, ast.Starred) for a in func.args)):
+        return ast.copy_location(ast.Call(call_hook("inline_call", func.func), func.args, func.keywords), func)
+    return func
 
 
 def exception_summary(error):
@@ -414,7 +423,7 @@ class Instrument(ast.NodeTransformer):
             if isinstance(node.func, ast.Attribute):
                 prepared = call_hook("method", site, node.func.value, ast.Constant(node.func.attr))
             else:
-                prepared = call_hook("function", site, node.func)
+                prepared = call_hook("function", site, inline_lambdify(node.func))
             return ast.copy_location(ast.Call(prepared, node.args, node.keywords), node)
         syn = self.synthetic(node)
         if syn is not None:
@@ -435,7 +444,7 @@ class Instrument(ast.NodeTransformer):
         if isinstance(value.func, ast.Attribute):
             prepared = call_hook("bind_method", label, value.func.value, ast.Constant(value.func.attr))
         else:
-            prepared = call_hook("bind_function", label, value.func)
+            prepared = call_hook("bind_function", label, inline_lambdify(value.func))
         return ast.copy_location(ast.Call(prepared, value.args, value.keywords), value)
 
     def visit_Assign(self, node):
@@ -685,6 +694,12 @@ class Instrument(ast.NodeTransformer):
                 return "filter", comp, test.comparators[0]
         return None
 
+    def plot_assertion(self, node, observation):
+        name, index, field, left, expected = observation
+        node.test = call_hook("plot_result", self.site(node), ast.Constant(name), ast.Name(name, ast.Load()),
+                              ast.Constant(index), ast.Constant(field), left, expected)
+        return node
+
     def comprehension_loop(self, node):
         """A loop asserting the condition of each element of a comprehension assertion, or None.
 
@@ -779,6 +794,11 @@ class Instrument(ast.NodeTransformer):
         if group == "Plot series sampling" and self.module == "sympy.plotting.tests.test_series":
             node.test = call_hook("plot_check", self.site(node), test, ast.Call(ast.Name("locals", ast.Load()), [], []))
             return node
+        if (group is None and self.module == "sympy.plotting.tests.test_series"
+                and any(isinstance(n, ast.Attribute) and isinstance(n.value, ast.Name) and n.value.id == "np" for n in ast.walk(test))):
+            node.test = call_hook("plot_expression", self.site(node), test, ast.Call(ast.Name("locals", ast.Load()), [], []),
+                                  ast.Call(ast.Name("globals", ast.Load()), [], []))
+            return node
         if group == "Plot series sampling" and isinstance(test, ast.Compare):
             # The intervalmath tests measure the endpoints of a fractional power.
             diff = test.left.args[0]
@@ -828,6 +848,10 @@ class Instrument(ast.NodeTransformer):
             operands = [ast.parse(arg, mode="eval").body for arg in recipe[1:]]
             node.test = call_hook("property_check", site, ast.Constant(recipe[0]), test, *operands)
             return node
+        if row and row[2] and row[0].startswith("Matplotlib guard on") and (observation := plot_observation(test)):
+            # all(callable(t) for t in p[0].expr) reads the series, not each Python item
+            if observation[2] == "all-callable":
+                return self.plot_assertion(node, observation)
         if (loop := self.comprehension_loop(node)) is not None:
             return loop
         if (isinstance(test, ast.Compare) and len(test.ops) == 1 and isinstance(test.ops[0], ast.Eq)
@@ -852,14 +876,12 @@ class Instrument(ast.NodeTransformer):
         row = self.review.get(node.lineno)
         if row and row[2] and row[0].startswith("Matplotlib guard on"):
             if observation := plot_observation(test):
-                name, index, field, left, expected = observation
-                node.test = call_hook("plot_result", site, ast.Constant(name), ast.Name(name, ast.Load()),
-                                      ast.Constant(index), ast.Constant(field), left, expected)
-                return node
+                return self.plot_assertion(node, observation)
             if row[0].endswith("plot arguments"):
                 # Some upstream range checks end in "or (y, -10, 10)", a truthy tuple.
                 omitted = call_hook("omit", site, ast.Constant("unsupported-assertion"),
-                                    ast.Constant("plot argument assertion has no discriminating comparison"))
+                                    ast.Constant("plot argument assertion has no discriminating comparison: it ends in "
+                                                 "'or' with a non-empty tuple, so it holds for any series"))
                 return [ast.copy_location(ast.Expr(omitted), node), node]
         if getattr(test, "chain_link", False):
             self.sites[site.value]["chain_link"] = True
@@ -1171,7 +1193,9 @@ NOT_EXPORTED_EXPLANATIONS = {
     "sympy.core.logic.Logic.fromstring": "the fact-logic parser of sympy.core.logic (Logic.fromstring) is not in the port",
     "mpmath.ctx_mp_python.PythonMPContext.convert": "mpmath conversion of SymPy numbers (the _mpmath_ protocol); mpmath is not part of the port",
     "sympy.multipledispatch.dispatcher.power": "the multipledispatch Dispatcher object behind Pow is SymPy-internal",
-    "sympy.core.basic.Basic.is_same": "structural identity (_aresame) of objects that include Python containers or classes",
+    "sympy.core.basic.Basic.is_same": ("structural identity (_aresame) of Python ints, lists, tuples, dict items or classes, of "
+                                        "matrices, or of objects that contain a Tuple (the corpus serializes Tuple and Python tuple "
+                                        "alike); the port's isSame compares symbolic objects"),
     "sympy.testing.matrices.allclose": "a numerical test utility of SymPy's test suite (sympy.testing.matrices.allclose)",
     "sympy.testing.pytest.raises": "a raises() call used as a value",
     "sympy.stats.rv.sample_stochastic_process": "random sampling of a stochastic process (stats sampling is not in the port)",
@@ -1549,6 +1573,17 @@ def lambda_label(code):
     return f"<lambda>@{code.co_firstlineno}"
 
 
+def lambdify_backend(modules):
+    """Name a lambdify module argument that the port does not provide."""
+    if modules.get("t") == "Dict":
+        return "namespace of Python callables"
+    if modules.get("t") == "Str":
+        return repr(modules["v"])
+    if modules.get("t") == "Tuple":
+        return "list " + ", ".join(lambdify_backend(item) for item in modules["items"])
+    return "of Python type " + str(modules.get("t"))
+
+
 def callable_detail(function):
     """A stable origin for aliases, nested helpers, callable instances and generated functions."""
     owner = getattr(function, "__self__", None)
@@ -1789,6 +1824,10 @@ class Capture:
         self.printers = {}
         # (lambdified function, its lambdify record) of every lambdify call observed in the module
         self.lambdified = []
+        # id of each array or tuple a series' get_data returned -> (value, call record, index path);
+        # id of each sampled series -> the record of its latest get_data call
+        self.sampled = {}
+        self.sampled_series = {}
         self.numeric_bindings = {}
         self.mathml_nodes = {}
         self.ddm_writes = {}
@@ -1818,23 +1857,29 @@ class Capture:
         if options or len(record["args"]) not in (2, 3):
             return {"reason": "not-exported-api", "detail": origin + ": lambdify options " + ", ".join(sorted(options)) + " are not in the port"}
         if modules is not None and modules not in supported:
-            return {"reason": "not-exported-api", "detail": origin + ": lambdify backend other than math, cmath, mpmath or NumPy"}
+            return {"reason": "not-exported-api", "detail": origin + ": lambdify backend " + lambdify_backend(modules) + " is not in the port"}
         names = params["items"] if params.get("t") == "Tuple" else [params]
         if any(p.get("t") not in ("Symbol", "Dummy") for p in names):
-            return {"reason": "not-exported-api", "detail": origin + ": lambdify arguments other than a flat list of symbols"}
+            return {"reason": "not-exported-api", "detail": origin + ": lambdify arguments other than a flat list of symbols (nested lists, strings, "
+                    "applied functions or indexed objects) are not in the port"}
         if expression.get("t") in ("Tuple", "Matrix", "Dict", "Str", "BooleanAtom"):
-            return {"reason": "not-exported-api", "detail": origin + ": lambdified " + expression["t"] + " result"}
-        if kwargs or len(args) != len(names) or any(type(a) not in (int, float, complex) for a in args):
-            return {"reason": "not-exported-api", "detail": origin + ": call with arguments other than one Python number per symbol"}
-        try:
-            value = function(*args)
-        except Exception:
-            value = None
-        if isinstance(value, bool) or not isinstance(value, numbers.Number) and type(value).__module__ != "mpmath.ctx_mp_python":
-            return {"reason": "not-exported-api", "detail": origin + ": lambdified result other than a number"}
-        if isinstance(value, complex) or type(value).__name__ == "mpc":
-            return {"reason": "not-exported-api", "detail": origin + ": Python complex result of the lambdified function"}
+            return {"reason": "not-exported-api", "detail": origin + ": lambdified " + expression["t"] + " result; the port's lambdify "
+                    "returns one number, other results are not in the port"}
+        if kwargs or any(type(a) not in (int, float, complex) for a in args):
+            return {"reason": "not-exported-api", "detail": origin + ": call with symbolic or non-numeric arguments; the port's lambdified "
+                    "functions take numbers, other arguments are not in the port"}
+        if len(args) == len(names):
+            try:
+                value = function(*args)
+            except Exception:
+                value = None
+            if isinstance(value, bool) or not isinstance(value, numbers.Number) and type(value).__module__ != "mpmath.ctx_mp_python":
+                return {"reason": "not-exported-api", "detail": origin + ": lambdified result other than a number (symbolic or boolean); "
+                        "the port's lambdify returns one number, other results are not in the port"}
         live = inputs[1] if len(inputs) > 1 else None
+        if modules == extract.ser("mpmath") and mpmath.mp.prec != 53:
+            return {"reason": "not-exported-api", "detail": origin + ": mpmath evaluation at mp.dps " + str(mpmath.mp.dps)
+                    + "; the port's lambdified functions evaluate in double precision"}
         if isinstance(live, sympy.Basic) and any(getattr(type(f), "_imp_", None) for f in live.atoms(sympy.core.function.AppliedUndef)):
             return {"reason": "not-exported-api", "detail": origin + ": implemented function requires its Python callback"}
         return {**copy.deepcopy(record), "fn": "lambdify_call", "args": copy.deepcopy([params, expression]) + [extract.ser(tuple(args))], "kwargs": {}}
@@ -1922,6 +1967,7 @@ class Capture:
 
     numerical_check = runtime.numerical_check
     plot_check = runtime.plot_check
+    plot_expression = runtime.plot_expression
     scalar_comparison = runtime.scalar_comparison
 
     def ddm_write(self, value, matrix, row, column):
@@ -2065,6 +2111,14 @@ class Capture:
     def snapshot(self, site, name, receiver, args, kwargs, *, function=None, synthetic=False):
         origin = None
         numeric_check = None
+        if name == ".__call__" and isinstance(receiver, sympy.core.function.UndefinedFunction):
+            if getattr(receiver, "_imp_", None) is not None:
+                return {"reason": "python-runtime-api", "detail": "implemented function requires its Python callback"}
+            if receiver._kwargs:
+                return {"reason": "unserializable-input", "detail": "assumptions of the applied function class"}
+            if any(isinstance(a, type) for a in args):
+                return {"reason": "python-runtime-api", "detail": "a class as the argument of an applied function "
+                        "(a Python type error that the port's types rule out)"}
         if self.marked and (issue := marked_callback_issue((args, kwargs))):
             return {"reason": "unserializable-input", "detail": issue}
         if (name == ".__contains__" and type(receiver) in (list, tuple, set)
@@ -2467,6 +2521,37 @@ class Capture:
             self.pending.pop(site, None)
             raise
 
+    def sampling_record(self, receiver):
+        """The public get_data call of a series as it stands before sampling."""
+        try:
+            record = {"self": extract.ser(receiver), "fn": ".get_data", "args": [], "kwargs": {}}
+        except (extract.Unsupported, extract.PythonRuntime, TypeError, ValueError) as error:
+            return {"reason": "unserializable-input", "detail": "series input of Python type " + str(error)}
+        if record["self"].get("t") not in ("PlotLineSeries", "PlotSurfaceSeries"):
+            return {"reason": "unserializable-input", "detail": "unported series " + type(receiver).__name__}
+        if getattr(receiver, "modules", None) is not None:
+            return {"reason": "not-exported-api", "detail": f"series evaluation with modules={receiver.modules!r} is not in the port"}
+        numpy = sys.modules.get("numpy")
+        for axis in ("tx", "ty", "tz", "tp"):
+            transform = getattr(receiver, "_" + axis, None)
+            if transform is None:
+                continue
+            if numpy is not None and transform is numpy.rad2deg:
+                record["self"]["options"][axis] = {"t": "RadiansToDegrees"}
+            else:
+                return {"reason": "python-runtime-api", "detail": "sampling transform " + axis + " is a Python callable other than numpy.rad2deg"}
+        return record
+
+    def sample(self, receiver, get_data):
+        """Remember which series and sampling state produced each array that get_data returns."""
+        record = self.sampling_record(receiver)
+        result = get_data()
+        self.sampled_series[id(receiver)] = record
+        self.sampled[id(result)] = (result, record, ())
+        for index, item in enumerate(result if isinstance(result, (tuple, list)) else ()):
+            self.sampled[id(item)] = (item, record, (index,))
+        return result
+
     def capture_printer(self, site, receiver, name):
         def printed(*args, **kw):
             self.printers[site] = {"self": extract.ser(receiver), "fn": "." + name,
@@ -2476,6 +2561,9 @@ class Capture:
 
     def function(self, site, function):
         name = getattr(function, "__name__", "")
+        if isinstance(function, sympy.core.function.UndefinedFunction):
+            # f(x) of f = Function('f') applies the public function class
+            return lambda *args, **kw: self.invoke(site, ".__call__", function, function, args, kw)
         if not name and sympy_object(function):
             return lambda *args, **kw: self.invoke(site, ".__call__", function, function, args, kw)
         vector, call = closure_vector(function)
@@ -2671,7 +2759,7 @@ class Capture:
                 extract.DUMMY_IDS.update(prior)
             if operand is not None and operand.get("t") == "UFnClass":
                 operand["assume"] = {key: value for key, value in expected._kwargs.items() if isinstance(value, bool)}
-            if operand is not None and operand.get("t") in ("Float", "Rational", "Symbol", "Dummy", "Subs", "Mul", "Add", "Pow", "Fn", "Lambda", "Str", "UFnClass"):
+            if operand is not None and operand.get("t") in ("Float", "Rational", "Symbol", "Dummy", "Subs", "Mul", "Add", "Pow", "Fn", "UFn", "Lambda", "Str", "UFnClass"):
                 case["expectedOperand"] = json_numbers(operand)
         if self.slow:
             case["slow"] = True
@@ -3039,8 +3127,20 @@ class Capture:
             self.lambdified.append((result, record, args))
         return self.bind(names, record, result)
 
+    def inline_call(self, function):
+        """Record a call whose result is called at once, so that the outer call can find its producer."""
+        def call(*args, **kwargs):
+            record, args, kwargs = self.prepare(None, getattr(function, "__name__", ""), None, function, args, kwargs)
+            result = function(*args, **kwargs)
+            if record.get("fn") == "lambdify" and callable(result):
+                self.lambdified.append((result, record, args))
+            return result
+        return call
+
     def bind_function(self, names, function):
         name = getattr(function, "__name__", "")
+        if isinstance(function, sympy.core.function.UndefinedFunction):
+            return lambda *args, **kw: self.bound_call(names, ".__call__", function, function, args, kw)
         if not name and sympy_object(function):
             return lambda *args, **kw: self.bound_call(names, ".__call__", function, function, args, kw)
         vector, call = closure_vector(function)
@@ -3356,6 +3456,27 @@ def unreached_site(tree, site, skipped):
     return "not-executed", detail
 
 
+def sampling_patches(capture):
+    """Route every get_data call of the plotting series through the capture, also inside test helpers."""
+    from sympy.plotting import series
+    patches = []
+    for cls in vars(series).values():
+        if isinstance(cls, type) and issubclass(cls, series.BaseSeries) and "get_data" in vars(cls):
+            method = cls.get_data
+
+            def get_data(self, *args, _method=method, **kwargs):
+                if args or kwargs or getattr(capture, "_sampling", False):
+                    return _method(self, *args, **kwargs)
+                capture._sampling = True
+                try:
+                    return capture.sample(self, lambda: _method(self))
+                finally:
+                    capture._sampling = False
+            patches.append((cls, method))
+            cls.get_data = get_data
+    return patches
+
+
 def execute_source(source, module, category, filename, timeout=extract.ALARM_SECONDS, *, tests=None, selected_tests=None):
     original = ast.parse(source, filename)
     functions = {n.name: n for n in original.body if isinstance(n, ast.FunctionDef)}
@@ -3388,6 +3509,7 @@ def execute_source(source, module, category, filename, timeout=extract.ALARM_SEC
                             and isinstance(n.targets[0], ast.Name) and n.targets[0].id == "f")
                 node.body = ast.parse("from sympy import QQ\nK = QQ\nmpq = QQ").body + node.body[body:]
     capture = Capture(module, category, transform.sites)
+    sampling = []
     originally_optional = {name for name, reason in skipped.items() if reason == "optional-dependency"}
     for name in originally_optional:
         if any(capture.review.get(site["line"], (None, None, False))[1:] == ("optional-dependency", True)
@@ -3461,6 +3583,8 @@ def execute_source(source, module, category, filename, timeout=extract.ALARM_SEC
                 sympy.adjoint.__name__ = "Dagger"
         else:
             sympy.adjoint.__name__ = "adjoint"
+        if module == "sympy.plotting.tests.test_series":
+            sampling = sampling_patches(capture)
         signal.setitimer(signal.ITIMER_REAL, timeout)
         try:
             with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
@@ -3577,6 +3701,8 @@ def execute_source(source, module, category, filename, timeout=extract.ALARM_SEC
         builtins.__import__ = original_import
         warnings.warn = original_warn
         random.Random = original_random
+        for cls, method in sampling:
+            cls.get_data = method
     events = []
     for _, event in capture.events:
         review = capture.review.get(event["line"])

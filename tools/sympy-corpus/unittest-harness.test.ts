@@ -859,3 +859,40 @@ it('replays the default mapping and divide-by-zero settings in their original ca
   expect(runTestCase(lookup)).toEqual({ status: 'pass' });
   expect(runTestCase({ ...lookup, zeroDefault: false }).status).toBe('error');
 });
+
+it('replays a NumPy assertion on the arrays that several series sample', () => {
+  const x: Tree = { t: 'Symbol', name: 'x', assume: {} };
+  const integer = (n: number): Tree => ({ t: 'Rational', p: String(n), q: '1', py: true });
+  const series = (options: Record<string, Tree>): Tree => ({ t: 'PlotLineSeries', cls: 'LineOver1DRangeSeries',
+    exprs: [{ t: 'Fn', name: 'cos', args: [x] }], range: [x, integer(-2), integer(2)], label: null,
+    options: { n: integer(10), adaptive: { t: 'Js', v: false }, ...options }, poles: [] });
+  const sampled = { ...base, module: 'sympy.plotting.tests.test_series', category: 'plotting', fn: '.get_data',
+    self: series({}), args: [series({ tx: { t: 'RadiansToDegrees' } }), series({ exclude: { t: 'Tuple', list: true, items: [{ t: 'Float', v: 0.5, py: true }] } })],
+    expected: 'True' };
+  const data = (k: number, path: number[]) => ({ data: k, path });
+  const close = (a: object, b: object) => ({ op: 'allclose', args: [a, b], rtol: 1e-5, atol: 1e-8, equal_nan: false });
+  const index = (a: object, ...items: unknown[]) => ({ op: 'index', args: [a], index: items });
+  const checks = [
+    { op: 'and', args: [close(data(0, [1]), data(0, [1])), { op: 'not', args: [close(data(0, [0]), data(1, [0]))] }] },
+    { op: 'Eq', elementwise: false, args: [{ op: 'count_nonzero', args: [{ op: 'isnan', args: [data(2, [1])] }] }, { literal: 1 }] },
+    { op: 'all', args: [{ op: 'Le', elementwise: true, args: [{ op: 'abs', args: [data(0, [1])] }, { literal: 1 }] }] },
+    { op: 'isclose', rtol: 1e-5, atol: 1e-8, equal_nan: false, args: [
+      { op: 'sub', args: [index(data(0, [0]), 1), index(data(0, [0]), 0)] },
+      index({ op: 'sub', args: [index(data(0, [0]), { slice: [1, null, null] }), index(data(0, [0]), { slice: [null, -1, null] })] }, -1)] },
+    { op: 'Eq', elementwise: false, args: [{ op: 'shape', args: [{ op: 'ones', args: [{ literal: [2, 3] }] }] }, { literal: [2, 3] }] },
+    { op: 'or', args: [{ op: 'bool', args: [{ literal: 0 }] }, { op: 'Gt', elementwise: false, args: [{ op: 'max', args: [data(0, [1])] }, { op: 'min', args: [data(0, [1])] }] }] },
+    { op: 'allclose', rtol: 1e-5, atol: 1e-8, equal_nan: false, args: [{ op: 'deg2rad', args: [data(1, [0])] }, { op: 'mul', args: [data(0, [0]), { literal: 1 }] }] },
+  ];
+  for (const sampleExpr of checks) expect(runTestCase({ ...sampled, sampleExpr } as TestCase), sampleExpr.op).toEqual({ status: 'pass' });
+  expect(runTestCase({ ...sampled, sampleExpr: { op: 'unknown', args: [] } } as TestCase).status).toBe('error');
+});
+
+it('calls a lambdified function with a complex result and applies an undefined function class', () => {
+  const x: Tree = { t: 'Symbol', name: 'x', assume: {} };
+  const lambdified = { ...base, module: 'sympy.utilities.tests.test_fixture', category: 'utilities', fn: 'lambdify_call',
+    args: [x, { t: 'Pow', args: [x, { t: 'Rational', p: '1', q: '2' }] }, { t: 'Tuple', items: [{ t: 'Rational', p: '-4', q: '1', py: true }] }] };
+  expect(['pass', 'equivalent']).toContain(runTestCase({ ...lambdified, expected: '2.0*I' } as TestCase).status);
+  expect(runTestCase({ ...lambdified, expected: '2.0' } as TestCase).status).toBe('fail');
+  const applied = { ...base, fn: '.__call__', self: { t: 'UFnClass', name: 'f' }, args: [x], expected: 'f(x)' };
+  expect(runTestCase(applied as TestCase)).toEqual({ status: 'pass' });
+});

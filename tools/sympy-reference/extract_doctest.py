@@ -969,6 +969,9 @@ def _ser(o):
                    if getattr(o, k, None) is not None}
         # the constructor adds 4 to the given depth
         options["depth"] = ser(o.depth - 4)
+        for key, scale in zip(("xscale", "yscale"), o._scales):
+            if scale != "linear":
+                options[key] = ser(scale)
         return {"t": "PlotSurfaceSeries", "cls": "ImplicitSeries", "exprs": [ser(given)],
                 "ranges": [[ser(v) for v in r] for r in o.ranges],
                 "label": None if o._label == str(given) and o._latex_label == sympy.latex(given) else o._label,
@@ -987,6 +990,9 @@ def _ser(o):
                 options["surface_color"] = ser(o.surface_color)
             if type(o) is ContourSeries:
                 options["clabels"] = ser(o.show_clabels)
+            for key, scale in zip(("xscale", "yscale"), o._scales):
+                if scale != "linear":
+                    options[key] = ser(scale)
             return {"t": "PlotSurfaceSeries", "cls": type(o).__name__, "exprs": [ser_plot_expression(e) for e in exprs],
                     "ranges": [[ser(v) for v in r] for r in o.ranges], "label": o.get_label(False), "options": options}
         if type(o) is List2DSeries:
