@@ -1427,11 +1427,11 @@ describe("sympy/solvers/ode/tests/test_ode.py", () => {
     const x = new Sym('x', { real: true });
     expect(sympyStr(checkodesol(new Add([new Mul([rational(-1), x, new AppliedUndef('f', [x])]), derivative(new AppliedUndef('f', [x]), [[x, 2]])]), Relational(new AppliedUndef('f', [x]), new Add([new Mul([C2, new Add([rational(1), new Mul([rational(1, 6), new Pow(x, rational(3))])])]), new Mul([C1, x, new Add([rational(1), new Mul([rational(1, 12), new Pow(x, rational(3))])])]), O(new Pow(x, rational(6)), x, rational(0))]), '==', { evaluate: false })), 't')).toBe('(True, 0)');
   });
-  it.fails("test_2nd_power_series_ordinary:928", () => {
+  it("test_2nd_power_series_ordinary:928", () => {
     const x = new Sym('x', { real: true });
     expect(sympyStr(dsolve(new Add([new Mul([rational(-1), x, new AppliedUndef('f', [x])]), derivative(new AppliedUndef('f', [x]), [[x, 2]])]), undefined, { hint: '2nd_power_series_ordinary', x0: rational(-2) }))).toBe('Eq(f(x), C2*((x + 2)**4/6 + (x + 2)**3/6 - (x + 2)**2 + 1) + C1*(x + (x + 2)**4/12 - (x + 2)**3/3 + 2) + O(x**6))');
   });
-  it.fails("test_2nd_power_series_ordinary:933", () => {
+  it("test_2nd_power_series_ordinary:933", () => {
     const x = new Sym('x', { real: true });
     expect(sympyStr(dsolve(new Add([new Mul([rational(-1), x, new AppliedUndef('f', [x])]), derivative(new AppliedUndef('f', [x]), [[x, 2]])]), undefined, { hint: '2nd_power_series_ordinary', n: 2 }))).toBe('Eq(f(x), C2*x + C1 + O(x**2))');
   });
@@ -1477,7 +1477,7 @@ describe("sympy/solvers/ode/tests/test_ode.py", () => {
     const v1 = new AppliedUndef('f', [x]);
     expect(sympyStr(classifyOde(new Add([new Mul([x, new AppliedUndef('f', [x])]), derivative(v1, [[x, 2]])]), v1, {}), 't')).toBe('(\'2nd_linear_airy\', \'2nd_power_series_ordinary\')');
   });
-  it.fails("test_2nd_power_series_ordinary:962", () => {
+  it("test_2nd_power_series_ordinary:962", () => {
     const x = new Sym('x', { real: true });
     expect(sympyStr(dsolve(new Add([new Mul([x, new AppliedUndef('f', [x])]), derivative(new AppliedUndef('f', [x]), [[x, 2]])]), undefined, { hint: '2nd_power_series_ordinary', n: 7 }))).toBe('Eq(f(x), C2*(x**6/180 - x**3/6 + 1) + C1*x*(1 - x**3/12) + O(x**7))');
   });

@@ -220,7 +220,10 @@ function dsolveSingle(eqIn: ExprLike, fx: Expr, opts: DsolveOptions): Expr | Exp
     if (!solutions.length) throw new NotImplementedError('no Taylor series solution at the expansion point');
     return first(solutions);
   }
-  const viaHints = dsolveRaw(eq, fx, opts.hint, opts.xi !== undefined && opts.eta !== undefined ? { xi: opts.xi, eta: opts.eta } : undefined);
+  // the order and the point of a power series solution at an ordinary point
+  const series = opts.hint === '2nd_power_series_ordinary' && (opts.n !== undefined || opts.x0 !== undefined)
+    ? { point: sympify(opts.x0 ?? 0), value: S.Zero, terms: opts.n ?? 6 } : undefined;
+  const viaHints = dsolveRaw(eq, fx, opts.hint, opts.xi !== undefined && opts.eta !== undefined ? { xi: opts.xi, eta: opts.eta } : undefined, series);
   // SymPy raises NotImplementedError when no hint matches
   if (!viaHints.length) throw new NotImplementedError('dsolve: unsupported equation');
   const ics = opts.ics;
