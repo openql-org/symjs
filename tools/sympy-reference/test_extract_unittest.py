@@ -1298,6 +1298,109 @@ def test_print():
         self.assertEqual(first, self.extract(source))
         self.assertEqual(sum(c['fn'] == '.det' for c in first['cases']), 1)
 
+    def test_comprehension_assertions_check_each_element(self):
+        corpus = self.extract("""
+            from sympy.polys.densebasic import dup_degree, ninf
+            def test_elements():
+                x, y = symbols('x y')
+                i = 7
+                assert [fibonacci(n) for n in range(3)] == [0, 1, 1]
+                assert [binomial(n, k) for n in range(2) for k in range(n + 1)] == [1, 1, 1]
+                assert all(diff(f(x), x) == g(x) for f, g in ((sin, cos), (exp, exp)))
+                assert not any(i.is_Integer for i in (x, S.Half))
+                assert [n for n in range(6) if isprime(n)] == [2, 3, 5]
+                assert all(isprime(n) for n in [])
+                assert i == 7
+                assert dup_degree([]) is ninf
+                raises(TypeError, lambda: -S.true)
+        """)
+        self.assertEqual(corpus["extraction"]["testStatuses"], {"completed": 1})
+        cases = corpus["cases"]
+        rows = [(c["line"], c["fn"], c["op"], c["expected"]) for c in cases if c["line"] < 16]
+        self.assertEqual(rows, [
+            (8, "fibonacci", "==", "0"), (8, "fibonacci", "==", "1"), (8, "fibonacci", "==", "1"),
+            (9, "binomial", "==", "1"), (9, "binomial", "==", "1"), (9, "binomial", "==", "1"),
+            (10, "diff", "==", "cos(x)"), (10, "diff", "==", "exp(x)"),
+            (11, ".is_Integer", "falsy", "False"), (11, ".is_Integer", "falsy", "False"),
+            *[(12, "isprime", "truthy" if n in (2, 3, 5) else "falsy", str(n in (2, 3, 5))) for n in range(6)],
+            (15, "dup_degree", "==", "-inf")])
+        self.assertEqual([[a.get("p") for a in c["args"]] for c in cases if c["line"] == 9], [["0", "0"], ["1", "0"], ["1", "1"]])
+        self.assertEqual([c["fn"] for c in cases if c["line"] == 16], [".__neg__"])
+        self.assertEqual(corpus["extraction"]["details"]["unsupported-assertion"], {"comprehension over no items": 1})
+        self.assertNotIn(14, [c["line"] for c in cases])
+
+    def test_comprehension_limits_and_mismatches_are_omitted(self):
+        with patch.object(unit, "MAX_COMPREHENSION_ITEMS", 2):
+            corpus = self.extract("""
+                def test_limits():
+                    assert [fibonacci(n) for n in range(3)] == [0, 1, 1]
+                    assert all(isprime(n) for n in (2, 3))
+            """)
+        self.assertEqual(corpus["extraction"]["details"]["unsupported-assertion"], {"comprehension over more than 2 items": 1})
+        self.assertEqual([c["line"] for c in corpus["cases"]], [6, 6])
+        events, _, _ = unit.execute_source(
+            "from sympy import *\nall = lambda xs: True\ndef test_shadowed():\n assert all(isprime(n) for n in (4,))\n",
+            "sympy.core.tests.test_fixture", "core", "test_fixture.py")
+        self.assertEqual([(e["reason"], e["detail"]) for e in events], [("non-call-expression", "shadowed-builtin")])
+
+    def test_comprehension_items_are_drawn_one_at_a_time(self):
+        corpus = self.extract("""
+            def reused():
+                item = [0]
+                for k in range(3):
+                    item[0] = k
+                    yield item
+            def test_lazy():
+                assert [factorial(i[0]) for i in reused()] == [1, 1, 2]
+                assert [fibonacci(n) for n in range(3)] == [0, 1]
+        """)
+        self.assertEqual([c["expected"] for c in corpus["cases"]], ["1", "1", "2"])
+        self.assertEqual(corpus["extraction"]["reasons"], {"reference-assertion-failed": 1})
+
+    def test_literal_operands_float_storage_and_tuples(self):
+        corpus = self.extract("""
+            def test_operands():
+                assert 4 != factorial(3)
+                assert (factorial(3), factorial(4)) == (6, 24)
+                assert Float(.125, 22)._prec == 76
+                a = Float(2)**Float(3)
+                assert a._mpf_ == (0, 1, 3, 1)
+                assert Integer(3)._prec == -1
+        """)
+        rows = [(c["fn"], c["op"], c["expected"], [s["fn"] for s in c.get("resultOperations", [])]) for c in corpus["cases"]]
+        self.assertEqual(rows, [("factorial", "!=", "4", []), ("factorial", "==", "6", []), ("factorial", "==", "24", []),
+                                ("Float", "==", "76", ["._prec"]), (".__pow__", "==", "(0, 1, 3, 1)", ["._mpf_"])])
+        self.assertEqual(corpus["extraction"]["details"], {"private-api": {"Integer._prec": 1}})
+
+    def test_selected_tooslow_tests_run_as_slow_ones(self):
+        src = ("from sympy import *\nfrom sympy.testing.pytest import tooslow\n"
+               "@tooslow\ndef test_run():\n assert factorial(3) == 6\n@tooslow\ndef test_skipped():\n assert factorial(4) == 24\n")
+        module = "sympy.core.tests.test_fixture"
+        with (patch.object(unit, "TOOSLOW_RUNS", {(module, "test_run")}),
+              patch.object(unit, "TOOSLOW_OUTCOMES", {(module, "test_skipped"): "fails its assertion after 2 s"})):
+            events, tests, sites = unit.execute_source(src, module, "core", "test_fixture.py")
+        self.assertEqual([(e["line"], e.get("slow"), e.get("reason"), e.get("detail")) for e in events], [
+            (5, True, None, None), (8, None, "marked-tooslow",
+                                   "@tooslow: the upstream suite never runs test_skipped; SymPy 1.14 fails its assertion after 2 s")])
+
+    def test_unbound_name_is_the_expected_value_of_the_call_on_the_right(self):
+        corpus = self.extract("""
+            def test_reversed():
+                x = Symbol('x')
+                for n in range(2):
+                    row = [binomial(n, k) for k in range(n + 1)]
+                    assert row == binomial_coefficients_list(n)
+                expected = 3*x**2
+                assert expected != diff(x**2, x)
+                d = diff(x**2, x)
+                assert d == expand(2*x)
+                for i in [ImmutableDenseNDimArray([1, 2])]:
+                    assert i == ImmutableDenseNDimArray([1, 2])
+        """)
+        rows = [(c["line"], c["fn"], c["op"], c["expected"]) for c in corpus["cases"]]
+        self.assertEqual(rows, [(8, "binomial_coefficients_list", "==", "[1]"), (8, "binomial_coefficients_list", "==", "[1, 1]"),
+                                (10, ".__mul__", "!=", "2*x"), (12, "diff", "==", "2*x"), (14, ".__eq__", "truthy", "True")])
+
 
 class CategoryShardTests(unittest.TestCase):
     def test_pinned_printing_and_parsing_files_have_explicit_scope_decisions(self):

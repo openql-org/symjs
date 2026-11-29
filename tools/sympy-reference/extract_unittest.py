@@ -173,6 +173,12 @@ OPERATORS = {"==": operator.eq, "!=": operator.ne, "is": operator.is_, "is not":
              "truthy": lambda a, b: bool(a), "falsy": lambda a, b: not a}
 
 
+# A Float's binary precision and mpmath value: symjs exposes them as Float.prec and Float.mpf.
+FLOAT_STORAGE = ("_prec", "_mpf_")
+# An assertion on every element of a longer comprehension is not expanded into one case per element.
+MAX_COMPREHENSION_ITEMS = 1000
+
+
 def call_hook(name, *args):
     return ast.Call(ast.Attribute(ast.Name("_compat_capture", ast.Load()), name, ast.Load()), list(args), [])
 
@@ -285,6 +291,9 @@ class Instrument(ast.NodeTransformer):
 
     def visit_FunctionDef(self, node):
         before, asserted, marked, before_names = self.owner, self.asserted, self.marked, self.numeric_names
+        if (self.module, node.name) in TOOSLOW_RUNS:
+            node.decorator_list = [d for d in node.decorator_list if mark_name(d) != "tooslow"]
+            self.marked = True
         if node.name.startswith("test") and any(mark_name(d) in RUN_MARKS for d in node.decorator_list):
             self.marked = True
             # Standalone SymPy decorators wrap the body and turn its exception
@@ -333,6 +342,11 @@ class Instrument(ast.NodeTransformer):
             if producer is not None:
                 applied = call_hook("result_method", site, producer, ast.Constant("__call__"))
                 return ast.copy_location(ast.Call(applied, node.args, node.keywords), node)
+        if isinstance(node, ast.Attribute) and node.attr in FLOAT_STORAGE and isinstance(node.value, (ast.Call, ast.Name)):
+            # Float(0.125, 22)._prec: the stored precision of the call's result, not of a serialized Float
+            producer = self.observed(node.value, site)
+            if producer is not None:
+                return ast.copy_location(call_hook("result_attribute", site, producer, ast.Constant(node.attr)), node)
         if self.marked and isinstance(node, ast.Attribute) and isinstance(node.value, ast.Call) and not node.attr.startswith("_"):
             producer = self.measured(node.value, site)
             if producer is not None:
@@ -612,6 +626,103 @@ class Instrument(ast.NodeTransformer):
             rhs = call_hook("mathml_root", inner.func.value, inner.args[0])
         return [obj, ast.Constant(field), ast.Constant(type(test.ops[0]).__name__), rhs]
 
+    @staticmethod
+    def comprehension_form(test):
+        """(kind, comprehension, builtin or right-hand side) of an assertion on every element of a
+        comprehension: all(c for ...), not any(c for ...), [f(x) for ...] == R or [x for ... if c] == R."""
+        if (isinstance(test, ast.Compare) and len(test.ops) == 1 and isinstance(test.ops[0], (ast.Is, ast.Eq))
+                and isinstance(test.comparators[0], ast.Constant) and test.comparators[0].value is True):
+            test = test.left
+        negated = isinstance(test, ast.UnaryOp) and isinstance(test.op, ast.Not)
+        inner = test.operand if negated else test
+        if (isinstance(inner, ast.Call) and isinstance(inner.func, ast.Name) and inner.func.id == ("any" if negated else "all")
+                and len(inner.args) == 1 and not inner.keywords and isinstance(inner.args[0], (ast.GeneratorExp, ast.ListComp))):
+            return ("none" if negated else "all"), inner.args[0], inner.func
+        if (isinstance(test, ast.Compare) and len(test.ops) == 1 and isinstance(test.ops[0], ast.Eq)
+                and isinstance(test.left, ast.ListComp)):
+            comp = test.left
+            if any(g.ifs for g in comp.generators[:-1]):
+                return None
+            if not comp.generators[-1].ifs:
+                return "map", comp, test.comparators[0]
+            names = {n.id for g in comp.generators for n in ast.walk(g.target) if isinstance(n, ast.Name)}
+            parts = comp.elt.elts if isinstance(comp.elt, ast.Tuple) else [comp.elt]
+            if all(isinstance(p, ast.Name) and p.id in names for p in parts):
+                return "filter", comp, test.comparators[0]
+        return None
+
+    def comprehension_loop(self, node):
+        """A loop asserting the condition of each element of a comprehension assertion, or None.
+
+        The comprehension's own generators (and, except for a filter, its conditions) produce the
+        items; each item is then checked by an assertion of its own on the same source line."""
+        form = self.comprehension_form(node.test)
+        if form is None:
+            return None
+        kind, comp, operand = form
+        checked = comp.generators[-1].ifs if kind == "filter" else [comp.elt]
+        if (kind == "map" and comprehension_projection(comp) is not None
+                or not any(isinstance(n, (ast.Call, ast.Attribute, ast.Subscript, ast.BinOp, ast.UnaryOp, ast.Compare, ast.BoolOp))
+                           for e in checked for n in ast.walk(e))):
+            # [str(r) for r in f(x)] is one case of the call; [i for i in range(2)] checks no SymPy value.
+            return None
+        if any(g.is_async for g in comp.generators) or any(isinstance(n, (ast.NamedExpr, ast.Await, ast.Yield, ast.YieldFrom))
+                                                           for n in ast.walk(comp)):
+            return None
+        targets = [g.target for g in comp.generators]
+        if any(not isinstance(n, (ast.Name, ast.Tuple, ast.List, ast.Starred, ast.Store))
+               for t in targets for n in ast.walk(t)):
+            return None
+        names = list(dict.fromkeys(n.id for t in targets for n in ast.walk(t) if isinstance(n, ast.Name)))
+        index = len(self.sites)
+        renamed = {name: f"@item{index}_{name}" for name in names}
+
+        def rename(expr):
+            expr = copy.deepcopy(expr)
+            for n in ast.walk(expr):
+                if isinstance(n, ast.Name) and n.id in renamed:
+                    n.id = renamed[n.id]
+            return expr
+
+        generators = copy.deepcopy(comp.generators)
+        condition = None
+        if kind == "filter":
+            conditions = generators[-1].ifs
+            condition = conditions[0] if len(conditions) == 1 else ast.BoolOp(ast.And(), conditions)
+            generators[-1].ifs = []
+        tuple_of = lambda ids, ctx: (ast.Name(ids[0], ctx()) if len(ids) == 1 else ast.Tuple([ast.Name(i, ctx()) for i in ids], ctx()))
+        # Items are drawn one at a time, as the comprehension does: a generator may reuse the object it yields.
+        items = ast.GeneratorExp(tuple_of(names, ast.Load), generators)
+        counter, expected = f"@item{index}", f"@expected{index}"
+        if kind in ("all", "none"):
+            builtin, rhs = operand, ast.Constant(None)
+        else:
+            builtin, rhs = ast.Constant(None), ast.NamedExpr(ast.Name(expected, ast.Store()), operand)
+        site = self.site(node)
+        if kind == "all":
+            body = [ast.Assert(rename(comp.elt), node.msg)]
+        elif kind == "none":
+            body = [ast.Assert(ast.UnaryOp(ast.Not(), rename(comp.elt)), node.msg)]
+        elif kind == "map":
+            item = ast.Subscript(ast.Name(expected, ast.Load()), ast.Name(counter, ast.Load()), ast.Load())
+            body = [ast.Assert(ast.Compare(rename(comp.elt), [ast.Eq()], [item]), node.msg)]
+        else:
+            member = ast.Compare(rename(comp.elt), [ast.In()], [ast.Name(expected, ast.Load())])
+            body = [ast.If(member, [ast.Assert(rename(condition), node.msg)],
+                           [ast.Assert(ast.UnaryOp(ast.Not(), rename(condition)), node.msg)])]
+        for statement in body:
+            for n in ast.walk(statement):
+                if "lineno" in n._attributes and not hasattr(n, "lineno"):
+                    ast.copy_location(n, node)
+        inner = ast.Constant(())
+        loop = ast.For(ast.Tuple([ast.Name(counter, ast.Store()), tuple_of([renamed[n] for n in names], ast.Store)], ast.Store()),
+                       call_hook("comprehension_items", site, inner, ast.Constant(kind), builtin, items, rhs), body, [])
+        ast.copy_location(loop, node)
+        loop = self.visit(loop)
+        # The element assertions report for the source line; a branch that no element takes is not a site of its own.
+        inner.value = tuple(range(index + 1, len(self.sites)))
+        return loop
+
     def visit_Assert(self, node):
         test = node.test
         group = runtime_groups().get((self.module, node.lineno))
@@ -683,6 +794,15 @@ class Instrument(ast.NodeTransformer):
             operands = [ast.parse(arg, mode="eval").body for arg in recipe[1:]]
             node.test = call_hook("property_check", site, ast.Constant(recipe[0]), test, *operands)
             return node
+        if (loop := self.comprehension_loop(node)) is not None:
+            return loop
+        if (isinstance(test, ast.Compare) and len(test.ops) == 1 and isinstance(test.ops[0], ast.Eq)
+                and isinstance(test.left, ast.Tuple) and isinstance(test.comparators[0], ast.Tuple)
+                and len(test.left.elts) == len(test.comparators[0].elts)
+                and not any(isinstance(e, ast.Starred) for e in (*test.left.elts, *test.comparators[0].elts))):
+            # (f(x), g(x)) == (a, b) compares the items in order
+            return self.split(node, [ast.copy_location(ast.Compare(a, [ast.Eq()], [b]), test)
+                                     for a, b in zip(test.left.elts, test.comparators[0].elts)])
         if isinstance(test, ast.BoolOp) and isinstance(test.op, ast.And):
             return self.split(node, test.values)
         if isinstance(test, ast.Compare) and len(test.ops) > 1:
@@ -764,6 +884,18 @@ class Instrument(ast.NodeTransformer):
                      or (op == "truthy" and predicate.func.id == "is_euler_pseudoprime" and len(predicate.args) == 2))):
             node.test = call_hook("prime_check", site, ast.Constant(op), expected, predicate.func, *predicate.args)
             return node
+        if (op in ("==", "!=") and isinstance(lhs, ast.Name) and isinstance(rhs, ast.Call) and not needs_caller_frame(rhs)
+                and not any(isinstance(n, (ast.NamedExpr, ast.Await, ast.Yield, ast.YieldFrom)) for n in ast.walk(rhs))):
+            plain = copy.deepcopy(rhs)
+            right = self.measured(rhs, site)
+            if right is not None:
+                # A name that no measured call produced (a loop variable, a literal) is the expected
+                # value of the call on the right: y == f(w) checks f(w) == y.
+                node.test = ast.copy_location(call_hook(
+                    "check_bound_or_reversed", site, ast.Constant(op), self.observed(lhs, site),
+                    ast.Lambda(ast.arguments([], [], None, [], [], None, []), right),
+                    ast.Lambda(ast.arguments([], [], None, [], [], None, []), plain)), node.test)
+                return node
         derived = self.derived(lhs, site, op, rhs)
         if derived is not None:
             node.test = ast.copy_location(derived, node.test)
@@ -771,13 +903,14 @@ class Instrument(ast.NodeTransformer):
         projected = projection(lhs)
         measured = None if projected else self.measured(lhs, site)
         if measured is None:
-            if (op == "==" and isinstance(lhs, (ast.Tuple, ast.List, ast.Constant)) and isinstance(rhs, ast.Call)
+            if (op in ("==", "!=") and isinstance(lhs, (ast.Tuple, ast.List, ast.Constant))
+                    and isinstance(rhs, ast.Call)
                     and (right := self.measured(rhs, site)) is not None):
-                node.test = ast.copy_location(call_hook("check_reversed", site, lhs, right), node.test)
+                node.test = ast.copy_location(call_hook("check_reversed", site, lhs, right, ast.Constant(op)), node.test)
                 return node
             form = type(lhs).__name__ if not projected else f"{projected[0]}:{type(projected[1]).__name__}"
             if isinstance(lhs, ast.Attribute) and lhs.attr.startswith("_"):
-                form = "private-attribute"
+                form = "private-attribute:" + lhs.attr
             omitted = call_hook("omit", site, ast.Constant("non-call-expression"), ast.Constant(form))
             return [ast.copy_location(ast.Expr(omitted), node), node]
         node.test = ast.copy_location(call_hook("check", site, ast.Constant(op), measured, rhs), node.test)
@@ -809,7 +942,7 @@ class Instrument(ast.NodeTransformer):
                 node.args = [self.raised_operand(arg, site) for arg in node.args]
             for keyword in node.keywords:
                 keyword.value = self.raised_operand(keyword.value, site)
-        elif isinstance(node, (ast.BinOp, ast.Subscript, ast.Attribute)):
+        elif isinstance(node, (ast.BinOp, ast.UnaryOp, ast.Subscript, ast.Attribute)):
             for key, value in ast.iter_fields(node):
                 if isinstance(value, ast.expr):
                     setattr(node, key, self.raised_operand(value, site))
@@ -1433,6 +1566,7 @@ class Capture:
         self.identity_inputs = {}
         self.transaction_start = 0
         self.integer_inputs = {}
+        self.expanded = set()
 
     def lambdified_check(self, site, function, label, args, reference, tolerance):
         value = function(*args)
@@ -2251,16 +2385,26 @@ class Capture:
     def check_identity_reversed(self, site, op, expected, actual):
         return self.check(site, op, actual, expected)
 
-    def check_reversed(self, site, expected, actual):
-        result = expected == actual
+    def check_reversed(self, site, expected, actual, op="=="):
+        result = OPERATORS[op](expected, actual)
         record = self.pending.pop(site)
         if not result and self.xfail:
-            return self.failed_xfail(site, record, "==", expected)
+            return self.failed_xfail(site, record, op, expected)
         if not result:
             self.omit(site, "reference-assertion-failed")
         else:
-            self.finish(site, record, "==", expected)
+            self.finish(site, record, op, expected)
         return result
+
+    def check_bound_or_reversed(self, site, op, value, measured, plain):
+        """Check a bound name against the right-hand side, or the measured right-hand call against an unbound name."""
+        record = self.pending[site]
+        if (record.get("reason") != "non-call-expression" or record.get("detail") != "unbound-name"
+                or type(value) in ARRAY_TYPES):
+            # (two arrays are compared by the array's own __eq__, see compare)
+            return self.check(site, op, value, plain())
+        del self.pending[site]
+        return self.check_reversed(site, value, measured(), op)
 
     def starred_operand(self, site, value):
         if type(value) in (sympy.Complement, sympy.SymmetricDifference):
@@ -2437,6 +2581,8 @@ class Capture:
         return lambda *a, **kw: self.result_operation(site, name, method, a, kw)
 
     def result_attribute(self, site, receiver, name):
+        if name in FLOAT_STORAGE and type(receiver) is not sympy.Float and "reason" not in self.pending[site]:
+            self.pending[site] = {"reason": "private-api", "detail": f"{type(receiver).__name__}.{name}"}
         return self.result_operation(site, name, lambda: getattr(receiver, name), (), {})
 
     def result_operator(self, site, receiver, name, *args):
@@ -2671,12 +2817,44 @@ class Capture:
               and any(rhs is atom for atom in (sympy.S.Zero, sympy.S.One, sympy.nan, sympy.true, sympy.false,
                                                sympy.S.EmptySet, sympy.S.IdentityFunction))):
             self.finish(site, record, op, rhs, singleton=type(rhs).__name__)
+        elif op == "is" and type(rhs) is float and math.isinf(rhs) and type(projected) is float:
+            # degree(0) is ninf: the module's -inf float, a number that has no identity of its own in JS
+            self.finish(site, record, "==", rhs)
         elif op in ("is", "is not") and not (op == "is" and isinstance(rhs, type)
                                               or any(rhs is v for v in (True, False, None))):
             self.omit(site, "unsupported-assertion", op + ":" + type(rhs).__name__)
         else:
             self.finish(site, record, op, None if op == "falsy" and projected is None else rhs)
         return result
+
+    def comprehension_items(self, site, inner, kind, builtin, items, expected):
+        """The (index, item) pairs whose assertions replace one assertion on a whole comprehension."""
+        self.expanded.update((site, *inner))
+        if kind in ("all", "none") and builtin is not getattr(builtins, "all" if kind == "all" else "any"):
+            self.omit(site, "non-call-expression", "shadowed-builtin")
+            return
+        if kind in ("map", "filter") and type(expected) is not list:
+            self.omit(site, "reference-assertion-failed")
+            return
+        start, count = len(self.events), 0
+
+        def withdraw(reason, detail=None):
+            self.events[start:] = [event for event in self.events[start:] if event[0] not in inner]
+            self.omit(site, reason, detail)
+
+        for item in items:
+            if count == MAX_COMPREHENSION_ITEMS:
+                withdraw("unsupported-assertion", f"comprehension over more than {MAX_COMPREHENSION_ITEMS} items")
+                return
+            if kind == "map" and count == len(expected):
+                withdraw("reference-assertion-failed")
+                return
+            yield count, item
+            count += 1
+        if not count:
+            self.omit(site, "unsupported-assertion", "comprehension over no items")
+        elif kind == "map" and count != len(expected):
+            withdraw("reference-assertion-failed")
 
     def unmeasured_raises(self, site, form, raises, /, *args, **kwargs):
         self.omit(site, "unsupported-raises", form)
@@ -2818,6 +2996,7 @@ def execute_source(source, module, category, filename, timeout=extract.ALARM_SEC
     skipped = {name: skip_reason(n, aliases, functions, optional=optional) for name, n in functions.items()
                if name.startswith("test")}
     skipped.update({name: "not-collected" for name, n in functions.items() if disabled_test(n, original)})
+    skipped.update({name: None for name in skipped if skipped[name] == "marked-tooslow" and (module, name) in TOOSLOW_RUNS})
     transform = Instrument(source, module, reviewed_sites().get(module))
     tree = ast.fix_missing_locations(transform.visit(copy.deepcopy(original)))
     by_owner = defaultdict(list)
@@ -2932,7 +3111,7 @@ def execute_source(source, module, category, filename, timeout=extract.ALARM_SEC
                 marks = {mark_name(d) for d in functions[name].decorator_list}
                 function_xfail, xfail_skip = xfail_mark(getattr(function, "pytestmark", ()))
                 capture.xfail = kwargs.pop("_compat_xfail", False) or function_xfail or "XFAIL" in marks
-                capture.slow = kwargs.pop("_compat_slow", False) or "slow" in marks
+                capture.slow = kwargs.pop("_compat_slow", False) or "slow" in marks or "tooslow" in marks
                 capture.marked = capture.xfail or capture.slow
                 capture.runtime_test = any(s["owner"] == name and (module, s["line"]) in runtime_groups() for s in transform.sites)
                 capture.bindings.clear()
@@ -2993,7 +3172,7 @@ def execute_source(source, module, category, filename, timeout=extract.ALARM_SEC
             if any(t["status"] == "completed" for t in test_audit[test_start:]):
                 skipped[name] = None
                 failures.pop(name, None)
-        seen = {site for site, _ in capture.events}
+        seen = {site for site, _ in capture.events} | capture.expanded
         for site, details in enumerate(transform.sites):
             if tests is not None and details["owner"] not in tests and (module, details["line"]) not in runtime_groups():
                 continue
@@ -3003,6 +3182,12 @@ def execute_source(source, module, category, filename, timeout=extract.ALARM_SEC
                 capture.test = details["owner"]
                 reason = skipped.get(details["owner"])
                 detail = failures.get(details["owner"])
+                if detail is None and reason == "not-collected":
+                    detail = details["owner"] + " is not named test*: pytest does not collect it and no test calls it"
+                elif detail is None and reason == "marked-tooslow":
+                    detail = "@tooslow: the upstream suite never runs " + details["owner"]
+                    if outcome := TOOSLOW_OUTCOMES.get((module, details["owner"])):
+                        detail += "; SymPy 1.14 " + outcome
                 if reason is None:
                     reason, detail = unreached_site(original, details, skipped)
                 capture.omit(site, reason, detail)
@@ -3132,7 +3317,26 @@ def compact_audits(destination, only=()):
 
 # the deadline of one upstream test; instrumented tests run several times slower than plain ones
 TEST_SECONDS = 120
-SLOW_DEADLINES = {("sympy.calculus.tests.test_util", "test_function_range1"): 240}
+SLOW_DEADLINES = {("sympy.calculus.tests.test_util", "test_function_range1"): 240,
+                  ("sympy.simplify.tests.test_simplify", "test_issue_17141_slow"): 400,
+                  ("sympy.simplify.tests.test_hyperexpand", "test_prudnikov_3_slow"): 400}
+# @tooslow tests that SymPy 1.14 completes (in about a minute): they run like @slow ones.
+TOOSLOW_RUNS = {("sympy.simplify.tests.test_hyperexpand", "test_prudnikov_3_slow")}
+# What the other @tooslow tests do when SymPy 1.14 runs them without their decorators.
+TOOSLOW_OUTCOMES = {
+    ("sympy.integrals.tests.test_failing_integrals", "test_issue_3880"): "fails its assertion (XFAIL) after 79 s",
+    ("sympy.integrals.tests.test_failing_integrals", "test_issue_4540"): "fails its assertion after 6 s",
+    ("sympy.integrals.tests.test_failing_integrals", "test_issue_15227"): "raises RecursionError after 190 s",
+    ("sympy.polys.tests.test_constructor", "test_rootof_primitive_element"): "raises CoercionFailed after 54 s",
+    ("sympy.polys.tests.test_polytools", "test_Poly_rootof_extension_primitive_element"): "raises CoercionFailed after 53 s",
+    ("sympy.solvers.ode.tests.test_systems", "test_linear_new_order1_type2_de_lorentz_slow_check"): "does not finish in 600 s",
+    ("sympy.solvers.ode.tests.test_systems", "test_linear_3eq_order1_type4_long_dsolve_slow_xfail"): "fails its assertion (XFAIL) after 8 s",
+    ("sympy.solvers.ode.tests.test_systems", "test_linear_3eq_order1_type4_long_dsolve_dotprodsimp"): "fails its assertion after 8 s",
+    ("sympy.solvers.ode.tests.test_systems", "test_linear_3eq_order1_type4_long_check"): "fails its assertion after 8 s",
+    ("sympy.solvers.ode.tests.test_systems", "test_nonlinear_3eq_order1_type1"): "does not finish in 600 s",
+    ("sympy.utilities.tests.test_wester", "test_W24"): "fails its assertion after 2 s",
+    ("sympy.utilities.tests.test_wester", "test_W25"): "does not finish in 400 s",
+}
 
 
 def extract_category(category, paths, timeout, baseline):
