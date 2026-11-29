@@ -2266,6 +2266,67 @@ export function parametrizeTernaryQuadratic(eq: ExprLike): Expr[] | typeof Empty
   return tupleOrEmpty(parametrizeTernary(firstOrNulls(diopTernaryQuadraticSet(t.freeSymbols, tCoeffs(t))), t.freeSymbols, tCoeffs(t)));
 }
 
+/** SymPy _transformation_to_normal: the 3x3 matrix taking the ternary quadratic to a diagonal form. */
+function transformationToNormalImpl(v: readonly Sym[], coeff: Coeffs): Matrix {
+  const [x, y, z] = triple(v);
+  const swapped = (i: number, j: number): Matrix => {
+    const w = [...v];
+    [w[i], w[j]] = [at(v, j), at(v, i)];
+    const T = transformationToNormalImpl(w, coeff);
+    const order = [0, 1, 2];
+    [order[i], order[j]] = [j, i];
+    return Matrix.of(order.map((r) => order.map((c) => T.get(r, c))));
+  };
+  const c = (k: Expr): bigint => coeff.get(k);
+  if (!v.some((s) => c(pow(s, 2)) !== 0n)) {
+    let [a, b] = [c(mul(x, y)), c(mul(y, z))];
+    const cc = c(mul(x, z));
+    const swap = a === 0n;
+    if (swap) [a, b] = [b, a];
+    const T = Matrix.of([[1, 1, Rational.of(-b, a)], [1, -1, Rational.of(-cc, a)], [0, 0, 1]]);
+    return swap ? Matrix.of([1, 0, 2].map((r) => [1, 0, 2].map((k) => T.get(r, k)))) : T;
+  }
+  if (c(pow(x, 2)) === 0n) return c(pow(y, 2)) === 0n ? swapped(0, 2) : swapped(0, 1);
+  if (c(mul(x, y)) !== 0n || c(mul(x, z)) !== 0n) {
+    const [A, B, C, D, E, F] = [c(pow(x, 2)), c(mul(x, y)), c(mul(x, z)), c(pow(y, 2)), c(mul(y, z)), c(pow(z, 2))];
+    const reduced = Coeffs.of([
+      [pow(x, 2), 4n * A * A],
+      [pow(y, 2), 4n * A * D - B * B],
+      [pow(z, 2), 4n * A * F - C * C],
+      [mul(y, z), 4n * A * E - 2n * B * C],
+    ]);
+    const T0 = transformationToNormalImpl(v, reduced);
+    return Matrix.of([[1, Rational.of(-B, 2n * A), Rational.of(-C, 2n * A)], [0, 1, 0], [0, 0, 1]]).mul(T0);
+  }
+  if (c(mul(y, z)) !== 0n) {
+    if (c(pow(y, 2)) === 0n) return c(pow(z, 2)) === 0n ? Matrix.of([[1, 0, 0], [0, 1, 1], [0, 1, -1]]) : swapped(0, 2);
+    return swapped(0, 1);
+  }
+  return Matrix.eye(3);
+}
+
+/**
+ * The matrix `T` such that `(x, y, z) = T*(X, Y, Z)` turns a homogeneous ternary quadratic into
+ * one without cross terms; NoMatch when `eq` is not a homogeneous ternary quadratic.
+ *
+ * @param eq - The equation, or an expression equal to zero.
+ * @returns The transformation matrix, or `NoMatch`.
+ * @see SymPy `sympy.solvers.diophantine.diophantine.transformation_to_normal`
+ * @example
+ * ```ts
+ * import { ex, transformationToNormal } from '@symjs/symjs';
+ * transformationToNormal(ex`x**2 + 2*x*y + z**2`); // => Matrix([
+ * //   [1, -1, 0],
+ * //   [0,  1, 0],
+ * //   [0,  0, 1]])
+ * ```
+ */
+export function transformationToNormal(eq: ExprLike): Matrix | NoMatchResult {
+  const t = ternaryType(eq);
+  if (isNoMatch(t)) return t;
+  return transformationToNormalImpl(t.freeSymbols, tCoeffs(t));
+}
+
 /** SymPy _parametrize_ternary_quadratic. */
 function parametrizeTernary(solution: readonly (Expr | null)[], vIn: readonly Sym[], coeff: Coeffs): (Expr | null)[] {
   const [x0, y0, z0] = triple(solution);

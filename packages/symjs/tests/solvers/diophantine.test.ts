@@ -740,3 +740,21 @@ it('exposes Pell equivalence and complete continued-fraction lengths', () => {
   expect(sj.length(-5, 4, 17)).toBe(4);
   expect(sj.length(1, 2, 0)).toBe(2);
 });
+
+it('transformationToNormal removes the cross terms of a ternary quadratic', () => {
+  const T = (s: string): string => {
+    const r = sj.transformationToNormal(sj.parse(s));
+    return r instanceof sj.Matrix ? sj.sstr(r).replace(/\s+/g, '').replace(/,/g, ', ') : 'NoMatch';
+  };
+  expect(T('x**2 + 2*x*y + z**2')).toBe('Matrix([[1, -1, 0], [0, 1, 0], [0, 0, 1]])');
+  expect(T('x**2 + 3*y**2 + z**2 - 13*x*y - 16*y*z + 12*x*z')).toBe('Matrix([[1, 13/2, -136/157], [0, 1, 124/157], [0, 0, 1]])');
+  expect(T('x*y + y*z + x*z')).toBe('Matrix([[1, 1, -1], [1, -1, -1], [0, 0, 1]])');
+  expect(T('y*z + x*z')).toBe('Matrix([[-1, 1, -1], [1, 1, 0], [0, 0, 1]])');
+  expect(T('x**2 + y*z')).toBe('Matrix([[1, 0, 0], [0, 1, 1], [0, 1, -1]])');
+  expect(T('y**2 + x*z')).toBe('Matrix([[1, 0, 1], [0, 1, 0], [1, 0, -1]])');
+  expect(T('z**2 + x*y')).toBe('Matrix([[-1, 1, 0], [1, 1, 0], [0, 0, 1]])');
+  expect(T('x**2 + y*z + z**2')).toBe('Matrix([[1, 0, 0], [0, 1, 0], [0, -1/2, 1]])');
+  expect(T('x**2 + y**2 + y*z')).toBe('Matrix([[1, 0, 0], [0, 1, -1/2], [0, 0, 1]])');
+  expect(T('x**2 + y**2 - z**2')).toBe('Matrix([[1, 0, 0], [0, 1, 0], [0, 0, 1]])');
+  expect(T('x + y')).toBe('NoMatch');
+});

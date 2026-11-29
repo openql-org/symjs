@@ -71,6 +71,7 @@ export {
   length,
   PQa,
   transformationToDN,
+  transformationToNormal,
   findDN,
   diopTernaryQuadratic,
   parametrizeTernaryQuadratic,

@@ -137,10 +137,10 @@ export class PointNode extends GeometryEntity {
    * @param item - Index, slice or array entry.
    * @returns Whether the operand belongs to the entity.
    */
-  override contains(itemIn: unknown): boolean {
-    const item = typeof itemIn === 'number' || typeof itemIn === 'bigint' ? sympify(itemIn) : itemIn;
-    if (this instanceof Point2DNode || this instanceof Point3DNode) return item instanceof Expr && item.key === this.key;
-    return item instanceof Expr && this.args.some((a) => a.key === item.key);
+  override contains(item: unknown): boolean {
+    const e = typeof item === 'number' || typeof item === 'bigint' ? sympify(item) : item;
+    if (this instanceof Point2DNode || this instanceof Point3DNode) return e instanceof Expr && e.key === this.key;
+    return e instanceof Expr && this.args.some((a) => a.key === e.key);
   }
 
   /**
