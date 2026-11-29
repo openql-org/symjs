@@ -386,6 +386,237 @@ detail("stats.tests.test_rv", (245,), "optional-dependency",
 detail("matrices.tests.test_normalforms", (33,), "deprecated-api",
        "a Matrix with Poly entries, deprecated since SymPy 1.9")
 
+# Assertions on values that no public call of the assertion produces. "Python ..." details state
+# that only the Python interpreter can verify the assertion.
+NCE = "non-call-expression"
+SII = "stateful-iterator-input"
+# a disjunction or conjunction of conditions
+detail("core.tests.test_power", (141, 149), NCE,
+       "Python 'or' of not eq.is_Pow and an as_numer_denom comparison: which branch holds depends on the value")
+detail("functions.elementary.tests.test_complexes", (329, 335, 437, 443), NCE,
+       "Python 'or' of 'f(e).func is f' and 'f(e) == 0' over values of a Python loop: either branch may hold")
+detail("functions.elementary.tests.test_exponential", (323,), NCE,
+       "Python 'or' of the test helper unchanged() and an identity with zoo")
+detail("ntheory.tests.test_factor_", (163, 165), NCE,
+       "Python 'and'/'or' of the perfect_power result and the loop's Python int d: which branch holds depends on d")
+detail("plotting.tests.test_utils", (75, 76, 90, 91), NCE,
+       "the assertion ends in 'or' with a non-empty tuple, so it holds for any result and verifies nothing")
+detail("simplify.tests.test_fu", (154,), NCE,
+       "Python 'and'/'or' of func identities, verify_numerically and is_Add of a loop's values")
+detail("simplify.tests.test_fu", (211, 222), NCE,
+       "Python truth value of 'ex - t.expand(trig=True) or t.is_Add' for values of a Python loop")
+detail("solvers.diophantine.tests.test_diophantine", (927,), NCE,
+       "Python 'or' of the truth value of a set and a Python sum of squares over its tuples")
+detail("solvers.ode.tests.test_ode", (640,), NCE, "Python 'and' of has(atan2) on the two parts of a loop's value")
+detail("tensor.tests.test_tensor", (916,), NCE,
+       "Python 'or' of two printed forms: the order of the contracted dummy indices is not fixed")
+detail("tensor.tests.test_tensor", (1094, 1099), NCE, "Python 'or' of the is_up attributes of two tensor indices")
+detail("unify.tests.test_unify", (48,), NCE, "Python 'or' of the membership of two dicts in a Python list of unify results")
+detail("utilities.tests.test_lambdify", (250,), NCE,
+       "membership of a translation key in sympy.__dict__: Python introspection of the module namespace")
+detail("matrices.tests.test_eigen", (456, 457), NCE,
+       "Python 'or' of isinstance(x, Float) and x == 0 for each entry of the jordan_form result")
+detail("core.tests.test_relational", (850, 855), NCE,
+       "not any() of a Python 'and' over the lhs and rhs of each relational of a Python tuple")
+# lists, sets and counters that the test fills with Python statements
+detail("combinatorics.tests.test_partitions", (33, 35), NCE,
+       "a Python list of three Partitions sorted in place by list.sort with a default_sort_key key function")
+detail("combinatorics.tests.test_permutations", (355,), NCE,
+       "a Python list of array forms appended by a loop of next_nonlex steps that ends at None")
+detail("core.tests.test_args", (94,), NCE,
+       "a Python list of SymPy classes without a test, collected by introspection of the test module")
+detail("core.tests.test_basic", (327,), NCE, "a Python list appended by the __init__ of a metaclass the test defines, for a class built by Python exec()")
+detail("core.tests.test_cache", (38, 43, 52, 57), NCE, "a Python list appended by a cacheit-decorated Python function of the test")
+detail("core.tests.test_random", (32,), NCE, "two Python sums of draws from Python's seeded random module")
+detail("core.tests.test_random", (61,), NCE, "three Python lists shuffled by Python's random.shuffle and _assumptions_shuffle")
+detail("core.tests.test_traversal", (34,), NCE,
+       "a Python list of the items of preorder_traversal, appended by a loop that calls skip() on one item")
+detail("functions.combinatorial.tests.test_comb_numbers", (1212,), NCE,
+       "a Python list of Python counts of multiset_permutations, appended by a loop over partitions")
+detail("logic.tests.test_inference", (304, 312), NCE,
+       "a Python list from which list.remove takes each model that satisfiable yields")
+detail("matrices.tests.test_matrices", (974,), NCE, "a Python counter of the zero entries of randMatrix results")
+detail("matrices.tests.test_matrixbase", (1710,), NCE, "a Python counter of the zero entries of randMatrix results")
+detail("ntheory.tests.test_factor_", (218, 222, 224, 234, 237), NCE,
+       "the length of factor_cache, the global factorization cache of sympy.ntheory.factor_")
+detail("polys.numberfields.tests.test_utilities", (48,), NCE,
+       "a Python list of the first 13 items of coeff_search, appended by a loop that stops with break")
+detail("strategies.branch.tests.test_core", (100, 103), NCE, "a Python list appended by a Python callback of onaction")
+detail("combinatorics.tests.test_perm_groups", (52,), NCE,
+       "a Python list of the array forms of a consumed generator, sorted in place by list.sort")
+detail("geometry.tests.test_entity", (99,), NCE,
+       "the truth value of a Python list from which list.remove takes each reflected vertex that equals one of rpent")
+detail("combinatorics.tests.test_permutations", (299, 333), NCE,
+       "a Python list of the array_form of unrank results that later statements read again")
+detail("combinatorics.tests.test_pc_groups", (72,), NCE,
+       "a product built by a Python loop over the exponent vector, compared with a loop variable")
+detail("polys.agca.tests.test_modules", (382,), NCE,
+       "Python sums over zip() of the relation coefficients and the generators of a module")
+# names the test binds to Python literals, Python operations or test-local helpers
+detail("combinatorics.tests.test_perm_groups", (1198,), NCE,
+       "the Python len() of a literal list compared with the len() of a name bound to conjugacy_classes")
+detail("core.tests.test_containers", (27,), NCE, "the Python len() of a Python tuple compared with the len() of Tuple(*t)")
+detail("matrices.tests.test_decompositions", (303, 318), NCE,
+       "the message of a ValueError raised by a Python callback passed as iszerofunc")
+detail("polys.numberfields.tests.test_modules", (745,), NCE,
+       "the length of a Python list that find_min_poly fills through its powers argument")
+detail("sets.tests.test_fancysets", (39, 78, 112), NCE,
+       "a Python tuple of next() items of Python iter() over a set, which the extractor does not bind")
+detail("simplify.tests.test_cse", (612,), NCE,
+       "a Python list compared with substitutions into the items of a cse result with a Python postprocess callback")
+detail("tensor.array.tests.test_immutable_ndim_array", (254, 255), NCE, "two Python lists of Python ints")
+detail("tensor.array.tests.test_mutable_ndim_array", (259, 260), NCE, "two Python lists of Python ints")
+detail("utilities.tests.test_iterables", (314, 318), NCE,
+       "a Python list that the test checks rotate_left and rotate_right did not mutate")
+detail("utilities.tests.test_lambdify", (1213,), NCE, "a Python list of mpmath values compared with mpmath.loggamma values")
+detail("utilities.tests.test_misc", (72,), NCE, "two Python string literals")
+detail("core.tests.test_basic", (169,), NCE, "the Python repr of the singleton registry S")
+detail("core.tests.test_equal", (74, 76), NCE, "the class Symbol compared with a Python literal: comparison of a Python type object")
+detail("core.tests.test_numbers", (974,), NCE, "nan is nan: identity of one imported singleton with itself")
+detail("core.tests.test_power", (318,), NCE, "Python identity of an imported Symbol and the Python bool True")
+detail("logic.tests.test_boolalg", (732, 733), NCE,
+       "identity of the exported name and the S attribute of one singleton: a Python binding check")
+detail("logic.tests.test_boolalg", (734, 735), NCE, "Python identity of a SymPy boolean singleton and a Python bool")
+detail("logic.tests.test_boolalg", (736, 737), NCE,
+       "the Python truth value (__bool__) of BooleanTrue and BooleanFalse; a JavaScript object has no truth protocol")
+detail("logic.tests.test_lra_theory", (304,), NCE,
+       "HANDLE_NEGATION, a module flag of sympy.logic.algorithms.lra_theory, which is not ported")
+detail("parsing.tests.test_sympy_parser", (335,), NCE,
+       "the length of _transformation, the private transformation table of sympy_parser")
+detail("integrals.tests.test_risch", (518,), NCE, "_important_attrs, a private attribute of DifferentialExtension")
+detail("ntheory.tests.test_qs", (66,), NCE,
+       "a Python dict that _trial_division_stage, private to the quadratic sieve, fills through its argument")
+detail("printing.tests.test_latex", (2638,), NCE,
+       "latex of a sum of TransferFunctionMatrix objects of sympy.physics.control; physics is outside the base package")
+detail("solvers.diophantine.tests.test_diophantine", (643, 647), NCE,
+       "a Python list of list() of the tuples of a partition generator")
+detail("solvers.ode.tests.test_systems", (1784, 1809, 1834, 1874, 1900), NCE,
+       "Python sets of the items of _dict2graph, a private helper of sympy.solvers.ode.systems")
+detail("solvers.tests.test_solveset", (3063,), NCE, "identities with S.Zero of the items of linear_coeffs over a Python iteration")
+detail("tensor.array.expressions.tests.test_array_expressions", (593, 594, 595), NCE,
+       "Python lists of the items of _EditArrayContraction, which symjs does not port")
+detail("combinatorics.tests.test_permutations", (318,), NCE,
+       "two Python sets of tuples of the items of two Python lists filled by loops")
+detail("core.tests.test_function", (577, 580), NCE, "a Python set of the .name of each Symbol atom of a series")
+detail("logic.tests.test_boolalg", (65,), NCE, "a Python set of And(*p) over the Python permutations of four relations")
+detail("logic.tests.test_lra_theory", (102,), NCE,
+       "the boundary encoding of LRASolver (sympy.logic.algorithms.lra_theory), which is not ported")
+detail("ntheory.tests.test_residue", (174, 176), NCE,
+       "a Python set of the ints of a range for which is_nthpow_residue holds, compared with a name the test builds")
+detail("solvers.ode.tests.test_systems", (1782, 1807, 1832, 1872, 1898), NCE,
+       "Python sets of tuples of the items of _component_division, a private helper of sympy.solvers.ode.systems")
+detail("matrices.tests.test_matrices", (1723,), NCE, "_prec, the private precision of each Float of a jordan_form result")
+detail("matrices.tests.test_matrixbase", (2457,), NCE, "_prec, the private precision of each Float of a jordan_form result")
+detail("parsing.tests.test_sympy_parser", (206,), NCE,
+       "a loop's input string compared with str of parse_expr(..., evaluate=False) and str of its doit()")
+detail("series.tests.test_fourier", (56,), NCE,
+       "items of Python enumerate() over a FourierSeries compared with its subscripts, in a helper's loop")
+detail("solvers.tests.test_solveset", (80, 2201), NCE, "the Python len() of the items of two results paired by zip()")
+detail("solvers.tests.test_solveset", (2473,), NCE, "the Python len() of each item of the args of a solveset result")
+detail("tensor.array.tests.test_arrayop", (331,), NCE, "items of Python enumerate() over a Flatten iterator")
+detail("tensor.array.tests.test_immutable_ndim_array", (138,), NCE,
+       "the items of a Python for loop over an NDimArray compared with a Python counter")
+detail("tensor.array.tests.test_mutable_ndim_array", (117,), NCE,
+       "the items of a Python for loop over an NDimArray compared with a Python counter")
+detail("core.tests.test_var", (23, 24, 34, 43, 44), NCE, "the value of Python eval() of var(...) in a namespace dict")
+detail("integrals.tests.test_risch", (726,), NCE,
+       "DE1 = DE2 = DifferentialExtension(...): one object under the two names of a chained assignment")
+detail("solvers.tests.test_simplex", (72,), NCE,
+       "a name of the chained assignment 'ans = optimum, argmax = lp(...)', which the extractor does not bind")
+detail("categories.tests.test_drawing", (632, 636), NCE,
+       "str of an ArrowStringDescription after Python attribute assignments to it")
+detail("polys.matrices.tests.test_sdm", (48,), NCE, "A[0][0] = ZZ(2): Python item assignment into a row dict of an SDM")
+detail("polys.tests.test_densebasic", (199, 208), NCE, "the dup_copy/dmp_copy result changed by Python item assignment, compared with the original list")
+detail("core.tests.test_function", (1432,), NCE, "identity with S.One of the argument of a test-defined Function subclass's eval")
+detail("matrices.tests.test_matrices", (2602,), NCE, "the parameters of a test-local helper, compared with ==")
+detail("matrices.tests.test_matrixbase", (3311,), NCE, "the parameters of a test-local helper, compared with ==")
+detail("plotting.tests.test_series", (608, 870), NCE, "the Python len() of the parameters of a test-local helper")
+detail("polys.domains.tests.test_domains", (679,), NCE, "the parameters of a test-local conversion helper, compared with ==")
+detail("functions.combinatorial.tests.test_comb_numbers", (974,), NCE, "a Python list of _nT values, a private helper")
+detail("polys.matrices.tests.test_domainmatrix", (66,), NCE,
+       "Python list copies of the rows of a list of lists, compared after DomainMatrix construction")
+detail("polys.tests.test_polyroots", (102,), NCE,
+       "Python set() of a list of substitutions into the roots_cubic result, compared with set() of another result")
+detail("polys.tests.test_rootoftools", (679,), NCE, "str of each item of a Python list of eval_approx results")
+detail("solvers.tests.test_solvers", (2280,), NCE, "Python sets of tuples of evalf(2) of the items of three solve results")
+detail("matrices.tests.test_matrices", (2891,), NCE, "Python 'and' of == and the Python id() of two matrices")
+detail("matrices.tests.test_matrixbase", (3568,), NCE, "Python 'and' of == and the Python id() of two matrices")
+detail("polys.matrices.tests.test_domainscalar", (122,), NCE, "unary plus (__pos__) of a DomainScalar: a Python operator")
+detail("polys.tests.test_puiseux", (136,), NCE, "unary plus (__pos__) of a PuiseuxPoly: a Python operator")
+detail("polys.tests.test_pythonrational", (58, 59), NCE, "unary plus (__pos__) of a PythonMPQ: a Python operator")
+detail("combinatorics.tests.test_permutations", (44,), NCE, "the length of a Python set display: Python hashing of SymPy objects")
+detail("logic.tests.test_boolalg", (746,), NCE, "the length of a Python set display: Python hashing of SymPy objects")
+detail("polys.agca.tests.test_extensions", (72,), NCE, "the length of a Python set display: Python hashing of SymPy objects")
+detail("core.tests.test_numbers", (1822,), NCE, "two Python set displays: Python hashing of an Integer and an int")
+detail("utilities.tests.test_iterables", (543,), NCE, "the length of a Python set comprehension: Python hashing of Permutations")
+detail("combinatorics.tests.test_tensor_can", (13,), NCE, "the truth value of a non-empty Python list literal, which verifies nothing")
+detail("solvers.ode.tests.test_riccati", (279,), NCE, "a Python list of loop variables compared with a name unpacked from match_riccati")
+detail("utilities.tests.test_wester", (2187,), NCE, "a Python list of two limit calls compared with a Python list")
+detail("polys.tests.test_polytools", (886, 887), NCE, "the Python bool() of a Poly compared by identity with True or False")
+detail("polys.tests.test_polytools", (2723,), NCE, "Python isinstance of a factor_list item compared by identity with True")
+detail("printing.tests.test_repr", (50, 72, 184), NCE, "Python eval() of a srepr string in a namespace dict")
+detail("geometry.tests.test_plane", (242,), NCE, "str of a Python list of n(2) of the intersection points")
+detail("polys.tests.test_specialpolys", (41,), NCE, "str of Python lists of n(3) of roots, one of them sorted by Python")
+detail("solvers.ode.tests.test_ode", (820,), NCE, "the length of a Python list of free symbols whose names start with 'C'")
+detail("utilities.tests.test_iterables", (518,), NCE, "the length of a Python list of slices of the items of binary_partitions")
+detail("solvers.tests.test_solveset", (316,), NCE, "a Python tuple of subs and simplify over three loop values")
+detail("utilities.tests.test_iterables", (379,), NCE, "Python str.join of the parts of each multiset partition of a string")
+detail("functions.combinatorial.tests.test_comb_numbers", (473,), NCE, "str of a Python tuple of re and im of a Float")
+detail("solvers.tests.test_simplex", (185,), NCE, "a Python tuple of an lpmin item and list() of the values of its dict")
+# one-pass iterators and Python iteration builtins
+detail("stats.tests.test_stochastic_process", (192, 193, 194, 205, 206, 207, 222, 223, 224, 300, 301, 302), SII,
+       "list(zip(*tuples)): Python transposition of the communication_classes result")
+detail("functions.combinatorial.tests.test_comb_numbers", (1033, 1067), SII,
+       "a Python count, sum(1 for ...), of the items of a generator that satisfy a condition")
+detail("functions.combinatorial.tests.test_comb_numbers", (1140,), SII, "a Python sum of the items of _AOP_product, a private helper")
+detail("functions.combinatorial.tests.test_comb_numbers", (1210,), SII,
+       "a Python count of multiset_permutations compared with len() of a Python list of multiset_derangements")
+detail("polys.agca.tests.test_modules", (408,), SII,
+       "a Python sum over zip() of the coefficients and generators from the private _groebner_vec")
+detail("solvers.diophantine.tests.test_diophantine", (683, 692, 929), SII,
+       "a Python sum of the squares of the items of a sum_of_four_squares or sum_of_squares result")
+detail("utilities.tests.test_iterables", (831,), SII, "Python counts, sum(1 for ...), of the items of ordered_partitions")
+detail("combinatorics.tests.test_polyhedron", (101,), SII, "sorted(map(sorted, faces)): Python sorting of the faces")
+detail("ntheory.tests.test_factor_", (480,), SII, "Python sorted() of the items of antidivisors")
+detail("polys.matrices.tests.test_xxm", (611, 618), SII, "Python sorted() of the items of iter_values or iter_items")
+detail("utilities.tests.test_iterables", (83, 85), SII, "Python sorted() of the items of iproduct")
+detail("core.tests.test_singleton", (76,), SII, "any() of identities with the values of a Python namespace dict")
+detail("polys.tests.test_polyroots", (596,), SII, "any() over a Python list of numeric substitutions of roots")
+detail("simplify.tests.test_cse", (531, 535), SII, "any() of a condition over the substitutions of a cse result")
+detail("solvers.tests.test_solvers", (2165,), SII, "any() of ask(Q.real(i)) over the solutions of solve")
+detail("utilities.tests.test_wester", (990,), SII, "any() of dummy_eq with one of two alternative unions")
+detail("ntheory.tests.test_continued_fraction", (51, 52, 62, 64, 68), SII,
+       "take, a test-local helper that applies itertools.islice to an infinite continued fraction iterator")
+detail("ntheory.tests.test_qs", (104,), SII, "math.prod of Python powers of the factors of a Python dict")
+detail("polys.numberfields.tests.test_primes", (141, 160, 172, 220), SII,
+       "math.prod (imported from math) of the powers of the prime ideals of prime_decomp")
+detail("printing.pretty.tests.test_pretty", (5303,), SII, "the text that pprint writes to a replaced Python sys.stdout")
+detail("utilities.tests.test_iterables", (89, 90, 91, 98), SII,
+       "Python 'in' on the infinite iterator of iproduct, which consumes it until a match")
+detail("simplify.tests.test_cse", (45, 48, 51), SII, "itertools.islice of the infinite numbered_symbols iterator")
+detail("utilities.tests.test_wester", (407, 423), SII, "itertools.islice of an infinite continued fraction iterator")
+detail("matrices.tests.test_matrices", (3273,), SII, "not all() of is_zero over the items of a matrix product")
+detail("matrices.tests.test_reductions", (137,), SII, "not all() of is_zero over the items of a matrix product")
+detail("solvers.tests.test_solvers", (1782, 1784), SII, "all() of the Python truth values of the values of a solve result")
+detail("ntheory.tests.test_factor_", (388, 410, 430, 483), SII, "Python type() of a generator result compared with list")
+detail("polys.tests.test_partfrac", (202, 208, 216), SII,
+       "apart_list with dummies=numbered_symbols('w'), an infinite iterator of symbols")
+detail("sets.tests.test_fancysets", (258,), SII, "next() of Python iter() over a Range with an infinite start")
+detail("sets.tests.test_sets", (1632,), SII, "next() of an iterator of a DisjointUnion after the loop consumed it")
+detail("solvers.diophantine.tests.test_diophantine", (707,), SII, "next() of a power_representation generator in a Python while loop")
+detail("logic.tests.test_inference", (303,), SII, "next() of a satisfiable generator after the test consumed it")
+detail("core.tests.test_logic", (29, 31), SII, "_torf of a Python generator: a private helper of sympy.core.logic")
+detail("matrices.tests.test_eigen", (109,), SII, "max() over the q of the entries of _eigenvects, a private cache")
+detail("matrices.tests.test_matrixbase", (1813,), SII, "max() of abs() over the Float atoms of a matrix exponential")
+detail("solvers.tests.test_solveset", (1678,), SII, "linsolve with a generator of symbols")
+detail("solvers.tests.test_solveset", (1724,), SII, "linsolve with the infinite numbered_symbols iterator as the symbols")
+detail("utilities.tests.test_iterables", (87, 88), SII, "iterable() of the iterator that iproduct returns")
+detail("polys.tests.test_factortools", (299,), SII, "dmp_zz_wang_lead_coeffs with a Python iterator argument")
+detail("sets.tests.test_sets", (1532, 1533), SII, "Union and Intersection of a Python generator of sets")
+detail("simplify.tests.test_cse", (173,), SII, "cse of Python reversed() of a list")
+detail("utilities.tests.test_iterables", (522,), SII, "len() of Python set() of the items of generate_bell")
+detail("utilities.tests.test_iterables", (548,), SII, "Python str.join of the items of generate_derangements")
+
 
 # Statements of expected-failure tests that the extractor does not run.
 UNRUN = {("sympy.series.tests.test_limitseq", 165): "limit_seq does not return within the deadline"}

@@ -343,6 +343,59 @@ def slice_call(node):
     return ast.Call(ast.Name("slice", ast.Load()), parts, [])
 
 
+def inline_comprehensions(function):
+    """Move `name = [f(t) for t in xs]` into the assertion `name == R` that follows it, as `[f(t) for t in xs] == R`.
+
+    The assertion then checks each item of the comprehension. Only statements that call nothing and do not touch
+    the comprehension's names may stand between the two, and the name is not read again before it is reassigned."""
+    loads = [n for n in ast.walk(function) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load)]
+    stores = [n for n in ast.walk(function) if isinstance(n, ast.Name) and isinstance(n.ctx, (ast.Store, ast.Del))]
+    for block in [b for n in ast.walk(function) for b in (getattr(n, f, None) for f in ("body", "orelse", "finalbody"))
+                  if isinstance(b, list) and b and all(isinstance(s, ast.stmt) for s in b)]:
+        for index, statement in enumerate(block):
+            if not (isinstance(statement, ast.Assign) and len(statement.targets) == 1 and isinstance(statement.targets[0], ast.Name)
+                    and isinstance(statement.value, ast.ListComp) and len(statement.value.generators) == 1
+                    and not statement.value.generators[0].ifs):
+                continue
+            name, comp = statement.targets[0].id, statement.value
+            free = {n.id for n in ast.walk(comp) if isinstance(n, ast.Name)}
+            following = index + 1
+            while (following < len(block) and isinstance(block[following], ast.Assign)
+                   and not any(isinstance(n, (ast.Call, ast.NamedExpr)) for n in ast.walk(block[following]))
+                   and not ({n.id for n in ast.walk(block[following]) if isinstance(n, ast.Name)} & (free | {name}))):
+                following += 1
+            if following >= len(block):
+                continue
+            check = block[following]
+            if not (isinstance(check, ast.Assert) and isinstance(check.test, ast.Compare) and len(check.test.ops) == 1
+                    and isinstance(check.test.ops[0], ast.Eq) and isinstance(check.test.left, ast.Name)
+                    and check.test.left.id == name and name not in {n.id for n in ast.walk(check.test.comparators[0])
+                                                                       if isinstance(n, ast.Name)}):
+                continue
+            if any(isinstance(n, ast.Call) and not (isinstance(n.func, ast.Name) and isinstance(getattr(sympy, n.func.id, None), type))
+                   for n in ast.walk(check.test.comparators[0])):
+                # row == binomial_coefficients_list(n): the call on the right is the measured value
+                continue
+            end = check.end_lineno
+            # a later read of the name needs the assignment, unless the name is reassigned before it
+            if any(n.id == name and n.lineno > end and not any(s.id == name and end < s.lineno <= n.lineno for s in stores)
+                   for n in loads):
+                continue
+            check.test.left = ast.copy_location(comp, check.test.left)
+            block[index] = ast.copy_location(ast.Pass(), statement)
+
+
+# Python iteration helpers: a loop over their result does not iterate one measured call.
+ITERATION_BUILTINS = {"range", "enumerate", "zip", "sorted", "reversed", "list", "tuple", "set", "dict", "map", "filter",
+                      "iter", "product", "permutations", "combinations", "combinations_with_replacement", "islice",
+                      "chain", "items", "keys", "values", "len", "frozenset", "cartes", "variations", "subsets"}
+
+
+# Module-level calls that only create the test's symbols and functions.
+SYMBOL_FACTORIES = {"symbols", "Symbol", "Dummy", "Wild", "Function", "var", "IndexedBase", "Idx", "MatrixSymbol",
+                    "Integer", "Rational", "S", "sympify", "Float"}
+
+
 OUT_OF_SCOPE = {
     "minidom object properties", "CPython metadata, numeric ABCs and caches", "Parser transformation registry",
     "Host scalar/container classes", "Lazy imports and tracing", "Worker-thread isolation", "Default object truth",
@@ -367,10 +420,90 @@ class Instrument(ast.NodeTransformer):
         self.source_lines = source.encode().splitlines(keepends=True)
         self.sites = []
         self.owner = "<module>"
+        self.function = None
         self.marked = False
         # Names that assertions of the current function read: only their assignments are bound.
         self.asserted = set()
         self.numeric_names = set()
+
+    def visit_Module(self, node):
+        # Module-level assignments are bound for the names that any test asserts on.
+        self.tree = copy.deepcopy(node)
+        self.originals = {(n.lineno, n.name): n for n in ast.walk(self.tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))}
+        self.asserted = {name for child in ast.walk(node) if isinstance(child, ast.Assert)
+                         for name in asserted_names(child.test)}
+        self.generic_visit(node)
+        return node
+
+    def bindings_of(self, name, function=False):
+        """(kind, node) of each statement of the current test, or else of the module, that binds `name`."""
+        found = []
+        function = self.function if function is False else function
+        for scope in (function, getattr(self, "tree", None)):
+            if scope is None:
+                continue
+            nodes = ast.walk(scope) if scope is function else iter(scope.body)
+            for n in nodes:
+                if isinstance(n, ast.Assign) and any(isinstance(e, ast.Name) and e.id == name
+                                                     for t in n.targets for e in ast.walk(t)):
+                    found.append(("assign", n.value))
+                elif isinstance(n, ast.AugAssign) and isinstance(n.target, ast.Name) and n.target.id == name:
+                    found.append(("accumulated", n.value))
+                elif (isinstance(n, ast.Expr) and isinstance(n.value, ast.Call) and isinstance(n.value.func, ast.Attribute)
+                      and isinstance(n.value.func.value, ast.Name) and n.value.func.value.id == name
+                      and n.value.func.attr in ("append", "extend", "add", "update", "insert", "sort", "remove", "pop")):
+                    found.append(("accumulated", n.value))
+                elif isinstance(n, (ast.For, ast.comprehension)) and any(isinstance(e, ast.Name) and e.id == name
+                                                                       for e in ast.walk(n.target)):
+                    found.append(("loop", n.iter))
+                elif isinstance(n, ast.arg) and n.arg == name:
+                    found.append(("parameter", None))
+                elif isinstance(n, ast.withitem) and n.optional_vars is not None and any(
+                        isinstance(e, ast.Name) and e.id == name for e in ast.walk(n.optional_vars)):
+                    found.append(("context", None))
+                elif isinstance(n, (ast.Import, ast.ImportFrom)) and any((a.asname or a.name) == name for a in n.names):
+                    found.append(("import", None))
+            if found:
+                return found
+        return found
+
+    def provenance(self, name, function=False):
+        """How the test produces the value of a name that no observed call bound, for the omission detail."""
+        kinds = []
+        for kind, value in self.bindings_of(name, function):
+            if kind == "assign":
+                kind = ("call" if isinstance(value, ast.Call) else
+                        "comprehension" if isinstance(value, (ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)) else
+                        "literal" if isinstance(value, (ast.Constant, ast.List, ast.Tuple, ast.Dict, ast.Set)) else
+                        "expression")
+            kinds.append(kind)
+        return "+".join(dict.fromkeys(kinds)) or "global"
+
+    def constructed(self, node, depth=0):
+        """Whether an expression builds its value from literals, imported names and class constructors only."""
+        if depth > 8:
+            return False
+        if isinstance(node, ast.Constant):
+            return True
+        if isinstance(node, ast.Name):
+            bindings = self.bindings_of(node.id)
+            return all(kind == "import" or kind in ("assign", "loop") and value is not None and self.constructed(value, depth + 1)
+                       for kind, value in bindings)
+        if isinstance(node, (ast.Tuple, ast.List, ast.Set)):
+            return all(self.constructed(e, depth + 1) for e in node.elts)
+        if isinstance(node, ast.Attribute):
+            return isinstance(node.value, ast.Name) and node.value.id == "S"
+        if isinstance(node, ast.UnaryOp):
+            return self.constructed(node.operand, depth + 1)
+        if isinstance(node, ast.BinOp):
+            return self.constructed(node.left, depth + 1) and self.constructed(node.right, depth + 1)
+        if isinstance(node, ast.Call):
+            # a class of SymPy's namespace: Pow(1, 2, evaluate=False), Symbol("x")
+            head = node.func.id if isinstance(node.func, ast.Name) else None
+            return (head is not None and isinstance(getattr(sympy, head, None), type)
+                    and all(self.constructed(a, depth + 1) for a in node.args)
+                    and all(self.constructed(k.value, depth + 1) for k in node.keywords))
+        return False
 
     def site(self, node):
         index = len(self.sites)
@@ -378,7 +511,7 @@ class Instrument(ast.NodeTransformer):
         lines[-1] = lines[-1][:node.end_col_offset]
         lines[0] = lines[0][node.col_offset:]
         self.sites.append({"line": node.lineno, "src": b"".join(lines).decode(),
-                           "owner": self.owner})
+                           "owner": self.owner, "provenance": functools.partial(self.provenance, function=self.function)})
         return ast.Constant(index)
 
     def visit_FunctionDef(self, node):
@@ -394,6 +527,7 @@ class Instrument(ast.NodeTransformer):
             node.decorator_list = [d for d in node.decorator_list
                                    if not (isinstance(d, ast.Name) and d.id in ("XFAIL", "slow"))]
         self.owner = node.name
+        before_function, self.function = self.function, getattr(self, "originals", {}).get((node.lineno, node.name))
         groups = {runtime_groups().get((self.module, n.lineno)) for n in ast.walk(node) if isinstance(n, ast.Assert)}
         self.numeric_names = set()
         if groups.intersection(TEST_UTILITY_GROUPS - OUT_OF_SCOPE):
@@ -408,8 +542,12 @@ class Instrument(ast.NodeTransformer):
             self.numeric_names = names & assignments
             if self.module == "sympy.simplify.tests.test_hyperexpand" and node.name == "test_reduction_operators":
                 self.numeric_names.add("ops")
+        inline_comprehensions(node)
         self.asserted = {name for child in ast.walk(node) if isinstance(child, ast.Assert)
                          for name in asserted_names(child.test)}
+        # for v in vecs: the items of an asserted loop variable come from the iterated name's call
+        self.asserted |= {n.iter.id for n in ast.walk(node) if isinstance(n, ast.For) and isinstance(n.iter, ast.Name)
+                          and any(isinstance(t, ast.Name) and t.id in self.asserted for t in ast.walk(n.target))}
         if self.marked and node.name == "test_to_euler":
             self.asserted.add("euler_from_q")
         # Follow local aliases back to the assignment that produced their value.
@@ -427,6 +565,7 @@ class Instrument(ast.NodeTransformer):
                 call.in_place_names = tuple(a.id if isinstance(a, ast.Name) else None for a in call.args)
         self.generic_visit(node)
         self.owner, self.asserted, self.marked, self.numeric_names = before, asserted, marked, before_names
+        self.function = before_function
         return node
 
     def chained(self, site):
@@ -585,6 +724,9 @@ class Instrument(ast.NodeTransformer):
         rules_binding = isinstance(value, ast.Call) and isinstance(value.func, ast.Name) and value.func.id == "FactRules"
         if names is None or not (rules_binding or any(n.id in self.asserted for n in ast.walk(node.targets[0]) if isinstance(n, ast.Name))):
             return node
+        if self.function is None and not (isinstance(value, ast.Call) and mark_name(value.func) not in SYMBOL_FACTORIES):
+            # symbols('x y') and literals of the module: names that no test measures as a result
+            return node
         label = ast.Constant(names)
         if (self.marked and isinstance(value, ast.Call) and isinstance(value.func, ast.Attribute)
                 and value.func.attr in RESULT_METHODS and isinstance(value.func.value, (ast.Call, ast.Subscript))):
@@ -618,6 +760,24 @@ class Instrument(ast.NodeTransformer):
             node.value = call_hook("unbind", label, value)
         return node
 
+    def visit_For(self, node):
+        """for p in partition(n, k): each item of a measured call's list or iterator is that call's item k."""
+        names = assignment_targets(ast.Assign([node.target], node.iter))
+        iterated = node.iter
+        node = self.generic_visit(node)
+        if (names is None or node.orelse or not any(n.id in self.asserted for n in ast.walk(node.target) if isinstance(n, ast.Name))
+                or not (isinstance(iterated, ast.Call) and not needs_caller_frame(iterated) and not raises_call(iterated)
+                        and mark_name(iterated.func) not in ITERATION_BUILTINS
+                        or isinstance(iterated, ast.Name) and iterated.id not in self.numeric_names)):
+            return node
+        label = f"@iterated{node.lineno}" if isinstance(iterated, ast.Call) else iterated.id
+        if isinstance(iterated, ast.Call):
+            source = self.assigned_call(ast.Constant(label), node.iter)
+        else:
+            source = node.iter
+        node.iter = call_hook("iterated", ast.Constant(names), ast.Constant(label), source)
+        return node
+
     def visit_Expr(self, node):
         call = node.value
         if (self.marked and self.owner == "test_coset_enumeration" and isinstance(call, ast.Call)
@@ -630,6 +790,13 @@ class Instrument(ast.NodeTransformer):
             if hasattr(call, "in_place_names"):
                 node.value = ast.copy_location(ast.Call(call_hook("mutating_call", in_place_function(call, call.func)),
                                                         call.args, call.keywords), call)
+                return node
+            if (isinstance(call.func, ast.Attribute) and call.func.attr == "postprocess" and isinstance(call.func.value, ast.Name)
+                    and len(call.args) == 1 and not call.keywords and isinstance(call.args[0], ast.Name)
+                    and call.args[0].id in self.asserted):
+                # Expand.postprocess(opt): an option's postprocessing completes the options dict in place
+                node.value = ast.copy_location(ast.Call(call_hook("argument_mutation", ast.Constant(call.args[0].id), call.func.value,
+                                                                  ast.Constant(call.func.attr)), call.args, []), call)
                 return node
             if (isinstance(call.func, ast.Name) and call.func.id == "next" and len(call.args) == 1 and not call.keywords
                     and isinstance(call.args[0], ast.Name)):
@@ -1103,10 +1270,26 @@ class Instrument(ast.NodeTransformer):
                      or (op == "truthy" and predicate.func.id == "is_euler_pseudoprime" and len(predicate.args) == 2))):
             node.test = call_hook("prime_check", site, ast.Constant(op), expected, predicate.func, *predicate.args)
             return node
-        if (op in ("==", "!=") and isinstance(lhs, ast.Name) and isinstance(rhs, ast.Call) and not needs_caller_frame(rhs)
+        if (op in ("==", "!=") and isinstance(lhs, ast.Name) and not isinstance(rhs, (ast.Call, ast.BinOp, ast.UnaryOp))
+                and not any(isinstance(n, (ast.NamedExpr, ast.Await, ast.Yield, ast.YieldFrom, ast.Lambda)) for n in ast.walk(rhs))):
+            # An inequality states the comparison of any two values. An equality states SymPy's == only of values
+            # that literals and constructors build, not of a result computed by a call the case would not measure.
+            comparable = op == "!=" or self.constructed(lhs) and self.constructed(rhs)
+            other = ast.Constant(rhs.id if isinstance(rhs, ast.Name) else None)
+            node.test = ast.copy_location(call_hook("check_names", site, ast.Constant(op), self.observed(lhs, site), other, rhs,
+                                                    ast.Constant(comparable)), node.test)
+            return node
+        if (op in ("==", "!=") and isinstance(lhs, ast.Name) and isinstance(rhs, (ast.Call, ast.BinOp, ast.UnaryOp))
+                and not (isinstance(rhs, ast.Call) and needs_caller_frame(rhs))
                 and not any(isinstance(n, (ast.NamedExpr, ast.Await, ast.Yield, ast.YieldFrom)) for n in ast.walk(rhs))):
             plain = copy.deepcopy(rhs)
-            right = self.measured(rhs, site)
+            collected = projection(rhs)
+            if (collected and collected[0] in ("list", "tuple") and isinstance(collected[1], ast.Call)
+                    and not needs_caller_frame(collected[1]) and (inner := self.measured(collected[1], site)) is not None):
+                # lines == list(textplot_str(x, -1, 1)): the items of the measured call's result
+                right = call_hook("project_result", site, ast.Constant(collected[0]), rhs.func, inner)
+            else:
+                right = self.measured(rhs, site)
             if right is not None:
                 # A name that no measured call produced (a loop variable, a literal) is the expected
                 # value of the call on the right: y == f(w) checks f(w) == y.
@@ -1133,6 +1316,12 @@ class Instrument(ast.NodeTransformer):
                     and isinstance(rhs, ast.Call)
                     and (right := self.measured(rhs, site)) is not None):
                 node.test = ast.copy_location(call_hook("check_reversed", site, lhs, right, ast.Constant(op)), node.test)
+                return node
+            if (op in ("==", "!=") and isinstance(lhs, (ast.Tuple, ast.List, ast.Constant)) and isinstance(rhs, ast.Name)
+                    and not any(isinstance(n, (ast.NamedExpr, ast.Await, ast.Yield, ast.YieldFrom)) for n in ast.walk(lhs))):
+                # (H.generators, H.relators) == p1: the call that produced the name on the right
+                node.test = ast.copy_location(call_hook("check_reversed_name", site, ast.Constant(op), lhs, ast.Constant(rhs.id), rhs,
+                                                        ast.Constant(type(lhs).__name__)), node.test)
                 return node
             form = type(lhs).__name__ if not projected else f"{projected[0]}:{type(projected[1]).__name__}"
             if isinstance(lhs, ast.Attribute) and lhs.attr.startswith("_"):
@@ -2546,6 +2735,9 @@ class Capture:
             detail = group + (": " + (detail or reason) if detail != group else "")
             reason = "test-utility" if group in TEST_UTILITY_GROUPS else "python-runtime-api"
             prefix = group + ": "
+        if detail == "unbound-name" and (name := self.sites[site].get("unbound")):
+            # with how the test produced the value: a literal, a loop variable, an import, ...
+            detail = f"unbound-name:{self.sites[site]['provenance'](name)}"
         if (precise := DETAILS.get((self.module, self.sites[site]["line"]))) and precise[0] == reason:
             detail = prefix + precise[1]
         if len(self.events) > self.transaction_start and self.events[-1][0] == site:
@@ -3075,6 +3267,34 @@ class Capture:
             plain = "reason" in record or any(key in record for key in ("pick", "post", "resultOperations"))
             self.bind(name, record if plain else {**record, "mutatedArgument": index}, value)
 
+    def iterated(self, names, label, value):
+        """The items of a loop over a measured call's list, tuple or iterator, each bound to the call and its position."""
+        binding = self.bindings.get(label)
+        record = self.binding_record(label, value) if binding is not None else {"reason": "non-call-expression"}
+        if ("reason" in record or any(key in record for key in ("pick", "post", "resultOperations", "iteratorItem", "mutatedArgument"))
+                or not (type(value) in (list, tuple) or inspect.isgenerator(value)
+                        and inspect.getgeneratorstate(value) == inspect.GEN_CREATED)):
+            yield from value
+            return
+        for position, item in enumerate(value):
+            if not isinstance(names, str):
+                self.unbind(names, item)
+            self.bind(names, {**record, "iteratorItem": position, "_loopItem": True}, item)
+            yield item
+
+    def argument_mutation(self, name, receiver, method):
+        """A method of a polynomial option that completes the options dict it is given: the dict is its result."""
+        function = getattr(receiver, method)
+        if not (isinstance(receiver, type) and issubclass(receiver, sympy.polys.polyoptions.Option)):
+            return function
+
+        def call(options):
+            record, _, _ = self.prepare(None, "." + method, receiver, function, (options,), {})
+            result = function(options)
+            self.bind(name, record if "reason" in record else {**record, "mutatedArgument": 0}, options)
+            return result
+        return call
+
     def mutating_call(self, function):
         """A call statement of an in-place function: its result is unused, its arguments are rebound."""
         name = getattr(function, "__name__", "")
@@ -3310,7 +3530,8 @@ class Capture:
                 return
             # compared through its _sympy_ matrix (expectedOperand below); the address is not part of the text
             text = re.sub(r" at 0x[0-9a-fA-F]+>", ">", text)
-        case = {**self.metadata(site), **{k: v for k, v in record.items() if k != "_dummyIds"}, "expected": text, "op": op, **extra}
+        case = {**self.metadata(site), **{k: v for k, v in record.items() if k not in ("_dummyIds", "_loopItem")},
+                "expected": text, "op": op, **extra}
         if record.get("self", {}).get("t") == "SingletonRegistry" and op in ("==", "!="):
             if type(expected) is bool:
                 case["expectedOperand"] = {"t": "Js", "v": expected}
@@ -3414,6 +3635,35 @@ class Capture:
             return self.check(site, op, value, plain())
         del self.pending[site]
         return self.check_reversed(site, value, measured(), op)
+
+    def check_names(self, site, op, value, other_name, other, comparable):
+        """a == b on a name: the call that produced a, else the call that produced b, else the comparison itself."""
+        record = self.pending[site]
+        if (other_name is not None and record.get("_loopItem") and other_name in self.bindings
+                and "reason" not in (computed := self.binding_record(other_name, other))):
+            # for h in G.generate(): ... assert h == h1: the loop item is the input, h1 the value computed from it
+            self.pending[site] = computed
+            return self.check_reversed(site, value, other, op)
+        if (record.get("reason") != "non-call-expression" or record.get("detail") != "unbound-name"
+                or type(value) in ARRAY_TYPES):
+            return self.check(site, op, value, other)
+        if other_name is not None and other_name in self.bindings:
+            # b is the measured value and a the expected one: A == B with B = s.subs(a, -3)
+            self.pending[site] = self.binding_record(other_name, other)
+            return self.check_reversed(site, value, other, op)
+        if comparable and sympy_object(value) and not isinstance(value, type) and type(value).__module__ != "builtins":
+            # oo != -oo, a != b of two built expressions: SymPy's == or != of the two values
+            self.pending[site] = self.snapshot(site, ".__eq__" if op == "==" else ".__ne__", value, [other], {})
+            return self.compare(site, "truthy", self.pending.pop(site), OPERATORS[op](value, other), True)
+        return self.check(site, op, value, other)
+
+    def check_reversed_name(self, site, op, expected, name, actual, form):
+        if name in self.bindings:
+            self.pending[site] = self.binding_record(name, actual)
+            return self.check_reversed(site, expected, actual, op)
+        result = OPERATORS[op](expected, actual)
+        self.omit(site, "non-call-expression" if result else "reference-assertion-failed", form if result else None)
+        return result
 
     def starred_operand(self, site, value):
         if type(value) in (sympy.Complement, sympy.SymmetricDifference):
@@ -3555,6 +3805,8 @@ class Capture:
         if isinstance(value, Iterator) and not (
                 inspect.isgenerator(value) and inspect.getgeneratorstate(value) == inspect.GEN_CREATED):
             record = {"reason": "stateful-iterator-input", "detail": "iterator-position"}
+        if record.get("detail") == "unbound-name" and site is not None:
+            self.sites[site]["unbound"] = name
         self.pending[site] = record
         return value
 
@@ -3846,7 +4098,9 @@ class Capture:
                 or not all(isinstance(item, (sympy.Integer, int)) for item in result)):
             record = {"reason": "not-exported-api", "detail": "builtins.sorted"}
         elif (record.get("reason") == "non-call-expression" and projection == "str"
-                and isinstance(value, sympy.Basic) and type(value).__str__ is sympy.Basic.__str__):
+                and (isinstance(value, sympy.Basic) and type(value).__str__ is sympy.Basic.__str__
+                     # str(lex), str(omega): objects whose own str is the printer's
+                     or isinstance(value, (sympy.Basic, sympy.polys.orderings.MonomialOrder)) and sympy.sstr(value) == str(value))):
             record = self.snapshot(site, "sstr", None, [value], {}, function=sympy.sstr)
         elif "reason" not in record:
             if record.get("post"):
@@ -4288,6 +4542,8 @@ def execute_source(source, module, category, filename, timeout=extract.ALARM_SEC
             test_audit.append({"module": module, "test": "<module>", "status": reason, "error": type(error).__name__})
         finally:
             signal.setitimer(signal.ITIMER_REAL, 0)
+        # the calls of the module's own assignments, which every test reads unchanged
+        module_bindings = dict(capture.bindings)
         for name, reason in skipped.items():
             if tests is not None and name not in tests:
                 continue
@@ -4307,6 +4563,7 @@ def execute_source(source, module, category, filename, timeout=extract.ALARM_SEC
                 capture.marked = capture.xfail or capture.slow
                 capture.runtime_test = any(s["owner"] == name and (module, s["line"]) in runtime_groups() for s in transform.sites)
                 capture.bindings.clear()
+                capture.bindings.update(module_bindings)
                 capture.mathml_nodes.clear()
                 capture.numeric_bindings.clear()
                 capture.ddm_writes.clear()

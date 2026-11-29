@@ -1281,7 +1281,7 @@ def test_print():
                 assert n == 2
         ''')
         self.assertEqual([(c['fn'], c.get('post')) for c in corpus['cases']], [('Tuple', None), ('Tuple', 'len')])
-        self.assertEqual(corpus['extraction']['details'], {'non-call-expression': {'unbound-name': 1}})
+        self.assertEqual(corpus['extraction']['details'], {'non-call-expression': {'unbound-name:call+literal': 1}})
 
     def test_iterators_yielding_mutable_or_nested_iterators(self):
         corpus = self.extract('''
@@ -1359,7 +1359,7 @@ def test_print():
                 assert [1].count(1) == 1
                 assert Symbol('x')
         ''')
-        details = {'non-call-expression': {'unbound-name': 3, 'ListComp': 1},
+        details = {'non-call-expression': {'unbound-name:loop': 3, 'ListComp': 1},
                    'python-runtime-api': {'receiver:list.count': 1, 'default-object-truth': 1}}
         self.assertEqual(corpus['extraction']['details'], details)
         self.assertEqual(corpus['extraction']['categories']['core']['details'], details)
@@ -2074,7 +2074,7 @@ class ReplayStateTests(unittest.TestCase):
         case = next(c for c in corpus["cases"] if c["line"] == 9)
         self.assertEqual(case["fn"], "MutableDenseMatrix")
         self.assertEqual([(s["fn"], s["inPlace"]) for s in case["resultOperations"]], [(".__setitem__", True), (".row_op", True)])
-        self.assertEqual(corpus["extraction"]["details"]["non-call-expression"], {"unbound-name": 1})
+        self.assertEqual(corpus["extraction"]["details"]["non-call-expression"], {"unbound-name:literal+accumulated": 1})
 
     def test_next_items_record_their_iterator_position(self):
         corpus = self.extract("""
@@ -2113,6 +2113,120 @@ class ReplayStateTests(unittest.TestCase):
         self.assertEqual(corpus["cases"], [])
         self.assertEqual(corpus["extraction"]["details"]["unstable-result-representation"],
                          {"default repr of the test-defined object test_foreign.<locals>.Foo": 1})
+
+
+class UnboundValueTests(unittest.TestCase):
+    """Values that no call of the assertion produces: names, loops, comprehensions and mutated arguments."""
+    extract = UnitTestExtractorTests.extract
+
+    def test_comparisons_of_names_measure_a_bound_side_or_the_comparison(self):
+        corpus = self.extract("""
+            def test_names():
+                x, a = symbols('x a')
+                s = x + a
+                A = 0
+                A += 3
+                B = s.subs(a, 3).subs(x, 0)
+                assert A == B
+                p, q = (Pow(1, 2, evaluate=False), S.One)
+                assert p != q
+                assert oo != 1
+                assert zoo == -zoo
+                v = [x, 1]
+                assert v != [1, x]
+                assert true == True
+        """)
+        rows = [(c["line"], c["fn"], c["op"], c["expected"]) for c in corpus["cases"]]
+        self.assertEqual(rows, [(10, ".subs", "==", "3"), (12, ".__ne__", "truthy", "True"), (13, ".__ne__", "truthy", "True"),
+                                (14, ".__neg__", "==", "zoo"), (17, ".__eq__", "truthy", "True")])
+        self.assertEqual(corpus["cases"][1]["self"]["evaluate"], False)
+        self.assertEqual(corpus["extraction"]["details"]["non-call-expression"], {"unbound-name:literal": 1})
+
+    def test_an_equality_of_a_result_computed_elsewhere_is_not_a_comparison_case(self):
+        corpus = self.extract("""
+            def test_loop():
+                x = Symbol('x')
+                for e in [sin(x).diff(x)]:
+                    assert e == cos(x)
+        """)
+        self.assertEqual([(c["fn"], c["expected"]) for c in corpus["cases"]], [("cos", "cos(x)")])
+
+    def test_option_postprocessing_completes_its_dict_argument(self):
+        corpus = self.extract("""
+            from sympy.polys.polyoptions import Gaussian
+            def test_postprocess():
+                opt = {'gaussian': True}
+                Gaussian.postprocess(opt)
+                assert opt == {'gaussian': True, 'domain': QQ_I}
+        """)
+        case, = corpus["cases"]
+        self.assertEqual((case["fn"], case["self"], case["mutatedArgument"]), (".postprocess", {"t": "PolyOption", "name": "gaussian"}, 0))
+        self.assertEqual(case["args"][0]["t"], "Dict" if case["args"][0]["t"] == "Dict" else "JsDict")
+        self.assertEqual(case["expected"], "{'gaussian': True, 'domain': QQ_I}")
+
+    def test_a_comprehension_bound_to_a_name_is_checked_item_by_item(self):
+        corpus = self.extract("""
+            def test_items():
+                x = Symbol('x')
+                vals = [e.expand() for e in [(x + 1)**2, (x - 1)**2]]
+                expected = [1, 2]
+                assert vals == [x**2 + 2*x + 1, x**2 - 2*x + 1]
+                kept = [e.expand() for e in [(x + 1)**2]]
+                assert kept == [x**2 + 2*x + 1]
+                assert kept[0] != x
+        """)
+        rows = [(c["line"], c["fn"], c["expected"]) for c in corpus["cases"]]
+        self.assertEqual(rows[:2], [(8, ".expand", "x**2 + 2*x + 1"), (8, ".expand", "x**2 - 2*x + 1")])
+        self.assertNotIn(10, [c["line"] for c in corpus["cases"]])
+
+    def test_loop_items_of_a_measured_call_are_its_items(self):
+        corpus = self.extract("""
+            def test_loop():
+                for i, (k, v) in enumerate([(1, 2)]):
+                    assert k == 1
+                M = Matrix([[1, 0], [0, 2]])
+                vecs = M.eigenvects()
+                for val, mult, vec_list in vecs:
+                    assert len(vec_list) == 1
+        """)
+        rows = [(c["line"], c["fn"], c.get("iteratorItem"), c.get("pick"), c.get("post")) for c in corpus["cases"]]
+        self.assertEqual(rows, [(10, ".eigenvects", 0, 2, "len"), (10, ".eigenvects", 1, 2, "len")])
+        self.assertFalse(any("_loopItem" in c for c in corpus["cases"]))
+
+    def test_a_value_computed_from_a_loop_item_is_the_measured_side(self):
+        corpus = self.extract("""
+            from sympy.combinatorics import Permutation, PermutationGroup
+            def test_rank():
+                G = PermutationGroup([Permutation([1, 0, 2])])
+                for h in G.generate():
+                    h1 = G.coset_unrank(G.coset_rank(h))
+                    assert h == h1
+        """)
+        self.assertEqual([c["fn"] for c in corpus["cases"]], [".coset_unrank", ".coset_unrank"])
+
+    def test_a_literal_on_the_left_is_the_expected_value_of_a_bound_name(self):
+        corpus = self.extract("""
+            def test_reversed():
+                x = Symbol('x')
+                p1 = factor_list(x**2 - 1)
+                assert (1, [(x - 1, 1), (x + 1, 1)]) == p1
+                q = [x]
+                assert [x] == q
+        """)
+        self.assertEqual([(c["line"], c["fn"]) for c in corpus["cases"]], [(7, "factor_list")])
+        self.assertEqual(corpus["extraction"]["details"]["non-call-expression"], {"List": 1})
+
+    def test_module_assignments_bind_their_calls(self):
+        corpus = self.extract("""
+            from sympy.combinatorics.free_groups import free_group
+            F, a, b = free_group('a, b')
+            x = Symbol('x')
+            def test_module():
+                assert len(F) == 2
+                assert x == Symbol('x')
+        """)
+        rows = [(c["line"], c["fn"], c.get("pick"), c.get("post")) for c in corpus["cases"]]
+        self.assertEqual(rows[0], (8, "free_group", 0, "len"))
 
 
 if __name__ == '__main__':
