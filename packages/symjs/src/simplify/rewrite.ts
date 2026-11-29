@@ -21,6 +21,10 @@ import { Chi, Ci, Ei, Li, Shi, Si, binomial, factorial, gamma, harmonic, li, pol
 import { factorial2Gamma, factorialRewrites, ff } from '../functions/combinatorial/factorials';
 import { Sum } from '../core/concrete';
 import { at, cast, defined, first, pair } from '../core/guard';
+import { isNoMatch } from '../core/truth';
+import { cosTable, fermatCoords, ipartfrac } from '../functions/elementary/trigonometricspecial';
+import { factorint } from '../ntheory/factor';
+import { expand } from './expand';
 import { unpolarify } from '../functions/elementary/complexes';
 
 export type { RewriteRule };
@@ -304,11 +308,80 @@ reg1('cot', 'Pow', (a) => {
 });
 reg1('cot', 'sin', (a) => div(sin(mul(2, a)), mul(2, pow(sin(a), 2))));
 reg1('cot', 'cos', (a) => div(cos(a), raw('cos', add(a, neg(div(pi, 2))))));
-for (const [name, inverse] of [['tan', false], ['cot', true]] as const) {
-  reg1(name, 'sqrt', (a) => {
-    const sine = sin(a);
-    const cosine = cos(a);
-    if ([sine, cosine].some((value) => value instanceof Fn && (value.name === 'sin' || value.name === 'cos'))) return undefined;
+/** The rational multiple of pi in `arg`, reduced modulo 2 (SymPy _pi_coeff for a Rational coefficient). */
+function rationalPiCoeff(arg: Expr): Rational | undefined {
+  let c: Rational | undefined;
+  if (arg === pi) c = Rational.of(1);
+  else if (arg instanceof Mul && arg.args.length === 2) {
+    const [k, p] = pair(arg.args);
+    if (k instanceof Rational && p === pi) c = k;
+  }
+  if (c === undefined) return undefined;
+  const q2 = 2n * c.q;
+  return Rational.of(((c.p % q2) + q2) % q2, c.q);
+}
+
+/** The Chebyshev polynomial T_n evaluated at `x` for a nonnegative integer n. */
+function chebyshevTAt(n: bigint, x: Expr): Expr {
+  let [prev, cur]: [Expr, Expr] = [S.One, x];
+  if (n === 0n) return prev;
+  for (let k = 1n; k < n; k++) [prev, cur] = [cur, add(mul(2, x, cur), neg(prev))];
+  return cur;
+}
+
+/** cos and sin of the sum of the angles `zs` (multiples of pi) by repeated angle addition (SymPy cos._eval_expand_trig). */
+function cosSinOfSum(zs: readonly Expr[]): [Expr, Expr] {
+  const [z, ...rest] = zs;
+  if (z === undefined) return [S.One, S.Zero];
+  const cx = cos(z), sx = sin(z);
+  if (!rest.length) return [cx, sx];
+  const [cy, sy] = cosSinOfSum(rest);
+  return [add(mul(cx, cy), neg(mul(sx, sy))), add(mul(sx, cy), mul(sy, cx))];
+}
+
+/**
+ * cos(arg) in radicals for a rational multiple of pi whose denominator is built from powers of 2 and
+ * distinct Fermat primes (SymPy cos._eval_rewrite_as_sqrt).
+ */
+function cosAsSqrt(arg: Expr): Expr | undefined {
+  const pc = rationalPiCoeff(arg);
+  if (pc === undefined || pc.q === 1n) return undefined;
+  const entry = cosTable().get(Number(pc.q));
+  if (entry !== undefined) {
+    const rv = chebyshevTAt(pc.p, entry());
+    return pc.q < 257n ? expand(rv) : rv;
+  }
+  if (pc.q % 2n === 0n) {
+    const pico2 = Rational.of(2n * pc.p, pc.q);
+    const nval = rewrite(cos(mul(pico2, pi)), 'sqrt');
+    const x = Rational.of(pico2.p + pico2.q, 2n * pico2.q);
+    const sign = (x.p / x.q) % 2n === 0n ? 1 : -1;
+    return mul(sign, sqrt(div(add(1, nval), 2)));
+  }
+  const fc = fermatCoords(pc.q);
+  const denoms = isNoMatch(fc) ? [...factorint(pc.q)].map(([b, e]) => b ** e) : fc.map((v) => BigInt(v));
+  const apart = ipartfrac(...denoms);
+  const zs = apart.map((n, i) => mul(Rational.of(pc.p * n, at(denoms, i)), pi));
+  const pcls = first(cosSinOfSum(zs));
+  if (isNoMatch(fc) || fc.length === 1) return pcls;
+  return rewrite(pcls, 'sqrt');
+}
+
+/** True when a sin or cos application is left anywhere in `e`. */
+const hasSinCos = (e: Expr): boolean => isFunctionOf(e, 'sin') || isFunctionOf(e, 'cos') || e.args.some(hasSinCos);
+
+/** The evaluated value when it has no sin or cos left, else the radical rewrite when there is one. */
+const radicalOr = (value: Expr, radical: () => Expr | undefined): Expr => (hasSinCos(value) ? (radical() ?? value) : value);
+
+for (const target of ['sqrt', 'pow']) {
+  reg1('cos', target, (a) => cosAsSqrt(a));
+  reg1('sin', target, (a) => cosAsSqrt(add(a, neg(div(pi, 2)))));
+}
+for (const [name, inverse, target] of [['tan', false, 'sqrt'], ['cot', true, 'sqrt'], ['tan', false, 'pow'], ['cot', true, 'pow']] as const) {
+  reg1(name, target, (a) => {
+    const sine = radicalOr(sin(a), () => cosAsSqrt(add(a, neg(div(pi, 2)))));
+    const cosine = radicalOr(cos(a), () => cosAsSqrt(a));
+    if (hasSinCos(sine) || hasSinCos(cosine)) return undefined;
     return inverse ? div(cosine, sine) : div(sine, cosine);
   });
 }
@@ -334,7 +407,7 @@ reg1('csc', 'cot', (a) => {
 reg1('csc', 'cos', (a) => div(1, sinForm(a, 'cos')));
 reg1('csc', 'sec', (a) => raw('sec', add(div(pi, 2), neg(a))));
 reg1('csc', 'tan', (a) => div(1, sinForm(a, 'tan')));
-for (const target of ['exp', 'Pow']) {
+for (const target of ['exp', 'Pow', 'sqrt', 'pow']) {
   reciprocalRule('sec', 'cos', target);
   reciprocalRule('csc', 'sin', target);
 }

@@ -149,8 +149,28 @@ function sinPi(c: Rational): Expr | undefined {
   const m = ratMod(c, S.Two);
   if (m.p > m.q) return neg(sin(mul(Rational.of(m.p - m.q, m.q), S.Pi)));
   if (2n * m.p > m.q) return sin(mul(Rational.of(m.q - m.p, m.q), S.Pi));
+  // SymPy: sin(x) = cos(pi/2 - x) when that cosine evaluates
+  const viaCos = cos(mul(ratMod(numAdd(m, Rational.of(3, 2)), S.Two), S.Pi));
+  if (!isFn(viaCos, 'cos')) return viaCos;
   return m.equals(c) ? undefined : sin(mul(m, S.Pi));
 }
+
+/**
+ * The denominators q whose cos(p*pi/q) SymPy writes as the angle sum of p*pi/a and p*pi/b with
+ * 1/q = 1/a - 1/b (SymPy _table2).
+ */
+const TABLE2: ReadonlyMap<bigint, readonly [bigint, bigint]> = new Map([
+  [12n, [3n, 4n]],
+  [20n, [4n, 5n]],
+  [30n, [5n, 6n]],
+  [15n, [6n, 10n]],
+  [24n, [6n, 8n]],
+  [40n, [8n, 10n]],
+  [60n, [20n, 30n]],
+  [120n, [40n, 60n]],
+] as const);
+
+const isFn = (e: Expr, name: string): boolean => e instanceof Fn && e.name === name;
 
 /** cos(c*pi) for rational c (SymPy cos.eval of a rational multiple of pi). */
 function cosPi(c: Rational): Expr | undefined {
@@ -161,7 +181,11 @@ function cosPi(c: Rational): Expr | undefined {
   const m = ratMod(c, S.Two);
   if (m.p > m.q) return neg(cos(mul(Rational.of(m.p - m.q, m.q), S.Pi)));
   if (2n * m.p > m.q) return neg(cos(mul(Rational.of(m.q - m.p, m.q), S.Pi)));
-  return undefined;
+  const ab = TABLE2.get(m.q);
+  if (ab === undefined) return undefined;
+  const [a, b] = ab;
+  const x = mul(Rational.of(m.p, a), S.Pi), y = mul(Rational.of(m.p, b), S.Pi);
+  return add(mul(cos(x), cos(y)), mul(cos(sub(mul(S.Half, S.Pi), x)), cos(sub(mul(S.Half, S.Pi), y))));
 }
 
 /**
@@ -214,6 +238,24 @@ const evalCos: Evaluator = (x) => {
   return undefined;
 };
 
+/**
+ * tan(c*pi) from the cosines of 2*c*pi for an even denominator, or the tangent subtraction formula
+ * of SymPy _table2, when those values evaluate (SymPy tan.eval).
+ */
+function tanPi(c: Rational): Expr | undefined {
+  const pc = ratMod(c, S.Two);
+  if (pc.q % 2n === 0n) {
+    const narg = mul(Rational.of(2n * pc.p, pc.q), S.Pi);
+    const cr = cos(narg), sr = cos(sub(narg, mul(S.Half, S.Pi)));
+    if (!isFn(cr, 'cos') && !isFn(sr, 'cos')) return sub(pow(sr, -1), mul(cr, pow(sr, -1)));
+  }
+  const ab = TABLE2.get(pc.q);
+  if (ab === undefined) return undefined;
+  const p = pc.p % pc.q;
+  const ta = tan(mul(Rational.of(p, ab[0]), S.Pi)), tb = tan(mul(Rational.of(p, ab[1]), S.Pi));
+  return mul(sub(ta, tb), pow(add(1, mul(ta, tb)), -1));
+}
+
 const evalTan: Evaluator = (x) => {
   const inf = trigAtInfinity(x, S.Infinity);
   if (inf) return inf;
@@ -224,6 +266,8 @@ const evalTan: Evaluator = (x) => {
     const co = cosOfPiMultiple(c);
     // tan(pi/2 + k*pi) = 1/0 = zoo
     if (s && co) return mul(s, pow(co, -1));
+    const viaTable = tanPi(c);
+    if (viaTable !== undefined) return viaTable;
     // SymPy: the coefficient reduced into [-1/2, 1/2)
     const r1 = ratMod(Rational.of(2n * c.p + c.q, 2n * c.q), S.One);
     const n = Rational.of(2n * r1.p - r1.q, 2n * r1.q);

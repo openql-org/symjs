@@ -14463,10 +14463,10 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
   it("test_sincos_rewrite_sqrt:1571 (4)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 1n, exp: -21n }, 20)))).toBe('True');
   });
-  it.fails("test_sincos_rewrite_sqrt:1568 (6)", () => {
+  it("test_sincos_rewrite_sqrt:1568 (6)", () => {
     expect(sympyStr(pyHas([rewrite(fn('sin', [new Mul([rational(1, 24), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cos' }, { fn: 'sin' }]))).toBe('False');
   });
-  it.fails("test_sincos_rewrite_sqrt:1569 (6)", () => {
+  it("test_sincos_rewrite_sqrt:1569 (6)", () => {
     expect(sympyStr(pyHas([rewrite(fn('cos', [new Mul([rational(1, 24), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cos' }, { fn: 'sin' }]))).toBe('False');
   });
   it("test_sincos_rewrite_sqrt:1570 (6)", () => {
@@ -14475,10 +14475,10 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
   it("test_sincos_rewrite_sqrt:1571 (5)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 245n, exp: -20n }, 20)))).toBe('True');
   });
-  it.fails("test_sincos_rewrite_sqrt:1568 (7)", () => {
+  it("test_sincos_rewrite_sqrt:1568 (7)", () => {
     expect(sympyStr(pyHas([rewrite(fn('sin', [new Mul([rational(5, 24), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cos' }, { fn: 'sin' }]))).toBe('False');
   });
-  it.fails("test_sincos_rewrite_sqrt:1569 (7)", () => {
+  it("test_sincos_rewrite_sqrt:1569 (7)", () => {
     expect(sympyStr(pyHas([rewrite(fn('cos', [new Mul([rational(5, 24), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cos' }, { fn: 'sin' }]))).toBe('False');
   });
   it("test_sincos_rewrite_sqrt:1570 (7)", () => {
@@ -14487,10 +14487,10 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
   it("test_sincos_rewrite_sqrt:1571 (6)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 101n, exp: -18n }, 20)))).toBe('True');
   });
-  it.fails("test_sincos_rewrite_sqrt:1568 (8)", () => {
+  it("test_sincos_rewrite_sqrt:1568 (8)", () => {
     expect(sympyStr(pyHas([rewrite(fn('sin', [new Mul([rational(7, 24), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cos' }, { fn: 'sin' }]))).toBe('False');
   });
-  it.fails("test_sincos_rewrite_sqrt:1569 (8)", () => {
+  it("test_sincos_rewrite_sqrt:1569 (8)", () => {
     expect(sympyStr(pyHas([rewrite(fn('cos', [new Mul([rational(7, 24), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cos' }, { fn: 'sin' }]))).toBe('False');
   });
   it("test_sincos_rewrite_sqrt:1570 (8)", () => {
@@ -14532,10 +14532,10 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
   it("test_sincos_rewrite_sqrt:1571 (10)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 135n, exp: -21n }, 20)))).toBe('True');
   });
-  it.fails("test_sincos_rewrite_sqrt:1568 (12)", () => {
+  it("test_sincos_rewrite_sqrt:1568 (12)", () => {
     expect(sympyStr(pyHas([rewrite(fn('sin', [new Mul([rational(1, 40), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cos' }, { fn: 'sin' }]))).toBe('False');
   });
-  it.fails("test_sincos_rewrite_sqrt:1569 (12)", () => {
+  it("test_sincos_rewrite_sqrt:1569 (12)", () => {
     expect(sympyStr(pyHas([rewrite(fn('cos', [new Mul([rational(1, 40), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cos' }, { fn: 'sin' }]))).toBe('False');
   });
   it("test_sincos_rewrite_sqrt:1570 (11)", () => {
@@ -14544,10 +14544,10 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
   it("test_sincos_rewrite_sqrt:1571 (11)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 5n, exp: -15n }, 20)))).toBe('True');
   });
-  it.fails("test_sincos_rewrite_sqrt:1568 (13)", () => {
+  it("test_sincos_rewrite_sqrt:1568 (13)", () => {
     expect(sympyStr(pyHas([rewrite(fn('sin', [new Mul([rational(3, 40), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cos' }, { fn: 'sin' }]))).toBe('False');
   });
-  it.fails("test_sincos_rewrite_sqrt:1569 (13)", () => {
+  it("test_sincos_rewrite_sqrt:1569 (13)", () => {
     expect(sympyStr(pyHas([rewrite(fn('cos', [new Mul([rational(3, 40), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cos' }, { fn: 'sin' }]))).toBe('False');
   });
   it("test_sincos_rewrite_sqrt:1570 (12)", () => {
@@ -14556,10 +14556,10 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
   it("test_sincos_rewrite_sqrt:1571 (12)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 75n, exp: -18n }, 20)))).toBe('True');
   });
-  it.fails("test_sincos_rewrite_sqrt:1568 (14)", () => {
+  it("test_sincos_rewrite_sqrt:1568 (14)", () => {
     expect(sympyStr(pyHas([rewrite(fn('sin', [new Mul([rational(7, 40), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cos' }, { fn: 'sin' }]))).toBe('False');
   });
-  it.fails("test_sincos_rewrite_sqrt:1569 (14)", () => {
+  it("test_sincos_rewrite_sqrt:1569 (14)", () => {
     expect(sympyStr(pyHas([rewrite(fn('cos', [new Mul([rational(7, 40), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cos' }, { fn: 'sin' }]))).toBe('False');
   });
   it("test_sincos_rewrite_sqrt:1570 (13)", () => {
@@ -14568,10 +14568,10 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
   it("test_sincos_rewrite_sqrt:1571 (13)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 53n, exp: -19n }, 20)))).toBe('True');
   });
-  it.fails("test_sincos_rewrite_sqrt:1568 (15)", () => {
+  it("test_sincos_rewrite_sqrt:1568 (15)", () => {
     expect(sympyStr(pyHas([rewrite(fn('sin', [new Mul([rational(9, 40), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cos' }, { fn: 'sin' }]))).toBe('False');
   });
-  it.fails("test_sincos_rewrite_sqrt:1569 (15)", () => {
+  it("test_sincos_rewrite_sqrt:1569 (15)", () => {
     expect(sympyStr(pyHas([rewrite(fn('cos', [new Mul([rational(9, 40), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cos' }, { fn: 'sin' }]))).toBe('False');
   });
   it("test_sincos_rewrite_sqrt:1570 (14)", () => {
@@ -14580,10 +14580,10 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
   it("test_sincos_rewrite_sqrt:1571 (14)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 353n, exp: -20n }, 20)))).toBe('True');
   });
-  it.fails("test_sincos_rewrite_sqrt:1568 (16)", () => {
+  it("test_sincos_rewrite_sqrt:1568 (16)", () => {
     expect(sympyStr(pyHas([rewrite(fn('sin', [new Mul([rational(1, 17), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cos' }, { fn: 'sin' }]))).toBe('False');
   });
-  it.fails("test_sincos_rewrite_sqrt:1569 (16)", () => {
+  it("test_sincos_rewrite_sqrt:1569 (16)", () => {
     expect(sympyStr(pyHas([rewrite(fn('cos', [new Mul([rational(1, 17), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cos' }, { fn: 'sin' }]))).toBe('False');
   });
   it("test_sincos_rewrite_sqrt:1570 (15)", () => {
@@ -14592,10 +14592,10 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
   it("test_sincos_rewrite_sqrt:1571 (15)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 223n, exp: -19n }, 20)))).toBe('True');
   });
-  it.fails("test_sincos_rewrite_sqrt:1568 (17)", () => {
+  it("test_sincos_rewrite_sqrt:1568 (17)", () => {
     expect(sympyStr(pyHas([rewrite(fn('sin', [new Mul([rational(2, 17), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cos' }, { fn: 'sin' }]))).toBe('False');
   });
-  it.fails("test_sincos_rewrite_sqrt:1569 (17)", () => {
+  it("test_sincos_rewrite_sqrt:1569 (17)", () => {
     expect(sympyStr(pyHas([rewrite(fn('cos', [new Mul([rational(2, 17), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cos' }, { fn: 'sin' }]))).toBe('False');
   });
   it("test_sincos_rewrite_sqrt:1570 (16)", () => {
@@ -14604,10 +14604,10 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
   it("test_sincos_rewrite_sqrt:1571 (16)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 19n, exp: -17n }, 20)))).toBe('True');
   });
-  it.fails("test_sincos_rewrite_sqrt:1568 (18)", () => {
+  it("test_sincos_rewrite_sqrt:1568 (18)", () => {
     expect(sympyStr(pyHas([rewrite(fn('sin', [new Mul([rational(3, 17), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cos' }, { fn: 'sin' }]))).toBe('False');
   });
-  it.fails("test_sincos_rewrite_sqrt:1569 (18)", () => {
+  it("test_sincos_rewrite_sqrt:1569 (18)", () => {
     expect(sympyStr(pyHas([rewrite(fn('cos', [new Mul([rational(3, 17), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cos' }, { fn: 'sin' }]))).toBe('False');
   });
   it("test_sincos_rewrite_sqrt:1570 (17)", () => {
@@ -14616,10 +14616,10 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
   it("test_sincos_rewrite_sqrt:1571 (17)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 387n, exp: -20n }, 20)))).toBe('True');
   });
-  it.fails("test_sincos_rewrite_sqrt:1568 (19)", () => {
+  it("test_sincos_rewrite_sqrt:1568 (19)", () => {
     expect(sympyStr(pyHas([rewrite(fn('sin', [new Mul([rational(4, 17), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cos' }, { fn: 'sin' }]))).toBe('False');
   });
-  it.fails("test_sincos_rewrite_sqrt:1569 (19)", () => {
+  it("test_sincos_rewrite_sqrt:1569 (19)", () => {
     expect(sympyStr(pyHas([rewrite(fn('cos', [new Mul([rational(4, 17), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cos' }, { fn: 'sin' }]))).toBe('False');
   });
   it("test_sincos_rewrite_sqrt:1570 (18)", () => {
@@ -14628,10 +14628,10 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
   it("test_sincos_rewrite_sqrt:1571 (18)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 261n, exp: -20n }, 20)))).toBe('True');
   });
-  it.fails("test_sincos_rewrite_sqrt:1568 (20)", () => {
+  it("test_sincos_rewrite_sqrt:1568 (20)", () => {
     expect(sympyStr(pyHas([rewrite(fn('sin', [new Mul([rational(5, 17), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cos' }, { fn: 'sin' }]))).toBe('False');
   });
-  it.fails("test_sincos_rewrite_sqrt:1569 (20)", () => {
+  it("test_sincos_rewrite_sqrt:1569 (20)", () => {
     expect(sympyStr(pyHas([rewrite(fn('cos', [new Mul([rational(5, 17), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cos' }, { fn: 'sin' }]))).toBe('False');
   });
   it("test_sincos_rewrite_sqrt:1570 (19)", () => {
@@ -14640,10 +14640,10 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
   it("test_sincos_rewrite_sqrt:1571 (19)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 25n, exp: -18n }, 20)))).toBe('True');
   });
-  it.fails("test_sincos_rewrite_sqrt:1568 (21)", () => {
+  it("test_sincos_rewrite_sqrt:1568 (21)", () => {
     expect(sympyStr(pyHas([rewrite(fn('sin', [new Mul([rational(6, 17), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cos' }, { fn: 'sin' }]))).toBe('False');
   });
-  it.fails("test_sincos_rewrite_sqrt:1569 (21)", () => {
+  it("test_sincos_rewrite_sqrt:1569 (21)", () => {
     expect(sympyStr(pyHas([rewrite(fn('cos', [new Mul([rational(6, 17), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cos' }, { fn: 'sin' }]))).toBe('False');
   });
   it("test_sincos_rewrite_sqrt:1570 (20)", () => {
@@ -14652,10 +14652,10 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
   it("test_sincos_rewrite_sqrt:1571 (20)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 65n, exp: -20n }, 20)))).toBe('True');
   });
-  it.fails("test_sincos_rewrite_sqrt:1568 (22)", () => {
+  it("test_sincos_rewrite_sqrt:1568 (22)", () => {
     expect(sympyStr(pyHas([rewrite(fn('sin', [new Mul([rational(7, 17), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cos' }, { fn: 'sin' }]))).toBe('False');
   });
-  it.fails("test_sincos_rewrite_sqrt:1569 (22)", () => {
+  it("test_sincos_rewrite_sqrt:1569 (22)", () => {
     expect(sympyStr(pyHas([rewrite(fn('cos', [new Mul([rational(7, 17), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cos' }, { fn: 'sin' }]))).toBe('False');
   });
   it("test_sincos_rewrite_sqrt:1570 (21)", () => {
@@ -14664,10 +14664,10 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
   it("test_sincos_rewrite_sqrt:1571 (21)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 237n, exp: -20n }, 20)))).toBe('True');
   });
-  it.fails("test_sincos_rewrite_sqrt:1568 (23)", () => {
+  it("test_sincos_rewrite_sqrt:1568 (23)", () => {
     expect(sympyStr(pyHas([rewrite(fn('sin', [new Mul([rational(8, 17), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cos' }, { fn: 'sin' }]))).toBe('False');
   });
-  it.fails("test_sincos_rewrite_sqrt:1569 (23)", () => {
+  it("test_sincos_rewrite_sqrt:1569 (23)", () => {
     expect(sympyStr(pyHas([rewrite(fn('cos', [new Mul([rational(8, 17), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cos' }, { fn: 'sin' }]))).toBe('False');
   });
   it("test_sincos_rewrite_sqrt:1570 (22)", () => {
@@ -14676,19 +14676,19 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
   it("test_sincos_rewrite_sqrt:1571 (22)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 37n, exp: -21n }, 20)))).toBe('True');
   });
-  it.fails("test_sincos_rewrite_sqrt:1568 (24)", () => {
+  it("test_sincos_rewrite_sqrt:1568 (24)", () => {
     expect(sympyStr(pyHas([rewrite(fn('sin', [new Mul([rational(9, 17), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cos' }, { fn: 'sin' }]))).toBe('False');
   });
-  it.fails("test_sincos_rewrite_sqrt:1569 (24)", () => {
+  it("test_sincos_rewrite_sqrt:1569 (24)", () => {
     expect(sympyStr(pyHas([rewrite(fn('cos', [new Mul([rational(9, 17), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cos' }, { fn: 'sin' }]))).toBe('False');
   });
   it("test_sincos_rewrite_sqrt:1571 (23)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 137n, exp: -23n }, 20)))).toBe('True');
   });
-  it.fails("test_sincos_rewrite_sqrt:1568 (25)", () => {
+  it("test_sincos_rewrite_sqrt:1568 (25)", () => {
     expect(sympyStr(pyHas([rewrite(fn('sin', [new Mul([rational(1, 136), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cos' }, { fn: 'sin' }]))).toBe('False');
   });
-  it.fails("test_sincos_rewrite_sqrt:1569 (25)", () => {
+  it("test_sincos_rewrite_sqrt:1569 (25)", () => {
     expect(sympyStr(pyHas([rewrite(fn('cos', [new Mul([rational(1, 136), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cos' }, { fn: 'sin' }]))).toBe('False');
   });
   it("test_sincos_rewrite_sqrt:1570 (23)", () => {
@@ -14697,10 +14697,10 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
   it("test_sincos_rewrite_sqrt:1571 (24)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 35n, exp: -17n }, 20)))).toBe('True');
   });
-  it.fails("test_sincos_rewrite_sqrt:1568 (26)", () => {
+  it("test_sincos_rewrite_sqrt:1568 (26)", () => {
     expect(sympyStr(pyHas([rewrite(fn('sin', [new Mul([rational(3, 136), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cos' }, { fn: 'sin' }]))).toBe('False');
   });
-  it.fails("test_sincos_rewrite_sqrt:1569 (26)", () => {
+  it("test_sincos_rewrite_sqrt:1569 (26)", () => {
     expect(sympyStr(pyHas([rewrite(fn('cos', [new Mul([rational(3, 136), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cos' }, { fn: 'sin' }]))).toBe('False');
   });
   it("test_sincos_rewrite_sqrt:1570 (24)", () => {
@@ -14709,10 +14709,10 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
   it("test_sincos_rewrite_sqrt:1571 (25)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 469n, exp: -20n }, 20)))).toBe('True');
   });
-  it.fails("test_sincos_rewrite_sqrt:1568 (27)", () => {
+  it("test_sincos_rewrite_sqrt:1568 (27)", () => {
     expect(sympyStr(pyHas([rewrite(fn('sin', [new Mul([rational(5, 136), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cos' }, { fn: 'sin' }]))).toBe('False');
   });
-  it.fails("test_sincos_rewrite_sqrt:1569 (27)", () => {
+  it("test_sincos_rewrite_sqrt:1569 (27)", () => {
     expect(sympyStr(pyHas([rewrite(fn('cos', [new Mul([rational(5, 136), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cos' }, { fn: 'sin' }]))).toBe('False');
   });
   it("test_sincos_rewrite_sqrt:1570 (25)", () => {
@@ -14721,10 +14721,10 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
   it("test_sincos_rewrite_sqrt:1571 (26)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 91n, exp: -19n }, 20)))).toBe('True');
   });
-  it.fails("test_sincos_rewrite_sqrt:1568 (28)", () => {
+  it("test_sincos_rewrite_sqrt:1568 (28)", () => {
     expect(sympyStr(pyHas([rewrite(fn('sin', [new Mul([rational(7, 136), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cos' }, { fn: 'sin' }]))).toBe('False');
   });
-  it.fails("test_sincos_rewrite_sqrt:1569 (28)", () => {
+  it("test_sincos_rewrite_sqrt:1569 (28)", () => {
     expect(sympyStr(pyHas([rewrite(fn('cos', [new Mul([rational(7, 136), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cos' }, { fn: 'sin' }]))).toBe('False');
   });
   it("test_sincos_rewrite_sqrt:1570 (26)", () => {
@@ -14733,10 +14733,10 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
   it("test_sincos_rewrite_sqrt:1571 (27)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 367n, exp: -20n }, 20)))).toBe('True');
   });
-  it.fails("test_sincos_rewrite_sqrt:1568 (29)", () => {
+  it("test_sincos_rewrite_sqrt:1568 (29)", () => {
     expect(sympyStr(pyHas([rewrite(fn('sin', [new Mul([rational(9, 136), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cos' }, { fn: 'sin' }]))).toBe('False');
   });
-  it.fails("test_sincos_rewrite_sqrt:1569 (29)", () => {
+  it("test_sincos_rewrite_sqrt:1569 (29)", () => {
     expect(sympyStr(pyHas([rewrite(fn('cos', [new Mul([rational(9, 136), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cos' }, { fn: 'sin' }]))).toBe('False');
   });
   it("test_sincos_rewrite_sqrt:1570 (27)", () => {
@@ -14883,211 +14883,211 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
   it("test_tancot_rewrite_sqrt:1650 (10)", () => {
     expect(sympyStr(pyHas([rewrite(fn('cot', [new Mul([rational(3, 5), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cot' }, { fn: 'tan' }]))).toBe('False');
   });
-  it.fails("test_tancot_rewrite_sqrt:1646 (11)", () => {
+  it("test_tancot_rewrite_sqrt:1646 (11)", () => {
     expect(sympyStr(pyHas([rewrite(fn('tan', [new Mul([rational(1, 40), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cot' }, { fn: 'tan' }]))).toBe('False');
   });
   it("test_tancot_rewrite_sqrt:1647 (11)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 285n, exp: -30n }, 27)))).toBe('True');
   });
-  it.fails("test_tancot_rewrite_sqrt:1650 (11)", () => {
+  it("test_tancot_rewrite_sqrt:1650 (11)", () => {
     expect(sympyStr(pyHas([rewrite(fn('cot', [new Mul([rational(1, 40), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cot' }, { fn: 'tan' }]))).toBe('False');
   });
   it("test_tancot_rewrite_sqrt:1651 (10)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 117n, exp: -22n }, 27)))).toBe('True');
   });
-  it.fails("test_tancot_rewrite_sqrt:1646 (12)", () => {
+  it("test_tancot_rewrite_sqrt:1646 (12)", () => {
     expect(sympyStr(pyHas([rewrite(fn('tan', [new Mul([rational(3, 40), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cot' }, { fn: 'tan' }]))).toBe('False');
   });
   it("test_tancot_rewrite_sqrt:1647 (12)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 211n, exp: -28n }, 27)))).toBe('True');
   });
-  it.fails("test_tancot_rewrite_sqrt:1650 (12)", () => {
+  it("test_tancot_rewrite_sqrt:1650 (12)", () => {
     expect(sympyStr(pyHas([rewrite(fn('cot', [new Mul([rational(3, 40), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cot' }, { fn: 'tan' }]))).toBe('False');
   });
   it("test_tancot_rewrite_sqrt:1651 (11)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 139n, exp: -23n }, 27)))).toBe('True');
   });
-  it.fails("test_tancot_rewrite_sqrt:1646 (13)", () => {
+  it("test_tancot_rewrite_sqrt:1646 (13)", () => {
     expect(sympyStr(pyHas([rewrite(fn('tan', [new Mul([rational(7, 40), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cot' }, { fn: 'tan' }]))).toBe('False');
   });
   it("test_tancot_rewrite_sqrt:1647 (13)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 13n, exp: -26n }, 27)))).toBe('True');
   });
-  it.fails("test_tancot_rewrite_sqrt:1650 (13)", () => {
+  it("test_tancot_rewrite_sqrt:1650 (13)", () => {
     expect(sympyStr(pyHas([rewrite(fn('cot', [new Mul([rational(7, 40), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cot' }, { fn: 'tan' }]))).toBe('False');
   });
   it("test_tancot_rewrite_sqrt:1651 (12)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 33n, exp: -26n }, 27)))).toBe('True');
   });
-  it.fails("test_tancot_rewrite_sqrt:1646 (14)", () => {
+  it("test_tancot_rewrite_sqrt:1646 (14)", () => {
     expect(sympyStr(pyHas([rewrite(fn('tan', [new Mul([rational(9, 40), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cot' }, { fn: 'tan' }]))).toBe('False');
   });
   it("test_tancot_rewrite_sqrt:1647 (14)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 1n, exp: -21n }, 27)))).toBe('True');
   });
-  it.fails("test_tancot_rewrite_sqrt:1650 (14)", () => {
+  it("test_tancot_rewrite_sqrt:1650 (14)", () => {
     expect(sympyStr(pyHas([rewrite(fn('cot', [new Mul([rational(9, 40), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cot' }, { fn: 'tan' }]))).toBe('False');
   });
   it("test_tancot_rewrite_sqrt:1651 (13)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 207n, exp: -26n }, 27)))).toBe('True');
   });
-  it.fails("test_tancot_rewrite_sqrt:1646 (15)", () => {
+  it("test_tancot_rewrite_sqrt:1646 (15)", () => {
     expect(sympyStr(pyHas([rewrite(fn('tan', [new Mul([rational(1, 17), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cot' }, { fn: 'tan' }]))).toBe('False');
   });
   it("test_tancot_rewrite_sqrt:1647 (15)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 423n, exp: -29n }, 27)))).toBe('True');
   });
-  it.fails("test_tancot_rewrite_sqrt:1650 (15)", () => {
+  it("test_tancot_rewrite_sqrt:1650 (15)", () => {
     expect(sympyStr(pyHas([rewrite(fn('cot', [new Mul([rational(1, 17), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cot' }, { fn: 'tan' }]))).toBe('False');
   });
   it("test_tancot_rewrite_sqrt:1651 (14)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 175n, exp: -23n }, 27)))).toBe('True');
   });
-  it.fails("test_tancot_rewrite_sqrt:1646 (16)", () => {
+  it("test_tancot_rewrite_sqrt:1646 (16)", () => {
     expect(sympyStr(pyHas([rewrite(fn('tan', [new Mul([rational(2, 17), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cot' }, { fn: 'tan' }]))).toBe('False');
   });
   it("test_tancot_rewrite_sqrt:1647 (16)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 65n, exp: -27n }, 27)))).toBe('True');
   });
-  it.fails("test_tancot_rewrite_sqrt:1650 (16)", () => {
+  it("test_tancot_rewrite_sqrt:1650 (16)", () => {
     expect(sympyStr(pyHas([rewrite(fn('cot', [new Mul([rational(2, 17), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cot' }, { fn: 'tan' }]))).toBe('False');
   });
   it("test_tancot_rewrite_sqrt:1651 (15)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 43n, exp: -25n }, 27)))).toBe('True');
   });
-  it.fails("test_tancot_rewrite_sqrt:1646 (17)", () => {
+  it("test_tancot_rewrite_sqrt:1646 (17)", () => {
     expect(sympyStr(pyHas([rewrite(fn('tan', [new Mul([rational(3, 17), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cot' }, { fn: 'tan' }]))).toBe('False');
   });
   it("test_tancot_rewrite_sqrt:1647 (17)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 177n, exp: -26n }, 27)))).toBe('True');
   });
-  it.fails("test_tancot_rewrite_sqrt:1650 (17)", () => {
+  it("test_tancot_rewrite_sqrt:1650 (17)", () => {
     expect(sympyStr(pyHas([rewrite(fn('cot', [new Mul([rational(3, 17), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cot' }, { fn: 'tan' }]))).toBe('False');
   });
   it("test_tancot_rewrite_sqrt:1651 (16)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 141n, exp: -25n }, 27)))).toBe('True');
   });
-  it.fails("test_tancot_rewrite_sqrt:1646 (18)", () => {
+  it("test_tancot_rewrite_sqrt:1646 (18)", () => {
     expect(sympyStr(pyHas([rewrite(fn('tan', [new Mul([rational(4, 17), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cot' }, { fn: 'tan' }]))).toBe('False');
   });
   it("test_tancot_rewrite_sqrt:1647 (18)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 85n, exp: -27n }, 27)))).toBe('True');
   });
-  it.fails("test_tancot_rewrite_sqrt:1650 (18)", () => {
+  it("test_tancot_rewrite_sqrt:1650 (18)", () => {
     expect(sympyStr(pyHas([rewrite(fn('cot', [new Mul([rational(4, 17), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cot' }, { fn: 'tan' }]))).toBe('False');
   });
   it("test_tancot_rewrite_sqrt:1651 (17)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 111n, exp: -24n }, 27)))).toBe('True');
   });
-  it.fails("test_tancot_rewrite_sqrt:1646 (19)", () => {
+  it("test_tancot_rewrite_sqrt:1646 (19)", () => {
     expect(sympyStr(pyHas([rewrite(fn('tan', [new Mul([rational(5, 17), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cot' }, { fn: 'tan' }]))).toBe('False');
   });
   it("test_tancot_rewrite_sqrt:1647 (19)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 159n, exp: -25n }, 27)))).toBe('True');
   });
-  it.fails("test_tancot_rewrite_sqrt:1650 (19)", () => {
+  it("test_tancot_rewrite_sqrt:1650 (19)", () => {
     expect(sympyStr(pyHas([rewrite(fn('cot', [new Mul([rational(5, 17), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cot' }, { fn: 'tan' }]))).toBe('False');
   });
   it("test_tancot_rewrite_sqrt:1651 (18)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 21n, exp: -27n }, 27)))).toBe('True');
   });
-  it.fails("test_tancot_rewrite_sqrt:1646 (20)", () => {
+  it("test_tancot_rewrite_sqrt:1646 (20)", () => {
     expect(sympyStr(pyHas([rewrite(fn('tan', [new Mul([rational(6, 17), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cot' }, { fn: 'tan' }]))).toBe('False');
   });
   it("test_tancot_rewrite_sqrt:1647 (20)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 7n, exp: -24n }, 27)))).toBe('True');
   });
-  it.fails("test_tancot_rewrite_sqrt:1650 (20)", () => {
+  it("test_tancot_rewrite_sqrt:1650 (20)", () => {
     expect(sympyStr(pyHas([rewrite(fn('cot', [new Mul([rational(6, 17), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cot' }, { fn: 'tan' }]))).toBe('False');
   });
   it("test_tancot_rewrite_sqrt:1651 (19)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 209n, exp: -28n }, 27)))).toBe('True');
   });
-  it.fails("test_tancot_rewrite_sqrt:1646 (21)", () => {
+  it("test_tancot_rewrite_sqrt:1646 (21)", () => {
     expect(sympyStr(pyHas([rewrite(fn('tan', [new Mul([rational(7, 17), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cot' }, { fn: 'tan' }]))).toBe('False');
   });
   it("test_tancot_rewrite_sqrt:1647 (21)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 439n, exp: -25n }, 27)))).toBe('True');
   });
-  it.fails("test_tancot_rewrite_sqrt:1650 (21)", () => {
+  it("test_tancot_rewrite_sqrt:1650 (21)", () => {
     expect(sympyStr(pyHas([rewrite(fn('cot', [new Mul([rational(7, 17), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cot' }, { fn: 'tan' }]))).toBe('False');
   });
-  it.fails("test_tancot_rewrite_sqrt:1646 (22)", () => {
+  it("test_tancot_rewrite_sqrt:1646 (22)", () => {
     expect(sympyStr(pyHas([rewrite(fn('tan', [new Mul([rational(8, 17), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cot' }, { fn: 'tan' }]))).toBe('False');
   });
   it("test_tancot_rewrite_sqrt:1647 (22)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 15n, exp: -19n }, 27)))).toBe('True');
   });
-  it.fails("test_tancot_rewrite_sqrt:1650 (22)", () => {
+  it("test_tancot_rewrite_sqrt:1650 (22)", () => {
     expect(sympyStr(pyHas([rewrite(fn('cot', [new Mul([rational(8, 17), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cot' }, { fn: 'tan' }]))).toBe('False');
   });
   it("test_tancot_rewrite_sqrt:1651 (20)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 135n, exp: -30n }, 27)))).toBe('True');
   });
-  it.fails("test_tancot_rewrite_sqrt:1646 (23)", () => {
+  it("test_tancot_rewrite_sqrt:1646 (23)", () => {
     expect(sympyStr(pyHas([rewrite(fn('tan', [new Mul([rational(9, 17), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cot' }, { fn: 'tan' }]))).toBe('False');
   });
   it("test_tancot_rewrite_sqrt:1647 (23)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 63n, exp: -21n }, 27)))).toBe('True');
   });
-  it.fails("test_tancot_rewrite_sqrt:1650 (23)", () => {
+  it("test_tancot_rewrite_sqrt:1650 (23)", () => {
     expect(sympyStr(pyHas([rewrite(fn('cot', [new Mul([rational(9, 17), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cot' }, { fn: 'tan' }]))).toBe('False');
   });
   it("test_tancot_rewrite_sqrt:1651 (21)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 121n, exp: -30n }, 27)))).toBe('True');
   });
-  it.fails("test_tancot_rewrite_sqrt:1646 (24)", () => {
+  it("test_tancot_rewrite_sqrt:1646 (24)", () => {
     expect(sympyStr(pyHas([rewrite(fn('tan', [new Mul([rational(1, 136), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cot' }, { fn: 'tan' }]))).toBe('False');
   });
   it("test_tancot_rewrite_sqrt:1647 (24)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 111n, exp: -30n }, 27)))).toBe('True');
   });
-  it.fails("test_tancot_rewrite_sqrt:1650 (24)", () => {
+  it("test_tancot_rewrite_sqrt:1650 (24)", () => {
     expect(sympyStr(pyHas([rewrite(fn('cot', [new Mul([rational(1, 136), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cot' }, { fn: 'tan' }]))).toBe('False');
   });
   it("test_tancot_rewrite_sqrt:1651 (22)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 57n, exp: -18n }, 27)))).toBe('True');
   });
-  it.fails("test_tancot_rewrite_sqrt:1646 (25)", () => {
+  it("test_tancot_rewrite_sqrt:1646 (25)", () => {
     expect(sympyStr(pyHas([rewrite(fn('tan', [new Mul([rational(3, 136), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cot' }, { fn: 'tan' }]))).toBe('False');
   });
   it("test_tancot_rewrite_sqrt:1647 (25)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 311n, exp: -30n }, 27)))).toBe('True');
   });
-  it.fails("test_tancot_rewrite_sqrt:1650 (25)", () => {
+  it("test_tancot_rewrite_sqrt:1650 (25)", () => {
     expect(sympyStr(pyHas([rewrite(fn('cot', [new Mul([rational(3, 136), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cot' }, { fn: 'tan' }]))).toBe('False');
   });
   it("test_tancot_rewrite_sqrt:1651 (23)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 87n, exp: -21n }, 27)))).toBe('True');
   });
-  it.fails("test_tancot_rewrite_sqrt:1646 (26)", () => {
+  it("test_tancot_rewrite_sqrt:1646 (26)", () => {
     expect(sympyStr(pyHas([rewrite(fn('tan', [new Mul([rational(5, 136), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cot' }, { fn: 'tan' }]))).toBe('False');
   });
   it("test_tancot_rewrite_sqrt:1647 (26)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 329n, exp: -30n }, 27)))).toBe('True');
   });
-  it.fails("test_tancot_rewrite_sqrt:1650 (26)", () => {
+  it("test_tancot_rewrite_sqrt:1650 (26)", () => {
     expect(sympyStr(pyHas([rewrite(fn('cot', [new Mul([rational(5, 136), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cot' }, { fn: 'tan' }]))).toBe('False');
   });
   it("test_tancot_rewrite_sqrt:1651 (24)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 51n, exp: -22n }, 27)))).toBe('True');
   });
-  it.fails("test_tancot_rewrite_sqrt:1646 (27)", () => {
+  it("test_tancot_rewrite_sqrt:1646 (27)", () => {
     expect(sympyStr(pyHas([rewrite(fn('tan', [new Mul([rational(7, 136), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cot' }, { fn: 'tan' }]))).toBe('False');
   });
   it("test_tancot_rewrite_sqrt:1647 (27)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 139n, exp: -29n }, 27)))).toBe('True');
   });
-  it.fails("test_tancot_rewrite_sqrt:1650 (27)", () => {
+  it("test_tancot_rewrite_sqrt:1650 (27)", () => {
     expect(sympyStr(pyHas([rewrite(fn('cot', [new Mul([rational(7, 136), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cot' }, { fn: 'tan' }]))).toBe('False');
   });
   it("test_tancot_rewrite_sqrt:1651 (25)", () => {
     expect(sympyStr(Gt(new Float(0.001), Float.fromPrec({ man: 19n, exp: -23n }, 27)))).toBe('True');
   });
-  it.fails("test_tancot_rewrite_sqrt:1646 (28)", () => {
+  it("test_tancot_rewrite_sqrt:1646 (28)", () => {
     expect(sympyStr(pyHas([rewrite(fn('tan', [new Mul([rational(9, 136), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cot' }, { fn: 'tan' }]))).toBe('False');
   });
-  it.fails("test_tancot_rewrite_sqrt:1650 (28)", () => {
+  it("test_tancot_rewrite_sqrt:1650 (28)", () => {
     expect(sympyStr(pyHas([rewrite(fn('cot', [new Mul([rational(9, 136), pi])], { evaluate: true }), 'sqrt', { pattern: [], deep: true, hints: {} })], [{ fn: 'cot' }, { fn: 'tan' }]))).toBe('False');
   });
   it("test_tancot_rewrite_sqrt:1651 (26)", () => {
