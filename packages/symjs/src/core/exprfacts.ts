@@ -1387,3 +1387,5 @@ const EXP: Readonly<Partial<Record<string, PowHandler>>> = {
   },
   extended_negative: (e) => numberSign(e, -1),
 };
+
+impl.fact = fact;

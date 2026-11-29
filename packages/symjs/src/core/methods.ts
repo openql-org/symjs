@@ -1903,3 +1903,4 @@ export function prod(a: Iterable<ExprLike>, start: ExprLike = 1): Expr {
 }
 
 impl.coeff = (e, x, n, right) => coeff(e, x, n, right);
+impl.asNumerDenom = (e) => asNumerDenom(e);

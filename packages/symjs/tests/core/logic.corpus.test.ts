@@ -955,31 +955,31 @@ describe("sympy/core/tests/test_relational.py", () => {
     const p = new Sym('p', { positive: true });
     expect(sympyStr(Relational(p, rational(0), '==', { evaluate: true }))).toBe('False');
   });
-  it.fails("test_Eq_Ne:148", () => {
+  it("test_Eq_Ne:148", () => {
     expect(sympyStr(Relational(S['true'], rational(1), '==', { evaluate: true }))).toBe('False');
   });
-  it.fails("test_Eq_Ne:149", () => {
+  it("test_Eq_Ne:149", () => {
     expect(sympyStr(Relational(S['false'], rational(0), '==', { evaluate: true }))).toBe('False');
   });
-  it.fails("test_Eq_Ne:150", () => {
+  it("test_Eq_Ne:150", () => {
     const x = new Sym('x');
     expect(sympyStr(Relational(not(x), rational(0), '==', { evaluate: true }))).toBe('False');
   });
-  it.fails("test_Eq_Ne:151", () => {
+  it("test_Eq_Ne:151", () => {
     const x = new Sym('x');
     expect(sympyStr(Relational(not(x), rational(1), '==', { evaluate: true }))).toBe('False');
   });
-  it.fails("test_Eq_Ne:152", () => {
+  it("test_Eq_Ne:152", () => {
     expect(sympyStr(Relational(S['true'], rational(1), '!=', { evaluate: true }))).toBe('True');
   });
-  it.fails("test_Eq_Ne:153", () => {
+  it("test_Eq_Ne:153", () => {
     expect(sympyStr(Relational(S['false'], rational(0), '!=', { evaluate: true }))).toBe('True');
   });
-  it.fails("test_Eq_Ne:154", () => {
+  it("test_Eq_Ne:154", () => {
     const x = new Sym('x');
     expect(sympyStr(Relational(not(x), rational(0), '!=', { evaluate: true }))).toBe('True');
   });
-  it.fails("test_Eq_Ne:155", () => {
+  it("test_Eq_Ne:155", () => {
     const x = new Sym('x');
     expect(sympyStr(Relational(not(x), rational(1), '!=', { evaluate: true }))).toBe('True');
   });
@@ -1088,19 +1088,19 @@ describe("sympy/core/tests/test_relational.py", () => {
   it("test_rel_Infinity:198", () => {
     expect(sympyStr(Le(S.NegativeInfinity, 1))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:211", () => {
+  it("test_infinite_symbol_inequalities:211", () => {
     const x = new Sym('x', { extendedPositive: true, infinite: true });
     expect(sympyStr(Lt(x, 1))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:212", () => {
+  it("test_infinite_symbol_inequalities:212", () => {
     const x = new Sym('x', { extendedPositive: true, infinite: true });
     expect(sympyStr(Gt(x, 1))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:213", () => {
+  it("test_infinite_symbol_inequalities:213", () => {
     const x = new Sym('x', { extendedPositive: true, infinite: true });
     expect(sympyStr(Le(x, 1))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:214", () => {
+  it("test_infinite_symbol_inequalities:214", () => {
     const x = new Sym('x', { extendedPositive: true, infinite: true });
     expect(sympyStr(Ge(x, 1))).toBe('True');
   });
@@ -1120,186 +1120,186 @@ describe("sympy/core/tests/test_relational.py", () => {
     const x = new Sym('x', { extendedPositive: true, infinite: true });
     expect(sympyStr(Ge(x, x))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:217 (2)", () => {
+  it("test_infinite_symbol_inequalities:217 (2)", () => {
     const x = new Sym('x', { extendedPositive: true, infinite: true });
     const y = new Sym('y', { extendedPositive: true, infinite: true });
     expect(sympyStr(Lt(x, y))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:218 (2)", () => {
+  it("test_infinite_symbol_inequalities:218 (2)", () => {
     const x = new Sym('x', { extendedPositive: true, infinite: true });
     const y = new Sym('y', { extendedPositive: true, infinite: true });
     expect(sympyStr(Gt(x, y))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:219 (2)", () => {
+  it("test_infinite_symbol_inequalities:219 (2)", () => {
     const x = new Sym('x', { extendedPositive: true, infinite: true });
     const y = new Sym('y', { extendedPositive: true, infinite: true });
     expect(sympyStr(Le(x, y))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:220 (2)", () => {
+  it("test_infinite_symbol_inequalities:220 (2)", () => {
     const x = new Sym('x', { extendedPositive: true, infinite: true });
     const y = new Sym('y', { extendedPositive: true, infinite: true });
     expect(sympyStr(Ge(x, y))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:217 (3)", () => {
+  it("test_infinite_symbol_inequalities:217 (3)", () => {
     const x = new Sym('x', { extendedPositive: true, infinite: true });
     expect(sympyStr(Lt(x, oo))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:218 (3)", () => {
+  it("test_infinite_symbol_inequalities:218 (3)", () => {
     const x = new Sym('x', { extendedPositive: true, infinite: true });
     expect(sympyStr(Gt(x, oo))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:219 (3)", () => {
+  it("test_infinite_symbol_inequalities:219 (3)", () => {
     const x = new Sym('x', { extendedPositive: true, infinite: true });
     expect(sympyStr(Le(x, oo))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:220 (3)", () => {
+  it("test_infinite_symbol_inequalities:220 (3)", () => {
     const x = new Sym('x', { extendedPositive: true, infinite: true });
     expect(sympyStr(Ge(x, oo))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:223", () => {
+  it("test_infinite_symbol_inequalities:223", () => {
     const x = new Sym('x', { extendedPositive: true, infinite: true });
     const z = new Sym('z', { extendedNegative: true, infinite: true });
     expect(sympyStr(Lt(x, z))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:224", () => {
+  it("test_infinite_symbol_inequalities:224", () => {
     const x = new Sym('x', { extendedPositive: true, infinite: true });
     const z = new Sym('z', { extendedNegative: true, infinite: true });
     expect(sympyStr(Gt(x, z))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:225", () => {
+  it("test_infinite_symbol_inequalities:225", () => {
     const x = new Sym('x', { extendedPositive: true, infinite: true });
     const z = new Sym('z', { extendedNegative: true, infinite: true });
     expect(sympyStr(Le(x, z))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:226", () => {
+  it("test_infinite_symbol_inequalities:226", () => {
     const x = new Sym('x', { extendedPositive: true, infinite: true });
     const z = new Sym('z', { extendedNegative: true, infinite: true });
     expect(sympyStr(Ge(x, z))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:227", () => {
+  it("test_infinite_symbol_inequalities:227", () => {
     const z = new Sym('z', { extendedNegative: true, infinite: true });
     const x = new Sym('x', { extendedPositive: true, infinite: true });
     expect(sympyStr(Lt(z, x))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:228", () => {
+  it("test_infinite_symbol_inequalities:228", () => {
     const z = new Sym('z', { extendedNegative: true, infinite: true });
     const x = new Sym('x', { extendedPositive: true, infinite: true });
     expect(sympyStr(Gt(z, x))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:229", () => {
+  it("test_infinite_symbol_inequalities:229", () => {
     const z = new Sym('z', { extendedNegative: true, infinite: true });
     const x = new Sym('x', { extendedPositive: true, infinite: true });
     expect(sympyStr(Le(z, x))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:230", () => {
+  it("test_infinite_symbol_inequalities:230", () => {
     const z = new Sym('z', { extendedNegative: true, infinite: true });
     const x = new Sym('x', { extendedPositive: true, infinite: true });
     expect(sympyStr(Ge(z, x))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:223 (2)", () => {
+  it("test_infinite_symbol_inequalities:223 (2)", () => {
     const x = new Sym('x', { extendedPositive: true, infinite: true });
     const w = new Sym('w', { extendedNegative: true, infinite: true });
     expect(sympyStr(Lt(x, w))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:224 (2)", () => {
+  it("test_infinite_symbol_inequalities:224 (2)", () => {
     const x = new Sym('x', { extendedPositive: true, infinite: true });
     const w = new Sym('w', { extendedNegative: true, infinite: true });
     expect(sympyStr(Gt(x, w))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:225 (2)", () => {
+  it("test_infinite_symbol_inequalities:225 (2)", () => {
     const x = new Sym('x', { extendedPositive: true, infinite: true });
     const w = new Sym('w', { extendedNegative: true, infinite: true });
     expect(sympyStr(Le(x, w))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:226 (2)", () => {
+  it("test_infinite_symbol_inequalities:226 (2)", () => {
     const x = new Sym('x', { extendedPositive: true, infinite: true });
     const w = new Sym('w', { extendedNegative: true, infinite: true });
     expect(sympyStr(Ge(x, w))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:227 (2)", () => {
+  it("test_infinite_symbol_inequalities:227 (2)", () => {
     const w = new Sym('w', { extendedNegative: true, infinite: true });
     const x = new Sym('x', { extendedPositive: true, infinite: true });
     expect(sympyStr(Lt(w, x))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:228 (2)", () => {
+  it("test_infinite_symbol_inequalities:228 (2)", () => {
     const w = new Sym('w', { extendedNegative: true, infinite: true });
     const x = new Sym('x', { extendedPositive: true, infinite: true });
     expect(sympyStr(Gt(w, x))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:229 (2)", () => {
+  it("test_infinite_symbol_inequalities:229 (2)", () => {
     const w = new Sym('w', { extendedNegative: true, infinite: true });
     const x = new Sym('x', { extendedPositive: true, infinite: true });
     expect(sympyStr(Le(w, x))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:230 (2)", () => {
+  it("test_infinite_symbol_inequalities:230 (2)", () => {
     const w = new Sym('w', { extendedNegative: true, infinite: true });
     const x = new Sym('x', { extendedPositive: true, infinite: true });
     expect(sympyStr(Ge(w, x))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:223 (3)", () => {
+  it("test_infinite_symbol_inequalities:223 (3)", () => {
     const x = new Sym('x', { extendedPositive: true, infinite: true });
     expect(sympyStr(Lt(x, S.NegativeInfinity))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:224 (3)", () => {
+  it("test_infinite_symbol_inequalities:224 (3)", () => {
     const x = new Sym('x', { extendedPositive: true, infinite: true });
     expect(sympyStr(Gt(x, S.NegativeInfinity))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:225 (3)", () => {
+  it("test_infinite_symbol_inequalities:225 (3)", () => {
     const x = new Sym('x', { extendedPositive: true, infinite: true });
     expect(sympyStr(Le(x, S.NegativeInfinity))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:226 (3)", () => {
+  it("test_infinite_symbol_inequalities:226 (3)", () => {
     const x = new Sym('x', { extendedPositive: true, infinite: true });
     expect(sympyStr(Ge(x, S.NegativeInfinity))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:227 (3)", () => {
+  it("test_infinite_symbol_inequalities:227 (3)", () => {
     const x = new Sym('x', { extendedPositive: true, infinite: true });
     expect(sympyStr(Lt(S.NegativeInfinity, x))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:228 (3)", () => {
+  it("test_infinite_symbol_inequalities:228 (3)", () => {
     const x = new Sym('x', { extendedPositive: true, infinite: true });
     expect(sympyStr(Gt(S.NegativeInfinity, x))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:229 (3)", () => {
+  it("test_infinite_symbol_inequalities:229 (3)", () => {
     const x = new Sym('x', { extendedPositive: true, infinite: true });
     expect(sympyStr(Le(S.NegativeInfinity, x))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:230 (3)", () => {
+  it("test_infinite_symbol_inequalities:230 (3)", () => {
     const x = new Sym('x', { extendedPositive: true, infinite: true });
     expect(sympyStr(Ge(S.NegativeInfinity, x))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:211 (2)", () => {
+  it("test_infinite_symbol_inequalities:211 (2)", () => {
     const y = new Sym('y', { extendedPositive: true, infinite: true });
     expect(sympyStr(Lt(y, 1))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:212 (2)", () => {
+  it("test_infinite_symbol_inequalities:212 (2)", () => {
     const y = new Sym('y', { extendedPositive: true, infinite: true });
     expect(sympyStr(Gt(y, 1))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:213 (2)", () => {
+  it("test_infinite_symbol_inequalities:213 (2)", () => {
     const y = new Sym('y', { extendedPositive: true, infinite: true });
     expect(sympyStr(Le(y, 1))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:214 (2)", () => {
+  it("test_infinite_symbol_inequalities:214 (2)", () => {
     const y = new Sym('y', { extendedPositive: true, infinite: true });
     expect(sympyStr(Ge(y, 1))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:217 (4)", () => {
+  it("test_infinite_symbol_inequalities:217 (4)", () => {
     const y = new Sym('y', { extendedPositive: true, infinite: true });
     const x = new Sym('x', { extendedPositive: true, infinite: true });
     expect(sympyStr(Lt(y, x))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:218 (4)", () => {
+  it("test_infinite_symbol_inequalities:218 (4)", () => {
     const y = new Sym('y', { extendedPositive: true, infinite: true });
     const x = new Sym('x', { extendedPositive: true, infinite: true });
     expect(sympyStr(Gt(y, x))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:219 (4)", () => {
+  it("test_infinite_symbol_inequalities:219 (4)", () => {
     const y = new Sym('y', { extendedPositive: true, infinite: true });
     const x = new Sym('x', { extendedPositive: true, infinite: true });
     expect(sympyStr(Le(y, x))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:220 (4)", () => {
+  it("test_infinite_symbol_inequalities:220 (4)", () => {
     const y = new Sym('y', { extendedPositive: true, infinite: true });
     const x = new Sym('x', { extendedPositive: true, infinite: true });
     expect(sympyStr(Ge(y, x))).toBe('True');
@@ -1320,131 +1320,131 @@ describe("sympy/core/tests/test_relational.py", () => {
     const y = new Sym('y', { extendedPositive: true, infinite: true });
     expect(sympyStr(Ge(y, y))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:217 (6)", () => {
+  it("test_infinite_symbol_inequalities:217 (6)", () => {
     const y = new Sym('y', { extendedPositive: true, infinite: true });
     expect(sympyStr(Lt(y, oo))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:218 (6)", () => {
+  it("test_infinite_symbol_inequalities:218 (6)", () => {
     const y = new Sym('y', { extendedPositive: true, infinite: true });
     expect(sympyStr(Gt(y, oo))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:219 (6)", () => {
+  it("test_infinite_symbol_inequalities:219 (6)", () => {
     const y = new Sym('y', { extendedPositive: true, infinite: true });
     expect(sympyStr(Le(y, oo))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:220 (6)", () => {
+  it("test_infinite_symbol_inequalities:220 (6)", () => {
     const y = new Sym('y', { extendedPositive: true, infinite: true });
     expect(sympyStr(Ge(y, oo))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:223 (4)", () => {
+  it("test_infinite_symbol_inequalities:223 (4)", () => {
     const y = new Sym('y', { extendedPositive: true, infinite: true });
     const z = new Sym('z', { extendedNegative: true, infinite: true });
     expect(sympyStr(Lt(y, z))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:224 (4)", () => {
+  it("test_infinite_symbol_inequalities:224 (4)", () => {
     const y = new Sym('y', { extendedPositive: true, infinite: true });
     const z = new Sym('z', { extendedNegative: true, infinite: true });
     expect(sympyStr(Gt(y, z))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:225 (4)", () => {
+  it("test_infinite_symbol_inequalities:225 (4)", () => {
     const y = new Sym('y', { extendedPositive: true, infinite: true });
     const z = new Sym('z', { extendedNegative: true, infinite: true });
     expect(sympyStr(Le(y, z))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:226 (4)", () => {
+  it("test_infinite_symbol_inequalities:226 (4)", () => {
     const y = new Sym('y', { extendedPositive: true, infinite: true });
     const z = new Sym('z', { extendedNegative: true, infinite: true });
     expect(sympyStr(Ge(y, z))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:227 (4)", () => {
+  it("test_infinite_symbol_inequalities:227 (4)", () => {
     const z = new Sym('z', { extendedNegative: true, infinite: true });
     const y = new Sym('y', { extendedPositive: true, infinite: true });
     expect(sympyStr(Lt(z, y))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:228 (4)", () => {
+  it("test_infinite_symbol_inequalities:228 (4)", () => {
     const z = new Sym('z', { extendedNegative: true, infinite: true });
     const y = new Sym('y', { extendedPositive: true, infinite: true });
     expect(sympyStr(Gt(z, y))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:229 (4)", () => {
+  it("test_infinite_symbol_inequalities:229 (4)", () => {
     const z = new Sym('z', { extendedNegative: true, infinite: true });
     const y = new Sym('y', { extendedPositive: true, infinite: true });
     expect(sympyStr(Le(z, y))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:230 (4)", () => {
+  it("test_infinite_symbol_inequalities:230 (4)", () => {
     const z = new Sym('z', { extendedNegative: true, infinite: true });
     const y = new Sym('y', { extendedPositive: true, infinite: true });
     expect(sympyStr(Ge(z, y))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:223 (5)", () => {
+  it("test_infinite_symbol_inequalities:223 (5)", () => {
     const y = new Sym('y', { extendedPositive: true, infinite: true });
     const w = new Sym('w', { extendedNegative: true, infinite: true });
     expect(sympyStr(Lt(y, w))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:224 (5)", () => {
+  it("test_infinite_symbol_inequalities:224 (5)", () => {
     const y = new Sym('y', { extendedPositive: true, infinite: true });
     const w = new Sym('w', { extendedNegative: true, infinite: true });
     expect(sympyStr(Gt(y, w))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:225 (5)", () => {
+  it("test_infinite_symbol_inequalities:225 (5)", () => {
     const y = new Sym('y', { extendedPositive: true, infinite: true });
     const w = new Sym('w', { extendedNegative: true, infinite: true });
     expect(sympyStr(Le(y, w))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:226 (5)", () => {
+  it("test_infinite_symbol_inequalities:226 (5)", () => {
     const y = new Sym('y', { extendedPositive: true, infinite: true });
     const w = new Sym('w', { extendedNegative: true, infinite: true });
     expect(sympyStr(Ge(y, w))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:227 (5)", () => {
+  it("test_infinite_symbol_inequalities:227 (5)", () => {
     const w = new Sym('w', { extendedNegative: true, infinite: true });
     const y = new Sym('y', { extendedPositive: true, infinite: true });
     expect(sympyStr(Lt(w, y))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:228 (5)", () => {
+  it("test_infinite_symbol_inequalities:228 (5)", () => {
     const w = new Sym('w', { extendedNegative: true, infinite: true });
     const y = new Sym('y', { extendedPositive: true, infinite: true });
     expect(sympyStr(Gt(w, y))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:229 (5)", () => {
+  it("test_infinite_symbol_inequalities:229 (5)", () => {
     const w = new Sym('w', { extendedNegative: true, infinite: true });
     const y = new Sym('y', { extendedPositive: true, infinite: true });
     expect(sympyStr(Le(w, y))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:230 (5)", () => {
+  it("test_infinite_symbol_inequalities:230 (5)", () => {
     const w = new Sym('w', { extendedNegative: true, infinite: true });
     const y = new Sym('y', { extendedPositive: true, infinite: true });
     expect(sympyStr(Ge(w, y))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:223 (6)", () => {
+  it("test_infinite_symbol_inequalities:223 (6)", () => {
     const y = new Sym('y', { extendedPositive: true, infinite: true });
     expect(sympyStr(Lt(y, S.NegativeInfinity))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:224 (6)", () => {
+  it("test_infinite_symbol_inequalities:224 (6)", () => {
     const y = new Sym('y', { extendedPositive: true, infinite: true });
     expect(sympyStr(Gt(y, S.NegativeInfinity))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:225 (6)", () => {
+  it("test_infinite_symbol_inequalities:225 (6)", () => {
     const y = new Sym('y', { extendedPositive: true, infinite: true });
     expect(sympyStr(Le(y, S.NegativeInfinity))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:226 (6)", () => {
+  it("test_infinite_symbol_inequalities:226 (6)", () => {
     const y = new Sym('y', { extendedPositive: true, infinite: true });
     expect(sympyStr(Ge(y, S.NegativeInfinity))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:227 (6)", () => {
+  it("test_infinite_symbol_inequalities:227 (6)", () => {
     const y = new Sym('y', { extendedPositive: true, infinite: true });
     expect(sympyStr(Lt(S.NegativeInfinity, y))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:228 (6)", () => {
+  it("test_infinite_symbol_inequalities:228 (6)", () => {
     const y = new Sym('y', { extendedPositive: true, infinite: true });
     expect(sympyStr(Gt(S.NegativeInfinity, y))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:229 (6)", () => {
+  it("test_infinite_symbol_inequalities:229 (6)", () => {
     const y = new Sym('y', { extendedPositive: true, infinite: true });
     expect(sympyStr(Le(S.NegativeInfinity, y))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:230 (6)", () => {
+  it("test_infinite_symbol_inequalities:230 (6)", () => {
     const y = new Sym('y', { extendedPositive: true, infinite: true });
     expect(sympyStr(Ge(S.NegativeInfinity, y))).toBe('False');
   });
@@ -1460,35 +1460,35 @@ describe("sympy/core/tests/test_relational.py", () => {
   it("test_infinite_symbol_inequalities:214 (3)", () => {
     expect(sympyStr(Ge(oo, 1))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:217 (7)", () => {
+  it("test_infinite_symbol_inequalities:217 (7)", () => {
     const x = new Sym('x', { extendedPositive: true, infinite: true });
     expect(sympyStr(Lt(oo, x))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:218 (7)", () => {
+  it("test_infinite_symbol_inequalities:218 (7)", () => {
     const x = new Sym('x', { extendedPositive: true, infinite: true });
     expect(sympyStr(Gt(oo, x))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:219 (7)", () => {
+  it("test_infinite_symbol_inequalities:219 (7)", () => {
     const x = new Sym('x', { extendedPositive: true, infinite: true });
     expect(sympyStr(Le(oo, x))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:220 (7)", () => {
+  it("test_infinite_symbol_inequalities:220 (7)", () => {
     const x = new Sym('x', { extendedPositive: true, infinite: true });
     expect(sympyStr(Ge(oo, x))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:217 (8)", () => {
+  it("test_infinite_symbol_inequalities:217 (8)", () => {
     const y = new Sym('y', { extendedPositive: true, infinite: true });
     expect(sympyStr(Lt(oo, y))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:218 (8)", () => {
+  it("test_infinite_symbol_inequalities:218 (8)", () => {
     const y = new Sym('y', { extendedPositive: true, infinite: true });
     expect(sympyStr(Gt(oo, y))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:219 (8)", () => {
+  it("test_infinite_symbol_inequalities:219 (8)", () => {
     const y = new Sym('y', { extendedPositive: true, infinite: true });
     expect(sympyStr(Le(oo, y))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:220 (8)", () => {
+  it("test_infinite_symbol_inequalities:220 (8)", () => {
     const y = new Sym('y', { extendedPositive: true, infinite: true });
     expect(sympyStr(Ge(oo, y))).toBe('True');
   });
@@ -1504,67 +1504,67 @@ describe("sympy/core/tests/test_relational.py", () => {
   it("test_infinite_symbol_inequalities:220 (9)", () => {
     expect(sympyStr(Ge(oo, oo))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:223 (7)", () => {
+  it("test_infinite_symbol_inequalities:223 (7)", () => {
     const z = new Sym('z', { extendedNegative: true, infinite: true });
     expect(sympyStr(Lt(oo, z))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:224 (7)", () => {
+  it("test_infinite_symbol_inequalities:224 (7)", () => {
     const z = new Sym('z', { extendedNegative: true, infinite: true });
     expect(sympyStr(Gt(oo, z))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:225 (7)", () => {
+  it("test_infinite_symbol_inequalities:225 (7)", () => {
     const z = new Sym('z', { extendedNegative: true, infinite: true });
     expect(sympyStr(Le(oo, z))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:226 (7)", () => {
+  it("test_infinite_symbol_inequalities:226 (7)", () => {
     const z = new Sym('z', { extendedNegative: true, infinite: true });
     expect(sympyStr(Ge(oo, z))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:227 (7)", () => {
+  it("test_infinite_symbol_inequalities:227 (7)", () => {
     const z = new Sym('z', { extendedNegative: true, infinite: true });
     expect(sympyStr(Lt(z, oo))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:228 (7)", () => {
+  it("test_infinite_symbol_inequalities:228 (7)", () => {
     const z = new Sym('z', { extendedNegative: true, infinite: true });
     expect(sympyStr(Gt(z, oo))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:229 (7)", () => {
+  it("test_infinite_symbol_inequalities:229 (7)", () => {
     const z = new Sym('z', { extendedNegative: true, infinite: true });
     expect(sympyStr(Le(z, oo))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:230 (7)", () => {
+  it("test_infinite_symbol_inequalities:230 (7)", () => {
     const z = new Sym('z', { extendedNegative: true, infinite: true });
     expect(sympyStr(Ge(z, oo))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:223 (8)", () => {
+  it("test_infinite_symbol_inequalities:223 (8)", () => {
     const w = new Sym('w', { extendedNegative: true, infinite: true });
     expect(sympyStr(Lt(oo, w))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:224 (8)", () => {
+  it("test_infinite_symbol_inequalities:224 (8)", () => {
     const w = new Sym('w', { extendedNegative: true, infinite: true });
     expect(sympyStr(Gt(oo, w))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:225 (8)", () => {
+  it("test_infinite_symbol_inequalities:225 (8)", () => {
     const w = new Sym('w', { extendedNegative: true, infinite: true });
     expect(sympyStr(Le(oo, w))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:226 (8)", () => {
+  it("test_infinite_symbol_inequalities:226 (8)", () => {
     const w = new Sym('w', { extendedNegative: true, infinite: true });
     expect(sympyStr(Ge(oo, w))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:227 (8)", () => {
+  it("test_infinite_symbol_inequalities:227 (8)", () => {
     const w = new Sym('w', { extendedNegative: true, infinite: true });
     expect(sympyStr(Lt(w, oo))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:228 (8)", () => {
+  it("test_infinite_symbol_inequalities:228 (8)", () => {
     const w = new Sym('w', { extendedNegative: true, infinite: true });
     expect(sympyStr(Gt(w, oo))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:229 (8)", () => {
+  it("test_infinite_symbol_inequalities:229 (8)", () => {
     const w = new Sym('w', { extendedNegative: true, infinite: true });
     expect(sympyStr(Le(w, oo))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:230 (8)", () => {
+  it("test_infinite_symbol_inequalities:230 (8)", () => {
     const w = new Sym('w', { extendedNegative: true, infinite: true });
     expect(sympyStr(Ge(w, oo))).toBe('False');
   });
@@ -1592,19 +1592,19 @@ describe("sympy/core/tests/test_relational.py", () => {
   it("test_infinite_symbol_inequalities:230 (9)", () => {
     expect(sympyStr(Ge(S.NegativeInfinity, oo))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:233", () => {
+  it("test_infinite_symbol_inequalities:233", () => {
     const z = new Sym('z', { extendedNegative: true, infinite: true });
     expect(sympyStr(Lt(z, 1))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:234", () => {
+  it("test_infinite_symbol_inequalities:234", () => {
     const z = new Sym('z', { extendedNegative: true, infinite: true });
     expect(sympyStr(Gt(z, 1))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:235", () => {
+  it("test_infinite_symbol_inequalities:235", () => {
     const z = new Sym('z', { extendedNegative: true, infinite: true });
     expect(sympyStr(Le(z, 1))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:236", () => {
+  it("test_infinite_symbol_inequalities:236", () => {
     const z = new Sym('z', { extendedNegative: true, infinite: true });
     expect(sympyStr(Ge(z, 1))).toBe('False');
   });
@@ -1624,74 +1624,74 @@ describe("sympy/core/tests/test_relational.py", () => {
     const z = new Sym('z', { extendedNegative: true, infinite: true });
     expect(sympyStr(Ge(z, z))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:239 (2)", () => {
+  it("test_infinite_symbol_inequalities:239 (2)", () => {
     const z = new Sym('z', { extendedNegative: true, infinite: true });
     const w = new Sym('w', { extendedNegative: true, infinite: true });
     expect(sympyStr(Lt(z, w))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:240 (2)", () => {
+  it("test_infinite_symbol_inequalities:240 (2)", () => {
     const z = new Sym('z', { extendedNegative: true, infinite: true });
     const w = new Sym('w', { extendedNegative: true, infinite: true });
     expect(sympyStr(Gt(z, w))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:241 (2)", () => {
+  it("test_infinite_symbol_inequalities:241 (2)", () => {
     const z = new Sym('z', { extendedNegative: true, infinite: true });
     const w = new Sym('w', { extendedNegative: true, infinite: true });
     expect(sympyStr(Le(z, w))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:242 (2)", () => {
+  it("test_infinite_symbol_inequalities:242 (2)", () => {
     const z = new Sym('z', { extendedNegative: true, infinite: true });
     const w = new Sym('w', { extendedNegative: true, infinite: true });
     expect(sympyStr(Ge(z, w))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:239 (3)", () => {
+  it("test_infinite_symbol_inequalities:239 (3)", () => {
     const z = new Sym('z', { extendedNegative: true, infinite: true });
     expect(sympyStr(Lt(z, S.NegativeInfinity))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:240 (3)", () => {
+  it("test_infinite_symbol_inequalities:240 (3)", () => {
     const z = new Sym('z', { extendedNegative: true, infinite: true });
     expect(sympyStr(Gt(z, S.NegativeInfinity))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:241 (3)", () => {
+  it("test_infinite_symbol_inequalities:241 (3)", () => {
     const z = new Sym('z', { extendedNegative: true, infinite: true });
     expect(sympyStr(Le(z, S.NegativeInfinity))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:242 (3)", () => {
+  it("test_infinite_symbol_inequalities:242 (3)", () => {
     const z = new Sym('z', { extendedNegative: true, infinite: true });
     expect(sympyStr(Ge(z, S.NegativeInfinity))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:233 (2)", () => {
+  it("test_infinite_symbol_inequalities:233 (2)", () => {
     const w = new Sym('w', { extendedNegative: true, infinite: true });
     expect(sympyStr(Lt(w, 1))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:234 (2)", () => {
+  it("test_infinite_symbol_inequalities:234 (2)", () => {
     const w = new Sym('w', { extendedNegative: true, infinite: true });
     expect(sympyStr(Gt(w, 1))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:235 (2)", () => {
+  it("test_infinite_symbol_inequalities:235 (2)", () => {
     const w = new Sym('w', { extendedNegative: true, infinite: true });
     expect(sympyStr(Le(w, 1))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:236 (2)", () => {
+  it("test_infinite_symbol_inequalities:236 (2)", () => {
     const w = new Sym('w', { extendedNegative: true, infinite: true });
     expect(sympyStr(Ge(w, 1))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:239 (4)", () => {
+  it("test_infinite_symbol_inequalities:239 (4)", () => {
     const w = new Sym('w', { extendedNegative: true, infinite: true });
     const z = new Sym('z', { extendedNegative: true, infinite: true });
     expect(sympyStr(Lt(w, z))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:240 (4)", () => {
+  it("test_infinite_symbol_inequalities:240 (4)", () => {
     const w = new Sym('w', { extendedNegative: true, infinite: true });
     const z = new Sym('z', { extendedNegative: true, infinite: true });
     expect(sympyStr(Gt(w, z))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:241 (4)", () => {
+  it("test_infinite_symbol_inequalities:241 (4)", () => {
     const w = new Sym('w', { extendedNegative: true, infinite: true });
     const z = new Sym('z', { extendedNegative: true, infinite: true });
     expect(sympyStr(Le(w, z))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:242 (4)", () => {
+  it("test_infinite_symbol_inequalities:242 (4)", () => {
     const w = new Sym('w', { extendedNegative: true, infinite: true });
     const z = new Sym('z', { extendedNegative: true, infinite: true });
     expect(sympyStr(Ge(w, z))).toBe('True');
@@ -1712,19 +1712,19 @@ describe("sympy/core/tests/test_relational.py", () => {
     const w = new Sym('w', { extendedNegative: true, infinite: true });
     expect(sympyStr(Ge(w, w))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:239 (6)", () => {
+  it("test_infinite_symbol_inequalities:239 (6)", () => {
     const w = new Sym('w', { extendedNegative: true, infinite: true });
     expect(sympyStr(Lt(w, S.NegativeInfinity))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:240 (6)", () => {
+  it("test_infinite_symbol_inequalities:240 (6)", () => {
     const w = new Sym('w', { extendedNegative: true, infinite: true });
     expect(sympyStr(Gt(w, S.NegativeInfinity))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:241 (6)", () => {
+  it("test_infinite_symbol_inequalities:241 (6)", () => {
     const w = new Sym('w', { extendedNegative: true, infinite: true });
     expect(sympyStr(Le(w, S.NegativeInfinity))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:242 (6)", () => {
+  it("test_infinite_symbol_inequalities:242 (6)", () => {
     const w = new Sym('w', { extendedNegative: true, infinite: true });
     expect(sympyStr(Ge(w, S.NegativeInfinity))).toBe('True');
   });
@@ -1740,35 +1740,35 @@ describe("sympy/core/tests/test_relational.py", () => {
   it("test_infinite_symbol_inequalities:236 (3)", () => {
     expect(sympyStr(Ge(S.NegativeInfinity, 1))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:239 (7)", () => {
+  it("test_infinite_symbol_inequalities:239 (7)", () => {
     const z = new Sym('z', { extendedNegative: true, infinite: true });
     expect(sympyStr(Lt(S.NegativeInfinity, z))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:240 (7)", () => {
+  it("test_infinite_symbol_inequalities:240 (7)", () => {
     const z = new Sym('z', { extendedNegative: true, infinite: true });
     expect(sympyStr(Gt(S.NegativeInfinity, z))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:241 (7)", () => {
+  it("test_infinite_symbol_inequalities:241 (7)", () => {
     const z = new Sym('z', { extendedNegative: true, infinite: true });
     expect(sympyStr(Le(S.NegativeInfinity, z))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:242 (7)", () => {
+  it("test_infinite_symbol_inequalities:242 (7)", () => {
     const z = new Sym('z', { extendedNegative: true, infinite: true });
     expect(sympyStr(Ge(S.NegativeInfinity, z))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:239 (8)", () => {
+  it("test_infinite_symbol_inequalities:239 (8)", () => {
     const w = new Sym('w', { extendedNegative: true, infinite: true });
     expect(sympyStr(Lt(S.NegativeInfinity, w))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:240 (8)", () => {
+  it("test_infinite_symbol_inequalities:240 (8)", () => {
     const w = new Sym('w', { extendedNegative: true, infinite: true });
     expect(sympyStr(Gt(S.NegativeInfinity, w))).toBe('False');
   });
-  it.fails("test_infinite_symbol_inequalities:241 (8)", () => {
+  it("test_infinite_symbol_inequalities:241 (8)", () => {
     const w = new Sym('w', { extendedNegative: true, infinite: true });
     expect(sympyStr(Le(S.NegativeInfinity, w))).toBe('True');
   });
-  it.fails("test_infinite_symbol_inequalities:242 (8)", () => {
+  it("test_infinite_symbol_inequalities:242 (8)", () => {
     const w = new Sym('w', { extendedNegative: true, infinite: true });
     expect(sympyStr(Ge(S.NegativeInfinity, w))).toBe('True');
   });
@@ -4848,7 +4848,7 @@ describe("sympy/core/tests/test_relational.py", () => {
   //   assert rel_check(a, r)
   //   => True
   it.todo("test_issue_8245:708");
-  it.fails("test_issue_8245:710", () => {
+  it("test_issue_8245:710", () => {
     expect(sympyStr(Relational(fn('log', [new Add([new Pow(fn('cos', [rational(2)], { evaluate: false }), rational(2)), new Pow(fn('sin', [rational(2)], { evaluate: false }), rational(2))])], { evaluate: false }), rational(0), '==', { evaluate: true }))).toBe('True');
   });
   it("test_issue_8449:715", () => {
@@ -4895,7 +4895,7 @@ describe("sympy/core/tests/test_relational.py", () => {
     const x = new Sym('x');
     expect(sympyStr(simplify(Relational(rational(1), x, '<', { evaluate: false }), { inverse: false, rational: false, doit: true, ratio: 0 }))).not.toBe('x > 1');
   });
-  it.fails("test_simplify_relational:740", () => {
+  it("test_simplify_relational:740", () => {
     expect(sympyStr(simplify(Relational(new Add([new Mul([rational(-1), new Pow(new Add([new Pow(rational(2), new Mul([rational(3, 2), pi])), new Pow(rational(6), pi)]), new Pow(pi, rational(-1)))]), new Mul([rational(2), new Pow(new Add([new Pow(rational(2), new Mul([rational(1, 2), pi])), new Pow(rational(3), pi)]), new Pow(pi, rational(-1)))])]), rational(0), '<', { evaluate: false }), { inverse: false, rational: false, doit: true }))).toBe('False');
   });
   it("test_simplify_relational:743", () => {
@@ -5104,15 +5104,15 @@ describe("sympy/core/tests/test_relational.py", () => {
     const x = new Sym('x');
     expect(sympyStr(simplify(Relational(new Mul([rational(-1), x]), rational(2), '<', { evaluate: false })))).toBe('x > -2');
   });
-  it.fails("test_simplify_relational:805", () => {
+  it("test_simplify_relational:805", () => {
     const x = new Sym('x');
     expect(sympyStr(simplify(Relational(new Mul([x, new Add([E, new Mul([rational(-1), fn('exp_polar', [rational(1)])])])]), rational(1), '>', { evaluate: false }), { inverse: false, rational: false, doit: true }))).toBe('False');
   });
-  it.fails("test_simplify_relational:807", () => {
+  it("test_simplify_relational:807", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(simplify(Relational(new Add([new Mul([x, new Add([E, new Mul([rational(-1), fn('exp_polar', [rational(1)])])])]), new Mul([y, new Add([new Mul([rational(-2), fn('exp_polar', [rational(1)])]), new Mul([rational(2), E])])])]), rational(1), '>', { evaluate: false }), { inverse: false, rational: false, doit: true }))).toBe('False');
   });
-  it.fails("test_simplify_relational:808", () => {
+  it("test_simplify_relational:808", () => {
     const [y, x] = symbols('y x');
     expect(sympyStr(simplify(Relational(new Add([y, new Mul([x, new Add([E, new Mul([rational(-1), fn('exp_polar', [rational(1)])])])])]), new Add([rational(1), y]), '>', { evaluate: false }), { inverse: false, rational: false, doit: true }))).toBe('False');
   });
@@ -5337,11 +5337,11 @@ describe("sympy/core/tests/test_relational.py", () => {
     const x = new Sym('x');
     expect(sympyStr(Relational(new Pow(new Add([rational(1), new Pow(x, rational(-1))]), rational(-1)), rational(1), '==', { evaluate: false }).subs(x, zoo))).toBe('True');
   });
-  it.fails("test_issue_10401:912", () => {
+  it("test_issue_10401:912", () => {
     const inf = new Sym('inf', { finite: true });
     expect(sympyStr(Relational(new Pow(new Add([rational(1), new Pow(inf, rational(-1))]), rational(-1)), rational(1), '==', { evaluate: true }))).toBe('False');
   });
-  it.fails("test_issue_10401:915", () => {
+  it("test_issue_10401:915", () => {
     const inf = new Sym('inf', { finite: true });
     const inf_ = new Sym('inf', { infinite: true });
     expect(sympyStr(Relational(inf, inf_, '==', { evaluate: true }))).toBe('False');
@@ -5360,12 +5360,12 @@ describe("sympy/core/tests/test_relational.py", () => {
   it("test_issue_10401:917 (2)", () => {
     expect(sympyStr(symbols('inf', { infinite: true }))).not.toBe('inf2');
   });
-  it.fails("test_issue_10401:918", () => {
+  it("test_issue_10401:918", () => {
     const infp = new Sym('infp', { infinite: true, extendedPositive: true });
     const infp1 = new Sym('infp1', { infinite: true, extendedPositive: true });
     expect(sympyStr(Relational(infp, infp1, '==', { evaluate: true }))).toBe('True');
   });
-  it.fails("test_issue_10401:919", () => {
+  it("test_issue_10401:919", () => {
     const infp = new Sym('infp', { infinite: true, extendedPositive: true });
     const infn = new Sym('infn', { infinite: true, extendedNegative: true });
     expect(sympyStr(Relational(infp, infn, '==', { evaluate: true }))).toBe('False');
@@ -5379,15 +5379,15 @@ describe("sympy/core/tests/test_relational.py", () => {
   it("test_issue_10401:922", () => {
     expect(sympyStr(Relational(new Add([rational(1), new Mul([oo, I])]), new Add([rational(2), new Mul([oo, I])]), '==', { evaluate: true }))).toBe('False');
   });
-  it.fails("test_issue_10401:923", () => {
+  it("test_issue_10401:923", () => {
     const infx = new Sym('infx', { infinite: true, extendedReal: true });
     expect(sympyStr(Relational(new Add([rational(1), new Mul([oo, I])]), new Add([rational(2), new Mul([I, infx])]), '==', { evaluate: true }))).toBe('False');
   });
-  it.fails("test_issue_10401:924", () => {
+  it("test_issue_10401:924", () => {
     const infx = new Sym('infx', { infinite: true, extendedReal: true });
     expect(sympyStr(Relational(new Add([rational(1), new Mul([oo, I])]), new Add([rational(2), infx]), '==', { evaluate: true }))).toBe('False');
   });
-  it.fails("test_issue_10401:929", () => {
+  it("test_issue_10401:929", () => {
     expect(sympyStr(Relational(zoo, new Add([new Pow(rational(2), rational(1, 2)), new Mul([oo, I])]), '==', { evaluate: true }))).toBe('False');
   });
   it("test_issue_10401:930", () => {
@@ -5397,7 +5397,7 @@ describe("sympy/core/tests/test_relational.py", () => {
   //   assert Eq(i*I, r) not in (T, F)
   //   => False
   it.todo("test_issue_10401:933");
-  it.fails("test_issue_10401:934", () => {
+  it("test_issue_10401:934", () => {
     const infx = new Sym('infx', { infinite: true, extendedReal: true });
     const sym1 = new Sym('inf~x', { infinite: true, extendedReal: false });
     expect(sympyStr(Relational(infx, sym1, '==', { evaluate: true }))).toBe('False');
@@ -5417,17 +5417,17 @@ describe("sympy/core/tests/test_relational.py", () => {
     const inf2 = new Sym('inf2', { infinite: true });
     expect(sympyStr(Relational(new Mul([inf, new Pow(inf2, rational(-1))]), rational(0), '==', { evaluate: true }))).toBe('False');
   });
-  it.fails("test_issue_10401:938", () => {
+  it("test_issue_10401:938", () => {
     const inf = new Sym('inf', { infinite: true });
     const inf_ = new Sym('inf', { finite: true });
     expect(sympyStr(Relational(new Mul([inf, new Pow(inf_, rational(-1))]), rational(0), '==', { evaluate: true }))).toBe('False');
   });
-  it.fails("test_issue_10401:939", () => {
+  it("test_issue_10401:939", () => {
     const inf = new Sym('inf', { finite: true });
     const inf_ = new Sym('inf', { infinite: true });
     expect(sympyStr(Relational(new Mul([inf, new Pow(inf_, rational(-1))]), rational(0), '==', { evaluate: true }))).toBe('True');
   });
-  it.fails("test_issue_10401:940", () => {
+  it("test_issue_10401:940", () => {
     const z = new Sym('z', { zero: true });
     const nz = new Sym('nz', { zero: false, finite: true });
     expect(sympyStr(Relational(new Mul([z, new Pow(nz, rational(-1))]), rational(0), '==', { evaluate: true }))).toBe('True');
@@ -5450,7 +5450,7 @@ describe("sympy/core/tests/test_relational.py", () => {
   //   assert Eq(inf, -inf) not in (T, F)
   //   => False
   it.todo("test_issue_10401:945");
-  it.fails("test_issue_10401:947", () => {
+  it("test_issue_10401:947", () => {
     const inf = new Sym('inf', { finite: true });
     expect(sympyStr(Relational(new Mul([inf, new Pow(new Add([rational(1), inf]), rational(-1))]), rational(1), '==', { evaluate: true }))).toBe('False');
   });
@@ -5458,7 +5458,7 @@ describe("sympy/core/tests/test_relational.py", () => {
     const o = new Sym('o', { odd: true });
     expect(sympyStr(Relational(o, new Mul([rational(2), o]), '==', { evaluate: true }))).toBe('False');
   });
-  it.fails("test_issue_10401:953", () => {
+  it("test_issue_10401:953", () => {
     const p = new Sym('p', { positive: true });
     expect(sympyStr(Relational(new Mul([p, new Pow(new Add([rational(-1), p]), rational(-1))]), rational(1), '==', { evaluate: true }))).toBe('False');
   });
@@ -5492,55 +5492,55 @@ describe("sympy/core/tests/test_relational.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_issues_13081_12583_12534:972", () => {
+  it("test_issues_13081_12583_12534:972", () => {
     expect(sympyStr(Lt(rational(905502432259640373n, 288230376151711744n), pi))).toBe('False');
   });
-  it.fails("test_issues_13081_12583_12534:973", () => {
+  it("test_issues_13081_12583_12534:973", () => {
     expect(sympyStr(Gt(rational(905502432259640373n, 288230376151711744n), pi))).toBe('True');
   });
   it("test_issues_13081_12583_12534:977", () => {
     expect(sympyStr(Ge(new Add([new Pow(rational(2), rational(1, 4)), new Mul([rational(2), new Pow(new Add([rational(10), new Mul([rational(-8), new Pow(new Add([rational(2), new Mul([rational(-1), new Pow(rational(2), rational(1, 2))])]), rational(-1, 2))]), new Mul([rational(4), new Pow(rational(2), rational(1, 2)), new Add([rational(-1), new Pow(new Add([rational(2), new Mul([rational(-1), new Pow(rational(2), rational(1, 2))])]), rational(-1, 2))])])]), rational(-1, 2))])]), 0))).toBe('True');
   });
-  it.fails("test_issues_13081_12583_12534:985", () => {
+  it("test_issues_13081_12583_12534:985", () => {
     expect(sympyStr(Lt(rational(927234490633871723825n, 295147905179352825856n), pi))).toBe('True');
   });
-  it.fails("test_issues_13081_12583_12534:985 (2)", () => {
+  it("test_issues_13081_12583_12534:985 (2)", () => {
     expect(sympyStr(Lt(pi, rational(3708937962535486895301n, 1180591620717411303424n)))).toBe('True');
   });
-  it.fails("test_issues_13081_12583_12534:985 (3)", () => {
+  it("test_issues_13081_12583_12534:985 (3)", () => {
     expect(sympyStr(Lt(rational(7595904947272677161575987n, 2417851639229258349412352n), pi))).toBe('True');
   });
-  it.fails("test_issues_13081_12583_12534:985 (4)", () => {
+  it("test_issues_13081_12583_12534:985 (4)", () => {
     expect(sympyStr(Lt(pi, rational(60767239578181417292607897n, 19342813113834066795298816n)))).toBe('True');
   });
-  it.fails("test_issues_13081_12583_12534:985 (5)", () => {
+  it("test_issues_13081_12583_12534:985 (5)", () => {
     expect(sympyStr(Lt(rational(7778206666007221413453810769n, 2475880078570760549798248448n), pi))).toBe('True');
   });
-  it.fails("test_issues_13081_12583_12534:985 (6)", () => {
+  it("test_issues_13081_12583_12534:985 (6)", () => {
     expect(sympyStr(Lt(pi, rational(15556413332014442826907621539n, 4951760157141521099596496896n)))).toBe('True');
   });
-  it.fails("test_issues_13081_12583_12534:985 (7)", () => {
+  it("test_issues_13081_12583_12534:985 (7)", () => {
     expect(sympyStr(Lt(rational(1019505104126898525104217885171767n, 324518553658426726783156020576256n), pi))).toBe('True');
   });
-  it.fails("test_issues_13081_12583_12534:985 (8)", () => {
+  it("test_issues_13081_12583_12534:985 (8)", () => {
     expect(sympyStr(Lt(pi, rational(32624163332060752803334972325496545n, 10384593717069655257060992658440192n)))).toBe('True');
   });
-  it.fails("test_issues_13081_12583_12534:985 (9)", () => {
+  it("test_issues_13081_12583_12534:985 (9)", () => {
     expect(sympyStr(Lt(rational(16703571626015105435307505830654230989n, 5316911983139663491615228241121378304n), pi))).toBe('True');
   });
-  it.fails("test_issues_13081_12583_12534:985 (10)", () => {
+  it("test_issues_13081_12583_12534:985 (10)", () => {
     expect(sympyStr(Lt(pi, rational(1069028584064966747859680373161870783301n, 340282366920938463463374607431768211456n)))).toBe('True');
   });
-  it.fails("test_issues_13081_12583_12534:985 (11)", () => {
+  it("test_issues_13081_12583_12534:985 (11)", () => {
     expect(sympyStr(Lt(rational(70059857285281660787732012935536363654390793n, 22300745198530623141535718272648361505980416n), pi))).toBe('True');
   });
-  it.fails("test_issues_13081_12583_12534:985 (12)", () => {
+  it("test_issues_13081_12583_12534:985 (12)", () => {
     expect(sympyStr(Lt(pi, rational(280239429141126643150928051742145454617563173n, 89202980794122492566142873090593446023921664n)))).toBe('True');
   });
-  it.fails("test_issues_13081_12583_12534:985 (13)", () => {
+  it("test_issues_13081_12583_12534:985 (13)", () => {
     expect(sympyStr(Lt(rational(2295721403524109460692402599871655564227077512209n, 730750818665451459101842416358141509827966271488n), pi))).toBe('True');
   });
-  it.fails("test_issues_13081_12583_12534:985 (14)", () => {
+  it("test_issues_13081_12583_12534:985 (14)", () => {
     expect(sympyStr(Lt(pi, rational(73463084912771502742156883195892978055266480390691n, 23384026197294446691258957323460528314494920687616n)))).toBe('True');
   });
   it("test_issues_13081_12583_12534:38", () => {
@@ -9619,39 +9619,39 @@ describe("sympy/functions/elementary/tests/test_piecewise.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(Piecewise([x, piecewise([Relational(y, rational(1), '<', { evaluate: false }), Relational(x, rational(0), '>', { evaluate: false })], [Relational(y, rational(1), '>', { evaluate: false }), true], { evaluate: false })], { evaluate: true }))).toBe('Piecewise((x, ITE(x > 0, y < 1, y > 1)))');
   });
-  it.fails("test_Piecewise_rewrite_as_ITE:1315", () => {
+  it("test_Piecewise_rewrite_as_ITE:1315", () => {
     const [a, x, b] = symbols('a x b');
     expect(sympyStr(rewrite(Piecewise([a, Relational(x, rational(1), '<', { evaluate: false })], [b, Relational(x, rational(1), '>=', { evaluate: false })], { evaluate: true }), 'ITE'))).toBe('ITE(x < 1, a, b)');
   });
-  it.fails("test_Piecewise_rewrite_as_ITE:1316", () => {
+  it("test_Piecewise_rewrite_as_ITE:1316", () => {
     const [a, x, b] = symbols('a x b');
     expect(sympyStr(rewrite(Piecewise([a, Relational(x, rational(1), '<', { evaluate: false })], [b, Relational(x, oo, '<', { evaluate: false })], { evaluate: true }), 'ITE'))).toBe('ITE(x < 1, a, b)');
   });
-  it.fails("test_Piecewise_rewrite_as_ITE:1317", () => {
+  it("test_Piecewise_rewrite_as_ITE:1317", () => {
     const [a, x, b, y, c] = symbols('a x b y c');
     expect(sympyStr(rewrite(Piecewise([a, Relational(x, rational(1), '<', { evaluate: false })], [b, Or(Relational(x, oo, '<', { evaluate: false }), Relational(y, rational(1), '<', { evaluate: false }))], [c, Relational(y, rational(0), '>', { evaluate: false })], { evaluate: true }), 'ITE'))).toBe('ITE(x < 1, a, b)');
   });
-  it.fails("test_Piecewise_rewrite_as_ITE:1319", () => {
+  it("test_Piecewise_rewrite_as_ITE:1319", () => {
     const [a, x, b] = symbols('a x b');
     expect(sympyStr(rewrite(Piecewise([a, Relational(x, rational(1), '<', { evaluate: false })], [b, true], { evaluate: true }), 'ITE'))).toBe('ITE(x < 1, a, b)');
   });
-  it.fails("test_Piecewise_rewrite_as_ITE:1320", () => {
+  it("test_Piecewise_rewrite_as_ITE:1320", () => {
     const [a, x, b, c] = symbols('a x b c');
     expect(sympyStr(rewrite(Piecewise([a, Relational(x, rational(1), '<', { evaluate: false })], [b, Relational(x, rational(2), '<', { evaluate: false })], [c, true], { evaluate: true }), 'ITE'))).toBe('ITE(x < 1, a, ITE(x < 2, b, c))');
   });
-  it.fails("test_Piecewise_rewrite_as_ITE:1322", () => {
+  it("test_Piecewise_rewrite_as_ITE:1322", () => {
     const [a, x, b, y, c] = symbols('a x b y c');
     expect(sympyStr(rewrite(Piecewise([a, Relational(x, rational(1), '<', { evaluate: false })], [b, Relational(y, rational(2), '<', { evaluate: false })], [c, true], { evaluate: true }), 'ITE'))).toBe('ITE(x < 1, a, ITE(y < 2, b, c))');
   });
-  it.fails("test_Piecewise_rewrite_as_ITE:1324", () => {
+  it("test_Piecewise_rewrite_as_ITE:1324", () => {
     const [a, x, b, c, y] = symbols('a x b c y');
     expect(sympyStr(rewrite(Piecewise([a, Relational(x, rational(1), '<', { evaluate: false })], [b, Relational(x, oo, '<', { evaluate: false })], [c, Relational(y, rational(1), '<', { evaluate: false })], { evaluate: true }), 'ITE'))).toBe('ITE(x < 1, a, b)');
   });
-  it.fails("test_Piecewise_rewrite_as_ITE:1326", () => {
+  it("test_Piecewise_rewrite_as_ITE:1326", () => {
     const [a, x, c, y, b, d] = symbols('a x c y b d');
     expect(sympyStr(rewrite(Piecewise([a, Relational(x, rational(1), '<', { evaluate: false })], [c, Relational(y, rational(1), '<', { evaluate: false })], [b, Relational(x, oo, '<', { evaluate: false })], [d, true], { evaluate: true }), 'ITE'))).toBe('ITE(x < 1, a, ITE(y < 1, c, b))');
   });
-  it.fails("test_Piecewise_rewrite_as_ITE:1328", () => {
+  it("test_Piecewise_rewrite_as_ITE:1328", () => {
     const [a, x, b, y] = symbols('a x b y');
     expect(sympyStr(rewrite(Piecewise([a, Relational(x, rational(0), '<', { evaluate: false })], [b, Or(Relational(x, oo, '<', { evaluate: false }), Relational(y, rational(1), '<', { evaluate: false }))], { evaluate: true }), 'ITE'))).toBe('ITE(x < 0, a, b)');
   });

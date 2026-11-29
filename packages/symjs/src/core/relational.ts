@@ -6,13 +6,13 @@ import type { Expr, ExprLike, RelOp } from './nodes';
 import { Add, BoolAtom, Mul, Rational, Rel, S, Sym, impl } from './nodes';
 import { add, mul, pow, splitCoeff, sympify } from './ops';
 import { BasicNode } from './basic';
-import { canonicalRelation, rel } from './logic';
+import { canonicalRelation, numericSign, rel } from './logic';
 import type { Assumption } from './refine';
 import { ask, Q } from './refine';
 import type { Truth } from './truth';
 import { truthNot } from './truth';
 import { isPositive } from './assumptions';
-import { isPolynomial } from './methods';
+import { coeff, isPolynomial } from './methods';
 import { gcd, lcm } from './numbers';
 import { first } from './guard';
 import { compareKeys, sortKey } from '../printing/sortkey';
@@ -202,11 +202,19 @@ export function simplifyRelation(relation: Rel, simplify: (e: Expr) => Expr): Ex
   const canonical = canonicalRelation(r);
   if (r.args.some((a) => a instanceof BoolAtom)) return canonical;
   let difference = add(r.lhs, mul(-1, r.rhs));
+  // SymPy: a closed difference compares as its numerical value
+  if (difference.isNumber && numericSign(difference) === 0) return rel(r.op, S.Zero, S.Zero);
   if (difference instanceof Mul) {
     const factors = difference.args.filter((f) => !f.isNumber || isPositive(f) !== true);
     difference = mul(...factors);
   }
   difference = impl.expand(difference);
+  // SymPy linear_coeffs: a symbol whose (numeric) coefficient vanishes drops out
+  for (const x of difference.freeSymbols()) {
+    if (!(x instanceof Sym)) continue;
+    const c = coeff(difference, x);
+    if (c.isNumber && !(c instanceof Rational) && numericSign(c) === 0) difference = impl.expand(add(difference, mul(-1, c, x)));
+  }
   if (difference instanceof Rational) return rel(r.op, difference, S.Zero);
   const terms = difference instanceof Add ? difference.args : [difference];
   let constant: Expr = S.Zero;

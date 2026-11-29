@@ -372,6 +372,14 @@ export interface Impl {
   sin?(e: Expr): Expr;
   sign?(e: Expr): Expr;
   isReal?(e: Expr): boolean | undefined;
+  /** A named assumption of an expression as SymPy's `expr.is_<fact>` gives it (registered by core/exprfacts). */
+  fact?(e: Expr, name: string): boolean | undefined;
+  /**
+   * Splits an expression into its numerator and denominator (registered by core/methods).
+   *
+   * @see SymPy `sympy.core.expr.Expr.as_numer_denom`
+   */
+  asNumerDenom?(e: Expr): [Expr, Expr];
   rationalFromFloat?(f: Float): Rational;
   couldExtractMinusSign?(e: Expr): boolean;
   /**

@@ -7,9 +7,9 @@
  */
 
 import type { Expr, ExprLike, RewriteRule } from '../core/nodes';
-import { Add, Constant, Dummy, ExtensionExpr, Fn, Integral, Mul, Piecewise, Pow, Rational, Rel, S, UndefFn, impl, registerRewrite as addRewrite, rewriteRules } from '../core/nodes';
+import { Add, Constant, Dummy, ExtensionExpr, Fn, Integral, Mul, Piecewise, Pow, Rational, Rel, S, Sym, UndefFn, impl, registerRewrite as addRewrite, rewriteRules } from '../core/nodes';
 import { Eq, Ge, Gt, Lt, Ne, piecewise, rel } from '../core/logic';
-import { BoolOp, and } from '../core/boolalg';
+import { BoolOp, and, or } from '../core/boolalg';
 import { Mod } from '../functions/mod';
 import { isIntegerQ, isNegative, isNonNegative, isNonZero, isPositive, isReal, isZero } from '../core/assumptions';
 import { add, exp, mul, pow, sqrt, sympify } from '../core/ops';
@@ -459,17 +459,49 @@ reg2('atan2', 'arg', (y, x) => {
 });
 // complex functions
 reg1('arg', 'atan2', (a) => fn('atan2', [im(a), re(a)]));
+// SymPy Piecewise._eval_rewrite_as_ITE: the conditions up to the first one that is True or
+// completes the covering of the reals by the conditions on its symbol
 registerRewrite('Piecewise', 'ITE', (args, self) => {
-  if (!(self instanceof Piecewise) || args.at(-1) !== S.true) return undefined;
-  const boolean = (value: Expr): boolean => value === S.true || value === S.false || value.kind === 'Rel' || value.kind === 'BoolOp';
-  let result = at(args, -2);
-  if (!boolean(result)) return undefined;
-  for (let i = args.length - 4; i >= 0; i -= 2) {
-    const value = at(args, i);
-    if (!boolean(value)) return undefined;
-    result = new BoolOp('ITE', [at(args, i + 1), value, result]);
+  if (!(self instanceof Piecewise)) return undefined;
+  const boolean = (value: Expr): boolean => value instanceof Sym || value === S.true || value === S.false || value.kind === 'Rel' || value.kind === 'BoolOp';
+  const pairs: [Expr, Expr][] = [];
+  for (let i = 0; i + 1 < args.length; i += 2) pairs.push([at(args, i), at(args, i + 1)]);
+  if (pairs.some(([value]) => !boolean(value))) return undefined;
+  const byFree = new Map<string, Expr[]>();
+  const covers = (conditions: readonly Expr[]): boolean => {
+    try {
+      const set = impl.asSet?.(or(...conditions));
+      return set !== undefined && (String(set) === 'Reals' || String(set) === 'UniversalSet');
+    } catch {
+      return false;
+    }
+  };
+  let last: Expr | undefined;
+  let end = 0;
+  for (const [i, [value, condition]] of pairs.entries()) {
+    if (condition === S.true) {
+      [last, end] = [value, i];
+      break;
+    }
+    for (const c of condition instanceof BoolOp && condition.op === 'Or' ? condition.args : [condition]) {
+      const free = [...c.freeSymbols()];
+      if (free.length === 0) continue;
+      const key = at(free, 0).key;
+      const known = byFree.get(key) ?? [];
+      byFree.set(key, [...known, c]);
+      if (free.length === 1 && covers([...known, c])) {
+        [last, end] = [value, i];
+        break;
+      }
+    }
+    if (last !== undefined) break;
   }
-  return result;
+  if (last === undefined) return undefined;
+  for (let i = end - 1; i >= 0; i--) {
+    const [value, condition] = at(pairs, i);
+    last = new BoolOp('ITE', [condition, value, last]);
+  }
+  return last;
 });
 reg1('re', 'im', (a) => add(a, mul(-1, I, im(a))));
 reg1('im', 're', (a) => mul(neg(I), add(a, neg(re(a)))));
