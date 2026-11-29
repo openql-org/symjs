@@ -380,6 +380,13 @@ export interface Impl {
    * @see SymPy `sympy.core.expr.Expr.as_numer_denom`
    */
   asNumerDenom?(e: Expr): [Expr, Expr];
+  /**
+   * The series of an inverse function about a point on its branch cut, approached from the direction
+   * cdir (registered by series/series); undefined when no correction applies.
+   *
+   * @see SymPy `sympy.functions.elementary.hyperbolic.atanh._eval_nseries`
+   */
+  nseriesBranch?(e: Expr, x: Sym, series: Expr, cdir: number): Expr | undefined;
   rationalFromFloat?(f: Float): Rational;
   couldExtractMinusSign?(e: Expr): boolean;
   /**

@@ -318,6 +318,8 @@ const evalLog: Evaluator = (x, ...more) => {
     if (x.p === 1n && x.q !== 1n) return neg(log(Rational.of(x.q, 1n)));
   }
   if (x instanceof Constant && x.name === 'E') return S.One;
+  // SymPy log.eval: log(oo*I) and log(-oo*I) are oo
+  if (x instanceof Mul && x.args.length === 2 && x.args[1] === S.I && x.args[0] instanceof Special && (x.args[0].name === 'oo' || x.args[0].name === '-oo')) return S.Infinity;
   if (x instanceof Mul && x.freeSymbols().size === 0) {
     const reciprocal = x.args.find((term): term is Pow => term instanceof Pow && term.exp.equals(S.NegOne)
       && term.base instanceof Fn && term.base.name === 'abs');
@@ -1029,6 +1031,8 @@ export function fn(name: FnName, args: readonly ExprLike[], opts: { evaluate?: b
   const form = lim && x0 !== undefined ? infiniteForm(x0) : undefined;
   const l = lim && form ? lim(form) : undefined;
   if (l !== undefined) return l;
+  // (SymPy: these functions of nan are nan)
+  if (x0 === S.NaN && rest.length === 0 && NAN_TO_NAN.has(name)) return S.NaN;
   const ev = evaluators[name];
   const v = ev && x0 !== undefined ? ev(x0, ...rest) : undefined;
   if (v !== undefined) return v;
@@ -1041,6 +1045,8 @@ export function fn(name: FnName, args: readonly ExprLike[], opts: { evaluate?: b
   if (maxPrec > 0 && Math.min(...precs) > 0) return impl.evalf(f, precToDps(maxPrec));
   return f;
 }
+
+const NAN_TO_NAN: ReadonlySet<string> = new Set(['sinh', 'cosh', 'tanh', 'coth', 'sech', 'csch', 'asin', 'acos', 'atan', 'acot', 'asinh', 'acosh', 'atanh', 'acoth']);
 
 /** SymPy Function._should_evalf: the precision of a Float (or pure complex Float) argument, else -1. */
 function shouldEvalf(a: Expr): number {

@@ -1854,7 +1854,10 @@ export function nseries(
     return piecewise(...e.pairs.map(([value, condition]) => [nseries(value, x, x0, n, opts), condition] as const));
   }
   const dir = opts.cdir ? (opts.cdir < 0 ? '-' : '+') : opts.dir;
-  return impl.series(e, x, x0, n, dir, { logx: opts.logx, local: variable !== undefined && opts.dir !== '-' });
+  const result = impl.series(e, x, x0, n, dir, { logx: opts.logx, local: variable !== undefined && opts.dir !== '-' });
+  // (SymPy _eval_nseries of the inverse functions: the side of a branch cut)
+  const branch = sympify(x0).equals(S.Zero) ? impl.nseriesBranch?.(e, x, result, opts.cdir ?? 0) : undefined;
+  return branch ?? result;
 }
 
 /** An expression that can be applied to arguments (a Lambda, a random process, ...: SymPy callable()). */

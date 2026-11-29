@@ -11,12 +11,11 @@
 
 import type { Expr, ExprLike, FnName } from '../../core/nodes';
 import { defined, first, pair } from '../../core/guard';
-import { Add, Float, Fn, Mul, Rational, S, Special, registerFunctionHeads } from '../../core/nodes';
+import { Add, Float, Fn, Mul, Rational, S, Special, Sym, registerFunctionHeads } from '../../core/nodes';
 import { add, couldExtractMinusSign, mul, neg, pow, splitCoeff, sqrt } from '../../core/ops';
 import { asCoefficient, asIndependent } from '../../core/methods';
 import { NotImplementedError } from '../../core/errors';
 import { expandMul } from '../../simplify/expand';
-import type { Sym } from '../../core/nodes';
 import { ratMod } from '../../core/num';
 import { AccumBounds } from '../../core/accumbounds';
 import { isIntegerQ, isReal } from '../../core/assumptions';
@@ -296,7 +295,7 @@ const I = S.I;
 const pi = S.Pi;
 const half = Rational.of(1, 2);
 const div = (a: ExprLike, b: ExprLike): Expr => mul(a, pow(b, -1));
-const isZero = (e: Expr): boolean => e instanceof Rational && e.isZero;
+const isZero = (e: Expr): boolean => e instanceof Rational && e.isZero || e instanceof Sym && e.assumptions.zero === true;
 const isOne = (e: Expr): boolean => e instanceof Rational && e.isOne;
 const isNegOne = (e: Expr): boolean => e instanceof Rational && e.p === -1n && e.q === 1n;
 const isOo = (e: Expr): boolean => e instanceof Special && e.name === 'oo';

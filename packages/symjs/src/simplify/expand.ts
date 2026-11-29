@@ -314,6 +314,10 @@ function expandLogNode(e: Expr, force: boolean, factor: boolean): Expr {
     }
     return pp ? mul(exponent, log(Rational.of(base))) : e;
   }
+  // the log of a product of positive terms is the sum of their logs
+  if (a instanceof Concrete && a.kind2 === 'Product' && (force || isPositive(a.function) === true)) {
+    return new Concrete('Sum', [expandLogNode(log(a.function), force, factor), ...a.args.slice(1)]);
+  }
   if (a instanceof Mul) {
     // positive (or polar) factors are split off, negative ones as log(-f) with -1 left inside
     const terms: Expr[] = [];

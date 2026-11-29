@@ -410,6 +410,8 @@ function evalLambertW(x: Expr, k?: Expr): Expr | undefined {
     if (x.key === minusInvE.key) return S.NegOne;
     if (x instanceof Rational && x.isZero) return S.NegativeInfinity;
   }
+  // SymPy LambertW.eval: every branch other than the principal one is -oo at 0
+  if (x instanceof Rational && x.isZero && k instanceof Rational && k.isInteger) return S.NegativeInfinity;
   return undefined;
 }
 
