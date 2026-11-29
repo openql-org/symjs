@@ -48,7 +48,7 @@ import { factorTerms } from '../simplify/exprtools';
 import { asNumerDenom, asRealImag, isConstantTruth, isPolynomial } from '../core/methods';
 import { expandFunc } from '../functions/special/special';
 import { divisors, perfectPower } from '../ntheory/factor';
-import { sqrtdenest } from '../simplify/sqrtdenest';
+import { sqrtDepth, sqrtdenest } from '../simplify/sqrtdenest';
 import { powdenest } from '../simplify/powsimp';
 import { isSym, splitVariadic, type Variadic } from '../core/variadic';
 
@@ -228,39 +228,294 @@ export function denoms(expr: ExprLike, ...symbols: Sym[]): Set<Expr> {
  * unrad(ex`x**(5/6) + 2`); // => [x**5 - 64, []]
  * ```
  */
+/** The number of solves running inside unrad. */
+let unradNesting = 0;
+
+/** The state SymPy's unrad passes to its recursive calls. */
+interface UnradState {
+  cov: Expr[];
+  n?: number;
+  rpt: number;
+  reverse?: boolean;
+}
+
+/** SymPy _mexpand(e, recursive=True): products and integer powers of sums expanded until nothing changes. */
+function mexpand(e: Expr): Expr {
+  let was: Expr | undefined;
+  let r = e;
+  for (let i = 0; i < 20 && (was === undefined || !was.equals(r)); i++) {
+    was = r;
+    r = expandMul(r);
+  }
+  return r;
+}
+
+/** The leading rational denominator of the exponent of a power (SymPy unrad._Q), else 1. */
+function radicalOrder(p: Expr): bigint {
+  const e = asBaseExp(p)[1];
+  if (e instanceof Rational) return e.q;
+  const c = e instanceof Mul ? first(e.args) : undefined;
+  return c instanceof Rational ? c.q : 1n;
+}
+
+/** The generators of an expression as a polynomial (SymPy as_poly().gens), or undefined when it is not one. */
+function polyGens(e: Expr, gens?: readonly Expr[]): Poly | undefined {
+  try {
+    return gens ? Poly.fromExpr(e, gens) : Poly.fromExpr(e);
+  } catch {
+    return undefined;
+  }
+}
+
+const gcdLcm = (a: bigint, b: bigint): bigint => a / gcdBig(a, b) * b;
+
+/**
+ * A port of SymPy's unrad: the radical-free equation and the change of variable [p, p**q - b] when one is
+ * used; undefined when there are no radicals of the unknowns.
+ */
+function unradSympy(eqIn: Expr, symsIn: readonly Sym[], state: UnradState): [Expr, Expr[]] | undefined {
+  const uflags = { check: false, simplify: false } as const;
+  // the inner solves of unrad do not remove radicals themselves
+  const vsolve = (e: Expr, s: Expr): Expr[] => {
+    unradNesting++;
+    try {
+      return solve(e, s, uflags);
+    } finally {
+      unradNesting--;
+    }
+  };
+  let syms = [...symsIn];
+  const has = (e: Expr): boolean => syms.some((s) => e.has(s));
+  const take = (d: Expr): boolean => (d instanceof Mul ? d.args : [d]).some((p) => p instanceof Pow && radicalOrder(p) !== 1n && has(p));
+  const cov = state.cov;
+  const setCov = (p: Expr, e: Expr): void => {
+    if (cov.length) {
+      const [oldp, olde] = [at(cov, 0), at(cov, 1)];
+      const degree = defined(polyGens(e, [p]), 'polynomial change of variable').degree(p);
+      if (degree !== 1 && degree !== 2) throw new NotImplementedError('unrad: change of variable of high degree');
+      cov.splice(0, 2, p, subs(olde, [[oldp, first(vsolve(e, p))]]));
+    } else cov.splice(0, 2, p, e);
+  };
+  const canonical = (eq0: Expr, cv: Expr[]): [Expr, Expr[]] => {
+    let eq = eq0;
+    let c = cv;
+    if (c.length) {
+      const p = cast(at(c, 0), Sym);
+      const vanilla = new Dummy(p.name);
+      eq = xreplace(eq, [[p, vanilla]]);
+      c = [vanilla, xreplace(at(c, 1), [[p, vanilla]])];
+    }
+    eq = factorTerms(mexpand(asNumerDenom(eq)[0]), { clear: true });
+    if (eq instanceof Mul) eq = mul(...eq.args.filter((f) => !f.isNumber).map((f) => (f instanceof Pow ? f.base : f)));
+    const margs = eq instanceof Mul ? [...eq.args] : [eq];
+    let changed = false;
+    for (let i = 0; i < margs.length; i++) {
+      if (couldExtractMinusSign(at(margs, i))) {
+        margs[i] = mul(-1, at(margs, i));
+        changed = true;
+      }
+    }
+    if (changed) eq = margs.length === 1 ? first(margs) : new Mul(margs);
+    return [eq, c];
+  };
+
+  let eq = mexpand(asNumerDenom(powdenest(factorTerms(eqIn, { radical: true, clear: true })))[0]);
+  if (eq.isNumber) return undefined;
+  if (!syms.length) syms = [...eq.freeSymbols()].filter((s): s is Sym => s instanceof Sym);
+  // the radical generators b**(r/q) of the powers b**(c*r) with rational c = p/q (x**(3/2) is sqrt(x)**3,
+  // as in SymPy's Poly generators)
+  const radicalGens = (e0: Expr): [Expr, Expr, bigint][] => {
+    const byBase = new Map<string, [Expr, Expr, bigint]>();
+    const visit = (e: Expr): void => {
+      if (e instanceof Pow && take(e)) {
+        const [b, ex] = asBaseExp(e);
+        const head = ex instanceof Mul ? first(ex.args) : ex;
+        const c = head instanceof Rational ? head : S.One;
+        const rest = mul(ex, pow(c, -1));
+        const key = `${b.key}|${rest.key}`;
+        const prior = byBase.get(key);
+        byBase.set(key, [b, rest, prior ? gcdLcm(prior[2], radicalOrder(e)) : radicalOrder(e)]);
+      }
+      e.args.forEach(visit);
+    };
+    visit(e0);
+    return [...byBase.values()];
+  };
+  const radsBasesLcm = (e: Expr): [Expr[], Expr[], bigint] => {
+    const info = radicalGens(e);
+    const bases = new Map(info.map(([b]) => [b.key, b]));
+    return [info.map(([b, rest, q]) => pow(b, mul(rest, Rational.of(1n, q)))), [...bases.values()], info.reduce((l, [, , q]) => gcdLcm(l, q), 1n)];
+  };
+  const info = radicalGens(eq);
+  if (!info.length) return undefined;
+  if (info.some(([, rest]) => has(rest))) return undefined;
+  // the equation as a polynomial in one dummy per generator
+  const dummies = info.map(() => new Dummy('g'));
+  // a radical is replaced as a whole (a nested radical keeps its base)
+  const toDummies = (t: Expr): Expr => {
+    if (!(t instanceof Pow) || !take(t)) return t.args.length ? rebuild(t, t.args.map(toDummies)) : t;
+    const [b, ex] = asBaseExp(t);
+    const i = info.findIndex(([bi, rest]) => bi.equals(b) && cancel(mul(ex, pow(rest, -1))) instanceof Rational);
+    if (i < 0) return t;
+    const [, rest, q] = at(info, i);
+    return pow(at(dummies, i), mul(cancel(mul(ex, pow(rest, -1))), Rational.of(q)));
+  };
+  const eqD = expandMul(toDummies(eq));
+  const polyD = polyGens(eqD, dummies);
+  // not a polynomial in them, e.g. 1 + sqrt(x)*exp(sqrt(x))
+  if (!polyD || polyD.coeffs().some((c) => take(c) || dummies.some((d) => c.has(d)))) return undefined;
+  const [rads, bases, lcm] = radsBasesLcm(eq);
+  const fromDummies = (e: Expr): Expr => subs(e, dummies.map((d, i): [Expr, Expr] => [d, at(rads, i)]));
+  const covsym = new Dummy('p', { nonnegative: true });
+  const newsyms = syms.filter((s) => rads.some((r) => r.has(s)));
+  if (newsyms.length !== syms.length) syms = newsyms;
+  const groups = new Map<string, Expr[]>([['', []]]);
+  const exprD = polyD.asExpr();
+  for (const t of exprD instanceof Add ? exprD.args : [exprD]) {
+    const key = dummies.flatMap((d, i) => (t.has(d) ? [i] : [])).join(',');
+    const list = groups.get(key);
+    const term = fromDummies(t);
+    if (list) list.push(term);
+    else groups.set(key, [term]);
+  }
+  const others = add(...getOrThrow(groups, ''));
+  groups.delete('');
+  let rterms = ordered([...groups.values()].map((ts) => add(...ts))).reverse();
+  let ok = false;
+  const depth = sqrtDepth(eq);
+  const L = Rational.of(lcm);
+  if (rterms.length === 1 && !(first(rterms) instanceof Add && lcm > 2n)) {
+    eq = add(pow(first(rterms), L), mul(-1, pow(mul(-1, others), L)));
+    ok = true;
+  } else {
+    if (rterms.length === 1 && first(rterms) instanceof Add) rterms = [...first(rterms).args];
+    if (bases.length === 1) {
+      const b = first(bases);
+      const x = first(ordered(syms.length > 1 ? [...b.freeSymbols()].filter((s) => s instanceof Sym) : syms));
+      try {
+        const inv = vsolve(add(pow(covsym, L), mul(-1, b)), x);
+        if (!inv.length) throw new NotImplementedError('unrad: no inverse');
+        const replaced = subs(subs(fromDummies(exprD), [[b, pow(covsym, L)]]), [[x, first(inv)]]);
+        setCov(covsym, add(pow(covsym, L), mul(-1, b)));
+        return canonical(replaced, cov);
+      } catch (err) {
+        if (!(err instanceof NotImplementedError)) throw err;
+      }
+    }
+    if (rterms.length === 2) {
+      if (isZeroE(others)) {
+        eq = add(pow(at(rterms, 0), L), mul(-1, pow(mul(-1, at(rterms, 1)), L)));
+        ok = true;
+      } else if ((lcm & (lcm - 1n)) !== 0n) {
+        let [r0, r1] = [at(rterms, 0), at(rterms, 1)];
+        if (state.reverse) [r0, r1] = [r1, r0];
+        let i0 = radsBasesLcm(r0);
+        let i1 = radsBasesLcm(r1);
+        for (let reverse = 0; reverse < 2 && !ok; reverse++) {
+          if (reverse) {
+            [i0, i1] = [i1, i0];
+            [r0, r1] = [r1, r0];
+          }
+          const rads1 = mul(...i1[0]);
+          const c = add(pow(covsym, Rational.of(i1[2])), mul(-1, pow(rads1, Rational.of(i1[2]))));
+          for (const x of syms) {
+            try {
+              const sol = vsolve(c, x);
+              if (!sol.length) throw new NotImplementedError('unrad: no inverse');
+              const neweq = add(subs(r0, [[x, first(sol)]]), mul(covsym, r1, pow(rads1, -1)), others);
+              const tmp = unradSympy(neweq, [covsym], { cov: [], rpt: 0 });
+              if (tmp) {
+                [eq] = tmp;
+                const newcov = tmp[1];
+                if (newcov.length) setCov(at(newcov, 0), subs(c, [[covsym, first(vsolve(at(newcov, 1), covsym))]]));
+                else setCov(covsym, c);
+              } else {
+                eq = neweq;
+                setCov(covsym, c);
+              }
+              ok = true;
+              break;
+            } catch (err) {
+              if (!(err instanceof NotImplementedError)) throw err;
+              if (reverse) throw new NotImplementedError('no successful change of variable found');
+            }
+          }
+        }
+      }
+    } else if (rterms.length === 3) {
+      // two cube roots and a third term with an equal base: a + b + c = 0 with a**3 = -(b + c)**3
+      const termInfo = rterms.map((t) => radsBasesLcm(t));
+      const rotate = (i: number): void => {
+        termInfo.push(...termInfo.splice(i, 1));
+        rterms.push(...rterms.splice(i, 1));
+      };
+      if (at(termInfo, 0)[2] !== 3n) rotate(0);
+      else if (at(termInfo, 1)[2] !== 3n) rotate(1);
+      const sameBases = (a: Expr[], b: Expr[]): boolean => a.length === b.length && a.every((x) => b.some((y) => y.equals(x)));
+      if (at(termInfo, 0)[2] === 3n && at(termInfo, 1)[2] === 3n) {
+        if (!sameBases(at(termInfo, 1)[1], at(termInfo, 2)[1])) {
+          [termInfo[0], termInfo[1]] = [at(termInfo, 1), at(termInfo, 0)];
+          [rterms[0], rterms[1]] = [at(rterms, 1), at(rterms, 0)];
+        }
+        if (sameBases(at(termInfo, 1)[1], at(termInfo, 2)[1])) {
+          eq = add(pow(at(rterms, 0), 3), pow(add(at(rterms, 1), at(rterms, 2), others), 3));
+          ok = true;
+        }
+      }
+    }
+    if (!ok && (lcm & (lcm - 1n)) === 0n && ((isZeroE(others) && rterms.length === 4) || rterms.length < 4)) {
+      const norm2 = (a: Expr, b: Expr): Expr => add(pow(a, 2), pow(b, 2), mul(2, a, b));
+      if (rterms.length === 4) {
+        const [r0, r1, r2, r3] = [at(rterms, 0), at(rterms, 1), at(rterms, 2), at(rterms, 3)];
+        eq = add(norm2(r0, r1), mul(-1, norm2(r2, r3)));
+        ok = true;
+      } else if (rterms.length === 3) {
+        const [r0, r1, r2] = [at(rterms, 0), at(rterms, 1), at(rterms, 2)];
+        eq = add(norm2(r1, r2), mul(-1, norm2(r0, others)));
+        ok = true;
+      } else if (rterms.length === 2) {
+        const [r0, r1] = [at(rterms, 0), at(rterms, 1)];
+        eq = add(pow(r0, 2), mul(-1, norm2(r1, others)));
+        ok = true;
+      }
+    }
+  }
+  const newDepth = ok ? sqrtDepth(eq) : depth;
+  const rpt = state.rpt + 1;
+  if (!ok || (state.n !== undefined && rterms.length === state.n && newDepth === depth && rpt > 3)) throw new NotImplementedError('Cannot remove all radicals');
+  const next = unradSympy(eq, syms, { cov, n: rterms.length, rpt });
+  let outCov = cov;
+  if (next) [eq, outCov] = next;
+  return canonical(eq, outCov);
+}
+
 export function unrad(expr: ExprLike, ...symbols: Sym[]): [Expr, Expr[]] | NoMatchResult {
-  const e = expandMul(asNumerDenom(powdenest(factorTerms(asEquation(expr), { radical: true, clear: true })))[0]);
-  const syms = symbols.length ? symbols : [...e.freeSymbols()].filter((s) => s instanceof Sym);
-  const radicals = new Map<string, [Pow, Rational]>();
-  const visit = (a: Expr): void => {
-    if (a instanceof Pow && a.exp instanceof Rational && !a.exp.isInteger && syms.some((s) => a.base.has(s))) radicals.set(a.key, [a, a.exp]);
-    a.args.forEach(visit);
-  };
-  visit(e);
-  if (!radicals.size) return NoMatch;
-  const rads = [...radicals.values()];
-  const L = rads.reduce((l, [, p]) => l * p.q / gcdBig(l, p.q), 1n);
-  const canonical = (a: Expr): Expr => {
-    const b = expandMul(a);
-    return couldExtractMinusSign(b) ? mul(-1, b) : b;
-  };
-  const single = unradOnce(e, syms);
-  if (single !== undefined) return [canonical(single), []];
-  const base = first(rads)[0].base;
-  if (base instanceof Sym && rads.every(([r]) => r.base.equals(base))) {
-    const p = new Dummy('p');
-    const replaced = xreplace(e, rads.map(([r, exponent]): [Expr, Expr] => [r, pow(p, mul(exponent, Rational.of(L)))]));
-    return [canonical(xreplace(replaced, [[base, pow(p, Rational.of(L))]])), [p, add(pow(p, Rational.of(L)), mul(-1, base))]];
+  return unradSympy(asEquation(expr), symbols, { cov: [], rpt: 0 }) ?? NoMatch;
+}
+
+/** Solutions through unrad (SymPy _solve): the radical-free equation, mapped back through its change of variable. */
+function solveByUnrad(num: Expr, x: Sym, recurse: SolveStep): Expr[] | undefined {
+  if (unradNesting > 0) return undefined;
+  let u: [Expr, Expr[]] | undefined;
+  try {
+    u = unradSympy(num, [x], { cov: [], rpt: 0 });
+  } catch (err) {
+    if (err instanceof NotImplementedError) return undefined;
+    throw err;
   }
-  const terms = e instanceof Add ? e.args : [e];
-  if (terms.length === 2 && terms.every((t) => rads.some(([r]) => t.has(r)))) {
-    const [a, b] = [at(sortExprs([...terms]), 1), at(sortExprs([...terms]), 0)];
-    const cleared = canonical(add(pow(a, Rational.of(L)), mul(-1, pow(mul(-1, b), Rational.of(L)))));
-    radicals.clear();
-    visit(cleared);
-    if (!radicals.size) return [cleared, []];
-  }
-  throw new NotImplementedError('unrad: cannot remove these coupled radicals');
+  if (!u) return undefined;
+  const [eq, cov] = u;
+  const target = cov.length ? cast(at(cov, 0), Sym) : x;
+  // the radical-free equation must be a polynomial of moderate degree in its unknown alone
+  const poly = polyGens(eq, [target]);
+  if (!poly || (cov.length && eq.has(x)) || poly.degree(target) > 12) return undefined;
+  // beyond quartics only rational coefficients (irreducible factors then have CRootOf roots)
+  const rationalCoefficients = poly.allCoeffs().every((c) => c instanceof Rational || c.freeSymbols().size > 0 && !some(c, (t) => t instanceof Pow && t.exp instanceof Rational && !t.exp.isInteger || t === S.I));
+  if (poly.degree(target) > 4 && !rationalCoefficients) return undefined;
+  if (!cov.length) return recurse(eq, x);
+  const isym = target;
+  const inv = first(recurse(at(cov, 1), x));
+  return uniqueKeys(recurse(eq, isym).map((xi) => subs(inv, [[isym, xi]])));
 }
 
 /** Does the candidate solution satisfy the assumptions of x and keep denominators nonzero? */
@@ -651,6 +906,8 @@ function solveRaw(f0: Expr, x: Sym, depth = 0, force = true): Expr[] {
     const expanded = expand_log(num);
     if (!expanded.equals(num)) return recurse(expanded, x);
   }
+  const viaUnrad = solveByUnrad(num, x, recurse);
+  if (viaUnrad) return viaUnrad;
   throw new NotImplementedError(`solve: cannot solve ${f.toString()} for ${x.name}`);
 }
 
