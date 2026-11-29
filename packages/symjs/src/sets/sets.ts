@@ -3582,7 +3582,7 @@ export function isSubset(a: SetExpr, b: SetExpr): boolean | undefined {
       if (parts.every((c) => c === true)) return true;
     }
     // an integer polynomial maps integers to integers
-    if ((b === Integers || b === Rationals || b === Reals || b === Complexes) && isSubset(a.base, Integers) === true) {
+    if ([Integers, Rationals, Reals, Complexes].some((t) => t === b) && isSubset(a.base, Integers) === true) {
       const p = polyCoefficients(a.expr, a.variable);
       if (p && [...p.values()].every((c) => c instanceof Rational && c.isInteger)) return true;
     }
@@ -3865,36 +3865,24 @@ const sameKinds = (kinds: readonly Kind[]): boolean => kinds.every((k) => k.toSt
  */
 export function setKindOf(s: SetExpr, kindOf: (e: Expr) => Kind): Kind {
   const recurse = (t: Expr): Kind => setKindOf(cast(t, SetExpr), kindOf);
-  if (s instanceof NamedSet) {
-    if (s === EmptySet) return SetKind();
-    return SetKind(s === UniversalSet ? UndefinedKind : NumberKind);
-  }
-  if (s instanceof Interval || s instanceof Range) return SetKind(NumberKind);
-  if (s instanceof FiniteSet) {
-    const kinds = s.args.map(kindOf);
-    if (!kinds.length) return SetKind();
-    return SetKind(sameKinds(kinds) ? at(kinds, 0) : UndefinedKind);
-  }
+  // the kind shared by all, else the given kind (SymPy compares the kinds of the operands)
+  const common = (kinds: readonly Kind[], none: Kind, mixed: Kind): Kind => (!kinds.length ? none : sameKinds(kinds) ? at(kinds, 0) : mixed);
+  if (s === EmptySet) return SetKind();
+  if (s === UniversalSet) return SetKind(UndefinedKind);
+  if (s instanceof NamedSet || s instanceof Interval || s instanceof Range) return SetKind(NumberKind);
+  // a finite set has elements (an empty one is EmptySet)
+  if (s instanceof FiniteSet) return SetKind(common(s.args.map(kindOf), UndefinedKind, UndefinedKind));
   if (s instanceof ImageSet) return SetKind(kindOf(s.expr));
   if (s instanceof ConditionSet) return SetKind(s.variable instanceof TupleNode ? new TupleKind(...s.variable.args.map(kindOf)) : kindOf(s.variable));
-  if (s instanceof ProductSetNode) {
-    return SetKind(new TupleKind(...s.args.map((a) => {
-      const k = recurse(a);
-      return k instanceof SetKindNode && !isNoMatch(k.elementKind) ? k.elementKind : UndefinedKind;
-    })));
-  }
+  // the factors of a product are not empty
+  if (s instanceof ProductSetNode) return SetKind(new TupleKind(...s.args.map((a) => cast(recurse(a), SetKindNode).elementKind).filter((k): k is Kind => k instanceof Kind)));
+  if (s instanceof PowerSetNode) return SetKind(recurse(s.arg));
   if (s instanceof SetOp) {
     if (s.op === 'Complement') return recurse(first(s.args));
-    const skip = s.op === 'Union' ? EmptySet : UniversalSet;
-    const kinds = s.args.filter((a) => a !== skip).map(recurse);
-    if (!kinds.length) return s.op === 'Union' ? SetKind() : SetKind(UndefinedKind);
-    if (sameKinds(kinds)) return at(kinds, 0);
-    return s.op === 'Union' ? SetKind(UndefinedKind) : SetKind();
+    const union = s.op === 'Union';
+    const kinds = s.args.filter((a) => a !== (union ? EmptySet : UniversalSet)).map(recurse);
+    return union ? common(kinds, SetKind(), SetKind(UndefinedKind)) : common(kinds, SetKind(UndefinedKind), SetKind());
   }
-  if (s instanceof DisjointUnionNode) {
-    const kinds = s.args.map(recurse);
-    if (!kinds.length) return SetKind();
-    return sameKinds(kinds) ? at(kinds, 0) : SetKind(UndefinedKind);
-  }
+  if (s instanceof DisjointUnionNode) return common(s.args.map(recurse), SetKind(), SetKind(UndefinedKind));
   return SetKind(UndefinedKind);
 }

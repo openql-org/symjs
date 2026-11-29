@@ -818,7 +818,7 @@ const derivativeOrder = (e: Expr, f: Expr): number =>
 function checkImplicit(eq: Expr, sol: Expr, dependent: Expr | undefined): [boolean, Expr] | [boolean, Expr][] | undefined {
   const fs = dependent ? [dependent] : subexprs(sol, (x) => x instanceof UndefFn);
   if (fs.length !== 1) return undefined;
-  const f = first(fs);
+  const f = cast(first(fs), UndefFn, 'the unknown function');
   if (f.args.length !== 1) throw new RangeError(`func must be a function of one variable, not ${f.toString()}`);
   const [l, r] = sol instanceof Rel && sol.op === 'Eq' ? [sol.lhs, sol.rhs] : [f, sol];
   const [lhs, rhs] = r.key === f.key ? [r, l] : [l, r];

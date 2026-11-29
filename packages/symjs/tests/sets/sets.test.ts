@@ -1571,3 +1571,35 @@ it('evaluates a matrix condition after substituting the candidate matrix', () =>
   expect(sj.doit(sj.contains(fixed, sj.ImmutableMatrix([[0, 0], [0, 0]])))).toBe(sj.S.true);
   expect(sj.doit(sj.contains(fixed, sj.ImmutableMatrix([[1, 2], [3, 4]])))).toBe(sj.S.false);
 });
+
+describe('SetKind', () => {
+  const k = (e: sj.Expr): string => sj.kindOf(e).toString();
+  const [x, y] = sj.symbols('x y');
+  const M = sj.ImmutableDenseMatrix(sj.Matrix.of([[1], [2]]));
+  it('is the kind of the elements of a set (SymPy Set.kind)', () => {
+    expect(k(Sets.PowerSet(Sets.finiteSet(1, 2)))).toBe('SetKind(SetKind(NumberKind))');
+    expect(k(new Sets.SetOp('Union', [Sets.EmptySet, Sets.EmptySet]))).toBe('SetKind()');
+    expect(k(new Sets.SetOp('Intersection', [Sets.UniversalSet, Sets.UniversalSet]))).toBe('SetKind(UndefinedKind)');
+    expect(k(new Sets.SetOp('Intersection', [Sets.finiteSet(1), Sets.finiteSet(M)]))).toBe('SetKind()');
+    expect(k(new Sets.DisjointUnionNode([]))).toBe('SetKind()');
+    expect(k(Sets.DisjointUnion(Sets.finiteSet(1), Sets.finiteSet(M)))).toBe('SetKind(UndefinedKind)');
+    expect(k(new Sets.ConditionSet(new sj.TupleNode([x, y]), sj.Gt(x, y), Sets.ProductSet(Sets.Reals, Sets.Reals)))).toBe('SetKind(TupleKind(NumberKind, NumberKind))');
+    expect(k(new Sets.SetOp('Complement', [Sets.finiteSet(1), Sets.finiteSet(2)]))).toBe('SetKind(NumberKind)');
+    expect(k(new Sets.SymmetricDifferenceNode([Sets.finiteSet(1), Sets.finiteSet(2)]))).toBe('SetKind(UndefinedKind)');
+    expect(Sets.SetKind(sj.NumberKind)).toBe(Sets.SetKindNode.of(sj.NumberKind));
+  });
+  it('decides subsets of image sets', () => {
+    expect(Sets.isSubset(new Sets.ImageSet(x, sj.add(x, -3), Sets.Integers), Sets.Integers)).toBe(true);
+    expect(Sets.isSubset(new Sets.ImageSet(x, new sj.TupleNode([x, x]), Sets.Reals), Sets.ProductSet(Sets.Reals, Sets.Reals))).toBe(true);
+    // the components are real, not integers: undecided
+    expect(Sets.isSubset(new Sets.ImageSet(x, new sj.TupleNode([x, x]), Sets.Reals), Sets.ProductSet(Sets.Integers, Sets.Reals))).not.toBe(true);
+    // the boundary of joining intervals is the boundary of their union
+    expect(String(new Sets.SetOp('Union', [Sets.interval(0, 10), Sets.interval(10, 15)]).boundary)).toBe('{0, 15}');
+  });
+  it('iterates and rewrites symmetric differences', () => {
+    const d = new Sets.SymmetricDifferenceNode([Sets.finiteSet(1, 2, 3), Sets.finiteSet(2, 4)]);
+    expect(d.isIterable).toBe(true);
+    expect([...d].map(String)).toEqual(['1', '4', '3']);
+    expect(String(Sets.asRelational(d, x))).toBe('(Eq(x, 2) | Eq(x, 4)) ^ (Eq(x, 1) | Eq(x, 2) | Eq(x, 3))');
+  });
+});
