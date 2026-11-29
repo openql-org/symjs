@@ -1637,11 +1637,12 @@ class Capture:
 
         The port's lambdify is numerical: a flat list of symbols, one scalar expression and the math, cmath,
         mpmath or NumPy backend, called with Python numbers, return a Python number.
+        A function whose lambdify call was not observed is left to the other replay rules (None).
         """
         origin = callable_detail(function)
         record, inputs = next(((r, a) for f, r, a in reversed(self.lambdified) if f is function), (None, ()))
         if record is None or "reason" in record or record.get("exclusion"):
-            return {"reason": "not-exported-api", "detail": origin + ": unrecorded lambdify construction"}
+            return None
         options = dict(record["kwargs"])
         if len(record["args"]) == 3:
             options["modules"] = record["args"][2]
@@ -1909,7 +1910,8 @@ class Capture:
             function, receiver, args, kwargs = delegated
             name = ("." if receiver is not None else "") + getattr(function, "__name__", name)
         if receiver is None and inspect.isfunction(function) and function.__name__ == "_lambdifygenerated":
-            return self.lambdified_call(function, args, kwargs)
+            if (lambdified := self.lambdified_call(function, args, kwargs)) is not None:
+                return lambdified
         token = None
         try:
             review = self.review.get(self.sites[site]["line"]) if site is not None else None
@@ -3214,9 +3216,13 @@ def execute_source(source, module, category, filename, timeout=extract.ALARM_SEC
         random.Random = SeededRandom
         random.seed(0)
         sympy.core.random.seed(0)
-        # An earlier module of the category that imported sympy.physics.quantum renamed adjoint to Dagger;
-        # outside the physics tests SymPy names and prints it adjoint.
-        if not module.startswith("sympy.physics."):
+        # Importing sympy.physics.quantum renames adjoint to Dagger once per process. A module that uses
+        # sympy.physics sees the renamed function, as its own import would leave it; any other module
+        # sees SymPy's adjoint.
+        if module.startswith("sympy.physics.") or "sympy.physics" in source:
+            if "sympy.physics.quantum.dagger" in sys.modules:
+                sympy.adjoint.__name__ = "Dagger"
+        else:
             sympy.adjoint.__name__ = "adjoint"
         signal.setitimer(signal.ITIMER_REAL, timeout)
         try:
