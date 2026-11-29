@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import { Dict, Dyadic, ECMPoint, EmptySet, Expr, FiniteSet, Float, Ge, Gt, Id, ImmutableMatrix, Le, Lt, Matrix, Point, PythonMPQ as JsMPQ, Rational, S, SetExpr, Subset, TupleNode, capture, sympify, sympifyMethod, Vector } from '../../packages/symjs/src';
 import { ADAPTERS, JsDict, JsFloat, JsFrozenSet, JsList, JsSet, JsTuple, deserialize, equalsSerializedOperand, fmt, matchesSympyErratum, pyEquals, runCase } from './harness';
 import { intervalmath } from '../../packages/symjs/src/plotting';
+import { Dummy, atoms, expand, neg, subs } from '../../packages/symjs/src';
 import { capturedIterable, withQueryFixture } from './ports';
 import type { Case, CaseObservation, Outcome, Tree } from './harness';
 
@@ -26,6 +27,7 @@ export interface TestCase extends Case {
   capturedPrinter?: Pick<Case, 'self' | 'fn' | 'args' | 'kwargs'>;
   expectedOperand?: Tree;
   dummyComparison?: Tree;
+  unradAnswer?: Tree;
   expectedMembers?: Tree;
   comparisonTree?: Tree;
   polyReplay?: {
@@ -87,7 +89,51 @@ function assertionTruth(value: unknown, test: NonNullable<TestCase['truthTest']>
   return undefined;
 }
 
+/** The two parts of an unrad result or answer: the equation and its change of variables. */
+function unradParts(value: unknown): [Expr, Expr[]] {
+  const items = (v: unknown): readonly unknown[] => Array.isArray(v) ? v : v instanceof JsTuple || v instanceof JsList ? v.items : [];
+  const [equation, cover] = items(value);
+  if (!(equation instanceof Expr)) throw new TypeError('expected an unrad equation');
+  return [equation, items(cover).map((item) => {
+    if (!(item instanceof Expr)) throw new TypeError('expected an unrad change of variables');
+    return item;
+  })];
+}
+
+/**
+ * test_unrad1's check(rv, ans): the covers are both present or both absent; with a cover, s_check names every
+ * Dummy of the equation as the test's s and compares the expanded equations up to sign and the covers by their
+ * printed forms; without one, the expanded equations agree up to sign.
+ */
+function unradCheck(value: unknown, answer: unknown): boolean {
+  const [pair, s] = answer instanceof JsTuple ? answer.items : [];
+  const [equation, cover] = unradParts(value), [expected, expectedCover] = unradParts(pair);
+  if ((cover.length > 0) !== (expectedCover.length > 0)) return false;
+  const same = (p: Expr, q: Expr) => pyEquals(p, q) || String(p) === String(q);
+  if (!expectedCover.length) {
+    const e = expand(equation), a = expand(expected);
+    return (same(e, a) || same(e, neg(a))) && cover.length === expectedCover.length;
+  }
+  if (!(s instanceof Dummy)) throw new TypeError("expected the test's Dummy s");
+  const reps = atoms(equation, Dummy).map((d) => [d, s] as [Expr, Expr]);
+  const named = (e: Expr) => subs(e, reps);
+  const left = String(expand(named(equation))), right = expand(named(expected));
+  const covers = (xs: Expr[]) => fmt(new JsList(xs.slice(0, 2).map(named)));
+  return [String(right), String(neg(right))].includes(left) && covers(cover) === covers(expectedCover);
+}
+
 export function assertionOutcome(c: TestCase, outcome: Outcome, observation?: CaseObservation): TestOutcome {
+  if (c.unradAnswer) {
+    if (!observation || !('value' in observation)) {
+      return outcome.status === 'error' || outcome.status === 'unsupported' ? outcome : { status: 'error', reason: 'missing comparison input' };
+    }
+    try {
+      const result = unradCheck(observation.value, deserialize(c.unradAnswer));
+      return result === (c.expected === 'True') ? { status: 'pass' } : { status: 'fail', got: result ? 'True' : 'False' };
+    } catch (error) {
+      return { status: 'error', reason: error instanceof Error ? error.message : String(error) };
+    }
+  }
   const operand = c.dummyComparison ?? c.expectedMembers;
   if (operand) {
     if (!observation || !('value' in observation)) {

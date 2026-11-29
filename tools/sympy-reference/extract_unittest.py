@@ -22,6 +22,7 @@ import inspect
 import io
 import itertools
 import json
+import numbers
 import linecache
 import math
 import operator
@@ -196,7 +197,7 @@ def raises_call(node):
 
 # Python builtins applied to a measured value in an assertion (len(f(x)) == 2, str(f(x)) == '...'):
 # the case measures the inner call and the replay applies the same projection to its result.
-PROJECTIONS = {"len", "list", "tuple", "str", "repr", "set"}
+PROJECTIONS = {"len", "list", "tuple", "str", "repr", "set", "dict"}
 FRAME_BUILTINS = {"eval", "exec", "locals", "globals", "super", "vars", "dir"}
 
 
@@ -529,7 +530,8 @@ class Instrument(ast.NodeTransformer):
                     tested = call_hook("text_membership", site, ast.Constant(True), value, observed)
                     return call_hook("check", site, ast.Constant(op), tested, rhs)
         if (op in ("truthy", "falsy") and isinstance(lhs, ast.Call) and isinstance(lhs.func, ast.Name)
-                and lhs.func.id in ("dumeq", "dummy_eq", "iterdicteq")
+                and (lhs.func.id in ("dumeq", "dummy_eq", "iterdicteq")
+                     or lhs.func.id == "check" and self.module == "sympy.solvers.tests.test_solvers")
                 and len(lhs.args) == 2 and not lhs.keywords and not any(isinstance(a, ast.Starred) for a in lhs.args)):
             producer = self.observed(lhs.args[0], site)
             if producer is not None:
@@ -1024,6 +1026,186 @@ def public_names(module):
     return extract.PUBLIC | extract.subpackage_public(module)
 
 
+def public_alias(function, module, name):
+    """The public name a SymPy module binds to the function when its __name__ was reassigned.
+
+    Importing sympy.physics.quantum sets adjoint.__name__ to "Dagger"; the call is still the public adjoint.
+    """
+    if not module.startswith("sympy.") or ".tests." in module or name in public_names(module):
+        return name
+    owner = sys.modules.get(module)
+    aliases = sorted(n for n in public_names(module) if getattr(owner, n, None) is function)
+    return aliases[0] if len(aliases) == 1 else name
+
+
+@contextlib.contextmanager
+def observed_numeric_check(helper, origin, record):
+    """Keep the random values and the points at which a hyperexpand test helper checks its expansion.
+
+    can_do and can_do_meijer replace the free parameters by random complex values and compare both sides
+    with verify_numerically at a random point; test_meijerg_confluence's t compares the branches of the
+    expansion at a random point and its reciprocal. The case keeps those numbers, so the replay evaluates
+    the port's own expansion at the same values. A can_do helper that returns before the check found the
+    function unexpanded, which the replay tests without numbers.
+    """
+    from unittest.mock import patch
+    from sympy.core import random as random_api
+    module = helper.__globals__
+    saved = {"tn": module["tn"], "randcplx": module["randcplx"]}
+    observed, draws = [], []
+
+    def check(*args, **kwargs):
+        caller = sys._getframe(1)
+        repl = dict(caller.f_locals.get("repl", {})) if caller.f_code is helper.__code__ else None
+        points = []
+        sample = random_api.random_complex_number
+
+        def draw(*a, **kw):
+            point = sample(*a, **kw)
+            points.append(point)
+            return point
+        with patch.object(random_api, "random_complex_number", draw):
+            success = saved["tn"](*args, **kwargs)
+        bound = inspect.signature(saved["tn"]).bind(*args, **kwargs)
+        bound.apply_defaults()
+        observed.append((repl, points, bound.arguments["tol"]))
+        return success
+
+    def parameter(*args, **kwargs):
+        value = saved["randcplx"](*args, **kwargs)
+        if sys._getframe(1).f_code is helper.__code__:
+            draws.append(value)
+        return value
+    module.update(tn=check, randcplx=parameter)
+    try:
+        yield
+    finally:
+        module.update(saved)
+    if record["fn"] == "meijerg_confluence_branches":
+        if observed or len(draws) != 1:
+            record.clear()
+            record.update(reason="not-exported-api", detail=origin + ": numerical check not observed")
+        else:
+            record["args"] += json_numbers([extract.ser(draws[0]/10)])
+        return
+    unexpanded = {"hyperexpand_numerically": "hyperexpanded_without_hyper",
+                  "meijerg_expand_numerically": "meijerg_expanded_without_meijerg"}
+    if not observed and record["fn"] in unexpanded:
+        record["fn"] = unexpanded[record["fn"]]
+        return
+    if len(observed) != 1 or observed[0][0] is None or len(observed[0][1]) != 1:
+        record.clear()
+        record.update(reason="not-exported-api", detail=origin + ": numerical check not observed")
+        return
+    repl, (point,), tol = observed[0]
+    pairs = sympy.Tuple(*[sympy.Tuple(k, v) for k, v in repl.items()])
+    record["args"] += json_numbers([extract.ser(pairs), extract.ser(point), extract.ser(tol)])
+
+
+# Why an assertion whose call is not public SymPy API stays omitted, by the callable it observed.
+NOT_EXPORTED_EXPLANATIONS = {
+    "builtins.type": "Python type() of an object: CPython class identity, which the port's classes do not reproduce",
+    "builtins.hash": "Python hash() of an object: CPython hashing, not part of the symjs API",
+    "builtins.int": "Python int() of a SymPy number (Expr.__int__); symjs has no Python integer conversion of an expression",
+    "builtins.float": "Python float() of a SymPy number (Expr.__float__); symjs has no Python float conversion",
+    "math.trunc": "Python math.trunc() of a SymPy number (Expr.__trunc__); symjs has no Python integer conversion",
+    "builtins.bool": "Python truth value (__bool__) of an object; the port has no Python truth protocol",
+    "builtins.round": "Python round() of a SymPy number (Expr.__round__) with Python's result type",
+    "builtins.pow": "three-argument Python pow(), modular exponentiation of Python and SymPy integers",
+    "builtins.sorted": "Python sorted() of objects by Python ordering or a sort key callable",
+    "builtins.dict": "Python dict() of an object that is not a mapping SymPy object (a generator or private helper result)",
+    "builtins.str": "Python str() of a value computed outside the observed call",
+    "builtins.len": "Python len() of a value computed outside the observed call",
+    "builtins.hasattr": "Python attribute introspection (hasattr) of an object",
+    "builtins.list": "Python list() of a value computed outside the observed call",
+    "builtins.set": "Python set() of a value computed outside the observed call",
+    "builtins.sum": "Python sum() over a Python iterable",
+    "builtins.max": "Python max() over a Python iterable",
+    "builtins.map": "Python map() with a Python callable",
+    "builtins.id": "CPython object identity (id)",
+    "builtins.callable": "Python callable() introspection",
+    "builtins.issubclass": "Python class introspection (issubclass)",
+    "builtins.iter": "Python iterator protocol (iter)",
+    "builtins.frozenset": "Python frozenset() of a value computed outside the observed call",
+    "builtins.tuple": "Python tuple() of a value computed outside the observed call",
+    "math.gcd": "Python math.gcd of Python integers",
+    "math.isclose": "Python math.isclose of Python floats",
+    "random.Random.random": "a draw from Python's random generator",
+    "random.Random.randint": "a draw from Python's random generator",
+    "copy.copy": "Python copy protocol",
+    "_pickle.loads": "Python pickle protocol",
+    "inspect.getsource": "Python source introspection",
+    "itertools.product": "Python itertools over a Python iterable",
+    "sympy.core.logic.Logic.fromstring": "the fact-logic parser of sympy.core.logic (Logic.fromstring) is not in the port",
+    "mpmath.ctx_mp_python.PythonMPContext.convert": "mpmath conversion of SymPy numbers (the _mpmath_ protocol); mpmath is not part of the port",
+    "sympy.multipledispatch.dispatcher.power": "the multipledispatch Dispatcher object behind Pow is SymPy-internal",
+    "sympy.core.basic.Basic.is_same": "structural identity (_aresame) of objects that include Python containers or classes",
+    "sympy.testing.matrices.allclose": "a numerical test utility of SymPy's test suite (sympy.testing.matrices.allclose)",
+    "sympy.testing.pytest.raises": "a raises() call used as a value",
+    "sympy.stats.rv.sample_stochastic_process": "random sampling of a stochastic process (stats sampling is not in the port)",
+    "Python operator and construction dispatch": "Python operator dispatch to a test-defined class",
+}
+
+
+def not_exported_detail(detail):
+    """The observed callable with the reason no public symjs call verifies the assertion."""
+    if ": " in detail:
+        return detail
+    if detail in NOT_EXPORTED_EXPLANATIONS:
+        return detail + ": " + NOT_EXPORTED_EXPLANATIONS[detail]
+    if detail.startswith("numpy."):
+        return detail + ": NumPy array computation on sampled plot data; the replay's sampling checks compare one series with literals"
+    if detail.startswith(("_operator.", "builtins.", "math.")):
+        return detail + ": a Python builtin applied to an object, a Python protocol with no symjs counterpart"
+    if detail.startswith("sympy.strategies.") or detail.startswith("sympy.unify.rewrite."):
+        return detail + ": a rule composed from Python callables of the test, called as a Python function"
+    if ".tests." in detail:
+        return detail + ": a test-local helper whose body is not one public call (several statements, random draws, Python callbacks or SymPy internals)"
+    if detail.startswith("sympy."):
+        return detail + ": a SymPy-internal callable with no public counterpart"
+    return detail + ": a generated or Python callable"
+
+
+def tolerance_check(source):
+    """Whether an assertion bounds abs(...) by an order comparison (abs(a - b) < 1e-10)."""
+    try:
+        test = ast.parse(textwrap.dedent(source)).body[0].test
+    except (SyntaxError, IndexError, AttributeError):
+        return False
+    return (isinstance(test, ast.Compare) and isinstance(test.ops[0], (ast.Lt, ast.LtE, ast.Gt, ast.GtE))
+            and isinstance(test.left, ast.Call) and isinstance(test.left.func, ast.Name) and test.left.func.id == "abs")
+
+
+def same_absolute_value(value):
+    """Whether abs(value) is Abs(value), or both raise the same error."""
+    def attempt(operation):
+        try:
+            return operation(), None
+        except Exception as error:
+            return None, type(error)
+    native, error = attempt(lambda: abs(value))
+    public, public_error = attempt(lambda: sympy.Abs(value))
+    if error is not None or public_error is not None:
+        return error is public_error
+    return type(native) is type(public) and bool(native == public)
+
+
+def same_quotient_pair(a, b):
+    """Whether SymPy's divmod(a, b) is (a // b, a % b), or raises the error one of the two raises."""
+    def attempt(operation):
+        try:
+            return operation(), None
+        except Exception as error:
+            return None, type(error)
+    pair, error = attempt(lambda: divmod(a, b))
+    quotient, quotient_error = attempt(lambda: a // b)
+    remainder, remainder_error = attempt(lambda: a % b)
+    if error is not None:
+        return error in (quotient_error, remainder_error)
+    return (quotient_error is None and remainder_error is None and len(pair) == 2
+            and bool(pair[0] == quotient) and bool(pair[1] == remainder))
+
+
 def sympy_object(value):
     """A SymPy object, including one that subclasses a Python container (Cycle is a dict)."""
     return isinstance(value, sympy.Basic) or extract.is_sympy_operand(value, []) or (
@@ -1390,6 +1572,8 @@ REPLAY_CALLS = {
     "sympy.core.tests.test_numbers.test_Rational_factors.<locals>.F": "rational_factors",
     "sympy.core.tests.test_arit.same_and_same_prec": "same_and_same_prec",
     "sympy.core.tests.test_numbers.same_and_same_prec": "same_and_same_prec",
+    "sympy.functions.special.tests.test_gamma_functions.test_polygamma.<locals>.t": "polygamma_closed_form",
+    "sympy.functions.special.tests.test_gamma_functions.test_digamma.<locals>.t": "digamma_closed_form",
     "sympy.functions.special.tests.test_bessel.mjn": "expand_jn",
     "sympy.functions.special.tests.test_bessel.myn": "expand_yn",
 }
@@ -1491,12 +1675,24 @@ def delegated_call(function, args, kwargs):
     except TypeError:
         return None
     bound.apply_defaults()
+    closure = {}
+    for name, cell in zip(function.__code__.co_freevars, function.__closure__ or ()):
+        try:
+            closure[name] = cell.cell_contents
+        except ValueError:
+            pass
 
     def value(node):
         if isinstance(node, ast.Name) and node.id in bound.arguments:
             return bound.arguments[node.id]
         if isinstance(node, ast.Constant):
             return node.value
+        # A SymPy object the helper reads from its test (ILT(g) is inverse_laplace_transform(g, s, t)) is
+        # an argument of the call by its value at the time of the call.
+        if isinstance(node, ast.Name):
+            captured = closure[node.id] if node.id in closure else function.__globals__.get(node.id, LookupError)
+            if isinstance(captured, sympy.Basic) and not extract.custom_class_reason(type(captured)):
+                return captured
         raise LookupError
 
     try:
@@ -1559,6 +1755,8 @@ class Capture:
         self.exceptions = {}
         self.bindings = {}
         self.printers = {}
+        # (lambdified function, its lambdify record) of every lambdify call observed in the module
+        self.lambdified = []
         self.numeric_bindings = {}
         self.mathml_nodes = {}
         self.ddm_writes = {}
@@ -1567,6 +1765,47 @@ class Capture:
         self.transaction_start = 0
         self.integer_inputs = {}
         self.expanded = set()
+
+    def lambdified_call(self, function, args, kwargs):
+        """A call of a lambdified function as lambdify(params, expr) evaluated at the same numbers.
+
+        The port's lambdify is numerical: a flat list of symbols, one scalar expression and the math, cmath,
+        mpmath or NumPy backend, called with Python numbers, return a Python number.
+        A function whose lambdify call was not observed is left to the other replay rules (None).
+        """
+        origin = callable_detail(function)
+        record, inputs = next(((r, a) for f, r, a in reversed(self.lambdified) if f is function), (None, ()))
+        if record is None or "reason" in record or record.get("exclusion"):
+            return None
+        options = dict(record["kwargs"])
+        if len(record["args"]) == 3:
+            options["modules"] = record["args"][2]
+        modules = options.pop("modules", None)
+        supported = [extract.ser(v) for v in ("math", "cmath", ["cmath", "math"], "mpmath", "numpy", ["numpy"])]
+        params, expression = record["args"][:2] if len(record["args"]) >= 2 else (None, None)
+        if options or len(record["args"]) not in (2, 3):
+            return {"reason": "not-exported-api", "detail": origin + ": lambdify options " + ", ".join(sorted(options)) + " are not in the port"}
+        if modules is not None and modules not in supported:
+            return {"reason": "not-exported-api", "detail": origin + ": lambdify backend other than math, cmath, mpmath or NumPy"}
+        names = params["items"] if params.get("t") == "Tuple" else [params]
+        if any(p.get("t") not in ("Symbol", "Dummy") for p in names):
+            return {"reason": "not-exported-api", "detail": origin + ": lambdify arguments other than a flat list of symbols"}
+        if expression.get("t") in ("Tuple", "Matrix", "Dict", "Str", "BooleanAtom"):
+            return {"reason": "not-exported-api", "detail": origin + ": lambdified " + expression["t"] + " result"}
+        if kwargs or len(args) != len(names) or any(type(a) not in (int, float, complex) for a in args):
+            return {"reason": "not-exported-api", "detail": origin + ": call with arguments other than one Python number per symbol"}
+        try:
+            value = function(*args)
+        except Exception:
+            value = None
+        if isinstance(value, bool) or not isinstance(value, numbers.Number) and type(value).__module__ != "mpmath.ctx_mp_python":
+            return {"reason": "not-exported-api", "detail": origin + ": lambdified result other than a number"}
+        if isinstance(value, complex) or type(value).__name__ == "mpc":
+            return {"reason": "not-exported-api", "detail": origin + ": Python complex result of the lambdified function"}
+        live = inputs[1] if len(inputs) > 1 else None
+        if isinstance(live, sympy.Basic) and any(getattr(type(f), "_imp_", None) for f in live.atoms(sympy.core.function.AppliedUndef)):
+            return {"reason": "not-exported-api", "detail": origin + ": implemented function requires its Python callback"}
+        return {**copy.deepcopy(record), "fn": "lambdify_call", "args": copy.deepcopy([params, expression]) + [extract.ser(tuple(args))], "kwargs": {}}
 
     def lambdified_check(self, site, function, label, args, reference, tolerance):
         value = function(*args)
@@ -1778,6 +2017,8 @@ class Capture:
         if site is None:
             return
         reason, detail = EXCLUDED.get((self.module, self.sites[site]["line"]), (reason, detail))
+        if reason == "not-exported-api" and detail:
+            detail = not_exported_detail(detail)
         group = runtime_groups().get((self.module, self.sites[site]["line"]))
         if group and group not in OUT_OF_SCOPE and reason != "duplicate":
             detail = group + (": " + (detail or reason) if detail != group else "")
@@ -1791,6 +2032,7 @@ class Capture:
 
     def snapshot(self, site, name, receiver, args, kwargs, *, function=None, synthetic=False):
         origin = None
+        numeric_check = None
         if self.marked and (issue := marked_callback_issue((args, kwargs))):
             return {"reason": "unserializable-input", "detail": issue}
         if (name == ".__contains__" and type(receiver) in (list, tuple, set)
@@ -1801,6 +2043,9 @@ class Capture:
                 origin = callable_detail(function)
             function, receiver, args, kwargs = delegated
             name = ("." if receiver is not None else "") + getattr(function, "__name__", name)
+        if receiver is None and inspect.isfunction(function) and function.__name__ == "_lambdifygenerated":
+            if (lambdified := self.lambdified_call(function, args, kwargs)) is not None:
+                return lambdified
         token = None
         try:
             review = self.review.get(self.sites[site]["line"]) if site is not None else None
@@ -1882,10 +2127,26 @@ class Capture:
                 module = getattr(function, "__module__", "") or ""
                 if module == "sympy.solvers.solveset" and name == "_invert" and len(args) == 3 and not kwargs:
                     name = "invert_complex"
+                name = public_alias(function, module, name)
                 if (name.startswith("_") and module.startswith("sympy.") and ".tests." not in module
                         and not module.startswith("sympy.testing.")):
                     return {"reason": "private-api"}
-                if (not module.startswith("sympy.") or ".tests." in module
+                # divmod(a, b) of a SymPy operand is the pair (a // b, a % b) of its own operators
+                quotient_pair = (function is divmod and len(args) == 2 and not kwargs
+                                 and any(sympy_object(a) for a in args))
+                if quotient_pair and not same_quotient_pair(*args):
+                    return {"reason": "not-exported-api", "detail": "builtins.divmod: SymPy's divmod of these operands "
+                            "is not the pair (a // b, a % b) of its operators"}
+                # abs(e) of a SymPy expression is the public Abs(e) wherever SymPy gives both the same value
+                if function is abs and len(args) == 1 and not kwargs and sympy_object(args[0]):
+                    if site is not None and tolerance_check(self.sites[site]["src"]):
+                        return {"reason": "not-exported-api", "detail": "builtins.abs: a numerical tolerance check of "
+                                "a value computed before the call"}
+                    if not same_absolute_value(args[0]):
+                        return {"reason": "not-exported-api", "detail": "builtins.abs: Python abs() of "
+                                + type(args[0]).__name__ + " is not SymPy's Abs of it"}
+                    name, module, function = "Abs", "sympy.functions.elementary.complexes", sympy.Abs
+                if not quotient_pair and (not module.startswith("sympy.") or ".tests." in module
                         or module.startswith("sympy.testing.") or name not in public_names(module)):
                     origin = callable_detail(function)
                     if origin == "sympy.unify.rewrite.rewriterule.<locals>.rewrite_rl":
@@ -1909,10 +2170,28 @@ class Capture:
                         name, args = "fold_meijer_inverse", (*args, variables["s"], variables["t"])
                     elif origin == "sympy.simplify.tests.test_hyperexpand.can_do":
                         bound = inspect.signature(function).bind(*args, **kwargs).arguments
-                        if bound.get("numerical") is not False:
-                            return {"reason": "not-exported-api", "detail": origin}
                         z = inspect.getclosurevars(function).globals["z"]
-                        name, args, kwargs = "hyperexpanded_without_hyper", (bound["ap"], bound["bq"], z), {}
+                        if bound.get("numerical") is False:
+                            name, args, kwargs = "hyperexpanded_without_hyper", (bound["ap"], bound["bq"], z), {}
+                        else:
+                            name, args, kwargs = "hyperexpand_numerically", (bound["ap"], bound["bq"], z), {}
+                            numeric_check = function
+                    elif origin == "sympy.simplify.tests.test_hyperexpand.test_meijerg_confluence.<locals>.u" and not kwargs:
+                        z = function.__globals__["z"]
+                        name, args, numeric_check = "meijerg_confluence_numerically", (*args, z), function
+                    elif (origin == "sympy.simplify.tests.test_hyperexpand.test_meijerg_confluence.<locals>.t"
+                          and not kwargs and len(args) == 3 and isinstance(args[0], sympy.meijerg)):
+                        z = function.__globals__["z"]
+                        name, args, numeric_check = "meijerg_confluence_branches", (*args, z), function
+                    elif origin == "sympy.simplify.tests.test_hyperexpand.can_do_meijer":
+                        bound = inspect.signature(function).bind(*args, **kwargs).arguments
+                        z = inspect.getclosurevars(function).globals["z"]
+                        operands = (bound["a1"], bound["a2"], bound["b1"], bound["b2"], z)
+                        if bound.get("numeric") is False:
+                            name, args, kwargs = "meijerg_expanded_without_meijerg", operands, {}
+                        else:
+                            name, args, kwargs = "meijerg_expand_numerically", operands, {}
+                            numeric_check = function
                     else:
                         name = replay_name(function, origin, args, kwargs)
                     if name == ".from_dict_sympy":
@@ -2025,7 +2304,10 @@ class Capture:
             if global_assumptions:
                 record["assume"] = [extract.ser(a) for a in sorted(global_assumptions, key=str)]
             # Shared serializer constructors can include mutable Python lists.
-            return {**json_numbers(copy.deepcopy(record)), '_dummyIds': extract.DUMMY_IDS.copy()}
+            snapshot = {**json_numbers(copy.deepcopy(record)), '_dummyIds': extract.DUMMY_IDS.copy()}
+            if numeric_check is not None:
+                snapshot["_numericCheck"] = functools.partial(observed_numeric_check, numeric_check, origin)
+            return snapshot
         except (extract.Timeout, TestDeadline):
             raise
         except extract.PythonRuntime:
@@ -2126,13 +2408,17 @@ class Capture:
         record, args, kwargs = self.prepare(site, name, receiver, function, args, kwargs, tables)
         self.pending[site] = record
         try:
-            result = function(*args, **kwargs)
+            numeric_check = record.pop("_numericCheck", None)
+            with numeric_check(record) if numeric_check else contextlib.nullcontext():
+                result = function(*args, **kwargs)
             if finish := record.pop("_finishIterator", None):
                 finish()
             if tables and "reason" not in record:
                 self.pending[site] = fill_tables(record, tables)
             if site in self.printers:
                 self.pending[site]["capturedPrinter"] = self.printers.pop(site)
+            if record.get("fn") == "lambdify" and callable(result):
+                self.lambdified.append((result, record, args))
             return result
         except (extract.Timeout, TestDeadline):
             raise
@@ -2640,6 +2926,26 @@ class Capture:
         """Retain the measured producer and the operand used by the upstream comparison helper."""
         origin = callable_detail(function)
         membership = origin == "sympy.unify.tests.test_sympy.iterdicteq"
+        if origin == "sympy.solvers.tests.test_solvers.test_unrad1.<locals>.check":
+            # check(unrad(eq), ans) compares the result with ans up to sign, after s_check names the
+            # cover's Dummy as the test's own s
+            record = self.pending[site]
+            helper = inspect.getclosurevars(function).nonlocals.get("s_check")
+            dummy = inspect.getclosurevars(helper).nonlocals.get("s") if helper else None
+            if ("reason" in record or record.get("exclusion") or record.get("fn") != "unrad"
+                    or not isinstance(dummy, sympy.Dummy) or type(expected) is not tuple):
+                self.pending[site] = {"reason": "not-exported-api", "detail": origin}
+            else:
+                previous = extract.DUMMY_IDS
+                try:
+                    extract.DUMMY_IDS = dict(record.get("_dummyIds", {}))
+                    # the answer and the test's s, serialized together so that both name one Dummy
+                    self.pending[site] = {**record, "unradAnswer": json_numbers(extract.ser((expected, dummy)))}
+                except (extract.Unsupported, extract.PythonRuntime):
+                    self.pending[site] = {"reason": "not-exported-api", "detail": origin}
+                finally:
+                    extract.DUMMY_IDS = previous
+            return function(value, expected)
         if not membership and origin not in ("sympy.solvers.tests.test_solveset.dumeq",
                                              "sympy.polys.tests.test_partfrac.test_apart_list.<locals>.dummy_eq"):
             return self.function(site, function)(value, expected)
@@ -2692,9 +2998,13 @@ class Capture:
 
     def bound_call(self, names, name, receiver, function, args, kwargs):
         record, args, kwargs = self.prepare(None, name, receiver, function, args, kwargs)
-        result = function(*args, **kwargs)
+        numeric_check = record.pop("_numericCheck", None)
+        with numeric_check(record) if numeric_check else contextlib.nullcontext():
+            result = function(*args, **kwargs)
         if finish := record.pop("_finishIterator", None):
             finish()
+        if record.get("fn") == "lambdify" and callable(result):
+            self.lambdified.append((result, record, args))
         return self.bind(names, record, result)
 
     def bind_function(self, names, function):
@@ -3085,6 +3395,14 @@ def execute_source(source, module, category, filename, timeout=extract.ALARM_SEC
         random.Random = SeededRandom
         random.seed(0)
         sympy.core.random.seed(0)
+        # Importing sympy.physics.quantum renames adjoint to Dagger once per process. A module that uses
+        # sympy.physics sees the renamed function, as its own import would leave it; any other module
+        # sees SymPy's adjoint.
+        if module.startswith("sympy.physics.") or "sympy.physics" in source:
+            if "sympy.physics.quantum.dagger" in sys.modules:
+                sympy.adjoint.__name__ = "Dagger"
+        else:
+            sympy.adjoint.__name__ = "adjoint"
         signal.setitimer(signal.ITIMER_REAL, timeout)
         try:
             with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):

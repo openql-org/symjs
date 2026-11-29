@@ -3,6 +3,8 @@
 """Execution and accounting contracts of the independent unit-test extractor."""
 
 import base64
+import linecache
+import sys
 import os
 import json
 import textwrap
@@ -13,6 +15,7 @@ from unittest.mock import patch
 
 from corpus_shards import write_array
 import extract_unittest as unit
+import sympy
 
 
 class UnitTestExtractorTests(unittest.TestCase):
@@ -215,8 +218,9 @@ class UnitTestExtractorTests(unittest.TestCase):
                 assert mmrv(2) == 2
         """)
         self.assertEqual([(o["reason"], o["detail"]) for o in corpus["extraction"]["omitted"]], [
-            ("not-exported-api", "builtins.hash"),
-            ("not-exported-api", "sympy.core.tests.test_fixture.test_aliases.<locals>.mmrv"),
+            ("not-exported-api", "builtins.hash: Python hash() of an object: CPython hashing, not part of the symjs API"),
+            ("not-exported-api", "sympy.core.tests.test_fixture.test_aliases.<locals>.mmrv: a test-local helper whose body "
+             "is not one public call (several statements, random draws, Python callbacks or SymPy internals)"),
         ])
 
     def test_internal_calls_preserve_the_receiver_projection_and_precision(self):
@@ -236,7 +240,7 @@ class UnitTestExtractorTests(unittest.TestCase):
         self.assertEqual((domain["fn"], domain["self"]["name"], domain["args"][0]["name"]), (".unify", "ZZ", "QQ"))
         self.assertEqual((dispersion["fn"], dispersion["post"], dispersion["args"][0]["t"]), ("dispersionset", "sorted", "Poly"))
         self.assertEqual(mrv["fn"], "mmrv")
-        self.assertEqual([o["detail"] for o in corpus["extraction"]["omitted"]], ["sympy.core.basic.Basic.is_same"])
+        self.assertEqual([o["detail"].split(": ")[0] for o in corpus["extraction"]["omitted"]], ["sympy.core.basic.Basic.is_same"])
 
     def test_dummy_comparison_retains_the_solver_call(self):
         corpus = self.extract("""
@@ -265,7 +269,7 @@ class UnitTestExtractorTests(unittest.TestCase):
         events, _, _ = unit.execute_source(source, "sympy.core.tests.test_facts", "core", "test_fixture.py", 2)
         first, changed = events
         self.assertEqual((first["fn"], first["args"][0]), ("deduce_facts", {"t": "Str", "v": "p -> q"}))
-        self.assertEqual((changed["reason"], changed["detail"]),
+        self.assertEqual((changed["reason"], changed["detail"].split(": ")[0]),
                          ("not-exported-api", "sympy.core.tests.test_facts.test_FactRules_deduce.<locals>.D"))
 
     def test_rewrite_closures_keep_patterns_variables_and_assumptions(self):
@@ -282,7 +286,7 @@ class UnitTestExtractorTests(unittest.TestCase):
         self.assertEqual((case["fn"], case["post"]), ("apply_rewriterule", "list"))
         self.assertEqual([a["t"] for a in case["args"]], ["Pow", "Pow", "Tuple", "Js", "Pow"])
         omitted, = corpus["extraction"]["omitted"]
-        self.assertEqual(omitted["detail"], "sympy.unify.rewrite.rewriterule.<locals>.rewrite_rl")
+        self.assertEqual(omitted["detail"].split(": ")[0], "sympy.unify.rewrite.rewriterule.<locals>.rewrite_rl")
 
     def test_unsupported_member_receiver_retains_its_origin(self):
         corpus = self.extract("""
@@ -296,7 +300,7 @@ class UnitTestExtractorTests(unittest.TestCase):
         """)
         self.assertEqual(corpus["cases"], [])
         omitted, = corpus["extraction"]["omitted"]
-        self.assertEqual((omitted["reason"], omitted["detail"]), ("not-exported-api", "sympy.combinatorics.permutations.Permutation.rmul"))
+        self.assertEqual((omitted["reason"], omitted["detail"].split(": ")[0]), ("not-exported-api", "sympy.combinatorics.permutations.Permutation.rmul"))
 
     def test_parser_helper_preserves_the_default_tokenizer_across_calls(self):
         from sympy.parsing.mathematica import MathematicaParser
@@ -1575,6 +1579,152 @@ def test_field():
         with patch.dict(os.environ, {'PYTHONHASHSEED': '0'}):
             with self.assertRaisesRegex(ValueError, 'Unknown categories'):
                 unit.main('unused', only=['calculus,typo'])
+
+
+class PublicCounterpartTests(unittest.TestCase):
+    def run_module(self, source, module="sympy.core.tests.test_fixture", category="core"):
+        source = "from sympy import *\nfrom sympy.testing.pytest import raises\n" + textwrap.dedent(source)
+        filename = "/fixture/" + module.replace(".", "/") + ".py"
+        linecache.cache[filename] = (len(source), None, source.splitlines(True), filename)
+        try:
+            events, _, _ = unit.execute_source(source, module, category, filename, 20)
+        finally:
+            linecache.cache.pop(filename, None)
+        return events
+
+    def test_a_renamed_public_function_keeps_its_public_name(self):
+        import sympy.physics.quantum  # an earlier module renamed adjoint.__name__ to Dagger
+        events = self.run_module("""
+            def test_adjoint():
+                x = Symbol("x", commutative=False)
+                assert adjoint(x + 1) == adjoint(x) + 1
+                adjoint.__name__ = "Dagger"
+                assert adjoint(x) == adjoint(x)
+        """)
+        first, renamed = events
+        self.assertEqual((first["fn"], first["expected"]), ("adjoint", "1 + adjoint(x)"))
+        self.assertEqual(renamed["fn"], "adjoint")
+        sympy.adjoint.__name__ = "adjoint"
+
+    def test_abs_bounded_by_a_tolerance_is_not_the_public_abs(self):
+        self.assertTrue(unit.tolerance_check("assert abs(f(x) - 1) < 1e-10"))
+        self.assertFalse(unit.tolerance_check("assert abs(x) == Abs(x)"))
+        self.assertFalse(unit.tolerance_check("assert (x"))
+
+    def test_closed_form_gamma_helpers_replay_with_their_arguments(self):
+        events = self.run_module("""
+            def test_polygamma():
+                def t(m, n):
+                    x = S(m)/n
+                    r = polygamma(0, x)
+                    if r.has(polygamma):
+                        return False
+                    return abs(polygamma(0, x.n()).n() - r.n()).n() < 1e-10
+                assert t(1, 2)
+        """, "sympy.functions.special.tests.test_gamma_functions", "functions")
+        case, = events
+        self.assertEqual((case["fn"], [a["p"] for a in case["args"]]), ("polygamma_closed_form", ["1", "2"]))
+
+    def test_the_serializer_leaves_the_quantum_module_unimported(self):
+        import subprocess
+        script = ("import sys; sys.path.insert(0, 'tools/sympy-reference'); import extract_doctest as e, sympy; "
+                  "e.ser(sympy.Basic()); print('sympy.physics.quantum' in sys.modules)")
+        output = subprocess.run([sys.executable, "-c", script], capture_output=True, text=True, check=True).stdout
+        self.assertEqual(output.strip(), "False")
+
+    def test_a_helper_reading_test_symbols_is_its_public_call(self):
+        events = self.run_module("""
+            s, t = symbols("s t")
+            def ILT(g):
+                return inverse_laplace_transform(g, s, t)
+            def test_ilt():
+                assert ILT(1/s) == Heaviside(t)
+        """, "sympy.integrals.tests.test_fixture", "integrals")
+        case, = events
+        self.assertEqual((case["fn"], [a["name"] for a in case["args"][1:]]), ("inverse_laplace_transform", ["s", "t"]))
+
+    def test_divmod_and_abs_are_the_public_operations_only_where_sympy_agrees(self):
+        events = self.run_module("""
+            def test_numbers():
+                assert divmod(S(12), S(8)) == Tuple(1, 4)
+                assert divmod(oo, 1) == (S.NaN, S.NaN)
+                assert abs(-S(3)) == 3
+                assert abs(Matrix([[-1]])) == Matrix([[1]])
+        """)
+        self.assertEqual(events[0]["fn"], "divmod")
+        self.assertEqual(events[1]["reason"], "not-exported-api")
+        self.assertTrue(events[1]["detail"].startswith("builtins.divmod: SymPy's divmod"))
+        self.assertEqual(events[2]["fn"], "Abs")
+        self.assertTrue(events[3]["detail"].startswith("builtins.abs: Python abs() of MutableDenseMatrix"))
+
+    def test_dict_of_a_ring_element_projects_its_producer(self):
+        events = self.run_module("""
+            from sympy.polys.rings import ring
+            R, x, y = ring("x,y", ZZ)
+            def test_terms():
+                assert dict(x + 3*y) == {(1, 0): 1, (0, 1): 3}
+        """, "sympy.polys.tests.test_fixture", "polys")
+        case, = events
+        self.assertEqual((case["fn"], case["post"]), (".__add__", "dict"))
+
+    def test_a_lambdified_function_is_called_through_lambdify(self):
+        events = self.run_module("""
+            def test_lambdified():
+                x, y = symbols("x y")
+                f = lambdify([x, y], x + y, "math")
+                assert f(1, 2.5) == 3.5
+                g = lambdify((x, (y,)), x + y)
+                assert g(1, (2,)) == 3
+                h = lambdify(x, x + 1, dummify=False)
+                assert h(1) == 2
+        """, "sympy.utilities.tests.test_fixture", "utilities")
+        case, nested, option = events
+        self.assertEqual((case["fn"], case["args"][2]["t"]), ("lambdify_call", "Tuple"))
+        self.assertTrue(nested["detail"].endswith("lambdify arguments other than a flat list of symbols"))
+        self.assertTrue(option["detail"].endswith("lambdify options dummify are not in the port"))
+
+    def test_can_do_keeps_the_values_of_its_numerical_check(self):
+        events = self.run_module("""
+            from sympy.core.random import verify_numerically as tn
+            from sympy.core.random import random_complex_number as randcplx
+            z = Symbol("z")
+            def can_do(ap, bq, numerical=True, div=1, lowerplane=False):
+                r = hyperexpand(hyper(ap, bq, z))
+                if r.has(hyper):
+                    return False
+                if not numerical:
+                    return True
+                repl = {}
+                for n, ai in enumerate(r.free_symbols - {z}):
+                    repl[ai] = randcplx(n)/div
+                return tn(hyper(ap, bq, z).subs(repl), r.replace(exp_polar, exp).subs(repl), z)
+            def test_expand():
+                a = Symbol("a")
+                assert can_do([a], [])
+                assert can_do([1], [2], numerical=False)
+        """, "sympy.simplify.tests.test_hyperexpand", "simplify")
+        numeric, exact = events
+        self.assertEqual(numeric["fn"], "hyperexpand_numerically")
+        self.assertEqual([a["t"] for a in numeric["args"][3:]], ["Tuple", "Add", "Float"])
+        self.assertEqual(exact["fn"], "hyperexpanded_without_hyper")
+
+    def test_unrad_check_keeps_the_answer_and_the_test_dummy(self):
+        events = self.run_module("""
+            from sympy.solvers.solvers import unrad
+            def test_unrad1():
+                x = Symbol("x")
+                s = symbols("s", cls=Dummy)
+                def check(rv, ans):
+                    if ans[1]:
+                        return s_check(rv, ans)
+                    return rv[0].expand() in [ans[0].expand(), -ans[0].expand()]
+                def s_check(rv, ans):
+                    return str(s) == str(s)
+                assert check(unrad(sqrt(x) + 1), (x - 1, []))
+        """, "sympy.solvers.tests.test_solvers", "solvers")
+        case, = events
+        self.assertEqual(case["fn"], "unrad")
+        self.assertEqual([a["t"] for a in case["unradAnswer"]["items"]], ["Tuple", "Dummy"])
 
 
 if __name__ == '__main__':
