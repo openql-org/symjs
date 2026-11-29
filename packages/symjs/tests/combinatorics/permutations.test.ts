@@ -850,3 +850,12 @@ describe('printing with perm_cyclic (SymPy 1.14 test_printing_non_cyclic)', () =
     expect(latex(new Permutation([1, 0]), { permCyclic: false })).toBe('\\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}');
   });
 });
+
+it('decides Eq of permutations of the same size (SymPy _eval_is_eq)', () => {
+  const a = new sj.Perm([1, 2, 0]);
+  expect(sj.Eq(a, new sj.Perm([2, 0, 1]))).toBe(sj.S.false);
+  expect(sj.Ne(a, new sj.Perm([2, 0, 1]))).toBe(sj.S.true);
+  expect(sj.Eq(a, new sj.Perm([1, 2, 0]))).toBe(sj.S.true);
+  expect(str(sj.Eq(a, new sj.Perm([1, 2, 0, 3])))).toBe('Eq((0 1 2), (3)(0 1 2))');
+  expect(sj.Lt(1, 2)).toBe(sj.S.true);
+});

@@ -9876,7 +9876,7 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
   it("test_gaussian_domains:1220 (2)", () => {
     expect(sympyStr(QQ_I.convert(new PythonMPQ(2n, 1n), QQ))).toBe('2');
   });
-  it.fails("test_gaussian_domains:1219 (3)", () => {
+  it("test_gaussian_domains:1219 (3)", () => {
     expect(sympyStr(QQ_I.convert(new ANP([new PythonMPQ(2n, 1n)], [new PythonMPQ(1n, 1n), new PythonMPQ(0n, 1n), new PythonMPQ(1n, 1n)], QQ)))).toBe('2');
   });
   it("test_gaussian_domains:1220 (3)", () => {
@@ -10189,7 +10189,7 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
   it("test_gaussian_domains:1220 (5)", () => {
     expect(sympyStr(ZZ_I.convert(new PythonMPQ(2n, 1n), QQ))).toBe('2');
   });
-  it.fails("test_gaussian_domains:1219 (6)", () => {
+  it("test_gaussian_domains:1219 (6)", () => {
     expect(sympyStr(ZZ_I.convert(new ANP([new PythonMPQ(2n, 1n)], [new PythonMPQ(1n, 1n), new PythonMPQ(0n, 1n), new PythonMPQ(1n, 1n)], QQ)))).toBe('2');
   });
   it("test_gaussian_domains:1220 (6)", () => {
@@ -10615,7 +10615,7 @@ describe("sympy/polys/domains/tests/test_polynomialring.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(QQ, [x, y], 'grevlex').contains(new Pow(new Add([rational(1), x]), rational(-1))))).toBe('False');
   });
-  it.fails("test_globalring:25", () => {
+  it("test_globalring:25", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(QQ, [x, y], 'grevlex').contains(new DMPJs([[new PythonMPQ(1n, 1n), new PythonMPQ(0n, 1n)]], QQ, 1)))).toBe('True');
   });
@@ -10677,7 +10677,7 @@ describe("sympy/polys/domains/tests/test_polynomialring.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(QQ, [x, y], 'ilex').contains(new Pow(new Add([rational(1), x]), rational(-1))))).toBe('True');
   });
-  it.fails("test_localring:49", () => {
+  it("test_localring:49", () => {
     const [x, y, _x0, _x1] = symbols('x y _x0 _x1');
     const v1 = new FracField([_x0, _x1], QQ);
     expect(sympyStr(new PolynomialRingBase(QQ, [x, y], 'ilex').contains(new FracElement(v1, v1.ring.fromList([[QQ.toSympy(new PythonMPQ(1n, 1n)), QQ.toSympy(new PythonMPQ(0n, 1n))]]), v1.ring.fromList([[QQ.toSympy(new PythonMPQ(1n, 1n))]]))))).toBe('True');

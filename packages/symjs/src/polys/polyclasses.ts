@@ -140,6 +140,15 @@ export class ANP {
     return this.rep.length === 0;
   }
   /**
+   * Tests whether the number lies in the ground domain.
+   *
+   * @returns True when the representative is constant.
+   * @see SymPy `sympy.polys.polyclasses.ANP.is_ground`
+   */
+  get isGround(): boolean {
+    return this.rep.length <= 1;
+  }
+  /**
    * Lists coefficients starting at the highest power.
    *
    * @returns The descending coefficient array.

@@ -212,3 +212,35 @@ it('reports indexed-root properties and symbolic-binomial roots', () => {
     allRoots.mockRestore();
   }
 });
+
+import * as logicModule from '../../src/core/logic';
+import * as publicModule from '../../src/core/public';
+it('decides Eq of a root and a number (SymPy _eval_is_eq)', () => {
+  sj.CRootOf.clearCache();
+  const [x] = symbols('x');
+  const eq = parse('x**3 + x + 3');
+  const [r0, r1, r2] = [new sj.CRootOf(eq, 0), new sj.CRootOf(eq, 1), new sj.CRootOf(eq, 2)];
+  const s = parse('-(81/2 + 3*sqrt(741)/2)**(1/3)/3 + (81/2 + 3*sqrt(741)/2)**(-1/3)');
+  expect([sj.Eq(r2, r1), sj.Eq(r2, 0), sj.Eq(r2, sj.oo), sj.Eq(r2, sj.I), sj.Eq(r2, s)]).toEqual(Array(5).fill(sj.S.false));
+  expect(sj.Eq(r0, s)).toBe(sj.S.true);
+  expect(sj.Ne(r0, s)).toBe(sj.S.false);
+  expect(sj.Eq(s, r0)).toBe(sj.S.true);
+  expect(r2.evalIsEq(r2)).toBe(true);
+  expect(r2.evalIsEq(x)).toBe(undefined);
+  expect(String(sj.Eq(r2, x))).toBe('Eq(CRootOf(x**3 + x + 3, 2), x)');
+  const i0 = new sj.CRootOf(parse('x**2 + 1'), 0);
+  expect([sj.Eq(i0, parse('-I')), sj.Eq(i0, sj.I)]).toEqual([sj.S.true, sj.S.false]);
+  const q = parse('x**2 - 2');
+  expect([sj.Eq(new sj.CRootOf(q, 1), parse('sqrt(2)')), sj.Eq(new sj.CRootOf(q, 0), parse('sqrt(2)'))]).toEqual([sj.S.true, sj.S.false]);
+  // undecided comparisons with the isolating interval, and a number of unknown realness
+  const spy = vi.spyOn(logicModule, 'rel').mockImplementation((op, a, b) => new sj.Rel(op, sj.sympify(a), sj.sympify(b)));
+  try {
+    expect(new sj.CRootOf(q, 1).evalIsEq(parse('sqrt(2)'))).toBe(undefined);
+    expect(i0.evalIsEq(parse('-I'))).toBe(undefined);
+  } finally { spy.mockRestore(); }
+  const real = vi.spyOn(publicModule, 'isImaginary').mockReturnValue('unknown');
+  try {
+    expect(new sj.CRootOf(q, 1).evalIsEq(parse('sqrt(2)'))).toBe(true);
+  } finally { real.mockRestore(); }
+  sj.CRootOf.clearCache();
+});

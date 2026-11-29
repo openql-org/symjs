@@ -1091,6 +1091,7 @@ export class PolyElement {
     if (o instanceof PolyElement) {
       if (this.ring.isElement(o)) return o;
       if (o.isGround && o.ring.ngens === 0) return this.ring.groundNew(o.const());
+      if (this.containsGroundRing(o)) return this.ring.groundNew(o.asExpr());
       throw new PolynomialError(`cannot combine elements of ${this.ring.toString()} and ${o.ring.toString()}`);
     }
     return this.ring.groundNew(o);
@@ -1104,6 +1105,8 @@ export class PolyElement {
    * @see SymPy `sympy.polys.rings.PolyElement.__add__`
    */
   add(o: PolyElement | ExprLike): PolyElement {
+    // an element of the coefficient ring of the other polynomial's ring joins that ring
+    if (o instanceof PolyElement && o.containsGroundRing(this)) return o.add(this);
     const g = this.coerce(o);
     const K = this.K;
     const m = new Map(this.map);
@@ -1122,6 +1125,7 @@ export class PolyElement {
    * @see SymPy `sympy.polys.rings.PolyElement.__sub__`
    */
   sub(o: PolyElement | ExprLike): PolyElement {
+    if (o instanceof PolyElement && o.containsGroundRing(this)) return o.neg().add(this);
     return this.add(this.coerce(o).neg());
   }
 
@@ -1133,6 +1137,7 @@ export class PolyElement {
    * @see SymPy `sympy.polys.rings.PolyElement.__mul__`
    */
   mul(o: PolyElement | ExprLike): PolyElement {
+    if (o instanceof PolyElement && o.containsGroundRing(this)) return o.mul(this);
     const g = this.coerce(o);
     const K = this.K;
     const m = new Map<string, [Monom, Expr]>();

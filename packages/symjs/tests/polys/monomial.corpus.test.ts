@@ -240,13 +240,13 @@ describe("sympy/polys/tests/test_monomials.py", () => {
     const [x, y] = symbols('x y');
     expect(() => itermonomials([x, y], [1, 2], [1, -1])).toThrow(RangeError);
   });
-  it.fails("test_monomials:101", () => {
+  it("test_monomials:101", () => {
     expect(() => itermonomials([], [], 1)).toThrow(RangeError);
   });
-  it.fails("test_monomials:102", () => {
+  it("test_monomials:102", () => {
     expect(() => itermonomials([], [], 2)).toThrow(RangeError);
   });
-  it.fails("test_monomials:103", () => {
+  it("test_monomials:103", () => {
     expect(() => itermonomials([], [], 3)).toThrow(RangeError);
   });
   it("test_monomials:105", () => {

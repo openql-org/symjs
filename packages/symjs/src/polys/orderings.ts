@@ -274,17 +274,19 @@ export class ProductOrder {
    */
   readonly alias = 'ProductOrder';
   /**
-   * The component orders and the generator positions to which they apply.
+   * The component orders and the generator positions to which they apply (all generators when
+   * the positions are omitted).
    *
    * @see SymPy `sympy.polys.orderings.ProductOrder.args`
    */
-  readonly args: readonly (readonly [MonomialOrdering, readonly number[]])[];
+  readonly args: readonly (readonly [MonomialOrdering, (readonly number[])?])[];
   /**
    * Construct a `ProductOrder` instance.
    *
-   * @param args - Arguments to the operation.
+   * @param args - Pairs of a component order and the generator positions it compares; a pair
+   * without positions compares the whole monomial.
    */
-  constructor(...args: (readonly [MonomialOrdering, readonly number[]])[]) {
+  constructor(...args: (readonly [MonomialOrdering, (readonly number[])?])[]) {
     this.args = args;
   }
   /**
@@ -295,7 +297,7 @@ export class ProductOrder {
    * @see SymPy `sympy.polys.orderings.ProductOrder.__call__`
    */
   key(monomial: readonly number[]): MonomialKey[] {
-    return this.args.map(([O, idx]) => O.key(idx.map((i) => at(monomial, i))));
+    return this.args.map(([O, idx]) => O.key(idx === undefined ? monomial : idx.map((i) => at(monomial, i))));
   }
   /**
    * Compares the exponent vectors using this monomial order.

@@ -351,7 +351,7 @@ describe("sympy/polys/tests/test_rootoftools.py", () => {
     const x = new Sym('x');
     expect(sympyStr(new CRootOf(new Add([rational(3), x, new Pow(x, rational(3))]), 2).equals(new CRootOf(new Add([rational(3), x, new Pow(x, rational(3))]), 2)))).toBe('True');
   });
-  it.fails("test_CRootOf___eval_Eq__:146", () => {
+  it("test_CRootOf___eval_Eq__:146", () => {
     const x = new Sym('x');
     expect(sympyStr(Relational(new CRootOf(new Add([rational(3), x, new Pow(x, rational(3))]), 2), new CRootOf(new Add([rational(3), x, new Pow(x, rational(3))]), 1), '==', { evaluate: true }))).toBe('False');
   });
@@ -363,15 +363,15 @@ describe("sympy/polys/tests/test_rootoftools.py", () => {
     const x = new Sym('x');
     expect(sympyStr(unchanged(Eq, new CRootOf(new Add([rational(3), x, new Pow(x, rational(3))]), 2), x))).toBe('True');
   });
-  it.fails("test_CRootOf___eval_Eq__:149", () => {
+  it("test_CRootOf___eval_Eq__:149", () => {
     const x = new Sym('x');
     expect(sympyStr(Relational(new CRootOf(new Add([rational(3), x, new Pow(x, rational(3))]), 2), rational(0), '==', { evaluate: true }))).toBe('False');
   });
-  it.fails("test_CRootOf___eval_Eq__:150", () => {
+  it("test_CRootOf___eval_Eq__:150", () => {
     const x = new Sym('x');
     expect(sympyStr(Relational(new CRootOf(new Add([rational(3), x, new Pow(x, rational(3))]), 2), oo, '==', { evaluate: true }))).toBe('False');
   });
-  it.fails("test_CRootOf___eval_Eq__:151", () => {
+  it("test_CRootOf___eval_Eq__:151", () => {
     const x = new Sym('x');
     expect(sympyStr(Relational(new CRootOf(new Add([rational(3), x, new Pow(x, rational(3))]), 2), I, '==', { evaluate: true }))).toBe('False');
   });
@@ -379,11 +379,11 @@ describe("sympy/polys/tests/test_rootoftools.py", () => {
     const x = new Sym('x');
     expect(sympyStr(unchanged(Eq, new CRootOf(new Add([rational(3), x, new Pow(x, rational(3))]), 2), new AppliedUndef('f', [rational(0)])))).toBe('True');
   });
-  it.fails("test_CRootOf___eval_Eq__:156", () => {
+  it("test_CRootOf___eval_Eq__:156", () => {
     const x = new Sym('x');
     expect(sympyStr(Relational(new CRootOf(new Add([rational(3), x, new Pow(x, rational(3))]), 2), new Add([new Pow(new Add([rational(81, 2), new Mul([rational(3, 2), new Pow(rational(741), rational(1, 2))])]), rational(-1, 3)), new Mul([rational(-1, 3), new Pow(new Add([rational(81, 2), new Mul([rational(3, 2), new Pow(rational(741), rational(1, 2))])]), rational(1, 3))])]), '==', { evaluate: true }))).toBe('False');
   });
-  it.fails("test_CRootOf___eval_Eq__:160", () => {
+  it("test_CRootOf___eval_Eq__:160", () => {
     const x = new Sym('x');
     expect(sympyStr(Relational(new CRootOf(new Add([rational(3), x, new Pow(x, rational(3))]), 0), new Add([new Pow(new Add([rational(81, 2), new Mul([rational(3, 2), new Pow(rational(741), rational(1, 2))])]), rational(-1, 3)), new Mul([rational(-1, 3), new Pow(new Add([rational(81, 2), new Mul([rational(3, 2), new Pow(rational(741), rational(1, 2))])]), rational(1, 3))])]), '==', { evaluate: true }))).toBe('True');
   });

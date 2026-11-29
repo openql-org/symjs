@@ -4,9 +4,11 @@
 // Copyright (c) 2006-2023 SymPy Development Team, BSD 3-Clause (see LICENSE).
 
 import { ExactQuotientFailed, NotImplementedError } from '../../core/errors';
-import { defined } from '../../core/guard';
+import { at, defined } from '../../core/guard';
 import type { Expr, ExprLike, Sym } from '../../core/nodes';
-import { mul, pow, sympify } from '../../core/ops';
+import { add, mul, pow, sympify } from '../../core/ops';
+import { FracElement } from '../fields';
+import { DMPJs } from '../polyclasses';
 import { fraction, together } from '../../simplify/rational';
 import { str } from '../../printing/str';
 import { CoercionFailed, Domain, domainHooks } from '../domains';
@@ -111,6 +113,23 @@ export class PolynomialRingBase extends Domain {
    * @returns The canonical expression in this domain.
    */
   canon(e: Expr): Expr { return this.fromSympy(e); }
+  /**
+   * Converts an element to this ring; a dense polynomial or a fraction in as many generators is read
+   * positionally in this ring's generators.
+   *
+   * @param a - Element to convert.
+   * @param base - Domain of the element.
+   * @returns The element as an expression of this ring.
+   * @throws CoercionFailed when the value cannot be represented in this ring.
+   * @see SymPy `sympy.polys.domains.old_polynomialring.PolynomialRingBase.convert`
+   */
+  override convert(a: unknown, base?: Domain): unknown {
+    const n = this.symbols.length;
+    const fromTerms = (terms: Iterable<[readonly number[], Expr]>): Expr => add(...[...terms].map(([m, c]) => mul(c, ...m.map((k, i) => pow(at(this.symbols, i), k)))));
+    if (a instanceof DMPJs && a.lev === n - 1) return this.fromSympy(fromTerms([...a.toDict()].map(([m, c]) => [m, a.dom.toSympy(c)])));
+    if (a instanceof FracElement && a.field.ngens === n) return this.fromSympy(mul(fromTerms(a.numer.toDict()), pow(fromTerms(a.denom.toDict()), -1)));
+    return super.convert(a, base);
+  }
   /**
    * Interprets a symbolic expression in this domain.
    *

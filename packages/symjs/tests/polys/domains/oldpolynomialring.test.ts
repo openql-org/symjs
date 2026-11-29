@@ -104,3 +104,21 @@ it('uses Mora localization for a mixed product order', async () => {
   const F = R.freeModule(1);
   expect(F.submodule([p('1+y')]).contains([1])).toBe(true);
 });
+
+import { DMPJs } from '../../../src/polys/polyclasses';
+import { FracElement, FracField } from '../../../src/polys/fields';
+import { PythonMPQ } from '../../../src/polys/domains/pythonrational';
+it('converts dense polynomials and fractions positionally in the ring generators', () => {
+  const [x, y] = [new Sym('x'), new Sym('y')];
+  const R = new PolynomialRingBase(QQ, [x, y]);
+  const q = (n: bigint): PythonMPQ => new PythonMPQ(n, 1n);
+  expect(str(R.convert(new DMPJs([[q(1n), q(0n)], [q(2n)]], QQ, 1)) as never)).toBe('x*y + 2');
+  expect(R.contains(new DMPJs([q(1n)], QQ, 0))).toBe(false);
+  const L = new PolynomialRingBase(QQ, [x, y], 'ilex');
+  const [u, v] = [new Sym('_x0'), new Sym('_x1')];
+  const F = new FracField([u, v], QQ);
+  const f = new FracElement(F, F.ring.fromExpr(u), F.ring.fromExpr(p('1 + _x1')));
+  expect(str(L.convert(f) as never)).toBe('x/(y + 1)');
+  expect(R.contains(f)).toBe(false);
+  expect(str(R.convert(p('x + 1')) as never)).toBe('x + 1');
+});

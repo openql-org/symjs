@@ -1998,7 +1998,7 @@ describe("sympy/combinatorics/tests/test_permutations.py", () => {
   it("test_permutation_equality:522", () => {
     expect(sympyStr(Relational(new Perm([1, 2, 0]), new Perm([1, 2, 0]), '==', { evaluate: true }))).toBe('True');
   });
-  it.fails("test_permutation_equality:524", () => {
+  it("test_permutation_equality:524", () => {
     expect(sympyStr(Relational(new Perm([1, 2, 0]), new Perm([2, 0, 1]), '==', { evaluate: true }))).toBe('False');
   });
   it("test_permutation_equality:527", () => {

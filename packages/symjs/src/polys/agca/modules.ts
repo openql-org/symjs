@@ -23,6 +23,7 @@ import { ProductOrder, lex, monomialKey, type MonomialOrdering } from '../orderi
  * @see SymPy `sympy.polys.agca.modules.ModuleOrder`
  */
 export class ModuleOrder extends ProductOrder {
+  readonly #blocks: readonly (readonly [MonomialOrdering, readonly number[]])[];
   /**
    * Combines position and term orders to compare module monomials.
    *
@@ -33,6 +34,7 @@ export class ModuleOrder extends ProductOrder {
   constructor(o1: MonomialOrdering, o2: MonomialOrdering, top: boolean) {
     const blocks: [MonomialOrdering, number[]][] = top ? [[o2, []], [o1, [0]]] : [[o1, [0]], [o2, []]];
     super(...blocks);
+    this.#blocks = blocks;
   }
   /**
    * Forms a term comparison key from the module position and polynomial exponents.
@@ -42,7 +44,7 @@ export class ModuleOrder extends ProductOrder {
    * @see SymPy `sympy.polys.agca.modules.ModuleOrder.__call__`
    */
   override key(monomial: readonly number[]): ReturnType<ProductOrder['key']> {
-    return this.args.map(([order, indices]) => indices.length ? order.compare([first(monomial)], [0]) : order.key(monomial.slice(1)));
+    return this.#blocks.map(([order, indices]) => indices.length ? order.compare([first(monomial)], [0]) : order.key(monomial.slice(1)));
   }
   /**
    * Compares the two operands for equality.
@@ -51,7 +53,7 @@ export class ModuleOrder extends ProductOrder {
    * @returns Whether the operands are equal.
    * @see SymPy `sympy.polys.agca.modules.ModuleOrder.__eq__`
    */
-  equals(other: unknown): boolean { return other instanceof ModuleOrder && this.toString() === other.toString() && this.args.every(([, indices], i) => indices.length === at(other.args, i)[1].length); }
+  equals(other: unknown): boolean { return other instanceof ModuleOrder && this.toString() === other.toString() && this.#blocks.every(([, indices], i) => indices.length === at(other.#blocks, i)[1].length); }
   /**
    * Formats the value as text.
    *

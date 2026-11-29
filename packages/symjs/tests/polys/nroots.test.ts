@@ -48,3 +48,10 @@ it('rescales widely separated coefficient magnitudes', () => {
     expect(Math.hypot(re, im) / 10 ** 7.5).toBeCloseTo(1, 9);
   }
 });
+
+it('falls back to Durand-Kerner at the precision of mpmath polyroots for an ill-conditioned polynomial', () => {
+  const roots = sj.nroots(sj.legendrePoly(64, new sj.Sym('x'), { polys: true }), 3).map(String);
+  expect(roots.slice(0, 4)).toEqual(['-0.999', '-0.996', '-0.991', '-0.983']);
+  expect(roots.slice(-2)).toEqual(['0.996', '0.999']);
+  expect(new Set(roots).size).toBe(64);
+});

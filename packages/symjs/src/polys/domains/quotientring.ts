@@ -4,8 +4,12 @@
 // 2006-2023 SymPy Development Team, BSD 3-Clause (see LICENSE).
 
 import { NotImplementedError } from '../../core/errors';
+import { first } from '../../core/guard';
 import type { Expr, ExprLike } from '../../core/nodes';
+import { mul } from '../../core/ops';
+import { str } from '../../printing/str';
 import { Domain, domainHooks } from '../domains';
+import { NotReversible } from '../polyerrors';
 import { ModuleImplementedIdeal } from '../agca/ideals';
 import { polynomialModuleContext, registerModuleContext } from './oldpolynomialring';
 
@@ -105,6 +109,33 @@ export class QuotientRing extends Domain {
    * @see SymPy `sympy.polys.domains.quotientring.QuotientRing.get_field`
    */
   getField(): Domain { throw new NotImplementedError('a quotient ring need not have a fraction field'); }
+  /**
+   * Computes the inverse of a residue, if it exists.
+   *
+   * @param a - Residue to invert.
+   * @returns The residue whose product with a is one.
+   * @throws NotReversible when the residue is not a unit of the quotient ring.
+   * @see SymPy `sympy.polys.domains.quotientring.QuotientRing.revert`
+   */
+  revert(a: ExprLike): Expr {
+    const I = this.ring.ideal(this.fromSympy(a)).add(this.baseIdeal);
+    try {
+      return this.canon(first(I.inTermsOfGenerators(1)));
+    } catch (error) {
+      if (!(error instanceof RangeError)) throw error;
+      throw new NotReversible(`${str(this.fromSympy(a))} not a unit in ${this.toString()}`);
+    }
+  }
+  /**
+   * Divides two residues by multiplying with the inverse of the divisor.
+   *
+   * @param a - Dividend.
+   * @param b - Divisor.
+   * @returns The quotient residue.
+   * @throws NotReversible when the divisor is not a unit of the quotient ring.
+   * @see SymPy `sympy.polys.domains.quotientring.QuotientRingElement.__truediv__`
+   */
+  override quo(a: Expr, b: Expr): Expr { return this.canon(mul(this.revert(b), a)); }
 }
 
 /**

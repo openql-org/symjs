@@ -382,7 +382,7 @@ export function itermonomials(variables: readonly Expr[], maxDegrees: number | r
   if (typeof maxDegrees !== 'number') {
     const n = variables.length;
     if (maxDegrees.length !== n) throw new RangeError('Argument sizes do not match');
-    if (typeof minDegrees === 'number') throw new TypeError('min_degrees is not a list');
+    if (typeof minDegrees === 'number') throw new RangeError('min_degrees is not a list');
     const mins = minDegrees ?? Array.from({ length: n }, () => 0);
     if (mins.length !== n) throw new RangeError('Argument sizes do not match');
     if (mins.some((d) => d < 0)) throw new RangeError('min_degrees cannot contain negative numbers');

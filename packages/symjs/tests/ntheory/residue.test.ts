@@ -9,7 +9,7 @@ import { NoMatch, Unsolved } from '../../src/core/truth';
 import { parseExpr } from '../../src/index';
 import { csolvePrime, discreteLog, gfCsolve, isNthpowResidue, isPrimitiveRoot, isQuadResidue, linearCongruence, nOrder, nthrootMod, polynomialCongruence, primitiveRoot, quadraticCongruence, quadraticResidues, sqrtMod, sqrtModIter } from '../../src/ntheory/index';
 import { seed } from '../../src/ntheory/random';
-import { dlogIndexCalculus, dlogPollardRho, sqrtModPrimePower } from '../../src/ntheory/residue';
+import { binomialMod, dlogIndexCalculus, dlogPollardRho, sqrtModPrimePower } from '../../src/ntheory/residue';
 
 const P = (s: string): Expr => parseExpr(s);
 
@@ -362,4 +362,10 @@ it('reduces a symbolic argument by its assumptions first (SymPy a % m)', () => {
 
 it('accepts the positional smallest-root flag', () => {
   expect(primitiveRoot(17, false)).toBe(primitiveRoot(17, { smallest: false }));
+});
+
+it('reduces binomial coefficients modulo prime powers (SymPy binomial_mod)', () => {
+  const cases: [bigint, bigint, bigint, bigint][] = [[10n, 2n, 6n, 3n], [17n, 9n, 10n, 0n], [10n ** 18n, 10n ** 12n, 100003n ** 2n, 3744312326n], [1000n, 500n, 1024n, 576n], [1000n, 500n, 8n, 0n], [1000n, 500n, 166698n, 42606n], [123456n, 789n, 2187n, 2160n], [5n, 7n, 11n, 0n], [5n, -1n, 11n, 0n], [-3n, 1n, 5n, 0n], [20n, 7n, 1n, 0n], [997n, 3n, 4n, 2n], [2n ** 20n, 2n ** 19n, 64n, 6n], [100n, 30n, 211n ** 3n, 4935779n], [64n, 32n, 625n, 534n]];
+  for (const [n, m, k, r] of cases) expect(binomialMod(n, m, k)).toBe(r);
+  expect(() => binomialMod(2, 1, 0)).toThrow(RangeError);
 });

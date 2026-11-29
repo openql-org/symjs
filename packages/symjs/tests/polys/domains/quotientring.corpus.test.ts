@@ -71,7 +71,7 @@ describe("sympy/polys/domains/tests/test_quotientring.py", () => {
   //   assert X != x
   //   => x
   it.todo("test_QuotientRingElement:24");
-  it.fails("test_QuotientRingElement:26", () => {
+  it("test_QuotientRingElement:26", () => {
     const x = new Sym('x');
     const v1 = new QuotientRingElement(new QuotientRing(new PolynomialRingBase(QQ, [x], 'grevlex'), new PolynomialRingBase(QQ, [x], 'grevlex').ideal(new Pow(x, rational(10)))), x);
     expect(() => v1.ring.quo(rational(1), v1.data)).toThrow(NotReversible);

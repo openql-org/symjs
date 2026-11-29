@@ -79,3 +79,13 @@ describe('Gaussian units (SymPy test_canonical_unit)', () => {
     expect(String(ZZ_I.unify(QQ))).toBe('QQ_I');
   });
 });
+
+import { ANP } from '../../../src/polys/polyclasses';
+it('converts an algebraic number of the ground domain through its leading coefficient', () => {
+  const q = (n: bigint): PythonMPQ => new PythonMPQ(n, 1n);
+  const two = new ANP([q(2n)], [q(1n), q(0n), q(1n)], QQ);
+  expect(QQ_I.convert(two).equals(QQ_I.new(2n, 0n))).toBe(true);
+  expect(ZZ_I.convert(two).equals(ZZ_I.new(2n, 0n))).toBe(true);
+  expect(ZZ_I.convert(new ANP([], [q(1n), q(0n), q(1n)], QQ)).equals(ZZ_I.new(0n, 0n))).toBe(true);
+  expect(() => ZZ_I.convert(new ANP([q(1n), q(0n)], [q(1n), q(0n), q(1n)], QQ))).toThrow(CoercionFailed);
+});

@@ -10,7 +10,10 @@ import { at, defined, expectType, first, getOrThrow, pair } from '../core/guard'
 import { ordered } from '../core/match';
 import { gcd as igcd, lcm as ilcm } from '../core/numbers';
 import type { Expr, ExprLike } from '../core/nodes';
-import { ExtensionExpr, Float, Rational, S, Sym } from '../core/nodes';
+import { ExtensionExpr, Float, Rational, S, Sym, impl } from '../core/nodes';
+import { isReal, isZero } from '../core/assumptions';
+import { rel } from '../core/logic';
+import { isFinite, isImaginary } from '../core/public';
 import { add, mul, pow, sympify } from '../core/ops';
 import { freeSymbols } from '../core/traverse';
 import { callableClass } from '../core/callable';
@@ -204,7 +207,47 @@ class CRootOfNode extends ExtensionExpr {
   override isRealSelf(): boolean {
     return this.isRealRoot;
   }
+  /**
+   * Decides whether a number equals this root: it must be a root of the polynomial, agree with
+   * the root being real or imaginary, and lie in the isolating interval.
+   *
+   * @param rhs - The other side of the equality.
+   * @returns The truth of the equality, or undefined when it is not decided.
+   * @see SymPy `sympy.polys.rootoftools._eval_is_eq`
+   */
+  evalIsEq(rhs: Expr): boolean | undefined {
+    if (rhs instanceof CRootOfNode) return this.key === rhs.key;
+    if (!rhs.isNumber) return undefined;
+    if (isFinite(rhs) !== true) return false;
+    if (isZero(this.poly.subs(this.gen, rhs)) === false) return false;
+    // the realness of a number decided in both directions must agree with the root's
+    const known = [isReal(rhs), isImaginary(rhs)].map((t) => (t === 'unknown' ? undefined : t));
+    if (!known.includes(undefined) && (known[0] !== this.isRealRoot || known[1] !== this.isImaginary)) return false;
+    const [re, im] = asRealImag(rhs);
+    const le = (a: Expr, b: Expr): boolean | undefined => {
+      const t = rel('Le', a, b);
+      return t === S.true ? true : t === S.false ? false : undefined;
+    };
+    let tests: (boolean | undefined)[];
+    if (this.isRealRoot) {
+      const [a, b] = CRootOfNode.realIntervals.get(this.key) ?? at(Poly.from(this.poly, [this.gen]).intervals(), this.index)[0];
+      tests = [isZero(im), le(a, rhs), le(rhs, b)];
+    } else {
+      const i = this.getInterval();
+      tests = [le(i.ax, re), le(re, i.bx), le(i.ay, im), le(im, i.by)];
+    }
+    return tests.includes(false) ? false : tests.includes(undefined) ? undefined : true;
+  }
 }
+
+const previousRelation = impl.relational?.bind(impl);
+impl.relational = (op, a, b) => {
+  if (op === 'Eq' || op === 'Ne') {
+    const v = a instanceof CRootOfNode ? a.evalIsEq(b) : b instanceof CRootOfNode ? b.evalIsEq(a) : undefined;
+    if (v !== undefined) return v === (op === 'Eq') ? S.true : S.false;
+  }
+  return previousRelation?.(op, a, b);
+};
 
 /** An irreducible polynomial over ZZ, primitive with a positive leading coefficient (SymPy's PurePoly of a factor). */
 interface Factor {

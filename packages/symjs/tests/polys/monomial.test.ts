@@ -90,7 +90,7 @@ describe('monomial operations (sympy.polys.monomials)', () => {
 
   it('itermonomials rejects invalid degrees like SymPy', () => {
     expect(() => sj.itermonomials([x, y], [1])).toThrow(RangeError);
-    expect(() => sj.itermonomials([x, y], [1, 1], 1)).toThrow(TypeError);
+    expect(() => sj.itermonomials([x, y], [1, 1], 1)).toThrow(RangeError);
     expect(() => sj.itermonomials([x, y], [1, 1], [1])).toThrow(RangeError);
     expect(() => sj.itermonomials([x, y], [1, 1], [-1, 0])).toThrow(RangeError);
     expect(() => sj.itermonomials([x, y], [1, 1], [2, 0])).toThrow(RangeError);

@@ -14,7 +14,7 @@ import { NotImplementedError } from '../core/errors';
 import { at, cast, defined, expectType, last } from '../core/guard';
 import type { ExprLike } from '../core/nodes';
 import type { Substitution, Sym } from '../core/nodes';
-import { Expr, ExtensionExpr, Rational } from '../core/nodes';
+import { Expr, ExtensionExpr, Rational, S, impl } from '../core/nodes';
 import { asContentPrimitive, dummyEq, hasFree, hasXfree, isSame } from '../core/methods';
 import type { Query, Replacement } from '../core/match';
 import { count, countOps, find, replace } from '../core/match';
@@ -2056,3 +2056,13 @@ export class AppliedPermutation extends ExtensionExpr {
     return `\\sigma_{${print(this.perm)}}(${print(this.x)})`;
   }
 }
+
+// Eq of two permutations of the same size compares their array forms (SymPy _eval_is_eq)
+const previousRelation = impl.relational?.bind(impl);
+impl.relational = (op, a, b) => {
+  if ((op === 'Eq' || op === 'Ne') && a instanceof Permutation && b instanceof Permutation && a.size === b.size) {
+    const equal = a.arrayForm.every((v, i) => v === b.arrayForm[i]);
+    return equal === (op === 'Eq') ? S.true : S.false;
+  }
+  return previousRelation?.(op, a, b);
+};

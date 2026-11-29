@@ -4,11 +4,12 @@
 /**
  * @file Numerical roots of a univariate polynomial (SymPy nroots):
  * Durand-Kerner in double precision followed by arbitrary-precision
- * Newton refinement, sorted like SymPy (real roots first).
+ * Newton refinement (or, for an ill-conditioned polynomial, Durand-Kerner at
+ * the precision of mpmath polyroots), sorted like SymPy (real roots first).
  */
 
 import { DomainError } from '../core/errors';
-import { first } from '../core/guard';
+import { at, first } from '../core/guard';
 import type { Expr, ExprLike, Sym } from '../core/nodes';
 import { Float, Rational, S } from '../core/nodes';
 import { add, mul, sympify } from '../core/ops';
@@ -63,10 +64,46 @@ function durandKerner(coeffs: C[], scaled = false): C[] {
   return durandKerner(reduced, true).map((r) => ({ re: r.re * radius, im: r.im * radius }));
 }
 
+/** The coefficients as complex numbers at the given binary precision. */
+const mpCoeffs = (coeffs: readonly Expr[], wp: number): Mpc[] => coeffs.map((c) => (c instanceof Rational ? [F.fromRational(c.p, c.q, wp), F.ZERO] : evalAdaptive(c, wp)));
+
+/** The binary magnitude of a complex number (minus infinity for zero). */
+const cmag = (z: Mpc): number => Math.max(F.isZero(z[0]) ? -Infinity : F.mag(z[0]), F.isZero(z[1]) ? -Infinity : F.mag(z[1]));
+
+/**
+ * Durand-Kerner iteration at the working precision wp, updating the roots in place, from the
+ * starting points (0.4 + 0.9i)**k (mpmath polyroots).
+ */
+function durandKernerMp(coeffs: readonly Expr[], wp: number, prec: number, maxsteps: number): Mpc[] {
+  const cf0 = mpCoeffs(coeffs, wp);
+  const lead = first(cf0);
+  const cf = cf0.map((c) => M.cdiv(c, lead, wp));
+  const deg = cf.length - 1;
+  const horner = (z: Mpc): Mpc => cf.reduce<Mpc>((acc, c) => M.cadd(M.cmul(acc, z, wp), c, wp), M.C0);
+  const seed: Mpc = [F.fromRational(2n, 5n, wp), F.fromRational(9n, 10n, wp)];
+  const roots: Mpc[] = Array.from({ length: deg }, (_, k) => M.cpowInt(seed, BigInt(k), wp));
+  for (let step = 0; step < maxsteps; step++) {
+    let err = -Infinity;
+    for (let i = 0; i < deg; i++) {
+      const p = at(roots, i);
+      const x = roots.reduce((acc, r, j) => (j === i ? acc : M.cdiv(acc, M.csub(p, r, wp), wp)), horner(p));
+      roots[i] = M.csub(p, x, wp);
+      err = Math.max(err, cmag(x));
+    }
+    if (err < -prec) break;
+  }
+  return roots;
+}
+
+/** Whether two of the roots agree to about half the precision (a sign that the iteration failed). */
+function hasRepeated(roots: readonly Mpc[], prec: number): boolean {
+  return roots.some((r, i) => roots.some((t, j) => j > i && cmag(M.csub(r, t, prec)) < Math.max(cmag(r), 0) - prec / 2));
+}
+
 /** Newton refinement of a root at the given binary precision. */
 function refine(coeffs: Expr[], z0: C, prec: number): Mpc {
   const wp = prec + 30;
-  const cf: Mpc[] = coeffs.map((c) => (c instanceof Rational ? [F.fromRational(c.p, c.q, wp), F.ZERO] : evalAdaptive(c, wp)));
+  const cf = mpCoeffs(coeffs, wp);
   const dcf: Mpc[] = cf.slice(0, -1).map((c, i) => M.cmul(c, [F.fromInt(BigInt(cf.length - 1 - i)), F.ZERO], wp));
   const horner = (cs0: Mpc[], z: Mpc): Mpc => cs0.reduce<Mpc>((acc, c) => M.cadd(M.cmul(acc, z, wp), c, wp), M.C0);
   let z: Mpc = [F.fromNumber(z0.re), F.fromNumber(z0.im)];
@@ -114,10 +151,10 @@ export function nroots(fIn: ExprLike | Poly, n = 15, x?: Sym): Expr[] {
   const parts: [Expr[], number][] = coeffs.every((c) => c instanceof Rational) ? p.sqfList()[1].map(([f, k]) => [f.allCoeffs(), k]) : [[coeffs, 1]];
   const roots = parts.flatMap(([cs, k]) => {
     const approx = durandKerner(cs.map((c) => (c instanceof Rational ? { re: c.value, im: 0 } : c.toComplex())));
-    return approx.flatMap((z) => {
-      const r = refine(cs, z, prec);
-      return Array.from({ length: k }, () => r);
-    });
+    let refined = approx.map((z) => refine(cs, z, prec));
+    // an ill-conditioned polynomial: the iteration at the precision of mpmath polyroots (extraprec 10 bits per degree)
+    if (hasRepeated(refined, prec)) refined = durandKernerMp(cs, prec + 10 * (cs.length - 1), prec, 50 + 10 * cs.length);
+    return refined.flatMap((r) => Array.from({ length: k }, () => r));
   });
   const tol = -prec + 4;
   const items = roots.map((r) => {

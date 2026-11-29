@@ -729,3 +729,14 @@ it('coerces native domain rationals before evaluating polynomial generators', ()
   const nested = new PolyRing('z', G);
   expect(String(nested.domain)).toBe('ZZ[x,y]');
 });
+
+it('combines an element of the coefficient ring with the polynomials over it (SymPy __add__, __sub__, __mul__)', () => {
+  const [, u] = ring('u,v', ZZ) as [PolyRing, PolyElement];
+  const [, x2] = ring('x,y,z', ZZ.polyRing(new sj.Sym('u'), new sj.Sym('v'))) as [PolyRing, PolyElement];
+  expect(String(u.add(x2))).toBe('x + u');
+  expect(String(x2.add(u))).toBe('x + u');
+  expect(String(u.sub(x2))).toBe('-x + u');
+  expect(String(x2.sub(u))).toBe('x - u');
+  expect(String(u.mul(x2))).toBe('u*x');
+  expect(String(x2.mul(u))).toBe('u*x');
+});

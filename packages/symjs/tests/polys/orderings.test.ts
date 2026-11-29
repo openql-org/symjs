@@ -66,3 +66,9 @@ it('preserves unknown globality through nested product orders', () => {
   expect(new sj.ProductOrder([mixed, [0, 1]]).isGlobal).toBe('unknown');
   expect(new sj.ProductOrder([mixed, [0, 1]], [sj.lex, [0]]).isGlobal).toBe('unknown');
 });
+
+it('compares the whole monomial with a component order given without positions (SymPy test_orderings)', () => {
+  expect(new sj.ProductOrder([sj.grlex], [sj.ilex]).isGlobal).toBe('unknown');
+  expect(new sj.ProductOrder([sj.igrlex], [sj.ilex]).isGlobal).toBe(false);
+  expect(new sj.ProductOrder([sj.grlex], [sj.lex, [1]]).key([2, 3])).toEqual([[5, [2, 3]], [3]]);
+});

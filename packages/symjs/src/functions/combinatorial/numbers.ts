@@ -36,7 +36,7 @@ import type { RelOp } from '../../core/nodes';
 import { isprime as ntheoryIsprime } from '../../ntheory/primetest';
 import type { IntLike } from '../../ntheory/intutil';
 import { primepiInt } from '../../ntheory/generate';
-import { asInt as intOf, invert } from '../../ntheory/intutil';
+import { asInt as intOf } from '../../ntheory/intutil';
 import { multisetPartitionsTaocp } from '../../utilities/enumerative';
 import { valueKey } from '../../utilities/values';
 

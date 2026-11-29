@@ -29,17 +29,17 @@ describe("sympy/combinatorics/tests/test_rewriting.py", () => {
     const v1 = new FreeGroup([a, b]);
     expect(sympyStr(new FpGroup(v1, [v1.dtype([[a, 1], [b, 1], [a, -1], [b, -1]])]).equals(new FreeGroup([a, b]).dtype([[b, 2], [a, -1], [b, 1]]), new FreeGroup([a, b]).dtype([[b, 4], [a, -1], [b, -1]])))).toBe('True');
   });
-  it.fails("test_rewriting:17", () => {
+  it("test_rewriting:17", () => {
     const [a, b] = symbols('a b');
     const v1 = new FreeGroup([a, b]);
     expect(sympyStr(new FpGroup(v1, [v1.dtype([[a, 1], [b, 1], [a, -1], [b, -1]])]).rewritingSystem.reduceUsingAutomaton(new FreeGroup([a, b]).dtype([[b, 1], [a, 3], [b, -1]])))).toBe('a**3');
   });
-  it.fails("test_rewriting:18", () => {
+  it("test_rewriting:18", () => {
     const [a, b] = symbols('a b');
     const v1 = new FreeGroup([a, b]);
     expect(sympyStr(new FpGroup(v1, [v1.dtype([[a, 1], [b, 1], [a, -1], [b, -1]])]).rewritingSystem.reduceUsingAutomaton(new FreeGroup([a, b]).dtype([[b, 3], [a, 4], [b, -2], [a, 1]])))).toBe('a**5*b');
   });
-  it.fails("test_rewriting:19", () => {
+  it("test_rewriting:19", () => {
     const [a, b] = symbols('a b');
     const v1 = new FreeGroup([a, b]);
     expect(sympyStr(new FpGroup(v1, [v1.dtype([[a, 1], [b, 1], [a, -1], [b, -1]])]).rewritingSystem.reduceUsingAutomaton(new FreeGroup([a, b]).dtype([[b, -1], [a, 1]])))).toBe('a*b**-1');

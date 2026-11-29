@@ -73,3 +73,11 @@ describe('RewritingSystem', () => {
     expect(String(M)).toBe('M');
   });
 });
+
+it('reduces words whose letters begin no rule with the automaton (SymPy test_rewriting)', () => {
+  const [G, a, b] = freeGroup('a, b') as [FreeGroup, FreeGroupElement, FreeGroupElement];
+  const R = new FpGroup(G, [a.mul(b).mul(a.inverse()).mul(b.inverse())]).rewritingSystem;
+  expect(R.reduceUsingAutomaton(b.mul(a.pow(3)).mul(b.inverse())).toString()).toBe('a**3');
+  expect(R.reduceUsingAutomaton(b.pow(3).mul(a.pow(4)).mul(b.pow(-2)).mul(a)).toString()).toBe('a**5*b');
+  expect(R.reduceUsingAutomaton(b.inverse().mul(a)).toString()).toBe('a*b**-1');
+});

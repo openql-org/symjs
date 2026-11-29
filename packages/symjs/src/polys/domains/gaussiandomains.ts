@@ -453,6 +453,8 @@ export abstract class GaussianDomain extends Domain {
     if (a instanceof GaussianElement) return this.new(a.re, a.im);
     const v = base !== undefined && !base.equals(this) ? base.toSympy(a) : a;
     if (v instanceof Expr) return this.elementFromSympy(expand(v));
+    // an element of a polynomial-like ground (an algebraic number such as ANP) converts through its leading coefficient
+    if (typeof v === 'object' && v !== null && 'isGround' in v && v.isGround === true && 'LC' in v && typeof v.LC === 'function') return this.convert(v.LC());
     const r = groundRational(v);
     if (r === undefined) throw new CoercionFailed(`cannot convert ${String(a)} to ${this.toString()}`);
     return this.new(this.dom.convert(v), 0n);

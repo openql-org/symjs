@@ -510,8 +510,8 @@ export class RewritingSystem {
     };
     for (const state of automaton.stateMap.values()) {
       if (state.stateType === 's') {
-        // every letter of a rule is a state (a proper prefix, or a one-letter rule)
-        for (const letter of alphabet.values()) state.addTransition(letter, letter);
+        // a letter that begins no rule leaves the automaton in the start state
+        for (const letter of alphabet.values()) state.addTransition(letter, automaton.hasState(letter) ? letter : 'start');
       } else if (state.stateType === 'a' && state.name !== 'start') {
         for (const letter of alphabet.values()) state.addTransition(letter, next(state.name, letter));
       }

@@ -44,3 +44,25 @@ it('retains the defining ideal when constructing a residue from a polynomial', (
   expect(residue.data.equals(p('x - 1'))).toBe(true);
   expect(String(residue)).toBe('x - 1 + <x**2 + 1>');
 });
+
+import { NotReversible } from '../../../src/polys/polyerrors';
+it('divides residues through the inverse of the divisor (SymPy revert)', () => {
+  const x = new Sym('x');
+  const R = new PolynomialRingBase(QQ, [x]);
+  const Q = new QuotientRing(R, R.ideal(p('x**10')));
+  expect(str(Q.quo(p('1'), p('1 - x')))).toBe('x**9 + x**8 + x**7 + x**6 + x**5 + x**4 + x**3 + x**2 + x + 1');
+  expect(str(Q.revert(p('1 - x')))).toBe('x**9 + x**8 + x**7 + x**6 + x**5 + x**4 + x**3 + x**2 + x + 1');
+  expect(() => Q.quo(p('1'), x)).toThrow(NotReversible);
+  const C = new QuotientRing(R, R.ideal(p('x**2 + 1')));
+  expect(str(C.quo(p('1'), x))).toBe('-x');
+});
+
+import { vi } from 'vitest';
+import { ModuleImplementedIdeal } from '../../../src/polys/agca/ideals';
+it('passes on errors other than a missing unit', () => {
+  const x = new Sym('x');
+  const R = new PolynomialRingBase(QQ, [x]);
+  const Q = new QuotientRing(R, R.ideal(p('x**2')));
+  const spy = vi.spyOn(ModuleImplementedIdeal.prototype, 'inTermsOfGenerators').mockImplementation(() => { throw new TypeError('boom'); });
+  try { expect(() => Q.revert(p('1 + x'))).toThrow(TypeError); } finally { spy.mockRestore(); }
+});

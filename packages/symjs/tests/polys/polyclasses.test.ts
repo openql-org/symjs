@@ -218,3 +218,7 @@ it('constructs the defining polynomial from a sparse power map', () => {
   const element = new ANP(1, new Map([[2, QQ.new(1)], [0, QQ.new(1)]]), QQ);
   expect(element.modToList().map(String)).toEqual(['1', '0', '1']);
 });
+
+it('tells whether an algebraic number lies in the ground domain', () => {
+  expect([new ANP([], [1, 0, 1]).isGround, new ANP([2], [1, 0, 1]).isGround, new ANP([1, 1], [1, 0, 1]).isGround]).toEqual([true, true, false]);
+});
