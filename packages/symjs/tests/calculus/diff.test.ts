@@ -402,3 +402,16 @@ it('differentiates an independent expression a positive symbolic number of times
   const order = sj.symbol('n', { integer: true, positive: true });
   expect(sj.diff(5, [x, order])).toBe(sj.S.Zero);
 });
+
+describe('derivatives of a symbolic order of products (SymPy Mul._eval_derivative_n_times)', () => {
+  it('sums over the orders of the factors by the general Leibniz rule', () => {
+    const x = sj.symbol('x');
+    const n = sj.symbol('n', { integer: true });
+    const e = sj.mul(x, sj.sin(x));
+    const d = sj.diff(e, [x, n]);
+    expect(d instanceof sj.Concrete && d.kind2 === 'Sum').toBe(true);
+    for (let i = 0; i < 5; i++) expect(sj.expand(sj.doit(d.subs(n, i))).equals(sj.expand(sj.diff(e, [x, i])))).toBe(true);
+    const f = sj.SymFunction('f')(x);
+    expect(String(sj.diff(sj.mul(f, sj.cos(x)), [f, n])).startsWith('Sum(')).toBe(true);
+  });
+});

@@ -12294,7 +12294,7 @@ describe("sympy/core/tests/test_diff.py", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(dummyEq(Sum(piecewise([new Mul([rational(2), x, new Pow(fn('factorial', [new Add([n, new Mul([rational(-1), new Dummy('k1', {}, 1000000)])])]), rational(-1)), new Pow(fn('factorial', [new Dummy('k1', {}, 1000000)]), rational(-1)), fn('factorial', [n])]), And(Relational(new Dummy('k1', {}, 1000000), rational(0), '==', { evaluate: false }), Relational(fn('Max', [rational(0), new Add([n, new Mul([rational(-1), new Dummy('k1', {}, 1000000)])])], { evaluate: false }), rational(0), '==', { evaluate: false }))], [new Mul([rational(2), new Pow(fn('factorial', [new Add([n, new Mul([rational(-1), new Dummy('k1', {}, 1000000)])])]), rational(-1)), new Pow(fn('factorial', [new Dummy('k1', {}, 1000000)]), rational(-1)), fn('factorial', [n])]), And(Relational(new Dummy('k1', {}, 1000000), rational(0), '==', { evaluate: false }), Relational(fn('Max', [rational(0), new Add([n, new Mul([rational(-1), new Dummy('k1', {}, 1000000)])])], { evaluate: false }), rational(1), '==', { evaluate: false }))], [rational(0), true], { evaluate: false }), [new Dummy('k1', {}, 1000000), rational(0), n]), Sum(piecewise([new Mul([rational(2), x, new Pow(fn('factorial', [y]), rational(-1)), new Pow(fn('factorial', [new Add([n, new Mul([rational(-1), y])])]), rational(-1)), fn('factorial', [n])]), And(Relational(y, rational(0), '==', { evaluate: false }), Relational(fn('Max', [rational(0), new Add([n, new Mul([rational(-1), y])])], { evaluate: false }), rational(0), '==', { evaluate: false }))], [new Mul([rational(2), new Pow(fn('factorial', [y]), rational(-1)), new Pow(fn('factorial', [new Add([n, new Mul([rational(-1), y])])]), rational(-1)), fn('factorial', [n])]), And(Relational(y, rational(0), '==', { evaluate: false }), Relational(fn('Max', [rational(0), new Add([n, new Mul([rational(-1), y])])], { evaluate: false }), rational(1), '==', { evaluate: false }))], [rational(0), true], { evaluate: false }), [y, rational(0), n])))).toBe('True');
   });
-  it.fails("test_diff_nth_derivative:141", () => {
+  it("test_diff_nth_derivative:141", () => {
     const x = new Sym('x');
     const n = new Sym('n', { integer: true });
     const v1 = diff(new Mul([x, fn('sin', [x], { evaluate: false })]), [x, n]);
@@ -12320,7 +12320,7 @@ describe("sympy/core/tests/test_diff.py", () => {
     const x = new Sym('x');
     expect(sympyStr(doit(Sum(piecewise([new Mul([rational(24), x, new Pow(fn('factorial', [new Add([rational(4), new Mul([rational(-1), new Dummy('k1', {}, 1000000)])])]), rational(-1)), new Pow(fn('factorial', [new Dummy('k1', {}, 1000000)]), rational(-1)), derivative(fn('sin', [x], { evaluate: false }), [[x, fn('Max', [rational(0), new Add([rational(4), new Mul([rational(-1), new Dummy('k1', {}, 1000000)])])], { evaluate: false })]])]), Relational(new Dummy('k1', {}, 1000000), rational(0), '==', { evaluate: false })], [new Mul([rational(24), new Pow(fn('factorial', [new Add([rational(4), new Mul([rational(-1), new Dummy('k1', {}, 1000000)])])]), rational(-1)), new Pow(fn('factorial', [new Dummy('k1', {}, 1000000)]), rational(-1)), derivative(fn('sin', [x], { evaluate: false }), [[x, fn('Max', [rational(0), new Add([rational(4), new Mul([rational(-1), new Dummy('k1', {}, 1000000)])])], { evaluate: false })]])]), Relational(new Dummy('k1', {}, 1000000), rational(1), '==', { evaluate: false })], [rational(0), true], { evaluate: false }), [new Dummy('k1', {}, 1000000), rational(0), rational(4)])))).toBe('x*sin(x) - 4*cos(x)');
   });
-  it.fails("test_diff_nth_derivative:147", () => {
+  it("test_diff_nth_derivative:147", () => {
     const [x, y] = symbols('x y');
     const n = new Sym('n', { integer: true });
     const v1 = diff(new Mul([rational(2), x, y, fn('cos', [x], { evaluate: false }), new Pow(E, x), fn('log', [x], { evaluate: false }), fn('sin', [x], { evaluate: false })]), [x, n]);
@@ -15532,7 +15532,7 @@ describe("sympy/core/tests/test_subs.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new Pow(x, y).subs(y, oo).subs(x, rational(1)))).toBe('nan');
   });
-  it.fails("test_guard_against_indeterminate_evaluation:894", () => {
+  it("test_guard_against_indeterminate_evaluation:894", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(subs(new Pow(x, y), new Map<Sym, Expr>([[x, rational(1)], [y, oo]])))).toBe('nan');
   });

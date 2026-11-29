@@ -1526,6 +1526,15 @@ export class Float extends Expr {
     return new Float(value, undefined, { precision: prec });
   }
   /**
+   * The negation; the negation of a zero is the zero Float itself (mpmath has no negative zero).
+   *
+   * @returns The negated number.
+   * @see SymPy `sympy.core.numbers.Float.__neg__`
+   */
+  override neg(): Expr {
+    return this.isZero ? this : super.neg();
+  }
+  /**
    * Uses a unit GCD and expresses both cofactors at the operands' working precision.
    *
    * @param other - The other operand.

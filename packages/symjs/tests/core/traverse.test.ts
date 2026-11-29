@@ -695,3 +695,14 @@ describe('derivatives with a zero order after a substitution', () => {
     expect(String(sj.subs(d, [[n, 0]]))).toBe('Derivative(f(x, y), y)');
   });
 });
+
+describe('subs of an unordered mapping (SymPy test_guard_against_indeterminate_evaluation)', () => {
+  it('substitutes the infinities first', () => {
+    const [x, y] = sj.symbols('x y');
+    const e = sj.pow(x, y);
+    expect(sj.subs(e, [[x, 1], [y, sj.oo]])).toBe(sj.S.One);
+    expect(sj.subs(e, [[y, sj.oo], [x, 1]])).toBe(sj.S.NaN);
+    expect(sj.subs(e, new Map([[x, 1], [y, sj.oo]]))).toBe(sj.S.NaN);
+    expect(sj.subs(e, new Map([[x, 1], [y, sj.oo]]), { simultaneous: true })).toBe(sj.S.NaN);
+  });
+});

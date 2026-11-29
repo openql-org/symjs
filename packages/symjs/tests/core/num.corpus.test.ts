@@ -5759,7 +5759,7 @@ describe("sympy/core/tests/test_numbers.py", () => {
   it("test_negation:2251", () => {
     expect(sympyStr(rational(0).neg())).toBe('0');
   });
-  it.fails("test_negation:2252", () => {
+  it("test_negation:2252", () => {
     expect(sympyStr(Float.fromPrec({ man: 0n, exp: 0n }, 53).neg())).not.toBe('0');
   });
   // the arguments do not type-check against the public API
