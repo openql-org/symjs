@@ -8,7 +8,7 @@
  */
 
 import type { ExprLike } from './nodes';
-import { Expr, ExtensionExpr, Float, Rational, Sym, type Assumptions } from './nodes';
+import { Expr, ExtensionExpr, Float, Rational, S, Sym, type Assumptions } from './nodes';
 import { sympify } from './ops';
 import { BasicNode } from './basic';
 import { SymFunction as undefinedFunction } from './undef';
@@ -34,6 +34,9 @@ export const SymNumber = /* @__PURE__ */ withInstanceCheck(
   (x: ExprLike | string): Expr => {
     if (typeof x === 'string') {
       const t = x.trim();
+      // (SymPy Float('inf') is oo and Float('nan') is nan)
+      const special = /^([-+]?)(inf|infinity|nan)$/i.exec(t);
+      if (special) return at(special, 2).toLowerCase() === 'nan' ? S.NaN : at(special, 1) === '-' ? S.NegativeInfinity : S.Infinity;
       if (/^[-+]?\d+$/.test(t)) return Rational.of(BigInt(t));
       const m = /^([-+]?\d+)\/(\d+)$/.exec(t);
       if (m) return Rational.of(BigInt(at(m, 1)), BigInt(at(m, 2)));

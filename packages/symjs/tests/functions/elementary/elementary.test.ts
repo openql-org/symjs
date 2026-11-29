@@ -754,11 +754,11 @@ describe('functions at a number with an infinite part', () => {
     ['re(oo + I)', 'oo'],
     // forms that are not decided: a symbol, a finite part of undecided sign where the value depends on
     // it, a non-real finite term. The imaginary part sqrt(2) + sqrt(3) - sqrt(5 + 2*sqrt(6)) is 0, which
-    // symjs does not decide: SymPy gives erf(...) = 1 (the value for any sign) and asin(...) = -oo*I
-    // (the value at oo), symjs keeps the asin
+    // symjs does not decide: erf(...) = 1 (the value for any sign) and asin(...) = -oo*I (the value
+    // at oo, as SymPy gives)
     ['asin(x + oo*I)', 'asin(x + oo*I)'],
     ['erf(oo + I*(sqrt(2) + sqrt(3) - sqrt(5 + 2*sqrt(6))))', '1'],
-    ['asin(oo + I*(sqrt(2) + sqrt(3) - sqrt(5 + 2*sqrt(6))))', 'asin(oo + I*(-sqrt(2*sqrt(6) + 5) + sqrt(2) + sqrt(3)))'],
+    ['asin(oo + I*(sqrt(2) + sqrt(3) - sqrt(5 + 2*sqrt(6))))', '-oo*I'],
     ['erf(sqrt(2) + sqrt(3) - sqrt(5 + 2*sqrt(6)) + oo*I)', 'erf(-sqrt(2*sqrt(6) + 5) + sqrt(2) + sqrt(3) + oo*I)'],
     ['erf(sqrt(I) + oo*I)', 'erf(sqrt(I) + oo*I)'],
     ['acoth(nan)', 'nan'],

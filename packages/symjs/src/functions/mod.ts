@@ -35,6 +35,8 @@ const symbolFact = (e: Expr, name: string): boolean | undefined => e instanceof 
 
 function evalMod(p: Expr, q: Expr): Expr | undefined {
   if (q instanceof Rational && q.isZero) throw new RangeError('Modulo by zero');
+  // an infinite or undefined operand (SymPy Mod.eval)
+  if ([p, q].some((e) => e === S.NaN || impl.fact?.(e, 'finite') === false)) return S.NaN;
   if (p instanceof Rational && q instanceof Rational) return ratMod(p, q);
   const exactFloat = p instanceof Float && q instanceof Rational && !q.isInteger ? p
     : q instanceof Float && p instanceof Rational ? q : undefined;

@@ -131,6 +131,29 @@ function isFiniteConstant(e: Expr, real: boolean): boolean {
   }
 }
 
+/** The coefficient of I in a term (SymPy expr.coeff(I)), or undefined when the term has no factor I. */
+function coeffOfI(t: Expr): Expr | undefined {
+  if (t === S.I) return S.One;
+  if (t instanceof Mul && t.args.includes(S.I)) return mul(...t.args.filter((a) => a !== S.I));
+  return undefined;
+}
+
+/** Terms oo*t and -oo*t (SymPy collects their coefficients to oo - oo = nan). */
+function oppositeInfiniteTerms(terms: readonly Expr[]): boolean {
+  const signs = new Map<string, Set<string>>();
+  for (const t of terms) {
+    if (!(t instanceof Mul)) continue;
+    const inf = t.args.find((a): a is Special => a instanceof Special && (a.name === 'oo' || a.name === '-oo'));
+    if (inf === undefined) continue;
+    const rest = mul(...t.args.filter((a) => a !== inf));
+    const seen = signs.get(rest.key) ?? new Set<string>();
+    seen.add(inf.name);
+    signs.set(rest.key, seen);
+    if (seen.size === 2) return true;
+  }
+  return false;
+}
+
 /** A sum with an infinity or nan among the terms (the caller has seen one). */
 function addSpecial(args: Expr[]): Expr {
   const flat: Expr[] = [];
@@ -139,6 +162,7 @@ function addSpecial(args: Expr[]): Expr {
   const specials = flat.filter((e): e is Special => e instanceof Special);
   const names = new Set(specials.map((e) => e.name));
   if (names.has('nan')) return S.NaN;
+  if (oppositeInfiniteTerms(flat)) return S.NaN;
   let inf: Special;
   if (names.has('zoo')) {
     // zoo + zoo is nan in SymPy (the sum of two complex infinities is undetermined)
@@ -146,7 +170,14 @@ function addSpecial(args: Expr[]): Expr {
     inf = S.ComplexInfinity;
   } else if (names.has('oo') && names.has('-oo')) return S.NaN;
   else inf = names.has('oo') ? S.Infinity : S.NegativeInfinity;
-  const others = flat.filter((e) => !(e instanceof Special) && !isFiniteConstant(e, inf !== S.ComplexInfinity));
+  // SymPy Add.flatten: zoo absorbs the finite terms and those whose realness is known, oo (-oo) the
+  // real terms and the extended nonnegative (nonpositive) ones
+  const absorbed = (e: Expr): boolean => {
+    const fact = (name: string): boolean | undefined => impl.fact?.(e, name);
+    if (inf === S.ComplexInfinity) return fact('finite') === true || fact('real') !== undefined;
+    return fact('real') === true || fact(inf === S.Infinity ? 'extended_nonnegative' : 'extended_nonpositive') === true;
+  };
+  const others = flat.filter((e) => !(e instanceof Special) && !isFiniteConstant(e, inf !== S.ComplexInfinity) && !absorbed(e));
   const rest = add(...others);
   // the symbolic terms may cancel ((x + oo) - x = oo)
   if (rest instanceof Rational && rest.isZero) return inf;
@@ -523,7 +554,8 @@ function mulSpecial(args: Expr[]): Expr {
   if (specials.some((e) => e.name === 'zoo')) {
     if (impl.freeSymbols(c).size === 0) return S.ComplexInfinity;
     // SymPy Mul.flatten: zoo absorbs the nonzero factors whose realness is known (zoo*x**3/6 = zoo*x**3)
-    const absorbed = (f: Expr): boolean => isNonZero(f) === true && isReal(f) !== undefined;
+    const absorbed = (f: Expr): boolean => (isNonZero(f) === true || impl.fact?.(f, 'zero') === false) &&
+      (isReal(f) ?? impl.fact?.(f, 'extended_real')) !== undefined;
     const rest = mul(...flat.filter((f) => !(f instanceof Special) && !absorbed(f)));
     return rest instanceof Rational ? S.ComplexInfinity : new Mul([...(rest instanceof Mul ? rest.args : [rest]), S.ComplexInfinity]);
   }
@@ -674,7 +706,11 @@ export function mul(...xs: ExprLike[]): Expr {
         continue;
       }
       const c = coeffs.reduce((acc, k) => numAdd(acc, k));
-      if (c instanceof Rational && c.isZero) continue;
+      if (c instanceof Rational && c.isZero) {
+        // canceling out infinities yields nan (SymPy Mul.flatten)
+        if ((base instanceof Add || base instanceof Mul) && base.args.some((a) => a instanceof Special && a.name !== 'nan')) return S.NaN;
+        continue;
+      }
       const r = pow(base, mul(c, term));
       if (r instanceof Mul) r.args.forEach(absorb);
       else absorb(r);
@@ -872,6 +908,21 @@ export function pow(bx: ExprLike, ex: ExprLike): Expr {
     return e.isNegative ? S.Zero : S.ComplexInfinity;
   }
 
+  // SymPy Add._eval_power: a literal a + I*b with an infinite part and real a, b is zoo to a
+  // positive power and 0 to a negative one
+  if (b instanceof Add && b.args.length === 2 && impl.fact !== undefined && b.args.some(mayBeInfinite)) {
+    const fact = (x: Expr, name: string): boolean | undefined => impl.fact?.(x, name);
+    if (b.args.some((t) => fact(t, 'infinite') === true) && fact(e, 'zero') === false && fact(add(e, -1), 'zero') === false) {
+      let [re, im] = b.args;
+      if (coeffOfI(re) !== undefined) [re, im] = [im, re];
+      const ico = coeffOfI(im);
+      if (ico !== undefined && fact(ico, 'extended_real') === true && fact(re, 'extended_real') === true) {
+        if (fact(e, 'extended_negative') === true) return S.Zero;
+        if (fact(e, 'extended_positive') === true) return S.ComplexInfinity;
+      }
+    }
+  }
+
   // SymPy Add._eval_power: the square root of a + b*I is rational when (a, b, |a + b*I|) is a
   // Pythagorean triple, sqrt((D - a)/2)*((D + a)/|b| + sign(b)*I) for D = sqrt(a**2 + b**2)
   if (b instanceof Add && e instanceof Rational && e.q === 2n) {
@@ -1002,6 +1053,9 @@ export function pow(bx: ExprLike, ex: ExprLike): Expr {
 }
 
 /** A term oo, -oo or a product with oo (oo*I). */
+/** A term built from an infinity or an infinite symbol (the cheap test before asking is_infinite). */
+const mayBeInfinite = (t: Expr): boolean =>
+  t instanceof Special || t instanceof Sym && t.assumptions0.get('infinite') === true || t instanceof Mul && t.args.some(mayBeInfinite);
 const hasInfinity = (t: Expr): boolean => t instanceof Special || (t instanceof Mul && t.args.includes(S.Infinity));
 
 /**

@@ -152,7 +152,7 @@ export function rel(op: RelOp, a: ExprLike, b: ExprLike): Expr {
     if (z === true || (z === false && d.isCommutative)) return (op === 'Eq') === z ? S.true : S.false;
     const ratio = ratioEquality(d);
     if (ratio !== undefined) return (op === 'Eq') === ratio ? S.true : S.false;
-    const sign = lhs.isComparable && rhs.isComparable ? numericSign(d) : undefined;
+    const sign = comparable(lhs) && comparable(rhs) ? numericSign(d) : undefined;
     if (sign !== undefined) return byCmp(sign);
   }
   if (!equality) {
@@ -163,14 +163,18 @@ export function rel(op: RelOp, a: ExprLike, b: ExprLike): Expr {
       if (isNum(numeric) && !numeric.isZero) return byCmp(numCmp(numeric, S.Zero));
     }
     if (d instanceof Add && isRadicalExpression(d) && impl.equalsZero?.(d)) return byCmp(0);
-    const sign = lhs.isComparable && rhs.isComparable ? numericSign(d) : undefined;
-    if (sign !== undefined) return byCmp(sign);
+    // (a difference that only evaluates to zero leaves the order undecided)
+    const sign = comparable(lhs) && comparable(rhs) ? numericSign(d) : undefined;
+    if (sign !== undefined && sign !== 0) return byCmp(sign);
   }
   return new Rel(op, lhs, rhs);
 }
 
 const fuzzyXor = (vs: readonly (boolean | undefined)[]): boolean | undefined =>
   vs.some((v) => v === undefined) ? undefined : vs.filter(Boolean).length % 2 === 1;
+
+/** SymPy is_comparable, false while numerical evaluation is not loaded. */
+const comparable = (e: Expr): boolean => 'isComparable' in impl && e.isComparable;
 
 const factOf = (e: Expr, name: string): boolean | undefined => impl.fact?.(e, name);
 

@@ -813,7 +813,7 @@ const TABLE: readonly (readonly [string, string])[] = [
   ['exp_polar(pinf)', 'F.TFFF...T.TF.FTFFFTFFFFTFFFFFF'],
   ['exp(pinf)', 'F.TFFFFTFTTTF.FTFFFTFFFF.FFFFFF'],
   ['raw:exp(oo)', 'F.TFFFFTFTTTF.FTFFFTFFFF.FFFFFF'],
-  ['k*(k + 1)*o', 'T.TT.......TTTFFTF.F....F..TTF.'],
+  ['k*(k + 1)*o', 'T.TT.T.....TTTFFTF.F...FF..TTF.'],
   ['sqrt(2)*p + q - 1', '..TT.......TTTFF............T..'],
   ['1/(m*pi_) + 1', 'T.TT.......TTTFF.F.........TTF.'],
   ['raw:r + I*(x + I)', '..T............................'],

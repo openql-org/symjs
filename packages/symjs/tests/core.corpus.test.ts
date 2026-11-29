@@ -4812,7 +4812,7 @@ describe("sympy/core/tests/test_arit.py", () => {
     const k = new Sym('k', { odd: true });
     expect(sympyStr(isEven(new Mul([x, y, new Add([y, k])])))).toBe('True');
   });
-  it.fails("test_evenness_in_ternary_integer_product_with_odd:554", () => {
+  it("test_evenness_in_ternary_integer_product_with_odd:554", () => {
     const x = new Sym('x', { integer: true });
     const y = new Sym('y', { integer: true });
     const k = new Sym('k', { odd: true });
@@ -4830,7 +4830,7 @@ describe("sympy/core/tests/test_arit.py", () => {
     const k = new Sym('k', { odd: true });
     expect(sympyStr(isOdd(new Mul([x, y, new Add([y, k])])))).toBe('False');
   });
-  it.fails("test_oddness_in_ternary_integer_product_with_odd:573", () => {
+  it("test_oddness_in_ternary_integer_product_with_odd:573", () => {
     const x = new Sym('x', { integer: true });
     const y = new Sym('y', { integer: true });
     const k = new Sym('k', { odd: true });
@@ -9765,10 +9765,10 @@ describe("sympy/core/tests/test_arit.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(subs(Mod(x, y), new Map<Sym, Rational>([[x, rational(5)], [y, rational(3)]])))).toBe('2');
   });
-  it.fails("test_Mod:1842", () => {
+  it("test_Mod:1842", () => {
     expect(sympyStr(Mod(nan, rational(1)))).toBe('nan');
   });
-  it.fails("test_Mod:1843", () => {
+  it("test_Mod:1843", () => {
     expect(sympyStr(Mod(rational(1), nan))).toBe('nan');
   });
   // a function that did not come from the library
@@ -10759,7 +10759,7 @@ describe("sympy/core/tests/test_arit.py", () => {
     const x_im = new Sym('x_im', { imaginary: true });
     expect(x_im.mul(oo).equals(new Mul([oo, I]))).toBe(false);
   });
-  it.fails("test_add_flatten:2169", () => {
+  it("test_add_flatten:2169", () => {
     expect(sympyStr(new Add([oo, new Mul([oo, I])]).add(new Add([oo, new Mul([S.NegativeInfinity, I])])))).toBe('nan');
   });
   it("test_add_flatten:2170", () => {
@@ -11025,15 +11025,15 @@ describe("sympy/core/tests/test_arit.py", () => {
   it("test_Mul_with_zero_infinite:2345", () => {
     expect(sympyStr(isHermitian(new Mul([new Dummy('Dummy_68934834839116', { finite: false }, 1000000), new Dummy('Dummy_68934834839115', { zero: true }, 1000001)])))).toBe('None');
   });
-  it.fails("test_Mul_does_not_cancel_infinities:2350", () => {
+  it("test_Mul_does_not_cancel_infinities:2350", () => {
     const a = new Sym('a');
     expect(sympyStr(new Add([zoo, new Mul([rational(3), a])]).div(new Add([zoo, new Mul([rational(3), a])])))).toBe('nan');
   });
-  it.fails("test_Mul_does_not_cancel_infinities:2351", () => {
+  it("test_Mul_does_not_cancel_infinities:2351", () => {
     const b = new Sym('b');
     expect(sympyStr(new Add([S.NegativeInfinity, b]).div(new Add([S.NegativeInfinity, b])))).toBe('nan');
   });
-  it.fails("test_Mul_does_not_cancel_infinities:2354", () => {
+  it("test_Mul_does_not_cancel_infinities:2354", () => {
     const [a, b] = symbols('a b');
     expect(sympyStr(new Mul([new Pow(new Add([new Pow(new Add([a, b]), rational(-1)), new Mul([rational(-1), new Pow(new Add([a, new Mul([rational(-1), b])]), rational(-1))])]), rational(-1)), new Add([new Pow(new Add([a, b]), rational(-1)), new Pow(new Add([a, new Mul([rational(-1), b])]), rational(-1))])]).subs(b, a))).toBe('nan');
   });
@@ -11051,7 +11051,7 @@ describe("sympy/core/tests/test_arit.py", () => {
   it("test_Mul_does_not_distribute_infinity:2362", () => {
     expect(sympyStr(isFinite(new Mul([oo, new Add([rational(1), I])])))).toBe('False');
   });
-  it.fails("test_Mul_does_not_distribute_infinity:2364", () => {
+  it("test_Mul_does_not_distribute_infinity:2364", () => {
     expect(sympyStr(expand(new Mul([oo, new Add([rational(1), I]), new Add([rational(1), new Mul([rational(-1), I])])]), {}))).toBe('oo');
   });
   // a function that did not come from the library
@@ -11206,11 +11206,11 @@ describe("sympy/core/tests/test_arit.py", () => {
     const x = new Sym('x');
     expect(sympyStr(new Mul([zoo, x]).neg())).toBe('zoo*x');
   });
-  it.fails("test_issue_22453:2473", () => {
+  it("test_issue_22453:2473", () => {
     const e = new Sym('e', { extendedPositive: true });
     expect(sympyStr(new Add([oo, new Mul([oo, I])]).pow(new Add([rational(1), e])))).toBe('zoo');
   });
-  it.fails("test_issue_22453:2474", () => {
+  it("test_issue_22453:2474", () => {
     const e = new Sym('e', { extendedPositive: true });
     expect(sympyStr(new Add([oo, new Mul([oo, I])]).pow(new Mul([rational(-1), e])))).toBe('0');
   });
@@ -11218,11 +11218,11 @@ describe("sympy/core/tests/test_arit.py", () => {
     const e = new Sym('e', { extendedPositive: true });
     expect(sympyStr(unchanged(pow, new Add([oo, new Mul([oo, I])]), e))).toBe('True');
   });
-  it.fails("test_issue_22453:2473 (2)", () => {
+  it("test_issue_22453:2473 (2)", () => {
     const e = new Sym('e', { extendedPositive: true });
     expect(sympyStr(new Add([oo, new Mul([S.NegativeInfinity, I])]).pow(new Add([rational(1), e])))).toBe('zoo');
   });
-  it.fails("test_issue_22453:2474 (2)", () => {
+  it("test_issue_22453:2474 (2)", () => {
     const e = new Sym('e', { extendedPositive: true });
     expect(sympyStr(new Add([oo, new Mul([S.NegativeInfinity, I])]).pow(new Mul([rational(-1), e])))).toBe('0');
   });
@@ -11230,11 +11230,11 @@ describe("sympy/core/tests/test_arit.py", () => {
     const e = new Sym('e', { extendedPositive: true });
     expect(sympyStr(unchanged(pow, new Add([oo, new Mul([S.NegativeInfinity, I])]), e))).toBe('True');
   });
-  it.fails("test_issue_22453:2473 (3)", () => {
+  it("test_issue_22453:2473 (3)", () => {
     const e = new Sym('e', { extendedPositive: true });
     expect(sympyStr(new Add([oo, new Mul([rational(3), I])]).pow(new Add([rational(1), e])))).toBe('zoo');
   });
-  it.fails("test_issue_22453:2474 (3)", () => {
+  it("test_issue_22453:2474 (3)", () => {
     const e = new Sym('e', { extendedPositive: true });
     expect(sympyStr(new Add([oo, new Mul([rational(3), I])]).pow(new Mul([rational(-1), e])))).toBe('0');
   });
@@ -11242,11 +11242,11 @@ describe("sympy/core/tests/test_arit.py", () => {
     const e = new Sym('e', { extendedPositive: true });
     expect(sympyStr(unchanged(pow, new Add([oo, new Mul([rational(3), I])]), e))).toBe('True');
   });
-  it.fails("test_issue_22453:2473 (4)", () => {
+  it("test_issue_22453:2473 (4)", () => {
     const e = new Sym('e', { extendedPositive: true });
     expect(sympyStr(new Add([S.NegativeInfinity, new Mul([oo, I])]).pow(new Add([rational(1), e])))).toBe('zoo');
   });
-  it.fails("test_issue_22453:2474 (4)", () => {
+  it("test_issue_22453:2474 (4)", () => {
     const e = new Sym('e', { extendedPositive: true });
     expect(sympyStr(new Add([S.NegativeInfinity, new Mul([oo, I])]).pow(new Mul([rational(-1), e])))).toBe('0');
   });
@@ -11254,11 +11254,11 @@ describe("sympy/core/tests/test_arit.py", () => {
     const e = new Sym('e', { extendedPositive: true });
     expect(sympyStr(unchanged(pow, new Add([S.NegativeInfinity, new Mul([oo, I])]), e))).toBe('True');
   });
-  it.fails("test_issue_22453:2473 (5)", () => {
+  it("test_issue_22453:2473 (5)", () => {
     const e = new Sym('e', { extendedPositive: true });
     expect(sympyStr(new Add([S.NegativeInfinity, new Mul([S.NegativeInfinity, I])]).pow(new Add([rational(1), e])))).toBe('zoo');
   });
-  it.fails("test_issue_22453:2474 (5)", () => {
+  it("test_issue_22453:2474 (5)", () => {
     const e = new Sym('e', { extendedPositive: true });
     expect(sympyStr(new Add([S.NegativeInfinity, new Mul([S.NegativeInfinity, I])]).pow(new Mul([rational(-1), e])))).toBe('0');
   });
@@ -11266,11 +11266,11 @@ describe("sympy/core/tests/test_arit.py", () => {
     const e = new Sym('e', { extendedPositive: true });
     expect(sympyStr(unchanged(pow, new Add([S.NegativeInfinity, new Mul([S.NegativeInfinity, I])]), e))).toBe('True');
   });
-  it.fails("test_issue_22453:2473 (6)", () => {
+  it("test_issue_22453:2473 (6)", () => {
     const e = new Sym('e', { extendedPositive: true });
     expect(sympyStr(new Add([S.NegativeInfinity, new Mul([rational(3), I])]).pow(new Add([rational(1), e])))).toBe('zoo');
   });
-  it.fails("test_issue_22453:2474 (6)", () => {
+  it("test_issue_22453:2474 (6)", () => {
     const e = new Sym('e', { extendedPositive: true });
     expect(sympyStr(new Add([S.NegativeInfinity, new Mul([rational(3), I])]).pow(new Mul([rational(-1), e])))).toBe('0');
   });
@@ -11278,11 +11278,11 @@ describe("sympy/core/tests/test_arit.py", () => {
     const e = new Sym('e', { extendedPositive: true });
     expect(sympyStr(unchanged(pow, new Add([S.NegativeInfinity, new Mul([rational(3), I])]), e))).toBe('True');
   });
-  it.fails("test_issue_22453:2473 (7)", () => {
+  it("test_issue_22453:2473 (7)", () => {
     const e = new Sym('e', { extendedPositive: true });
     expect(sympyStr(new Add([rational(3), new Mul([oo, I])]).pow(new Add([rational(1), e])))).toBe('zoo');
   });
-  it.fails("test_issue_22453:2474 (7)", () => {
+  it("test_issue_22453:2474 (7)", () => {
     const e = new Sym('e', { extendedPositive: true });
     expect(sympyStr(new Add([rational(3), new Mul([oo, I])]).pow(new Mul([rational(-1), e])))).toBe('0');
   });
@@ -11290,11 +11290,11 @@ describe("sympy/core/tests/test_arit.py", () => {
     const e = new Sym('e', { extendedPositive: true });
     expect(sympyStr(unchanged(pow, new Add([rational(3), new Mul([oo, I])]), e))).toBe('True');
   });
-  it.fails("test_issue_22453:2473 (8)", () => {
+  it("test_issue_22453:2473 (8)", () => {
     const e = new Sym('e', { extendedPositive: true });
     expect(sympyStr(new Add([rational(3), new Mul([S.NegativeInfinity, I])]).pow(new Add([rational(1), e])))).toBe('zoo');
   });
-  it.fails("test_issue_22453:2474 (8)", () => {
+  it("test_issue_22453:2474 (8)", () => {
     const e = new Sym('e', { extendedPositive: true });
     expect(sympyStr(new Add([rational(3), new Mul([S.NegativeInfinity, I])]).pow(new Mul([rational(-1), e])))).toBe('0');
   });
@@ -11305,13 +11305,13 @@ describe("sympy/core/tests/test_arit.py", () => {
   it("test_issue_22453:2476", () => {
     expect(sympyStr(rational(1).div(new Add([oo, new Mul([oo, I])])))).toBe('0');
   });
-  it.fails("test_issue_22453:2478", () => {
+  it("test_issue_22453:2478", () => {
     expect(sympyStr(rational(1).div(new Add([new Mul([I, new Dummy('Dummy_92763919951658', { infinite: true, extendedReal: true }, 1000000)]), new Dummy('Dummy_92763919951657', { infinite: true, extendedReal: true }, 1000001)])))).toBe('0');
   });
-  it.fails("test_issue_22453:2479", () => {
+  it("test_issue_22453:2479", () => {
     expect(sympyStr(rational(1).div(new Add([rational(3), new Mul([I, new Dummy('Dummy_92763919951658', { infinite: true, extendedReal: true }, 1000000)])])))).toBe('0');
   });
-  it.fails("test_issue_22453:2480", () => {
+  it("test_issue_22453:2480", () => {
     expect(sympyStr(rational(1).div(new Add([new Mul([rational(3), I]), new Dummy('Dummy_92763919951657', { infinite: true, extendedReal: true }, 1000000)])))).toBe('0');
   });
   it("test_issue_22613:2484", () => {
@@ -12294,23 +12294,23 @@ describe("sympy/core/tests/test_diff.py", () => {
   //   assert isinstance(mul_diff, Sum)
   //   => True
   it.todo("test_diff_nth_derivative:141");
-  it.fails("test_diff_nth_derivative:143", () => {
+  it("test_diff_nth_derivative:143", () => {
     const x = new Sym('x');
     expect(sympyStr(doit(Sum(piecewise([new Mul([x, new Pow(fn('factorial', [new Mul([rational(-1), new Dummy('k1', {}, 1000000)])]), rational(-1)), new Pow(fn('factorial', [new Dummy('k1', {}, 1000000)]), rational(-1)), derivative(fn('sin', [x], { evaluate: false }), [[x, fn('Max', [rational(0), new Mul([rational(-1), new Dummy('k1', {}, 1000000)])], { evaluate: false })]])]), Relational(new Dummy('k1', {}, 1000000), rational(0), '==', { evaluate: false })], [new Mul([new Pow(fn('factorial', [new Mul([rational(-1), new Dummy('k1', {}, 1000000)])]), rational(-1)), new Pow(fn('factorial', [new Dummy('k1', {}, 1000000)]), rational(-1)), derivative(fn('sin', [x], { evaluate: false }), [[x, fn('Max', [rational(0), new Mul([rational(-1), new Dummy('k1', {}, 1000000)])], { evaluate: false })]])]), Relational(new Dummy('k1', {}, 1000000), rational(1), '==', { evaluate: false })], [rational(0), true], { evaluate: false }), [new Dummy('k1', {}, 1000000), rational(0), rational(0)])))).toBe('x*sin(x)');
   });
-  it.fails("test_diff_nth_derivative:143 (2)", () => {
+  it("test_diff_nth_derivative:143 (2)", () => {
     const x = new Sym('x');
     expect(sympyStr(doit(Sum(piecewise([new Mul([x, new Pow(fn('factorial', [new Add([rational(1), new Mul([rational(-1), new Dummy('k1', {}, 1000000)])])]), rational(-1)), new Pow(fn('factorial', [new Dummy('k1', {}, 1000000)]), rational(-1)), derivative(fn('sin', [x], { evaluate: false }), [[x, fn('Max', [rational(0), new Add([rational(1), new Mul([rational(-1), new Dummy('k1', {}, 1000000)])])], { evaluate: false })]])]), Relational(new Dummy('k1', {}, 1000000), rational(0), '==', { evaluate: false })], [new Mul([new Pow(fn('factorial', [new Add([rational(1), new Mul([rational(-1), new Dummy('k1', {}, 1000000)])])]), rational(-1)), new Pow(fn('factorial', [new Dummy('k1', {}, 1000000)]), rational(-1)), derivative(fn('sin', [x], { evaluate: false }), [[x, fn('Max', [rational(0), new Add([rational(1), new Mul([rational(-1), new Dummy('k1', {}, 1000000)])])], { evaluate: false })]])]), Relational(new Dummy('k1', {}, 1000000), rational(1), '==', { evaluate: false })], [rational(0), true], { evaluate: false }), [new Dummy('k1', {}, 1000000), rational(0), rational(1)])))).toBe('x*cos(x) + sin(x)');
   });
-  it.fails("test_diff_nth_derivative:143 (3)", () => {
+  it("test_diff_nth_derivative:143 (3)", () => {
     const x = new Sym('x');
     expect(sympyStr(doit(Sum(piecewise([new Mul([rational(2), x, new Pow(fn('factorial', [new Add([rational(2), new Mul([rational(-1), new Dummy('k1', {}, 1000000)])])]), rational(-1)), new Pow(fn('factorial', [new Dummy('k1', {}, 1000000)]), rational(-1)), derivative(fn('sin', [x], { evaluate: false }), [[x, fn('Max', [rational(0), new Add([rational(2), new Mul([rational(-1), new Dummy('k1', {}, 1000000)])])], { evaluate: false })]])]), Relational(new Dummy('k1', {}, 1000000), rational(0), '==', { evaluate: false })], [new Mul([rational(2), new Pow(fn('factorial', [new Add([rational(2), new Mul([rational(-1), new Dummy('k1', {}, 1000000)])])]), rational(-1)), new Pow(fn('factorial', [new Dummy('k1', {}, 1000000)]), rational(-1)), derivative(fn('sin', [x], { evaluate: false }), [[x, fn('Max', [rational(0), new Add([rational(2), new Mul([rational(-1), new Dummy('k1', {}, 1000000)])])], { evaluate: false })]])]), Relational(new Dummy('k1', {}, 1000000), rational(1), '==', { evaluate: false })], [rational(0), true], { evaluate: false }), [new Dummy('k1', {}, 1000000), rational(0), rational(2)])))).toBe('-x*sin(x) + 2*cos(x)');
   });
-  it.fails("test_diff_nth_derivative:143 (4)", () => {
+  it("test_diff_nth_derivative:143 (4)", () => {
     const x = new Sym('x');
     expect(sympyStr(doit(Sum(piecewise([new Mul([rational(6), x, new Pow(fn('factorial', [new Add([rational(3), new Mul([rational(-1), new Dummy('k1', {}, 1000000)])])]), rational(-1)), new Pow(fn('factorial', [new Dummy('k1', {}, 1000000)]), rational(-1)), derivative(fn('sin', [x], { evaluate: false }), [[x, fn('Max', [rational(0), new Add([rational(3), new Mul([rational(-1), new Dummy('k1', {}, 1000000)])])], { evaluate: false })]])]), Relational(new Dummy('k1', {}, 1000000), rational(0), '==', { evaluate: false })], [new Mul([rational(6), new Pow(fn('factorial', [new Add([rational(3), new Mul([rational(-1), new Dummy('k1', {}, 1000000)])])]), rational(-1)), new Pow(fn('factorial', [new Dummy('k1', {}, 1000000)]), rational(-1)), derivative(fn('sin', [x], { evaluate: false }), [[x, fn('Max', [rational(0), new Add([rational(3), new Mul([rational(-1), new Dummy('k1', {}, 1000000)])])], { evaluate: false })]])]), Relational(new Dummy('k1', {}, 1000000), rational(1), '==', { evaluate: false })], [rational(0), true], { evaluate: false }), [new Dummy('k1', {}, 1000000), rational(0), rational(3)])))).toBe('-x*cos(x) - 3*sin(x)');
   });
-  it.fails("test_diff_nth_derivative:143 (5)", () => {
+  it("test_diff_nth_derivative:143 (5)", () => {
     const x = new Sym('x');
     expect(sympyStr(doit(Sum(piecewise([new Mul([rational(24), x, new Pow(fn('factorial', [new Add([rational(4), new Mul([rational(-1), new Dummy('k1', {}, 1000000)])])]), rational(-1)), new Pow(fn('factorial', [new Dummy('k1', {}, 1000000)]), rational(-1)), derivative(fn('sin', [x], { evaluate: false }), [[x, fn('Max', [rational(0), new Add([rational(4), new Mul([rational(-1), new Dummy('k1', {}, 1000000)])])], { evaluate: false })]])]), Relational(new Dummy('k1', {}, 1000000), rational(0), '==', { evaluate: false })], [new Mul([rational(24), new Pow(fn('factorial', [new Add([rational(4), new Mul([rational(-1), new Dummy('k1', {}, 1000000)])])]), rational(-1)), new Pow(fn('factorial', [new Dummy('k1', {}, 1000000)]), rational(-1)), derivative(fn('sin', [x], { evaluate: false }), [[x, fn('Max', [rational(0), new Add([rational(4), new Mul([rational(-1), new Dummy('k1', {}, 1000000)])])], { evaluate: false })]])]), Relational(new Dummy('k1', {}, 1000000), rational(1), '==', { evaluate: false })], [rational(0), true], { evaluate: false }), [new Dummy('k1', {}, 1000000), rational(0), rational(4)])))).toBe('x*sin(x) - 4*cos(x)');
   });
@@ -12350,11 +12350,11 @@ describe("sympy/core/tests/test_diff.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(ArrayDerivative(new Mul([fn('cos', [x], { evaluate: false }), fn('sin', [y], { evaluate: false })]), new Array([x, y, z]), { evaluate: true }))).toBe('[-sin(x)*sin(y), cos(x)*cos(y), 0]');
   });
-  it.fails("test_issue_16160:157", () => {
+  it("test_issue_16160:157", () => {
     const x = new Sym('x');
     expect(sympyStr(derivative(new Pow(x, rational(3)), [[x, x]]).subs(x, rational(2)))).toBe('Subs(Derivative(x**3, (x, 2)), x, 2)');
   });
-  it.fails("test_issue_16160:159", () => {
+  it("test_issue_16160:159", () => {
     const x = new Sym('x');
     expect(sympyStr(derivative(new Add([rational(1), new Pow(x, rational(3))]), [[x, x]]).subs(x, rational(0)))).toBe('1');
   });

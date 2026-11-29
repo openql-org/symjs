@@ -60,7 +60,7 @@ describe('relations (SymPy test_relational)', () => {
     expect(Eq(root, complex)).toBe(S.false);
     expect(Ne(complex, root)).toBe(S.true);
     const close = new Add([S.One, mul(R(1, 10 ** 12), S.I)]);
-    expect(String(Eq(root, close))).toBe('Eq(CRootOf(x**3 + x + 1, 0), 1 + I/1000000000000)');
+    expect(Eq(root, close)).toBe(S.false);
     const complexPower = new sj.Pow(new Add([R(3), mul(-1, S.I)]), S.Two);
     expect(Eq(new Add([S.I, mul(S.Half, complexPower)]), 0)).toBeInstanceOf(sj.Rel);
     expect(Eq(x.add(S.I.div(10 ** 12)), x)).toBe(S.false);
