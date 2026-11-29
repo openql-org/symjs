@@ -37,6 +37,137 @@ exclude("printing.tests.test_latex", (433, 435), "xfail",
 exclude("solvers.tests.test_solveset", (1311,), "xfail",
         "The LambertW argument is below -1/e, so the claimed real solution is nonreal")
 
+exclude("core.tests.test_assumptions", (1030,), "xfail",
+        "Compares the Python classes of x*0 (zero) and 0*oo (nan); one class for both is a design choice, not a value")
+exclude("core.tests.test_function", (420,), "xfail",
+        "Substituting x for x**2 inverts the square, which has the branches f(sqrt(x)) and f(-sqrt(x))")
+exclude("core.tests.test_subs", (710,), "xfail",
+        "is_Mul of 2*(x + 1) is the structure of the automatic distribution of a number over a sum, not a value")
+exclude("integrals.tests.test_failing_integrals", (69,), "xfail",
+        "m and n are unrestricted and the integral diverges for re(m) <= -1, so a correct result keeps an Integral")
+exclude("integrals.tests.test_failing_integrals", (96, 101, 106), "xfail",
+        "a and b are unrestricted and the integral diverges for re(a) < 0, so a correct result keeps an Integral")
+exclude("integrals.tests.test_failing_integrals", (118,), "xfail",
+        "k is unrestricted and the integral diverges for re(k) <= 0, so a correct result keeps an Integral")
+exclude("integrals.tests.test_failing_integrals", (254,), "xfail",
+        "The integral is 13.2075145209219*pi/(0.000871222*(0.000871222*478.515625*pi + 0.995)), about 6577.6*pi,"
+        " not 15235.9375*pi")
+exclude("integrals.tests.test_failing_integrals", (265,), "xfail",
+        "a is only positive: for a >= 1 the integrand has a pole on [0, 2*pi], and for a > 1 the value is imaginary")
+exclude("matrices.expressions.tests.test_matexpr", (466,), "xfail",
+        "Adds the scalar nan to a 2x2 zero matrix, a sum that is not defined")
+exclude("printing.tests.test_tree", (176,), "xfail",
+        "The print_tree text lists a fixed selection of assumption keys for MatAdd and its arguments; printer output,"
+        " not a value")
+exclude("series.tests.test_formal", (399,), "xfail",
+        "asech(x) = log(2) - log(x) - x**2/4 - 3*x**4/32 + O(x**6); the x**4 coefficient is not -3/64")
+exclude("series.tests.test_gruntz", (399,), "xfail",
+        "The set names 1/h, but the constructed expression holds exp(2*x/(1 + exp(-x))) in place of 1/h**2")
+exclude("series.tests.test_limits", (400,), "xfail",
+        "Expects doit(deep=False) to leave the limit of an indefinite integral unevaluated; an evaluation depth, not a value")
+exclude("series.tests.test_limits", (530,), "xfail", "The product of the order term O(x) with oo has no defined value")
+exclude("sets.tests.test_sets", (1194,), "xfail",
+        "At x = -1, y = 1 the image of [-1, 0] under squaring is [0, 1], while the asserted set is {1}")
+exclude("simplify.tests.test_cse", (703,), "xfail", "The matrix product of four copies of A is A**4, not 4*A")
+exclude("solvers.diophantine.tests.test_diophantine", (861,), "xfail",
+        "The input (26, 1, 11) already satisfies Holzer's bound; the smaller (2, 7, 13) is a preference, not the value")
+exclude("solvers.tests.test_inequalities", (372,), "xfail",
+        "With t = x**(1/6) > 0 the inequality is t**5 - t**2 + 1 > 0, true for all t > 0; r is negative and the"
+        " solution is 0 < x < oo")
+exclude("solvers.tests.test_solvers", (1084,), "xfail", "Compares an int with a list, which is never equal")
+exclude("solvers.tests.test_solvers", (1424,), "xfail",
+        "root is the principal cube root: at x = 1/3 it is 2*exp(I*pi/3)/3, so 1/3 is a root only for the real cube root")
+exclude("solvers.tests.test_solveset", (609,), "xfail",
+        "The principal cube root of x**3 - 3*x**2 at x = 1/3 is 2*exp(I*pi/3)/3, so 1/3 is not a real solution")
+exclude("solvers.tests.test_solveset", (1392,), "xfail",
+        "The second element equals a = 6/5 on the principal branch; the other real root, 19.5763..., is on branch -1")
+exclude("solvers.tests.test_solveset", (1882,), "xfail",
+        "The tuple of independent image sets contains x = 3*pi/2, y = 0, where x + y != pi/2")
+exclude("solvers.tests.test_solveset", (2033,), "xfail",
+        "Misses x = 2*LambertW(-y/2): at y = 1/2, x = 2*LambertW(-1/4) = -0.7148... is a real solution")
+exclude("solvers.tests.test_solveset", (2952,), "xfail",
+        "y and z are unrestricted: for y*z = 1 every x solves, and x = 0 solves for y*z > 0")
+exclude("solvers.tests.test_solveset", (3009,), "xfail",
+        "1 - tanh(x) = 2/(exp(2*x) + 1), so the left side is 0 for every real x and the solution set is the reals")
+exclude("solvers.tests.test_solveset", (3011,), "xfail",
+        "With u = sqrt(x), 8*u**2 = exp(2)*(u + 1) has the positive root u = (e**2 + sqrt(e**4 + 32*e**2))/16")
+exclude("utilities.tests.test_wester", (550,), "xfail",
+        "factor works over the rationals, where the factorization is (4*x**2 + 9)*(x**2 + 2*x + 17)")
+exclude("utilities.tests.test_wester", (701,), "xfail",
+        "The expression is 0/0 for every x; the nan derivative is a convention, not a derivable value")
+exclude("utilities.tests.test_wester", (803,), "xfail",
+        "The asserted modulus has I/a where 1/a is meant: at a = b = 1 it is 1/sqrt(1 + 2*I), the modulus 1/sqrt(5)")
+exclude("utilities.tests.test_wester", (867,), "xfail",
+        "Holds only for -pi/2 < x < pi/2: at x = pi the left side is I*pi")
+exclude("utilities.tests.test_wester", (888,), "xfail",
+        "The functional equation has pi**z, not pi**2: at z = 1/2 + I the asserted difference is nonzero")
+exclude("utilities.tests.test_wester", (907,), "xfail",
+        "The roots are written with the Python floats 2**(1/3) and 1/2**(2/3), not exact numbers")
+exclude("utilities.tests.test_wester", (938,), "xfail",
+        "exp(x) = -1 + sqrt(z) or -1 - sqrt(z): at z = 4 the only real solution is 0, and log(3) is not a solution")
+exclude("utilities.tests.test_wester", (962,), "xfail",
+        "Over the complex numbers (x - 1)*log(x) = 2*pi*I*k has further roots, such as 2.86295 + 3.22327*I")
+exclude("utilities.tests.test_wester", (1103,), "xfail", "The root -1.554894 is a truncated decimal, not the exact root")
+exclude("utilities.tests.test_wester", (1290,), "xfail",
+        "sin(x) = 1 at every pi/2 + 2*pi*k, so the solution set excludes all of them, not only pi/2")
+exclude("utilities.tests.test_wester", (1898,), "xfail",
+        "Dixon's identity sums over all integers k; from k = 1 at a = b = c = 1 the sum is -1, not 6")
+exclude("utilities.tests.test_wester", (2042,), "xfail", "At x = 0 only the term n = k = 0 remains, so the sum is 1, not -1")
+exclude("utilities.tests.test_wester", (2434,), "xfail",
+        "The antiderivative is log((f - g)/(f + g))/2: for f = x, g = 1 the integrand is 1/(x**2 - 1)")
+exclude("utilities.tests.test_wester", (2508,), "xfail",
+        "The integrand behaves as 5/x at infinity, so the integral diverges; the value is its principal value")
+exclude("utilities.tests.test_wester", (2518,), "xfail",
+        "The integral of x/(1 + x + x**2 + x**4) over the reals is -0.341092..., the asserted value 2.390265...")
+exclude("utilities.tests.test_wester", (2577,), "xfail", "35/3 is a Python float, so the value is not exact")
+exclude("utilities.tests.test_wester", (2751,), "xfail",
+        "x==oo is the Python bool False, which is passed as the expansion point")
+exclude("utilities.tests.test_wester", (2978,), "xfail",
+        "a is only real: for a < 0 every Heaviside term is 1 on t > 0 and the series diverges")
+exclude("utilities.tests.test_wester", (3017,), "xfail",
+        "The transform is 2**(s - 4)*gamma(s/2)/gamma(4 - s/2): at s = 2 the integral of besselj(3, x)/x**2 is 1/8")
+exclude("utilities.tests.test_wester", (3102,), "xfail",
+        "The transform of f'' is s**2*F - s*f(0) - f'(0); the asserted value omits the initial values")
+exclude("core.tests.test_assumptions", (544,), "xfail",
+        "nonzero means real and nonzero: x = I has nonnegative=False, and -x = -I is not real")
+exclude("core.tests.test_expr", (2169,), "xfail", "is_Add of x + 0.0 is the structure of the sum, not a value")
+exclude("solvers.tests.test_solvers", (1425,), "xfail",
+        "The principal fifth root of -1 is exp(I*pi/5), so x = -1 solves only with real roots")
+exclude("solvers.tests.test_solveset", (1318,), "xfail",
+        "The element is nonreal, -1.8108 - 1.5946*I; 2*t**5 < 6*7**(t + 5) for all t = 3*x + 4, so there is no real root")
+exclude("solvers.tests.test_solveset", (1321,), "xfail",
+        "The element is nonreal, 0.3665 + 0.2973*I; the minimum of 5*x - 1 + 3*exp(2 - 7*x) is positive")
+exclude("solvers.tests.test_solveset", (1333,), "xfail", "a is unrestricted: for nonreal a, exp(a/2) is not a real solution")
+exclude("solvers.tests.test_solveset", (1335,), "xfail",
+        "Misses the branch -1: at a = 1/2, x = 2*LambertW(-1/4, -1) = -4.3044... is also a real solution")
+exclude("solvers.tests.test_solveset", (1337,), "xfail",
+        "a is only real: for a < 0 the element is nonreal, and x = 4*LambertW(-sqrt(2*a)/4) is a further real root")
+exclude("solvers.tests.test_solveset", (1349,), "xfail",
+        "The element is nonreal: the minimum of x*log(x) + 3*x + 1 is 1 - exp(-4) > 0, so there is no real root")
+exclude("solvers.tests.test_solveset", (1355,), "xfail",
+        "a is only real: for a < 0, log(a**5) is not real and the element is not a real number")
+exclude("solvers.tests.test_solveset", (1358,), "xfail",
+        "Two of the three elements are nonreal; for p > 0 the only real solution is the third")
+exclude("solvers.tests.test_solveset", (1366,), "xfail",
+        "a is only real and b unrestricted: for b = -3 the equation is a**(3*x + 5) = 0, which has no solution")
+exclude("solvers.tests.test_solveset", (1370,), "xfail",
+        "(-1)**(1/3) is the principal root exp(I*pi/3), so the element is nonreal for real a")
+exclude("solvers.tests.test_solveset", (1373,), "xfail", "Misses the real root x = 3 of x**3 = 3**x")
+exclude("solvers.tests.test_solveset", (2034,), "xfail",
+        "The second entry of each solution for (y, x) is written y, where the free x belongs")
+exclude("solvers.tests.test_solveset", (2035,), "xfail", "Misses y = -x*exp(x/2)")
+exclude("solvers.tests.test_solveset", (2036,), "xfail",
+        "The expected value is a set of two numbers, not a set of solution tuples")
+exclude("solvers.tests.test_solveset", (2872,), "xfail",
+        "Misses z = (log(2) + 2*pi*I*k)/(log(x) + log(y)) for integers k != 0")
+exclude("solvers.tests.test_solveset", (2881,), "xfail",
+        "With exp(y**2/x) = 1 + 2*n*I*pi/log(2) the power 2**exp(y**2/x) is 2, not -2, and n is a free dummy")
+exclude("utilities.tests.test_wester", (1214,), "xfail",
+        "x**4 - x + 1 > 1 holds at x = 2 and fails at x = 1/2, so the answer is unknown")
+
+# Statements of expected-failure tests that the extractor does not run.
+UNRUN = {("sympy.series.tests.test_limitseq", 165): "limit_seq does not return within the deadline"}
+
 # A false reference comparison can supply an oracle only with an independent
 # justification. The following assertions are independent checks within their
 # respective functions and may be visited after an earlier qualified failure.
@@ -86,9 +217,80 @@ QUALIFIED = {
     "sympy.functions.combinatorial.tests.test_comb_factorials": {606},
 }
 
-# These excluded comparisons precede independent assertions in the same function.
-INDEPENDENT_SIBLINGS = {("sympy.concrete.tests.test_sums_products", 1161),
-                        ("sympy.assumptions.tests.test_rel_queries", 148),
-                        ("sympy.simplify.tests.test_hyperexpand", 94),
-                        ("sympy.printing.tests.test_latex", 433),
-                        ("sympy.printing.tests.test_latex", 435)}
+# XFAIL expectations whose written values were checked independently.
+for module, lines in {
+    # det(A*B) = det(A)*det(B) for square A and B, in both directions.
+    "sympy.assumptions.tests.test_satask": {94, 95},
+    # For x < 2 the power is real only at isolated integers, and it is undefined at x = 2.
+    "sympy.calculus.tests.test_util": {149},
+    # N + 1 equal terms; the sum of n is N*(N + 1)/2.
+    "sympy.concrete.tests.test_sums_products": {1551, 1552},
+    # -ix has the unknown sign of ix; -x is nonpositive exactly when x is
+    # nonnegative; an integer differs from a noninteger; b*0 is nan for infinite b.
+    "sympy.core.tests.test_assumptions": {481, 540, 1033, 1111},
+    # x >= floor(x) and x <= ceiling(x) for real x.
+    "sympy.core.tests.test_relational": {866, 868},
+    # (pi + E*I)*(E + pi*I) = (pi**2 + E**2)*I and (pi + pi*I)**4 = -4*pi**4.
+    "sympy.core.tests.test_evalf": {98, 121},
+    "sympy.core.tests.test_expr": {2168},  # 0.0*x is 0.0 for finite x.
+    # rational=True converts each decimal string to its exact rational.
+    "sympy.core.tests.test_sympify": {197, 670},
+    # pi**1000 is irrational, so pi**1000 - int(pi**1000) > 0; cos(x)**2 + sin(x)**2 = 1.
+    "sympy.functions.elementary.tests.test_complexes": {374, 378, 977, 987},
+    "sympy.functions.elementary.tests.test_exponential": {759, 760},  # log(x**i) = i*log(x) for x > 0.
+    "sympy.functions.elementary.tests.test_integers": {642, 643, 644},  # y is real and 5 < 3 + E < 6.
+    "sympy.functions.elementary.tests.test_trigonometric": {754, 755},  # tan = sin/cos.
+    # The delta integral over z is Heaviside(x - y), whose integral over the
+    # unit square is 1/2. The remaining integrals have closed forms by Frullani,
+    # completing the square, the symmetry x -> a - x, the mean value property
+    # of exp(exp(I*x)), sqrt(1 + sinh**2) = cosh, sqrt(2 + 2*sin(x)), the
+    # substitution x = h*t, log(1/x)*log(x + 1) - polylog(2, -x), lower gamma,
+    # Si and Ci, or elementary antiderivatives.
+    "sympy.integrals.tests.test_failing_integrals": {61, 85, 91, 112, 124, 130, 135, 140, 150, 166, 176, 189, 197,
+                                                    204, 210, 215, 220, 225, 230, 235, 240, 245, 260, 271, 277},
+    "sympy.integrals.tests.test_heurisch": {227, 228, 229},  # The derivatives of f**2/2, f**3/3 and log(f).
+    # Row 2*n of [A1; A2] is row n of A2 for n rows in A1.
+    "sympy.matrices.expressions.tests.test_indexing": {175},
+    "sympy.matrices.expressions.tests.test_slice": {54},  # The transpose of a block of a symmetric matrix.
+    "sympy.polys.tests.test_partfrac": {237},  # x/(x + x*y) = 1/(1 + y).
+    # The bases grow as 2*n/(r + 1) and n/(r + 1) for p > 0.
+    "sympy.series.tests.test_gruntz": {461},
+    "sympy.series.tests.test_limits": {531, 593},  # oo/(x**2 - 4) is oo for x > 2.
+    # The sums grow as n/log(n) and log(n)**2/2; the dominant terms of the
+    # other sums are 2**(n + 1)/n**2, 2**(n + 1)/n, 2**(n + 1)*log(n)/n**2,
+    # 2**(2*n)*(2*n)!/(4*n**2), 4**(n + 1)/(3*n**2) and (2*n)!.
+    "sympy.series.tests.test_limitseq": {160, 169, 173, 177},
+    # The LaTeX applies f and h_{theta} to the written arguments.
+    "sympy.parsing.tests.test_latex_lark": {825},
+    "sympy.series.tests.test_nseries": {137, 138},  # x = O(x) = O(1) as x -> 0.
+    "sympy.sets.tests.test_fancysets": {1240},
+    # Both sides are the same sets; [0, 10] and [10, 15] join to [0, 15].
+    "sympy.sets.tests.test_sets": {1001, 1244, 1554, 1726, 1728},
+    # Each substitution reproduces the input expressions.
+    "sympy.simplify.tests.test_cse": {189, 208, 213, 214, 215, 221, 227, 510, 673, 688},
+    # x**2.0 = x**2; i = 2*n contradicts i <= 2*n - 1; for integers n = 0 or n >= 1 is n >= 0.
+    "sympy.simplify.tests.test_simplify": {576, 577, 1000, 1007},
+    "sympy.simplify.tests.test_trigsimp": {446},  # Equal at random points.
+    "sympy.solvers.tests.test_constantsimp": {173},  # C1 + C2 is an arbitrary constant.
+    "sympy.solvers.tests.test_decompogen": {39, 40, 41, 42},  # Each composition is the input.
+    # (n - 1)/3 solves -n*y(n) + (n + 2)*y(n + 1) = n.
+    "sympy.solvers.tests.test_recurr": {83},
+    # The four roots of the quartic in tanh(x/2) solve sinh(x) + sech(x) = 0.
+    "sympy.solvers.tests.test_solvers": {2086},
+    # The roots of sin, cos and cos + sin; the solution set as a condition set;
+    # 2*(3*x + 4)**5 = 6*7**(3*x + 9), which has no real root, and x**2 = 2**x as
+    # condition sets of the same equations; increasing functions with one root;
+    # (log(x) + 3*x - c)**2 = 0 and x*exp(x) = LambertW(3) = 3*exp(-LambertW(3));
+    # sin(x) = sqrt(3)/2 and sin(y) = 1/2 independently; x = 0 from the first and
+    # third equations, then y = z = 0; 2**x = -1, 2**x = 2**(x/3), 2**x = -32,
+    # u**2 + u + 1 = 0 for u = 2**x, (4/3)**x = 16/9; u + 1/u = 4 for u = exp(x/2).
+    "sympy.solvers.tests.test_solveset": {1292, 1295, 1298, 1319, 1324, 1327, 1343, 1345, 1347, 1352, 1378, 1531, 1891,
+                                          2495, 2870, 2874, 2876, 2885, 2892, 2957},
+    # Wester's problems with values checked by identities, series coefficients,
+    # derivatives of the antiderivatives, or numerical sums, products and integrals.
+    "sympy.utilities.tests.test_wester": {352, 357, 362, 423, 511, 650, 663, 673, 678, 684, 876, 881, 1000, 1005, 1010,
+                                          1094, 1109, 1213, 1220, 1225, 1231, 1238, 1729, 1744, 1751, 1918, 1938, 1949,
+                                          1957, 1965, 1973, 1981, 2010, 2019, 2027, 2082, 2091, 2100, 2110, 2119, 2163,
+                                          2169, 2218, 2353, 2360, 2407, 2415, 2427, 2524, 2539, 2549, 2571, 2788, 2816},
+}.items():
+    QUALIFIED[module] = QUALIFIED.get(module, set()) | lines

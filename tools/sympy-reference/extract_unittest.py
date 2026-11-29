@@ -47,7 +47,7 @@ from sympy.ntheory.primetest import is_euler_pseudoprime
 from sympy.tensor.array import SparseNDimArray
 from corpus_shards import MAX_SHARD_BYTES, json_line, read_cases, write_shards
 import extract_doctest as extract
-from marked_assertions import EXCLUDED, INDEPENDENT_SIBLINGS, QUALIFIED
+from marked_assertions import EXCLUDED, QUALIFIED, UNRUN
 import runtime_observations as runtime
 from unittest_witnesses import fixture_tree, hypothesis_examples, matrix_operand, plot_observation, property_call, public_call, reviewed_sites
 
@@ -184,6 +184,35 @@ def call_hook(name, *args):
     return ast.Call(ast.Attribute(ast.Name("_compat_capture", ast.Load()), name, ast.Load()), list(args), [])
 
 
+def exception_summary(error):
+    return (str(error).splitlines() or [type(error).__name__])[0][:240]
+
+
+def guard_statements(body, module):
+    """Let an expected-failure test go on after an assertion or raises() statement that raises.
+
+    Such a statement binds no name, so the statements after it run on the same
+    state. Blocks under `with` are left alone: their context may expect the error.
+    A statement listed in UNRUN is not executed; its sites are omitted.
+    """
+    guarded = []
+    for statement in body:
+        if isinstance(statement, (ast.For, ast.While, ast.If)):
+            statement.body = guard_statements(statement.body, module)
+            statement.orelse = guard_statements(statement.orelse, module)
+        elif isinstance(statement, ast.Assert) or (isinstance(statement, ast.Expr) and isinstance(statement.value, ast.Call)
+                                                   and mark_name(statement.value.func) == "raises"):
+            span = (ast.Constant(statement.lineno), ast.Constant(statement.end_lineno))
+            error = ast.Name("_compat_error", ast.Load())
+            handler = ast.ExceptHandler(ast.Name("BaseException", ast.Load()), "_compat_error",
+                                        [ast.Expr(call_hook("statement_failed", error, *span))])
+            statement = ast.copy_location(ast.Try([statement], [handler], [], []), statement)
+            if (module, statement.lineno) in UNRUN:
+                statement = ast.copy_location(ast.If(call_hook("unrun", *span), [ast.Pass()], [statement]), statement)
+        guarded.append(statement)
+    return guarded
+
+
 def asserted_names(test):
     """The names an assertion reads: G and H in `assert G == H`, `assert len(G) == 2` or `assert not G`."""
     return {n.id for n in ast.walk(test) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load)}
@@ -295,6 +324,7 @@ class Instrument(ast.NodeTransformer):
         if (self.module, node.name) in TOOSLOW_RUNS:
             node.decorator_list = [d for d in node.decorator_list if mark_name(d) != "tooslow"]
             self.marked = True
+        xfail = node.name.startswith("test") and any(mark_name(d) in ("xfail", "XFAIL") for d in node.decorator_list)
         if node.name.startswith("test") and any(mark_name(d) in RUN_MARKS for d in node.decorator_list):
             self.marked = True
             # Standalone SymPy decorators wrap the body and turn its exception
@@ -326,6 +356,8 @@ class Instrument(ast.NodeTransformer):
                    and isinstance(n.targets[0], ast.Name) and isinstance(n.value, ast.Name)]
         while extra := {source for target, source in aliases if target in self.asserted} - self.asserted:
             self.asserted.update(extra)
+        if xfail:
+            node.body = guard_statements(node.body, self.module)
         self.generic_visit(node)
         self.owner, self.asserted, self.marked, self.numeric_names = before, asserted, marked, before_names
         return node
@@ -2431,7 +2463,7 @@ class Capture:
                     record["attributeRead"] = True
                 self.finish(site, record, "is", None, raises=expected.__name__)
             else:
-                self.omit(site, "reference-exception")
+                self.omit(site, "reference-exception", type(error).__name__ + ": " + exception_summary(error))
             self.pending.pop(site, None)
             raise
 
@@ -2706,7 +2738,7 @@ class Capture:
             record = self.pending.pop(site)
             expected = self.exceptions.pop(site)
             if not isinstance(error, expected):
-                self.omit(site, "reference-exception")
+                self.omit(site, "reference-exception", type(error).__name__ + ": " + exception_summary(error))
             elif builtin is not getattr(builtins, kind) or not (inspect.isgenerator(value) or type(value) in (sympy.Complement, sympy.SymmetricDifference)):
                 self.omit(site, "python-runtime-api", "collection-conversion")
             else:
@@ -3063,13 +3095,39 @@ class Capture:
         self.pending[site] = record
         return result
 
+    def statement_sites(self, first, last):
+        return [site for site, row in enumerate(self.sites) if row["owner"] == self.test and first <= row["line"] <= last]
+
+    def statement_failed(self, error, first, last):
+        if not self.xfail or isinstance(error, (extract.Timeout, TestDeadline, KeyboardInterrupt)):
+            raise error
+        reason, detail = "test-exception:" + type(error).__name__, exception_summary(error)
+        recorded = {site for site, _ in self.events[self.transaction_start:]}
+        for site in self.statement_sites(first, last):
+            if site in self.pending or site not in recorded:
+                self.omit(site, reason, detail)
+            self.pending.pop(site, None)
+            self.exceptions.pop(site, None)
+
+    def unrun(self, first, last):
+        if not self.xfail:
+            return False
+        for site in self.statement_sites(first, last):
+            self.omit(site, "test-timeout", UNRUN[self.module, first])
+        return True
+
     def failed_xfail(self, site, record, op, expected):
+        # A failed comparison has no side effect, so the statements after it
+        # run on the same state as they would after a passing one.
         line = self.sites[site]["line"]
-        if line in QUALIFIED.get(self.module, ()):
+        if "reason" in record:
+            # The call has no public replay, so its expectation is never compared.
+            self.omit(site, record["reason"], record.get("detail"))
+        elif line in QUALIFIED.get(self.module, ()):
             self.finish(site, record, op, expected, referenceFailed=True)
-            return True
-        self.omit(site, "reference-assertion-failed", "XFAIL expectation needs mathematical qualification")
-        return (self.module, line) in INDEPENDENT_SIBLINGS
+        else:
+            self.omit(site, "reference-assertion-failed", "XFAIL expectation needs mathematical qualification")
+        return True
 
     def compare(self, site, op, record, projected, rhs):
         identity = self.identity_inputs.pop(site, {}).get(id(rhs))
