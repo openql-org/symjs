@@ -1628,7 +1628,7 @@ export class Tensor extends TensExpr {
    * @returns The extended bindings, or `NoMatch` if matching fails.
    */
   override matchInternal(expr: Expr, repl: ExprMap<Expr>): ExprMap<Expr> | NoMatchResult {
-    if (this.equals(expr)) return repl;
+    if (this.key === expr.key) return repl;
     if (!(expr instanceof Tensor) || !this.head.equals(expr.head)) return NoMatch;
     for (const form of expr.symmetrizedForms()) {
       const m = this.matchesForm(form, repl);
