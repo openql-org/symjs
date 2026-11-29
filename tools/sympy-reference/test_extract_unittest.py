@@ -678,9 +678,11 @@ def test_print():
         cases = corpus['cases']
         self.assertEqual([(c['fn'], c.get('pick'), c['op'], c['expected']) for c in cases], [
             ('div', 0, '==', 'x'), ('div', 1, '==', '1'), ('expand', None, '==', 'x**2 + 2*x + 1'),
+            ('MutableDenseMatrix', None, '==', 'Matrix([[3, 2]])'),
             ('.is_even', None, 'is', 'True'), ('.is_even', None, 'is not', 'False')])
+        self.assertEqual(cases[3]['resultOperations'][0]['fn'], '.__setitem__')
         self.assertEqual(corpus['extraction']['reasons'], {
-            'non-call-expression': 2, 'private-api': 1, 'unsupported-assertion': 1})
+            'non-call-expression': 1, 'private-api': 1, 'unsupported-assertion': 1})
 
     def test_loops_helpers_and_full_record_deduplication(self):
         corpus = self.extract('''
@@ -761,11 +763,12 @@ def test_print():
         self.assertEqual([(c['fn'], c.get('pick'), c.get('post')) for c in cases], [
             ('div', 0, None), ('.all_coeffs', None, 'str-items'), ('Tuple', None, 'len'), ('Tuple', None, 'list'),
             ('Integer', None, 'str'), ('Integer', None, 'repr'), ('expand', None, None), ('Integer', None, None), ('Integer', None, None),
-            ('Integer', None, None), ('Integer', None, None), ('.__getitem__', None, None), ('.__call__', None, None)])
+            ('Integer', None, None), ('Integer', None, None), ('.__getitem__', None, None), ('MutableDenseMatrix', None, None),
+            ('.__call__', None, None)])
         self.assertEqual(cases[1]['expected'], "['1']")
         self.assertTrue(cases[4]['text'])
-        self.assertEqual(cases[-2]['args'][0]['t'], 'Slice')
-        self.assertEqual(corpus['extraction']['reasons'], {'non-call-expression': 2, 'not-collected': 1, 'python-runtime-api': 4})
+        self.assertEqual(cases[-3]['args'][0]['t'], 'Slice')
+        self.assertEqual(corpus['extraction']['reasons'], {'non-call-expression': 1, 'not-collected': 1, 'python-runtime-api': 4})
 
     def test_str_and_repr_are_replayed_as_printed_text(self):
         corpus = self.extract('''
@@ -1078,7 +1081,8 @@ def test_print():
         observed, count = corpus['cases']
         self.assertEqual([x['p'] for x in observed['args'][0]['items']], ['1', '2', '3'])
         self.assertEqual([x['p'] for x in count['kwargs']['m']['items']], ['0', '1', '2', '3'])
-        self.assertEqual(corpus['extraction']['details']['stateful-iterator-input'], {'builtin:next': 2})
+        # next() of an iterator a non-public call produced reports that producer
+        self.assertEqual(corpus['extraction']['details']['not-exported-api'], {'itertools.count: a generated or Python callable': 2})
 
     def test_take_records_only_requested_items_and_keeps_the_live_cursor(self):
         corpus = self.extract('''
@@ -1198,7 +1202,7 @@ def test_print():
         ''')
         self.assertEqual(corpus['extraction']['testStatuses'], {'completed': 1})
         self.assertEqual(corpus['extraction']['details']['stateful-iterator-input'],
-                         {'changed-iterator-item:.subs': 1, 'builtin:next': 2})
+                         {'changed-iterator-item:.subs': 1, 'builtin:iter': 1})
 
     def test_projection_evaluation_order_and_shadowing(self):
         corpus = self.extract('''
@@ -1234,7 +1238,7 @@ def test_print():
         self.assertEqual(corpus['extraction']['testStatuses'], {'completed': 1})
         self.assertEqual([c['fn'] for c in corpus['cases']], ['.diff'])
         self.assertEqual(corpus['extraction']['details']['stateful-iterator-input'],
-                         {'partially-consumed:.subs': 1, 'builtin:next': 1, 'unrecordable-item:.fromiter': 1})
+                         {'partially-consumed:.subs': 1, 'unrecordable-item:.fromiter': 1})
 
     def test_generator_exception_during_projection(self):
         corpus = self.extract('''
@@ -1772,6 +1776,83 @@ class PublicCounterpartTests(unittest.TestCase):
         case, = events
         self.assertEqual(case["fn"], "unrad")
         self.assertEqual([a["t"] for a in case["unradAnswer"]["items"]], ["Tuple", "Dummy"])
+
+
+
+class ReplayStateTests(unittest.TestCase):
+    """In-place calls, mutation histories, iterator positions and alternative values."""
+    extract = UnitTestExtractorTests.extract
+
+    def test_in_place_dense_functions_read_back_their_arguments(self):
+        corpus = self.extract("""
+            from sympy.polys.matrices.dense import ddm_iadd, ddm_ilu
+            def test_dense():
+                a = [[1, 2], [3, 4]]
+                ddm_iadd(a, [[5, 6], [7, 8]])
+                assert a == [[6, 8], [10, 12]]
+                A = [[QQ(0), QQ(2)], [QQ(3), QQ(4)]]
+                swaps = ddm_ilu(A)
+                assert A == [[QQ(3), QQ(4)], [QQ(0), QQ(2)]]
+                assert swaps == [(0, 1)]
+        """)
+        rows = [(c["line"], c["fn"], c.get("mutatedArgument"), c["args"][0]["items"][0]["items"][0]["p"]) for c in corpus["cases"]]
+        self.assertEqual(rows, [(8, "ddm_iadd", 0, "1"), (11, "ddm_ilu", 0, "0"), (12, "ddm_ilu", None, "0")])
+
+    def test_mutations_of_a_bound_value_are_replayed_in_order(self):
+        corpus = self.extract("""
+            def test_mutation():
+                x = Symbol('x')
+                M = Matrix([[x, 0], [0, 1]])
+                M[0, 1] = 5
+                M.row_op(1, lambda r, j: r + j)
+                assert M == Matrix([[x, 5], [0, 2]])
+                M.row_swap(0, 0)
+                L = [1, 2]
+                L.append(3)
+                assert len(L) == 3
+        """)
+        case = next(c for c in corpus["cases"] if c["line"] == 9)
+        self.assertEqual(case["fn"], "MutableDenseMatrix")
+        self.assertEqual([(s["fn"], s["inPlace"]) for s in case["resultOperations"]], [(".__setitem__", True), (".row_op", True)])
+        self.assertEqual(corpus["extraction"]["details"]["non-call-expression"], {"unbound-name": 1})
+
+    def test_next_items_record_their_iterator_position(self):
+        corpus = self.extract("""
+            def test_next():
+                x = Symbol('x')
+                e = sin(x).lseries(x)
+                assert next(e) == x
+                next(e)
+                assert next(e) == x**5/120
+                assert next(exp(x).lseries(x)) == 1
+                raises(StopIteration, lambda: next(iter([])))
+        """)
+        rows = [(c["line"], c["fn"], c["iteratorItem"], c["expected"]) for c in corpus["cases"]]
+        self.assertEqual(rows, [(7, ".lseries", 0, "x"), (9, ".lseries", 2, "x**5/120"), (10, ".lseries", 0, "1")])
+
+    def test_alternatives_and_python_sums_are_compared_with_the_measured_call(self):
+        corpus = self.extract("""
+            def test_alternatives():
+                x, n = symbols('x n')
+                J = Matrix([[1, 0], [0, 2]]).jordan_form()[1]
+                assert J == Matrix([[1, 0], [0, 2]]) or J == Matrix([[2, 0], [0, 1]])
+                assert sum(x**n for n in range(1, 4)) == summation(x**n, (n, 1, 3))
+        """)
+        cases = {c["line"]: c for c in corpus["cases"]}
+        self.assertEqual(len(cases[7]["memberChoices"]), 2)
+        self.assertEqual((cases[8]["fn"], cases[8]["expected"]), ("summation", "x**3 + x**2 + x"))
+
+    def test_test_defined_object_addresses_are_not_expected_values(self):
+        corpus = self.extract("""
+            def test_foreign():
+                class Foo:
+                    def __eq__(self, other):
+                        return True
+                assert Integer(2) == Foo()
+        """)
+        self.assertEqual(corpus["cases"], [])
+        self.assertEqual(corpus["extraction"]["details"]["unstable-result-representation"],
+                         {"default repr of the test-defined object test_foreign.<locals>.Foo": 1})
 
 
 if __name__ == '__main__':
