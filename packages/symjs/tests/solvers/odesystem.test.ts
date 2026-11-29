@@ -148,7 +148,8 @@ describe('checkodesol', () => {
   const Y = Fn('y');
   const L = { f, g } as never;
   const P = (s: string): Expr => parse(s, { locals: L });
-  const show = ([ok, r]: [boolean, Expr | Expr[]]) => `(${ok ? 'True' : 'False'}, ${Array.isArray(r) ? `[${r.map((e) => sstr(e)).join(', ')}]` : sstr(r)})`;
+  const pair = ([ok, r]: [boolean, Expr | Expr[]]) => `(${ok ? 'True' : 'False'}, ${Array.isArray(r) ? `[${r.map((e) => sstr(e)).join(', ')}]` : sstr(r)})`;
+  const show = (r: [boolean, Expr | Expr[]] | [boolean, Expr][]): string => (typeof r[0] === 'boolean' ? pair(r as [boolean, Expr | Expr[]]) : `[${(r as [boolean, Expr][]).map(pair).join(', ')}]`);
 
   it('checks one equation', () => {
     const fx = f(x!);

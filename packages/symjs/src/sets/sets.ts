@@ -3582,7 +3582,7 @@ export function isSubset(a: SetExpr, b: SetExpr): boolean | undefined {
       if (parts.every((c) => c === true)) return true;
     }
     // an integer polynomial maps integers to integers
-    if ([Integers, Rationals, Reals, Complexes].includes(b) && isSubset(a.base, Integers) === true) {
+    if ((b === Integers || b === Rationals || b === Reals || b === Complexes) && isSubset(a.base, Integers) === true) {
       const p = polyCoefficients(a.expr, a.variable);
       if (p && [...p.values()].every((c) => c instanceof Rational && c.isInteger)) return true;
     }
