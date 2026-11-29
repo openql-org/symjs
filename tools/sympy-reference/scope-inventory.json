@@ -82041,7 +82041,6 @@
       "QuotientRing.pow",
       "QuotientRing.real",
       "QuotientRing.rep",
-      "QuotientRing.revert",
       "QuotientRing.sqrt",
       "QuotientRing.sum",
       "QuotientRing.tp",
@@ -85823,7 +85822,6 @@
       "ANP.convert",
       "ANP.exquo",
       "ANP.from_list",
-      "ANP.is_ground",
       "ANP.mod",
       "ANP.mod_to_DMP",
       "ANP.mul_ground",
@@ -96389,7 +96387,6 @@
       "Set.issuperset",
       "Set.powerset",
       "Set.sup",
-      "SetKind",
       "SymmetricDifference.contains",
       "SymmetricDifference.inf",
       "SymmetricDifference.intersect",
@@ -98588,8 +98585,7 @@
       "divisible",
       "is_solution_quad",
       "merge_solution",
-      "pow_rep_recursive",
-      "transformation_to_normal"
+      "pow_rep_recursive"
      ],
      "pythonSpecificNames": [],
      "internalNames": [],
