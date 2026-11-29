@@ -197,6 +197,9 @@ areas, including their nested test directories. `tools/sympy-reference/extract_u
 contains file-level scope rules for printing, parsing, categories and utilities;
 `tools/sympy-corpus/unittest/index.json` lists excluded files and technical reasons. Optional
 dependencies and unsupported test constructs appear in the extraction audit.
+The corpus is extracted with Python 3, SymPy 1.14.0, numpy, scipy and matplotlib installed, and
+SymPy's python ground types (`SYMPY_GROUND_TYPES=python`, set by the scripts): with python-flint
+or gmpy2 as ground types, the polynomial cases are recorded differently.
 
 ```sh
 bun run corpus:extract:unittest                       # SymPy 1.14.0, four isolated processes
