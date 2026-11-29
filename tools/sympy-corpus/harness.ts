@@ -1136,6 +1136,155 @@ function numericallyEqual(f: Expr, g: Expr, z: unknown, values: unknown, point: 
   return sj.comp(at(f), at(g), tol instanceof JsFloat ? tol.v : asExpr(tol).toNumber());
 }
 
+/** A Python number of a recorded operand (an int, a float or a SymPy number). */
+function pythonNumber(v: unknown): number {
+  if (typeof v === 'number') return v;
+  if (typeof v === 'bigint') return Number(v);
+  if (v instanceof JsFloat) return v.v;
+  return asExpr(v).toNumber();
+}
+
+/**
+ * The random values a test helper drew, recorded by the extractor's observed_randomness: events
+ * ("verify", reps, tol), ("derivative", z0, tol), ("complex", value), ("uniform", value), ("randint", value)
+ * and ("subs", pairs), read by kind in the order the helper drew them.
+ */
+class RecordedDraws {
+  private readonly events: { kind: string; values: readonly unknown[] }[];
+  private readonly taken = new Map<string, number>();
+  constructor(tree: unknown) {
+    if (!(tree instanceof JsTuple)) throw new Unsupported('recorded random values');
+    this.events = tree.items.map((event) => {
+      if (!(event instanceof JsTuple) || typeof event.items[0] !== 'string') throw new Unsupported('recorded random event');
+      return { kind: event.items[0], values: event.items.slice(1) };
+    });
+  }
+  /** The values of the next event of a kind. */
+  take(kind: string): readonly unknown[] {
+    const index = this.taken.get(kind) ?? 0;
+    const event = this.events.filter((e) => e.kind === kind)[index];
+    if (!event) throw new Unsupported(`no recorded ${kind} value`);
+    this.taken.set(kind, index + 1);
+    return event.values;
+  }
+  /** The helper's own substitution dictionary, as substitution pairs. */
+  substitutions(): [Expr, Expr][] {
+    return this.events.some((e) => e.kind === 'subs') ? substitutionPairs(at(this.take('subs'), 0)) : [];
+  }
+}
+
+function substitutionPairs(v: unknown): [Expr, Expr][] {
+  if (!(v instanceof JsTuple)) throw new Unsupported('substitution pairs');
+  return v.items.map((pair) => {
+    if (!(pair instanceof JsTuple) || pair.items.length !== 2) throw new Unsupported('substitution pair');
+    return [asExpr(pair.items[0]), asExpr(pair.items[1])];
+  });
+}
+
+/** sympy.core.random.verify_numerically(f, g, ...) at its recorded points: comp(f.subs(reps).n(), g.subs(reps).n(), tol). */
+function verifiedAtDraw(f: Expr, g: Expr, draws: RecordedDraws): boolean {
+  const [reps, tol] = draws.take('verify');
+  const pairs = substitutionPairs(reps);
+  return sj.comp(sj.evalf(sj.subs(f, pairs)), sj.evalf(sj.subs(g, pairs)), pythonNumber(tol));
+}
+
+/** The exact value of an expression whose Floats are replaced by the rationals they store. */
+function exactFloats(e: Expr): Expr {
+  const exact = (f: sj.Float) => {
+    const { man, exp } = f.mpf;
+    return exp >= 0n ? sj.Rational.of(man << exp) : sj.Rational.of(man, 1n << -exp);
+  };
+  const floats = sj.atoms(e, sj.Float).filter((f): f is sj.Float => f instanceof sj.Float);
+  return sj.xreplace(e, floats.map((f): [Expr, Expr] => [f, exact(f)]));
+}
+
+/**
+ * sympy.core.random.test_derivative_numerically(f, z) at its recorded point z0: comp(f.diff(z).subs(z, z0).n(),
+ * the numerical derivative of f at z0, tol). The numerical derivative is a central difference at 40 digits.
+ */
+function derivativeVerifiedAtDraw(f: Expr, z: Expr, draws: RecordedDraws): boolean {
+  const [point, tol] = draws.take('derivative');
+  const z0 = asExpr(point);
+  const symbolic = sj.evalf(sj.subs(sj.diff(f, z), [[z, z0]]));
+  const h = sj.Rational.of(1n, 10n ** 12n), exact = exactFloats(z0);
+  const value = (t: Expr) => sj.evalf(sj.subs(f, [[z, t]]), 40);
+  const numeric = sj.evalf(value(sj.add(exact, h)).sub(value(exact.sub(h))).div(sj.mul(2, h)), 30);
+  return sj.comp(symbolic, sj.evalf(numeric), pythonNumber(tol));
+}
+
+/**
+ * The jump of a function across its branch cut at the recorded -c: fn(c*exp_polar(I*pi)) - fn(c*exp_polar(-I*pi))
+ * against side(-c + 1e-15*I) - side(-c - 1e-15*I), within 1e-10 (the tn_branch helpers of SymPy's tests).
+ */
+function branchJumpAgrees(fn: (x: Expr) => Expr, side: (x: Expr) => Expr, draws: RecordedDraws): boolean {
+  const c = new sj.Float(pythonNumber(at(draws.take('uniform'), 0)));
+  const polar = sj.sub(fn(sj.mul(c, sj.expPolar(sj.mul(S.I, S.Pi)))), fn(sj.mul(c, sj.expPolar(sj.mul(-1, S.I, S.Pi)))));
+  const eps = sj.mul(new sj.Float(1e-15), S.I);
+  const sides = sj.sub(side(sj.add(sj.neg(c), eps)), side(sj.sub(sj.neg(c), eps)));
+  return sj.Lt(sj.evalf(sj.Abs(sj.sub(sj.evalf(polar), sj.evalf(sides)))), new sj.Float(1e-10)) === S.true;
+}
+
+/** The items of a recorded Python list or tuple. */
+function pythonItems(v: unknown): readonly unknown[] {
+  if (v instanceof JsTuple || v instanceof JsList) return v.items;
+  if (Array.isArray(v)) return v;
+  throw new Unsupported('expected a list or tuple');
+}
+
+/** func(arg) for a recorded function class. */
+function functionOf(func: unknown, arg: unknown): Expr {
+  if (!(func instanceof FnClass)) throw new Unsupported('function class');
+  return applyFn(func.name, [asExpr(arg)]);
+}
+
+/** Python's sorted() applied recursively: a nested collection becomes a list of sorted lists; other values stay. */
+function sortedRecursive(v: unknown): unknown {
+  if (!(v instanceof JsTuple || v instanceof JsList || v instanceof JsSet || v instanceof JsFrozenSet || Array.isArray(v))) return v;
+  const items = (Array.isArray(v) ? v : v.items).map(sortedRecursive);
+  const order = (x: unknown, y: unknown): number => {
+    if (x instanceof JsList && y instanceof JsList) {
+      for (let i = 0; i < Math.min(x.items.length, y.items.length); i++) {
+        const first = order(x.items[i], y.items[i]);
+        if (first) return first;
+      }
+      return x.items.length - y.items.length;
+    }
+    const number = (n: unknown) => typeof n === 'number' ? n : typeof n === 'bigint' ? Number(n) : n instanceof sj.Rational ? n.toNumber() : undefined;
+    const p = number(x), q = number(y);
+    if (p === undefined || q === undefined) throw new TypeError("'<' not supported between these instances");
+    return Math.sign(p - q);
+  };
+  return new JsList([...items].sort(order));
+}
+
+/** test_polytools' _strict_eq: the same type, the same length for containers, and Poly.eq(strict=True) otherwise. */
+function strictPolyEqual(a: unknown, b: unknown): boolean {
+  const container = (v: unknown) => v instanceof JsTuple ? (v.isList ? 'list' : 'tuple') : v instanceof JsList ? 'list' : Array.isArray(v) ? 'tuple' : undefined;
+  if (container(a) !== container(b)) return false;
+  if (container(a) !== undefined) {
+    const xs = pythonItems(a), ys = pythonItems(b);
+    return xs.length === ys.length && xs.every((x, i) => strictPolyEqual(x, ys[i]));
+  }
+  return a instanceof sj.Poly && b instanceof sj.Poly && a.eq(b, { strict: true });
+}
+
+/**
+ * Python's structural == of a computed expression and a recorded one: a recorded operand keeps the unevaluated tree
+ * of SymPy's result, so equal trees are compared through srepr.
+ */
+const sameTree = (a: unknown, b: unknown): boolean => pyEquals(a, b) || (a instanceof Expr && b instanceof Expr && sj.srepr(a) === sj.srepr(b));
+
+/** Python's abs(x) < tol for a SymPy difference and a Python tolerance. */
+const absBelow = (x: Expr, tol: unknown): boolean => sj.Lt(sj.Abs(x), pythonOperand(tol)) === S.true;
+
+/** A Python int or float operand as SymPy sympifies it. */
+function pythonOperand(v: unknown): Expr {
+  if (typeof v === 'number') return Number.isInteger(v) ? sj.Rational.of(BigInt(v)) : new sj.Float(v);
+  if (typeof v === 'bigint') return sj.Rational.of(v);
+  if (v instanceof JsFloat) return new sj.Float(v.v);
+  return asExpr(v);
+}
+
 function structurallyClose(a: Expr, b: Expr, rtol: number, atol: number): boolean {
   const numeric = (v: Expr): v is sj.Rational | sj.Float => v instanceof sj.Rational || v instanceof sj.Float;
   const close = (x: Expr, y: Expr) => numeric(x) && numeric(y) && Math.abs(x.toNumber() - y.toNumber()) <= atol + rtol * Math.abs(y.toNumber());
@@ -1970,6 +2119,7 @@ export function deserialize(tree: Tree): unknown {
         (tree['gens'] as Tree[]).map((g) => deserialize(g) as Sym),
         'ZZ',
         tree['order'] as sj.MonomialOrder,
+        tree['polys'] === true,
       );
     case 'JsSet':
       return new JsSet((tree['items'] as Tree[]).map(deserialize));
@@ -2385,7 +2535,7 @@ function matrixEntry(v: unknown): Expr {
   return v instanceof Matrix ? sj.sympifyMatrix(v) : asExpr(v);
 }
 /** Tuples and dictionaries embedded in expressions need symbolic containers. */
-function expressionContainer(v: unknown): Expr {
+export function expressionContainer(v: unknown): Expr {
   if (v instanceof Matrix) return sj.ImmutableMatrix(v);
   if (Array.isArray(v)) return sj.Tuple(...v.map(expressionContainer));
   if (v instanceof Set) return sj.FiniteSet.of(...[...v].map(expressionContainer));
@@ -3372,6 +3522,223 @@ export const ADAPTERS: Record<string, Adapter> = {
     const unbranched = sj.replace(expanded, { fn: 'exp_polar' }, { fn: 'exp' }, { apply: (_name, [x]) => sj.exp(definedOr(x, 'exp_polar argument')) }) as Expr;
     return numericallyEqual(h, unbranched, z, values, point, tol);
   },
+  // test__imag_count's imag_count(p): the factors f**m of p count m times the real roots of f(I*x) when f has only
+  // even powers (SymPy _imag_count_of_factor), and none otherwise
+  imaginary_root_count: ([p], kw) => {
+    noKw(kw);
+    if (!(p instanceof sj.Poly)) throw new Unsupported('expected a Poly');
+    let count = 0;
+    for (const [factor, multiplicity] of p.factorList()[1]) {
+      const terms = factor.terms().map(([[i], c]) => [definedOr(i, 'univariate monomial'), c] as const);
+      if (terms.some(([i]) => i % 2)) continue;
+      const even = sj.Poly.fromDict(new Map(terms.map(([i, c]) => [[i], sj.mul(sj.pow(S.I, i), c)] as const)), [new sj.Dummy('x')]);
+      count += even.countRoots(S.NegativeInfinity, S.Infinity) * multiplicity;
+    }
+    return count;
+  },
+  // test_error_functions' mytn(expr1, expr2, expr3, x): expr2 == expr3, and expr1 and expr2 agree at the recorded
+  // point after the other free symbols take their recorded values
+  rewrite_agrees_numerically: ([expr1, expr3, _x, _d, recorded], kw, expr2) => {
+    noKw(kw);
+    if (!sameTree(expr2, expr3)) return false;
+    const draws = new RecordedDraws(recorded);
+    const values = draws.substitutions();
+    return verifiedAtDraw(sj.subs(asExpr(expr1), values), sj.subs(asExpr(expr2), values), draws);
+  },
+  // test_error_functions' mytd(expr1, expr2, x): expr1.diff(x) == expr2, and the derivative agrees with the numerical
+  // derivative at the recorded point after the other free symbols take their recorded values
+  derivative_agrees_numerically: ([expr1, expr2, x, recorded], kw) => {
+    noKw(kw);
+    if (!sameTree(sj.diff(asExpr(expr1), asExpr(x)), expr2)) return false;
+    const draws = new RecordedDraws(recorded);
+    return derivativeVerifiedAtDraw(sj.subs(asExpr(expr1), draws.substitutions()), asExpr(x), draws);
+  },
+  // test_error_functions' tn_branch(func, s=None): the jump of func across the cut at the recorded -c, from exp_polar
+  // arguments, agrees with the jump between -c + 1e-15*I and -c - 1e-15*I
+  branch_jump: (args, kw) => {
+    noKw(kw);
+    const [func, ...rest] = args;
+    const draws = new RecordedDraws(at(rest, -1));
+    const s = rest.length > 1 ? asExpr(rest[0]) : undefined;
+    if (!(func instanceof FnClass)) throw new Unsupported('function class');
+    const fn = (x: Expr) => applyFn(func.name, s === undefined ? [x] : [s, x]);
+    return branchJumpAgrees(fn, fn, draws);
+  },
+  // test_gamma_functions' tn_branch(s, func) and test_bessel's test_branching tn(func, s): the same jump, with the
+  // parameter s + 1e-15 on the side of the cut
+  parameter_branch_jump: ([first, second, recorded], kw) => {
+    noKw(kw);
+    const [func, s] = first instanceof FnClass ? [first, asExpr(second)] : [second, asExpr(first)];
+    if (!(func instanceof FnClass)) throw new Unsupported('function class');
+    const shifted = sj.add(s, new sj.Float(1e-15));
+    return branchJumpAgrees((x) => applyFn(func.name, [s, x]), (x) => applyFn(func.name, [shifted, x]), new RecordedDraws(recorded));
+  },
+  // test_error_functions' tn_arg(func): func(arg*x) at the recorded x = v agrees with func(e1*v + e2*1e-15) for the
+  // four polar arguments of the helper
+  polar_argument_agrees: ([func, recorded], kw) => {
+    noKw(kw);
+    if (!(func instanceof FnClass)) throw new Unsupported('function class');
+    const draws = new RecordedDraws(recorded);
+    const x = sj.symbol('x');
+    const quarter = sj.mul(S.I, S.Pi, sj.Rational.of(1n, 2n));
+    const cases: [Expr, Expr, Expr][] = [
+      [sj.expPolar(quarter), S.I, S.One], [sj.expPolar(sj.neg(quarter)), sj.neg(S.I), S.One],
+      [sj.expPolar(sj.mul(S.I, S.Pi)), S.NegOne, S.I], [sj.expPolar(sj.mul(-1, S.I, S.Pi)), S.NegOne, sj.neg(S.I)],
+    ];
+    return cases.every(([arg, e1, e2]) => {
+      const v = new sj.Float(pythonNumber(at(draws.take('uniform'), 0)));
+      const v1 = sj.evalf(sj.subs(applyFn(func.name, [sj.mul(arg, x)]), [[x, v]]));
+      const v2 = sj.evalf(applyFn(func.name, [sj.add(sj.mul(e1, v), sj.mul(e2, new sj.Float(1e-15)))]));
+      return sj.Lt(sj.evalf(sj.Abs(sj.sub(v1, v2))), new sj.Float(1e-10)) === S.true;
+    });
+  },
+  // test_zeta_functions' myexpand(func, None): expand_func changes func, and both agree within 1e-10 at the recorded
+  // values of the free symbols (exp_polar read as exp in the expansion)
+  expansion_agrees_numerically: ([func, _target, recorded], kw) => {
+    noKw(kw);
+    const f = asExpr(func);
+    const expanded = sj.expandFunc(f);
+    if (sameTree(expanded, f)) return false;
+    const values = new RecordedDraws(recorded).substitutions();
+    const unbranched = sj.replace(expanded, { fn: 'exp_polar' }, { fn: 'exp' }, { apply: (_name, [x]) => sj.exp(definedOr(x, 'exp_polar argument')) }) as Expr;
+    return absBelow(sj.sub(sj.evalf(sj.subs(f, values)), sj.evalf(sj.subs(unbranched, values))), 1e-10);
+  },
+  // test_trigsimp's valid(a, b) and test_bessel's test_slow_expand check(eq, ans): verify_numerically(a, b) at the
+  // recorded values and a == b
+  equal_and_agrees_numerically: ([b, recorded], kw, a) => {
+    noKw(kw);
+    return verifiedAtDraw(asExpr(a), asExpr(b), new RecordedDraws(recorded)) && sameTree(a, b);
+  },
+  // test_expand's ok(a, b, n): (a + I*b)**n and its expand_multinomial agree at the recorded values
+  multinomial_expansion_agrees: ([a, b, n, recorded], kw) => {
+    noKw(kw);
+    const e = sj.pow(sj.add(asExpr(a), sj.mul(S.I, asExpr(b))), asExpr(n));
+    return verifiedAtDraw(e, sj.expandMultinomial(e), new RecordedDraws(recorded));
+  },
+  // test_complexes' N_equals(a, b): comp(a.n(), b.n(), 1e-6)
+  numerically_close: ([b], kw, a) => (noKw(kw), sj.comp(sj.evalf(asExpr(a)), sj.evalf(asExpr(b)), 1e-6)),
+  // abs(a - b) < eps (test_function's eq(a, b, eps) and test_power's feq(a, b) with eps 1e-10)
+  abs_difference_below: ([b, eps], kw, a) => (noKw(kw), absBelow(sj.sub(asExpr(a), pythonOperand(b)), eps)),
+  // -t < a - b < t (the feq helpers of test_polygon and test_line with t = Float("1.0E-10"), test_Float's eq with 1.0E-15)
+  strictly_within: ([b, t], kw, a) => {
+    noKw(kw);
+    const d = sj.sub(asExpr(a), pythonOperand(b)), bound = pythonOperand(t);
+    return sj.Lt(sj.neg(bound), d) === S.true && sj.Lt(d, bound) === S.true;
+  },
+  // test_bessel's eq(a, b, tol): abs(u - v) < tol for the pairs of zip(a, b)
+  all_within_tolerance: ([b, tol], kw, a) => {
+    // listed: the helper's operand was a list of the one measured result
+    const { listed, ...rest } = kw;
+    noKw(rest);
+    const xs = listed === true ? [a] : pythonItems(a), ys = pythonItems(b);
+    return xs.slice(0, ys.length).every((u, i) => absBelow(sj.sub(asExpr(u), pythonOperand(ys[i])), tol));
+  },
+  // test_polytools' _epsilon_eq(a, b): no pair of zip(a, b) has abs(u - v) > 1e-10
+  none_beyond_tolerance: ([b], kw, a) => {
+    noKw(kw);
+    const xs = pythonItems(a), ys = pythonItems(b);
+    return xs.slice(0, ys.length).every((u, i) => {
+      const beyond = sj.Gt(sj.Abs(sj.sub(pythonOperand(u), pythonOperand(ys[i]))), new sj.Float(1e-10));
+      if (beyond !== S.true && beyond !== S.false) throw new TypeError('cannot determine truth value of Relational');
+      return beyond === S.false;
+    });
+  },
+  // test_numbers' _strictly_equal(a, b): the same numerator and denominator, both integers
+  strictly_equal_rationals: ([b], kw, a) => {
+    noKw(kw);
+    if (!(a instanceof sj.Rational && b instanceof sj.Rational)) throw new Unsupported('expected rationals');
+    return typeof a.p === 'bigint' && typeof b.p === 'bigint' && a.p === b.p && a.q === b.q;
+  },
+  // test_polyroots' _check(roots): the real roots come first in sorted order and the others in conjugate pairs
+  all_roots_invariant: (_args, kw, roots) => {
+    noKw(kw);
+    const xs = pythonItems(roots).map(asExpr);
+    const nreal = xs.filter((r) => sj.isReal(r) === true).length;
+    for (let i = 1; i < nreal; i++) {
+      const out = sj.Lt(at(xs, i), at(xs, i - 1));
+      if (out !== S.false && out !== S.true) throw new TypeError('cannot determine truth value of Relational');
+      if (out === S.true) throw new RangeError('the real roots are not sorted');
+    }
+    for (let i = nreal; i < xs.length; i += 2) {
+      const r = at(xs, i), next = xs[i + 1];
+      if (next === undefined) throw new RangeError('list index out of range');
+      if (!(sameTree(next, r) || sameTree(next, sj.conjugate(r)))) return false;
+    }
+    return true;
+  },
+  // test_relational's rel_check(a, b): both are numbers, and in both orders == and != disagree, and the four order
+  // relations are one of the three consistent patterns (with == required for a <= b and b <= a unless exactly one is a Float)
+  relational_consistency: ([a0, b0], kw) => {
+    noKw(kw);
+    let a = asExpr(a0), b = asExpr(b0);
+    if (!(a.isNumber && b.isNumber)) return false;
+    const rounds = a.constructor === b.constructor ? 1 : 2;
+    const truth = (r: unknown): boolean => {
+      if (r !== S.true && r !== S.false) throw new TypeError('cannot determine truth value of Relational');
+      return r === S.true;
+    };
+    for (let round = 0; round < rounds; round++) {
+      const equal = sameTree(a, b);
+      // with a NaN operand, a == b and a != b differ, which fails the helper's first assertion
+      if (a === S.NaN || b === S.NaN) return false;
+      {
+        const v = [sj.Lt(a, b), sj.Le(a, b), sj.Gt(a, b), sj.Ge(a, b)].map(truth).join();
+        const i = ['true,true,false,false', 'false,true,false,true', 'false,false,true,true'].indexOf(v);
+        if (i < 0) throw new RangeError('is not in list');
+        if (i === 1 ? !(equal || (a instanceof sj.Float) !== (b instanceof sj.Float)) : equal) return false;
+      }
+      [a, b] = [b, a];
+    }
+    return true;
+  },
+  // test_perm_groups' _test(P): the order of P's presentation is P's order
+  presentation_order: ([group], kw) => {
+    noKw(kw);
+    if (!(group instanceof sj.PermutationGroup)) throw new Unsupported('permutation group');
+    return sameTree(group.presentation().order(), sj.Rational.of(group.order()));
+  },
+  // test_perm_groups' _strong_test(P): the strong presentation has one generator per strong generator and P's order
+  strong_presentation_order: ([group], kw) => {
+    noKw(kw);
+    if (!(group instanceof sj.PermutationGroup)) throw new Unsupported('permutation group');
+    const G = group.strongPresentation();
+    return G.generators.length === group.strongGens.length && sameTree(G.order(), sj.Rational.of(group.order()));
+  },
+  // test_egyptian_fraction's test_equality(r, alg): r is the sum of the unit fractions of egyptian_fraction(r, alg)
+  egyptian_fraction_sum: ([r, alg], kw) => {
+    noKw(kw);
+    const algorithm = (alg ?? 'Greedy') as Parameters<typeof sj.egyptianFraction>[1];
+    return sameTree(asExpr(r), sj.add(...sj.egyptianFraction(asExpr(r), algorithm).map((d) => sj.Rational.of(1n, d))));
+  },
+  // test_trigonometric's _check_no_rewrite(func, arg), _check_even_rewrite and _check_odd_rewrite
+  argument_unchanged: ([func, arg], kw) => (noKw(kw), sameTree(functionOf(func, arg).args[0], arg)),
+  argument_negated: ([func, arg], kw) => (noKw(kw), sameTree(functionOf(func, arg).args[0], sj.neg(asExpr(arg)))),
+  odd_rewrite_is_mul: ([func, arg], kw) => (noKw(kw), functionOf(func, arg) instanceof sj.Mul),
+  // test_transforms' simp_pows(expr): simplify(powsimp(expand_mul(expr, deep=False), force=True)) with exp_polar read as exp
+  simp_pows: (_args, kw, expr) => {
+    noKw(kw);
+    const mulOnly = { deep: false, mul: true, power_exp: false, power_base: false, basic: false, multinomial: false, log: false };
+    const simplified = sj.simplify(sj.powsimp(sj.expand(asExpr(expr), mulOnly), { force: true }));
+    return sj.replace(simplified, { fn: 'exp_polar' }, { fn: 'exp' }, { apply: (_name, [x]) => sj.exp(definedOr(x, 'exp_polar argument')) });
+  },
+  // test_meijerint's mysimp(expr): simplify(expr.rewrite(exp))
+  simplify_rewritten_exp: (_args, kw, expr) => (noKw(kw), sj.simplify(sj.rewrite(asExpr(expr), 'exp'))),
+  // test_factor_'s multiproduct(factors): the product of base**exponent over a factorization
+  factor_product: ([start], kw, factors) => {
+    noKw(kw);
+    if (!(factors instanceof JsDict)) throw new Unsupported('expected a factorization');
+    return sj.mul(pythonOperand(start ?? 1), ...factors.entries.map(([base, e]) => sj.pow(pythonOperand(base), pythonOperand(e))));
+  },
+  // test_boolalg's sorted_recursive(arg): Python's sorted of the recursively sorted items of a nested collection
+  sorted_recursive: (_args, kw, value) => (noKw(kw), sortedRecursive(value)),
+  // test_polytools' _strict_eq(a, b): the same container types and lengths, and polynomials equal with strict=True
+  strict_poly_equal: ([b], kw, a) => (noKw(kw), strictPolyEqual(a, b)),
+  // test_compound_rv's streq(*a): the printed forms agree once whitespace is removed
+  same_text_without_spaces: (others, kw, value) => {
+    noKw(kw);
+    const flat = (v: unknown) => (typeof v === 'string' ? v : fmt(v)).split(/\s+/).join('');
+    return new Set([value, ...others].map(flat)).size === 1;
+  },
   meijerg_expanded_without_meijerg: ([a1, a2, b1, b2, z], kw) => {
     noKw(kw);
     const g = sj.meijerg(asExprList(a1), asExprList(a2), asExprList(b1), asExprList(b2), asExpr(z));
@@ -3532,6 +3899,103 @@ export const ADAPTERS: Record<string, Adapter> = {
   sdm_contains_lex: (args, kw) => sparseModuleContains(args, kw, sj.lex),
   sdm_contains_igrlex: (args, kw) => sparseModuleContains(args, kw, sj.igrlex),
   diop_simplify: ([eq], kw) => (noKw(kw), diopSimplify(asExpr(eq))),
+  // test_diophantine's is_pell_transformation_ok(eq): after the substitution of transformation_to_DN, the simplified
+  // equation has no X*Y, X or Y term, and the X**2 coefficient divides those of Y**2 and 1 when it is not zero
+  pell_transformation_ok: ([eq, x, y, X, Y], kw) => {
+    noKw(kw);
+    const transformation = sj.transformationToDN(asExpr(eq));
+    if (sj.isNoMatch(transformation)) throw new TypeError('cannot unpack non-iterable NoneType object');
+    const [A, B] = transformation;
+    const entry = (m: Matrix, i: number, j = 0) => definedOr(m.data[i * m.cols + j], 'matrix entry');
+    const [u, v] = [0, 1].map((i) => sj.add(sj.mul(entry(A, i, 0), asExpr(X)), sj.mul(entry(A, i, 1), asExpr(Y)), entry(B, i)));
+    const simplified = diopSimplify(sj.subs(asExpr(eq), [[asExpr(x), definedOr(u, 'u')], [asExpr(y), definedOr(v, 'v')]]));
+    const coeff: [Expr, Expr][] = [];
+    for (const t of simplified.args) {
+      const [independent, dependent] = sj.asIndependent(t, asExpr(X), asExpr(Y));
+      const existing = coeff.findIndex(([k]) => pyEquals(k, dependent));
+      if (existing >= 0) coeff.splice(existing, 1);
+      coeff.push([dependent, independent]);
+    }
+    const lookup = (term: Expr) => coeff.find(([k]) => pyEquals(k, term))?.[1];
+    if ([sj.mul(asExpr(X), asExpr(Y)), asExpr(X), asExpr(Y)].some((term) => lookup(term) !== undefined)) return false;
+    const [x2, y2, one] = [sj.pow(asExpr(X), 2), sj.pow(asExpr(Y), 2), S.One].map((term) => lookup(term) ?? S.Zero);
+    const divisible = (a: Expr | undefined, b: Expr | undefined) => pyEquals(sj.Mod(definedOr(a, 'coefficient'), definedOr(b, 'coefficient')), S.Zero);
+    return pyEquals(x2, S.Zero) || (divisible(y2, x2) && divisible(one, x2));
+  },
+  // test_hyper's test_hyperrep t(func, hyp, z): the small representation of func agrees with hyp, the two small
+  // representations across exp_polar(I*pi) agree, the representation across the cut is continuous at 1, and the big
+  // representations of neighbouring sheets agree, each numerical check at its recorded point
+  hyperrep_valid: ([func, hyp, variable, recorded], kw) => {
+    noKw(kw);
+    const f = asExpr(func), z = asExpr(variable), draws = new RecordedDraws(recorded);
+    const rewritten = (e: Expr, target: 'nonrep' | 'nonrepsmall') =>
+      sj.xreplace(e, sj.atoms(e, sj.HyperRep).filter((h): h is sj.HyperRep => h instanceof sj.HyperRep).map((h): [Expr, Expr] => [h, h.closedForm(target)]));
+    const unpolar = (e: Expr) => sj.replace(e, { fn: 'exp_polar' }, { fn: 'exp' }, { apply: (_name, [x]) => sj.exp(definedOr(x, 'exp_polar argument')) }) as Expr;
+    const turned = (e: Expr, angle: Expr) => sj.subs(e, [[z, sj.mul(sj.expPolar(angle), z)]]);
+    const ipi = sj.mul(S.I, S.Pi);
+    if (!verifiedAtDraw(rewritten(f, 'nonrepsmall'), asExpr(hyp), draws)) return false;
+    if (!verifiedAtDraw(unpolar(turned(rewritten(f, 'nonrepsmall'), ipi)), rewritten(turned(f, ipi), 'nonrepsmall'), draws)) return false;
+    const across = rewritten(turned(f, ipi), 'nonrep');
+    const jump = sj.Abs(sj.sub(sj.evalf(sj.subs(across, [[z, new sj.Float(1 + 1e-15)]])), sj.evalf(sj.subs(across, [[z, new sj.Float(1 - 1e-15)]]))));
+    if (sj.Gt(jump, new sj.Float(1e-10)) === S.true) return false;
+    const dosubs = (a: Expr, b: Expr) => unpolar(turned(rewritten(turned(f, a), 'nonrep'), b));
+    const half = sj.mul(ipi, sj.Rational.of(1n, 2n));
+    for (const n of [0, 1, 2, 3, 4, -1, -2, -3, -4]) {
+      const sheet = sj.mul(2, ipi, n);
+      if (!verifiedAtDraw(dosubs(sheet, half), dosubs(sj.add(sheet, ipi), sj.neg(half)), draws)) return false;
+      if (!verifiedAtDraw(dosubs(sj.mul(2, ipi, n + 1), sj.neg(half)), dosubs(sj.add(sheet, ipi), half), draws)) return false;
+    }
+    return true;
+  },
+  // test_sparse's sparse_zeros(n) and sparse_eye(n): SparseMatrix.zeros(n) and SparseMatrix.eye(n)
+  sparse_zeros: ([n], kw) => (noKw(kw), sj.SparseMatrix.zeros(intArg(n))),
+  sparse_eye: ([n], kw) => (noKw(kw), sj.SparseMatrix.eye(intArg(n))),
+  // test_meijerint's test_probability E(expr): the integral of expr*exponential(x, rate)*normal(y, mu1, sigma1) over
+  // x in (0, oo) and y in (-oo, oo) with meijerg=True, in both orders, whose expand_mul agree (the helper asserts it)
+  probability_expectation: ([expr, x, y, rate, mu1, sigma1], kw) => {
+    noKw(kw);
+    const [X, Y, lambda, mu, sigma] = [x, y, rate, mu1, sigma1].map(asExpr) as [Expr, Expr, Expr, Expr, Expr];
+    const normal = sj.mul(sj.pow(sj.sqrt(sj.mul(2, S.Pi, sj.pow(sigma, 2))), -1), sj.exp(sj.neg(sj.mul(sj.pow(sj.sub(Y, mu), 2), sj.pow(sj.mul(2, sj.pow(sigma, 2)), -1)))));
+    const exponential = sj.mul(lambda, sj.exp(sj.neg(sj.mul(lambda, X))));
+    const integrand = sj.mul(asExpr(expr), exponential, normal);
+    const integrate = definedOr(ADAPTERS['integrate'], 'integrate adapter');
+    const xs = new JsTuple([X, S.Zero, S.Infinity]), ys = new JsTuple([Y, S.NegativeInfinity, S.Infinity]);
+    const first = asExpr(integrate([integrand, xs, ys], { meijerg: true }));
+    const second = asExpr(integrate([integrand, ys, xs], { meijerg: true }));
+    if (!sameTree(sj.expandMul(first), sj.expandMul(second))) throw new RangeError('the two orders of integration disagree');
+    return first;
+  },
+  // an open end of the strip is None in SymPy and undefined in symjs
+  inverse_mellin_transform: ([F, s, x, strip], kw) => {
+    const ends = pythonItems(strip);
+    if (!ends.includes(null) || Object.keys(kw).some((k) => k !== 'noconds')) throw new Unsupported('inverse Mellin transform with a closed strip');
+    const end = (v: unknown) => v === null ? undefined : asExpr(v);
+    const hints = kw['noconds'] === undefined ? {} : { noconds: kw['noconds'] === true };
+    return sj.inverseMellinTransform(asExpr(F), asSym(s), asExpr(x), [end(ends[0]), end(ends[1])], hints);
+  },
+  // test_laplace's ILTF(g): laplace_correspondence(inverse_laplace_transform(g, s, t), {f: F})
+  inverse_laplace_correspondence: ([g, s, t, f, F], kw) => {
+    noKw(kw);
+    const undefined_ = (v: unknown) => {
+      if (!(v instanceof UFnClass)) throw new Unsupported('undefined function class');
+      return sj.SymFunction(v.name, { ...(v.nargs ? { nargs: v.nargs } : {}), ...(v.assumptions ? { assumptions: v.assumptions } : {}) });
+    };
+    const inverse = sj.inverseLaplaceTransform(asExpr(g), asSym(s), asExpr(t));
+    return sj.laplaceCorrespondence(inverse, new Map([[undefined_(f), undefined_(F)]]));
+  },
+  // test_ellipse's line_list_close(ll1, ll2, prec): abs(l1.p1 - l2.p1) and abs(l1.p2 - l2.p2) are below 10**-prec
+  // for the pairs of zip(ll1, ll2)
+  lines_close_all: ([others, prec], kw, lines) => {
+    noKw(kw);
+    const bound = new sj.Float(10 ** -pythonNumber(prec));
+    const ys = pythonItems(others);
+    return pythonItems(lines).slice(0, ys.length).every((l1, i) => {
+      const l2 = ys[i];
+      if (!(l1 instanceof sj.LinearEntity && l2 instanceof sj.LinearEntity)) throw new Unsupported('expected lines');
+      const close = (p: sj.Point, q: sj.Point) => sj.Lt(p.distance(q), bound) === S.true;
+      return close(l1.p1, l2.p1) && close(l1.p2, l2.p2);
+    });
+  },
   check_solutions: ([eq], kw) => {
     noKw(kw);
     const equation = asExpr(eq);
@@ -4401,8 +4865,9 @@ export const ADAPTERS: Record<string, Adapter> = {
   '.reduce': (args, kw, self) => {
     noKw(kw);
     if (!(self instanceof sj.GroebnerBasis)) throw new Unsupported('reduce');
-    const isPoly = args[0] instanceof sj.Poly;
-    if (isPoly && ((args[0] as sj.Poly).gens.length !== self.gens.length || (args[0] as sj.Poly).gens.some((g, i) => g.key !== self.gens[i]?.key))) throw new RangeError('incompatible generators');
+    // a basis computed with polys=True reduces to polynomials, as a Poly argument does
+    const isPoly = args[0] instanceof sj.Poly || self.returnPolys;
+    if (args[0] instanceof sj.Poly && ((args[0] as sj.Poly).gens.length !== self.gens.length || (args[0] as sj.Poly).gens.some((g, i) => g.key !== self.gens[i]?.key))) throw new RangeError('incompatible generators');
     const [qs, r] = self.reduce(asExprOrPoly(args[0]));
     const [polys, options] = isPoly ? sj.parallelPolyFromExpr([...qs, r], self.gens) : [[], { domain: self.domain }];
     const wrap = (e: Expr, index: number) => isPoly ? polys[index] ?? sj.Poly.from(e, self.gens, { domain: options.domain }) : e;
@@ -4526,12 +4991,14 @@ export const ADAPTERS: Record<string, Adapter> = {
   sqf_part: polyFn(1, ([f]) => f!.sqfPart()),
   subresultants: polyFn(2, ([f, g]) => f!.subresultants(g!)),
   reduced: (args, kw) => {
-    noKw(kw);
+    // polys=True asks for Poly results, as Poly inputs do
+    const { polys, ...rest } = kw;
+    noKw(rest);
     const G = args[1] instanceof sj.GroebnerBasis ? args[1].exprs : (args[1] as JsTuple | JsList).items;
     const { ps, asPolys } = parallelPolys([args[0], ...G, ...args.slice(2)], G.length + 1);
     const gens = requiredPolynomial(ps[0]!, 'reduced').gens.map(asSym);
     const [qs, r] = sj.reduced(ps[0]!.asExpr(), ps.slice(1).map((p) => p.asExpr()), gens);
-    const out = (e: Expr) => (asPolys ? sj.Poly.from(e, gens) : e);
+    const out = (e: Expr) => (asPolys || polys === true ? sj.Poly.from(e, gens) : e);
     return new JsTuple([new JsList(qs.map(out)), out(r)]);
   },
   monic: polyFn(1, ([f], _extra, kw) => requiredPolynomial(f!, 'monic').monic(kw['auto'] !== false), 0, ['auto']),
