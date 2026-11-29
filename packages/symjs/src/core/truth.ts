@@ -425,7 +425,7 @@ export class LogicAnd extends Logic {
    * import { LogicAnd } from '@symjs/symjs';
    *
    * String(LogicAnd.of('b', 'a', true)); // => And(a, b)
-   * LogicAnd.of('a', false); // => false
+   * LogicAnd.of('a', false); // => False
    * ```
    */
   static of(...args: LogicTerm[]): LogicTerm {
@@ -491,7 +491,7 @@ export class LogicOr extends Logic {
    * import { LogicOr } from '@symjs/symjs';
    *
    * String(LogicOr.of('b', 'a', false)); // => Or(a, b)
-   * LogicOr.of('a', true); // => true
+   * LogicOr.of('a', true); // => True
    * ```
    */
   static of(...args: LogicTerm[]): LogicTerm {

@@ -383,7 +383,7 @@ export {
   toComplex,
   lambdify,
 } from './numeric/evalf';
-export type { RawEvalfResult, ScaledZero, RawMpfTuple } from './numeric/evalf';
+export type { RawEvalfResult, ScaledZero, RawMpfTuple, NumericFunction, LambdifyArgs, LambdifyBody, LambdifyImplementation, LambdifyMatrix, LambdifyModule, LambdifyOptions, LambdifyValue, LambdifiedFunction } from './numeric/evalf';
 export {
   float,
 } from './numeric/floatctor';

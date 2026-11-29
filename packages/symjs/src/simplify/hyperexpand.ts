@@ -1244,14 +1244,14 @@ function tryLerchphi(func: HyperFunc): FormulaData | undefined {
     const [nu, de] = asNumerDenom(arg);
     if (!de.has(t)) {
       const [c, n] = asCoeffExponent(nu, t);
-      monomials.push([div(c, de), Number(cast(n, Rational).p)]);
+      monomials.push([div(c, de), Number(expectType(n, isRat).p)]);
       continue;
     }
     // c/(b*t + a)**n with the pole -a/b
     let [indep, dep] = asIndependent(de, t, { asAdd: false });
     let n = 1;
     if (dep instanceof Pow) {
-      n = Number(cast(dep.exp, Rational).p);
+      n = Number(expectType(dep.exp, isRat).p);
       dep = dep.base;
     }
     const [a0, tmp] = asIndependent(cast(dep, Add), t, { asAdd: true });
