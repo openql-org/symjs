@@ -22,8 +22,11 @@ export type Node =
 /** A function that the replay passed into the library (a callback). */
 export interface CallbackInfo {
   params: number;
-  /** The nodes created while the library ran the callback, by invocation. */
-  bodies: { created: Node[]; result: unknown }[];
+  /**
+   * The nodes created while the library ran the callback, by invocation, and its result; `from` is the
+   * last library call or property read inside the callback, when it returned the callback's primitive result.
+   */
+  bodies: { created: Node[]; result: unknown; from?: Node; exported?: Map<Node, number> }[];
 }
 
 /** An argument as it was when the call was made: the node that last produced the object. */
@@ -59,6 +62,13 @@ export function unwrap<T>(v: T): T {
   return v;
 }
 
+const madeInCallback = new WeakSet<Node>();
+
+/** The library call was made by a callback the replay passed in (the printed callback makes it again). */
+export function inCallback(n: Node): boolean {
+  return madeInCallback.has(n);
+}
+
 export function callbackInfo(f: Function): CallbackInfo | undefined {
   return callbackOf.get(f);
 }
@@ -90,6 +100,8 @@ function note(n: Node): Node {
 }
 
 const isObjectLike = (v: unknown): v is object => (typeof v === 'object' && v !== null) || typeof v === 'function';
+const isFunctionValue = (v: unknown): boolean => typeof v === 'function' && Object.getOwnPropertyNames(v).some((k) => k !== 'length' && k !== 'name' && k !== 'prototype');
+const isClass = (v: unknown): boolean => typeof v === 'function' && /^class[\s{]/.test(toSource.call(v));
 
 /** The object that each node produced (its runtime class narrows the printed program's types). */
 export const valueAt = new WeakMap<Node, object>();
@@ -207,9 +219,17 @@ function traceCallback(f: (...a: unknown[]) => unknown): (...a: unknown[]) => un
     } finally {
       journal = savedJournal;
     }
+    const start = results.length;
     try {
       const result = f.apply(this, wrapped);
-      info.bodies.push({ created, result: snap(result) });
+      for (let i = start; i < results.length; i++) madeInCallback.add((results[i] as { node: Node }).node);
+      // the last library result inside the callback, when the callback returned it
+      const last = results.length > start ? results[results.length - 1] : undefined;
+      const from = !isObjectLike(result) && last !== undefined && last.value === result ? last.node : undefined;
+      // the arguments that are exports keep their names: they are parameters of this invocation all the same
+      const exported = new Map<Node, number>();
+      args.forEach((a, i) => { const n = isObjectLike(a) ? nodeOf.get(a) : undefined; if (n?.k === 'ref') exported.set(n, i); });
+      info.bodies.push({ created, result: snap(result), ...(from === undefined ? {} : { from }), ...(exported.size ? { exported } : {}) });
       return unwrapIn(result);
     } finally {
       depth = savedDepth;
@@ -304,15 +324,70 @@ function invoke<T>(n: Node, run: () => T): unknown {
   return wrapOut(out, n);
 }
 
+const onTargetOf = new WeakMap<object, Map<PropertyKey, Function>>();
+
+/** A method of a traced object that runs with the object itself as `this` when it is called on the proxy. */
+function onTarget(target: object, prop: PropertyKey, method: (...a: unknown[]) => unknown): Function {
+  let methods = onTargetOf.get(target);
+  if (methods === undefined) onTargetOf.set(target, (methods = new Map()));
+  const known = methods.get(prop);
+  if (known !== undefined && sourceOf.get(known) === method) return known;
+  const f = function (this: unknown, ...args: unknown[]): unknown {
+    return Reflect.apply(method, this === proxyOf.get(target) ? target : this, args);
+  };
+  Object.defineProperty(f, 'name', { value: method.name });
+  Object.defineProperty(f, 'length', { value: method.length });
+  sourceOf.set(f, method);
+  methods.set(prop, f);
+  return f;
+}
+
+const privateRead = (e: unknown): boolean => e instanceof TypeError && e.message.includes('private member');
+
+/** The iteration of a traced object: through the proxy, or again on the object itself when its first step reads a private field. */
+function iterateOn(target: object, method: () => Iterator<unknown>): () => Iterator<unknown> {
+  return function (this: unknown): Iterator<unknown> {
+    let it = Reflect.apply(method, this, []) as Iterator<unknown>;
+    let started = this !== proxyOf.get(target);
+    const step: Iterator<unknown> = {
+      next: (...a: [] | [unknown]) => {
+        try {
+          const r = it.next(...a);
+          started = true;
+          return r;
+        } catch (e) {
+          if (started || !privateRead(e)) throw e;
+          started = true;
+          it = Reflect.apply(method, target, []) as Iterator<unknown>;
+          return it.next(...a);
+        }
+      },
+      return: (value?: unknown) => it.return?.(value) ?? { done: true, value },
+    };
+    return Object.assign(step, { [Symbol.iterator]: () => step });
+  };
+}
+
 const handler: ProxyHandler<object> = {
   get(target, prop) {
     const v: unknown = Reflect.get(target, prop, target);
+    // a read-only property that cannot be reconfigured is the value itself (a proxy may not return another)
+    const own = Reflect.getOwnPropertyDescriptor(target, prop);
+    if (own !== undefined && !own.configurable && own.writable === false && typeof v === 'function') return v;
     const self = nodeOf.get(target);
+    // a method that library code reads from a traced object runs on the object itself (its private fields)
+    if (depth > 0 && typeof v === 'function' && typeof target !== 'function' && !isClass(v)) return onTarget(target, prop, v as (...a: unknown[]) => unknown);
+    // the iteration of a library object that is not itself an iterator reads it through the proxy (its items are
+    // recorded), or the object itself when it reads its private fields (a solution set's items)
+    if (prop === Symbol.iterator && typeof v === 'function' && typeof Reflect.get(target, 'next') !== 'function') return iterateOn(target, v as () => Iterator<unknown>);
     if (self === undefined || depth > 0 || !Reflect.has(target, prop) || prop === 'then' || typeof prop === 'symbol' || prop === 'prototype' || prop === 'constructor') return v;
     if (typeof v === 'function') {
       // an export reached as a member of a namespace (intpoly.polytopeIntegrate) is the traced export
       const exported = proxyOf.get(v as object);
       if (exported !== undefined && nodeOf.get(exported)?.k === 'ref') return exported;
+      // a class reached as a member of a namespace (intervalmath.interval) is constructed, not called as a method
+      // so is a function value with properties of its own (the predicate Q.even, a function class): it is passed on as a value
+      if ((isClass(v) || isFunctionValue(v)) && !targetOf.has(v as object)) return exported ?? wrapOut(v, { k: 'get', obj: self, name: prop });
       if (exported !== undefined || targetOf.has(v as object)) return v;
       const method = v as (...a: unknown[]) => unknown;
       // classes stored as properties (S.Integers is an object, Q.even a function) keep their identity
@@ -339,7 +414,7 @@ const handler: ProxyHandler<object> = {
   },
   apply(target, thisArg, args) {
     const self = nodeOf.get(target);
-    if (/^class[\s{]/.test(Function.prototype.toString.call(target))) return handler.construct!(target, args, target as Function);
+    if (isClass(target)) return handler.construct!(target, args, target as Function);
     if (self === undefined || depth > 0) return Reflect.apply(target as (...a: unknown[]) => unknown, unwrap(thisArg), argsIn(args));
     const real = argsIn(args);
     return invoke({ k: 'call', fn: self, args: recorded(withCallbacks(args, real)) }, () => withWriteBack(args, real, () => Reflect.apply(target as (...a: unknown[]) => unknown, unwrap(thisArg), real)));
@@ -348,7 +423,8 @@ const handler: ProxyHandler<object> = {
     const self = nodeOf.get(target);
     const real = argsIn(args);
     const nt = newTarget === proxyOf.get(target) ? target : newTarget;
-    if (self === undefined || depth > 0) return Reflect.construct(target as new (...a: unknown[]) => object, real, nt as new (...a: unknown[]) => object);
+    // the construction of a subclass that the replay defined (a test's own class) is not a library call
+    if (self === undefined || depth > 0 || nt !== target) return Reflect.construct(target as new (...a: unknown[]) => object, real, nt as new (...a: unknown[]) => object);
     return invoke({ k: 'new', cls: self, args: recorded(withCallbacks(args, real)) }, () => Reflect.construct(target as new (...a: unknown[]) => object, real, nt as new (...a: unknown[]) => object)) as object;
   },
 };

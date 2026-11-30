@@ -43,7 +43,7 @@ function generatedFiles(dir: string): string[] {
 }
 
 /** Run one shard to completion; a stuck case is listed in hangs.json and the shard runs again. */
-async function runShard(index: number): Promise<{ ranges: [string, [number, number, string][]][]; typeErrorCases: string[] }> {
+async function runShard(index: number): Promise<{ ranges: [string, [number, number, string][]][]; raisingCases: string[] }> {
   const part = `${root}node_modules/.corpus-part-${index}.json`;
   const progress = `${root}node_modules/.corpus-progress-${index}`;
   let attempts = 0;
@@ -85,7 +85,7 @@ async function runShard(index: number): Promise<{ ranges: [string, [number, numb
       console.log(`shard ${index} failed (exit ${code})`);
       process.exit(1);
     }
-    return JSON.parse(readFileSync(part, 'utf8')) as { ranges: [string, [number, number, string][]][]; typeErrorCases: string[] };
+    return JSON.parse(readFileSync(part, 'utf8')) as { ranges: [string, [number, number, string][]][]; raisingCases: string[] };
   }
 }
 
@@ -101,7 +101,7 @@ async function round(recheck: boolean): Promise<number> {
   const runHeap = `${process.env['NODE_OPTIONS'] ?? ''} --max-old-space-size=${process.env['CORPUS_RUN_HEAP_MB'] ?? 8192}`.trim();
   const parts = await Promise.all(Array.from({ length: SHARDS }, (_, i) => runShard(i)));
   const ranges = new Map(parts.flatMap((p) => p.ranges));
-  const typeErrorCases = new Set(parts.flatMap((p) => p.typeErrorCases));
+  const raisingCases = new Set(parts.flatMap((p) => p.raisingCases));
 
   // type-check every emitted file once; a case with a type error moves one step
   const tsc = spawnSync(`${root}node_modules/.bin/tsc`, ['--noEmit', '-p', root], { encoding: 'utf8', maxBuffer: 1 << 28, cwd: root, env: { ...process.env, NODE_OPTIONS: runHeap } });
@@ -135,7 +135,7 @@ async function round(recheck: boolean): Promise<number> {
       toNumbers++;
     } else {
       narrowed.add(id);
-      if (typeErrorCases.has(id)) rejected.add(id);
+      if (raisingCases.has(id)) rejected.add(id);
       toNarrow++;
     }
   }
