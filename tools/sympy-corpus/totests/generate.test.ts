@@ -794,7 +794,8 @@ it('converts the corpora', async () => {
         } else if (byValue) {
           check = { call: (e) => `pyEquals(${e}, ${c.expected})`, actual: () => helpers.pyEquals(value, Number(c.expected)), expected: true };
           p.helpers.add('pyEquals');
-        } else if (c.text) {
+        } else if (c.text && !(equivalentForm && typeof value !== 'string')) {
+          // (print() of a result in an equivalent form is compared as the same statement without print is)
           const ws = Boolean(c.ws);
           if (value === 'unknown' && c.expected === 'None' && pv instanceof P.ResultOf) {
             // print() of a three-valued result that SymPy gives as None: the library's 'unknown'
