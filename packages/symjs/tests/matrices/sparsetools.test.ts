@@ -4,13 +4,18 @@
 // Tests of src/matrices/sparsetools.ts (SymPy sympy.matrices.sparsetools.banded); expected values printed by SymPy 1.14.
 
 import { describe, expect, it } from 'vitest';
-import { Matrix, Rational, banded, pow, add, symbols } from '../../src';
+import { Lambda, Matrix, Rational, banded, pow, add, symbols } from '../../src';
 import type { BandedValue } from '../../src';
 
 const [x] = symbols('x');
 const sq = (d: number) => pow(add(1, d), 2);
 
 describe('banded', () => {
+  it('fills a diagonal with a Lambda of the position', () => {
+    const [d] = symbols('d');
+    const f = Lambda(d, pow(add(1, d), 2));
+    expect(String(banded(5, new Map<number, BandedValue>([[0, f], [2, f], [-2, 2]])))).toBe('Matrix([[1, 0, 1, 0, 0], [0, 4, 0, 4, 0], [2, 0, 9, 0, 9], [0, 2, 0, 16, 0], [0, 0, 2, 0, 25]])');
+  });
   it('builds matrices from diagonals like SymPy', () => {
     const cases: [ReturnType<typeof banded>, string][] = [
       [banded(new Map<number, BandedValue>([[1, [1, 2, 3]], [-1, [4, 5, 6]], [0, x]])), 'Matrix([[x, 1, 0, 0], [4, x, 2, 0], [0, 5, x, 3], [0, 0, 6, x]])'],

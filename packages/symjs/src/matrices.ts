@@ -23,7 +23,7 @@ registerTableFormMatrix((rows) => MatrixClass.of(rows));
 export {
   Matrix, classof,
 } from './matrices/matrix';
-export type { EigenvalsOptions } from './matrices/matrix';
+export type { EigenvalsOptions, MatrixEntryFunction } from './matrices/matrix';
 export { MutableDenseMatrix, MutableMatrix } from './matrices/mutable';
 export { ImmutableSparseMatrix, MutableSparseMatrix, SparseMatrix } from './matrices/sparse';
 export { banded } from './matrices/sparsetools';

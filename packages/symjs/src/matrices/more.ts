@@ -932,7 +932,7 @@ export interface TableOptions {
 export function table(M: Matrix, opts: TableOptions = {}): string {
   if (M.rows === 0 || M.cols === 0) return '[]';
   const p = opts.printer ?? str;
-  const cells = rows(M).map((r) => r.map(p));
+  const cells = rows(M).map((r) => r.map((e) => p(e)));
   const widths = range(0, M.cols).map((j) => Math.max(...cells.map((r) => at(r, j).length)));
   const align = { left: 'l', '<': 'l', right: 'r', '>': 'r', center: 'c', '^': 'c' }[opts.align ?? 'right'];
   const pad = (s: string, w: number): string => {

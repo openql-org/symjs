@@ -20,7 +20,7 @@ import { polyConstructionHooks } from './sympoly';
 import { PythonMPQ } from './domains/pythonrational';
 import { Expr } from '../core/nodes';
 
-import { dupFromRawDict, dmpFromDict, dmpValidate, dmpNormal, dmpConvert, dmpGround, dmpCopy, dmpToDict, dmpZeroP, dmpOneP, dmpDegreeIn, dmpDegreeList, dmpGroundLC, dmpGroundTC, dmpGroundNth, dmpZero, dmpExclude, groundEquals } from './densebasic';
+import { dupFromRawDict, dmpFromDict, dmpValidate, dmpNormal, dmpConvert, dmpGround, dmpCopy, dmpToDict, dmpZeroP, dmpOneP, dmpDegreeIn, dmpDegreeList, dmpGroundLC, dmpGroundTC, dmpGroundNth, dmpZero, dmpExclude, dmpPermute, groundEquals } from './densebasic';
 import type { DensePoly } from './densebasic';
 import { dmpAbs, dmpNeg, dmpAdd, dmpSub, dmpMul, dmpSqr, dmpPow, dmpMulGround, dmpQuoGround, dmpExquoGround, dmpDiv, dmpExquo, dmpPdiv, dmpPexquo, dmpMaxNorm, dmpL1Norm } from './densearith';
 import type * as DenseTools from './densetools';
@@ -967,6 +967,20 @@ export class DMPJs {
    * @see SymPy `sympy.polys.polyclasses.DMP_Python.exclude`
    */
   exclude(): [number[], DMPJs] { const [J, f, u] = dmpExclude(this.rep, this.lev, this.dom); return [J, new DMPJs(f, this.dom, u)]; }
+  /**
+   * Returns the polynomial in `K[x_{P(1)}, ..., x_{P(n)}]`.
+   *
+   * @param P - The permutation of the generators: generator `k` moves to position `P[k]`.
+   * @returns The polynomial with its generators permuted.
+   * @see SymPy `sympy.polys.polyclasses.DMP.permute`
+   * @example
+   * ```ts
+   * import { DMPJs, ZZ } from '@symjs/symjs';
+   *
+   * new DMPJs([[[2n], [1n, 0n]], [[]]], ZZ).permute([1, 0, 2]); // => DMP_Python([[[2], []], [[1, 0], []]], ZZ)
+   * ```
+   */
+  permute(P: readonly number[]): DMPJs { return new DMPJs(dmpPermute(this.rep, P, this.lev, this.dom), this.dom, this.lev); }
   /**
    * Checks whether both operands represent the same value.
    *

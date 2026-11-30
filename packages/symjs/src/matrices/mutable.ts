@@ -11,7 +11,7 @@ import { ShapeError } from '../core/errors';
 import type { Expr, ExprLike } from '../core/nodes';
 import { add, mul, sympify } from '../core/ops';
 import { sympifyMethod } from '../core/sympify';
-import { Matrix } from './matrix';
+import { Matrix, type MatrixEntryFunction } from './matrix';
 
 /**
  * A matrix whose entries can be changed in place.
@@ -51,10 +51,10 @@ export class MutableDenseMatrix extends Matrix {
    * Builds a mutable matrix by evaluating a function at each row and column index.
    * @param rows - The number of rows.
    * @param cols - The number of columns.
-   * @param f - Computes the entry at the given row and column indices.
+   * @param f - Computes the entry at the given row and column indices: a JavaScript function or a `Lambda` of two variables.
    * @returns A mutable matrix with entry `f(i, j)` at each position.
    */
-  static override fromFunction(rows: number, cols: number, f: (i: number, j: number) => ExprLike): MutableDenseMatrix {
+  static override fromFunction(rows: number, cols: number, f: MatrixEntryFunction): MutableDenseMatrix {
     return MutableDenseMatrix.from(Matrix.fromFunction(rows, cols, f));
   }
   /**

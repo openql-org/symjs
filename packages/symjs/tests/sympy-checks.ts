@@ -888,6 +888,7 @@ export function sampleChecks(series: plotting.BaseSeries, checks: readonly Sampl
   });
 }
 
+
 /** The Expr.diff doctest's `class MyScalar(Expr): _diff_wrt = True`. */
 export class MyScalar extends sj.ExtensionExpr {
   constructor() {
@@ -1047,3 +1048,56 @@ export function myMeasure(expr: sj.Expr): sj.Expr {
 export function isPowOfHalf(e: sj.Expr): boolean {
   return sj.isInstance(e, 'Pow') && e instanceof sj.Pow && sj.abs(e.exp).equals(sj.S.Half);
 }
+
+
+/**
+ * The function of the doctest of `Poly.termwise`: `def func(k, coeff): k = k[0]; return coeff//10**(2-k)`.
+ *
+ * @param monom - The exponents of the term.
+ * @param coeff - The coefficient of the term.
+ * @returns The floor of the coefficient divided by ten to the power two minus the exponent.
+ */
+export function termwiseQuotient(monom: readonly number[], coeff: sj.Expr): sj.Expr {
+  return sj.floor(sj.mul(coeff, sj.pow(10, (monom[0] ?? 0) - 2)));
+}
+
+/**
+ * The generator of the doctest of `pollard_rho`: `F = lambda x: (2048*pow(x, 2, n) + 32767) % n` with n = 16843009.
+ *
+ * @param v - The current value of the sequence.
+ * @returns The next value of the sequence.
+ */
+export function pollardRhoDoctestF(v: bigint): bigint {
+  const n = 16843009n;
+  return (2048n * ((v * v) % n) + 32767n) % n;
+}
+
+/**
+ * The function of the doctests of `dup_apply_pairs` and `dmp_apply_pairs`: `h = lambda x, y, z: 2*x + y - z` on integers.
+ *
+ * @param x - A coefficient of the first polynomial.
+ * @param y - The coefficient of the second polynomial at the same position.
+ * @param z - The additional argument.
+ * @returns `2*x + y - z`.
+ * @throws TypeError when an argument is not an integer.
+ */
+export function applyPairsDoctestH(x: unknown, y: unknown, z: unknown): bigint {
+  if (typeof x !== 'bigint' || typeof y !== 'bigint' || typeof z !== 'bigint') throw new TypeError('expected integers');
+  return 2n * x + y - z;
+}
+
+/**
+ * The relations of `SubModule.intersect` and `SubModule.module_quotient` as SymPy holds them: elements of the
+ * polynomial ring in their dense representation (symjs gives the coefficients as expressions).
+ *
+ * @param rows - The relations, one row of coefficients per generator.
+ * @param symbols - The generators of the polynomial ring.
+ * @param K - The ground domain of the ring.
+ * @returns The rows with every coefficient as a dense polynomial over the domain.
+ */
+export function denseRelations(rows: readonly (readonly sj.Expr[])[], symbols: readonly sj.Expr[], K: sj.Domain): sj.DMPJs[][] {
+  const R = new sj.PolyRing(symbols, K);
+  const dense = (v: readonly unknown[]): unknown[] => v.map((x: unknown) => (Array.isArray(x) ? dense(x) : K.convert(x)));
+  return rows.map((row) => row.map((e) => new sj.DMPJs(dense(R.fromExpr(e).toDense()), K)));
+}
+

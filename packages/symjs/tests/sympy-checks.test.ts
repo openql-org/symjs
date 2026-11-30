@@ -7,8 +7,8 @@ import { describe, expect, it } from 'vitest';
 import { Add, Compound, DM, Dummy, Float, I, ImageSet, Integers, MathMLContentPrinter, Mul, Poly, QQ, TensorIndexType, TensorManager, TensorSymmetry, Variable, ZZ, add, cos, exp, fn, lambdify, log, mul, pi, pow, rational, sin, sqrt, symbols } from '../src';
 import { LineOver1DRangeSeries } from '../src/plotting';
 import {
-  agreeAt, allClose, allRootsInvariant, commutingTensorHead, complexClose, diopSimplify, dumeq, iterdicteq, normalTransformationOk, pellTransformationOk, testUnify, unradCheck, hyperexpandNumerically, hyperexpandsWithoutHyper, isInstanceOf, mathmlDom, mathmlSameXml,
-  meijergExpandNumerically, meijergExpandsWithoutMeijerg, numpySample, pyHas, rrefPivots, sameTree, sampleChecks,
+  agreeAt, allClose, applyPairsDoctestH, denseRelations, allRootsInvariant, commutingTensorHead, complexClose, diopSimplify, dumeq, iterdicteq, normalTransformationOk, pellTransformationOk, testUnify, unradCheck, hyperexpandNumerically, hyperexpandsWithoutHyper, isInstanceOf, mathmlDom, mathmlSameXml,
+  meijergExpandNumerically, meijergExpandsWithoutMeijerg, numpySample, pollardRhoDoctestF, pyHas, rrefPivots, sameTree, sampleChecks, termwiseQuotient,
 } from './sympy-checks';
 
 const [x, y, z] = symbols('x y z');
@@ -139,5 +139,14 @@ describe('sympy-checks', () => {
     expect(numpySample({ op: 'allclose', args: [{ data: 0, path: [1] }, { data: 0, path: [1] }], rtol: 1e-5, atol: 1e-8, equal_nan: false }, [series])).toBe(true);
     expect(sampleChecks(series, [['Eq', { path: [0], view: 'shape' }, { path: [1], view: 'shape' }], ['Lt', { path: [0], view: 'min' }, { literal: 0 }]])).toBe(true);
     expect(sampleChecks(series, [['Gt', { path: [0], view: 'max' }, { literal: 4 }]])).toBe(false);
+  });
+
+  it('provides the functions that doctests define', () => {
+    expect(String(termwiseQuotient([1], rational(20)))).toBe('2');
+    expect(String(termwiseQuotient([], rational(400)))).toBe('4');
+    expect(pollardRhoDoctestF(2n)).toBe(40959n);
+    expect(applyPairsDoctestH(1n, 3n, 1n)).toBe(4n);
+    expect(String(denseRelations([[y, rational(1)]], [x, y], QQ))).toBe('DMP_Python([[MPQ(1,1), MPQ(0,1)]], QQ),DMP_Python([[MPQ(1,1)]], QQ)');
+    expect(() => applyPairsDoctestH(1, 3n, 1n)).toThrow(TypeError);
   });
 });

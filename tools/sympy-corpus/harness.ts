@@ -1652,8 +1652,9 @@ export function deserialize(tree: Tree): unknown {
     case 'TransitiveSubgroup': {
       const groups = [sj.S1TransitiveSubgroups, sj.S2TransitiveSubgroups, sj.S3TransitiveSubgroups, sj.S4TransitiveSubgroups, sj.S5TransitiveSubgroups, sj.S6TransitiveSubgroups];
       const group = groups[Number(tree['degree']) - 1];
-      const name = group && [...group].find((g) => g.name === String(tree['name']));
-      if (name === undefined) throw new Unsupported('transitive subgroup name');
+      // the member is read from the class by its name (S4TransitiveSubgroups.V)
+      const name = group === undefined ? undefined : (group as unknown as Record<string, unknown>)[String(tree['name'])];
+      if (!(name instanceof sj.TransitiveSubgroup)) throw new Unsupported('transitive subgroup name');
       return name;
     }
     case 'SATSolver': return sj.SATSolver.fromState({
@@ -2773,6 +2774,12 @@ const exprMethod =
     if (args.length !== 0) throw new Unsupported('arity');
     return f(asExpr(self));
   };
+/** An argument of a sparse matrix constructor: a Python lambda of the indices is a Lambda. */
+const sparseArgument = (a: unknown): unknown => (a instanceof JsLambda ? lambdaAsNode(a) : toJs(a, true));
+
+/** Two polynomials in the same generators. */
+const sameGens = (p: sj.Poly, q: sj.Poly): boolean => p.gens.length === q.gens.length && p.gens.every((g, i) => g.equals(q.gens[i]!));
+
 const matrixMethod =
   (f: (m: Matrix, args: unknown[]) => unknown): Adapter =>
   (args, kw, self) => {
@@ -2780,17 +2787,6 @@ const matrixMethod =
     if (!(self instanceof Matrix)) throw new Unsupported('expected a Matrix');
     return f(self, args);
   };
-
-/** Python str() of a list of roots with multiplicity -> SymPy dict {root: multiplicity}. */
-function rootsDict(rs: Expr[]): JsDict {
-  const m = new Map<string, [Expr, number]>();
-  for (const r of rs) {
-    const e = m.get(r.key);
-    if (e) e[1]++;
-    else m.set(r.key, [r, 1]);
-  }
-  return new JsDict([...m.values()].map(([r, k]) => [r, k] as const));
-}
 
 function diffArgs(e: Expr, rest: unknown[], evaluate = true): Expr {
   // a count that is not a number goes with its variable as a pair: diff(f, x, n) takes n as another variable
@@ -5930,12 +5926,8 @@ export const ADAPTERS: Record<string, Adapter> = {
     }
     const syms = allSymbols([e]).filter(available);
     if (args[1] instanceof sj.Rational) {
-      // solving for a number: its occurrences (and those of its negative) become the unknown
-      const n = args[1];
-      const t = new sj.Dummy('t');
-      const neg = sj.Rational.of(-n.p, n.q);
-      const g = sj.mapBottomUp(e, (u) => (u.key === n.key ? t : u.key === neg.key && !n.isZero ? sj.mul(-1, t) : u));
-      return new JsList(sj.solve(g, t, options));
+      // solving for a number: its occurrences (and those of its negative) are the unknown
+      return new JsList(sj.solve(e, args[1], options));
     }
     if (args.length === 1 && syms.length > 1) {
       const rows = sj.solveForSymbols(e, syms, options);
@@ -5998,9 +5990,9 @@ export const ADAPTERS: Record<string, Adapter> = {
         sol = sol.map((e) => sj.xreplace(e, replacements));
       } else sol = solveAug(first, syms.map(asSym));
     } else if (first instanceof JsTuple || first instanceof JsList) {
-      if (first.items.length === 0) return 'EmptySet';
       const r = sj.linsolve(first.items.map(asExpr), syms);
-      sol = Array.isArray(r) ? r : undefined;
+      if (!Array.isArray(r)) return r;
+      sol = r;
     } else throw new Unsupported('linsolve form');
     return sol ? new JsSet([new JsTuple(sol)]) : 'EmptySet';
   },
@@ -6144,7 +6136,7 @@ export const ADAPTERS: Record<string, Adapter> = {
     if (a === undefined) return Matrix.zeros(0, 0);
     if (a instanceof sj.Rational && args[1] instanceof sj.Rational && args[2] instanceof JsLambda) {
       const f = args[2];
-      return Matrix.fromFunction(Number(a.p), Number(args[1].p), (i, j) => f.call(sj.Rational.of(i), sj.Rational.of(j)));
+      return Matrix.fromFunction(Number(a.p), Number(args[1].p), lambdaAsNode(f) as sj.Lambda);
     }
     if (a instanceof sj.Rational && args[1] instanceof sj.Rational && args[2] instanceof JsTuple) {
       const r = Number(a.p);
@@ -6155,10 +6147,16 @@ export const ADAPTERS: Record<string, Adapter> = {
     throw new Unsupported('Matrix constructor');
   },
   // SymPy's sparse constructor forms: (rows, cols, dict | list | lambda), (None, data), a ragged list of rows
-  SparseMatrix: (args, kw) => (noKw(kw), new sj.SparseMatrix(...(args.map((a) => toJs(a, true)) as sj.SparseMatrixArgs))),
-  MutableSparseMatrix: (args, kw) => (noKw(kw), new sj.MutableSparseMatrix(...(args.map((a) => toJs(a, true)) as sj.SparseMatrixArgs))),
-  ImmutableSparseMatrix: (args, kw) => (noKw(kw), new sj.ImmutableSparseMatrix(...(args.map((a) => toJs(a, true)) as sj.SparseMatrixArgs))),
+  SparseMatrix: (args, kw) => (noKw(kw), new sj.SparseMatrix(...(args.map(sparseArgument) as sj.SparseMatrixArgs))),
+  MutableSparseMatrix: (args, kw) => (noKw(kw), new sj.MutableSparseMatrix(...(args.map(sparseArgument) as sj.SparseMatrixArgs))),
+  ImmutableSparseMatrix: (args, kw) => (noKw(kw), new sj.ImmutableSparseMatrix(...(args.map(sparseArgument) as sj.SparseMatrixArgs))),
   jordan_cell: (args, kw) => (noKw(kw), sj.jordanBlock(intArg(args[1]), asExpr(args[0]))),
+  // a diagonal given by a Python lambda of the position is a Lambda
+  banded: (args, kw) => {
+    const diagonals = (a: unknown): unknown => a instanceof JsDict ? new Map(a.entries.map(([k, v]) => [toJs(k, true), v instanceof JsLambda ? lambdaAsNode(v) : toJs(v, true)])) : toJs(a, true);
+    const options = Object.fromEntries(Object.entries(kw).map(([k, v]) => [k, toJs(v, true)]));
+    return sj.banded(...([...args.map(diagonals), ...(Object.keys(options).length ? [options] : [])] as sj.BandedArgs));
+  },
   matrix_multiply_elementwise: (args, kw) => (noKw(kw), sj.multiplyElementwise(args[0] as Matrix, args[1] as Matrix)),
   '.diag': (args, kw, self) => {
     if (!(self instanceof TypeRef)) throw new Unsupported('diag on instance');
@@ -6181,8 +6179,7 @@ export const ADAPTERS: Record<string, Adapter> = {
     const r = intArg(args[0]);
     const c = intArg(args[1]);
     const d = args[2] as JsDict;
-    const m = new Map(d.entries.map(([k, v]) => [(k as JsTuple).items.map(intArg).join(','), asExpr(v)] as const));
-    return Matrix.fromFunction(r, c, (i, j) => m.get(`${i},${j}`) ?? 0);
+    return Matrix.fromDok(r, c, new Map(d.entries.map(([k, v]) => [(k as JsTuple).items.map(intArg) as [number, number], asExpr(v)] as const)));
   }, kw),
   '.copy': matrixMethod((m) => m),
   '.row_list': (_args, kw, self) => {
@@ -6221,32 +6218,24 @@ export const ADAPTERS: Record<string, Adapter> = {
     const lam = new Sym(name);
     return sj.Poly.from(m.charpoly(lam), [lam], { pure: true });
   }),
-  '.todok': matrixMethod((m) => {
-    const out: (readonly [unknown, unknown])[] = [];
-    const [r, c] = m.shape;
-    for (let i = 0; i < r; i++) for (let j = 0; j < c; j++) {
-      const v = m.get(i, j);
-      if (!(v instanceof sj.Rational && v.isZero)) out.push([new JsTuple([i, j]), v]);
-    }
-    return new JsDict(out);
-  }),
-  '.todod': matrixMethod((m) => {
-    const out: (readonly [unknown, unknown])[] = [];
-    const [r, c] = m.shape;
-    for (let i = 0; i < r; i++) {
-      const row: (readonly [unknown, unknown])[] = [];
-      for (let j = 0; j < c; j++) {
-        const v = m.get(i, j);
-        if (!(v instanceof sj.Rational && v.isZero)) row.push([j, v]);
-      }
-      if (row.length) out.push([i, new JsDict(row)]);
-    }
-    return new JsDict(out);
-  }),
+  // the options are given as an object, as the polynomial functions take them
+  allowed_flags: (args, kw) => {
+    noKw(kw);
+    if (!(args[0] instanceof JsDict) || !(args[1] instanceof JsList || args[1] instanceof JsTuple)) throw new Unsupported('allowed_flags arguments');
+    sj.allowedFlags(Object.fromEntries(args[0].entries.map(([k, v]) => [String(k), toJs(v, false)])) as sj.OptionArgs, args[1].items.map(String));
+    return null;
+  },
+  '.refine_step': (args, kw, self) => {
+    noKw(kw);
+    if (!(self instanceof sj.RealInterval || self instanceof sj.ComplexInterval)) throw new Unsupported('refine_step receiver');
+    return args.length ? self.refineStep(intArg(args[0])) : self.refineStep();
+  },
+  '.todok': matrixMethod((m) => fromJs(m.todok())),
+  '.todod': matrixMethod((m) => fromJs(m.todod())),
   '.connected_components': matrixMethod((m) => new JsList(sj.connectedComponents(m).map((c) => new JsList(c)))),
   '.strongly_connected_components': matrixMethod((m) => new JsList(sj.stronglyConnectedComponents(m).map((c) => new JsList(c)))),
   '.condition_number': matrixMethod((m) => sj.conditionNumber(m)),
-  '.left_eigenvects': matrixMethod((m) => new JsList(sj.eigenvects(m.transpose()).map(([v, k, vs]) => new JsTuple([v, k, new JsList(vs.map((x) => x.transpose()))])))),
+  '.left_eigenvects': matrixMethod((m) => new JsList(sj.leftEigenvects(m).map(([v, k, vs]) => new JsTuple([v, k, new JsList(vs)])))),
   eye: (args, kw) => (noKw(kw), Matrix.eye(Number((args[0] as sj.Rational).p))),
   ones: (args, kw) => {
     noKw(kw);
@@ -7146,6 +7135,9 @@ export const ADAPTERS: Record<string, Adapter> = {
     for (const k of Object.keys(kw)) if (!['polys', 'includePRS'].includes(k)) throw new Unsupported(`kwargs ${k}`);
     // constants without generators: the public function raises ComputationFailed as SymPy's does
     if (args.length === 2 && !Object.keys(kw).length && args.every((a) => !(a instanceof sj.Poly) && asExpr(a).freeSymbols().size === 0)) return sj.resultant(asExpr(args[0]), asExpr(args[1]));
+    const univariatePolys = args.length === 2 && kw['polys'] === undefined && args.every((a) => a instanceof sj.Poly && a.gens.length === 1 && String(a.domain) === 'ZZ') && sameGens(args[0] as sj.Poly, args[1] as sj.Poly);
+    if (univariatePolys) return kw['includePRS'] ? new JsTuple((args[0] as sj.Poly).resultant(args[1] as sj.Poly, { includePRS: true }).map(fromJs)) : (args[0] as sj.Poly).resultant(args[1] as sj.Poly);
+    if (args.length === 2 && !Object.keys(kw).length && args.every((a) => !(a instanceof sj.Poly)) && new Set(args.flatMap((a) => [...asExpr(a).freeSymbols()].map((v) => v.key))).size === 1) return sj.resultant(asExpr(args[0]), asExpr(args[1]));
     const { ps, asPolys } = parallelPolys(args, 2);
     const [p, q] = ps[0]!.unify(ps[1]!);
     const K = new sj.PolyRing([], p.domain).domain;
@@ -7161,6 +7153,8 @@ export const ADAPTERS: Record<string, Adapter> = {
   discriminant: (args, kw) => {
     for (const k of Object.keys(kw)) if (k !== 'polys') throw new Unsupported(`kwargs ${k}`);
     if (args.length === 1 && !Object.keys(kw).length && !(args[0] instanceof sj.Poly) && asExpr(args[0]).freeSymbols().size === 0) return sj.discriminant(asExpr(args[0]));
+    if (args.length === 1 && !Object.keys(kw).length && args[0] instanceof sj.Poly && args[0].gens.length === 1 && String(args[0].domain) === 'ZZ') return args[0].discriminant();
+    if (args.length === 1 && !Object.keys(kw).length && !(args[0] instanceof sj.Poly) && asExpr(args[0]).freeSymbols().size === 1) return sj.discriminant(asExpr(args[0]));
     const p = polyOf(args), K = new sj.PolyRing([], p.domain).domain;
     const f = densePoly(p, K);
     const result = f.discriminant();
@@ -7596,8 +7590,9 @@ export const ADAPTERS: Record<string, Adapter> = {
   '.adjugate': matrixMethod((m) => m.adjugate()),
   '.trace': matrixMethod((m) => m.trace()),
   '.eigenvals': (args, kw, self) => {
-    const vals = (self as Matrix).eigenvals(true, (kw['error_when_incomplete'] ?? args[0]) !== false);
-    return (kw['multiple'] ?? args[1]) === true ? new JsList(vals) : rootsDict(vals);
+    const errorWhenIncomplete = (kw['error_when_incomplete'] ?? args[0]) !== false;
+    if ((kw['multiple'] ?? args[1]) === true) return new JsList((self as Matrix).eigenvals(true, errorWhenIncomplete));
+    return fromJs((self as Matrix).eigenvals({ errorWhenIncomplete }));
   },
   '.is_symmetric': (_args, kw, self) => {
     if (!(self instanceof Matrix)) throw new Unsupported('expected a Matrix');
@@ -10475,10 +10470,7 @@ function autoAdapter(c: Case): Adapter | undefined {
         // representation here, using the public sparse-to-dense conversion.
         if (self instanceof sj.SubModule && Array.isArray(result) && (name === 'intersect' || name === 'moduleQuotient')) {
           const K = self.context.domain;
-          const R = new sj.PolyRing(self.context.symbols, K);
-          const dense = (value: unknown): unknown => Array.isArray(value) ? new JsList(value.map(dense)) : K.convert(value);
-          const coefficient = (e: Expr): unknown => ({ toString: () => `DMP_Python(${fmt(dense(R.fromExpr(e).toDense()))}, ${String(K)})` });
-          return new JsTuple([result[0], ...result.slice(1).map((rows: Expr[][]) => new JsList(rows.map((row) => name === 'intersect' ? new JsTuple(row.map(coefficient)) : new JsList(row.map(coefficient)))))]);
+          return new JsTuple([result[0], ...result.slice(1).map((rows: Expr[][]) => new JsList(sympyChecks.denseRelations(rows, self.context.symbols, K).map((row) => name === 'intersect' ? new JsTuple(row) : new JsList(row))))]);
         }
         if (self instanceof sj.SubModule && name === 'inTermsOfGenerators' && Array.isArray(result)) return new JsList(result.map((e: Expr) => new JsModuleCoefficient(e, self)));
         return fromJs(result);
@@ -10523,9 +10515,13 @@ function autoAdapter(c: Case): Adapter | undefined {
     const a = placeArgs(f as (...a: unknown[]) => unknown, args, kw, conv);
     const result = isClass ? new (f as new (...a: unknown[]) => unknown)(...a) : (f as (...a: unknown[]) => unknown)(...a);
     // an in-place function (ddm_iadd, ...) is read back from the argument it wrote into
-    return fromJs(c.mutatedArgument === undefined ? result : a[c.mutatedArgument]);
+    const value = fromJs(c.mutatedArgument === undefined ? result : a[c.mutatedArgument]);
+    return TUPLE_RESULTS.has(c.fn) && value instanceof JsList ? new JsTuple(value.items) : value;
   };
 }
+
+/** Functions without an adapter of their own whose SymPy result is a tuple (print() shows the brackets). */
+const TUPLE_RESULTS: ReadonlySet<string> = new Set(['round_two', 'extract_fundamental_discriminant', 'isolate']);
 
 export type Outcome = { status: 'pass' } | { status: 'equivalent'; got: string } | { status: 'fail'; got: string } | { status: 'unsupported'; reason: string } | {
   status: 'error';
@@ -11191,6 +11187,9 @@ return { status: 'error', reason: e instanceof Error ? e.message : String(e) };
  * printed value symjs gives (keyed by the doctest source).
  */
 const SYMPY_ERRATA: Readonly<Record<string, string | readonly string[]>> = {
+  // x' = x*y*sin(t), y' = y**2*sin(t): y = 1/(cos(t) - c) and x = K/(cos(t) - c). With SymPy's x = -exp(C1)/(C2*exp(C1) - cos(t)) and
+  // y = -1/(C1 - cos(t)) the residual x' - x*y*sin(t) is (C1 - C2*exp(C1))*exp(C1)*sin(t)/((C1 - cos(t))*(C2*exp(C1) - cos(t))**2), not zero.
+  "sympy.solvers.ode.ode:dsolve(eq)": "[Eq(x(t), exp(C1)/(C2 + cos(t))), Eq(y(t), 1/(C2 + cos(t)))]",
   // Abs(I) = 1, but neither tuple with y = 1 has x = I. The graph y = Abs(x) includes it.
   "sympy.solvers.tests.test_solveset:assert nonlinsolve([Abs(x) - y], x, y) == soln": "{(x, Abs(x))}",
   // At q = 0 all five residuals vanish for ax = lx and mx = nx = 0, with bx, cx, gx, jx and lx arbitrary.

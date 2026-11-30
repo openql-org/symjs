@@ -155,8 +155,11 @@ function arrayProxyFor(v: unknown[]): unknown[] {
 const arrayHandler: ProxyHandler<unknown[]> = {
   get(target, prop) {
     const v: unknown = Reflect.get(target, prop);
-    if (depth > 0 || typeof prop !== 'string' || !/^\d+$/.test(prop) || !isObjectLike(v) || targetOf.has(v)) return v;
+    if (depth > 0 || typeof prop !== 'string' || !/^\d+$/.test(prop)) return v;
     const self = nodeOf.get(target);
+    // a primitive item (the flag of a (group, flag) pair) read from a library result is a result too
+    if (!isObjectLike(v) && v !== undefined && self !== undefined) results.push({ node: { k: 'get', obj: self, name: prop }, value: v });
+    if (!isObjectLike(v) || targetOf.has(v)) return v;
     if (self === undefined) return v;
     const known = nodeOf.get(v);
     if (known === undefined) return wrapOut(v, { k: 'get', obj: self, name: prop });

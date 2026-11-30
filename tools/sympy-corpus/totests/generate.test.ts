@@ -289,7 +289,9 @@ it('converts the corpora', async () => {
   const REPLAY_CALLS = new Set(['equals', 'eq', 'pprintUseUnicode', 'dummyEq', 'compare']);
   const calleeName = (n: TraceNode): string => (n.k === 'call' && n.fn.k === 'ref' ? n.fn.name : n.k === 'method' && typeof n.name === 'string' ? n.name : '');
   const isAbsenceTest = (n: TraceNode): boolean => n.k === 'call' && n.fn.k === 'ref' && ABSENCE_TESTS.has(n.fn.name);
-  const absent = (v: unknown): boolean => v === null || v === undefined || v === 'unknown' || tr.quiet(() => sj.isNoMatch(v) || sj.isUnsolved(v));
+  /** The library's EmptySet: the public form of "no solution", where SymPy returns None. */
+  const noSolution = (v: unknown): boolean => tr.unwrap(v) === tr.unwrap(sj.EmptySet);
+  const absent = (v: unknown): boolean => v === null || v === undefined || v === 'unknown' || noSolution(v) || tr.quiet(() => sj.isNoMatch(v) || sj.isUnsolved(v));
   /** The last library call that returned each value, and the value of each call, for the current recording. */
   let lastCall = new Map<unknown, ResultOf>();
   let lastAbsent: ResultOf | undefined;
@@ -321,8 +323,8 @@ it('converts the corpora', async () => {
       const items = [...lib];
       return [...pv].every((x, i) => sameItems(items[i], x));
     }
-    // an undecided truth value ('unknown') is None in the public result
-    return tr.unwrap(lib) === tr.unwrap(pv) || (pv === null && lib === 'unknown');
+    // an undecided truth value ('unknown') or an absent item (NoMatch, Unsolved) of a library container is None in the public result
+    return tr.unwrap(lib) === tr.unwrap(pv) || (pv === null && (lib === 'unknown' || tr.quiet(() => sj.isNoMatch(lib) || sj.isUnsolved(lib))));
   };
   /** The result as library values: objects and primitives are traced back to the call that returned them last. */
   /** The Python function of the case being converted. */
@@ -812,7 +814,8 @@ it('converts the corpora', async () => {
         } else if (byValue) {
           check = { call: (e) => `pyEquals(${e}, ${c.expected})`, actual: () => helpers.pyEquals(value, Number(c.expected)), expected: true };
           p.helpers.add('pyEquals');
-        } else if (c.text) {
+        } else if (c.text && !(equivalentForm && typeof value !== 'string')) {
+          // (print() of a result in an equivalent form is compared as the same statement without print is)
           const ws = Boolean(c.ws);
           if (value === 'unknown' && c.expected === 'None' && pv instanceof P.ResultOf) {
             // print() of a three-valued result that SymPy gives as None: the library's 'unknown'
@@ -844,7 +847,9 @@ it('converts the corpora', async () => {
         } else {
           const k = kinds.join('').replace(/l+$/, '');
           const exact = tr.quiet(() => helpers.sympyStr(value, kinds.join(''))) === c.expected;
-          if (exact || !passing || !positive) check = { call: (e) => `sympyStr(${e}${k ? `, ${P.quote(k)}` : ''})`, actual: () => helpers.sympyStr(value, kinds.join('')), expected: c.expected };
+          // SymPy's None for "no solution" where the library returned EmptySet: the test checks the EmptySet
+          if (c.expected === 'None' && passing && positive && noSolution(value)) check = { call: (e) => `sympyStr(${e})`, actual: () => helpers.sympyStr(value), expected: 'EmptySet' };
+          else if (exact || !passing || !positive) check = { call: (e) => `sympyStr(${e}${k ? `, ${P.quote(k)}` : ''})`, actual: () => helpers.sympyStr(value, kinds.join('')), expected: c.expected };
           else {
             // the same result up to the order of set items, list or tuple brackets and layout
             // or, for Python's == of a library object and an expression of another type (a Poly and its expression),

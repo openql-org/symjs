@@ -47,6 +47,22 @@ import { isInt, relTruth, same, sameList } from './util';
 
 const asMat = (e: Expr): MatrixExpr => cast(e, MatrixExpr);
 
+/**
+ * The printed form of a matrix inside an expression: a single row on one line, several rows on separate lines with
+ * right-aligned columns. An empty matrix prints its shape.
+ * @param m - The matrix of blocks.
+ * @param print - Formats an entry.
+ * @returns The printed form.
+ * @see SymPy `sympy.matrices.matrixbase.MatrixBase._format_str`
+ */
+function formatStr(m: Matrix, print: (e: Expr) => string): string {
+  if (m.rows === 0 || m.cols === 0) return explicitStr(m, print);
+  const cells = m.toArray().map((r) => r.map((e) => print(e)));
+  const widths = Array.from({ length: m.cols }, (_, j) => Math.max(...cells.map((r) => at(r, j).length)));
+  const lines = cells.map((r) => `[${r.map((c, j) => c.padStart(at(widths, j))).join(', ')}]`).join(',\n');
+  return m.rows === 1 ? `Matrix([${lines}])` : `Matrix([\n${lines}])`;
+}
+
 /** M1 * M2 with SymPy's operator (MatMul(...).doit()). */
 function times(...xs: Expr[]): Expr {
   // every caller passes at least one matrix, so the product is a matrix expression
@@ -517,7 +533,7 @@ export class BlockMatrixNode extends MatrixExpr {
    * @returns The plain-text representation.
    */
   override printStr(print: (e: Expr) => string): string {
-    return explicitStr(this.blocks, print);
+    return formatStr(this.blocks, print);
   }
   /**
    * Formats the expression in LaTeX.

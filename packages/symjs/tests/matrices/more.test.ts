@@ -130,6 +130,10 @@ describe('matrices/more', () => {
   it('table, matrix2numpy, list2numpy', () => {
     expect(more.table(M([[1, 22, 333], [4444, 5, 6]]), { align: 'center' })).toBe('[ 1  , 22, 333]\n[4444, 5 ,  6 ]');
     expect(more.table(M([[333], [22]]), { align: 'center' })).toBe('[333]\n[ 22]');
+    // the printer receives the entry alone
+    const seen: number[] = [];
+    expect(more.table(M([[1, 2], [-33, 4]]), { printer: (...a) => { seen.push(a.length); return sj.str(a[0]); } })).toBe('[  1, 2]\n[-33, 4]');
+    expect(seen).toEqual([1, 1, 1, 1]);
     expect(more.matrix2numpy(M([[1, sj.Rational.of(1n, 2n)]]), 'float')).toEqual([[1, 0.5]]);
     expect(more.matrix2numpy(M([[1, x]])).flat().map(s)).toEqual(['1', 'x']);
     expect(more.list2numpy([1, [2n, x]]).flat().map(s)).toEqual(['1', '2', 'x']);
