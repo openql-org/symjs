@@ -2643,6 +2643,18 @@ function elementaryDiff(e: Expr, x: Sym): Expr {
   return diff(e, x);
 }
 
+/** The integrand divided by the derivative of a candidate, in u; undefined when the candidate has no usable derivative. */
+function substituted(e: Expr, candidate: Expr, x: Sym, u: Sym): Expr | undefined {
+  try {
+    const derivative = elementaryDiff(candidate, x);
+    return isZero(derivative) ? undefined : cancel(manualSubs(cancel(mul(e, pow(derivative, -1))), candidate, u));
+  } catch (error) {
+    // a node without a derivative (user extensions) or outside scalar arithmetic (vectors) is not a substitution
+    if (error instanceof NotImplementedError || error instanceof TypeError) return undefined;
+    throw error;
+  }
+}
+
 /** The subexpressions u whose derivative divides the integrand, with the constant and the integrand in u. */
 function elementarySubstitutions(f: ExprLike, x: Sym, u: Sym): [Expr, Expr, Expr][] {
   const e = sympify(f), results: [Expr, Expr, Expr][] = [];
@@ -2650,10 +2662,8 @@ function elementarySubstitutions(f: ExprLike, x: Sym, u: Sym): [Expr, Expr, Expr
   for (const candidate of preorderTraversal(e)) {
     if (candidate.key === x.key || !candidate.has(x) || seen.has(candidate.key)) continue;
     seen.add(candidate.key);
-    const derivative = elementaryDiff(candidate, x);
-    if (isZero(derivative)) continue;
-    const transformed = cancel(manualSubs(cancel(mul(e, pow(derivative, -1))), candidate, u));
-    if (transformed.has(x) || transformed.key === subs(e, [[x, u]]).key) continue;
+    const transformed = substituted(e, candidate, x, u);
+    if (transformed === undefined || transformed.has(x) || transformed.key === subs(e, [[x, u]]).key) continue;
     const [coefficient, integrand] = asIndependent(transformed, [u], { asAdd: false });
     results.push([candidate, coefficient, integrand]);
   }

@@ -478,3 +478,25 @@ describe('the heuristic rules that integrate tries around the manual rules', () 
     expect(sstr(elementaryRules(parse('sqrt(sqrt(x) + x)'), x))).toBe('sqrt(sqrt(x) + x)*(sqrt(x)/6 + 2*x/3 - 1/4) + log(2*sqrt(x) + 2*sqrt(sqrt(x) + x) + 1)/8');
   });
 });
+
+it('skips substitution candidates without a derivative and passes other errors on', () => {
+  const x = new Sym('x');
+  class Opaque extends sj.ExtensionExpr {
+    constructor(...args: sj.ExprLike[]) {
+      super('Opaque', args.map((a) => sj.sympify(a)));
+    }
+    withArgs(args: readonly sj.Expr[]): sj.Expr {
+      return new Opaque(...args);
+    }
+  }
+  class Broken extends Opaque {
+    override withArgs(args: readonly sj.Expr[]): sj.Expr {
+      return new Broken(...args);
+    }
+    override diffSelf(): sj.Expr | undefined {
+      throw new RangeError('broken derivative');
+    }
+  }
+  expect(sstr(sj.integrate(new Opaque(x), x))).toBe('Integral(Opaque(x), x)');
+  expect(() => sj.integrate(new Broken(x), x)).toThrow(RangeError);
+});

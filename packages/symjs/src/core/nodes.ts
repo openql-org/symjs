@@ -1882,7 +1882,7 @@ export class Add extends Expr {
     super();
   }
   protected computeKey(): string {
-    return `+(${canonicalArgKeys(this.args, false).join(',')})`;
+    return `+(${this.args.map((a) => a.key).join(',')})`;
   }
 }
 
@@ -1899,7 +1899,7 @@ export class Mul extends Expr {
     super();
   }
   protected computeKey(): string {
-    return `*(${canonicalArgKeys(this.args, true).join(',')})`;
+    return `*(${this.args.map((a) => a.key).join(',')})`;
   }
 }
 
@@ -2600,17 +2600,6 @@ export const zoo = S.ComplexInfinity;
  * ```
  */
 export const nan = S.NaN;
-
-/**
- * The keys of the operands of a sum or product in canonical order, so that a node built with its
- * operands in another order (an unevaluated `new Mul([pi, I])`) has the key of the evaluated one.
- * The factors of a product with a noncommutative factor keep their order.
- */
-function canonicalArgKeys(args: readonly Expr[], product: boolean): string[] {
-  const sorted = args.every((a, i) => i === 0 || compareExpr(at(args, i - 1), a) <= 0);
-  if (sorted || (product && !args.every((a) => a.isCommutative))) return args.map((a) => a.key);
-  return [...args].sort(compareExpr).map((a) => a.key);
-}
 
 /** Canonical ordering of arguments: numbers first, then by structural key. */
 export function compareExpr(a: Expr, b: Expr): number {

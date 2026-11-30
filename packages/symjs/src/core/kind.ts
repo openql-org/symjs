@@ -23,10 +23,10 @@ export abstract class Kind {
   /**
    * The kind of a product of an object of this kind with numbers (SymPy `Mul._kind_dispatcher`).
    *
-   * @returns The kind of the product, or `undefined` when this kind registers no such rule.
+   * @returns The kind of the product, or `UndefinedKind` when this kind registers no such rule.
    */
-  timesNumber(): Kind | undefined {
-    return undefined;
+  timesNumber(): Kind {
+    return UndefinedKind;
   }
   [Symbol.for('nodejs.util.inspect.custom')](): string {
     return this.toString();

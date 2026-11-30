@@ -1689,8 +1689,8 @@ export function kindOf(e: Expr | Matrix): Kind {
   if (e instanceof Mul) {
     // SymPy Mul._kind_dispatcher: numbers times one factor of a kind with a product rule
     const kinds = e.args.map(kindOf), other = kinds.filter((k) => k !== NumberKind);
-    const product = other.length === 1 ? first(other).timesNumber() : undefined;
-    if (product !== undefined) return product;
+    const product = other.length === 1 ? first(other).timesNumber() : UndefinedKind;
+    if (product !== UndefinedKind) return product;
   }
   return e.isCommutative ? NumberKind : UndefinedKind;
 }
