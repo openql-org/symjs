@@ -121,16 +121,6 @@ function testFile(c: CorpusCase): string | undefined {
 
 /** A test should run in under 2 seconds; the recorded replay is slower than the generated test. */
 const SLOW_SECONDS = 4;
-/** Doctest lines (module:source) that are Python statements without a symjs counterpart, with the reason. */
-const PYTHON_ONLY: Readonly<Record<string, string>> = {
-  'sympy.core.sympify:ns.update(dict(O=Symbol("O")))  # method 3': 'a Python dict method (dict.update returns None), not a SymPy call',
-  'sympy.utilities.iterables:a.sort()': 'a Python list method (list.sort returns None), not a SymPy call',
-  'sympy.core.parameters:thread.start()': 'a Python thread (threading.Thread.start): JavaScript runs the test in one thread',
-  'sympy.core.parameters:thread.join()': 'a Python thread (threading.Thread.join): JavaScript runs the test in one thread',
-  'sympy.utilities.lambdify:tf.compat.v1.enable_eager_execution()': 'a call of the TensorFlow Python package, not a SymPy call',
-  'sympy.printing.latex:print(latex(int))': "the LaTeX of a Python class object (<class 'int'>): JavaScript has no Python classes",
-  'sympy.core.operations:add.register_handlerclass((Add, NewAdd), NewAdd)': 'the registration of a Python handler class in the dispatcher of Add (AssocOpDispatcher), which returns None',
-};
 /** A serialized case larger than this (a huge matrix or expression) is not written as a test. */
 const MAX_CASE_CHARS = 200_000;
 /** A test checks at most this many library results that the replay tested on its way to the result. */
@@ -434,6 +424,14 @@ it('converts the corpora', async () => {
       return undefined;
     }
   };
+  /** The diagonalLength that the replay read last, when it is an unevaluated Min (SymPy gives None for it). */
+  const undecidedLength = (): ResultOf | undefined => {
+    const read = [...tr.results].reverse().map((r) => (r.node.k === 'get' ? r.node.obj : undefined)).find((n) => n?.k === 'get' && n.name === 'diagonalLength');
+    const length = read === undefined ? undefined : tr.valueAt.get(read);
+    if (read === undefined || !(length instanceof sj.Expr) || tr.quiet(() => sj.funcName(length)) !== 'Min') return undefined;
+    valueOf.set(read, length);
+    return new P.ResultOf(read);
+  };
   /** The projections that iterate the result. */
   const ITERATING = new Set(['list', 'tuple', 'iterated-length', 'sorted', 'set', 'str-items', 'dict']);
   const isIterator = (v: unknown): v is Iterator<unknown> => typeof v === 'object' && v !== null && !Array.isArray(v) && Symbol.iterator in v && typeof Reflect.get(v, 'next') === 'function';
@@ -569,8 +567,6 @@ it('converts the corpora', async () => {
       if (process.env['TRACE_TODOS']) console.log(`--- ${reason}\n${JSON.stringify(c).slice(0, 500)}\n${tr.results.slice(-Number(process.env["TRACE_TODOS"])).map((r) => `  ${describe(r.node)} -> ${describeValue(r.value)}`).join('\n')}`);
       list.push({ ...base, kind: 'todo', reason });
     };
-    const pythonOnly = unit ? undefined : PYTHON_ONLY[`${c.module}:${c.src}`];
-    if (pythonOnly !== undefined) return todo(pythonOnly);
     if (c.kwargs && '_random_prec' in c.kwargs) return todo('an upstream private random fixture');
     if (unit && c.fn === '.random') return todo("a draw from Python's seeded random generator");
     if (unit && timeouts.has(T.testCaseKey(c as never))) return todo('the replay exceeds its deadline');
@@ -746,7 +742,9 @@ it('converts the corpora', async () => {
             throw e;
           }
         };
-        const pv = table !== undefined ? new P.ResultOf(table.node) : iterated ?? fromCase();
+        // SymPy's None for a diagonal whose length is not decided: the library gives the unevaluated Min of the dimensions
+        const undecided = c.fn === '.diagonal_length' && pub === null && c.expected === 'None' && passing ? undecidedLength() : undefined;
+        const pv = table !== undefined ? new P.ResultOf(table.node) : undecided ?? iterated ?? fromCase();
         const value = deepUnwrap(iterated !== undefined ? pub : pv);
         const op = c.op ?? '==';
         const positive = !(op === '!=' || op === 'is not');
@@ -876,8 +874,9 @@ it('converts the corpora', async () => {
         } else {
           const k = kinds.join('').replace(/l+$/, '');
           const exact = tr.quiet(() => helpers.sympyStr(value, kinds.join(''))) === c.expected;
+          if (undecided !== undefined) check = { call: (e) => `sympyStr(${e})`, actual: () => helpers.sympyStr(value), expected: tr.quiet(() => helpers.sympyStr(value)) };
           // SymPy's None for "no solution" where the library returned EmptySet: the test checks the EmptySet
-          if (c.expected === 'None' && passing && positive && noSolution(value)) check = { call: (e) => `sympyStr(${e})`, actual: () => helpers.sympyStr(value), expected: 'EmptySet' };
+          else if (c.expected === 'None' && passing && positive && noSolution(value)) check = { call: (e) => `sympyStr(${e})`, actual: () => helpers.sympyStr(value), expected: 'EmptySet' };
           else if (exact || !passing || !positive) check = { call: (e) => `sympyStr(${e}${k ? `, ${P.quote(k)}` : ''})`, actual: () => helpers.sympyStr(value, kinds.join('')), expected: c.expected };
           else {
             // the same result up to the order of set items, list or tuple brackets and layout

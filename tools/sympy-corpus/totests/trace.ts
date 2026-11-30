@@ -407,7 +407,10 @@ function onTarget(target: object, prop: PropertyKey, method: (...a: unknown[]) =
   return f;
 }
 
-const privateRead = (e: unknown): boolean => e instanceof TypeError && e.message.includes('private member');
+/** The exports that stand for an absent value (SymPy's None). */
+const ABSENT_EXPORTS: ReadonlySet<string> = new Set(['NoMatch', 'Unsolved']);
+
+const privateRead =(e: unknown): boolean => e instanceof TypeError && e.message.includes('private member');
 
 /** The iteration of a traced object: through the proxy, or again on the object itself when its first step reads a private field. */
 function iterateOn(target: object, method: () => Iterator<unknown>): () => Iterator<unknown> {
@@ -471,8 +474,12 @@ const handler: ProxyHandler<object> = {
       return v;
     }
     const known = nodeOf.get(v);
-    if (known?.k === 'ref') return wrapOut(v, known);
     const n: Node = { k: 'get', obj: self, name: prop };
+    if (known?.k === 'ref') {
+      // an attribute of a library object that is absent (the lower bound of an Idx without a range) is a result
+      if (ABSENT_EXPORTS.has(known.name) && self.k !== 'ref') results.push({ node: n, value: v });
+      return wrapOut(v, known);
+    }
     // a container attribute (shape, coeffs, a density's dict) is a result as a whole: the harness copies it item by item
     if (Array.isArray(v) || v instanceof Map || v instanceof Set) results.push({ node: n, value: v });
     // the item of an iterator step is a result too: the test reads it from the step, not from where it was made

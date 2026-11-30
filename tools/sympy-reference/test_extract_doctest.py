@@ -1251,6 +1251,41 @@ class ExtractTests(unittest.TestCase):
         self.assertEqual([(o["reason"], o.get("detail")) for o in corpus["extraction"]["omitted"] if o["src"].startswith("P(")],
                          [("not-exported-api", extract.PRODUCT_ORDER_DETAIL)])
 
+    def test_python_statements_and_code_printers_are_not_cases(self):
+        corpus = self.extract_examples("""
+            >>> from sympy import symbols, latex, ccode, Add, Expr
+            >>> from sympy.core.add import add
+            >>> import threading
+            >>> x = symbols('x')
+            >>> a = [2, 1]
+            >>> a.sort()
+            >>> d = {}
+            >>> d.update({x: 1})
+            >>> thread = threading.Thread(target=lambda: None)
+            >>> thread.start()
+            >>> thread.join()
+            >>> class NewAdd(Expr, Add): pass
+            >>> add.register_handlerclass((Add, NewAdd), NewAdd)
+            >>> print(latex(int))
+            \\mathtt{\\text{<class 'int'>}}
+            >>> ccode(x + 1)
+            'x + 1'
+            >>> latex(x)
+            'x'
+        """)
+        self.assertEqual([c["src"] for c in corpus["cases"]],
+                         ["latex(x)"])
+        self.assertEqual(corpus["extraction"]["reasons"]["python-runtime-api"], 5)
+        self.assertEqual([(o["src"], o["reason"], o["detail"]) for o in corpus["extraction"]["omitted"]], [
+            ("print(latex(int))", "python-runtime-api",
+             "the argument is the Python builtin class int: the output is Python's repr of the class"),
+            ("ccode(x + 1)", "not-exported-api", "sympy.printing.codeprinter.ccode: " + extract.CODE_GENERATION_DETAIL),
+        ])
+        self.assertEqual(extract.python_statement_detail({}, ast.parse("add.register_handlerclass((Add,), Add)", mode="eval").body,
+                                                         {"add": sympy.core.add.add}, None, False),
+                         ("not-exported-api", "sympy.core.operations.AssocOpDispatcher.register_handlerclass: symjs has no "
+                                              "dispatcher of handler classes for Add and Mul"))
+
     def test_examples_without_a_reference_say_why(self):
         corpus = self.extract_examples("""
             >>> from sympy import factor

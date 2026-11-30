@@ -7163,12 +7163,12 @@
       "unsupported-result-type": 4,
       "external-TeX-rendering": 9,
       "rendering-backend-construction": 30,
-      "rendering-backend-object": 1,
+      "rendering-backend-object": 3,
       "private-api": 443,
       "non-call-expression": 209,
       "upstream-skip": 113,
-      "not-exported-api": 269,
-      "python-runtime-api": 4,
+      "not-exported-api": 271,
+      "python-runtime-api": 13,
       "printing-expression": 23,
       "reference-exception": 17,
       "illustrative-output": 1
@@ -7197,7 +7197,7 @@
     ],
     [
       "tensor",
-      61
+      59
     ],
     [
       "pde",
@@ -7205,7 +7205,7 @@
     ],
     [
       "core",
-      1104
+      1103
     ],
     [
       "functions",
@@ -7249,7 +7249,7 @@
     ],
     [
       "tensor",
-      120
+      119
     ],
     [
       "ntheory",
@@ -7261,7 +7261,7 @@
     ],
     [
       "utilities",
-      157
+      156
     ],
     [
       "combinatorics",
@@ -7285,7 +7285,7 @@
     ],
     [
       "printing",
-      39
+      38
     ],
     [
       "core",
@@ -7309,7 +7309,7 @@
     ],
     [
       "calculus",
-      198
+      196
     ],
     [
       "matrices",
@@ -7381,7 +7381,7 @@
     ],
     [
       "core",
-      30
+      28
     ],
     [
       "assumptions",
@@ -7457,7 +7457,7 @@
     ],
     [
       "combinatorics",
-      85
+      83
     ],
     [
       "core",
@@ -7482,10 +7482,6 @@
     [
       "calculus",
       8
-    ],
-    [
-      "core",
-      1
     ]
   ],
   "categories": {
@@ -7514,12 +7510,12 @@
       "auditBytes": 3529
     },
     "calculus": {
-      "cases": 653,
+      "cases": 651,
       "shards": [
         {
           "file": "calculus.json",
-          "cases": 653,
-          "bytes": 434862
+          "cases": 651,
+          "bytes": 434578
         }
       ],
       "auditFile": "calculus.audit.json",
@@ -7538,24 +7534,24 @@
       "auditBytes": 19
     },
     "combinatorics": {
-      "cases": 815,
+      "cases": 813,
       "shards": [
         {
           "file": "combinatorics.json",
-          "cases": 815,
-          "bytes": 407963
+          "cases": 813,
+          "bytes": 407337
         }
       ],
       "auditFile": "combinatorics.audit.json",
       "auditBytes": 15179
     },
     "core": {
-      "cases": 1214,
+      "cases": 1210,
       "shards": [
         {
           "file": "core.json",
-          "cases": 1214,
-          "bytes": 425312
+          "cases": 1210,
+          "bytes": 424687
         }
       ],
       "auditFile": "core.audit.json",
@@ -7742,16 +7738,16 @@
       "auditBytes": 34690
     },
     "printing": {
-      "cases": 77,
+      "cases": 76,
       "shards": [
         {
           "file": "printing.json",
-          "cases": 77,
-          "bytes": 33814
+          "cases": 76,
+          "bytes": 33614
         }
       ],
       "auditFile": "printing.audit.json",
-      "auditBytes": 1302
+      "auditBytes": 1516
     },
     "sets": {
       "cases": 197,
@@ -7826,16 +7822,16 @@
       "auditBytes": 2141
     },
     "tensor": {
-      "cases": 327,
+      "cases": 324,
       "shards": [
         {
           "file": "tensor.json",
-          "cases": 327,
-          "bytes": 327032
+          "cases": 324,
+          "bytes": 315762
         }
       ],
       "auditFile": "tensor.audit.json",
-      "auditBytes": 4927
+      "auditBytes": 5162
     },
     "unify": {
       "cases": 23,
@@ -7850,12 +7846,12 @@
       "auditBytes": 606
     },
     "utilities": {
-      "cases": 205,
+      "cases": 204,
       "shards": [
         {
           "file": "utilities.json",
-          "cases": 205,
-          "bytes": 88578
+          "cases": 204,
+          "bytes": 88230
         }
       ],
       "auditFile": "utilities.audit.json",

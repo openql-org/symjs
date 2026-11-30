@@ -31,6 +31,7 @@ import json
 import math
 import random
 import sys
+import threading
 import warnings
 from itertools import groupby
 from contextvars import ContextVar
@@ -2324,6 +2325,66 @@ def python_raise_detail(record, call, globs):
     return None
 
 
+# the modules of SymPy's code printers for other programming languages (ccode, fcode, jscode, ...)
+CODE_PRINTER_MODULES = {"sympy.printing." + name for name in (
+    "codeprinter", "c", "cxx", "fortran", "glsl", "jscode", "julia", "maple", "octave", "rcode", "rust", "smtlib")}
+CODE_GENERATION_DETAIL = "code generation for other programming languages is outside the base package"
+PRINTING_FUNCTIONS = {"latex", "print_latex", "pretty", "pprint", "sstr", "sstrrepr", "srepr", "mathml", "print_mathml"}
+
+
+def python_statement_detail(record, call, globs, result, has_output):
+    """(reason, detail) of a call that is not an operation of the base package, or None.
+
+    A statement without output whose receiver is a Python value: a method of a builtin container that
+    returns None (list.sort, dict.update), a thread, a function of another library's module, the show()
+    or save() of a plot. The registration of handler classes in an operation dispatcher. With output: a
+    code printer for another programming language, and a printing function applied to a Python builtin
+    class."""
+    if not isinstance(call, ast.Call):
+        return None
+    if isinstance(call.func, ast.Name):
+        callee = globs.get(call.func.id)
+        module = getattr(callee, "__module__", None)
+        if isinstance(callee, types.FunctionType) and module in CODE_PRINTER_MODULES:
+            return "not-exported-api", f"{module}.{callee.__name__}: {CODE_GENERATION_DETAIL}"
+        if call.func.id in PRINTING_FUNCTIONS and (module or "").startswith("sympy.printing.") and call.args:
+            try:
+                first = eval(compile(ast.Expression(call.args[0]), "<operand>", "eval"), globs)
+            except Exception:
+                return None
+            if isinstance(first, type) and first.__module__ == "builtins" and getattr(builtins, first.__name__, None) is first:
+                return ("python-runtime-api", f"the argument is the Python builtin class {first.__name__}: "
+                        "the output is Python's repr of the class")
+        return None
+    receiver_node = call.func.value if isinstance(call.func, ast.Attribute) else None
+    node = receiver_node
+    while isinstance(node, ast.Attribute):
+        node = node.value
+    if not isinstance(node, ast.Name) or result is not None or has_output:
+        return None
+    try:
+        receiver = eval(compile(ast.Expression(receiver_node), "<receiver>", "eval"), globs)
+    except Exception:
+        return None
+    method = call.func.attr
+    kind = type(receiver)
+    if kind in (list, dict, set):
+        return "python-runtime-api", (f"builtins.{kind.__name__}.{method}: a method of a Python builtin container that "
+                                      "returns None, not a SymPy operation")
+    if isinstance(receiver, threading.Thread):
+        return "python-runtime-api", f"threading.Thread.{method}: a Python thread, not a SymPy operation"
+    if isinstance(receiver, types.ModuleType) and receiver.__name__.split(".")[0] not in ("sympy", "mpmath"):
+        return "python-runtime-api", f"{receiver.__name__}.{method}: a function of another Python library, not a SymPy operation"
+    from sympy.plotting.plot import Plot
+    if isinstance(receiver, Plot) and method in ("show", "save"):
+        return "rendering-backend-object", RENDERING_DETAIL
+    from sympy.core.operations import AssocOpDispatcher
+    if isinstance(receiver, AssocOpDispatcher) and method == "register_handlerclass":
+        return "not-exported-api", ("sympy.core.operations.AssocOpDispatcher.register_handlerclass: symjs has no "
+                                    "dispatcher of handler classes for Add and Mul")
+    return None
+
+
 def printed_result_type(result):
     """Whether a result that is not a Basic is a value of the public API that its str() identifies:
     kinds, classes, Factors, CNF literals and clauses, elliptic curves and their points, frozensets,
@@ -3197,6 +3258,10 @@ def main(dst, baseline_path=None, refresh=False, only=()):
                         omit("printing-expression", modname, ex, DETACHED_OBJECT_DETAIL if projected else PRINTED_VALUE_DETAIL)
                         continue
                     omit("non-call-expression", modname, ex, derive.detail(ex))
+                    continue
+                outside = python_statement_detail(record, call, globs, result, bool(ex.want.strip())) if raises is None and bound is None else None
+                if outside is not None:
+                    omit(outside[0], modname, ex, outside[1])
                     continue
                 fn = record["fn"]
                 # only the public API: top-level sympy names and public methods

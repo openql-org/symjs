@@ -61,6 +61,12 @@
    "detail": "builtins.type"
   },
   {
+   "module": "sympy.tensor.indexed",
+   "src": "ccode(A[i, j, k])",
+   "reason": "not-exported-api",
+   "detail": "sympy.printing.codeprinter.ccode: code generation for other programming languages is outside the base package"
+  },
+  {
    "module": "sympy.tensor.index_methods",
    "src": "_get_indices_Add(x[i] + x[k]*y[i, k])",
    "reason": "private-api",
