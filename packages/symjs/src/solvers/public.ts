@@ -104,7 +104,9 @@ export function linsolve(system: readonly ExprLike[] | Matrix | readonly [Matrix
     return linsolve(rows.map((row) => add(...syms.map((v, j) => mul(at(row, j), v)), mul(-1, at(row, syms.length)))), syms);
   }
   const eqs = system;
-  if (eqs.length && !syms.length) throw new RangeError('linsolve: symbols are required');
+  // an empty system has the empty solution set, as in SymPy
+  if (!eqs.length) return EmptySet;
+  if (!syms.length) throw new RangeError('linsolve: symbols are required');
   if (new Set(syms.map((s) => s.key)).size !== syms.length) throw new RangeError('linsolve: duplicate symbols');
   const result = _linsolve(eqs, syms);
   return result instanceof Map ? syms.map((s) => defined(result.get(s))) : result;

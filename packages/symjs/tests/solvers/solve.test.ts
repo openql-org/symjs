@@ -8,6 +8,7 @@ import { describe, expect, it } from 'vitest';
 import type { Assumptions } from '../../src/core/nodes';
 import { checksol, detQuick, diff, type Expr, invQuick, isLinearSolveSystem, isNoMatch, Matrix, nonlinsolve, solveLinearSystemLU, NotImplementedError, nsolve, parse, solve, solveComplexComponents, solveForSymbols, solveLinear, solveRelation, solveSystem, solveUndeterminedCoeffs, solveVariables, sstr, Sym, symbols, SymFunction, CRootOf, Poly, evalf, toComplex, unrad } from '../../src';
 import { xreplace } from '../../src/core/traverse';
+import { Rational } from '../../src/core/nodes';
 import { invertEquation, nonlinsolve as nonlinsolveCoordinates } from '../../src/solvers/solve';
 import { at } from '../../src/core/guard';
 import { Fn, Piecewise, Pow, Rel, S } from '../../src/core/nodes';
@@ -487,6 +488,11 @@ describe('solve (SymPy solve)', () => {
   });
   it.each(SOLVE_NO_SYMBOL)('solve(%s) without a symbol', (src, expected) => {
     expect(show(solve(parse(src)))).toBe(expected);
+  });
+  it('solves for a number, its negative included', () => {
+    expect(show(solve(parse('sqrt(2) - 1'), Rational.of(1)))).toBe('[sqrt(2)]');
+    expect(show(solve(parse('x - y + 1'), Rational.of(1)))).toBe('[x/(y - 1)]');
+    expect(show(solve(parse('x + 2'), Rational.of(0)))).toBe('[]');
   });
   it.each(SOLVE_FOR_EXPR)('solve for an expression: %s', (src, expected) => {
     const [e, target] = src.split(' | ');

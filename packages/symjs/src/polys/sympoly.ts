@@ -2010,10 +2010,24 @@ export class Poly {
    * Computes the resultant of the polynomial and `g` via PRS.
    *
    * @param o - Operand to combine or compare with this value.
-   * @returns The resultant with respect to the elimination variable.
+   * @param opts - With `includePRS: true` the subresultant polynomial remainder sequence is returned with the resultant.
+   * @returns The resultant with respect to the elimination variable, or the pair of the resultant and the remainder sequence.
    * @see SymPy `sympy.polys.polytools.Poly.resultant`
+   * @example
+   * ```ts
+   * import { Poly, parse, symbols } from '@symjs/symjs';
+   *
+   * const [x] = symbols('x');
+   * const f = Poly.from(parse('x**2 + 1'), [x]);
+   * const g = Poly.from(parse('x**2 - 1'), [x]);
+   * f.resultant(g); // => 4
+   * f.resultant(g, { includePRS: true }); // => [4, [Poly(x**2 + 1, x, domain='ZZ'), Poly(x**2 - 1, x, domain='ZZ'), Poly(-2, x, domain='ZZ')]]
+   * ```
    */
-  resultant(o: Poly): Expr {
+  resultant(o: Poly, opts?: { includePRS?: false }): Expr;
+  resultant(o: Poly, opts: { includePRS: true }): [Expr, Poly[]];
+  resultant(o: Poly, opts: { includePRS?: boolean } = {}): Expr | [Expr, Poly[]] {
+    if (opts.includePRS === true) return [this.resultant(o), this.subresultants(o)];
     const finite = this.finitePair(o);
     if (finite) {
       const [f, g] = finite;

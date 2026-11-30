@@ -20,6 +20,7 @@ import type { Case } from './harness';
 import { fmt, JsDict, JsList, JsSet, JsTuple } from './harness';
 import { DifferentialExtension } from '../../packages/symjs/src/integrals/risch';
 import { partition as unifyPartition } from '../../packages/symjs/src/unify/core';
+import * as sympyChecks from '../../packages/symjs/tests/sympy-checks';
 
 const sym = (names: string, assumptions?: sj.Assumptions) => sj.symbols(names, assumptions) as sj.Sym[];
 const [x, y, z] = sym('x y z') as [sj.Sym, sj.Sym, sj.Sym];
@@ -483,7 +484,7 @@ export const PORTS: Record<string, (() => unknown) | readonly (() => unknown)[]>
   'sympy.polys.polytools:a.per(DMP([ZZ(1), ZZ(1)], ZZ), gens=[y])': () => sj.Poly.from(sj.add(sj.pow(x, 2), 1)).per([1, 1], { gens: [y] }),
   // def func(k, coeff): k = k[0]; return coeff//10**(2-k)
   'sympy.polys.polytools:Poly(x**2 + 20*x + 400).termwise(func)': () =>
-    sj.Poly.from(sj.add(sj.pow(x, 2), sj.mul(20, x), 400)).termwise((k, coeff) => sj.floor(sj.mul(coeff, sj.pow(10, -(2 - k[0]!))))),
+    sj.Poly.from(sj.add(sj.pow(x, 2), sj.mul(20, x), 400)).termwise(sympyChecks.termwiseQuotient),
   // class SexyPrimePredicate(Predicate): name = "sexyprime"; registered for (Integer, Integer)
   'sympy.assumptions.assume:ask(Q.sexyprime(5, 11))': () => {
     const sexyprime = sj.Predicate('sexyprime', (_e, assumptions, [a, b]) =>
@@ -512,8 +513,7 @@ export const PORTS: Record<string, (() => unknown) | readonly (() => unknown)[]>
   'sympy.parsing.sympy_parser:parse_expr(\'unsplittable\', transformations=standard_transformations +\n(transformation, implicit_multiplication))': () =>
     sj.parseExpr('unsplittable', { transformations: 'implicit', splitSymbols: (name) => !['list', 'of', 'unsplittable', 'names'].includes(name) && sj.tokenSplittable(name) }),
   'sympy.ntheory.factor_:pollard_rho(n, F=F)': () => {
-    const n = 16843009n;
-    return sj.pollardRho(n, { F: (v: bigint) => (2048n * ((v * v) % n) + 32767n) % n });
+    return sj.pollardRho(16843009n, { F: sympyChecks.pollardRhoDoctestF });
   },
   // Permutation.from_sequence('SymPy', key=lambda x: x.lower())
   "sympy.combinatorics.permutations:Permutation.from_sequence('SymPy', key=lambda x: x.lower())": () =>
@@ -678,27 +678,19 @@ PORTS['sympy.polys.orderings:O((1, 2, 3, 4))'] = () => {
   return sj.buildProductOrder([['grlex', a, b], ['grlex', c, d]], [a, b, c, d]).key([1, 2, 3, 4]);
 };
 
-// ---- sympy.polys.densebasic: h = lambda x, y, z: 2*x + y - z
-{
-  const h = (u: unknown, v: unknown, w: unknown): unknown => sj.add(sj.mul(2, u as Expr), v as Expr, sj.mul(-1, w as Expr));
-  const n = (k: number): Expr => sj.Rational.of(k);
-  PORTS['sympy.polys.densebasic:dup_apply_pairs([1, 2, 3], [3, 2, 1], h, (1,), ZZ)'] = () => sj.dupApplyPairs([n(1), n(2), n(3)], [n(3), n(2), n(1)], h, [n(1)], sj.ZZ);
-  PORTS['sympy.polys.densebasic:dmp_apply_pairs([[1], [2, 3]], [[3], [2, 1]], h, (1,), 1, ZZ)'] = () => sj.dmpApplyPairs([[n(1)], [n(2), n(3)]], [[n(3)], [n(2), n(1)]], h, [n(1)], 1, sj.ZZ);
-}
+// ---- sympy.polys.densebasic: h = lambda x, y, z: 2*x + y - z on the integers of ZZ
+PORTS['sympy.polys.densebasic:dup_apply_pairs([1, 2, 3], [3, 2, 1], h, (1,), ZZ)'] = () => sj.dupApplyPairs([1n, 2n, 3n], [3n, 2n, 1n], sympyChecks.applyPairsDoctestH, [1n], sj.ZZ);
+PORTS['sympy.polys.densebasic:dmp_apply_pairs([[1], [2, 3]], [[3], [2, 1]], h, (1,), 1, ZZ)'] = () => sj.dmpApplyPairs([[1n], [2n, 3n]], [[3n], [2n, 1n]], sympyChecks.applyPairsDoctestH, [1n], 1, sj.ZZ);
 
-// ---- sympy.polys.polyclasses: the multivariate DMP methods, through the dense functions they call
+// ---- sympy.polys.matrices.sdm: A = SDM({0:{1:QQ(2)}, 1:{}}, (2, 2), QQ) has an explicit empty row; B = A.copy()
+PORTS['sympy.polys.matrices.sdm:B'] = () => new sj.SDM(new Map([[0, new Map([[1, sj.QQ.fromSympy(sj.Rational.of(2))]])], [1, new Map<number, sj.Expr>()]]), [2, 2], sj.QQ).copy();
+
+// ---- sympy.polys.polyclasses: the multivariate DMP methods
 {
-  const n = (k: number): Expr => sj.Rational.of(k);
-  const show = (v: unknown): string => (Array.isArray(v) ? `[${v.map(show).join(', ')}]` : String(v));
-  const dmp = (rep: unknown): { toString(): string } => ({ toString: () => `DMP_Python(${show(rep)}, ZZ)` });
   const m = 'sympy.polys.polyclasses:';
-  PORTS[`${m}DMP([[[ZZ(1)]], [[ZZ(1)], [ZZ(2)]]], ZZ).exclude()`] = () => {
-    const [J, f] = sj.dmpExclude([[[n(1)]], [[n(1)], [n(2)]]], 2, sj.ZZ);
-    return [J, dmp(f)];
-  };
-  const f = [[[n(2)], [n(1), n(0)]], [[]]];
-  PORTS[`${m}DMP([[[ZZ(2)], [ZZ(1), ZZ(0)]], [[]]], ZZ).permute([1, 0, 2])`] = () => dmp(sj.dmpPermute(f, [1, 0, 2], 2, sj.ZZ));
-  PORTS[`${m}DMP([[[ZZ(2)], [ZZ(1), ZZ(0)]], [[]]], ZZ).permute([1, 2, 0])`] = () => dmp(sj.dmpPermute(f, [1, 2, 0], 2, sj.ZZ));
+  PORTS[`${m}DMP([[[ZZ(1)]], [[ZZ(1)], [ZZ(2)]]], ZZ).exclude()`] = () => new sj.DMPJs([[[1n]], [[1n], [2n]]], sj.ZZ).exclude();
+  PORTS[`${m}DMP([[[ZZ(2)], [ZZ(1), ZZ(0)]], [[]]], ZZ).permute([1, 0, 2])`] = () => new sj.DMPJs([[[2n], [1n, 0n]], [[]]], sj.ZZ).permute([1, 0, 2]);
+  PORTS[`${m}DMP([[[ZZ(2)], [ZZ(1), ZZ(0)]], [[]]], ZZ).permute([1, 2, 0])`] = () => new sj.DMPJs([[[2n], [1n, 0n]], [[]]], sj.ZZ).permute([1, 2, 0]);
 }
 
 // Function subclass fixtures from the upstream unit tests.

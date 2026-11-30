@@ -110,6 +110,11 @@ describe('horner, interpolate, resultant, discriminant', () => {
     expect(String(sj.interpolate([1, 4, 9, 16], x))).toBe('x**2');
   });
   it('resultant and discriminant', () => {
+    const [rf, rg] = [sj.Poly.from(E('x**2 + 1'), [x]), sj.Poly.from(E('x**2 - 1'), [x])];
+    const [res, prs] = rf.resultant(rg, { includePRS: true });
+    expect(String(res)).toBe('4');
+    expect(prs.map(String)).toEqual(["Poly(x**2 + 1, x, domain='ZZ')", "Poly(x**2 - 1, x, domain='ZZ')", "Poly(-2, x, domain='ZZ')"]);
+    expect(String(rf.resultant(rg, { includePRS: false }))).toBe('4');
     expect(String(sj.resultant(E('x**2 + 1'), E('x**2 - 2*x + 5'), x))).toBe('20');
     expect(String(sj.resultant(E('x**2 - 1'), E('x - 1'), x))).toBe('0');
     expect(String(sj.resultant(E('x**2 - 1'), 0, x))).toBe('0');

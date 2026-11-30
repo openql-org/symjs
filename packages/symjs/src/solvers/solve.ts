@@ -1682,10 +1682,15 @@ export function solveForSymbols(equation: ExprLike, symbols: readonly Expr[], op
   return [...new Map(result.map((row) => [[...row].map(([k, v]) => `${k.key}=${v.key}`).join(','), row])).values()];
 }
 
-/** Replace free occurrences of target (not inside derivatives); a sum target may match part of a sum. */
+/**
+ * Replace free occurrences of target (not inside derivatives); a sum target may match part of a sum, and a number
+ * target matches its negative too (SymPy solve(x - y + 1, 1) reads -y as -1*y).
+ */
 function replaceTarget(e: Expr, target: Expr, t: Expr): Expr {
+  const negative = target instanceof Rational && !target.isZero ? Rational.of(-target.p, target.q).key : undefined;
   const go = (x: Expr): Expr => {
     if (x.key === target.key) return t;
+    if (x.key === negative) return mul(-1, t);
     if (x.kind === 'Derivative') return x;
     if (x instanceof Pow && target instanceof Pow && x.base.key === target.base.key) {
       const replaced = subs(x, [[target, t]]);
