@@ -425,11 +425,14 @@ function numberSign(e: Add): 1 | -1 | 0 | undefined {
   let re = 0;
   let im = 0;
   let scale = 1;
+  // imaginary parts that cancel leave an imaginary part without significance (SymPy evalf: 0.e-11*I), not zero
+  let complexTerm = false;
   try {
     for (const a of e.args) {
       const v = impl.toComplex(a);
       re += v.re;
       im += v.im;
+      if (v.im !== 0) complexTerm = true;
       scale = Math.max(scale, Math.abs(v.re), Math.abs(v.im));
     }
   } catch {
@@ -438,7 +441,7 @@ function numberSign(e: Add): 1 | -1 | 0 | undefined {
   if (!Number.isFinite(re) || !Number.isFinite(im)) return undefined;
   const tol = 1e-10 * scale;
   if (Math.abs(im) > tol) return 0;
-  if (Math.abs(im) > 0 || Math.abs(re) <= tol) return undefined;
+  if (complexTerm || Math.abs(re) <= tol) return undefined;
   return re > 0 ? 1 : -1;
 }
 
