@@ -40,9 +40,10 @@ it('rejects unmatched reduced and rational Riccati equations', () => {
     ['Derivative(f(x),x) + f(x)/x', 'separable_reduced'],
     ['Derivative(f(x),x) + f(x)**2 + f(x)**3', 'separable_reduced'],
     ['Derivative(f(x),x) + x*f(x)**3', '1st_rational_riccati'],
-    ['Derivative(f(x),x) + (x*f(x) + 1/(x*f(x)) + 1)*f(x)/x', '1st_rational_riccati'],
     ['Derivative(f(x),x) + f(x)**3', '1st_rational_riccati'],
-  ] as const) expect(() => dsolve(parse(eq), fx, { hint })).toThrow(NotImplementedError);
+  ] as const) expect(() => dsolve(parse(eq), fx, { hint })).toThrow(RangeError);
+  // SymPy solves this one with 1st_rational_riccati
+  expect(() => dsolve(parse('Derivative(f(x),x) + (x*f(x) + 1/(x*f(x)) + 1)*f(x)/x'), fx, { hint: '1st_rational_riccati' })).toThrow();
 });
 /** SymPy hints that classifyOde does not report (no matcher here). */
 const UNMATCHED = new Set(['1st_rational_riccati', 'separable_reduced', 'separable_reduced_Integral', '2nd_nonlinear_autonomous_conserved', '2nd_nonlinear_autonomous_conserved_Integral']);
@@ -407,8 +408,8 @@ describe('dsolve', () => {
     expect(h('x*exp(f(x))*Derivative(f(x), x) + exp(f(x)) - x')).toBe('Eq(f(x), log(C1/x + x/2))');
     expect(h('Derivative(f(x), x)*cos(f(x)) + sin(f(x)) - x')).toBe('[Eq(f(x), pi - asin(C1*exp(-x) + x - 1)), Eq(f(x), asin(C1*exp(-x) + x - 1))]');
     expect(h('2*f(x)*Derivative(f(x), x) + f(x)**2/x - x')).toBe('[Eq(f(x), -sqrt(3)*sqrt(C1/x + x**2)/3), Eq(f(x), sqrt(3)*sqrt(C1/x + x**2)/3)]');
-    // l(f)' / a is not free of f
-    expect(() => h('x*Derivative(f(x), x) + f(x)**2 - x')).toThrow(NotImplementedError);
+    // l(f)' / a is not free of f: SymPy's ValueError for a hint that does not match
+    expect(() => h('x*Derivative(f(x), x) + f(x)**2 - x')).toThrow(RangeError);
   });
   it('unsupported equations', () => {
     // SymPy: Integral(1/sin(y)) = log(cos(y) - 1)/2 - log(cos(y) + 1)/2, inverted for f(x)
@@ -510,7 +511,7 @@ it('classifies repeated factors and rejects a cancelled leading derivative', () 
   expect(classifyOde(parse('x*(Derivative(f(x),x) + f(x))**2'),fx)).toContain('factorable');
   const d1 = diff(fx,x), d2 = diff(fx,x,2);
   const equation = new sj.Add([new sj.Mul([sj.S.Zero,d2]),d1]);
-  expect(() => dsolve(equation,fx,{hint:'Liouville'})).toThrow(NotImplementedError);
+  expect(() => dsolve(equation,fx,{hint:'Liouville'})).toThrow(RangeError);
 });
 
 it('ranks an implicit energy quadrature when it is the simplest available solution', () => {
@@ -528,8 +529,8 @@ it('returns all classified methods, their quadratures and the simplest solution'
   expect(String(hints.get('1st_exact_Integral'))).toContain('Subs(Integral(0, x) + Integral(1, _y)');
   const multiple = dsolve(parse('Derivative(f(x),x)**2-1'),fx,{hint:'all'});
   expect(multiple.get('nth_algebraic')).toHaveLength(2);
-  expect(() => dsolve(parse('Derivative(f(x),x)-exp(x)'),fx,{hint:'1st_homogeneous_coeff_subs_dep_div_indep'})).toThrow(NotImplementedError);
-  expect(() => dsolve(parse('x*Derivative(f(x),x)-f(x)'),fx,{hint:'1st_homogeneous_coeff_subs_dep_div_indep'})).toThrow(NotImplementedError);
+  expect(() => dsolve(parse('Derivative(f(x),x)-exp(x)'),fx,{hint:'1st_homogeneous_coeff_subs_dep_div_indep'})).toThrow(RangeError);
+  expect(() => dsolve(parse('x*Derivative(f(x),x)-f(x)'),fx,{hint:'1st_homogeneous_coeff_subs_dep_div_indep'})).toThrow(RangeError);
   expect(() => dsolve(parse('Derivative(f(x),x,3)**3+f(x)**4+sin(x)'),fx,{hint:'all'})).toThrow(NotImplementedError);
   const nonlinear = dsolve(parse('Derivative(f(x),x)-f(x)**2*x+f(x)'),fx,{hint:'all'});
   expect(String(nonlinear.get('Bernoulli_Integral'))).toContain('Integral');
@@ -543,5 +544,5 @@ it('retains the quadrature for the independent-over-dependent substitution', () 
 });
 
 it('rejects a Liouville integral hint for a first-order equation', () => {
-  expect(() => dsolve(diff(fx, x), fx, { hint: 'Liouville_Integral' })).toThrow(NotImplementedError);
+  expect(() => dsolve(diff(fx, x), fx, { hint: 'Liouville_Integral' })).toThrow(RangeError);
 });

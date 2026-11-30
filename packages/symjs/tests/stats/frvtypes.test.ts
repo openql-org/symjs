@@ -104,7 +104,7 @@ describe('Die (SymPy test_dice)', () => {
     expect(str(dist(D).high)).toBe('n');
     // SymPy: Sum(Piecewise((k/n, k <= n), (0, True)), (k, 1, n)) (its Sum folds the Piecewise and its
     // summation variable is a positive integer)
-    expect(str(expectation(D))).toBe('Sum(_k*Piecewise((1/n, Contains(_k, Integers) & (_k >= 1) & (_k <= n)), (0, True)), (_k, 1, n))');
+    expect(str(expectation(D))).toBe('Sum(_k*Piecewise((1/n, (_k >= 1) & (_k <= n)), (0, True)), (_k, 1, n))');
     expect(str(doit(variance(D).subs(n, 6)))).toBe('35/12');
   });
   it('the mass function (SymPy test_DieDistribution)', () => {
@@ -227,7 +227,7 @@ describe('Binomial (SymPy test_binomial_*)', () => {
     expect(str(dist(B).high)).toBe('n');
     // SymPy: Sum(Piecewise((k*p**k*(1 - p)**(-k + n)*binomial(n, k), (k >= 0) & (k <= n) & (k > 2)), (0, True)), (k, 0, n))
     expect(str(expectation(Gt(B, 2)))).toBe(
-      'Sum(Piecewise((_k*Piecewise((p**_k*(1 - p)**(-_k + n)*binomial(n, _k), Contains(_k, Integers) & (_k >= 0) & (_k <= n)), (0, True)), _k > 2), (0, True)), (_k, 0, n))',
+      'Sum(Piecewise((_k*Piecewise((p**_k*(1 - p)**(-_k + n)*binomial(n, _k), (_k >= 0) & (_k <= n)), (0, True)), _k > 2), (0, True)), (_k, 0, n))',
     );
   });
   it('coskewness (SymPy test_bernoulli)', () => {

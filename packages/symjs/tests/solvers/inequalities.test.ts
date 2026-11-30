@@ -800,10 +800,11 @@ it('handles affine congruence domain and residue restrictions', () => {
   for (const equation of [mod(x, 3).sub(3), mod(x, -3).sub(1), mod(x, -3).add(3), mod(x, 3).sub(SS.Half)]) {
     expect(solveset(equation, x, Integers)).toBe(sj.EmptySet);
   }
-  expect(String(solveset(mod(x, -3).add(2), x, Integers))).toMatch(/3\*.* \+ 1/);
-  for (const equation of [mod(x, y).sub(1), mod(x.pow(2), 3).sub(1), mod(x, 3).sub(y), mod(x, 3).sub(x)]) {
+  expect(String(solveset(mod(x, -3).add(2), x, Integers))).toBe('ImageSet(Lambda(_n, -3*_n - 2), Integers)');
+  for (const equation of [mod(x, y).sub(1), mod(x, 3).sub(y), mod(x, 3).sub(x)]) {
     expect(solveset(equation, x, Integers)).toBeInstanceOf(ConditionSet);
   }
+  expect(String(solveset(mod(x.pow(2), 3).sub(1), x, Integers))).toBe('Union(ImageSet(Lambda(_n, 3*_n + 1), Integers), ImageSet(Lambda(_n, 3*_n + 2), Integers))');
 });
 
 it('retains unresolved outer functions and filters radical candidates by interval', () => {
@@ -990,4 +991,14 @@ it('checks solveset candidates and prefilters reduce_inequalities like SymPy', (
   expect(String(sj.reduceInequalities([p('x**2 >= 0')]))).toBe('True');
   expect(String(sj.reduceInequalities([p('x**2 < 0')]))).toBe('False');
   expect(String(sj.reduceInequalities([p('x**2 >= 0'), p('x < 1')]))).toBe('(-oo < x) & (x < 1)');
+});
+
+it('solves A - Mod(B, C) = 0 over the integers as SymPy _solve_modular does', () => {
+  const unsolved = ['Mod(I*x, 3) - 2', 'Mod(x, 3) - y', 'Mod(x/2, 3) - 1', 'Mod(y**x, 7) - 2', 'Mod(2**x, 7) - 3', 'Mod(x**y, 7) - 2', 'Mod(sin(x), 7) - 3', 'Mod((x + 1)**2, 5) - 4'];
+  for (const source of unsolved) expect(solveset(parse(source), x, Integers), source).toBeInstanceOf(ConditionSet);
+  // 2*Mod(x, 3) = 1 has no integer solution
+  expect(solveset(parse('2*Mod(x, 3) - 1'), x, Integers)).toBe(sj.EmptySet);
+  expect(String(solveset(parse('Mod(6*x, 10) - 4'), x, Integers))).toBe('ImageSet(Lambda(_n, 5*_n + 4), Integers)');
+  expect(String(solveset(parse('Mod(x, 3) - 1'), x, sj.Naturals0))).toBe('Intersection(ImageSet(Lambda(_n, 3*_n + 1), Integers), Naturals0)');
+  expect(String(solveset(parse('Mod(7**x, 41) - 15'), x, Integers))).toBe('ImageSet(Lambda(_n, 40*_n + 3), Naturals0)');
 });

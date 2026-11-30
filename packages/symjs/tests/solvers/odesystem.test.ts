@@ -9,6 +9,7 @@ import { add, checkodesol, diff, Dummy, dsolve, Eq, Integral, neg, NotImplemente
 import type { Expr } from '../../src/core/nodes';
 import { constantCount, solvesOdeSystem } from '../../../../tools/sympy-corpus/ode-checks';
 import { at, cast } from '../../src/core/guard';
+import { simpsol } from '../../src/solvers/odesystem';
 
 const [t] = symbols('t');
 const f = Fn('f');
@@ -478,4 +479,57 @@ it.each([
 it.each([0, 1])('solves a constant acceleration equation with forcing %i', (forcing) => {
   const ft = new UndefFn('f', [t]), eq = diff(ft, t, 2).sub(ft).sub(forcing);
   expect(sj.dsolveSystem([eq], [ft])).toEqual([[Eq(ft, parse('C1*exp(-t) + C2*exp(t)').sub(forcing))]]);
+});
+
+// expected values from SymPy 1.14 dsolve
+describe('linodesolve with matrix_exp_jordan_form, constant_renumber and simpsol', () => {
+  it('a repeated conjugate pair gives the real block of a Jordan chain', () => {
+    const ps = (s: string) => sj.parseExpr(s);
+    expect(String(dsolve([ps('Eq(Derivative(f(t), t), g(t) + h(t))'), ps('Eq(Derivative(g(t), t), -f(t) + k(t))'), ps('Eq(Derivative(h(t), t), k(t))'), ps('Eq(Derivative(k(t), t), -h(t))')]))).toBe(
+      'Eq(f(t), C1*t*sin(t) + C2*t*cos(t) + C3*sin(t) + C4*cos(t)),Eq(g(t), C1*t*cos(t) - C2*t*sin(t) + C3*cos(t) - C4*sin(t)),Eq(h(t), C1*sin(t) + C2*cos(t)),Eq(k(t), C1*cos(t) - C2*sin(t))',
+    );
+  });
+  it('a symbolic multiple of a Jordan matrix and a symbolic constant forcing', () => {
+    const ps = (s: string) => sj.parseExpr(s);
+    expect(String(dsolve([ps('Eq(Derivative(f(t), t), a*f(t) + a*g(t))'), ps('Eq(Derivative(g(t), t), a*g(t) + a*h(t))'), ps('Eq(Derivative(h(t), t), a*h(t))')]))).toBe(
+      'Eq(f(t), C1*exp(a*t) + C2*a*t*exp(a*t) + C3*a**2*t**2*exp(a*t)/2),Eq(g(t), C2*exp(a*t) + C3*a*t*exp(a*t)),Eq(h(t), C3*exp(a*t))',
+    );
+    // SymPy keeps Piecewise((-exp(-a*t)/a, Ne(a, 0)), (t, True))*exp(a*t) for the forcing
+    expect(String(dsolve([ps('Eq(Derivative(f(t), t), a*f(t) + 1)'), ps('Eq(Derivative(g(t), t), a*g(t) + 2)')]))).toBe('Eq(f(t), C1*exp(a*t) - 1/a),Eq(g(t), C2*exp(a*t) - 2/a)');
+  });
+  it('simpsol collects on the dependence and then on the constants', () => {
+    const [C1, C2] = symbols('C1 C2');
+    const simp = (rhs: string, wrt2?: readonly Expr[], evaluate = true) => String(simpsol([Eq(f(t), parse(rhs))], [t], wrt2, evaluate));
+    expect(simp('C1*(2*t + 2)*exp(t)/(t + 1) + C2*t', [C1, C2])).toBe('Eq(f(t), 2*C1*exp(t) + C2*t)');
+    expect(simp('C1*t*exp(t)/(t*exp(t) + exp(t)) + C2*exp(t)', [C1, C2])).toBe('Eq(f(t), C1*t/(t + 1) + C2*exp(t))');
+    expect(simp('C1*exp(t) + C2*exp(t)', [C1, C2])).toBe('Eq(f(t), (C1 + C2)*exp(t))');
+    expect(simp('C1*Integral(exp(t), t) + C2', [C1, C2])).toBe('Eq(f(t), C1*exp(t) + C2)');
+    expect(simp('C1*exp(t)', undefined, false)).toBe('Eq(f(t), C1*exp(t))');
+  });
+});
+
+describe('the other linear solvers of dsolve systems', () => {
+  const ps = (s: string) => sj.parseExpr(s);
+  it('variation of parameters for a symbolic coefficient', () => {
+    // SymPy: Piecewise((-t*exp(-a*t)/a - exp(-a*t)/a**2, Ne(a**2, 0)), (t**2/2, True))*exp(a*t), the same function
+    expect(String(dsolve([ps('Eq(Derivative(f(t), t), a*f(t) + t)'), ps('Eq(Derivative(g(t), t), a*g(t))')]))).toBe(
+      'Eq(f(t), C1*exp(a*t) + Piecewise((-t/a - 1/a**2, Ne(a, 0)), (t**2*exp(a*t)/2, True))),Eq(g(t), C2*exp(a*t))',
+    );
+  });
+  it('keeps the solution unsimplified on request', () => {
+    const eqs = [ps('Eq(Derivative(f(t), t), a*f(t) + a*g(t))'), ps('Eq(Derivative(g(t), t), a*g(t) + a*h(t))'), ps('Eq(Derivative(h(t), t), a*h(t))')];
+    expect(String(sj.dsolveSystem(eqs, undefined, t, undefined, { simplify: false }))).toBe(
+      'Eq(f(t), (C1 + C2*a*t + C3*a**2*t**2/2)*exp(a*t)),Eq(g(t), (C2 + C3*a*t)*exp(a*t)),Eq(h(t), C3*exp(a*t))',
+    );
+  });
+  it('the default hint raises NotImplementedError when no method applies', () => {
+    expect(() => dsolve(ps('Derivative(f(x), x, 3)**3 + f(x)**4 + sin(x)'), undefined, { hint: 'default' })).toThrow(NotImplementedError);
+  });
+});
+
+it('variation of parameters keeps its integral form unsimplified on request', () => {
+  const ps = (s: string) => sj.parseExpr(s);
+  expect(String(sj.dsolveSystem([ps('Eq(Derivative(f(t), t), a*f(t) + t)'), ps('Eq(Derivative(g(t), t), a*g(t))')], undefined, t, undefined, { simplify: false }))).toBe(
+    'Eq(f(t), (C1 + Piecewise(((-t/a - 1/a**2)*exp(-a*t), Ne(a, 0)), (t**2/2, True)))*exp(a*t)),Eq(g(t), C2*exp(a*t))',
+  );
 });

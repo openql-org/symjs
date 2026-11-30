@@ -45,11 +45,11 @@ import { cancel, fraction, together } from '../simplify/rational';
 import { radsimp } from '../simplify/radsimp';
 import { simplify } from '../simplify/simplify';
 import { factorTerms } from '../simplify/exprtools';
-import { asNumerDenom, asRealImag, isConstantTruth, isPolynomial } from '../core/methods';
+import { asIndependent, asNumerDenom, asRealImag, extractAdditively, isConstantTruth, isPolynomial } from '../core/methods';
 import { expandFunc } from '../functions/special/special';
 import { divisors, perfectPower } from '../ntheory/factor';
 import { sqrtDepth, sqrtdenest } from '../simplify/sqrtdenest';
-import { powdenest } from '../simplify/powsimp';
+import { powdenest, powsimp } from '../simplify/powsimp';
 import { isSym, splitVariadic, type Variadic } from '../core/variadic';
 
 const isZeroE = (e: Expr): boolean => {
@@ -2389,48 +2389,106 @@ export function invertEquation(eqIn: ExprLike, symbols: readonly Sym[] = [], opt
   const eq = sympify(eqIn);
   const syms = symbols.length ? [...symbols] : [...freeSymbols(eq)].filter((s) => s instanceof Sym);
   if (!syms.some((s) => eq.has(s))) return [eq, S.Zero];
-  const dep = (e: Expr) => syms.some((s) => e.has(s));
+  const independent = (e: Expr): [Expr, Expr] => asIndependent(e, syms);
+  const isExpNode = (e: Expr): boolean => e instanceof Pow && e.base.equals(S.E);
+  // SymPy _ispow: a power or an exponential (both are Pow here)
+  const ispow = (e: Expr): boolean => e instanceof Pow;
   let lhs = eq;
   let rhs: Expr = S.Zero;
-  for (let guard = 0; guard < 50; guard++) {
+  for (;;) {
     const was = lhs;
-    for (let g2 = 0; g2 < 50; g2++) {
+    for (;;) {
+      const [indep, dep] = independent(lhs);
       if (lhs instanceof Add) {
-        const indep = add(...lhs.args.filter((a) => !dep(a)));
-        if (indep instanceof Rational && indep.isZero) break;
-        lhs = add(...lhs.args.filter(dep));
+        if (indep.equals(S.Zero)) break;
+        lhs = dep;
         rhs = add(rhs, mul(-1, indep));
-      } else if (lhs instanceof Mul) {
-        const indep = mul(...lhs.args.filter((a) => !dep(a)));
-        if (indep instanceof Rational && indep.isOne) break;
-        lhs = mul(...lhs.args.filter(dep));
+      } else {
+        if (indep.equals(S.One)) break;
+        lhs = dep;
         rhs = mul(rhs, pow(indep, -1));
-      } else break;
+      }
     }
-    if (lhs instanceof Fn && lhs.name === 'log' && lhs.args.length === 1) {
-      rhs = exp(rhs);
-      lhs = first(lhs.args);
-    } else if (lhs instanceof Pow && lhs.base instanceof Constant && lhs.base.name === 'E') {
+    if (lhs instanceof Add) {
+      // the terms with the same dependence are collected: 1/x + a/x is (a + 1)/x
+      const terms = new Map<string, [Expr, Expr[]]>();
+      for (const term of lhs.args) {
+        const [i, d] = independent(term);
+        const entry = terms.get(d.key) ?? [d, []];
+        entry[1].push(i);
+        terms.set(d.key, entry);
+      }
+      if ([...terms.values()].some(([, i]) => i.length > 1)) lhs = add(...[...terms.values()].map(([d, i]) => mul(add(...i), d)));
+    }
+    if (lhs instanceof Add && rhs.equals(S.Zero) && lhs.args.length === 2 && !isPolynomial(lhs, ...syms)) {
+      const [a, b] = ordered(lhs.args);
+      const [ai, ad] = independent(defined(a, 'term'));
+      const [bi, bd] = independent(defined(b, 'term'));
+      if (ispow(ad) || ispow(bd)) {
+        const [aBase, aExp] = asBaseExp(ad);
+        const [bBase, bExp] = asBaseExp(bd);
+        if (aBase.equals(bBase) && extractAdditively(aExp, bExp) === undefined) {
+          lhs = powsimp(powdenest(mul(ad, pow(bd, -1))));
+          rhs = mul(-1, bi, pow(ai, -1));
+        } else {
+          const rat = mul(ad, pow(bd, -1));
+          const combined = powsimp(rat);
+          if (!combined.equals(rat)) {
+            lhs = combined;
+            rhs = mul(-1, bi, pow(ai, -1));
+          }
+        }
+      } else if (ai.equals(mul(-1, bi)) && ad instanceof Fn && bd instanceof Fn && ad.name === bd.name && ad.name !== 'Min' && ad.name !== 'Max') {
+        // a Function (Min and Max are not) has the same number of arguments in both terms
+        if (ad.args.length !== 1) throw new NotImplementedError('equal function with more than 1 argument');
+        lhs = add(first(ad.args), mul(-1, first(bd.args)));
+      }
+    } else if (lhs instanceof Mul && lhs.args.some(ispow)) lhs = powsimp(powdenest(lhs));
+    if (lhs instanceof Pow && isExpNode(lhs)) {
+      // exp is a function in SymPy, with log as its inverse
       rhs = log(rhs);
       lhs = lhs.exp;
+    } else if (lhs instanceof Fn) {
+      const inverse = SOLVE_INVERSES[lhs.name];
+      if (inverse !== undefined && lhs.args.length === 1) {
+        rhs = inverse(rhs);
+        lhs = first(lhs.args);
+      } else if (lhs.name === 'atan2') {
+        const [y, x] = [first(lhs.args), at(lhs.args, 1)];
+        lhs = mul(2, atan(mul(y, pow(add(pow(add(pow(x, 2), pow(y, 2)), S.Half), x), -1))));
+      } else if (rhs instanceof Fn && lhs.name === rhs.name) {
+        if (lhs.args.length === 1 && rhs.args.length === 1) {
+          lhs = first(lhs.args);
+          rhs = first(rhs.args);
+        } else if (lhs.args.length === rhs.args.length) throw new NotImplementedError('equal function with more than 1 argument');
+        else throw new RangeError('function with different numbers of args');
+      }
     }
-    if (!(rhs instanceof Rational && rhs.isZero) && lhs instanceof Pow && lhs.exp instanceof Rational && lhs.exp.isInteger && lhs.exp.isNegative) {
+    if (!rhs.equals(S.Zero) && lhs instanceof Pow && !isExpNode(lhs) && lhs.exp instanceof Rational && lhs.exp.isInteger && lhs.exp.isNegative) {
       lhs = pow(lhs, -1);
       rhs = pow(rhs, -1);
     }
-    if (lhs instanceof Pow && !(lhs.base instanceof Constant)) {
+    if (lhs instanceof Pow && !isExpNode(lhs)) {
       const intExp = lhs.exp instanceof Rational && lhs.exp.isInteger;
       const base = lhs.base;
-      const multi = syms.length > 1 && syms.filter((s) => base.has(s)).length > 1;
-      if ((intExp && opts.integerPower) || (!intExp && multi)) {
+      if ((intExp && opts.integerPower === true) || (!intExp && syms.length > 1 && syms.filter((s) => base.has(s)).length > 1)) {
         rhs = pow(rhs, pow(lhs.exp, -1));
         lhs = lhs.base;
       }
     }
-    if (lhs.key === was.key) break;
+    if (lhs.equals(was)) break;
   }
   return [rhs, lhs];
 }
+
+/** The functions whose SymPy `f.inverse()` `_invert` applies, by name. */
+const SOLVE_INVERSES: Readonly<Partial<Record<string, (e: Expr) => Expr>>> = {
+  log: (e) => exp(e), tan: (e) => atan(e), cot: (e) => fn('acot', [e]), tanh: (e) => fn('atanh', [e]), coth: (e) => fn('acoth', [e]),
+  sinh: (e) => fn('asinh', [e]), asin: (e) => sin(e), acos: (e) => cos(e), atan: (e) => tan(e), acot: (e) => fn('cot', [e]),
+  asec: (e) => fn('sec', [e]), acsc: (e) => fn('csc', [e]), asinh: (e) => sinh(e), acosh: (e) => cosh(e), atanh: (e) => tanh(e),
+  acoth: (e) => fn('coth', [e]), asech: (e) => fn('sech', [e]), acsch: (e) => fn('csch', [e]),
+  erf: (e) => fn('erfinv', [e]), erfc: (e) => fn('erfcinv', [e]), erfinv: (e) => fn('erf', [e]), erfcinv: (e) => fn('erfc', [e]),
+};
 
 // ---------------------------------------------------------------------------
 // Determinants, inverses and LU solutions of small symbolic matrices (SymPy solvers.py)

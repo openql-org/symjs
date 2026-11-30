@@ -3,28 +3,28 @@
 // Ported from SymPy 1.14 (solvers/solveset.py), BSD-3-Clause; see LICENSE.
 
 import type { Expr, ExprLike, FnName } from '../core/nodes';
-import { Add, Constant, Dummy, Fn, Mul, Pow, Rational, Rel, S, Special, Sym } from '../core/nodes';
+import { Add, Dummy, Float, Fn, Mul, Pow, Rational, Rel, S, Special, Sym } from '../core/nodes';
 import { isNegative, isNonNegative, isPositive } from '../core/assumptions';
 import { at, defined } from '../core/guard';
-import { add, mul, pow, sympify } from '../core/ops';
+import { add, div, mul, pow, realRoot, sub, sympify } from '../core/ops';
 import { fn, log } from '../functions/elementary/elementary';
 import { mapBottomUp, some, subs, xreplace } from '../core/traverse';
 import { NonlinearError, NotImplementedError } from '../core/errors';
 import { NoMatch, type NoMatchResult } from '../core/truth';
-import { Complexes, ConditionSet, EmptySet, FiniteSet, ImageSet, Integers, Interval, Reals, SetOp, type SetExpr, complement, imageSet, intersection, productSet, union } from '../sets/sets';
+import { Complexes, ConditionSet, Contains, EmptySet, FiniteSet, ImageSet, Integers, Interval, Reals, SetOp, type SetExpr, complement, conditionSet, contains, imageSet, intersection, isSubset, productSet, union } from '../sets/sets';
 import { factorTerms } from '../simplify/exprtools';
 import { polyCoefficients, rootsCubicFormula } from '../polys/poly';
 import { CRootOf } from '../polys/rootof';
-import { isNonzero } from '../core/public';
+import { isIrrational, isNonzero } from '../core/public';
 import { expand, expand_log } from '../simplify/expand';
 import { cancel } from '../simplify/rational';
 import { asEquation, denoms, linearEqToMatrix, nonlinsolve as finiteNonlinsolve, solve, solveAugmented } from './solve';
 import { periodicity, solveset } from './inequalities';
 import { decompogen } from './decompogen';
 import { functionRange } from './calculusutil';
-import { Tuple } from '../core/containers';
+import { Tuple, TupleNode } from '../core/containers';
 import { and } from '../core/boolalg';
-import { asNumerDenom, asRealImag } from '../core/methods';
+import { asIndependent, asNumerDenom, asRealImag } from '../core/methods';
 import { integerLog } from '../core/numberutils';
 import { compareKeys, sortKey } from '../printing/sortkey';
 import { Eq, Ne } from '../core/logic';
@@ -156,11 +156,255 @@ export function solveDecomposition(f: ExprLike, symbol: Sym, domain: SetExpr): S
   return values;
 }
 
-function invert(f: ExprLike, y: ExprLike, x: Sym, domain: SetExpr): [Expr, SetExpr] {
-  const expression = sympify(f), value = sympify(y);
-  if (![...expression.freeSymbols()].some((s) => s.equals(x)) || [...value.freeSymbols()].some((s) => s.equals(x))) throw new RangeError('invert: f must depend on x and y must be independent of x');
-  const solutions = solveset(add(expression, mul(-1, value)), x, domain);
-  return solutions instanceof ConditionSet ? [expression, FiniteSet.of(value)] : [x, solutions];
+const TRIG_NAMES: readonly string[] = ['sin', 'cos', 'tan', 'cot', 'sec', 'csc'];
+const HYPERBOLIC_NAMES: readonly string[] = ['sinh', 'cosh', 'tanh', 'coth', 'sech', 'csch'];
+const isTrigHypName = (name: string): boolean => TRIG_NAMES.includes(name) || HYPERBOLIC_NAMES.includes(name);
+/** The functions whose SymPy `inverse()` is defined, with that inverse (SymPy `f.inverse()`). */
+const FUNCTION_INVERSES: Readonly<Partial<Record<string, FnName | 'exp'>>> = {
+  log: 'exp', tan: 'atan', cot: 'acot', sinh: 'asinh', tanh: 'atanh', coth: 'acoth',
+  asin: 'sin', acos: 'cos', atan: 'tan', acot: 'cot', asec: 'sec', acsc: 'csc',
+  asinh: 'sinh', acosh: 'cosh', atanh: 'tanh', acoth: 'coth', asech: 'sech', acsch: 'csch',
+  erf: 'erfinv', erfc: 'erfcinv', erfinv: 'erf', erfcinv: 'erfc',
+};
+const isSetOp = (s: SetExpr, op: string): boolean => s instanceof SetOp && s.op === op;
+const exponentialOf = (f: Expr): boolean => f instanceof Pow && f.base.equals(S.E);
+const applyInverse = (name: FnName | 'exp', n: Expr): Expr => name === 'exp' ? pow(S.E, n) : fn(name, [n]);
+
+/** SymPy `_invert`: the inversion of f(x) = y in a domain. */
+function invertIn(fIn: ExprLike, yIn: ExprLike, x: Sym, domain: SetExpr): [Expr, SetExpr] {
+  const f = sympify(fIn), y = sympify(yIn);
+  if (![...f.freeSymbols()].some((s) => s.equals(x))) throw new RangeError("Inverse of constant function doesn't exist");
+  if ([...y.freeSymbols()].some((s) => s.equals(x))) throw new RangeError('y should be independent of x ');
+  const [x1, s] = isSubset(domain, Reals) === true ? invertRealSet(f, FiniteSet.of(y), x) : invertComplexSet(f, FiniteSet.of(y), x);
+  if (!x1.equals(x) || domain === Complexes || domain === Reals && !(s instanceof FiniteSet)) return [x1, s];
+  return [x1, intersection(s, domain)];
+}
+
+/** SymPy `_invert_real`. */
+function invertRealSet(f: Expr, gYs: SetExpr, symbol: Sym): [Expr, SetExpr] {
+  if (f.equals(symbol) || gYs === EmptySet) return [symbol, gYs];
+  const n = new Dummy('n', { real: true });
+  if (f instanceof Pow && exponentialOf(f)) return invertRealSet(f.exp, imageSet(n, log(n), gYs), symbol);
+  if (f instanceof Fn) {
+    const inverse = isTrigHypName(f.name) ? undefined : FUNCTION_INVERSES[f.name];
+    if (inverse !== undefined && f.args.length === 1) return invertRealSet(at(f.args, 0), imageSet(n, applyInverse(inverse, n), gYs), symbol);
+    if (f.name === 'abs') return invertAbs(at(f.args, 0), gYs, symbol);
+  }
+  if (f instanceof Add) {
+    const [g, h] = asIndependent(f, symbol);
+    if (!g.equals(S.Zero)) return invertRealSet(h, imageSet(n, sub(n, g), gYs), symbol);
+  }
+  if (f instanceof Mul) {
+    const [g, h] = asIndependent(f, symbol);
+    if (!g.equals(S.One)) return invertRealSet(h, imageSet(n, div(n, g), gYs), symbol);
+  }
+  if (f instanceof Pow) {
+    const { base, exp: expo } = f;
+    if (!expo.has(symbol)) {
+      if (expo instanceof Rational) {
+        // the exponent is in lowest terms: an even denominator has an odd numerator
+        if (expo.q % 2n === 0n) return invertRealSet(base, imageSet(n, realRoot(n, expo), intersection(gYs, Interval.of(0, S.Infinity))), symbol);
+        const res = imageSet(n, realRoot(n, expo), gYs);
+        if (expo.p % 2n === 0n) return invertRealSet(base, union(res, imageSet(n, mul(-1, n), res)), symbol);
+        return invertRealSet(base, res, symbol);
+      } else if (isIrrational(expo) === true) {
+        return invertRealSet(base, imageSet(n, realRoot(n, expo), intersection(gYs, Interval.of(0, S.Infinity))), symbol);
+      }
+    }
+    if (!base.has(symbol)) {
+      const rhs = at(gYs.args, 0);
+      if (isPositive(base) === true) return invertRealSet(expo, imageSet(n, div(log(n), log(base)), gYs), symbol);
+      if (isNegative(base) === true) {
+        if (!(rhs instanceof Rational && rhs.isInteger)) throw new RangeError(`${String(rhs)} is not an integer`);
+        if (!(base instanceof Rational && base.isInteger)) throw new RangeError(`${String(base)} is not an integer`);
+        const [s, exact] = integerLog(rhs.p, base.p);
+        return exact ? invertRealSet(expo, FiniteSet.of(Rational.of(s)), symbol) : [expo, EmptySet];
+      }
+      if (base.equals(S.Zero)) {
+        const one = Eq(rhs, 1);
+        if (one === S.true) return invertRealSet(expo, FiniteSet.of(S.Zero), symbol);
+        if (one === S.false) return [expo, EmptySet];
+      }
+    }
+  }
+  if (f instanceof Fn && isTrigHypName(f.name)) return invertTrigHypReal(f, gYs, symbol);
+  return [f, gYs];
+}
+
+/** The real inverse branches, period and range of each trigonometric function (SymPy `_trig_inverses`). */
+function trigInverses(name: string): [readonly ((y: Expr) => Expr)[], Expr, SetExpr] {
+  const outside = (): SetExpr => union(Interval.of(S.NegativeInfinity, -1), Interval.of(1, S.Infinity));
+  const twoPi = mul(2, S.Pi);
+  switch (name) {
+    case 'sin': return [[(y) => fn('asin', [y]), (y) => sub(S.Pi, fn('asin', [y]))], twoPi, Interval.of(-1, 1)];
+    case 'cos': return [[(y) => fn('acos', [y]), (y) => mul(-1, fn('acos', [y]))], twoPi, Interval.of(-1, 1)];
+    case 'tan': return [[(y) => fn('atan', [y])], S.Pi, Reals];
+    case 'cot': return [[(y) => fn('acot', [y])], S.Pi, Reals];
+    case 'sec': return [[(y) => fn('asec', [y]), (y) => mul(-1, fn('asec', [y]))], twoPi, outside()];
+    default: return [[(y) => fn('acsc', [y]), (y) => sub(S.Pi, fn('acsc', [y]))], twoPi, outside()];
+  }
+}
+
+/** The part of the values in the domain of an inverse, or undefined when the check is not decided (SymPy `_invert_trig_hyp_real`). */
+function hyperbolicDomain(gYs: SetExpr, restricted: SetExpr, pending: string): SetExpr | undefined {
+  if (!isSetOp(restricted, pending)) return restricted;
+  return gYs instanceof FiniteSet ? gYs : undefined;
+}
+
+/** SymPy `_invert_trig_hyp_real`. */
+function invertTrigHypReal(f: Fn, gYs: SetExpr, symbol: Sym): [Expr, SetExpr] {
+  const arg = at(f.args, 0);
+  if (HYPERBOLIC_NAMES.includes(f.name)) {
+    const n = new Dummy('n', { real: true });
+    const image = (name: FnName, sign: 1 | -1, values: SetExpr): SetExpr => imageSet(n, mul(sign, fn(name, [n])), values);
+    const both = (name: FnName, values: SetExpr): SetExpr => union(image(name, 1, values), image(name, -1, values));
+    switch (f.name) {
+      case 'sinh': return invertRealSet(arg, image('asinh', 1, gYs), symbol);
+      case 'cosh': {
+        const values = hyperbolicDomain(gYs, intersection(gYs, Interval.of(1, S.Infinity)), 'Intersection');
+        return values === undefined ? [f, gYs] : invertRealSet(arg, both('acosh', values), symbol);
+      }
+      case 'sech': {
+        const values = hyperbolicDomain(gYs, intersection(gYs, Interval.Lopen(0, 1)), 'Intersection');
+        return values === undefined ? [f, gYs] : invertRealSet(arg, both('asech', values), symbol);
+      }
+      case 'tanh': {
+        const values = hyperbolicDomain(gYs, intersection(gYs, Interval.open(-1, 1)), 'Intersection');
+        return values === undefined ? [f, gYs] : invertRealSet(arg, image('atanh', 1, values), symbol);
+      }
+      case 'coth': {
+        const values = hyperbolicDomain(gYs, complement(gYs, Interval.of(-1, 1)), 'Complement');
+        return values === undefined ? [f, gYs] : invertRealSet(arg, image('acoth', 1, values), symbol);
+      }
+      default: {
+        const values = hyperbolicDomain(gYs, complement(gYs, FiniteSet.of(S.Zero)), 'Complement');
+        return values === undefined ? [f, gYs] : invertRealSet(arg, image('acsch', 1, values), symbol);
+      }
+    }
+  }
+  if (!(gYs instanceof FiniteSet)) return [f, gYs];
+  const [invs, period, rng] = trigInverses(f.name);
+  const n = new Dummy('n', { integer: true });
+  const returnSet = (g: Expr): SetExpr => {
+    const images = union(...invs.map((inv) => imageSet(n, add(mul(period, n), inv(g)), Integers)));
+    const [invF, invGYs] = invertRealSet(arg, images, symbol);
+    if (invF.equals(symbol)) return conditionSet(symbol, contains(rng, g), invGYs);
+    return conditionSet(symbol, Eq(f, g), Reals);
+  };
+  return [symbol, union(...gYs.args.map(returnSet))];
+}
+
+/** The complex inverse branches of a trigonometric function at n (SymPy `_invert_trig_hyp_complex.inv`). */
+function trigComplexInverses(name: string, n: Expr): readonly ((a: Expr) => Expr)[] {
+  const turn = mul(2, n, S.Pi);
+  if (name === 'sin' || name === 'csc') {
+    const F: FnName = name === 'sin' ? 'asin' : 'acsc';
+    return [(a) => add(turn, fn(F, [a])), (a) => add(turn, S.Pi, mul(-1, fn(F, [a])))];
+  }
+  if (name === 'cos' || name === 'sec') {
+    const F: FnName = name === 'cos' ? 'acos' : 'asec';
+    return [(a) => add(turn, fn(F, [a])), (a) => sub(turn, fn(F, [a]))];
+  }
+  const F: FnName = name === 'tan' ? 'atan' : 'acot';
+  return [(a) => add(mul(n, S.Pi), fn(F, [a]))];
+}
+
+/** The complex inverse branches, period and excluded values of each hyperbolic function (SymPy `_hyp_inverses`). */
+function hyperbolicComplexInverses(name: string): [readonly ((y: Expr) => Expr)[], Expr, readonly Expr[]] {
+  const iPi = mul(S.I, S.Pi), twoIPi = mul(2, S.I, S.Pi);
+  switch (name) {
+    case 'sinh': return [[(y) => fn('asinh', [y]), (y) => sub(iPi, fn('asinh', [y]))], twoIPi, []];
+    case 'cosh': return [[(y) => fn('acosh', [y]), (y) => mul(-1, fn('acosh', [y]))], twoIPi, []];
+    case 'tanh': return [[(y) => fn('atanh', [y])], iPi, [S.NegOne, S.One]];
+    case 'coth': return [[(y) => fn('acoth', [y])], iPi, [S.NegOne, S.One]];
+    case 'sech': return [[(y) => fn('asech', [y]), (y) => mul(-1, fn('asech', [y]))], twoIPi, [S.Zero]];
+    default: return [[(y) => fn('acsch', [y]), (y) => sub(iPi, fn('acsch', [y]))], twoIPi, [S.Zero]];
+  }
+}
+
+/** SymPy `_invert_trig_hyp_complex`. */
+function invertTrigHypComplex(f: Fn, gYs: SetExpr, symbol: Sym): [Expr, SetExpr] {
+  if (!(gYs instanceof FiniteSet)) return [f, gYs];
+  const arg = at(f.args, 0);
+  const n = new Dummy('n', { integer: true });
+  if (TRIG_NAMES.includes(f.name)) {
+    const invs = union(...trigComplexInverses(f.name, n).map((L) => union(...gYs.args.map((g) => imageSet(n, L(g), Integers)))));
+    return invertComplexSet(arg, invs, symbol);
+  }
+  const [invs, period, excl] = hyperbolicComplexInverses(f.name);
+  const returnSet = (g: Expr): SetExpr => {
+    const images = union(...invs.map((inv) => imageSet(n, add(mul(period, n), inv(g)), Integers)));
+    const [invF, invGYs] = invertComplexSet(arg, images, symbol);
+    if (invF.equals(symbol)) return conditionSet(symbol, and(...excl.map((e) => Ne(g, e))), invGYs);
+    return conditionSet(symbol, Eq(f, g), Complexes);
+  };
+  return [symbol, union(...gYs.args.map(returnSet))];
+}
+
+/** SymPy `_invert_complex`. */
+function invertComplexSet(f: Expr, gYs: SetExpr, symbol: Sym): [Expr, SetExpr] {
+  if (f.equals(symbol) || gYs === EmptySet) return [symbol, gYs];
+  const n = new Dummy('n');
+  if (f instanceof Add) {
+    const [g, h] = asIndependent(f, symbol);
+    if (!g.equals(S.Zero)) return invertComplexSet(h, imageSet(n, sub(n, g), gYs), symbol);
+  }
+  if (f instanceof Mul) {
+    const [g, h] = asIndependent(f, symbol);
+    if (!g.equals(S.One)) {
+      if (g === S.NegativeInfinity || g === S.ComplexInfinity || g === S.Infinity) return [h, EmptySet];
+      return invertComplexSet(h, imageSet(n, div(n, g), gYs), symbol);
+    }
+  }
+  if (f instanceof Pow && f.exp instanceof Rational && gYs instanceof FiniteSet && gYs.args.length === 1 && at(gYs.args, 0).equals(S.Zero) && f.exp.isPositive) {
+    return invertComplexSet(f.base, gYs, symbol);
+  }
+  if (f instanceof Fn && !isTrigHypName(f.name)) {
+    const inverse = FUNCTION_INVERSES[f.name];
+    if (inverse !== undefined && f.args.length === 1) return invertComplexSet(at(f.args, 0), imageSet(n, applyInverse(inverse, n), gYs), symbol);
+  }
+  if (f instanceof Pow && exponentialOf(f)) {
+    if (gYs instanceof ImageSet) {
+      const variables = gYs.variable instanceof TupleNode ? gYs.variable.args : [gYs.variable];
+      const k = new Dummy(`k${variables.length}`);
+      const expr = add(mul(S.I, add(mul(2, k, S.Pi), fn('arg', [gYs.expr]))), log(fn('abs', [gYs.expr])));
+      const invs = new ImageSet(new TupleNode([k, ...variables]), expr, productSet(...[k, ...variables].map(() => Integers)));
+      return invertComplexSet(f.exp, invs, symbol);
+    }
+    if (gYs instanceof FiniteSet) {
+      const invs = union(...gYs.args.filter((g) => !g.equals(S.Zero)).map((g) => imageSet(n, add(mul(S.I, add(mul(2, n, S.Pi), fn('arg', [g]))), log(fn('abs', [g]))), Integers)));
+      return invertComplexSet(f.exp, invs, symbol);
+    }
+  }
+  if (f instanceof Fn && isTrigHypName(f.name)) return invertTrigHypComplex(f, gYs, symbol);
+  return [f, gYs];
+}
+
+/** SymPy `_invert_abs`: the inversion of |f| = y with the conditions on the values. */
+function invertAbs(f: Expr, gYs: SetExpr, symbol: Sym): [Expr, SetExpr] {
+  if (!(gYs instanceof FiniteSet)) {
+    const pos = intersection(gYs, Interval.of(0, S.Infinity));
+    const [pargF, pargSet] = invertRealSet(f, pos, symbol);
+    const [nargF, nargSet] = invertRealSet(mul(-1, f), pos, symbol);
+    if (!pargF.equals(nargF)) throw new NotImplementedError('invert_abs: the two branches do not reduce to the same expression');
+    return [pargF, union(nargSet, pargSet)];
+  }
+  const unknown: Expr[] = [];
+  for (const a of gYs.args) {
+    const ok = a instanceof Rational || a instanceof Float ? isNonNegative(a) : isPositive(a);
+    if (ok === undefined) unknown.push(a);
+    else if (!ok) return [symbol, EmptySet];
+  }
+  const conditions = unknown.length ? and(...unknown.map((i) => containsProposition(i, Interval.of(0, S.Infinity)))) : S.true;
+  const n = new Dummy('n', { real: true });
+  const [gX, values] = invertRealSet(f, union(imageSet(n, n, gYs), imageSet(n, mul(-1, n), gYs)), symbol);
+  return [gX, conditionSet(gX, conditions, values)];
+}
+
+/** SymPy `Contains(x, s)`: the decided membership, or the unevaluated proposition. */
+function containsProposition(x: Expr, s: SetExpr): Expr {
+  const decided = contains(s, x);
+  return decided === S.true || decided === S.false ? decided : new Contains(x, s);
 }
 
 /**
@@ -180,7 +424,7 @@ function invert(f: ExprLike, y: ExprLike, x: Sym, domain: SetExpr): [Expr, SetEx
  * ```
  */
 export function invertComplex(f: ExprLike, y: ExprLike, x: Sym): [Expr, SetExpr] {
-  return invert(f, y, x, Complexes);
+  return invertIn(f, y, x, Complexes);
 }
 
 /**
@@ -194,41 +438,7 @@ export function invertComplex(f: ExprLike, y: ExprLike, x: Sym): [Expr, SetExpr]
  * @see SymPy `sympy.solvers.solveset.invert_real`
  */
 export function invertReal(f: ExprLike, y: ExprLike, x: Sym): [Expr, SetExpr] {
-  const expression = sympify(f), value = sympify(y);
-  if (![...expression.freeSymbols()].some((s) => s.equals(x)) || [...value.freeSymbols()].some((s) => s.equals(x))) throw new RangeError('invert: f must depend on x and y must be independent of x');
-  const visit = (e: Expr, values: readonly Expr[]): [Expr, SetExpr] => {
-    if (e.equals(x) || values.length === 0) {
-      const known = values.filter((v) => v instanceof Fn && v.name === 'acsch' && (isPositive(at(v.args, 0)) === true || isNegative(at(v.args, 0)) === true));
-      return [x, union(FiniteSet.of(...known), intersection(FiniteSet.of(...values.filter((v) => !known.includes(v))), Reals))];
-    }
-    if (e instanceof Add || e instanceof Mul) {
-      const independent = e.args.filter((a) => !a.has(x));
-      if (independent.length) {
-        const dependent = e.args.filter((a) => a.has(x));
-        const c = e instanceof Add ? add(...independent) : mul(...independent);
-        return visit(e instanceof Add ? add(...dependent) : mul(...dependent), values.map((v) => e instanceof Add ? add(v, mul(-1, c)) : mul(v, pow(c, -1))));
-      }
-    }
-    if (e instanceof Fn) {
-      const arg = at(e.args, 0);
-      if (e.name === 'log') return visit(arg, values.map((v) => pow(S.E, v)));
-      if (e.name === 'abs' && values.every((v) => isNonNegative(v) === true)) return visit(arg, values.flatMap((v) => [v, mul(-1, v)]));
-      const inverse: Readonly<Partial<Record<FnName, FnName>>> = { sinh: 'asinh', cosh: 'acosh', tanh: 'atanh', coth: 'acoth', sech: 'asech', csch: 'acsch' };
-      const name = inverse[e.name];
-      if (name !== undefined) {
-        return visit(arg, values.flatMap((v) => {
-          const root = fn(name, [v]);
-          return e.name === 'cosh' || e.name === 'sech' ? [mul(-1, root), root] : [root];
-        }));
-      }
-    }
-    if (e instanceof Pow && !e.base.has(x) && isPositive(e.base) === true) return visit(e.exp, values.filter((v) => !v.equals(S.Zero)).map((v) => mul(log(v), pow(log(e.base), -1))));
-    if (e instanceof Pow && e.exp instanceof Constant && (e.exp.name === 'pi' || e.exp.name === 'E') && values.every((v) => isNegative(v) === true)) return [x, EmptySet];
-    const results = values.map((v) => invert(e, v, x, Reals));
-    if (results.every(([lhs]) => lhs.equals(x))) return [x, union(...results.map(([, rhs]) => rhs))];
-    return [e, FiniteSet.of(...values)];
-  };
-  return visit(expression, [value]);
+  return invertIn(f, y, x, Reals);
 }
 
 /**

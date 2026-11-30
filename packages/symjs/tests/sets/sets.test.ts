@@ -1603,3 +1603,14 @@ describe('SetKind', () => {
     expect(String(Sets.asRelational(d, x))).toBe('(Eq(x, 2) | Eq(x, 4)) ^ (Eq(x, 1) | Eq(x, 2) | Eq(x, 3))');
   });
 });
+
+describe('integer sets contain an integer-valued expression by its assumptions', () => {
+  it('asks for the sign in Naturals and Naturals0', () => {
+    const k = new sj.Sym('k', { integer: true }), m = new sj.Sym('m', { integer: true, nonnegative: true });
+    expect(Sets.containsQ(Sets.Integers, k)).toBe(true);
+    expect(Sets.containsQ(Sets.Naturals0, m)).toBe(true);
+    expect(Sets.containsQ(Sets.Naturals, m)).toBeUndefined();
+    expect(Sets.containsQ(Sets.Naturals0, k)).toBeUndefined();
+    expect(Sets.containsQ(Sets.Integers, new sj.Sym('y'))).toBeUndefined();
+  });
+});

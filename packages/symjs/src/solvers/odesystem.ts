@@ -11,20 +11,24 @@
 
 import { NotImplementedError } from '../core/errors';
 import type { Expr, ExprLike } from '../core/nodes';
-import { Derivative, Dummy, I, Integral, Order, Mul, Pow, Rational, Rel, S, Sym, UndefFn } from '../core/nodes';
-import { asNumerDenom, getO, removeO } from '../core/methods';
+import { Add, Derivative, Dummy, I, Integral, Order, Mul, Pow, Rational, Rel, S, Sym, UndefFn } from '../core/nodes';
+import { asIndependent, asNumerDenom, getO, isPolynomial, removeO } from '../core/methods';
+import { ordered } from '../core/match';
 import { at, cast, defined, first, getOrThrow } from '../core/guard';
 import { isIntegerQ, isReal } from '../core/assumptions';
 import { SymFunction } from '../core/undef';
-import { add, exp, mul, pow, sympify } from '../core/ops';
-import { xreplace } from '../core/traverse';
+import { add, div, exp, mul, pow, sympify } from '../core/ops';
+import { mapBottomUp, some, xreplace } from '../core/traverse';
+import { compareKeys, sortKey } from '../printing/sortkey';
 import { diff } from '../calculus/diff';
 import { doit } from '../calculus/doit';
 import { Eq } from '../core/logic';
 import { NoMatch, type NoMatchResult } from '../core/truth';
 import { cos, im, log, re, sin, sinh, fn } from '../functions/elementary/elementary';
 import { factor } from '../polys/sympoly';
-import { cancel } from '../simplify/rational';
+import { cancel, ratsimp, together } from '../simplify/rational';
+import { factorTerms, signsimp } from '../simplify/exprtools';
+import { radsimp } from '../simplify/sqrtdenest';
 import { separatevars } from '../simplify/separatevars';
 import { expand, expandMul, expandMulOnly } from '../simplify/expand';
 import { collect } from '../simplify/radsimp';
@@ -36,7 +40,8 @@ import { integrate } from '../integrals/integrate';
 import { Matrix } from '../matrices/matrix';
 import { analyticFunc, jordanForm, stronglyConnectedComponents } from '../matrices/linalg';
 import { asEquation, linearEqToMatrix, nonlinsolve, solve } from './solve';
-import { solveIcs } from './odesimp';
+import { constantRenumber, solveIcs } from './odesimp';
+import { TupleNode } from '../core/containers';
 
 /** The single-equation dsolve, registered by solvers/ode.ts (which imports this module). */
 let dsolveOne: (eq: Expr, f: Expr) => Expr | Expr[] = () => {
@@ -70,17 +75,103 @@ const isOne = (e: Expr) => e instanceof Rational && e.p === 1n && e.q === 1n;
  * ```
  */
 export function dsolveSystem(eqsIn: readonly ExprLike[], funcsIn?: readonly UndefFn[], t?: Sym, ics?: ReadonlyMap<Expr, ExprLike>, options: { simplify?: boolean; doit?: boolean } = {}): Expr[][] {
-  const sols = dsolveSystemAll(eqsIn, funcsIn, options);
+  // SymPy dsolve_system renumbers the constants of each solution in order of appearance
+  const variables = [...new Map(eqsIn.flatMap((e) => [...sympify(e).freeSymbols()]).map((s) => [s.key, s])).values()];
+  // the constants are numbered on the solution with the terms of each exponential collected, as in SymPy's P*exp(J*t)*C
+  const collected = (e: Expr): Expr => {
+    const eq = cast(e, Rel, 'solution');
+    const gens = subexprs(eq.rhs, (v) => v instanceof Pow && v.base.equals(S.E));
+    return gens.length ? Eq(eq.lhs, collect(eq.rhs, gens)) : e;
+  };
+  const raw = dsolveSystemAll(eqsIn, funcsIn, options);
+  const sols = raw.map((family) => outsideLinearSolver.has(family) ? family : [...constantRenumber(new TupleNode(linodesolveForm.has(family) ? family : family.map(collected)), variables).args]);
   const funcs = funcsIn ?? findFunctions(eqsIn.map(sympify));
   if (t !== undefined && funcs.some((f) => !first(f.args).equals(t))) throw new RangeError('dsolveSystem: inconsistent independent variable');
-  if (ics === undefined) return sols;
-  const parameters = new Set(eqsIn.flatMap((e) => [...sympify(e).freeSymbols()].map((s) => s.key)));
-  return sols.map((family) => {
-    const constants = [...new Map(family.flatMap((e) => [...e.freeSymbols()].filter((s) => s instanceof Sym)).filter((s) => !parameters.has(s.key)).map((s) => [s.key, s])).values()];
-    const values = solveIcs(family, funcs, constants, ics);
-    return family.map((e) => xreplace(e, [...values]));
+  const parameters = new Set(variables.map((s) => s.key));
+  const constantsOf = (family: readonly Expr[]): Sym[] => ordered([...new Map(family.flatMap((e) => [...e.freeSymbols()].filter((s) => s instanceof Sym)).filter((s) => !parameters.has(s.key)).map((s) => [s.key, s])).values()]).filter((s) => s instanceof Sym);
+  const independent = cast(first(first(funcs).args), Sym);
+  return sols.map((family, i) => {
+    let result = family;
+    // SymPy simplifies after applying the initial conditions; the constants they fix are numbers whose
+    // radicals simpsol would only rationalize, so the general solution is simplified first
+    if (options.simplify !== false && !outsideLinearSolver.has(at(raw, i))) result = simpsol(result, [independent], constantsOf(result), options.doit !== false);
+    if (ics !== undefined) {
+      const values = solveIcs(result, funcs, constantsOf(result), ics);
+      result = result.map((e) => xreplace(e, [...values]));
+    }
+    return result;
   });
 }
+
+/** SymPy `expand_mul`: distribute products over sums only. */
+const expandMulHint = (e: Expr, deep = true): Expr => expand(e, { mul: true, multinomial: false, power_exp: false, power_base: false, log: false, basic: false, deep });
+const isExpNode = (e: Expr): e is Pow => e instanceof Pow && e.base.equals(S.E);
+const hasAny = (e: Expr, xs: readonly Expr[]): boolean => xs.some((x) => e.has(x));
+/** The bottom-up replacement of every exponential with exp(f(argument)). */
+const mapExp = (e: Expr, f: (a: Expr) => Expr): Expr => mapBottomUp(e, (node) => isExpNode(node) ? exp(f(node.exp)) : node);
+
+/**
+ * Simplifies the solutions of a system of ODEs: collects the terms on their dependence on `wrt1`, then
+ * their coefficients on `wrt2`, after evaluating the integrals when `doit` is set.
+ *
+ * @param sol - The solution equations.
+ * @param wrt1 - The symbols to collect on first (the independent variable).
+ * @param wrt2 - The symbols to collect the coefficients on (the integration constants).
+ * @param evaluateIntegrals - Evaluate the unevaluated integrals first (SymPy `doit`).
+ * @returns The simplified solution equations.
+ * @see SymPy `sympy.solvers.ode.systems.simpsol`
+ * @example
+ * ```ts
+ * import { Eq, ex, simpsol, symbols } from '@symjs/symjs';
+ *
+ * const [t, C1, C2] = symbols('t C1 C2');
+ * simpsol([Eq(ex`f(t)`, ex`C1*exp(t) + C2*exp(t)`)], [t], [C1, C2]); // => [Eq(f(t), (C1 + C2)*exp(t))]
+ * ```
+ */
+export function simpsol(sol: readonly Expr[], wrt1: readonly Expr[], wrt2: readonly Expr[] | undefined, evaluateIntegrals = true): Expr[] {
+  const canonicalise = (a: Expr): Expr => {
+    const [num, den] = asNumerDenom(factorTerms(a));
+    return div(collect(expandMulHint(num), [...wrt1]), den);
+  };
+  const simpdep = (term: Expr): Expr => mapExp(powsimp(term), canonicalise);
+  const simpcoeff = (c0: Expr, w2: readonly Expr[] | undefined): Expr => {
+    let c = together(c0);
+    if (isPolynomial(c)) c = ratsimp(radsimp(c));
+    const rest = ordered([...c.freeSymbols()].filter((s) => !(w2 ?? []).some((w) => w.equals(s))));
+    return together(collect(c, [...(w2 ?? []), ...rest]));
+  };
+  const simpCoeffDep = (e: Expr, w1: readonly Expr[], w2?: readonly Expr[]): Expr => {
+    const expanded = mapBottomUp(e, (node) => node instanceof Mul && node.args.some((a) => a instanceof Add && hasAny(a, w1)) ? expandMulHint(node, false) : node);
+    const dc = new Map<string, [Expr, Expr]>();
+    for (const term of expanded instanceof Add ? expanded.args : [expanded]) {
+      const [c, independentPart] = asIndependent(term, [...w1], { asAdd: false });
+      // factor_terms of the whole right-hand side has already cancelled a dependence that factor_terms removes
+      const dep = simpdep(independentPart);
+      const entry = dc.get(dep.key);
+      dc.set(dep.key, entry === undefined ? [dep, c] : [dep, add(entry[1], c)]);
+    }
+    return add(...[...dc.values()].map(([d, c]) => {
+      const simplified = simpcoeff(c, w2);
+      return mul(w2 === undefined ? simplified : simpCoeffDep(simplified, w2), d);
+    }));
+  };
+  const integrals = new Map<string, Expr>();
+  if (evaluateIntegrals) {
+    for (const s of sol) {
+      some(s, (e) => {
+        if (e instanceof Integral && !integrals.has(e.key)) integrals.set(e.key, doit(factorTerms(e)));
+        return false;
+      });
+    }
+  }
+  return sol.map((s) => {
+    const eq = cast(s, Rel, 'solution');
+    let rhs = integrals.size ? mapBottomUp(eq.rhs, (e) => integrals.get(e.key) ?? e) : eq.rhs;
+    rhs = signsimp(simpCoeffDep(factorTerms(rhs), wrt1, wrt2));
+    return Eq(eq.lhs, rhs);
+  });
+}
+
 
 /**
  * Solves an ODE system for each function's highest derivative.
@@ -170,6 +261,100 @@ export function linodesolveType(A: Matrix, t: Sym, b?: Matrix): Map<string, stri
 
 const derivativeOf = (f: UndefFn, t: Sym, k: number) => new Derivative([f, t, Rational.of(k)]);
 
+/**
+ * The solutions found outside SymPy's dsolve_system (its nonlinear and variable-coefficient fallbacks in
+ * dsolve), whose constants are neither renumbered nor simplified with simpsol.
+ */
+const outsideLinearSolver = new WeakSet<readonly Expr[]>();
+const unsimplified = (family: Expr[]): Expr[] => {
+  outsideLinearSolver.add(family);
+  return family;
+};
+
+/** The solutions in the raw form of SymPy's linodesolve, numbered as they are. */
+const linodesolveForm = new WeakSet<readonly Expr[]>();
+const linodesolveRaw = (family: Expr[]): Expr[] => {
+  linodesolveForm.add(family);
+  return family;
+};
+
+/**
+ * SymPy `matrix_exp_jordan_form`: P and exp(J*t) with exp(A*t) = P*exp(J*t)*P**-1, the Jordan chains taken
+ * in the order of their eigenvalues and a conjugate pair of a real matrix given as a real block.
+ */
+function matrixExpJordanForm(A: Matrix, t: Sym): [Matrix, Matrix] {
+  const n = A.rows;
+  const [P, J] = jordanForm(A);
+  const chains = new Map<string, [Expr, Matrix[][]]>();
+  for (let i = 0; i < n;) {
+    const e = J.get(i, i);
+    let size = 1;
+    while (i + size < n && J.get(i + size - 1, i + size).equals(S.One)) size++;
+    const entry = chains.get(e.key) ?? [e, []];
+    entry[1].push(Array.from({ length: size }, (_, k) => P.col(i + k)));
+    chains.set(e.key, entry);
+    i += size;
+  }
+  const sorted = [...chains.values()].sort(([a], [b]) => compareKeys(sortKey(a), sortKey(b)));
+  const isRealMatrix = !A.data.some((e) => e.has(S.I));
+  const blocks: Matrix[] = [];
+  const vectors: Matrix[] = [];
+  const seenConjugate = new Set<string>();
+  const factorial = (k: number): Expr => Rational.of(Array.from({ length: k }, (_, i) => BigInt(i + 1)).reduce((a, b) => a * b, 1n));
+  for (const [e, eigenChains] of sorted) {
+    const conjugate = fn('conjugate', [e]);
+    for (const chain of eigenChains) {
+      const size = chain.length;
+      if (isRealMatrix && !e.equals(conjugate) && chains.has(conjugate.key)) {
+        if (seenConjugate.has(e.key)) continue;
+        seenConjugate.add(conjugate.key);
+        const exprt = exp(mul(re(e), t));
+        const imrt = mul(im(e), t);
+        const imblock = [[cos(imrt), sin(imrt)], [mul(-1, sin(imrt)), cos(imrt)]];
+        blocks.push(Matrix.fromFunction(2 * size, 2 * size, (i, j) => {
+          const [bi, bj] = [Math.floor(i / 2), Math.floor(j / 2)];
+          if (bj < bi) return S.Zero;
+          return mul(exprt, at(at(imblock, i % 2), j % 2), pow(t, bj - bi), pow(factorial(bj - bi), -1));
+        }));
+        for (const v of chain) vectors.push(v.map((x) => re(x)), v.map((x) => im(x)));
+      } else {
+        vectors.push(...chain);
+        blocks.push(Matrix.fromFunction(size, size, (i, j) => j >= i ? mul(exp(mul(e, t)), pow(t, j - i), pow(factorial(j - i), -1)) : S.Zero));
+      }
+    }
+  }
+  // the block and its first row for each row of exp(J*t)
+  const rowBlocks = blocks.flatMap((block, k) => {
+    const offset = blocks.slice(0, k).reduce((sum, b) => sum + b.rows, 0);
+    return Array.from({ length: block.rows }, () => [block, offset] as const);
+  });
+  const expJ = Matrix.fromFunction(n, n, (i, j) => {
+    const [block, offset] = at(rowBlocks, i);
+    return j >= offset && j < offset + block.rows ? block.get(i - offset, j - offset) : S.Zero;
+  });
+  return [Matrix.fromFunction(n, n, (i, j) => at(vectors, j).get(i, 0)), expJ];
+}
+
+/**
+ * SymPy `linodesolve` for a constant coefficient matrix (types 1 and 2): P*exp(J*t)*C, or
+ * P*exp(J*t)*(Integral(exp(-J*t)*P**-1*b) + C) with forcing, each component collected on its exponentials.
+ */
+function linodesolveConstant(A: Matrix, t: Sym, b: Matrix | undefined): Expr[] {
+  const n = A.rows;
+  const Cvect = Matrix.col(...Array.from({ length: n }, () => new Dummy('C')));
+  const [P0, J] = matrixExpJordanForm(A, t);
+  const P = P0.map((e) => simplify(e));
+  let solVector: Expr[];
+  if (b === undefined) solVector = [...P.mul(J.mul(Cvect)).data];
+  else {
+    const Jinv = J.map((e) => xreplace(e, [[t, mul(-1, t)]]));
+    const integrals = Jinv.mul(P.inv()).mul(b).map((e) => isZero(e) ? S.Zero : new Integral([e, t]));
+    solVector = P.mul(J).mul(integrals.add(Cvect)).data.map((e) => expandMulHint(e));
+  }
+  const gens = ordered(solVector.flatMap((s) => subexprs(s, (v) => v instanceof Pow && v.base.equals(S.E))));
+  return solVector.map((s) => collect(s, gens, { exact: true }));
+}
+
 /** Every solution list of the system. */
 function dsolveSystemAll(eqsIn: readonly ExprLike[], funcsIn: readonly UndefFn[] | undefined, options: { simplify?: boolean; doit?: boolean }): Expr[][] {
   const eqs = eqsIn.map((e) => {
@@ -196,7 +381,7 @@ function dsolveSystemAll(eqsIn: readonly ExprLike[], funcsIn: readonly UndefFn[]
       if (firstOrder.data.every(isZero) && !isZero(lead.det())) {
         const acceleration = lead.inv().mul(zeroOrder);
         const modes = secondOrderModes(acceleration, funcs, t);
-        if (modes) return [funcs.map((f, i) => Eq(f, finish(modes.get(i, 0))))];
+        if (modes) return [unsimplified(funcs.map((f, i) => Eq(f, finish(modes.get(i, 0)))))];
       }
       for (const q of [S.One, t]) {
         const dq = diff(q, t);
@@ -260,7 +445,7 @@ function dsolveSystemAll(eqsIn: readonly ExprLike[], funcsIn: readonly UndefFn[]
       });
       nl = nl.map((family) => family.map((e) => xreplace(xreplace(e, rename), protect.map(([s, d]) => [d, s]))));
     }
-    return nl ?? triangularSystem(eqs, funcs, options);
+    return (nl ?? triangularSystem(eqs, funcs, options)).map(unsimplified);
   }
   const [M, rhs] = lin;
   const Md = Matrix.fromFunction(n, n, (i, j) => M.get(i, j));
@@ -302,8 +487,14 @@ function dsolveSystemAll(eqsIn: readonly ExprLike[], funcsIn: readonly UndefFn[]
       const sol = Phi.mul(constants);
       return [funcs.map((f, i) => Eq(f, finish(sol.get(i, 0))))];
     }
-    if (n === 2 && b.data.every((e) => isZero(e))) return [linear2VariableCoefficients(A, funcs, t)];
-    return triangularSystem(eqs, funcs, options);
+    if (n === 2 && b.data.every((e) => isZero(e))) return [unsimplified(linear2VariableCoefficients(A, funcs, t))];
+    return triangularSystem(eqs, funcs, options).map(unsimplified);
+  }
+  const forced = b.data.some((e) => !isZero(e));
+  if (A.data.every((e) => e.freeSymbols().size === 0)) {
+    const solVector = linodesolveConstant(A, t, forced ? b : undefined);
+    // the forcing terms are integrated when the solution is simplified: keep the other solvers when an integral stays
+    if (!forced || !solVector.some((e) => some(doit(e), (x) => x instanceof Integral))) return [linodesolveRaw(funcs.map((f, i) => Eq(f, at(solVector, i))))];
   }
   const fundamental = fundamentalSolutions(A, t);
   const Phi = fundamental.reduce((acc, c) => acc.hstack(c));

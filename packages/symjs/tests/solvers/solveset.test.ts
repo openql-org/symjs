@@ -332,3 +332,87 @@ it('combines the two substitution passes for a cubic with conjugate Cardano radi
   const rationalEquation = equation.div(y.add(2));
   expect(substitution([x.sub(y), rationalEquation], [x, y])).toHaveLength(3);
 });
+
+it('inverts as SymPy _invert_real, _invert_complex and _invert_abs do', () => {
+  const [x] = symbols('x');
+  const r = new sj.Sym('r', { real: true });
+  const real = (f: string, v: string | sj.Expr): string => sj.invertReal(parse(f), typeof v === 'string' ? parse(v) : v, x).map(String).join(' ; ');
+  const complex = (f: string, v: string): string => sj.invertComplex(parse(f), parse(v), x).map(String).join(' ; ');
+  expect(real('asin(x)', 'y')).toBe('x ; Intersection({sin(y)}, Reals)');
+  expect(real('x**3', 'y')).toBe('x ; Intersection({Abs(y)**(1/3)*sign(y)}, Reals)');
+  expect(real('x**(1/3)', 'y')).toBe('x ; Intersection({y**3}, Reals)');
+  expect(real('x**(2/3)', 'y')).toBe('x ; Intersection({-y**(3/2), y**(3/2)}, Reals)');
+  expect(real('x**pi', 'y')).toBe('x ; ImageSet(Lambda(_n, _n**(1/pi)), Intersection({y}, Interval(0, oo)))');
+  expect(real('(-2)**x', '8')).toBe('x ; EmptySet');
+  expect(real('(-2)**x', '-8')).toBe('x ; {3}');
+  expect(() => real('(-2)**x', 'y')).toThrow(RangeError);
+  expect(() => sj.invertReal(pow(new sj.Sym('n', { negative: true }), x), 4, x)).toThrow(RangeError);
+  expect(real('0**x', '1')).toBe('x ; {0}');
+  expect(real('0**x', '2')).toBe('x ; EmptySet');
+  expect(real('0**x', 'y')).toBe('0**x ; {y}');
+  expect(real('x**y', '2')).toBe('x**y ; {2}');
+  expect(real('Abs(x)', '-1')).toBe('x ; EmptySet');
+  expect(real('Abs(x)', 'y')).toBe('x ; ConditionSet(x, Contains(y, Interval(0, oo)), {-y, y})');
+  expect(real('Abs(x**3)', '2')).toBe('x ; {-2**(1/3), 2**(1/3)}');
+  expect(real('Abs(x) + Abs(x - 1)', '2')).toBe('Abs(x) + Abs(x - 1) ; {2}');
+  expect(real('sin(Abs(x))', '1/2')).toContain('Range(0, oo, 1)');
+  expect(real('cosh(exp(x))', '2')).toBe('x ; {log(acosh(2))}');
+  expect(real('sinh(Abs(x))', '1')).toBe('x ; {-log(1 + sqrt(2)), log(1 + sqrt(2))}');
+  for (const f of ['cosh', 'sech', 'tanh', 'coth', 'csch']) expect(real(`${f}(x)`, 'y')).toMatch(/^x ; Intersection\(/);
+  for (const f of ['sinh', 'cosh', 'coth', 'csch']) expect(real(`sin(${f}(x))`, '1/2')).toMatch(/^x ; Union\(ImageSet/);
+  expect(real('sin(sech(x))', '1/2')).toBe('x ; {-asech(pi/6), asech(pi/6)}');
+  expect(real('sin(tanh(x))', '1/2')).toBe('x ; {atanh(pi/6)}');
+  expect(real('sin(sin(x))', '1/2')).toBe('x ; ConditionSet(x, Eq(sin(sin(x)), 1/2), Reals)');
+  expect(real('sin(x*Abs(x))', '1/2')).toBe('x ; ConditionSet(x, Eq(sin(x*Abs(x)), 1/2), Reals)');
+  expect(real('sec(x)', '2')).toBe('x ; Union(ImageSet(Lambda(_n, 2*_n*pi + pi/3), Integers), ImageSet(Lambda(_n, 2*_n*pi + 5*pi/3), Integers))');
+  expect(real('csc(x)', '2')).toBe('x ; Union(ImageSet(Lambda(_n, 2*_n*pi + pi/6), Integers), ImageSet(Lambda(_n, 2*_n*pi + 5*pi/6), Integers))');
+  expect(real('cot(x)', '1')).toBe('x ; ImageSet(Lambda(_n, _n*pi + pi/4), Integers)');
+  expect(real('cos(x)', '2')).toBe('x ; EmptySet');
+  expect(real('tanh(sin(x))', r)).toBe('x ; ConditionSet(x, (-1 <= atanh(r)) & (atanh(r) <= 1), Union(ImageSet(Lambda(_n, 2*_n*pi + asin(atanh(r))), Integers), ImageSet(Lambda(_n, 2*_n*pi - asin(atanh(r)) + pi), Integers)))');
+  expect(complex('exp(exp(x))', '5')).toBe('x ; ImageSet(Lambda((_k1, _n), I*(2*_k1*pi + arg(2*_n*I*pi + log(5))) + log(Abs(2*_n*I*pi + log(5)))), ProductSet(Integers, Integers))');
+  expect(complex('oo*x', '1')).toBe('x ; EmptySet');
+  expect(complex('x**2', '0')).toBe('x ; {0}');
+  expect(complex('log(x)', 'y')).toBe('x ; {exp(y)}');
+  expect(complex('exp(x)', '0')).toBe('x ; EmptySet');
+  expect(complex('csc(x)', '2')).toBe('x ; Union(ImageSet(Lambda(_n, 2*_n*pi + pi/6), Integers), ImageSet(Lambda(_n, 2*_n*pi + 5*pi/6), Integers))');
+  expect(complex('sec(x)', '2')).toBe('x ; Union(ImageSet(Lambda(_n, 2*_n*pi + pi/3), Integers), ImageSet(Lambda(_n, 2*_n*pi + 5*pi/3), Integers))');
+  expect(complex('cot(x)', '2')).toBe('x ; ImageSet(Lambda(_n, _n*pi + acot(2)), Integers)');
+  expect(complex('coth(x)', '2')).toBe('x ; ImageSet(Lambda(_n, _n*I*pi + acoth(2)), Integers)');
+  expect(complex('csch(x)', '2')).toBe('x ; Union(ImageSet(Lambda(_n, 2*_n*I*pi + log(1/2 + sqrt(5)/2)), Integers), ImageSet(Lambda(_n, 2*_n*I*pi - log(1/2 + sqrt(5)/2) + I*pi), Integers))');
+  expect(complex('sinh(x)', 'y')).toBe('x ; Union(ImageSet(Lambda(_n, 2*_n*I*pi + asinh(y)), Integers), ImageSet(Lambda(_n, 2*_n*I*pi - asinh(y) + I*pi), Integers))');
+  expect(complex('cosh(x)', 'y')).toBe('x ; Union(ImageSet(Lambda(_n, 2*_n*I*pi - acosh(y)), Integers), ImageSet(Lambda(_n, 2*_n*I*pi + acosh(y)), Integers))');
+  expect(complex('sech(x)', 'y')).toBe('x ; ConditionSet(x, Ne(y, 0), Union(ImageSet(Lambda(_n, 2*_n*I*pi - asech(y)), Integers), ImageSet(Lambda(_n, 2*_n*I*pi + asech(y)), Integers)))');
+  expect(complex('tanh(sin(x) + x)', 'y')).toBe('x ; ConditionSet(x, Eq(tanh(x + sin(x)), y), Complexes)');
+  expect(complex('sin(x)**2', '0')).toBe('x ; Union(ImageSet(Lambda(_n, 2*_n*pi), Integers), ImageSet(Lambda(_n, 2*_n*pi + pi), Integers))');
+  expect(complex('sin(exp(x))', 'y')).toMatch(/^exp\(x\) ; /);
+});
+
+it('keeps the equation when an inverse cannot decide the domain of its values', () => {
+  const [x] = symbols('x');
+  for (const h of ['cosh', 'sech', 'tanh', 'coth', 'csch']) {
+    expect(sj.invertReal(parse(`tan(${h}(x))`), parse('y'), x).map(String).join(' ; ')).toBe(`x ; ConditionSet(x, Eq(tan(${h}(x)), y), Reals)`);
+  }
+  expect(sj.invertReal(parse('x**(-1/2)'), parse('y'), x).map(String).join(' ; ')).toBe('x ; ImageSet(Lambda(_n, _n**(-2)), Intersection({y}, Interval(0, oo)))');
+  // SymPy _invert_abs raises when |f| = y with y in a set gives two different expressions
+  expect(() => sj.invertReal(parse('sin(Abs(x + sin(x)))'), parse('1/2'), x)).toThrow(sj.NotImplementedError);
+  expect(sj.invertComplex(parse('sin(sin(x))'), 1, x)[0].toString()).toBe('sin(x)');
+  expect(sj.invertComplex(parse('sinh(sin(x))'), 1, x).map(String).join(' ; ')).toBe('x ; ConditionSet(x, Eq(sinh(sin(x)), 1), Complexes)');
+  expect(sj.invertComplex(parse('x**3'), 1, x).map(String).join(' ; ')).toBe('x**3 ; {1}');
+});
+
+it('leaves the part that no inverse applies to', () => {
+  const [x] = symbols('x');
+  const show = (r: [sj.Expr, sj.Expr]): string => r.map(String).join(' ; ');
+  expect(show(sj.invertReal(parse('y**x'), 2, x))).toBe('y**x ; {2}');
+  expect(show(sj.invertReal(parse('Abs(x)'), parse('2.0'), x))).toBe('x ; {-2.0, 2.0}');
+  expect(show(sj.invertComplex(parse('x*sin(x)'), 1, x))).toBe('x*sin(x) ; {1}');
+  expect(show(sj.invertComplex(parse('gamma(x)'), 1, x))).toBe('gamma(x) ; {1}');
+  expect(show(sj.invertComplex(parse('cos(exp(x))'), 0, x))).toBe('exp(x) ; Union(ImageSet(Lambda(_n, 2*_n*pi + pi/2), Integers), ImageSet(Lambda(_n, 2*_n*pi + 3*pi/2), Integers))');
+});
+
+it('decides the conditions of |x| = y and nests the exponential branches', () => {
+  const [x] = symbols('x');
+  const y = new sj.Sym('y', { real: true });
+  expect(sj.invertReal(parse('Abs(x)'), pow(y, 2), x).map(String).join(' ; ')).toBe('x ; {-y**2, y**2}');
+  expect(String(sj.invertComplex(parse('exp(exp(exp(x)))'), 2, x)[1])).toMatch(/^ImageSet\(Lambda\(\(_k2, _k1, _n\), .*ProductSet\(Integers, Integers, Integers\)\)$/);
+});
