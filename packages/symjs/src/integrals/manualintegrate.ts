@@ -14,6 +14,7 @@ import { lcm } from '../core/numbers';
 import { at, cast, defined, getOrThrow } from '../core/guard';
 import { and } from '../core/boolalg';
 import { Eq, Gt, Lt, Ne, piecewise } from '../core/logic';
+import { asOrderedTerms } from '../printing/sortkey';
 import { asIndependent, asNumerDenom, isAlgebraicExpr, isPolynomial, isRationalFunction } from '../core/methods';
 import type { ExprLike, FnName } from '../core/nodes';
 import { Add, Derivative, Expr, Dummy, Fn, Integral, Mul, Piecewise, Pow, Rational, Rel, S, Special, Sym, Wild, impl } from '../core/nodes';
@@ -1635,7 +1636,7 @@ function inverseTrigRule(integrand: Expr, symbol: Sym, degenerate = true): Rule 
 }
 
 function addRule({ integrand, symbol }: IntegralInfo): Rule {
-  return new AddRule(integrand, symbol, integrand.args.map((g) => integralSteps(g, symbol)));
+  return new AddRule(integrand, symbol, asOrderedTerms(integrand).map((g) => integralSteps(g, symbol)));
 }
 
 function mulRule({ integrand, symbol }: IntegralInfo): Rule | undefined {
