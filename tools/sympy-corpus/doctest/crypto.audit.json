@@ -7,16 +7,6 @@
   },
   {
    "module": "sympy.crypto.crypto",
-   "src": "check_and_join('a phrase!'.upper().split(), 'ARE')",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.crypto.crypto",
-   "src": "decipher_affine(_, key)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.crypto.crypto",
    "src": "encipher_atbash(msg) == decipher_atbash(msg)",
    "reason": "non-call-expression"
   },
@@ -27,26 +17,6 @@
   },
   {
    "module": "sympy.crypto.crypto",
-   "src": "decipher_bifid(_, key)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.crypto.crypto",
-   "src": "decipher_bifid(_, 'gold pug')",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.crypto.crypto",
-   "src": "decipher_bifid5(_, key)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.crypto.crypto",
-   "src": "decipher_bifid6(_, key)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.crypto.crypto",
    "src": "pub = elgamal_public_key(pri); pub",
    "reason": "statement-or-setup"
   },
@@ -54,21 +24,6 @@
    "module": "sympy.crypto.crypto",
    "src": "decipher_elgamal(encipher_elgamal(msg, pub), pri) == msg",
    "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.crypto.crypto",
-   "src": "decipher_hill(_, key)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.crypto.crypto",
-   "src": "decipher_hill(_, key)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.crypto.crypto",
-   "src": "decipher_hill(_, key)",
-   "reason": "reference-exception"
   },
   {
    "module": "sympy.crypto.crypto",
@@ -143,7 +98,7 @@
   {
    "module": "sympy.crypto.crypto",
    "src": "encipher(_)",
-   "reason": "reference-exception"
+   "reason": "not-exported-api"
   },
   {
    "module": "sympy.crypto.crypto",
@@ -167,11 +122,6 @@
   },
   {
    "module": "sympy.crypto.crypto",
-   "src": "padded_key('RSA', 'ARTIST')",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.crypto.crypto",
    "src": "rsa_private_key(*args)",
    "reason": "non-call-expression"
   },
@@ -180,6 +130,5 @@
    "src": "rsa_public_key(*args)",
    "reason": "non-call-expression"
   }
- ],
- "preservedReferences": []
+ ]
 }

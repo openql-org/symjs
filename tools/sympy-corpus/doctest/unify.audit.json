@@ -60,6 +60,5 @@
    "src": "next(unify(expr, pattern, {}, variables=[p]))",
    "reason": "not-exported-api"
   }
- ],
- "preservedReferences": []
+ ]
 }

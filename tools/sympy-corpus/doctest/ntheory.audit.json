@@ -53,7 +53,7 @@
   {
    "module": "sympy.ntheory.factor_",
    "src": "_ == multiplicity_in_factorial(p, n)",
-   "reason": "reference-exception"
+   "reason": "non-call-expression"
   },
   {
    "module": "sympy.ntheory.factor_",
@@ -104,16 +104,6 @@
    "module": "sympy.ntheory.factor_",
    "src": "list(proper_divisors(120, generator=True))",
    "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.ntheory.factor_",
-   "src": "smoothness_p(_)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.ntheory.factor_",
-   "src": "smoothness_p(_)",
-   "reason": "reference-exception"
   },
   {
    "module": "sympy.ntheory.factor_",
@@ -298,7 +288,8 @@
   {
    "module": "sympy.ntheory.generate",
    "src": "randprime(1, 30) #doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.ntheory.residue_ntheory",
@@ -487,11 +478,6 @@
   },
   {
    "module": "sympy.ntheory.digits",
-   "src": "count_digits(_)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.ntheory.digits",
    "src": "[i for i in range(10) if c77[i] == 7]",
    "reason": "non-call-expression"
   },
@@ -522,39 +508,8 @@
   },
   {
    "module": "sympy.ntheory.elliptic_curve",
-   "src": "e1.minimal()",
-   "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.ntheory.elliptic_curve",
    "src": "sorted(e2.torsion_points())",
    "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.ntheory.elliptic_curve",
-   "src": "p1 + p2",
-   "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.ntheory.elliptic_curve",
-   "src": "e3(1, -3) * 3",
-   "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.ntheory.elliptic_curve",
-   "src": "p+q",
-   "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.ntheory.elliptic_curve",
-   "src": "p-q",
-   "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.ntheory.elliptic_curve",
-   "src": "3*p-5*q",
-   "reason": "unsupported-result-type"
   }
- ],
- "preservedReferences": []
+ ]
 }

@@ -7,11 +7,6 @@
   },
   {
    "module": "sympy.matrices.matrixbase",
-   "src": "Matrix(eye(2)).D",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.matrices.matrixbase",
    "src": "Q_aug",
    "reason": "non-call-expression"
   },
@@ -24,11 +19,6 @@
    "module": "sympy.matrices.matrixbase",
    "src": "2*A == A*2 == Matrix([[2, 4, 6], [8, 10, 12]])",
    "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.matrices.matrixbase",
-   "src": "B*A",
-   "reason": "reference-exception"
   },
   {
    "module": "sympy.matrices.matrixbase",
@@ -67,16 +57,6 @@
   },
   {
    "module": "sympy.matrices.matrixbase",
-   "src": "_.atoms()",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.matrices.matrixbase",
-   "src": "_.atoms()",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.matrices.matrixbase",
    "src": "func_name(Matrix.diag(1, cls=ImmutableMatrix))",
    "reason": "not-exported-api"
   },
@@ -84,21 +64,6 @@
    "module": "sympy.matrices.matrixbase",
    "src": "m = Matrix(3, 3, lambda i, j: j - i); m",
    "reason": "statement-or-setup"
-  },
-  {
-   "module": "sympy.matrices.matrixbase",
-   "src": "_.diagonal()",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.matrices.matrixbase",
-   "src": "_.expand()",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.matrices.matrixbase",
-   "src": "A * _",
-   "reason": "reference-exception"
   },
   {
    "module": "sympy.matrices.matrixbase",
@@ -132,18 +97,8 @@
   },
   {
    "module": "sympy.matrices.matrixbase",
-   "src": "_.refine(Q.real(x))",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.matrices.matrixbase",
    "src": "M = Matrix(2, 2, lambda i, j: F(i+j)) ; M",
    "reason": "statement-or-setup"
-  },
-  {
-   "module": "sympy.matrices.matrixbase",
-   "src": "_.simplify()",
-   "reason": "reference-exception"
   },
   {
    "module": "sympy.matrices.matrixbase",
@@ -167,38 +122,14 @@
   },
   {
    "module": "sympy.matrices.matrixbase",
-   "src": "_.norm().n(2)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.matrices.matrixbase",
-   "src": "_.subs(x, y)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.matrices.matrixbase",
-   "src": "Matrix(_).subs(y, x)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.matrices.matrixbase",
    "src": "print('[%s]' % M.table(printer, rowsep=',\\n'))",
    "reason": "not-exported-api"
   },
   {
    "module": "sympy.matrices.matrixbase",
-   "src": "_.xreplace({x: y})",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.matrices.matrixbase",
-   "src": "Matrix(_).xreplace({y: x})",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.matrices.matrixbase",
    "src": "classof(M, IM)",
-   "reason": "unsupported-result-type"
+   "reason": "unsupported-result-type",
+   "detail": "sympy.matrices.immutable.ImmutableDenseMatrix: the corpus serializes mutable and immutable matrices alike, and the result is the class of one of them"
   },
   {
    "module": "sympy.matrices.dense",
@@ -208,47 +139,32 @@
   {
    "module": "sympy.matrices.dense",
    "src": "randMatrix(3) # doctest:+SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.matrices.dense",
    "src": "randMatrix(3, 2) # doctest:+SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.matrices.dense",
    "src": "randMatrix(3, 3, 0, 2) # doctest:+SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.matrices.dense",
    "src": "randMatrix(3, symmetric=True) # doctest:+SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.matrices.dense",
    "src": "randMatrix(3, symmetric=True, percent=50) # doctest:+SKIP",
-   "reason": "upstream-skip"
-  },
-  {
-   "module": "sympy.matrices.dense",
-   "src": "symarray('', 3)",
-   "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.matrices.dense",
-   "src": "symarray('a', 3)",
-   "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.matrices.dense",
-   "src": "symarray('a', (2, 3))",
-   "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.matrices.dense",
-   "src": "symarray('a', (2, 3, 2))",
-   "reason": "unsupported-result-type"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.matrices.dense",
@@ -286,19 +202,9 @@
    "reason": "statement-or-setup"
   },
   {
-   "module": "sympy.matrices.solvers",
-   "src": "_.norm().n(2)",
-   "reason": "reference-exception"
-  },
-  {
    "module": "sympy.matrices.subspaces",
    "src": "Matrix.orthogonalize(*v)",
    "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.matrices.inverse",
-   "src": "A * _",
-   "reason": "reference-exception"
   },
   {
    "module": "sympy.matrices.inverse",
@@ -329,16 +235,6 @@
    "module": "sympy.matrices.expressions.determinant",
    "src": "with assuming(Q.orthogonal(X)):\n    print(refine(det(X)))",
    "reason": "statement-or-setup"
-  },
-  {
-   "module": "sympy.matrices.expressions.blockmatrix",
-   "src": "BlockMatrix(dat)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.matrices.expressions.blockmatrix",
-   "src": "_.transpose()",
-   "reason": "reference-exception"
   },
   {
    "module": "sympy.matrices.expressions.blockmatrix",
@@ -397,21 +293,6 @@
   },
   {
    "module": "sympy.matrices.sparse",
-   "src": "SparseMatrix(2, 2, [1, 2])",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.matrices.sparse",
-   "src": "SparseMatrix(2, 2, [[1, 2, 3]])",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.matrices.sparse",
-   "src": "SparseMatrix(3, 3, {(0, 0): ones(2), (1, 1): 2})",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.matrices.sparse",
    "src": "Y",
    "reason": "non-call-expression"
   },
@@ -426,11 +307,6 @@
    "reason": "statement-or-setup"
   },
   {
-   "module": "sympy.matrices.sparse",
-   "src": "_.norm().n(2)",
-   "reason": "reference-exception"
-  },
-  {
    "module": "sympy.matrices.immutable",
    "src": "_[0, 0] = 42",
    "reason": "statement-or-setup"
@@ -439,11 +315,6 @@
    "module": "sympy.matrices.immutable",
    "src": "_[0, 0] = 42",
    "reason": "statement-or-setup"
-  },
-  {
-   "module": "sympy.matrices.immutable",
-   "src": "_.shape",
-   "reason": "reference-exception"
   },
   {
    "module": "sympy.matrices.common",
@@ -452,58 +323,8 @@
   },
   {
    "module": "sympy.matrices.common",
-   "src": "B*A",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.matrices.common",
-   "src": "_.expand()",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.matrices.common",
-   "src": "_.refine(Q.real(x))",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.matrices.common",
    "src": "M = Matrix(2, 2, lambda i, j: F(i+j)) ; M",
    "reason": "statement-or-setup"
-  },
-  {
-   "module": "sympy.matrices.common",
-   "src": "_.simplify()",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.matrices.common",
-   "src": "_.subs(x, y)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.matrices.common",
-   "src": "Matrix(_).subs(y, x)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.matrices.common",
-   "src": "_.xreplace({x: y})",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.matrices.common",
-   "src": "Matrix(_).xreplace({y: x})",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.matrices.common",
-   "src": "_.atoms()",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.matrices.common",
-   "src": "_.atoms()",
-   "reason": "reference-exception"
   },
   {
    "module": "sympy.matrices.common",
@@ -517,18 +338,14 @@
   },
   {
    "module": "sympy.matrices.common",
-   "src": "_.diagonal()",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.matrices.common",
    "src": "func_name(Matrix.diag(1, cls=ImmutableMatrix))",
    "reason": "not-exported-api"
   },
   {
    "module": "sympy.matrices.common",
    "src": "classof(M, IM)",
-   "reason": "unsupported-result-type"
+   "reason": "unsupported-result-type",
+   "detail": "sympy.matrices.immutable.ImmutableDenseMatrix: the corpus serializes mutable and immutable matrices alike, and the result is the class of one of them"
   },
   {
    "module": "sympy.matrices.matrices",
@@ -649,22 +466,6 @@
    "module": "sympy.matrices.sparsetools",
    "src": "_doktocsr(m)",
    "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.matrices.sparsetools",
-   "src": "banded({0: 2, 1: ones(2)}, rows=5)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.matrices.sparsetools",
-   "src": "banded(4, {0: 2, 1: ones(2)})  # trying to make 4x4 and cols must be odd",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.matrices.sparsetools",
-   "src": "banded({0: (2,)*5, 1: (ones(2),)*3})",
-   "reason": "reference-exception"
   }
- ],
- "preservedReferences": []
+ ]
 }

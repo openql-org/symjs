@@ -30,6 +30,5 @@
    "src": "Quaternion._generic_mul(q3, 2 + 3*I)",
    "reason": "private-api"
   }
- ],
- "preservedReferences": []
+ ]
 }

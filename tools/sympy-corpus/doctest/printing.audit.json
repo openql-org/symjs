@@ -35,6 +35,5 @@
    "src": "print(stringPict(\"10\").right(\" + \",stringPict(\"1\\r-\\r2\",1))[0])",
    "reason": "not-exported-api"
   }
- ],
- "preservedReferences": []
+ ]
 }

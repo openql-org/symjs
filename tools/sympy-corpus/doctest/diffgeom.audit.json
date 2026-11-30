@@ -18,7 +18,8 @@
   {
    "module": "sympy.diffgeom.diffgeom",
    "src": "_[0].func",
-   "reason": "reference-exception"
+   "reason": "unsupported-result-type",
+   "detail": "sympy.diffgeom.diffgeom.CoordinateSymbol: a class that SymPy does not export"
   },
   {
    "module": "sympy.diffgeom.diffgeom",
@@ -30,6 +31,5 @@
    "src": "non_trivial_metric",
    "reason": "non-call-expression"
   }
- ],
- "preservedReferences": []
+ ]
 }

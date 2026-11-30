@@ -3,27 +3,14 @@
   {
    "module": "sympy.categories.diagram_drawing",
    "src": "print(str(astr))",
-   "reason": "printing-expression"
+   "reason": "printing-expression",
+   "detail": "the printed object is changed by attribute assignments after the call that built it"
   },
   {
    "module": "sympy.categories.diagram_drawing",
    "src": "print(str(astr))",
-   "reason": "printing-expression"
-  },
-  {
-   "module": "sympy.categories.diagram_drawing",
-   "src": "print(str(astr))",
-   "reason": "printing-expression"
-  },
-  {
-   "module": "sympy.categories.diagram_drawing",
-   "src": "print(str(astr))",
-   "reason": "printing-expression"
-  },
-  {
-   "module": "sympy.categories.diagram_drawing",
-   "src": "print(str(astr))",
-   "reason": "printing-expression"
+   "reason": "printing-expression",
+   "detail": "the printed object is changed by attribute assignments after the call that built it"
   },
   {
    "module": "sympy.categories.diagram_drawing",
@@ -40,6 +27,5 @@
    "src": "(grid[1, 0], grid[1, 1])",
    "reason": "non-call-expression"
   }
- ],
- "preservedReferences": []
+ ]
 }

@@ -122,11 +122,6 @@
   },
   {
    "module": "sympy.utilities.iterables",
-   "src": "rotate_left(a, _)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.utilities.iterables",
    "src": "[''.join(i) for i in  multiset_combinations('baby', 3)]",
    "reason": "non-call-expression"
   },
@@ -253,12 +248,14 @@
   {
    "module": "sympy.utilities.iterables",
    "src": "for p in partitions(6, k=2):  # doctest: +SKIP\n    print(p)",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.utilities.iterables",
    "src": "for p in partitions(6, m=2):  # doctest: +SKIP\n    print(p)",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.utilities.iterables",
@@ -302,16 +299,6 @@
   },
   {
    "module": "sympy.utilities.iterables",
-   "src": "_[False]",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.utilities.iterables",
-   "src": "sift(args, lambda x: x.is_rational, binary=True)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.utilities.iterables",
    "src": "set(sift(args, lambda x: x.is_rational).keys())",
    "reason": "not-exported-api"
   },
@@ -349,11 +336,6 @@
    "module": "sympy.utilities.iterables",
    "src": "list(subsets([0, 1], 3, repetition=True))",
    "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.utilities.iterables",
-   "src": "topological_sort((V, E + [(10, 7)]))",
-   "reason": "reference-exception"
   },
   {
    "module": "sympy.utilities.iterables",
@@ -628,27 +610,32 @@
   {
    "module": "sympy.utilities.lambdify",
    "src": "print(result)",
-   "reason": "not-exported-api"
+   "reason": "reference-exception",
+   "detail": "an earlier statement of the docstring fails in the reference (ModuleNotFoundError: No module named 'tensorflow')"
   },
   {
    "module": "sympy.utilities.lambdify",
    "src": "print(result.__class__)",
-   "reason": "not-exported-api"
+   "reason": "reference-exception",
+   "detail": "an earlier statement of the docstring fails in the reference (ModuleNotFoundError: No module named 'tensorflow')"
   },
   {
    "module": "sympy.utilities.lambdify",
    "src": "result.numpy()",
-   "reason": "unsupported-result-type"
+   "reason": "reference-exception",
+   "detail": "an earlier statement of the docstring fails in the reference (ModuleNotFoundError: No module named 'tensorflow')"
   },
   {
    "module": "sympy.utilities.lambdify",
    "src": "result.numpy()",
-   "reason": "unsupported-result-type"
+   "reason": "reference-exception",
+   "detail": "an earlier statement of the docstring fails in the reference (ModuleNotFoundError: No module named 'tensorflow')"
   },
   {
    "module": "sympy.utilities.lambdify",
    "src": "result.numpy()",
-   "reason": "unsupported-result-type"
+   "reason": "reference-exception",
+   "detail": "an earlier statement of the docstring fails in the reference (ModuleNotFoundError: No module named 'tensorflow')"
   },
   {
    "module": "sympy.utilities.lambdify",
@@ -658,7 +645,7 @@
   {
    "module": "sympy.utilities.lambdify",
    "src": "f(0)",
-   "reason": "reference-exception"
+   "reason": "not-exported-api"
   },
   {
    "module": "sympy.utilities.lambdify",
@@ -673,12 +660,14 @@
   {
    "module": "sympy.utilities.lambdify",
    "src": "sin_cos(1) # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.utilities.lambdify",
    "src": "sin_cos(1) # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.utilities.lambdify",
@@ -693,17 +682,20 @@
   {
    "module": "sympy.utilities.lambdify",
    "src": "print(inspect.getsource(f))",
-   "reason": "python-runtime-api"
+   "reason": "python-runtime-api",
+   "detail": "the printed value of a call through a Python module object"
   },
   {
    "module": "sympy.utilities.lambdify",
    "src": "f.__globals__['sin']",
-   "reason": "unsupported-result-type"
+   "reason": "unsupported-result-type",
+   "detail": "numpy.ufunc"
   },
   {
    "module": "sympy.utilities.lambdify",
    "src": "f.__globals__['cos']",
-   "reason": "unsupported-result-type"
+   "reason": "unsupported-result-type",
+   "detail": "numpy.ufunc"
   },
   {
    "module": "sympy.utilities.lambdify",
@@ -733,7 +725,7 @@
   {
    "module": "sympy.utilities.lambdify",
    "src": "g(x + 1)",
-   "reason": "reference-exception"
+   "reason": "not-exported-api"
   },
   {
    "module": "sympy.utilities.misc",
@@ -757,18 +749,8 @@
   },
   {
    "module": "sympy.utilities.misc",
-   "src": "as_int(big)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.utilities.misc",
    "src": "int(one) == 1",
    "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.utilities.misc",
-   "src": "as_int(one)",
-   "reason": "reference-exception"
   },
   {
    "module": "sympy.utilities.misc",
@@ -828,7 +810,8 @@
   {
    "module": "sympy.utilities.decorator",
    "src": "simplify_this(x*(x + 1) - x**2) # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.utilities.decorator",
@@ -843,7 +826,7 @@
   {
    "module": "sympy.utilities.decorator",
    "src": "__all__ # noqa: F821",
-   "reason": "reference-exception"
+   "reason": "non-call-expression"
   },
   {
    "module": "sympy.utilities.decorator",
@@ -860,6 +843,5 @@
    "src": "factorial(3) # use cache values",
    "reason": "not-exported-api"
   }
- ],
- "preservedReferences": []
+ ]
 }

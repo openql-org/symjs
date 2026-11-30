@@ -3,7 +3,7 @@
   {
    "module": "sympy.parsing.sympy_parser",
    "src": "type(_)",
-   "reason": "reference-exception"
+   "reason": "not-exported-api"
   },
   {
    "module": "sympy.parsing.sympy_parser",
@@ -24,12 +24,6 @@
    "module": "sympy.parsing.sympy_parser",
    "src": "T[:5] == standard_transformations",
    "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.parsing.sympy_parser",
-   "src": "parse_expr(\"2x\", transformations=T[:5])",
-   "reason": "reference-exception"
   }
- ],
- "preservedReferences": []
+ ]
 }

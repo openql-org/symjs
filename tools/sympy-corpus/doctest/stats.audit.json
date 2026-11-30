@@ -8,7 +8,7 @@
   {
    "module": "sympy.stats.rv",
    "src": "_symbol_converter(1)",
-   "reason": "reference-exception"
+   "reason": "not-exported-api"
   },
   {
    "module": "sympy.stats.rv",
@@ -28,7 +28,7 @@
   {
    "module": "sympy.stats.rv",
    "src": "_value_check(r < r - 1, 'condition is not true')",
-   "reason": "reference-exception"
+   "reason": "not-exported-api"
   },
   {
    "module": "sympy.stats.rv",
@@ -53,7 +53,8 @@
   {
    "module": "sympy.stats.rv",
    "src": "die_roll # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.stats.rv",
@@ -68,12 +69,14 @@
   {
    "module": "sympy.stats.rv",
    "src": "sample(N, size = (2,3)) # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.stats.rv",
    "src": "samp_list # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.stats.rv",
@@ -83,7 +86,8 @@
   {
    "module": "sympy.stats.rv",
    "src": "samp_list # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.stats.rv",
@@ -93,17 +97,20 @@
   {
    "module": "sympy.stats.rv",
    "src": "list(iterator) # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.stats.rv",
    "src": "next(sample_stochastic_process(Y))  # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.stats.rv",
    "src": "next(sample_stochastic_process(Y)) # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.stats.stochastic_process_types",
@@ -118,14 +125,8 @@
   {
    "module": "sympy.stats.stochastic_process_types",
    "src": "get_timerv_swaps((X(t)**2 + X(d)**2), Contains(t, Interval.Lopen(0, 1))\n& Contains(d, Interval.Ropen(1, 4))) # doctest: +SKIP",
-   "reason": "upstream-skip"
-  }
- ],
- "preservedReferences": [
-  {
-   "module": "sympy.stats.rv",
-   "src": "samp in N.pspace.domain.set",
-   "reason": "Preserve established anonymous Dummy names, simultaneous replacement-map order or the recorded external real sample."
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   }
  ]
 }

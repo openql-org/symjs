@@ -12,23 +12,8 @@
   },
   {
    "module": "sympy.solvers.solvers",
-   "src": "cos(_)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.solvers.solvers",
-   "src": "nsolve(f, 3.14*100)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.solvers.solvers",
    "src": "ans = nsolve(f, 3.14*100, verify=False); ans",
    "reason": "statement-or-setup"
-  },
-  {
-   "module": "sympy.solvers.solvers",
-   "src": "nsolve(eq, 0.46)",
-   "reason": "reference-exception"
   },
   {
    "module": "sympy.solvers.solvers",
@@ -39,11 +24,6 @@
    "module": "sympy.solvers.solvers",
    "src": "[_.subs(z, -1) for _ in solve((x - y + 1).subs(-1, z), 1)]",
    "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.solvers.solvers",
-   "src": "reduce_inequalities([0 <= x*y  - 1, y < 3], [x, y])",
-   "reason": "reference-exception"
   },
   {
    "module": "sympy.solvers.solvers",
@@ -302,26 +282,6 @@
   },
   {
    "module": "sympy.solvers.solveset",
-   "src": "linear_coeffs(eq, x)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.solvers.solveset",
-   "src": "linear_coeffs(x*(y + 1), x, y)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.solvers.solveset",
-   "src": "linear_coeffs(x**2, x)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.solvers.solveset",
-   "src": "linear_eq_to_matrix(eqns, [x, y])",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.solvers.solveset",
    "src": "[e.simplify() for e in eqns]",
    "reason": "non-call-expression"
   },
@@ -337,33 +297,8 @@
   },
   {
    "module": "sympy.solvers.solveset",
-   "src": "linsolve([x*(1/x - 1)], x)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.solvers.solveset",
-   "src": "linsolve([x*(y + 1)], x, y)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.solvers.solveset",
-   "src": "linsolve([x**2 - 1], x)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.solvers.solveset",
    "src": "sd(f1, x, S.Reals)",
    "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.solvers.polysys",
-   "src": "solve_generic([a, b], NewOption, strict=True)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.solvers.polysys",
-   "src": "solve_poly_system([x**5 - x + y**3, y**2 - 1], x, y, strict=True)",
-   "reason": "reference-exception"
   },
   {
    "module": "sympy.solvers.inequalities",
@@ -494,26 +429,6 @@
    "module": "sympy.solvers.diophantine.diophantine",
    "src": "min_x**2 + abs(a)*min_z**2 < x**2 + abs(a)*z**2",
    "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.solvers.diophantine.diophantine",
-   "src": "sol.subs([(p, 3), (q, 2)])",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.solvers.diophantine.diophantine",
-   "src": "sol.subs([(q, 1), (p, 1)])",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.solvers.diophantine.diophantine",
-   "src": "sol.subs([(q, 0), (p, 1)])",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.solvers.diophantine.diophantine",
-   "src": "sol.subs([(q, 1), (p, 0)])",
-   "reason": "reference-exception"
   },
   {
    "module": "sympy.solvers.diophantine.diophantine",
@@ -648,22 +563,12 @@
   {
    "module": "sympy.solvers.bivariate",
    "src": "[solve(uxy - s) for s in solve(pu, u)]",
-   "reason": "reference-exception"
+   "reason": "non-call-expression"
   },
   {
    "module": "sympy.solvers.bivariate",
    "src": "all(eq.subs(s).equals(0) for sol in _ for s in sol)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.solvers.simplex",
-   "src": "lpmin(x, [])",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.solvers.simplex",
-   "src": "lpmin(x,[x<=1,x>=2])",
-   "reason": "reference-exception"
+   "reason": "not-exported-api"
   },
   {
    "module": "sympy.solvers.simplex",
@@ -728,7 +633,7 @@
   {
    "module": "sympy.solvers.simplex",
    "src": "_pivot(_, 1, 0)",
-   "reason": "reference-exception"
+   "reason": "not-exported-api"
   },
   {
    "module": "sympy.solvers.simplex",
@@ -814,17 +719,6 @@
    "module": "sympy.solvers.simplex",
    "src": "_simplex(A, B, -C, -D, dual=True)  # [5, 0] != [3, 2]",
    "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.solvers.simplex",
-   "src": "lpmax(x, [x <= -1, x >= 0])",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.solvers.simplex",
-   "src": "lpmin(x, [x <= 3])",
-   "reason": "reference-exception"
   }
- ],
- "preservedReferences": []
+ ]
 }

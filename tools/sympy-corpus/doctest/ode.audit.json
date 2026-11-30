@@ -33,7 +33,8 @@
   {
    "module": "sympy.solvers.ode.ode",
    "src": "pprint(odesimp(eq, f(x), 1, {C1},\nhint='1st_homogeneous_coeff_subs_indep_div_dep'\n)) #doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.solvers.deutils",
@@ -101,21 +102,6 @@
    "reason": "non-call-expression"
   },
   {
-   "module": "sympy.solvers.ode.systems",
-   "src": "linear_ode_to_matrix(eqs, funcs, t, 1)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.solvers.ode.systems",
-   "src": "linear_ode_to_matrix(eqs, funcs, t, 1)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.solvers.ode.systems",
-   "src": "linodesolve_type(A_non_commutative, t)",
-   "reason": "reference-exception"
-  },
-  {
    "module": "sympy.solvers.ode.nonhomogeneous",
    "src": "_undetermined_coefficients_match(9*x*exp(x) + exp(-x), x)",
    "reason": "not-exported-api"
@@ -164,18 +150,6 @@
    "module": "sympy.solvers.ode.lie_group",
    "src": "_lie_group_remove(eq)",
    "reason": "not-exported-api"
-  }
- ],
- "preservedReferences": [
-  {
-   "module": "sympy.solvers.ode.systems",
-   "src": "checkodesol(eqs, sol)",
-   "reason": "Preserve established anonymous Dummy names, simultaneous replacement-map order or the recorded external real sample."
-  },
-  {
-   "module": "sympy.solvers.ode.systems",
-   "src": "checkodesol(eqs, sol)",
-   "reason": "Preserve established anonymous Dummy names, simultaneous replacement-map order or the recorded external real sample."
   }
  ]
 }

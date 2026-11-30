@@ -21,11 +21,6 @@
    "reason": "not-exported-api"
   },
   {
-   "module": "sympy.assumptions.ask",
-   "src": "ask(Q.integer(x), Q.even(x) & Q.odd(x))",
-   "reason": "reference-exception"
-  },
-  {
    "module": "sympy.assumptions.assume",
    "src": "type(Q.integer(1))",
    "reason": "not-exported-api"
@@ -57,13 +52,9 @@
   },
   {
    "module": "sympy.assumptions.assume",
-   "src": "Q.P.register(Integer)(lambda expr, assump: True)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.assumptions.assume",
    "src": "Q.P.func",
-   "reason": "unsupported-result-type"
+   "reason": "unsupported-result-type",
+   "detail": "sympy.assumptions.assume.UndefinedPredicate: a class that SymPy does not export"
   },
   {
    "module": "sympy.assumptions.assume",
@@ -71,79 +62,16 @@
    "reason": "statement-or-setup"
   },
   {
-   "module": "sympy.assumptions.cnf",
-   "src": "Literal(Q.even(x))",
-   "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.assumptions.cnf",
-   "src": "Literal(~Q.even(x))",
-   "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.assumptions.cnf",
-   "src": "to_NNF(expr)",
-   "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.assumptions.cnf",
-   "src": "to_NNF(Eq(x, y))",
-   "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.assumptions.cnf",
-   "src": "to_NNF(Q.nonpositive, cmap)",
-   "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.assumptions.cnf",
-   "src": "to_NNF(Q.nonpositive(x), cmap)",
-   "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.assumptions.relation.binrel",
-   "src": "ask(_)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.assumptions.relation.equality",
-   "src": "ask(_)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.assumptions.relation.equality",
-   "src": "ask(_)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.assumptions.relation.equality",
-   "src": "ask(_)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.assumptions.relation.equality",
-   "src": "ask(_)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.assumptions.relation.equality",
-   "src": "ask(_)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.assumptions.relation.equality",
-   "src": "ask(_)",
-   "reason": "reference-exception"
-  },
-  {
    "module": "sympy.assumptions.satask",
    "src": "get_all_relevant_facts(props, assump, context) #doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.assumptions.satask",
    "src": "facts.clauses #doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.assumptions.sathandlers",
@@ -175,6 +103,5 @@
    "src": "MyAbs(Symbol('y', negative=True))",
    "reason": "not-exported-api"
   }
- ],
- "preservedReferences": []
+ ]
 }

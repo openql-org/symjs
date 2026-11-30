@@ -17,11 +17,6 @@
   },
   {
    "module": "sympy.core.mul",
-   "src": "_.subs(a.base, z).subs(z, a.base)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.core.mul",
    "src": "_keep_coeff(S.Half, x + 2)",
    "reason": "not-exported-api"
   },
@@ -48,22 +43,12 @@
   {
    "module": "sympy.core.mul",
    "src": "type(_) is int",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.core.mul",
-   "src": "_.is_Integer",
-   "reason": "reference-exception"
+   "reason": "non-call-expression"
   },
   {
    "module": "sympy.core.power",
    "src": "p.base, p.exp",
    "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.core.power",
-   "src": "powsimp(Mul(*_))",
-   "reason": "reference-exception"
   },
   {
    "module": "sympy.core.power",
@@ -83,17 +68,20 @@
   {
    "module": "sympy.core.expr",
    "src": "x._random()                         # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.core.expr",
    "src": "x._random(2)                        # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.core.expr",
    "src": "(x + y/2)._random(2)                # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.core.expr",
@@ -102,23 +90,14 @@
   },
   {
    "module": "sympy.core.expr",
-   "src": "_.args[0]  # just want the exact match",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.core.expr",
    "src": "p = Poly(2*E + x*E); p",
    "reason": "statement-or-setup"
   },
   {
    "module": "sympy.core.expr",
-   "src": "_[a]",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.core.expr",
    "src": "e.aseries(x, bound=3) # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.core.expr",
@@ -142,18 +121,15 @@
   },
   {
    "module": "sympy.core.expr",
-   "src": "_.could_extract_minus_sign()",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.core.expr",
    "src": "(x + y).expr_free_symbols # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.core.expr",
    "src": "t.expr_free_symbols # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.core.expr",
@@ -179,11 +155,6 @@
    "module": "sympy.core.expr",
    "src": "cos(1).is_number and cos(1).is_comparable",
    "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.core.expr",
-   "src": "e.nseries(x, 0, 6)",
-   "reason": "reference-exception"
   },
   {
    "module": "sympy.core.expr",
@@ -243,17 +214,7 @@
   {
    "module": "sympy.core.basic",
    "src": "_.variables[0].is_real is None",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.core.basic",
-   "src": "Derivative(x, (y, n)).free_symbols",
-   "reason": "serialization-error"
-  },
-  {
-   "module": "sympy.core.basic",
-   "src": "a.func",
-   "reason": "unsupported-result-type"
+   "reason": "non-call-expression"
   },
   {
    "module": "sympy.core.basic",
@@ -298,12 +259,13 @@
   {
    "module": "sympy.core.basic",
    "src": "sorted(_, key=lambda x: x.sort_key())",
-   "reason": "reference-exception"
+   "reason": "not-exported-api"
   },
   {
    "module": "sympy.core.basic",
    "src": "Integral(x, (x, 1, 2*x)).xreplace({x: 2*y}) # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.core.basic",
@@ -342,11 +304,6 @@
   },
   {
    "module": "sympy.core.function",
-   "src": "print(sympy.srepr(f(x).func))",
-   "reason": "python-runtime-api"
-  },
-  {
-   "module": "sympy.core.function",
    "src": "f(x).args",
    "reason": "non-call-expression"
   },
@@ -354,16 +311,6 @@
    "module": "sympy.core.function",
    "src": "f(x)._diff_wrt",
    "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.core.function",
-   "src": "(x*y*z).diff(x*y)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.core.function",
-   "src": "_.doit()",
-   "reason": "reference-exception"
   },
   {
    "module": "sympy.core.function",
@@ -468,12 +415,7 @@
   {
    "module": "sympy.core.function",
    "src": "_.subs(f, sin).doit() == sin(x).diff(x).subs(x, 0) == cos(0)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.core.function",
-   "src": "_.doit()",
-   "reason": "reference-exception"
+   "reason": "non-call-expression"
   },
   {
    "module": "sympy.core.function",
@@ -547,28 +489,8 @@
   },
   {
    "module": "sympy.core.function",
-   "src": "diff(sin(x*y))",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.core.function",
    "src": "a",
    "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.core.function",
-   "src": "expand_power_base(_)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.core.function",
-   "src": "prev.subs(y, p).expand().subs(p, 0)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.core.function",
-   "src": "prev.subs(y, 0).subs(z, -1)",
-   "reason": "reference-exception"
   },
   {
    "module": "sympy.core.function",
@@ -628,12 +550,7 @@
   {
    "module": "sympy.core.numbers",
    "src": "_._mpf_",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.core.numbers",
-   "src": "_.is_Float",
-   "reason": "reference-exception"
+   "reason": "non-call-expression"
   },
   {
    "module": "sympy.core.numbers",
@@ -662,11 +579,6 @@
   },
   {
    "module": "sympy.core.numbers",
-   "src": "Rational(pi)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.core.numbers",
    "src": "r.p/r.q",
    "reason": "non-call-expression"
   },
@@ -692,11 +604,6 @@
   },
   {
    "module": "sympy.core.numbers",
-   "src": "comp(_, 3.142)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.core.numbers",
    "src": "abs(1/pi4 - 0.3183)",
    "reason": "not-exported-api"
   },
@@ -708,17 +615,20 @@
   {
    "module": "sympy.core.symbol",
    "src": "Dummy() #doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.core.symbol",
    "src": "alpha #doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.core.symbol",
    "src": "alpha_i #doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.core.symbol",
@@ -733,7 +643,7 @@
   {
    "module": "sympy.core.symbol",
    "src": "_.is_real is None",
-   "reason": "reference-exception"
+   "reason": "non-call-expression"
   },
   {
    "module": "sympy.core.symbol",
@@ -748,7 +658,7 @@
   {
    "module": "sympy.core.symbol",
    "src": "_.is_real is None  # ignore attribute if s is a Symbol",
-   "reason": "reference-exception"
+   "reason": "non-call-expression"
   },
   {
    "module": "sympy.core.symbol",
@@ -788,7 +698,7 @@
   {
    "module": "sympy.core.symbol",
    "src": "type(_[0])",
-   "reason": "reference-exception"
+   "reason": "not-exported-api"
   },
   {
    "module": "sympy.core.symbol",
@@ -807,33 +717,26 @@
   },
   {
    "module": "sympy.core.relational",
-   "src": "_.doit()",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.core.relational",
-   "src": "simplify(_)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.core.relational",
    "src": "Eq(True, 1), True == 1",
    "reason": "non-call-expression"
   },
   {
    "module": "sympy.core.relational",
    "src": "eq.rewrite(Add)  #doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.core.relational",
    "src": "eq.rewrite(Add, evaluate=None).args  #doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.core.relational",
    "src": "eq.rewrite(Add, evaluate=False).args  #doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.core.relational",
@@ -844,11 +747,6 @@
    "module": "sympy.core.relational",
    "src": "for f in [Ge, Gt, Le, Lt]:  # convenience wrappers\n    print(f(x, 2))",
    "reason": "statement-or-setup"
-  },
-  {
-   "module": "sympy.core.relational",
-   "src": "_ == Ge(x, 2)",
-   "reason": "reference-exception"
   },
   {
    "module": "sympy.core.relational",
@@ -868,7 +766,7 @@
   {
    "module": "sympy.core.relational",
    "src": "x < 1 != x < 1  # expecting False or the same thing as before",
-   "reason": "reference-exception"
+   "reason": "non-call-expression"
   },
   {
    "module": "sympy.core.relational",
@@ -888,7 +786,7 @@
   {
    "module": "sympy.core.relational",
    "src": "(x < y) and (y < z)",
-   "reason": "reference-exception"
+   "reason": "non-call-expression"
   },
   {
    "module": "sympy.core.relational",
@@ -899,11 +797,6 @@
    "module": "sympy.core.relational",
    "src": "for f in [Ge, Gt, Le, Lt]:  # convenience wrappers\n    print(f(x, 2))",
    "reason": "statement-or-setup"
-  },
-  {
-   "module": "sympy.core.relational",
-   "src": "_ == Ge(x, 2)",
-   "reason": "reference-exception"
   },
   {
    "module": "sympy.core.relational",
@@ -923,7 +816,7 @@
   {
    "module": "sympy.core.relational",
    "src": "x < 1 != x < 1  # expecting False or the same thing as before",
-   "reason": "reference-exception"
+   "reason": "non-call-expression"
   },
   {
    "module": "sympy.core.relational",
@@ -943,52 +836,7 @@
   {
    "module": "sympy.core.relational",
    "src": "(x < y) and (y < z)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.core.relational",
-   "src": "_.reversed.canonical",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.core.relational",
-   "src": "_.negated",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.core.relational",
-   "src": "_.negated",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.core.relational",
-   "src": "_.reversed",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.core.relational",
-   "src": "_.reversed",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.core.relational",
-   "src": "_.reversedsign",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.core.relational",
-   "src": "_.reversedsign",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.core.relational",
-   "src": "_.strict",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.core.relational",
-   "src": "_.weak",
-   "reason": "reference-exception"
+   "reason": "non-call-expression"
   },
   {
    "module": "sympy.core.relational",
@@ -999,11 +847,6 @@
    "module": "sympy.core.relational",
    "src": "for f in [Ge, Gt, Le, Lt]:  # convenience wrappers\n    print(f(x, 2))",
    "reason": "statement-or-setup"
-  },
-  {
-   "module": "sympy.core.relational",
-   "src": "_ == Ge(x, 2)",
-   "reason": "reference-exception"
   },
   {
    "module": "sympy.core.relational",
@@ -1023,7 +866,7 @@
   {
    "module": "sympy.core.relational",
    "src": "x < 1 != x < 1  # expecting False or the same thing as before",
-   "reason": "reference-exception"
+   "reason": "non-call-expression"
   },
   {
    "module": "sympy.core.relational",
@@ -1043,7 +886,7 @@
   {
    "module": "sympy.core.relational",
    "src": "(x < y) and (y < z)",
-   "reason": "reference-exception"
+   "reason": "non-call-expression"
   },
   {
    "module": "sympy.core.relational",
@@ -1054,11 +897,6 @@
    "module": "sympy.core.relational",
    "src": "for f in [Ge, Gt, Le, Lt]:  # convenience wrappers\n    print(f(x, 2))",
    "reason": "statement-or-setup"
-  },
-  {
-   "module": "sympy.core.relational",
-   "src": "_ == Ge(x, 2)",
-   "reason": "reference-exception"
   },
   {
    "module": "sympy.core.relational",
@@ -1078,7 +916,7 @@
   {
    "module": "sympy.core.relational",
    "src": "x < 1 != x < 1  # expecting False or the same thing as before",
-   "reason": "reference-exception"
+   "reason": "non-call-expression"
   },
   {
    "module": "sympy.core.relational",
@@ -1098,12 +936,7 @@
   {
    "module": "sympy.core.relational",
    "src": "(x < y) and (y < z)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.core.evalf",
-   "src": "N(_, 4)",
-   "reason": "reference-exception"
+   "reason": "non-call-expression"
   },
   {
    "module": "sympy.core.evalf",
@@ -1114,86 +947,6 @@
    "module": "sympy.core.evalf",
    "src": "z, p",
    "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.core.exprtools",
-   "src": "Factors(e)",
-   "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.core.exprtools",
-   "src": "Factors(e.as_powers_dict())",
-   "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.core.exprtools",
-   "src": "f.factors  # underlying dictionary",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.core.exprtools",
-   "src": "f.gens  # base of each factor",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.core.exprtools",
-   "src": "Factors(0)",
-   "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.core.exprtools",
-   "src": "Factors(I)",
-   "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.core.exprtools",
-   "src": "a/x",
-   "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.core.exprtools",
-   "src": "factor_terms(_)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.core.exprtools",
-   "src": "a.gcd(b)",
-   "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.core.exprtools",
-   "src": "a.lcm(b)",
-   "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.core.exprtools",
-   "src": "a.mul(b)",
-   "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.core.exprtools",
-   "src": "a*b",
-   "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.core.exprtools",
-   "src": "a**2",
-   "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.core.exprtools",
-   "src": "a.quo(b)  # same as a/b",
-   "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.core.exprtools",
-   "src": "a.rem(b)",
-   "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.core.exprtools",
-   "src": "a.rem(a)",
-   "reason": "unsupported-result-type"
   },
   {
    "module": "sympy.core.exprtools",
@@ -1248,12 +1001,8 @@
   {
    "module": "sympy.core.sympify",
    "src": "sympify(Something())",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.core.sympify",
-   "src": "x + '1'",
-   "reason": "reference-exception"
+   "reason": "python-runtime-api",
+   "detail": "an instance of the Python class Something that the docstring defines"
   },
   {
    "module": "sympy.core.sympify",
@@ -1262,28 +1011,8 @@
   },
   {
    "module": "sympy.core.sympify",
-   "src": "sympify(\"x***2\")",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.core.sympify",
-   "src": "sympify(\"2x+1\")",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.core.sympify",
-   "src": "sympify(\"O + 1\")",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.core.sympify",
    "src": "set(_clash1)  # if this fails, see issue #23903",
    "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.core.sympify",
-   "src": "sympify(None, strict=True)",
-   "reason": "reference-exception"
   },
   {
    "module": "sympy.core.intfunc",
@@ -1301,26 +1030,6 @@
    "reason": "not-exported-api"
   },
   {
-   "module": "sympy.core.intfunc",
-   "src": "isqrt(\"30\")",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.core.intfunc",
-   "src": "isqrt(Rational(-1, 2))",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.core.intfunc",
-   "src": "mod_inverse(2, 4)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.core.mod",
-   "src": "_.subs({x: 5, y: 6})",
-   "reason": "reference-exception"
-  },
-  {
    "module": "sympy.core.containers",
    "src": "for key in D:\n   if key == 1:\n       print('%s %s' % (key, D[key]))",
    "reason": "statement-or-setup"
@@ -1329,21 +1038,6 @@
    "module": "sympy.core.containers",
    "src": "Tuple(a, b, c)[1:]",
    "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.core.containers",
-   "src": "Tuple(1, 2).kind",
-   "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.core.containers",
-   "src": "Tuple(Matrix([1, 2]), 1).kind",
-   "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.core.containers",
-   "src": "Tuple(1, 2).kind",
-   "reason": "unsupported-result-type"
   },
   {
    "module": "sympy.core.containers",
@@ -1363,7 +1057,8 @@
   {
    "module": "sympy.core.traversal",
    "src": "list(postorder_traversal(w + (x + y)*z)) # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.core.traversal",
@@ -1373,7 +1068,8 @@
   {
    "module": "sympy.core.traversal",
    "src": "list(preorder_traversal((x + y)*z, keys=None)) # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.core.traversal",
@@ -1448,7 +1144,7 @@
   {
    "module": "sympy.core.sorting",
    "src": "list(ordered(seq, keys, default=False, warn=True))",
-   "reason": "reference-exception"
+   "reason": "not-exported-api"
   },
   {
    "module": "sympy.core.operations",
@@ -1538,12 +1234,14 @@
   {
    "module": "sympy.core.random",
    "src": "ri(1, 1000) # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.core.random",
    "src": "ri(1, 1000) # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.core.random",
@@ -1553,12 +1251,14 @@
   {
    "module": "sympy.core.random",
    "src": "rr(1000) # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.core.random",
    "src": "rr(1000) # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.core.random",
@@ -1621,51 +1321,6 @@
    "reason": "non-call-expression"
   },
   {
-   "module": "sympy.core.kind",
-   "src": "S.true.kind",
-   "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.core.kind",
-   "src": "Q.even(3).kind",
-   "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.core.kind",
-   "src": "S.One.kind",
-   "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.core.kind",
-   "src": "(-oo).kind",
-   "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.core.kind",
-   "src": "S.NaN.kind",
-   "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.core.kind",
-   "src": "x.kind",
-   "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.core.kind",
-   "src": "Symbol('y', commutative=False).kind",
-   "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.core.kind",
-   "src": "(x+1).kind",
-   "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.core.kind",
-   "src": "Expr().kind",
-   "reason": "unsupported-result-type"
-  },
-  {
    "module": "sympy.core.logic",
    "src": "_fuzzy_group([False, False, True])",
    "reason": "not-exported-api"
@@ -1703,33 +1358,38 @@
   {
    "module": "sympy.core.kind",
    "src": "Mul._kind_dispatcher(NumberKind, NumberKind)",
-   "reason": "reference-exception"
+   "reason": "reference-exception",
+   "detail": "an earlier statement of the docstring fails in the reference (ImportError: cannot import name 'NumberKind' from 'sympy')"
   },
   {
    "module": "sympy.core.kind",
    "src": "Mul._kind_dispatcher(NumberKind, UndefinedKind)",
-   "reason": "reference-exception"
+   "reason": "reference-exception",
+   "detail": "an earlier statement of the docstring fails in the reference (ImportError: cannot import name 'NumberKind' from 'sympy')"
   },
   {
    "module": "sympy.core.kind",
    "src": "Mul._kind_dispatcher(UndefinedKind, NumberKind)",
-   "reason": "reference-exception"
+   "reason": "reference-exception",
+   "detail": "an earlier statement of the docstring fails in the reference (ImportError: cannot import name 'NumberKind' from 'sympy')"
   },
   {
    "module": "sympy.core.kind",
    "src": "Mul._kind_dispatcher(NumberKind, UndefinedKind, NumberKind)",
-   "reason": "reference-exception"
+   "reason": "reference-exception",
+   "detail": "an earlier statement of the docstring fails in the reference (ImportError: cannot import name 'NumberKind' from 'sympy')"
   },
   {
    "module": "sympy.core.kind",
    "src": "Mul._kind_dispatcher(MatrixKind(NumberKind), NumberKind)",
-   "reason": "reference-exception"
+   "reason": "reference-exception",
+   "detail": "an earlier statement of the docstring fails in the reference (ImportError: cannot import name 'NumberKind' from 'sympy')"
   },
   {
    "module": "sympy.core.kind",
    "src": "Mul._kind_dispatcher(MatrixKind(NumberKind), MatrixKind(UndefinedKind))",
-   "reason": "reference-exception"
+   "reason": "reference-exception",
+   "detail": "an earlier statement of the docstring fails in the reference (ImportError: cannot import name 'NumberKind' from 'sympy')"
   }
- ],
- "preservedReferences": []
+ ]
 }

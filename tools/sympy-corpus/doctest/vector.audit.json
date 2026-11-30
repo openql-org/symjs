@@ -22,18 +22,8 @@
   },
   {
    "module": "sympy.vector.basisdependent",
-   "src": "diff(sin(x*y))",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.vector.basisdependent",
    "src": "a",
    "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.vector.basisdependent",
-   "src": "cancel(_)",
-   "reason": "reference-exception"
   },
   {
    "module": "sympy.vector.basisdependent",
@@ -56,31 +46,6 @@
    "reason": "non-call-expression"
   },
   {
-   "module": "sympy.vector.integrals",
-   "src": "_.doit()",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.vector.kind",
-   "src": "Sys.i.kind",
-   "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.vector.kind",
-   "src": "v1.kind",
-   "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.vector.kind",
-   "src": "v2.kind",
-   "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.vector.kind",
-   "src": "Add(v1, v2).kind",
-   "reason": "unsupported-result-type"
-  },
-  {
    "module": "sympy.vector.vector",
    "src": "v1._projections",
    "reason": "non-call-expression"
@@ -95,6 +60,5 @@
    "src": "v3._projections",
    "reason": "non-call-expression"
   }
- ],
- "preservedReferences": []
+ ]
 }

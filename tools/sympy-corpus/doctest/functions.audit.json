@@ -16,11 +16,6 @@
    "reason": "not-exported-api"
   },
   {
-   "module": "sympy.functions.elementary.complexes",
-   "src": "_.evalf()",
-   "reason": "reference-exception"
-  },
-  {
    "module": "sympy.functions.elementary.trigonometric",
    "src": "_peeloff_pi(x + pi/2)",
    "reason": "not-exported-api"
@@ -87,16 +82,6 @@
   },
   {
    "module": "sympy.functions.elementary.miscellaneous",
-   "src": "real_root(_)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.functions.elementary.miscellaneous",
-   "src": "real_root(_)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.functions.elementary.miscellaneous",
    "src": "[rootof(x**2 - 1, i) for i in range(2)]",
    "reason": "non-call-expression"
   },
@@ -109,11 +94,6 @@
    "module": "sympy.functions.elementary.miscellaneous",
    "src": "[rootof(x**4 - 1,i) for i in range(4)]",
    "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.functions.elementary.miscellaneous",
-   "src": "real_root(_)",
-   "reason": "reference-exception"
   },
   {
    "module": "sympy.functions.elementary.miscellaneous",
@@ -137,11 +117,6 @@
   },
   {
    "module": "sympy.functions.elementary.piecewise",
-   "src": "piecewise_fold(_)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.functions.elementary.piecewise",
    "src": "Piecewise(*args, evaluate=False)",
    "reason": "non-call-expression"
   },
@@ -152,40 +127,25 @@
   },
   {
    "module": "sympy.functions.elementary.piecewise",
-   "src": "anti.subs(x, 1)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.functions.elementary.piecewise",
-   "src": "_.subs(x, 1)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.functions.elementary.piecewise",
    "src": "_clip(A, B, 0)",
    "reason": "not-exported-api"
   },
   {
    "module": "sympy.codegen.cfunctions",
    "src": "exp(1e-99) - 1",
-   "reason": "python-runtime-api"
+   "reason": "python-runtime-api",
+   "detail": "a function of Python's math or cmath module, not a SymPy operation"
   },
   {
    "module": "sympy.codegen.cfunctions",
    "src": "log(1 + 1e-99)",
-   "reason": "python-runtime-api"
+   "reason": "python-runtime-api",
+   "detail": "a function of Python's math or cmath module, not a SymPy operation"
   },
   {
    "module": "sympy.functions.elementary._trigonometric_special",
    "src": "out",
    "reason": "non-call-expression"
-  }
- ],
- "preservedReferences": [
-  {
-   "module": "sympy.functions.elementary.complexes",
-   "src": "arg(arg(arg(real)))",
-   "reason": "Preserve established anonymous Dummy names, simultaneous replacement-map order or the recorded external real sample."
   }
  ]
 }
