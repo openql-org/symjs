@@ -15,10 +15,10 @@
       "testStatuses": {
         "completed": 20
       },
-      "seconds": 14.67,
+      "seconds": 16.849,
       "retainedModules": 0,
       "slowModuleSeconds": {
-        "sympy.algebras.tests.test_quaternion": 14.581
+        "sympy.algebras.tests.test_quaternion": 16.737
       },
       "shards": [
         {
@@ -75,10 +75,10 @@
         "completed": 156,
         "marked-xfail": 1
       },
-      "seconds": 39.464,
+      "seconds": 40.258,
       "retainedModules": 0,
       "slowModuleSeconds": {
-        "sympy.assumptions.tests.test_query": 32.243
+        "sympy.assumptions.tests.test_query": 32.43
       },
       "shards": [
         {
@@ -135,10 +135,10 @@
       "testStatuses": {
         "completed": 47
       },
-      "seconds": 188.852,
+      "seconds": 212.252,
       "retainedModules": 0,
       "slowModuleSeconds": {
-        "sympy.calculus.tests.test_util": 186.859
+        "sympy.calculus.tests.test_util": 209.855
       },
       "shards": [
         {
@@ -179,7 +179,7 @@
       "testStatuses": {
         "completed": 12
       },
-      "seconds": 3.06,
+      "seconds": 3.529,
       "retainedModules": 0,
       "shards": [
         {
@@ -207,7 +207,7 @@
       "testStatuses": {
         "completed": 10
       },
-      "seconds": 0.182,
+      "seconds": 0.156,
       "retainedModules": 0,
       "shards": [
         {
@@ -307,12 +307,12 @@
         "completed": 172,
         "upstream-skip": 3
       },
-      "seconds": 79.256,
+      "seconds": 90.505,
       "retainedModules": 0,
       "slowModuleSeconds": {
-        "sympy.combinatorics.tests.test_coset_table": 23.902,
-        "sympy.combinatorics.tests.test_fp_groups": 3.839,
-        "sympy.combinatorics.tests.test_perm_groups": 3.159
+        "sympy.combinatorics.tests.test_coset_table": 28.202,
+        "sympy.combinatorics.tests.test_fp_groups": 4.403,
+        "sympy.combinatorics.tests.test_perm_groups": 3.634
       },
       "shards": [
         {
@@ -385,10 +385,10 @@
       "testStatuses": {
         "completed": 160
       },
-      "seconds": 38.879,
+      "seconds": 42.164,
       "retainedModules": 0,
       "slowModuleSeconds": {
-        "sympy.concrete.tests.test_sums_products": 33.489
+        "sympy.concrete.tests.test_sums_products": 35.725
       },
       "shards": [
         {
@@ -1027,7 +1027,7 @@
         "marked-xfail": 3,
         "optional-dependency": 10
       },
-      "seconds": 51.058,
+      "seconds": 51.822,
       "retainedModules": 0,
       "shards": [
         {
@@ -1109,7 +1109,7 @@
       "testStatuses": {
         "completed": 51
       },
-      "seconds": 2.326,
+      "seconds": 2.475,
       "retainedModules": 0,
       "shards": [
         {
@@ -1136,7 +1136,7 @@
       "testStatuses": {
         "completed": 24
       },
-      "seconds": 1.784,
+      "seconds": 2.19,
       "retainedModules": 0,
       "shards": [
         {
@@ -1172,7 +1172,7 @@
       "testStatuses": {
         "completed": 14
       },
-      "seconds": 1.166,
+      "seconds": 1.247,
       "retainedModules": 0,
       "shards": [
         {
@@ -1273,15 +1273,15 @@
         "marked-xfail": 1,
         "optional-dependency": 1
       },
-      "seconds": 156.132,
+      "seconds": 170.973,
       "retainedModules": 0,
       "slowModuleSeconds": {
-        "sympy.functions.combinatorial.tests.test_comb_factorials": 23.492,
-        "sympy.functions.elementary.tests.test_piecewise": 9.003,
-        "sympy.functions.elementary.tests.test_trigonometric": 42.553,
-        "sympy.functions.special.tests.test_bessel": 9.838,
-        "sympy.functions.special.tests.test_bsplines": 0.735,
-        "sympy.functions.special.tests.test_hyper": 26.676
+        "sympy.functions.combinatorial.tests.test_comb_factorials": 24.17,
+        "sympy.functions.elementary.tests.test_piecewise": 10.601,
+        "sympy.functions.elementary.tests.test_trigonometric": 48.103,
+        "sympy.functions.special.tests.test_bessel": 10.498,
+        "sympy.functions.special.tests.test_bsplines": 0.833,
+        "sympy.functions.special.tests.test_hyper": 28.884
       },
       "shards": [
         {
@@ -1356,12 +1356,12 @@
       "testStatuses": {
         "completed": 117
       },
-      "seconds": 33.522,
+      "seconds": 35.887,
       "retainedModules": 0,
       "slowModuleSeconds": {
-        "sympy.geometry.tests.test_curve": 3.328,
-        "sympy.geometry.tests.test_ellipse": 6.978,
-        "sympy.geometry.tests.test_polygon": 14.94
+        "sympy.geometry.tests.test_curve": 3.916,
+        "sympy.geometry.tests.test_ellipse": 7.572,
+        "sympy.geometry.tests.test_polygon": 15.201
       },
       "shards": [
         {
@@ -1403,7 +1403,7 @@
       "testStatuses": {
         "completed": 32
       },
-      "seconds": 9.676,
+      "seconds": 10.352,
       "retainedModules": 0,
       "shards": [
         {
@@ -1494,17 +1494,17 @@
         "marked-xfail": 7,
         "upstream-skip": 1
       },
-      "seconds": 226.352,
+      "seconds": 254.525,
       "retainedModules": 0,
       "slowModuleSeconds": {
-        "sympy.integrals.tests.test_failing_integrals": 32.526,
-        "sympy.integrals.tests.test_heurisch": 13.556,
-        "sympy.integrals.tests.test_integrals": 65.266,
-        "sympy.integrals.tests.test_intpoly": 3.492,
-        "sympy.integrals.tests.test_laplace": 8.945,
-        "sympy.integrals.tests.test_manual": 45.551,
-        "sympy.integrals.tests.test_meijerint": 30.19,
-        "sympy.integrals.tests.test_transforms": 18.524
+        "sympy.integrals.tests.test_failing_integrals": 36.196,
+        "sympy.integrals.tests.test_heurisch": 15.053,
+        "sympy.integrals.tests.test_integrals": 73.345,
+        "sympy.integrals.tests.test_intpoly": 3.829,
+        "sympy.integrals.tests.test_laplace": 9.842,
+        "sympy.integrals.tests.test_manual": 50.799,
+        "sympy.integrals.tests.test_meijerint": 33.886,
+        "sympy.integrals.tests.test_transforms": 21.654
       },
       "shards": [
         {
@@ -1547,7 +1547,7 @@
       "testStatuses": {
         "completed": 12
       },
-      "seconds": 0.267,
+      "seconds": 0.188,
       "retainedModules": 0,
       "shards": [
         {
@@ -1663,10 +1663,10 @@
         "test-exception:UnhandledInput": 1,
         "upstream-skip": 3
       },
-      "seconds": 65.162,
+      "seconds": 69.838,
       "retainedModules": 0,
       "slowModuleSeconds": {
-        "sympy.logic.tests.test_boolalg": 63.982
+        "sympy.logic.tests.test_boolalg": 68.641
       },
       "shards": [
         {
@@ -1802,8 +1802,8 @@
           "noncommutative scalars in MatMul are not supported.": 2
         },
         "test-timeout": {
-          "deadline 120s at line 2736": 2,
-          "deadline 120s at line 3416": 2
+          "deadline 120s at line 2735": 2,
+          "deadline 120s at line 3415": 2
         },
         "unserializable-input": {
           "AssocOpDispatcher": 4,
@@ -1833,13 +1833,13 @@
         "test-exception:MatrixError": 1,
         "test-timeout": 2
       },
-      "seconds": 341.529,
+      "seconds": 353.702,
       "retainedModules": 0,
       "slowModuleSeconds": {
-        "sympy.matrices.expressions.tests.test_blockmatrix": 1.54,
-        "sympy.matrices.tests.test_decompositions": 12.596,
-        "sympy.matrices.tests.test_eigen": 26.34,
-        "sympy.matrices.tests.test_matrixbase": 151.646
+        "sympy.matrices.expressions.tests.test_blockmatrix": 1.705,
+        "sympy.matrices.tests.test_decompositions": 14.65,
+        "sympy.matrices.tests.test_eigen": 29.452,
+        "sympy.matrices.tests.test_matrixbase": 154.336
       },
       "shards": [
         {
@@ -1968,13 +1968,13 @@
       "testStatuses": {
         "completed": 99
       },
-      "seconds": 71.7,
+      "seconds": 85.929,
       "retainedModules": 0,
       "slowModuleSeconds": {
-        "sympy.ntheory.tests.test_ecm": 5.422,
-        "sympy.ntheory.tests.test_factor_": 14.534,
-        "sympy.ntheory.tests.test_primetest": 4.081,
-        "sympy.ntheory.tests.test_qs": 2.355
+        "sympy.ntheory.tests.test_ecm": 6.626,
+        "sympy.ntheory.tests.test_factor_": 17.233,
+        "sympy.ntheory.tests.test_primetest": 4.176,
+        "sympy.ntheory.tests.test_qs": 2.789
       },
       "shards": [
         {
@@ -2052,7 +2052,7 @@
         "completed": 64,
         "test-exception:Failed": 1
       },
-      "seconds": 13.739,
+      "seconds": 15.311,
       "retainedModules": 0,
       "shards": [
         {
@@ -2145,7 +2145,7 @@
         "optional-dependency": 15,
         "test-exception:AssertionError": 2
       },
-      "seconds": 13.61,
+      "seconds": 16.838,
       "retainedModules": 0,
       "shards": [
         {
@@ -2169,7 +2169,7 @@
     },
     "polys": {
       "examined": 37706,
-      "cases": 15137,
+      "cases": 15150,
       "xfailCases": 1,
       "referenceFailures": 0,
       "reasons": {
@@ -2184,7 +2184,7 @@
         "not-exported-api": 708,
         "optional-dependency": 170,
         "private-api": 171,
-        "python-runtime-api": 7032,
+        "python-runtime-api": 7019,
         "reference-exception": 5,
         "stateful-iterator-input": 32,
         "test-exception:AttributeError": 3,
@@ -2270,9 +2270,7 @@
           "Polynomial algorithm intermediates": 54
         },
         "python-runtime-api": {
-          "Collections observing a mathematical result: [[1]] * DDM: Python list repetition and reflected operator dispatch": 1,
           "Computed scalar or symbolic relation: ZZ(1) + DDM and ZZ(1) - DDM raise TypeError through Python's reflected operator dispatch": 2,
-          "Computed scalar or symbolic relation: _ddm_lll is a private function of sympy.polys.matrices.lll": 3,
           "Computed scalar or symbolic relation: an int on the left of == or != with a PolyElement: Python's reflected operator dispatch": 7,
           "Computed scalar or symbolic relation: d % 8 of the Python loop variable d": 1,
           "Domain, set and distribution classes: _test_polymatrix is not named test*: pytest does not collect it and no test calls it": 1,
@@ -2280,12 +2278,9 @@
           "Host scalar/container classes": 3,
           "Predicates and three-valued logic: bound method is_diagonal is never called": 24,
           "Predicates and three-valued logic: bound method is_upper is never called": 24,
-          "Predicates and three-valued logic: receiver:list.__eq__": 1,
-          "Predicates and three-valued logic: receiver:list.__ne__": 1,
           "Printer output: receiver:set.__contains__": 1,
           "receiver:float.__lt__": 9,
           "receiver:int.__le__": 20,
-          "receiver:tuple.__getitem__": 7,
           "type-introspection": 6923
         },
         "reference-exception": {
@@ -2331,24 +2326,24 @@
         "test-exception:AttributeError": 1,
         "upstream-skip": 62
       },
-      "seconds": 119.605,
+      "seconds": 127.47,
       "retainedModules": 0,
       "slowModuleSeconds": {
-        "sympy.polys.tests.test_groebnertools": 3.766,
-        "sympy.polys.tests.test_polyroots": 9.885,
-        "sympy.polys.tests.test_ring_series": 5.805,
-        "sympy.polys.tests.test_rootoftools": 12.047,
-        "sympy.polys.numberfields.tests.test_minpoly": 14.077
+        "sympy.polys.tests.test_groebnertools": 3.639,
+        "sympy.polys.tests.test_polyroots": 10.213,
+        "sympy.polys.tests.test_ring_series": 6.564,
+        "sympy.polys.tests.test_rootoftools": 13.359,
+        "sympy.polys.numberfields.tests.test_minpoly": 15.746
       },
       "shards": [
         {
           "file": "polys.json",
-          "cases": 15137,
-          "bytes": 16587822
+          "cases": 15150,
+          "bytes": 16600729
         }
       ],
       "auditFile": "polys.audit.json",
-      "auditBytes": 432787,
+      "auditBytes": 430081,
       "modules": [
         "sympy.polys.agca.tests.test_extensions",
         "sympy.polys.agca.tests.test_homomorphisms",
@@ -2542,7 +2537,7 @@
         "marked-xfail": 1,
         "optional-dependency": 2
       },
-      "seconds": 8.849,
+      "seconds": 9.901,
       "retainedModules": 0,
       "shards": [
         {
@@ -2633,12 +2628,12 @@
         "marked-xfail": 4,
         "upstream-skip": 3
       },
-      "seconds": 119.118,
+      "seconds": 138.486,
       "retainedModules": 0,
       "slowModuleSeconds": {
-        "sympy.series.tests.test_formal": 19.814,
-        "sympy.series.tests.test_gruntz": 10.147,
-        "sympy.series.tests.test_sequences": 3.392
+        "sympy.series.tests.test_formal": 20.634,
+        "sympy.series.tests.test_gruntz": 10.475,
+        "sympy.series.tests.test_sequences": 4.248
       },
       "shards": [
         {
@@ -2744,7 +2739,7 @@
         "completed": 223,
         "marked-xfail": 1
       },
-      "seconds": 8.534,
+      "seconds": 8.872,
       "retainedModules": 0,
       "shards": [
         {
@@ -2857,11 +2852,11 @@
         "marked-xfail": 1,
         "test-exception:TypeError": 1
       },
-      "seconds": 251.877,
+      "seconds": 294.02,
       "retainedModules": 0,
       "slowModuleSeconds": {
-        "sympy.simplify.tests.test_hyperexpand": 160.962,
-        "sympy.simplify.tests.test_simplify": 78.277
+        "sympy.simplify.tests.test_hyperexpand": 188.986,
+        "sympy.simplify.tests.test_simplify": 90.969
       },
       "shards": [
         {
@@ -3063,18 +3058,18 @@
         "test-exception:ValueError": 2,
         "upstream-skip": 1
       },
-      "seconds": 726.687,
+      "seconds": 870.699,
       "retainedModules": 0,
       "slowModuleSeconds": {
-        "sympy.solvers.diophantine.tests.test_diophantine": 10.325,
-        "sympy.solvers.ode.tests.test_ode": 21.791,
-        "sympy.solvers.ode.tests.test_riccati": 29.813,
-        "sympy.solvers.ode.tests.test_single": 308.403,
-        "sympy.solvers.ode.tests.test_subscheck": 5.017,
-        "sympy.solvers.ode.tests.test_systems": 101.559,
-        "sympy.solvers.tests.test_recurr": 11.533,
-        "sympy.solvers.tests.test_solvers": 127.435,
-        "sympy.solvers.tests.test_solveset": 96.104
+        "sympy.solvers.diophantine.tests.test_diophantine": 10.632,
+        "sympy.solvers.ode.tests.test_ode": 25.495,
+        "sympy.solvers.ode.tests.test_riccati": 34.081,
+        "sympy.solvers.ode.tests.test_single": 393.84,
+        "sympy.solvers.ode.tests.test_subscheck": 6.507,
+        "sympy.solvers.ode.tests.test_systems": 137.81,
+        "sympy.solvers.tests.test_recurr": 11.712,
+        "sympy.solvers.tests.test_solvers": 129.354,
+        "sympy.solvers.tests.test_solveset": 106.424
       },
       "shards": [
         {
@@ -3168,12 +3163,12 @@
         "optional-dependency": 7,
         "upstream-skip": 2
       },
-      "seconds": 82.156,
+      "seconds": 87.343,
       "retainedModules": 0,
       "slowModuleSeconds": {
-        "sympy.stats.tests.test_continuous_rv": 25.771,
-        "sympy.stats.tests.test_discrete_rv": 11.242,
-        "sympy.stats.tests.test_joint_rv": 8.437
+        "sympy.stats.tests.test_continuous_rv": 25.814,
+        "sympy.stats.tests.test_discrete_rv": 12.659,
+        "sympy.stats.tests.test_joint_rv": 9.596
       },
       "shards": [
         {
@@ -3257,7 +3252,7 @@
       "testStatuses": {
         "completed": 50
       },
-      "seconds": 0.18,
+      "seconds": 0.211,
       "retainedModules": 0,
       "shards": [
         {
@@ -3337,7 +3332,7 @@
       "testStatuses": {
         "completed": 239
       },
-      "seconds": 28.947,
+      "seconds": 31.211,
       "retainedModules": 0,
       "shards": [
         {
@@ -3411,7 +3406,7 @@
         "completed": 33,
         "not-collected": 2
       },
-      "seconds": 0.245,
+      "seconds": 0.269,
       "retainedModules": 0,
       "shards": [
         {
@@ -3642,10 +3637,10 @@
         "test-exception:NotImplementedError": 46,
         "test-exception:ValueError": 3
       },
-      "seconds": 82.758,
+      "seconds": 94.95,
       "retainedModules": 0,
       "slowModuleSeconds": {
-        "sympy.utilities.tests.test_wester": 73.43
+        "sympy.utilities.tests.test_wester": 84.371
       },
       "shards": [
         {
@@ -3705,7 +3700,7 @@
       "testStatuses": {
         "completed": 67
       },
-      "seconds": 14.121,
+      "seconds": 15.924,
       "retainedModules": 0,
       "shards": [
         {
@@ -4474,5 +4469,5 @@
   ],
   "timeoutSeconds": 120,
   "jobs": 4,
-  "lastRunSeconds": 727.188
+  "lastRunSeconds": 999.644
 }
