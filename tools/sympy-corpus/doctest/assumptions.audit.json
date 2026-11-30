@@ -3,178 +3,104 @@
   {
    "module": "sympy.assumptions.ask",
    "src": "_ask_single_fact(key, local_facts)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.assumptions.ask._ask_single_fact"
   },
   {
    "module": "sympy.assumptions.ask",
    "src": "_ask_single_fact(key, local_facts)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.assumptions.ask._ask_single_fact"
   },
   {
    "module": "sympy.assumptions.ask",
    "src": "_ask_single_fact(key, local_facts)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.assumptions.ask._ask_single_fact"
   },
   {
    "module": "sympy.assumptions.ask",
    "src": "_ask_single_fact(key, local_facts)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.assumptions.ask",
-   "src": "ask(Q.integer(x), Q.even(x) & Q.odd(x))",
-   "reason": "reference-exception"
+   "reason": "private-api",
+   "detail": "sympy.assumptions.ask._ask_single_fact"
   },
   {
    "module": "sympy.assumptions.assume",
    "src": "type(Q.integer(1))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.type"
   },
   {
    "module": "sympy.assumptions.assume",
    "src": "global_assumptions",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "unbound-name: the name is imported or injected into the namespace, not bound by a call of the doctest"
   },
   {
    "module": "sympy.assumptions.assume",
    "src": "global_assumptions",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "unbound-name: the name is imported or injected into the namespace, not bound by a call of the doctest"
   },
   {
    "module": "sympy.assumptions.assume",
    "src": "global_assumptions",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "unbound-name: the name is imported or injected into the namespace, not bound by a call of the doctest"
   },
   {
    "module": "sympy.assumptions.assume",
    "src": "global_assumptions",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "unbound-name: the name is imported or injected into the namespace, not bound by a call of the doctest"
   },
   {
    "module": "sympy.assumptions.assume",
    "src": "type(Q.P)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.assumptions.assume",
-   "src": "Q.P.register(Integer)(lambda expr, assump: True)",
-   "reason": "reference-exception"
+   "reason": "not-exported-api",
+   "detail": "builtins.type"
   },
   {
    "module": "sympy.assumptions.assume",
    "src": "Q.P.func",
-   "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.assumptions.assume",
-   "src": "with assuming(Q.integer(x), Q.integer(y)):\n    print(ask(Q.integer(x + y)))",
-   "reason": "statement-or-setup"
-  },
-  {
-   "module": "sympy.assumptions.cnf",
-   "src": "Literal(Q.even(x))",
-   "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.assumptions.cnf",
-   "src": "Literal(~Q.even(x))",
-   "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.assumptions.cnf",
-   "src": "to_NNF(expr)",
-   "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.assumptions.cnf",
-   "src": "to_NNF(Eq(x, y))",
-   "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.assumptions.cnf",
-   "src": "to_NNF(Q.nonpositive, cmap)",
-   "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.assumptions.cnf",
-   "src": "to_NNF(Q.nonpositive(x), cmap)",
-   "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.assumptions.relation.binrel",
-   "src": "ask(_)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.assumptions.relation.equality",
-   "src": "ask(_)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.assumptions.relation.equality",
-   "src": "ask(_)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.assumptions.relation.equality",
-   "src": "ask(_)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.assumptions.relation.equality",
-   "src": "ask(_)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.assumptions.relation.equality",
-   "src": "ask(_)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.assumptions.relation.equality",
-   "src": "ask(_)",
-   "reason": "reference-exception"
+   "reason": "unsupported-result-type",
+   "detail": "sympy.assumptions.assume.UndefinedPredicate: a class that SymPy does not export"
   },
   {
    "module": "sympy.assumptions.satask",
    "src": "get_all_relevant_facts(props, assump, context) #doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.assumptions.satask",
    "src": "facts.clauses #doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.assumptions.sathandlers",
    "src": "reg(Abs(x))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "sympy.assumptions.sathandlers.ClassFactRegistry.__call__: an input the corpus does not serialize (ClassFactRegistry)"
   },
   {
    "module": "sympy.assumptions.sathandlers",
    "src": "reg2(Abs(x))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.assumptions.wrapper",
-   "src": "_x.is_integer",
-   "reason": "private-api"
-  },
-  {
-   "module": "sympy.assumptions.wrapper",
-   "src": "_x.is_odd",
-   "reason": "private-api"
+   "reason": "not-exported-api",
+   "detail": "sympy.assumptions.sathandlers.ClassFactRegistry.__call__: an input the corpus does not serialize (ClassFactRegistry)"
   },
   {
    "module": "sympy.assumptions.wrapper",
    "src": "MyAbs(x)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "a Python class defined by the example"
   },
   {
    "module": "sympy.assumptions.wrapper",
    "src": "MyAbs(Symbol('y', negative=True))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "a Python class defined by the example"
   }
- ],
- "preservedReferences": []
+ ]
 }

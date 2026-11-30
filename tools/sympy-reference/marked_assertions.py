@@ -179,11 +179,8 @@ def detail(module, lines, reason, text):
 RUNTIME = "python-runtime-api"
 UNSERIALIZABLE = "unserializable-input"
 detail("utilities.tests.test_lambdify", (149,), RUNTIME,
-       "symjs has no lambdify of a list of expressions: the test lambdifies the list [ae, ae] and pairs its results"
-       " with zip; symjs lambdify takes one scalar expression")
-detail("utilities.tests.test_lambdify", (602, 603, 609, 610), RUNTIME,
-       "symjs has no lambdify of a list of expressions: the test lambdifies the list [cos(x), sin(x)]; symjs"
-       " lambdify takes one scalar expression")
+       "relative errors of the items of the lambdified list [ae, ae], paired with the reference values by a Python"
+       " loop over zip")
 detail("core.tests.test_subs", (629, 630), "not-exported-api",
        "sympy.core.basic.Basic.is_same: _aresame of Python objects (the class cos with itself, the Python int 1 with"
        " S.One): Python type identity, which symjs values do not carry")
@@ -216,10 +213,8 @@ detail("core.tests.test_expr", (2239,), UNSERIALIZABLE,
 detail("core.tests.test_singleton", (13,), UNSERIALIZABLE,
        "Python test class MySingleton registered in S by the Singleton metaclass: Python class machinery")
 detail("integrals.tests.test_manual", (85,), UNSERIALIZABLE,
-       "_parts_rule, a private helper of manualintegrate, returns a tuple holding a ConstantRule step object;"
-       " symjs has no manualintegrate rule objects")
-detail("integrals.tests.test_manual", (442, 607), UNSERIALIZABLE,
-       "symjs has no integral_steps and no manualintegrate rule objects (AlternativeRule, ConstantTimesRule, ...)")
+       "_parts_rule, a private helper of manualintegrate that symjs does not export, returns a tuple holding a"
+       " ConstantRule step object")
 detail("plotting.tests.test_plot", (518, 521, 659), UNSERIALIZABLE,
        "a Plot of the matplotlib backend (MatplotlibBackend, from plot(..., show=False)): symjs plotting has no"
        " rendering backends")
@@ -267,17 +262,8 @@ detail("utilities.tests.test_wester", (1770,), RAISES,
        " raises AssertionError), but SymPy raises ValueError for the nilpotent matrix, which has a square root"
        " (the square of a 3x3 Jordan block)")
 detail("utilities.tests.test_lambdify", (178,), "unsupported-assertion",
-       "symjs has no lambdify backend 'sympy': the bounds are on f(Rational(1, 5)).evalf() of lambdify(x, sin(x),"
-       " 'sympy'), whose functions return SymPy expressions; symjs lambdified functions return numbers")
-detail("utilities.tests.test_lambdify", (541, 542, 545, 546), "unsupported-assertion",
-       "symjs has no lambdify of a list of expressions: the bounds are on the items of the lambdified list"
-       " [cos(x), sin(x)]; symjs lambdify takes one scalar expression")
-detail("utilities.tests.test_lambdify", (1126,), RUNTIME,
-       "symjs has no lambdify over vector base scalars: the test lambdifies over the CoordSys3D base scalars;"
-       " symjs lambdify takes a flat list of symbols")
-detail("utilities.tests.test_lambdify", (1580, 1585, 1586), RUNTIME,
-       "symjs has no lambdify options cse and dummify and no Derivative or applied-function arguments: the test"
-       " lambdifies over Derivative and applied-function arguments with these options")
+       "the bounds are on f(Rational(1, 5)).evalf() - Float('0.19866933079506122') of lambdify(x, sin(x), 'sympy'):"
+       " Python arithmetic on the evalf of the lambdified result inside the bounds")
 detail("utilities.tests.test_lambdify", (631, 633), RUNTIME,
        "isinstance(f(2), float): Python type introspection of the lambdified result")
 detail("utilities.tests.test_lambdify", (1198, 1199, 1200), RUNTIME,
@@ -373,8 +359,8 @@ detail("core.tests.test_cache", (84,), UNSERIALIZABLE, "a Python bytes argument 
 detail("core.tests.test_sympify", (474,), UNSERIALIZABLE, "sympify(None) returns Python None (Python runtime value)")
 detail("printing.tests.test_tableform", (167,), UNSERIALIZABLE, "TableForm column formats given as a Python callback")
 detail("utilities.tests.test_lambdify", (1963, 1971, 1973), "optional-dependency",
-       "symjs has no lambdify of a list of expressions and no cse option: the test's Case helper lambdifies lists of"
-       " expressions with cse options and compares them with numpy.allclose")
+       "the test's Case helper compares the lambdified lists of expressions with numpy.allclose and numpy error"
+       " norms")
 detail("core.tests.test_numbers", (2171, 2173), "optional-dependency",
        "Float of NumPy scalars (float16, float32, float64, longdouble): the foreign scalar type is the input")
 detail("stats.tests.test_rv", (245,), "optional-dependency",

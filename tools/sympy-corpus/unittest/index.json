@@ -207,7 +207,7 @@
       "testStatuses": {
         "completed": 10
       },
-      "seconds": 0.164,
+      "seconds": 0.182,
       "retainedModules": 0,
       "shards": [
         {
@@ -409,7 +409,7 @@
     },
     "core": {
       "examined": 27002,
-      "cases": 13282,
+      "cases": 13349,
       "xfailCases": 26,
       "referenceFailures": 14,
       "reasons": {
@@ -454,7 +454,7 @@
         "marked-xfail": 9,
         "non-call-expression": 96,
         "not-executed": 16,
-        "not-exported-api": 1077,
+        "not-exported-api": 1010,
         "optional-dependency": 92,
         "private-api": 284,
         "python-runtime-api": 310,
@@ -634,7 +634,7 @@
           "builtins.divmod: a Python builtin applied to an object, a Python protocol with no symjs counterpart": 5,
           "builtins.float: Python float() of a SymPy number (Expr.__float__); symjs has no Python float conversion": 9,
           "builtins.hasattr: Python attribute introspection (hasattr) of an object": 8,
-          "builtins.hash: Python hash() of an object: CPython hashing, not part of the symjs API": 7,
+          "builtins.hash: Python hash() of an object: CPython hashing, not part of the symjs API": 8,
           "builtins.int: Python int() of a SymPy number (Expr.__int__); symjs has no Python integer conversion of an expression": 54,
           "builtins.issubclass: Python class introspection (issubclass)": 2,
           "builtins.len: Python len() of a value computed outside the observed call": 4,
@@ -655,8 +655,6 @@
           "sympy.core.basic.Basic.is_same: structural identity (_aresame) of Python ints, lists, tuples, dict items or classes, of matrices, or of objects that contain a Tuple (the corpus serializes Tuple and Python tuple alike); the port's isSame compares symbolic objects": 4,
           "sympy.core.basic.Basic.is_same: symjs has no isSame for matrices (nfloat(A) against a matrix of Floats); symjs isSame compares expressions": 2,
           "sympy.core.containers.tuple_wrapper.<locals>.wrap_tuples: a SymPy-internal callable with no public counterpart": 3,
-          "sympy.core.logic.Logic (the fuzzy-logic terms of string atoms that the assumption rules compile) has no symjs counterpart: boolalg's And, Or and Not are another class": 46,
-          "sympy.core.logic.Logic.fromstring: the fact-logic parser of sympy.core.logic (Logic.fromstring) is not in the port": 22,
           "sympy.core.tests.test_args._test_args_PIDController: physics is outside the base package (sympy.physics.control.lti.PIDController)": 1,
           "sympy.core.tests.test_cache.test_cacheit_unhashable.<locals>.testit: a Python function of the test decorated with cacheit: the cache of Python callables": 4,
           "sympy.core.tests.test_cache.test_cachit_exception.<locals>.testf2: a Python function of the test decorated with cacheit: the cache of Python callables": 2,
@@ -1029,17 +1027,17 @@
         "marked-xfail": 3,
         "optional-dependency": 10
       },
-      "seconds": 48.963,
+      "seconds": 51.058,
       "retainedModules": 0,
       "shards": [
         {
           "file": "core.json",
-          "cases": 13282,
-          "bytes": 7863025
+          "cases": 13349,
+          "bytes": 7884644
         }
       ],
       "auditFile": "core.audit.json",
-      "auditBytes": 636374,
+      "auditBytes": 613417,
       "modules": [
         "sympy.core.tests.test_args",
         "sympy.core.tests.test_arit",
@@ -1275,15 +1273,15 @@
         "marked-xfail": 1,
         "optional-dependency": 1
       },
-      "seconds": 147.599,
+      "seconds": 156.132,
       "retainedModules": 0,
       "slowModuleSeconds": {
-        "sympy.functions.combinatorial.tests.test_comb_factorials": 22.233,
-        "sympy.functions.elementary.tests.test_piecewise": 8.533,
-        "sympy.functions.elementary.tests.test_trigonometric": 40.368,
-        "sympy.functions.special.tests.test_bessel": 9.57,
-        "sympy.functions.special.tests.test_bsplines": 0.685,
-        "sympy.functions.special.tests.test_hyper": 24.852
+        "sympy.functions.combinatorial.tests.test_comb_factorials": 23.492,
+        "sympy.functions.elementary.tests.test_piecewise": 9.003,
+        "sympy.functions.elementary.tests.test_trigonometric": 42.553,
+        "sympy.functions.special.tests.test_bessel": 9.838,
+        "sympy.functions.special.tests.test_bsplines": 0.735,
+        "sympy.functions.special.tests.test_hyper": 26.676
       },
       "shards": [
         {
@@ -1423,7 +1421,7 @@
     },
     "integrals": {
       "examined": 2501,
-      "cases": 2360,
+      "cases": 2362,
       "xfailCases": 30,
       "referenceFailures": 30,
       "reasons": {
@@ -1437,7 +1435,7 @@
         "private-api": 10,
         "python-runtime-api": 4,
         "test-utility": 1,
-        "unserializable-input": 5,
+        "unserializable-input": 3,
         "upstream-skip": 3
       },
       "details": {
@@ -1481,8 +1479,7 @@
         },
         "unserializable-input": {
           "Quantity (sympy.physics.units.quantities): physics is outside the base package": 1,
-          "_parts_rule, a private helper of manualintegrate, returns a tuple holding a ConstantRule step object; symjs has no manualintegrate rule objects": 2,
-          "symjs has no integral_steps and no manualintegrate rule objects (AlternativeRule, ConstantTimesRule, ...)": 2
+          "_parts_rule, a private helper of manualintegrate that symjs does not export, returns a tuple holding a ConstantRule step object": 2
         },
         "upstream-skip": {
           "Risch takes forever.": 3
@@ -1497,27 +1494,27 @@
         "marked-xfail": 7,
         "upstream-skip": 1
       },
-      "seconds": 219.521,
+      "seconds": 226.352,
       "retainedModules": 0,
       "slowModuleSeconds": {
-        "sympy.integrals.tests.test_failing_integrals": 30.424,
-        "sympy.integrals.tests.test_heurisch": 12.83,
-        "sympy.integrals.tests.test_integrals": 62.225,
-        "sympy.integrals.tests.test_intpoly": 3.181,
-        "sympy.integrals.tests.test_laplace": 8.0,
-        "sympy.integrals.tests.test_manual": 43.317,
-        "sympy.integrals.tests.test_meijerint": 30.684,
-        "sympy.integrals.tests.test_transforms": 20.327
+        "sympy.integrals.tests.test_failing_integrals": 32.526,
+        "sympy.integrals.tests.test_heurisch": 13.556,
+        "sympy.integrals.tests.test_integrals": 65.266,
+        "sympy.integrals.tests.test_intpoly": 3.492,
+        "sympy.integrals.tests.test_laplace": 8.945,
+        "sympy.integrals.tests.test_manual": 45.551,
+        "sympy.integrals.tests.test_meijerint": 30.19,
+        "sympy.integrals.tests.test_transforms": 18.524
       },
       "shards": [
         {
           "file": "integrals.json",
-          "cases": 2360,
-          "bytes": 2640582
+          "cases": 2362,
+          "bytes": 2641810
         }
       ],
       "auditFile": "integrals.audit.json",
-      "auditBytes": 83324,
+      "auditBytes": 82595,
       "modules": [
         "sympy.integrals.tests.test_deltafunctions",
         "sympy.integrals.tests.test_failing_integrals",
@@ -2148,7 +2145,7 @@
         "optional-dependency": 15,
         "test-exception:AssertionError": 2
       },
-      "seconds": 13.264,
+      "seconds": 13.61,
       "retainedModules": 0,
       "shards": [
         {
@@ -2545,7 +2542,7 @@
         "marked-xfail": 1,
         "optional-dependency": 2
       },
-      "seconds": 8.214,
+      "seconds": 8.849,
       "retainedModules": 0,
       "shards": [
         {
@@ -3066,18 +3063,18 @@
         "test-exception:ValueError": 2,
         "upstream-skip": 1
       },
-      "seconds": 764.105,
+      "seconds": 726.687,
       "retainedModules": 0,
       "slowModuleSeconds": {
-        "sympy.solvers.diophantine.tests.test_diophantine": 9.402,
-        "sympy.solvers.ode.tests.test_ode": 20.555,
-        "sympy.solvers.ode.tests.test_riccati": 28.713,
-        "sympy.solvers.ode.tests.test_single": 342.227,
-        "sympy.solvers.ode.tests.test_subscheck": 6.191,
-        "sympy.solvers.ode.tests.test_systems": 119.416,
-        "sympy.solvers.tests.test_recurr": 12.35,
-        "sympy.solvers.tests.test_solvers": 120.226,
-        "sympy.solvers.tests.test_solveset": 90.385
+        "sympy.solvers.diophantine.tests.test_diophantine": 10.325,
+        "sympy.solvers.ode.tests.test_ode": 21.791,
+        "sympy.solvers.ode.tests.test_riccati": 29.813,
+        "sympy.solvers.ode.tests.test_single": 308.403,
+        "sympy.solvers.ode.tests.test_subscheck": 5.017,
+        "sympy.solvers.ode.tests.test_systems": 101.559,
+        "sympy.solvers.tests.test_recurr": 11.533,
+        "sympy.solvers.tests.test_solvers": 127.435,
+        "sympy.solvers.tests.test_solveset": 96.104
       },
       "shards": [
         {
@@ -3171,12 +3168,12 @@
         "optional-dependency": 7,
         "upstream-skip": 2
       },
-      "seconds": 77.749,
+      "seconds": 82.156,
       "retainedModules": 0,
       "slowModuleSeconds": {
-        "sympy.stats.tests.test_continuous_rv": 24.795,
-        "sympy.stats.tests.test_discrete_rv": 10.584,
-        "sympy.stats.tests.test_joint_rv": 7.716
+        "sympy.stats.tests.test_continuous_rv": 25.771,
+        "sympy.stats.tests.test_discrete_rv": 11.242,
+        "sympy.stats.tests.test_joint_rv": 8.437
       },
       "shards": [
         {
@@ -3433,7 +3430,7 @@
     },
     "utilities": {
       "examined": 25854,
-      "cases": 945,
+      "cases": 1040,
       "xfailCases": 69,
       "referenceFailures": 63,
       "reasons": {
@@ -3445,24 +3442,24 @@
         "Python test class sympy.utilities.tests.test_iterables.test_iterable.<locals>.Test4 requires Python method execution": 1,
         "Python test class sympy.utilities.tests.test_iterables.test_iterable.<locals>.Test5 requires Python method execution": 1,
         "Python test class sympy.utilities.tests.test_iterables.test_iterable.<locals>.Test6 requires Python method execution": 1,
-        "Python test class sympy.utilities.tests.test_lambdify.test_lambdify_Derivative_custom_printer.<locals>.MyPrinter requires Python method execution": 1,
-        "duplicate": 17,
+        "Python test class sympy.utilities.tests.test_lambdify.test_lambdify_Derivative_custom_printer.<locals>.MyPrinter requires Python method execution": 2,
+        "duplicate": 15,
         "marked-skip": 3,
         "marked-tooslow": 2,
         "marked-xfail": 25,
         "non-call-expression": 94,
         "not-executed": 2,
-        "not-exported-api": 21213,
+        "not-exported-api": 21140,
         "optional-dependency": 127,
         "private-api": 3,
-        "python-runtime-api": 3178,
+        "python-runtime-api": 3155,
         "reference-exception": 6,
         "stateful-iterator-input": 182,
         "test-exception:NotImplementedError": 1,
         "test-exception:TypeError": 1,
         "test-exception:ValueError": 1,
-        "unserializable-input": 33,
-        "unsupported-assertion": 5,
+        "unserializable-input": 39,
+        "unsupported-assertion": 1,
         "unsupported-raises": 4
       },
       "details": {
@@ -3491,6 +3488,7 @@
           "Iterable marker and exclusion protocols": 1
         },
         "Python test class sympy.utilities.tests.test_lambdify.test_lambdify_Derivative_custom_printer.<locals>.MyPrinter requires Python method execution": {
+          "<dynamic>._lambdifygenerated: its lambdify call: Python test class sympy.utilities.tests.test_lambdify.test_lambdify_Derivative_custom_printer.<locals>.MyPrinter requires Python method execution": 1,
           "Host printer and repr fixtures": 1
         },
         "marked-tooslow": {
@@ -3542,26 +3540,16 @@
           "else of try at line 98": 1
         },
         "not-exported-api": {
-          "<dynamic>._lambdifygenerated: a generated or Python callable": 23,
-          "<dynamic>._lambdifygenerated: implemented function requires its Python callback": 5,
-          "<dynamic>._lambdifygenerated: symjs has no lambdified Dict result; symjs lambdify returns one number": 3,
-          "<dynamic>._lambdifygenerated: symjs has no lambdified Tuple result; symjs lambdify returns one number": 12,
-          "<dynamic>._lambdifygenerated: symjs has no lambdified call with symbolic or non-numeric arguments; symjs lambdified functions take numbers": 5,
-          "<dynamic>._lambdifygenerated: symjs has no lambdified result other than a number (symbolic or boolean); symjs lambdify returns one number": 3,
-          "<dynamic>._lambdifygenerated: symjs has no lambdify arguments other than a flat list of symbols (nested lists, strings, applied functions or indexed objects)": 17,
-          "<dynamic>._lambdifygenerated: symjs has no lambdify backend 'sympy'": 9,
-          "<dynamic>._lambdifygenerated: symjs has no lambdify backend namespace of Python callables": 5,
+          "<dynamic>._lambdifygenerated: implemented function requires its Python callback": 13,
           "<dynamic>._lambdifygenerated: symjs has no lambdify evaluation at mpmath precision mp.dps 100; symjs lambdified functions evaluate in double precision": 1,
-          "<dynamic>._lambdifygenerated: symjs has no lambdify options dummify": 3,
-          "<dynamic>._lambdifygenerated: symjs has no lambdify options use_imps": 1,
+          "<dynamic>._lambdifygenerated: symjs has no lambdify evaluation at mpmath precision mp.dps 50; symjs lambdified functions evaluate in double precision": 1,
           "builtins.hasattr: Python attribute introspection (hasattr) of an object": 3,
           "builtins.int: Python int() of a SymPy number (Expr.__int__); symjs has no Python integer conversion of an expression": 3,
           "builtins.sorted: Python sorted() of objects by Python ordering or a sort key callable": 1,
           "builtins.type: Python type() of an object: CPython class identity, which the port's classes do not reproduce": 1,
           "inspect.getsource: Python source introspection": 1,
           "itertools.product: Python itertools over a Python iterable": 5,
-          "math._lambdifygenerated: a Python builtin applied to an object, a Python protocol with no symjs counterpart": 1,
-          "sympy.utilities.lambdify.lambdify: symjs has no lambdify evaluation at mpmath precision mp.dps 50; symjs lambdified functions evaluate in double precision": 2,
+          "sympy.utilities.lambdify.lambdify: symjs has no lambdify evaluation at mpmath precision mp.dps 50; symjs lambdified functions evaluate in double precision for this numerical check": 2,
           "sympy.utilities.tests.test_decorator.test_deprecated.<locals>.deprecated_function: a Python function of the test decorated with deprecated: Python warning machinery": 1,
           "sympy.utilities.tests.test_decorator.test_threaded.<locals>.function: a Python function of the test decorated with threaded": 7,
           "sympy.utilities.tests.test_decorator.test_xthreaded.<locals>.function: a Python function of the test decorated with xthreaded": 1,
@@ -3576,8 +3564,8 @@
           "numexpr lambdify backend": 6,
           "numpy lambdify backend": 56,
           "scipy lambdify backend": 29,
-          "symjs has no lambdify of a list of expressions and no cse option: the test's Case helper lambdifies lists of expressions with cse options and compares them with numpy.allclose": 4,
-          "tensorflow lambdify backend": 15
+          "tensorflow lambdify backend": 15,
+          "the test's Case helper compares the lambdified lists of expressions with numpy.allclose and numpy error norms": 4
         },
         "private-api": {
           "Group and sieve internals": 3
@@ -3590,10 +3578,7 @@
           "Lambdified numerical functions: inspect.getsourcefile of the generated function: Python's registration of the lambdified source": 1,
           "Lambdified numerical functions: isinstance with the mpmath interval type: Python type introspection of a lambdified mpmath result": 3,
           "Lambdified numerical functions: isinstance(f(2), float): Python type introspection of the lambdified result": 2,
-          "Lambdified numerical functions: symjs has no lambdify of a list of expressions: the test lambdifies the list [ae, ae] and pairs its results with zip; symjs lambdify takes one scalar expression": 2,
-          "Lambdified numerical functions: symjs has no lambdify of a list of expressions: the test lambdifies the list [cos(x), sin(x)]; symjs lambdify takes one scalar expression": 4,
-          "Lambdified numerical functions: symjs has no lambdify options cse and dummify and no Derivative or applied-function arguments: the test lambdifies over Derivative and applied-function arguments with these options": 18,
-          "Lambdified numerical functions: symjs has no lambdify over vector base scalars: the test lambdifies over the CoordSys3D base scalars; symjs lambdify takes a flat list of symbols": 1,
+          "Lambdified numerical functions: relative errors of the items of the lambdified list [ae, ae], paired with the reference values by a Python loop over zip": 2,
           "Lazy imports and tracing": 2,
           "Symbolic head and expression type: unbound-name": 3000,
           "implemented function requires its Python callback": 9,
@@ -3629,13 +3614,14 @@
           "Polynomial or rational function expected, got '(-c + c**(n - 1))/(c**(n - 1) - 1)'": 1
         },
         "unserializable-input": {
+          "<dynamic>._lambdifygenerated: its lambdify call: function": 4,
+          "<dynamic>._lambdifygenerated: its lambdify call: function closure test_own_namespace_2.<locals>.myfunc: Python code, not a public symbolic call": 2,
           "Python test class sympy.utilities.tests.test_iterables.test_flatten.<locals>.MyOp requires Python method execution": 1,
           "SourceFileLoader (_frozen_importlib_external): a Python runtime value with no symjs counterpart": 29,
           "function": 3
         },
         "unsupported-assertion": {
-          "symjs has no lambdify backend 'sympy': the bounds are on f(Rational(1, 5)).evalf() of lambdify(x, sin(x), 'sympy'), whose functions return SymPy expressions; symjs lambdified functions return numbers": 1,
-          "symjs has no lambdify of a list of expressions: the bounds are on the items of the lambdified list [cos(x), sin(x)]; symjs lambdify takes one scalar expression": 4
+          "the bounds are on f(Rational(1, 5)).evalf() - Float('0.19866933079506122') of lambdify(x, sin(x), 'sympy'): Python arithmetic on the evalf of the lambdified result inside the bounds": 1
         },
         "unsupported-raises": {
           "Python eval() of the source text produced by lambdastr with dummify=False": 1,
@@ -3656,20 +3642,20 @@
         "test-exception:NotImplementedError": 46,
         "test-exception:ValueError": 3
       },
-      "seconds": 80.547,
+      "seconds": 82.758,
       "retainedModules": 0,
       "slowModuleSeconds": {
-        "sympy.utilities.tests.test_wester": 71.598
+        "sympy.utilities.tests.test_wester": 73.43
       },
       "shards": [
         {
           "file": "utilities.json",
-          "cases": 945,
-          "bytes": 2165913
+          "cases": 1040,
+          "bytes": 2276505
         }
       ],
       "auditFile": "utilities.audit.json",
-      "auditBytes": 182405,
+      "auditBytes": 159445,
       "modules": [
         "sympy.utilities.tests.test_decorator",
         "sympy.utilities.tests.test_enumerative",
@@ -4488,5 +4474,5 @@
   ],
   "timeoutSeconds": 120,
   "jobs": 4,
-  "lastRunSeconds": 884.91
+  "lastRunSeconds": 727.188
 }

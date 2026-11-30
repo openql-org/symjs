@@ -18,12 +18,13 @@
  *
  * The report also counts the unit-test extraction by source site (an assertion in SymPy's test
  * source, counted once however often a loop runs it): sites with extracted cases, and the sites
- * whose every record is an omission, by reason.
+ * whose every record is an omission, by reason. The doctest extraction is counted by example: the examples with a
+ * case, and the omitted ones by reason.
  */
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import type { Reporter, TestCase, TestModule } from 'vitest/node';
-import { readCases, readCorpusFile, readIndex, type Category } from './corpus';
+import { doctestExtraction, readCases, readCorpusFile, readIndex, type Category, type DoctestIndex } from './corpus';
 
 type Corpus = 'doctests' | 'unit tests';
 
@@ -48,13 +49,14 @@ interface OutOfScopeGroup { reason: string; group: string; why?: string; status?
 interface OutOfScopeRule { group: string; reason: string; detail: string; why: string; status?: string }
 
 /**
- * The omitted unit-test sites that symjs does not verify (unittest-omission-decisions.json): an assertion about SymPy's
- * internals, Python's runtime or an optional library, which no public symjs call can establish, or one for which
- * SymPy gives no usable expected value. A group lists its source lines, as ranges per test module; a rule matches the
- * omission reason and detail of a record.
+ * The omitted records that symjs does not verify (unittest-omission-decisions.json for the unit-test sites,
+ * doctest-omission-decisions.json for the doctest examples): an assertion about SymPy's internals, Python's runtime or
+ * an optional library, which no public symjs call can establish, or one for which SymPy gives no usable expected
+ * value. A group lists its source lines, as ranges per test module; a rule matches the omission reason and detail of a
+ * record.
  */
-function outOfScope(): (reason: string, site: string, detail: string) => OutOfScopeGroup | undefined {
-  const { groups, rules } = JSON.parse(readFileSync(new URL('./unittest-omission-decisions.json', import.meta.url), 'utf8')) as { groups: OutOfScopeGroup[]; rules: OutOfScopeRule[] };
+function outOfScope(file: string): (reason: string, site: string, detail: string) => OutOfScopeGroup | undefined {
+  const { groups = [], rules } = JSON.parse(readFileSync(new URL(`./${file}`, import.meta.url), 'utf8')) as { groups?: OutOfScopeGroup[]; rules: OutOfScopeRule[] };
   const bySite = new Map<string, OutOfScopeGroup>();
   for (const g of groups) {
     for (const [module, spans] of Object.entries(g.sites ?? {})) {
@@ -77,7 +79,7 @@ function unitSites(): string[] {
   const key = (r: SiteRecord): string => `${r.module}:${r.line ?? ''}`;
   const extracted = new Set<string>();
   for (const c of readCases<SiteRecord>('unittest')) extracted.add(key(c));
-  const decisionOf = outOfScope();
+  const decisionOf = outOfScope('unittest-omission-decisions.json');
   // omitted: lines without any case (to extract, or out of scope); partly omitted: lines with cases and omitted records of other inputs
   const omitted = new Map<string, Set<string>>();
   const excluded = new Map<string, Set<string>>();
@@ -138,6 +140,51 @@ function unitSites(): string[] {
     ...reasons.map((reason) => `| ${reason} | ${size(omitted, reason)} | ${size(gaps, reason)} | ${size(excluded, reason)} | ${size(partly, reason)} |`),
     '', '| Out-of-scope group | Sites | Why |', '| --- | ---: | --- |',
     ...groups.map(({ group: g, sites }) => `| ${g.group} | ${sites.size} | ${g.why ?? ''} |`),
+  ];
+}
+
+/** The doctest extraction by example: extracted examples and the omission reasons of the others. */
+function doctestExamples(): string[] {
+  const index = readIndex<DoctestIndex>('doctest');
+  const extraction = doctestExtraction(index);
+  const extracted = Object.values(index.categories).reduce((n, c) => n + c.cases, 0);
+  const decisionOf = outOfScope('doctest-omission-decisions.json');
+  type Counts = { extract: number; gap: number; excluded: number };
+  const reasons = new Map<string, Counts>();
+  const groups = new Map<string, { group: OutOfScopeGroup; examples: number }>();
+  const all: Counts = { extract: 0, gap: 0, excluded: 0 };
+  const records: SiteRecord[] = extraction.omitted;
+  for (const o of records) {
+    const reason = o.reason ?? 'unknown';
+    const counts = reasons.get(reason) ?? { extract: 0, gap: 0, excluded: 0 };
+    reasons.set(reason, counts);
+    const group = decisionOf(reason, o.module, typeof o.detail === 'string' ? o.detail : '');
+    const state = group === undefined ? 'extract' : group.status === 'api gap' ? 'gap' : 'excluded';
+    counts[state]++;
+    all[state]++;
+    if (group !== undefined && state === 'excluded') {
+      const entry = groups.get(group.group) ?? { group, examples: 0 };
+      groups.set(group.group, entry);
+      entry.examples++;
+    }
+  }
+  const omitted = all.extract + all.gap + all.excluded;
+  const rows = [...reasons].sort(([a, x], [b, y]) => y.extract - x.extract || y.gap - x.gap || y.excluded - x.excluded || a.localeCompare(b));
+  const listed = [...groups.values()].sort((a, b) => b.examples - a.examples || a.group.group.localeCompare(b.group.group));
+  return [
+    '', '## Doctest extraction by example', '',
+    `An example is one \`>>>\` statement of a SymPy docstring (${extraction.examined} in the extracted modules). Extracted: the example is a case. The other examples with an output are omitted, each with a reason. To extract: no decision covers the omission yet. Waiting for a symjs API: SymPy's public API has the operation or printed form the example uses and symjs does not yet. Out of scope: the example is about Python's runtime, SymPy's internals or an optional library, which no public symjs call can establish, or SymPy gives no usable expected value for it (the groups below). Without output: setup statements, which only run.`, '',
+    '| Examples | Count |', '| --- | ---: |',
+    `| in the docstrings | ${extraction.examined} |`,
+    `| extracted | ${extracted} |`,
+    `| to extract | ${all.extract} |`,
+    `| waiting for a symjs API | ${all.gap} |`,
+    `| out of scope | ${all.excluded} |`,
+    `| without output | ${extraction.examined - extracted - omitted} |`,
+    '', '| Omission reason | To extract | Waiting for a symjs API | Out of scope |', '| --- | ---: | ---: | ---: |',
+    ...rows.map(([reason, c]) => `| ${reason} | ${c.extract} | ${c.gap} | ${c.excluded} |`),
+    '', '| Out-of-scope group | Examples | Why |', '| --- | ---: | --- |',
+    ...listed.map(({ group: g, examples }) => `| ${g.group} | ${examples} | ${g.why ?? ''} |`),
   ];
 }
 
@@ -208,6 +255,7 @@ export default class CorpusReport implements Reporter {
       'Fails: translated, the result differs. Todo: not translated yet.',
     ];
     for (const [corpus, rows] of tallies) lines.push('', `## ${corpus[0]?.toUpperCase() ?? ''}${corpus.slice(1)}`, '', ...table(rows));
+    lines.push(...doctestExamples());
     lines.push(...unitSites());
     if (stale.length > 0) lines.push('', '## Stale cases', '', ...stale.map((s) => `- ${s}`));
     writeFileSync(new URL('../../docs/compat-report.md', import.meta.url), lines.join('\n') + '\n');

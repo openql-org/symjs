@@ -1,0 +1,122 @@
+{
+  "sympy": "1.14.0",
+  "rules": [
+    {
+      "group": "No SymPy reference",
+      "reason": "^(upstream-skip|illustrative-output|reference-timeout|reference-did-not-raise)$",
+      "detail": "",
+      "why": "SymPy 1.14 gives no usable expected value: the example is marked # doctest: +SKIP and never runs, its written output elides a random value, it does not finish, its docstring fails as written and is not collected by SymPy's doctest run, or it raises or returns against what its docstring documents (the detail says which)"
+    },
+    {
+      "group": "No SymPy reference",
+      "reason": "^reference-exception$",
+      "detail": "^an earlier statement of the docstring fails in the reference \\(ImportError: cannot import name ",
+      "why": "SymPy 1.14 gives no usable expected value: the example is marked # doctest: +SKIP and never runs, its written output elides a random value, it does not finish, its docstring fails as written and is not collected by SymPy's doctest run, or it raises or returns against what its docstring documents (the detail says which)"
+    },
+    {
+      "group": "No SymPy reference",
+      "reason": "^reference-exception$",
+      "detail": "^the reference raises \\w+ where SymPy documents (?!a result)",
+      "why": "SymPy 1.14 gives no usable expected value: the example is marked # doctest: +SKIP and never runs, its written output elides a random value, it does not finish, its docstring fails as written and is not collected by SymPy's doctest run, or it raises or returns against what its docstring documents (the detail says which)"
+    },
+    {
+      "group": "Optional Python libraries",
+      "reason": "^reference-exception$",
+      "detail": "DFM requires GROUND_TYPES=flint|No module named '(tensorflow|jax|cupy|numexpr|torch|pymc|aesara|pytensor|symengine|gmpy2|pycosat|z3)'",
+      "why": "The example runs only with python-flint ground types or with TensorFlow; the reference uses Python ground types, and symjs has neither library"
+    },
+    {
+      "group": "Outside the base package",
+      "reason": "^(rendering-backend-construction|rendering-backend-object|external-TeX-rendering)$",
+      "detail": "",
+      "why": "Plot rendering backends and external TeX rendering are done by connector packages, outside the base package"
+    },
+    {
+      "group": "Python builtins and protocols",
+      "reason": "^python-runtime-api$",
+      "detail": "",
+      "why": "The example calls Python's math module or Python introspection, its outcome is decided by a Python class the docstring defines or by a Python builtin container, or its result is a Python object with no public name to compare (a NumPy function, a class SymPy does not export)"
+    },
+    {
+      "group": "Python builtins and protocols",
+      "reason": "^unsupported-result-type$",
+      "detail": "^numpy\\.ufunc$|^builtins\\.|: a class that SymPy does not export$",
+      "why": "The example calls Python's math module or Python introspection, its outcome is decided by a Python class the docstring defines or by a Python builtin container, or its result is a Python object with no public name to compare (a NumPy function, a class SymPy does not export)"
+    },
+    {
+      "group": "Printed forms that symjs lacks",
+      "reason": "^unstable-result-representation$",
+      "detail": "symjs has no printed form of the operators$",
+      "why": "SymPy shows the hyperexpand operators of a plan by their str (<Increment upper 1.>); the symjs operator objects have no printed form",
+      "status": "api gap"
+    },
+    {
+      "group": "Printed forms that symjs lacks",
+      "reason": "^printing-expression$",
+      "detail": "symjs has no printed form of the rules$",
+      "why": "SymPy prints a manualintegrate rule by its dataclass repr; the symjs rule objects have no printed form",
+      "status": "api gap"
+    },
+    {
+      "group": "SymPy internals the port does not have",
+      "reason": "^private-api$",
+      "detail": "",
+      "why": "The example documents a private helper of SymPy (a name with a leading underscore, or a method of a private class); the port has no counterpart with the same contract, so no public symjs call can establish it"
+    },
+    {
+      "group": "SymPy internals the port does not have",
+      "reason": "^not-exported-api$",
+      "detail": "does not serialize \\((ClassFactRegistry|Compound)\\)|SymPy's internal DMP representation",
+      "why": "The example documents a private helper of SymPy (a name with a leading underscore, or a method of a private class); the port has no counterpart with the same contract, so no public symjs call can establish it"
+    },
+    {
+      "group": "Python builtins and protocols",
+      "reason": "^not-exported-api$",
+      "detail": "^builtins\\.|^a Python (function|class) defined by the example$",
+      "why": "The example calls Python's math module or Python introspection, its outcome is decided by a Python class the docstring defines or by a Python builtin container, or its result is a Python object with no public name to compare (a NumPy function, a class SymPy does not export)"
+    },
+    {
+      "group": "Python callables",
+      "reason": "^not-exported-api$",
+      "detail": "a returned function that is not the saved result|does not serialize \\(function\\)|a rule composed from Python callables|key functions are Python callables|requires its Python callback",
+      "why": "The example passes or returns a Python function (a key function, a strategy rule composed from Python callables, the callback of an implemented function); its outcome is that function's Python behaviour"
+    },
+    {
+      "group": "Foreign library values",
+      "reason": "^not-exported-api$",
+      "detail": "\\(ndarray\\)|the result is a (bool|mpf|ndarray), which the corpus does not compare|^mpmath\\.",
+      "why": "The example's input or result is a value of NumPy, mpmath or Python itself, not a SymPy object"
+    },
+    {
+      "group": "symjs API gaps",
+      "reason": "^not-exported-api$",
+      "detail": "symjs has no ",
+      "why": "SymPy's public API has the operation and symjs does not yet",
+      "status": "api gap"
+    },
+    {
+      "group": "Python builtins and protocols",
+      "reason": "^(non-call-expression|statement-or-setup)$",
+      "detail": "^Python operators, comparisons or attributes of Python values|^Python identity \\(is\\)|^Python control flow or statements|^the Python builtin \\w+\\(\\) computes|^the documented exception comes from Python|^a Python chained comparison|^next\\(\\) draws from a Python iterator|^Python string formatting|^Python membership \\(in\\)|^reflected operator dispatch|^a call unpacks a Python iterator|^unserializable-input: |^a Python slice of the Python list|^a Python expression that is not a call|^a context manager that the replay does not have|^a method of a Python value|^the iterator reuses the object it yields|^a part is omitted: non-call-expression: the Python builtin|^unbound-name: the name (is imported or injected|holds a value that Python statements build|holds a Python value)|^(reassigned-name|changed-value): ",
+      "why": "The example calls Python's math module or Python introspection, its outcome is decided by a Python class the docstring defines or by a Python builtin container, or its result is a Python object with no public name to compare (a NumPy function, a class SymPy does not export)"
+    },
+    {
+      "group": "SymPy internals the port does not have",
+      "reason": "^(non-call-expression|statement-or-setup)$",
+      "detail": "^unbound-name: the name holds the result of a private function or method|^private-attribute:|^a private context manager",
+      "why": "The example documents a private helper of SymPy (a name with a leading underscore, or a method of a private class); the port has no counterpart with the same contract, so no public symjs call can establish it"
+    },
+    {
+      "group": "No SymPy reference",
+      "reason": "^(non-call-expression|statement-or-setup)$",
+      "detail": "^SymPy 1\\.14 gives no usable expected value",
+      "why": "SymPy 1.14 gives no usable expected value: the example is marked # doctest: +SKIP and never runs, its written output elides a random value, it does not finish, its docstring fails as written and is not collected by SymPy's doctest run, or it raises or returns against what its docstring documents (the detail says which)"
+    },
+    {
+      "group": "Nothing to verify",
+      "reason": "^(non-call-expression|statement-or-setup)$",
+      "detail": "^an attribute of the singleton registry S names a constant",
+      "why": "The example displays a constant of the singleton registry (S.Pi, S.EmptySet); there is no operation whose result could be checked"
+    }
+  ]
+}

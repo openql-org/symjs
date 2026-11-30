@@ -16,6 +16,7 @@ import base64
 import builtins
 import contextlib
 import copy
+import dataclasses
 import functools
 import hashlib
 import inspect
@@ -767,11 +768,13 @@ class Instrument(ast.NodeTransformer):
             node.value = call_hook("mathml_root", value.func.value, value.args[0])
             return node
         names = None if raises_call(node.value) else assignment_targets(node)
+        # a lambdified function is observed even when only the results of its calls are asserted
+        lambdified = isinstance(value, ast.Call) and isinstance(value.func, ast.Name) and value.func.id == "lambdify"
         node = self.generic_visit(node)
         value = node.value
         # A nested FactKB helper reads its compiled rules through a closure.
         rules_binding = isinstance(value, ast.Call) and isinstance(value.func, ast.Name) and value.func.id == "FactRules"
-        if names is None or not (rules_binding or any(n.id in self.asserted for n in ast.walk(node.targets[0]) if isinstance(n, ast.Name))):
+        if names is None or not (rules_binding or lambdified or any(n.id in self.asserted for n in ast.walk(node.targets[0]) if isinstance(n, ast.Name))):
             return node
         if self.function is None and not (isinstance(value, ast.Call) and mark_name(value.func) not in SYMBOL_FACTORIES):
             # symbols('x y') and literals of the module: names that no test measures as a result
@@ -1201,6 +1204,10 @@ class Instrument(ast.NodeTransformer):
                 node.test = call_hook("lambdified_check", self.site(node), value.func, ast.Constant(value.func.id),
                                       ast.Tuple(value.args, ast.Load()), ref, test.comparators[0])
                 return node
+            if (bound := lambdified_operand(value)) is not None:
+                node.test = call_hook("lambdified_result_check", self.site(node), *bound, ref, test.comparators[0],
+                                      ast.Constant("python-runtime-api"), ast.Constant(None))
+                return node
         if (group == "Monomial and signature order" and isinstance(test, ast.Compare) and len(test.ops) == 1
                 and isinstance(test.ops[0], (ast.Lt, ast.Gt)) and isinstance(test.left, ast.Call)
                 and isinstance(right := test.comparators[0], ast.Call) and isinstance(test.left.func, ast.Name)
@@ -1275,6 +1282,13 @@ class Instrument(ast.NodeTransformer):
                 # -prec < f(a) - ref < prec of a lambdified f is abs(f(a) - ref) < prec
                 node.test = call_hook("lambdified_check", self.site(node), value.func, ast.Constant(value.func.id),
                                       ast.Tuple(value.args, ast.Load()), ref, test.comparators[1])
+                return node
+            if (tolerance and len(test.ops) == 2 and all(isinstance(o, ast.Lt) for o in test.ops)
+                    and (bound := lambdified_operand(value)) is not None
+                    and not any(isinstance(n, ast.Call) for n in ast.walk(ref))):
+                # -prec < d[0] + 1 < prec of d = f(a) is abs(d[0] - (-1)) < prec
+                node.test = call_hook("lambdified_result_check", self.site(node), *bound, ref, test.comparators[1],
+                                      ast.Constant("unsupported-assertion"), ast.Constant("computed-tolerance-bounds"))
                 return node
         site = self.site(node)
         row = self.review.get(node.lineno)
@@ -1551,6 +1565,20 @@ def public_names(module):
     return extract.PUBLIC | extract.subpackage_public(module)
 
 
+def fact_logic_name(function):
+    """The corpus name of a constructor or the parser of the fact logic of sympy.core.logic.
+
+    Its And, Or and Not are not boolalg's classes of the same names, so they are recorded as Logic.And,
+    Logic.Or and Logic.Not (the symjs LogicAnd, LogicOr and LogicNot).
+    """
+    from sympy.core import logic
+    if any(function is c for c in (logic.And, logic.Or, logic.Not)):
+        return "Logic." + function.__name__
+    if function is logic.Logic.fromstring:
+        return "Logic.fromstring"
+    return None
+
+
 def public_alias(function, module, name):
     """The public name a SymPy module binds to the function when its __name__ was reassigned.
 
@@ -1713,7 +1741,6 @@ NOT_EXPORTED_EXPLANATIONS = {
     "_pickle.loads": "Python pickle protocol",
     "inspect.getsource": "Python source introspection",
     "itertools.product": "Python itertools over a Python iterable",
-    "sympy.core.logic.Logic.fromstring": "the fact-logic parser of sympy.core.logic (Logic.fromstring) is not in the port",
     "mpmath.ctx_mp_python.PythonMPContext.convert": "mpmath conversion of SymPy numbers (the _mpmath_ protocol); mpmath is not part of the port",
     "sympy.multipledispatch.dispatcher.power": "the multipledispatch Dispatcher object behind Pow is SymPy-internal",
     "sympy.core.basic.Basic.is_same": ("structural identity (_aresame) of Python ints, lists, tuples, dict items or classes, of "
@@ -1831,6 +1858,21 @@ def not_exported_detail(detail):
     if detail.startswith("sympy."):
         return detail + ": a SymPy-internal callable with no public counterpart"
     return detail + ": a generated or Python callable"
+
+
+def lambdified_operand(value):
+    """The bound name, its value, the item index and the added constant of r, r[i], r + c or r[i] - c (or None)."""
+    offset = ast.Constant(0)
+    if (isinstance(value, ast.BinOp) and isinstance(value.op, (ast.Add, ast.Sub)) and isinstance(value.right, ast.Constant)
+            and type(value.right.value) in (int, float)):
+        offset = ast.Constant(value.right.value if isinstance(value.op, ast.Add) else -value.right.value)
+        value = value.left
+    index = ast.Constant(None)
+    if isinstance(value, ast.Subscript) and isinstance(value.slice, ast.Constant) and type(value.slice.value) is int:
+        index, value = value.slice, value.value
+    if not isinstance(value, ast.Name):
+        return None
+    return ast.Constant(value.id), value, index, offset
 
 
 def tolerance_check(source):
@@ -2213,7 +2255,7 @@ def lambda_label(code):
 
 
 def lambdify_backend(modules):
-    """Name a lambdify module argument that the port does not provide."""
+    """Name a lambdify module argument."""
     if modules.get("t") == "Dict":
         return "namespace of Python callables"
     if modules.get("t") == "Str":
@@ -2221,6 +2263,82 @@ def lambdify_backend(modules):
     if modules.get("t") == "Tuple":
         return "list " + ", ".join(lambdify_backend(item) for item in modules["items"])
     return "of Python type " + str(modules.get("t"))
+
+
+LAMBDIFY_MODULES = ("math", "cmath", "mpmath", "sympy")
+# numerical array libraries, which are optional dependencies of SymPy and not part of the port
+OPTIONAL_LAMBDIFY_MODULES = ("numpy", "scipy", "numexpr", "tensorflow", "cupy", "jax", "numba")
+
+
+def named_lambdify_modules(args, kwargs):
+    """The arguments of a lambdify call with the modules math, cmath and mpmath given by name, as lambdify takes them."""
+    def name(module):
+        if isinstance(module, types.ModuleType) and module.__name__ in LAMBDIFY_MODULES:
+            return module.__name__
+        if type(module) in (list, tuple):
+            return type(module)(name(m) for m in module)
+        return module
+    if len(args) > 2:
+        args = (*args[:2], name(args[2]), *args[3:])
+    if "modules" in kwargs:
+        kwargs = {**kwargs, "modules": name(kwargs["modules"])}
+    return args, kwargs
+
+
+def lambdify_module_names(modules):
+    """The names of the modules of a serialized lambdify module argument."""
+    items = modules["items"] if modules.get("t") == "Tuple" else [modules]
+    return {item["v"] for item in items if item.get("t") == "Str"}
+
+
+def lambdify_missing_module(modules):
+    """The module of a serialized lambdify module argument that the port does not have, or None.
+
+    A namespace is a dict of names to numbers or to lambdas whose bodies are expressions.
+    """
+    items = modules["items"] if modules.get("t") == "Tuple" else [modules]
+    for item in items:
+        if item.get("t") == "Str" and item["v"] in LAMBDIFY_MODULES:
+            continue
+        if item.get("t") == "Dict" and all(key.get("t") == "Str" and value.get("t") in ("Rational", "Float", "NativeComplex", "JsLambda")
+                                           for key, value in item["items"]):
+            continue
+        return lambdify_backend(item)
+    return None
+
+
+def implemented_function_call(value):
+    """Whether an expression, or a list, tuple or dict of them, applies a function of implemented_function."""
+    if isinstance(value, (list, tuple)):
+        return any(implemented_function_call(v) for v in value)
+    if isinstance(value, dict):
+        return any(implemented_function_call(v) for v in (*value.keys(), *value.values()))
+    return isinstance(value, sympy.Basic) and any(getattr(type(f), "_imp_", None) for f in value.atoms(sympy.core.function.AppliedUndef))
+
+
+def lambdify_input_issue(values):
+    """What the port's lambdified functions cannot take among the values of a call, or None.
+
+    They take numbers, truth values, expressions, and lists and tuples of them.
+    """
+    for value in values:
+        if isinstance(value, (list, tuple)):
+            if (issue := lambdify_input_issue(value)) is not None:
+                return issue
+        elif not isinstance(value, (bool, int, float, complex, sympy.Basic, sympy.MatrixBase)):
+            return "a " + type(value).__module__ + "." + type(value).__qualname__ + " argument"
+    return None
+
+
+def lambdify_result_issue(value):
+    """What the port's lambdified functions cannot return of a result, or None."""
+    if isinstance(value, (list, tuple)):
+        return next((issue for item in value if (issue := lambdify_result_issue(item)) is not None), None)
+    if isinstance(value, dict):
+        return next((issue for item in (*value.keys(), *value.values()) if (issue := lambdify_result_issue(item)) is not None), None)
+    if isinstance(value, (bool, int, float, complex, sympy.Basic, sympy.MatrixBase, mpmath.mpf, mpmath.mpc)) or value is None:
+        return None
+    return "of Python type " + type(value).__module__ + "." + type(value).__qualname__
 
 
 def callable_detail(function):
@@ -2579,6 +2697,8 @@ class Capture:
         self.printers = {}
         # (lambdified function, its lambdify record) of every lambdify call observed in the module
         self.lambdified = []
+        # (held integral_steps result, the integral_steps record that replays it)
+        self.integral_steps_roots = []
         # id of each array or tuple a series' get_data returned -> (value, call record, index path);
         # id of each sampled series -> the record of its latest get_data call
         self.sampled = {}
@@ -2598,52 +2718,92 @@ class Capture:
         self.in_place_calls = {}
         self.iterator_positions = {}
 
-    def lambdified_call(self, function, args, kwargs):
-        """A call of a lambdified function as lambdify(params, expr) evaluated at the same numbers.
+    def integral_step_producer(self, rule):
+        """The integral_steps call whose result reaches the step through a path of step fields, and that path.
 
-        The port's lambdify is numerical: a flat list of symbols, one scalar expression and the math, cmath,
-        mpmath or NumPy backend, called with Python numbers, return a Python number.
+        A step reached from no recorded result stands for integral_steps of its own integrand and variable when
+        SymPy gives the same steps for them (equal up to the names of the dummy substitution variables, which
+        each call creates anew); that result is then the root of the steps read from it.
+        """
+        from sympy.integrals.manualintegrate import Rule, integral_steps
+        for root, record in self.integral_steps_roots:
+            queue = [(root(), [])]
+            while queue:
+                step, path = queue.pop(0)
+                if step is rule:
+                    return record, path
+                if isinstance(step, Rule):
+                    queue.extend((getattr(step, f.name), [*path, f.name]) for f in dataclasses.fields(step))
+        try:
+            if repr(integral_steps(rule.integrand, rule.variable)) != repr(rule):
+                return None
+            record = {"fn": "integral_steps", "args": [extract.ser(rule.integrand), extract.ser(rule.variable)], "kwargs": {}}
+        except (extract.Unsupported, extract.PythonRuntime):
+            return None
+        self.integral_steps_roots.append((held(rule), record))
+        return record, []
+
+    def lambdify_options(self, record, origin):
+        """The options of a recorded lambdify call that the port takes, or the reason it has none.
+
+        The port's lambdify takes the arguments and expression of SymPy's call, the modules 'math', 'cmath',
+        'mpmath' and 'sympy' and namespaces of numbers and lambdas, and the options dummify, cse (a flag) and
+        use_imps; it evaluates numerically in double precision.
+        """
+        options = dict(record["kwargs"])
+        if len(record["args"]) == 3:
+            options["modules"] = record["args"][2]
+        if options.get("modules") == {"t": "Js", "v": None}:
+            del options["modules"]
+        if len(record["args"]) not in (2, 3):
+            return {"reason": "not-exported-api", "detail": origin + ": symjs has no lambdify call form with "
+                    + str(len(record["args"])) + " positional arguments"}
+        unsupported = sorted(set(options) - {"modules", "dummify", "cse", "use_imps"})
+        if options.get("cse", {"t": "Js"}).get("t") != "Js":
+            unsupported.append("cse with a callable")
+        if unsupported:
+            return {"reason": "not-exported-api", "detail": origin + ": symjs has no lambdify options " + ", ".join(unsupported)}
+        if "modules" in options and (missing := lambdify_missing_module(options["modules"])):
+            if missing.strip("'") in OPTIONAL_LAMBDIFY_MODULES:
+                return {"reason": "optional-dependency", "detail": missing.strip("'") + " lambdify backend"}
+            return {"reason": "not-exported-api", "detail": origin + ": symjs has no lambdify backend " + missing}
+        if "modules" in options and "mpmath" in lambdify_module_names(options["modules"]) and mpmath.mp.prec != 53:
+            return {"reason": "not-exported-api", "detail": origin + ": symjs has no lambdify evaluation at mpmath precision mp.dps "
+                    + str(mpmath.mp.dps) + "; symjs lambdified functions evaluate in double precision"}
+        return options
+
+    def lambdified_call(self, function, args, kwargs):
+        """A call of a lambdified function as lambdify(params, expr, **options) called with the same values.
+
         A function whose lambdify call was not observed is left to the other replay rules (None).
         """
         origin = callable_detail(function)
         record, inputs = next(((r, a) for f, r, a in reversed(self.lambdified) if f is function), (None, ()))
-        if record is None or "reason" in record or record.get("exclusion"):
+        if record is None or record.get("exclusion"):
             return None
-        options = dict(record["kwargs"])
-        if len(record["args"]) == 3:
-            options["modules"] = record["args"][2]
-        modules = options.pop("modules", None)
-        supported = [extract.ser(v) for v in ("math", "cmath", ["cmath", "math"], "mpmath", "numpy", ["numpy"])]
-        params, expression = record["args"][:2] if len(record["args"]) >= 2 else (None, None)
-        if options or len(record["args"]) not in (2, 3):
-            return {"reason": "not-exported-api", "detail": origin + ": symjs has no lambdify options " + ", ".join(sorted(options))}
-        if modules is not None and modules not in supported:
-            return {"reason": "not-exported-api", "detail": origin + ": symjs has no lambdify backend " + lambdify_backend(modules)}
-        names = params["items"] if params.get("t") == "Tuple" else [params]
-        if any(p.get("t") not in ("Symbol", "Dummy") for p in names):
-            return {"reason": "not-exported-api", "detail": origin + ": symjs has no lambdify arguments other than a flat list of symbols "
-                    "(nested lists, strings, applied functions or indexed objects)"}
-        if expression.get("t") in ("Tuple", "Matrix", "Dict", "Str", "BooleanAtom"):
-            return {"reason": "not-exported-api", "detail": origin + ": symjs has no lambdified " + expression["t"] + " result; symjs "
-                    "lambdify returns one number"}
-        if kwargs or any(type(a) not in (int, float, complex) for a in args):
-            return {"reason": "not-exported-api", "detail": origin + ": symjs has no lambdified call with symbolic or non-numeric "
-                    "arguments; symjs lambdified functions take numbers"}
-        if len(args) == len(names):
-            try:
-                value = function(*args)
-            except Exception:
-                value = None
-            if isinstance(value, bool) or not isinstance(value, numbers.Number) and type(value).__module__ != "mpmath.ctx_mp_python":
-                return {"reason": "not-exported-api", "detail": origin + ": symjs has no lambdified result other than a number (symbolic "
-                        "or boolean); symjs lambdify returns one number"}
-        live = inputs[1] if len(inputs) > 1 else None
-        if modules == extract.ser("mpmath") and mpmath.mp.prec != 53:
-            return {"reason": "not-exported-api", "detail": origin + ": symjs has no lambdify evaluation at mpmath precision mp.dps "
-                    + str(mpmath.mp.dps) + "; symjs lambdified functions evaluate in double precision"}
-        if isinstance(live, sympy.Basic) and any(getattr(type(f), "_imp_", None) for f in live.atoms(sympy.core.function.AppliedUndef)):
+        if "reason" in record:
+            return {"reason": record["reason"], "detail": origin + ": its lambdify call: " + (record.get("detail") or record["reason"])}
+        options = self.lambdify_options(record, origin)
+        if "reason" in options:
+            return options
+        if kwargs:
+            return {"reason": "not-exported-api", "detail": origin + ": keyword arguments of a lambdified function"}
+        if implemented_function_call(inputs[1] if len(inputs) > 1 else None):
             return {"reason": "not-exported-api", "detail": origin + ": implemented function requires its Python callback"}
-        return {**copy.deepcopy(record), "fn": "lambdify_call", "args": copy.deepcopy([params, expression]) + json_numbers([extract.ser(tuple(args))]), "kwargs": {}}
+        if (issue := lambdify_input_issue(args)) is not None:
+            return {"reason": "not-exported-api", "detail": origin + ": symjs has no lambdified call with " + issue}
+        try:
+            value = function(*args)
+        except Exception:
+            value = None
+        if (issue := lambdify_result_issue(value)) is not None:
+            return {"reason": "not-exported-api", "detail": origin + ": symjs has no lambdified result " + issue}
+        try:
+            values = json_numbers([extract.ser(tuple(args))])
+        except (extract.Unsupported, extract.PythonRuntime) as error:
+            return {"reason": "unserializable-input", "detail": str(error)[:120]}
+        return {**copy.deepcopy(record), "fn": "lambdify_call", "args": copy.deepcopy(record["args"][:2]) + values,
+                "kwargs": copy.deepcopy(options)}
 
     def lambdified_check(self, site, function, label, args, reference, tolerance):
         value = function(*args)
@@ -2653,23 +2813,36 @@ class Capture:
             self.omit(site, "reference-assertion-failed")
         elif record.get("fn") != "lambdify" or record.get("exclusion"):
             self.omit(site, "python-runtime-api", "unrecorded lambdify construction")
+        elif "reason" in (options := self.lambdify_options(record, "sympy.utilities.lambdify.lambdify")):
+            self.omit(site, options["reason"], options["detail"] + " for this numerical check")
+        elif lambdify_input_issue(args) is not None or not isinstance(value, (numbers.Number, mpmath.mpf, mpmath.mpc)):
+            self.omit(site, "not-exported-api", "sympy.utilities.lambdify.lambdify: a numerical check of a lambdified"
+                      " function at values or with a result other than numbers")
         else:
-            modules = record["args"][2] if len(record["args"]) == 3 else record["kwargs"].get("modules")
-            supported = [extract.ser(v) for v in ("math", "cmath", ["cmath", "math"])]
-            options = sorted(set(record["kwargs"]) - {"modules"})
-            if modules == extract.ser("mpmath") and mpmath.mp.prec != 53 and not options:
-                self.omit(site, "not-exported-api", "sympy.utilities.lambdify.lambdify: symjs has no lambdify evaluation at "
-                          "mpmath precision mp.dps " + str(mpmath.mp.dps) + "; symjs lambdified functions evaluate in double precision")
-            elif len(record["args"]) not in (2, 3) or options or modules is not None and modules not in supported:
-                missing = (["options " + ", ".join(options)] if options else []) + (
-                    ["backend " + lambdify_backend(modules)] if modules is not None and modules not in supported else [])
-                self.omit(site, "not-exported-api", "sympy.utilities.lambdify.lambdify: symjs has no lambdify "
-                          + (" and ".join(missing) or "call form with these arguments") + " for this numerical check")
-            else:
-                values = [[x.real, x.imag] if isinstance(x, complex) else float(x) for x in args]
-                self.finish(site, {**record, "fn": "lambdify_at", "lambdified": {
-                    "values": values, "reference": [complex(reference).real, complex(reference).imag],
-                    "tolerance": tolerance}}, "==", True)
+            values = [[x.real, x.imag] if isinstance(x, complex) else float(x) for x in args]
+            self.finish(site, {**record, "fn": "lambdify_at", "kwargs": options, "lambdified": {
+                "values": values, "reference": [complex(reference).real, complex(reference).imag],
+                "tolerance": tolerance}}, "==", True)
+        return success
+
+    def lambdified_result_check(self, site, label, value, index, offset, reference, tolerance, reason, detail):
+        """abs(r[i] + c - ref) < tol of a result r bound to a call of a lambdified function: that call checked
+        against ref - c."""
+        item = value if index is None else value[index]
+        success = abs(item + offset - reference) < tolerance
+        record = self.binding_record(label, value)
+        if not success:
+            self.omit(site, "reference-assertion-failed")
+        elif record.get("fn") != "lambdify_call" or any(key in record for key in ("pick", "post", "resultOperations")):
+            self.omit(site, reason, detail)
+        elif not isinstance(item, (numbers.Number, mpmath.mpf, mpmath.mpc)) or not isinstance(reference, numbers.Number):
+            self.omit(site, "not-exported-api", "sympy.utilities.lambdify.lambdify: a numerical check of a lambdified"
+                      " result other than a number")
+        else:
+            target = complex(reference) - offset
+            self.finish(site, {**record, "fn": "lambdify_at", "lambdified": {
+                **({} if index is None else {"item": index}), "reference": [target.real, target.imag],
+                "tolerance": tolerance}}, "==", True)
         return success
 
     def square_components(self, site, success, local, squared):
@@ -2915,11 +3088,20 @@ class Capture:
     def snapshot(self, site, name, receiver, args, kwargs, *, function=None, synthetic=False):
         origin = None
         numeric_check, numeric_observer = None, observed_numeric_check
-        from sympy.core.logic import Logic
-        if (isinstance(function, type) and issubclass(function, Logic)
-                or any(isinstance(v, Logic) for v in (receiver, *args, *kwargs.values()))):
-            return {"reason": "not-exported-api", "detail": "sympy.core.logic.Logic (the fuzzy-logic terms of string atoms that"
-                    " the assumption rules compile) has no symjs counterpart: boolalg's And, Or and Not are another class"}
+        from sympy.integrals.manualintegrate import Rule
+        if name.startswith(".") and isinstance(receiver, Rule):
+            # an attribute or method of a step of integral_steps: the steps replayed and the step reached by its fields
+            if (producer := self.integral_step_producer(receiver)) is None:
+                return {"reason": "unserializable-input", "detail": "a manualintegrate " + type(receiver).__name__
+                        + " that is not reached from the fields of a recorded integral_steps result"}
+            record, path = producer
+            steps = [{"fn": "." + field, "args": [], "kwargs": {}} for field in path]
+            try:
+                steps.append({"fn": name, "args": [extract.ser(a) for a in args],
+                              "kwargs": {key: extract.ser(v) for key, v in kwargs.items()}})
+            except (extract.Unsupported, extract.PythonRuntime) as error:
+                return {"reason": "unserializable-input", "detail": str(error)[:120]}
+            return {**record, "resultOperations": json_numbers(steps)}
         if sympy.core.parameters.global_parameters.exp_is_pow:
             return {"reason": "private-api", "detail": "a call under SymPy's private _exp_is_pow(True) context, in which exp(x)"
                     " is Pow(E, x): symjs has no such mode"}
@@ -2966,15 +3148,6 @@ class Capture:
                     if matches and record.get("self") == extract.ser(group) and fingerprint(candidate) == signature:
                         return {**record, "fn": "certify_" + record["fn"][1:]}
                 return {"reason": "private-api", "detail": "BSGS producer or generating predicate unavailable"}
-            if "NumPy/mpmath optional repetitions" in groups:
-                if name == "lambdify" and site is None and len(args) >= 2:
-                    provider = kwargs.get("modules", args[2] if len(args) > 2 else None)
-                    if provider is None or provider == "math" or getattr(provider, "__name__", None) == "math":
-                        return {"fn": "scalar_lambdify_call", "args": [extract.ser(v) for v in args[:2]], "kwargs": {}}
-                    return {"reason": "optional-dependency", "detail": "external numeric backend repetition"}
-                for record, _, previous, _ in self.bindings.values():
-                    if previous() is function and record.get("fn") == "scalar_lambdify_call":
-                        return {**record, "args": record["args"] + json_numbers([extract.ser(v) for v in args])}
             if groups:
                 token = extract.FIXTURE_ENCODER.set(fixture_tree)
                 if name == "sympify" and len(args) == 1 and fixture_tree(args[0], extract.ser):
@@ -2999,6 +3172,8 @@ class Capture:
                     return witness
                 name, receiver, args, kwargs = witness
                 mapped = True
+            if (logic_name := fact_logic_name(function)) is not None:
+                name, mapped = logic_name, True
             if receiver is sympy.S and name == ".__call__" and args:
                 if args[0] is None:
                     raise extract.Unsupported("sympify(None)")
@@ -3261,6 +3436,8 @@ class Capture:
 
     def prepare(self, site, name, receiver, function, args, kwargs, tables=()):
         """Observe a one-pass argument only as its documented consumer requests each item."""
+        if function is sympy.lambdify:
+            args, kwargs = named_lambdify_modules(args, kwargs)
         serialized = [None if i in tables else a for i, a in enumerate(args)]
         snapshot = lambda a, kw: self.snapshot(site, name, receiver, a, kw, function=function)
         slot = iterator_slot(function, args, kwargs)
@@ -3355,7 +3532,7 @@ class Capture:
                 self.pending[site] = fill_tables(record, tables)
             if site in self.printers:
                 self.pending[site]["capturedPrinter"] = self.printers.pop(site)
-            if record.get("fn") == "lambdify" and callable(result):
+            if (record.get("fn") == "lambdify" or function is sympy.lambdify) and callable(result):
                 self.lambdified.append((result, record, args))
             return result
         except (extract.Timeout, TestDeadline):
@@ -3818,6 +3995,9 @@ class Capture:
             case.pop("exclusion", None)
         if isinstance(expected, str):
             case["text"] = True
+        if op in ("==", "!=") and isinstance(expected, sympy.core.logic.Logic):
+            # a fact-logic term prints its arguments in the order of their Python hashes
+            case["expectedOperand"] = extract.ser(expected)
         if self.category == "core" and op == "!=" and case.get("post") is None and not contains_iterator(expected):
             # Preserve the compared value when two objects print alike.
             prior = extract.DUMMY_IDS.copy()
@@ -4394,7 +4574,7 @@ class Capture:
         if finish := record.pop("_finishIterator", None):
             finish()
         self.bind_mutated(function, record, args)
-        if record.get("fn") == "lambdify" and callable(result):
+        if (record.get("fn") == "lambdify" or function is sympy.lambdify) and callable(result):
             self.lambdified.append((result, record, args))
         for value in (result, *(result if type(result) is tuple else ())):
             # an element whose module or parent a later identity reads (state_replay); other results are not
@@ -4409,7 +4589,7 @@ class Capture:
         def call(*args, **kwargs):
             record, args, kwargs = self.prepare(None, getattr(function, "__name__", ""), None, function, args, kwargs)
             result = function(*args, **kwargs)
-            if record.get("fn") == "lambdify" and callable(result):
+            if (record.get("fn") == "lambdify" or function is sympy.lambdify) and callable(result):
                 self.lambdified.append((result, record, args))
             return result
         return call
@@ -4931,6 +5111,13 @@ def execute_source(source, module, category, filename, timeout=extract.ALARM_SEC
         sympy.Dummy._base_dummy_index = 10**15
         sympy.Dummy._count = int.from_bytes(hashlib.sha256(module.encode()).digest()[:6], "big")
         builtins.__import__ = without_optional
+        # lambdify keeps the namespace of a backend it has imported once: an earlier lambdify in this process
+        # must not make a hidden backend available
+        lambdify_module = sys.modules["sympy.utilities.lambdify"]
+        for backend, (loaded_names, default_names, *_) in lambdify_module.MODULES.items():
+            if backend in optional:
+                loaded_names.clear()
+                loaded_names.update(default_names)
         warnings.warn = warning_at_test
         random.Random = SeededRandom
         random.seed(0)
