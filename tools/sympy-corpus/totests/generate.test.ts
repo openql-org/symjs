@@ -215,7 +215,8 @@ it('converts the corpora', async () => {
   // source lines whose replay did not finish (generate.ts stops a shard stuck on one case and lists its line)
   const hangs = new Set<string>(existsSync(HANGS) ? JSON.parse(readFileSync(HANGS, 'utf8')) as string[] : []);
   // cases whose values are checked against their runtime classes: those that do not type-check otherwise;
-  // rejected: the TypeError cases whose call the public types reject as well (marked @ts-expect-error)
+  // rejected: the cases expecting an error whose call the public types reject as well (marked @ts-expect-error:
+  // a wrong-typed argument that the test passes on purpose)
   // numbers: the cases whose integers are written as number literals (the API takes Python ints as numbers)
   const narrowing = (existsSync(NARROWED) && !process.env['CORPUS_RECHECK_TYPES'] ? JSON.parse(readFileSync(NARROWED, 'utf8')) : {}) as { narrowed?: string[]; rejected?: string[]; numbers?: string[] };
   const narrowed = new Set<string>(narrowing.narrowed ?? []);
@@ -331,8 +332,16 @@ it('converts the corpora', async () => {
       const nested = inside(v, 0);
       if (nested !== undefined) return nested;
     }
+    // a tuple of primitives that the replay made of the items of an iterable library object (an interval comparison's membership)
+    if (Array.isArray(pv) && pv.every((x) => !isObjectLike(x))) {
+      const spread = [...tr.results].reverse().find((r) => !isAbsenceTest(r.node) && isSpreadable(tr.unwrap(r.value)) && sameItems([...(tr.unwrap(r.value) as Iterable<unknown>)], pv));
+      if (spread !== undefined) return new P.SpreadOf(lastCall.get(tr.unwrap(spread.value)) ?? new P.ResultOf(spread.node));
+    }
     return undefined;
   };
+  const isObjectLike = (v: unknown): boolean => (typeof v === 'object' && v !== null) || typeof v === 'function';
+  /** A library object other than a container whose items iterate. */
+  const isSpreadable = (v: unknown): v is Iterable<unknown> => typeof v === 'object' && v !== null && !Array.isArray(v) && !(v instanceof Map) && !(v instanceof Set) && !isIterator(v) && typeof Reflect.get(v, Symbol.iterator) === 'function';
   const fromLibrary = (pv: unknown, outermost = true): unknown => {
     if (pv instanceof Map || pv instanceof Set || Array.isArray(pv)) {
       // the items of a library container already carry their provenance: only the outermost value is matched whole
@@ -361,6 +370,16 @@ it('converts the corpora', async () => {
     }
     throw new P.Unprintable(objectLike ? 'a result object that did not come from the library' : 'a primitive result that no library call returned');
   };
+  /** An expression printed by SymPy, parsed with the declared symbols (by name), and the locals that the test passes. */
+  const parsedOperand = (text: string, symbols: { token: string; name: string; assume: Record<string, boolean> }[]): { value: unknown; locals: string } | undefined => {
+    if (!symbols.every((s) => /^[A-Za-z_]\w*$/.test(s.name))) return undefined;
+    try {
+      const value = tr.quiet(() => sj.parse(text, { locals: Object.fromEntries(symbols.map((s) => [s.name, new sj.Sym(s.name, s.assume)])) }));
+      return value instanceof sj.Expr ? { value, locals: symbols.map((s) => `${s.name}: ${s.token}`).join(', ') } : undefined;
+    } catch {
+      return undefined;
+    }
+  };
   /** The projections that iterate the result. */
   const ITERATING = new Set(['list', 'tuple', 'iterated-length', 'sorted', 'set', 'str-items', 'dict']);
   const isIterator = (v: unknown): v is Iterator<unknown> => typeof v === 'object' && v !== null && !Array.isArray(v) && Symbol.iterator in v && typeof Reflect.get(v, 'next') === 'function';
@@ -384,6 +403,7 @@ it('converts the corpora', async () => {
     if (v instanceof P.ResultOf) return valueOf.get(v.node);
     if (v instanceof P.Negated) return !valueOf.get(v.inner.node);
     if (v instanceof P.SetOf) return new Set(deepUnwrap(v.inner) as unknown[]);
+    if (v instanceof P.SpreadOf) return [...(deepUnwrap(v.inner) as Iterable<unknown>)];
     return tr.unwrap(v);
   };
 
@@ -392,7 +412,7 @@ it('converts the corpora', async () => {
   const count = (k: string): void => { tally.set(k, (tally.get(k) ?? 0) + 1); };
 
   const progress = process.env['CORPUS_PROGRESS'];
-  const converted = new Map<string, { again: () => void; typeError: boolean }>();
+  const converted = new Map<string, { again: () => void; raises: boolean }>();
   // CORPUS_SHARD=i/n converts the cases of the test files whose hash is i modulo n
   const [shardIndex, shardCount] = (process.env['CORPUS_SHARD'] ?? '0/1').split('/').map(Number) as [number, number];
   const inShard = (file: string): boolean => [...file].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7) % shardCount === shardIndex;
@@ -401,7 +421,7 @@ it('converts the corpora', async () => {
     if (file === undefined) return count('no source file');
     if (!inShard(file)) return;
     const id = caseId(c);
-    converted.set(id, { again: () => convert(c, group, name, unit), typeError: c.raises !== undefined && (RAISES[c.raises] ?? c.raises) === 'TypeError' });
+    converted.set(id, { again: () => convert(c, group, name, unit), raises: c.raises !== undefined });
     caseFn = c.fn;
     if (progress !== undefined) writeFileSync(progress, `${group} ${name} ${id}\n`);
     const list = out.get(file) ?? [];
@@ -678,8 +698,14 @@ it('converts the corpora', async () => {
           p.helpers.add('pyEquals');
         } else if (c.text) {
           const ws = Boolean(c.ws);
-          if (typeof value !== 'string') throw new P.Unprintable('text that is not a string');
-          check = { call: (e) => `text(${e}${ws ? ', true' : ''})`, actual: () => helpers.text(value, ws), expected: helpers.text(c.expected, ws) };
+          if (typeof value === 'string') {
+            check = { call: (e) => `text(${e}${ws ? ', true' : ''})`, actual: () => helpers.text(value, ws), expected: helpers.text(c.expected, ws) };
+          } else {
+            // print(obj) of a result that is not text: Python's str() of the result
+            const k = kinds.join('').replace(/l+$/, '');
+            check = { call: (e) => `text(pyStr(${e}${k ? `, ${P.quote(k)}` : ''})${ws ? ', true' : ''})`, actual: () => helpers.text(helpers.pyStr(value, kinds.join('')), ws), expected: helpers.text(c.expected, ws) };
+            p.helpers.add('pyStr');
+          }
           p.helpers.add('text');
         } else if (equivalentForm && outcome.got !== undefined && H.matchesSympyErratum(c as never, outcome.got)) {
           // SymPy's expected value is wrong (SYMPY_ERRATA): the test checks the registered correct value
@@ -702,8 +728,24 @@ it('converts the corpora', async () => {
           if (exact || !passing || !positive) check = { call: (e) => `sympyStr(${e}${k ? `, ${P.quote(k)}` : ''})`, actual: () => helpers.sympyStr(value, kinds.join('')), expected: c.expected };
           else {
             // the same result up to the order of set items, list or tuple brackets and layout
-            check = { call: (e) => `sympyMatches(${e}, ${P.quote(c.expected)}${k ? `, ${P.quote(k)}` : ''})`, actual: () => helpers.sympyMatches(value, c.expected, kinds.join('')), expected: true };
-            p.helpers.add('sympyMatches');
+            // or, for Python's == of a library object and an expression of another type (a Poly and its expression),
+            // the printed right operand parsed with the test's symbols equals the result by the object's own equality
+            let operand: { value: unknown; locals: string } | undefined;
+            check = {
+              call: (e) => {
+                p.helpers.add(operand === undefined ? 'sympyMatches' : 'pyEquals');
+                if (operand === undefined) return `sympyMatches(${e}, ${P.quote(c.expected)}${k ? `, ${P.quote(k)}` : ''})`;
+                return `pyEquals(${e}, ${p.importName('index', 'parse')}(${P.quote(c.expected)}, { locals: { ${operand.locals} } }))`;
+              },
+              actual: () => {
+                if (helpers.sympyMatches(value, c.expected, kinds.join(''))) return true;
+                const parsed = op === '==' && c.post === undefined ? parsedOperand(c.expected, p.declaredSymbols()) : undefined;
+                if (parsed === undefined || !helpers.pyEquals(value, parsed.value)) return false;
+                operand = parsed;
+                return true;
+              },
+              expected: true,
+            };
           }
         }
         p.count(pv);
@@ -747,7 +789,7 @@ it('converts the corpora', async () => {
     if (c.raises === undefined) {
       const inspected = (v: unknown): boolean => typeof v === 'boolean' || Array.isArray(tr.unwrap(v));
       const own = c.post === undefined ? tr.results.slice(0, firstResults) : tr.results;
-      const unused = own.filter((r) => (r.node.k === 'call' || r.node.k === 'method') && !isAbsenceTest(r.node) && !REPLAY_CALLS.has(calleeName(r.node)) && inspected(r.value) && !p.uses_(r.node));
+      const unused = own.filter((r) => (r.node.k === 'call' || r.node.k === 'method') && !isAbsenceTest(r.node) && !REPLAY_CALLS.has(calleeName(r.node)) && inspected(r.value) && !p.uses_(r.node) && !tr.inCallback(r.node));
       if (unused.length) return todo('the replay tests a library result that the generated test does not use');
     }
     count(passing ? 'it' : 'it.fails');
@@ -776,8 +818,8 @@ it('converts the corpora', async () => {
       writeFileSync(path, text);
       ranges.push([path, lines]);
     }
-    const typeErrorCases = [...converted].filter(([, v]) => v.typeError).map(([id]) => id);
-    writeFileSync(process.env['CORPUS_PART'] ?? `${ROOT}node_modules/.corpus-part.json`, JSON.stringify({ ranges, typeErrorCases }));
+    const raisingCases = [...converted].filter(([, v]) => v.raises).map(([id]) => id);
+    writeFileSync(process.env['CORPUS_PART'] ?? `${ROOT}node_modules/.corpus-part.json`, JSON.stringify({ ranges, raisingCases }));
   } else if (process.env['SHOW']) {
     const [file, cases] = [...out][0] ?? [];
     if (file !== undefined && cases !== undefined) console.log(render(file, cases.slice(0, Number(process.env['SHOW']))).text);

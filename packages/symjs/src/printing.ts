@@ -27,6 +27,6 @@ export { mathml, printMathml, MathMLContentPrinter, MathMLPresentationPrinter, M
 export type { MathMLOptions, MathMLPrintOptions, MathMLPrintable, MathMLMatrix } from './printing/mathml';
 export { splitSuperSub, requiresPartial } from './printing/conventions';
 export { precedence, PRECEDENCE } from './printing/str';
-export { isSubscriptableInUnicode, center, centerAccent } from './printing/pretty/symbology';
+export { isSubscriptableInUnicode, isCombining, center, centerAccent } from './printing/pretty/symbology';
 export { TableForm } from './printing/tableform';
 export type { TableFormOptions, TableData, TableEntry, TableHeading, TableColumnFormat } from './printing/tableform';

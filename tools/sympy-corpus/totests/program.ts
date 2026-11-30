@@ -24,6 +24,11 @@ export class SetOf {
   constructor(readonly inner: ResultOf) {}
 }
 
+/** The items of an iterable result (Python's tuple of an intervalMembership), spread into an array. */
+export class SpreadOf {
+  constructor(readonly inner: ResultOf) {}
+}
+
 /** Code printed as it is (a constant the program declared). */
 class Code {
   constructor(readonly text: string) {}
@@ -65,7 +70,7 @@ export class Program {
 
   /** Count how often each node is referenced from the values that will be printed. */
   count(v: unknown, seen = new Set<unknown>()): void {
-    if (v instanceof Negated || v instanceof SetOf) return this.count(v.inner, seen);
+    if (v instanceof Negated || v instanceof SetOf || v instanceof SpreadOf) return this.count(v.inner, seen);
     const n = v instanceof ResultOf || v instanceof Snap ? v.node : provenanceOf(v);
     if (n !== undefined) {
       this.countNode(n, seen);
@@ -135,7 +140,9 @@ export class Program {
   /** The expression of a value; nodes used more than once are bound to constants first. */
   expr(v: unknown): string {
     if (v instanceof Code) return v.text;
-    if (v instanceof SetOf) return `new Set(${this.expr(v.inner)})`;
+    // the items are not typed: a result typed as a union of arrays (Expr[][] | Expr[]) is not one iterable type
+    if (v instanceof SetOf) return `new Set<unknown>(${this.expr(v.inner)})`;
+    if (v instanceof SpreadOf) return `[...${this.expr(v.inner)}]`;
     if (v instanceof Negated) return `!${this.expr(v.inner)}`;
     const n = v instanceof ResultOf || v instanceof Snap ? v.node : provenanceOf(v);
     if (n !== undefined) return this.node(n);
@@ -363,15 +370,23 @@ export class Program {
   }
 
   private callback(info: CallbackInfo): string {
-    const body = info.bodies[0];
-    // the callback is printed from its first invocation: invocations with other primitive results are not that callback
+    let body = info.bodies[0];
+    // the callback is printed from its first invocation: invocations with other primitive results are not that callback,
+    // unless every invocation returned what the same library call on its parameters returned (isInstance(p0, 'Symbol'))
     const primitive = (v: unknown): boolean => v === null || (typeof v !== 'object' && typeof v !== 'function');
-    if (body !== undefined && primitive(body.result) && info.bodies.some((b) => primitive(b.result) && b.result !== body.result)) {
-      throw new Unprintable('a callback whose invocations return different values');
+    if (body !== undefined && primitive(body.result) && info.bodies.some((b) => primitive(b.result) && b.result !== body?.result)) {
+      const from = body.from;
+      const shapeOf = (b: CallbackInfo['bodies'][number]): string | undefined => (b.from === undefined ? undefined : shape(new Snap(b.from), info, b.exported));
+      const first = shapeOf(body);
+      if (from === undefined || first === undefined || info.bodies.some((b) => shapeOf(b) !== first)) {
+        throw new Unprintable('a callback whose invocations return different values');
+      }
+      body = { ...body, result: new ResultOf(from) };
     }
     const names = Array.from({ length: info.params }, (_, i) => `p${i}`);
     this.params.set(info, names);
-    if (body === undefined) return `(${names.map((n) => `_${n}`).join(', ')}) => undefined`;
+    // a callback the library did not call: a call would throw (its type is any function's)
+    if (body === undefined) return `(${names.map((n) => `_${n}`).join(', ')}) => { throw new RangeError('not called in the replay'); }`;
     const saved = this.indent;
     const savedLines = this.lines.length;
     this.indent += '  ';
@@ -386,6 +401,34 @@ export class Program {
     if (!inner.length) return `(${params}) => ${result.startsWith('{') ? `(${result})` : result}`;
     return `(${params}) => {\n${inner.join('\n')}\n${saved}  return ${result};\n${saved}}`;
   }
+}
+
+/** The structure of a value made in a callback: its parameters by position, library objects by the calls that made them. */
+function shape(v: unknown, info: CallbackInfo, exported?: ReadonlyMap<Node, number>): string | undefined {
+  const node = v instanceof Snap ? v.node : isObjectLike(v) ? provenance(v) : undefined;
+  const all = (xs: unknown[]): string | undefined => {
+    const parts = xs.map((x) => shape(x, info, exported));
+    return parts.every((x) => x !== undefined) ? parts.join(',') : undefined;
+  };
+  const of = (n: Node): string | undefined => shape(new Snap(n), info, exported);
+  const join = (...parts: (string | undefined)[]): string | undefined => (parts.every((x) => x !== undefined) ? parts.join('') : undefined);
+  if (node !== undefined) {
+    switch (node.k) {
+      case 'ref': {
+        const index = exported?.get(node);
+        return index === undefined ? `${node.module}.${node.name}` : `p${index}`;
+      }
+      case 'param': return node.fn === info ? `p${node.index}` : undefined;
+      case 'call': return join(of(node.fn), '(', all(node.args), ')');
+      case 'new': return join('new ', of(node.cls), '(', all(node.args), ')');
+      case 'get': return join(of(node.obj), `.${String(node.name)}`);
+      case 'method': return join(of(node.obj), `.${String(node.name)}(`, all(node.args), ')');
+      default: return undefined;
+    }
+  }
+  if (Array.isArray(v)) return join('[', all(v), ']');
+  if (isObjectLike(v)) return undefined;
+  return `${typeof v}:${String(v)}`;
 }
 
 function provenanceOf(v: unknown): Node | undefined {

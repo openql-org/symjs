@@ -32,6 +32,8 @@ import * as rischBase from '../../packages/symjs/src/integrals/rischbase';
 import * as rde from '../../packages/symjs/src/integrals/rde';
 import * as prde from '../../packages/symjs/src/integrals/prde';
 import { KPoly } from '../../packages/symjs/src/integrals/rischpoly';
+// the harness's own bookkeeping of commutation rules reads the manager outside the public entry point
+import { TensorManager as tensorManager } from '../../packages/symjs/src/tensor/tensor';
 import { GrowableGrid } from '../../packages/symjs/src/categories/diagram_drawing';
 import { Tr } from '../../packages/physics-quantum/src';
 import { portFor, printingFixtureFunction, withPrintingContext } from './ports';
@@ -1447,7 +1449,14 @@ class RecordedExtension extends ExtensionExpr {
 class PrimeFixture extends sj.BasicNode { constructor() { super([], 'MyType'); } }
 
 export function deserialize(tree: Tree): unknown {
-  if (tree['unsupportedClass']) throw new Unsupported(String(tree['unsupportedClass']));
+  if (tree['unsupportedClass']) {
+    // test_Permutation_subclassing's subclass is written in JS
+    if (String(tree['unsupportedClass']).endsWith('test_Permutation_subclassing.<locals>.CustomPermutation requires Python method execution')) {
+      if (tree.t === 'Permutation') return new sympyChecks.CustomPermutation(tree['array'] as number[]);
+      if (tree.t === 'Type' && tree['name'] === 'CustomPermutation') return sympyChecks.CustomPermutation;
+    }
+    throw new Unsupported(String(tree['unsupportedClass']));
+  }
   switch (tree.t) {
     case 'RuntimeOperation': return runtimeOperation(tree);
     case 'ConversionFixture': {
@@ -2346,7 +2355,7 @@ export function deserialize(tree: Tree): unknown {
       const recorded = tree['rules'] as [Tree, 0 | 1 | null][] | undefined;
       if (!recorded?.length) return sj.TensorHead(String(tree['name']), types, symmetry, group);
       // the commutation rules that the test set before (TensorManager.set_comm), then restored after the case
-      const manager = sj.TensorManager;
+      const manager = tensorManager;
       const rules = recorded.map(([other, relation]) => [asExpr(deserialize(other)), relation] as const);
       for (const [target] of rules) {
         const previous = manager.getComm(manager.commSymbols2i(group), manager.commSymbols2i(target));
@@ -3276,13 +3285,7 @@ export const ADAPTERS: Record<string, Adapter> = {
   },
   permutation_subclass_equality: ([values, other], kw) => {
     noKw(kw);
-    class CustomPermutation extends sj.Permutation {
-      override equals(o: unknown): boolean {
-        return o instanceof sj.Permutation && this.arrayForm.length === o.arrayForm.length &&
-          this.arrayForm.every((v, i) => v === o.arrayForm[i]);
-      }
-    }
-    return new CustomPermutation(asExprList(values).map(intArg)).equals(other);
+    return new sympyChecks.CustomPermutation(asExprList(values).map(intArg)).equals(asExpr(other));
   },
   hook_equality: ([obj, expression], kw) => (noKw(kw), sj.Eq(Reflect.apply(sj.sympify, undefined, [obj]), asExpr(expression)) === S.true),
   refine_preserves_member: ([member], kw) => {
@@ -3426,10 +3429,7 @@ export const ADAPTERS: Record<string, Adapter> = {
     noKw(kw);
     if (!(group instanceof sj.PermutationGroup)) throw new Unsupported('group for normal closure');
     const generators = arg instanceof sj.PermutationGroup ? arg.generators : arg instanceof sj.Permutation ? [arg] : asExprList(arg).map(g => { if (!(g instanceof sj.Permutation)) throw new Unsupported("permutation generator"); return g; });
-    const conjugates = [...group.generateDimino()].flatMap(h => generators.map(g => g.xor(h)));
-    const expected = new sj.PermutationGroup(conjugates);
-    const closure = group.normalClosure(generators);
-    return closure.isSubgroup(expected) && expected.isSubgroup(closure);
+    return sympyChecks.verifyNormalClosure(group, arg instanceof sj.PermutationGroup || arg instanceof sj.Permutation ? arg : generators);
   },
   fixture_join: (args, kw) => (noKw(kw), Reflect.apply(fixtureJoin, undefined, args)),
   fixture_function: ([name, ...args], kw) => {
@@ -6879,6 +6879,16 @@ export const ADAPTERS: Record<string, Adapter> = {
       return (x: Expr) => x.key === t.key;
     });
     const pred = preds.length ? (x: Expr) => preds.some((p) => p(x)) : () => true;
+    // filters that the public atoms takes as they are: the Symbol class, and integers other than 1 and other
+    // rationals as representatives of their classes
+    const filters = args.map((a) => {
+      if (a instanceof FnClass || a instanceof TypeRef || a instanceof UFnClass || !(a instanceof Expr)) return undefined;
+      if (a instanceof Sym) return sj.Sym;
+      return a instanceof sj.Rational && !a.isOne ? a : undefined;
+    });
+    if (filters.length && filters.every((f) => f !== undefined) && (self instanceof Expr || self instanceof JsTuple) && !(self instanceof sj.Poly)) {
+      return new JsSet(sj.atoms(self instanceof JsTuple ? expressionContainer(self) : self, ...filters));
+    }
     if (self instanceof sj.Poly) return new JsSet([...new Map([self.asExpr(), ...self.gens].flatMap((e) => sj.atoms(e, pred)).map((e) => [e.key, e])).values()]);
     if (self instanceof Matrix) return new JsSet([...self.atoms(pred)]);
     if (args.some((a) => a instanceof FnClass || a instanceof TypeRef || a instanceof UFnClass)) {
@@ -6896,6 +6906,7 @@ export const ADAPTERS: Record<string, Adapter> = {
   },
 
   // ---- ODEs
+  is_combining: (args, kw) => (noKw(kw), sj.isCombining(typeof args[0] === 'string' ? args[0] : String(args[0]))),
   filldedent: (args, kw) => (noKw(kw), sj.filldedent(String(args[0]), args[1] === undefined ? 70 : intArg(args[1]))),
   get_numbered_constants: (args, kw) => {
     const eq = args[0];
@@ -10672,10 +10683,11 @@ function runCase0(c: Case, observe?: (event: CaseObservation) => void): Outcome 
       const result = port();
       const picked = c.pick === undefined ? result : pickResult(result, c.pick);
       const v = fromJs(c.post === undefined ? picked : projectResult(picked, c.post, c.brackets, c.textOperands));
+      observe?.({ value: v });
       if (c.post === 'str' || c.post === 'repr') return v === c.expected ? { status: 'pass' } : { status: 'fail', got: String(v) };
       return (c.text ? textMatches(v, c) : matches(v, c.expected)) ? { status: 'pass' } : { status: 'fail', got: typeof v === 'string' ? v : fmt(v) };
     } catch (e) {
-      return { status: 'error', reason: e instanceof Error ? e.message : String(e) };
+return { status: 'error', reason: e instanceof Error ? e.message : String(e) };
     }
   }
   if (c.unsupportedArg) return { status: 'unsupported', reason: `argument type ${c.unsupportedArg}` };
@@ -10968,7 +10980,7 @@ function runCase0(c: Case, observe?: (event: CaseObservation) => void): Outcome 
     return { status: 'fail', got };
   } catch (e) {
     if (e instanceof Unsupported) return { status: 'unsupported', reason: e.message };
-    return { status: 'error', reason: e instanceof Error ? e.message : String(e) };
+return { status: 'error', reason: e instanceof Error ? e.message : String(e) };
   }
 }
 
