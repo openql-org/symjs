@@ -979,6 +979,6 @@ describe('exact values for the denominators of SymPy _table2', () => {
 describe('arg of nested arg (SymPy arg.eval)', () => {
   it('is nan for an extended real innermost argument', () => {
     const r = new Sym('r', { extendedReal: true });
-    expect(sstr(fn('arg', [fn('arg', [r], { evaluate: false })]))).toBe('nan');
+    expect(sstr(fn('arg', [fn('arg', [fn('arg', [r], { evaluate: false })], { evaluate: false })]))).toBe('nan');
   });
 });

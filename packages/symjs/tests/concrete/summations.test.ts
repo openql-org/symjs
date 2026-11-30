@@ -353,10 +353,8 @@ describe('results that differ from SymPy 1.14', () => {
   const cases: [string, () => unknown, string, string][] = [
     // poles at k = 0 and 1 inside the range (SymPy: zoo)
     ["sj.summation(P('k/(k**3 - k)'), [k, 0, sj.oo])", () => sj.summation(P('k/(k**3 - k)'), [k, 0, sj.oo]), "Sum(k/(k**3 - k), (k, 0, oo))", "zoo"],
-    // comparison with 1/(n*log(log(n))) is not implemented
-    ["conv(sj.Sum(P('1/(k*log(log(k)))'), [k, 3, sj.oo]))", () => conv(sj.Sum(P('1/(k*log(log(k)))'), [k, 3, sj.oo])), "unknown", "false"],
-    // SymPy raises ValueError
-    ["conv(sj.Sum(P('(-1)**k*sin(k)'), [k, 1, sj.oo]))", () => conv(sj.Sum(P('(-1)**k*sin(k)'), [k, 1, sj.oo])), "unknown", "ERR ValueError"],
+    // SymPy raises ValueError; the terms oscillate without a limit
+    ["conv(sj.Sum(P('(-1)**k*sin(k)'), [k, 1, sj.oo]))", () => conv(sj.Sum(P('(-1)**k*sin(k)'), [k, 1, sj.oo])), "false", "ERR ValueError"],
   ];
   it.each(cases)('%s', (_label, f, expected) => {
     expect(run(f)).toBe(expected);
@@ -476,7 +474,7 @@ describe('results that differ from SymPy 1.14', () => {
     ["sj.summation(P('1/(k**2+1)'), [k, moo, 3])", () => sj.summation(P('1/(k**2+1)'), [k, moo, 3]), "Sum(1/(k**2 + 1), (k, -oo, 3))", "Sum(1/(k**2 + 1), (k, -oo, 3))"],
     // arithmetic-geometric sums are not implemented
     // comparison with |sin(k)| <= 1 is not implemented
-    ["conv(sj.Sum(P('sin(k)/k**3'), [k, moo, sj.oo]))", () => conv(sj.Sum(P('sin(k)/k**3'), [k, moo, sj.oo])), "unknown", "true"],
+    ["conv(sj.Sum(P('sin(k)/k**3'), [k, moo, sj.oo]))", () => conv(sj.Sum(P('sin(k)/k**3'), [k, moo, sj.oo])), "true", "true"],
     // SymPy raises ValueError
     ["conv(sj.Sum(P('1/k**2'), [k, 1, P('zoo')]))", () => conv(sj.Sum(P('1/k**2'), [k, 1, P('zoo')])), "ERR RangeError: Non-real intervals are not supported", "ERR ValueError"],
     // SymPy raises NotImplementedError
@@ -513,8 +511,8 @@ describe('summations: telescoping sums and convergence tests (SymPy 1.14)', () =
     };
     expect(conv('(-1)**k*binomial(2*k, k)/3**k')).toBe('false');
     expect(conv('(-1)**k*factorial(k)/2**k')).toBe('false');
-    // SymPy raises NotImplementedError
-    expect(conv('(-1)**k/k + 1/k**2')).toBe('unknown');
+    // SymPy raises NotImplementedError; the alternating part and 1/k**2 both converge
+    expect(conv('(-1)**k/k + 1/k**2')).toBe('true');
     // terms whose limits are not found: the ratio tends to 8 and to oo
     expect(conv('2**k*catalan(k)')).toBe('false');
     expect(conv('rf(2, k)/2**k')).toBe('false');
@@ -766,4 +764,22 @@ describe('limit forms of summation and product', () => {
     expect(() => summation(k, k, [1, 2, 3] as never)).toThrow(TypeError);
     expect(() => product(k, [1, 2] as never)).toThrow(TypeError);
   });
+});
+
+describe('the convergence tests of SymPy Sum.is_convergent', () => {
+  const conv = (s: string) => String(sj.isConvergent(sj.Sum(sj.parse(s), [k, 2, sj.oo]) as Concrete));
+  it.each([
+    ['factorial(2*k)/(4**k*factorial(k)**2)', 'false'],
+    ['Piecewise((1/k**2, k > 5), (1, True))', 'true'],
+    // (SymPy: True; the order term of the bounded perturbation is not simplified)
+    ['1/(k**2+sin(k))', 'unknown'],
+    ['exp(-k)*k**3', 'true'],
+    ['1/(k*log(k)**2)', 'true'],
+    ['sin(k)**2/k**2', 'true'],
+    ['1/(k+sqrt(k))', 'false'],
+    ['(-1)**k/sqrt(k)', 'true'],
+    ['2**k/factorial(k)', 'true'],
+    ['k**k/factorial(k)', 'false'],
+    ['sin(k)/k', 'unknown'],
+  ])('%s', (s, want) => expect(conv(s)).toBe(want));
 });

@@ -1127,7 +1127,15 @@ function sumTestsConvergence(f: Expr, k: Sym, a: Expr, b: Expr): boolean | undef
     if (isNegative(add(root, -1)) === true) return true;
     if (isPositive(add(root, -1)) === true) return false;
   }
-  const decreasing = defined(convergenceTools.isDecreasing, 'convergenceTools.isDecreasing');
+  const isDecreasing = defined(convergenceTools.isDecreasing, 'convergenceTools.isDecreasing');
+  const decreasing = (g: Expr, on: SetExpr): boolean | undefined => {
+    try {
+      return isDecreasing(g, on);
+    } catch (err) {
+      if (err instanceof NotImplementedError) return undefined;
+      throw err;
+    }
+  };
   // alternating series test
   const q = alternatingFactor(f, k);
   if (q !== undefined && decreasing(q, iv) === true) return true;

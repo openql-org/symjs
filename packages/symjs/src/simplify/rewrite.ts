@@ -308,31 +308,31 @@ reg1('cot', 'Pow', (a) => {
 });
 reg1('cot', 'sin', (a) => div(sin(mul(2, a)), mul(2, pow(sin(a), 2))));
 reg1('cot', 'cos', (a) => div(cos(a), raw('cos', add(a, neg(div(pi, 2))))));
-/** The rational multiple of pi in `arg`, reduced modulo 2 (SymPy _pi_coeff for a Rational coefficient). */
+/** The rational multiple of pi in `arg`, reduced modulo 2 into [0, 1] (as cos is even). */
 function rationalPiCoeff(arg: Expr): Rational | undefined {
+  // (an integer multiple of pi evaluates, so the cosine left here has a Mul argument)
   let c: Rational | undefined;
-  if (arg === pi) c = Rational.of(1);
-  else if (arg instanceof Mul && arg.args.length === 2) {
+  if (arg instanceof Mul && arg.args.length === 2) {
     const [k, p] = pair(arg.args);
     if (k instanceof Rational && p === pi) c = k;
   }
   if (c === undefined) return undefined;
   const q2 = 2n * c.q;
-  return Rational.of(((c.p % q2) + q2) % q2, c.q);
+  const p = ((c.p % q2) + q2) % q2;
+  // cos((2 - c)*pi) = cos(c*pi): the smaller multiple keeps the Chebyshev polynomials of degree q at most
+  return Rational.of(p > c.q ? q2 - p : p, c.q);
 }
 
-/** The Chebyshev polynomial T_n evaluated at `x` for a nonnegative integer n. */
+/** The Chebyshev polynomial T_n evaluated at `x` for a positive integer n. */
 function chebyshevTAt(n: bigint, x: Expr): Expr {
   let [prev, cur]: [Expr, Expr] = [S.One, x];
-  if (n === 0n) return prev;
   for (let k = 1n; k < n; k++) [prev, cur] = [cur, add(mul(2, x, cur), neg(prev))];
   return cur;
 }
 
 /** cos and sin of the sum of the angles `zs` (multiples of pi) by repeated angle addition (SymPy cos._eval_expand_trig). */
 function cosSinOfSum(zs: readonly Expr[]): [Expr, Expr] {
-  const [z, ...rest] = zs;
-  if (z === undefined) return [S.One, S.Zero];
+  const [z, ...rest] = [at(zs, 0), ...zs.slice(1)];
   const cx = cos(z), sx = sin(z);
   if (!rest.length) return [cx, sx];
   const [cy, sy] = cosSinOfSum(rest);
