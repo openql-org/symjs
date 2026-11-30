@@ -41,6 +41,7 @@ import { polyCoefficients } from '../polys/poly';
 import { cancel, fraction } from '../simplify/rational';
 import { simplify } from '../simplify/simplify';
 import { integerLog, limitDenominator, rationalFromFloat } from '../core/numberutils';
+import { convergenceTools } from '../concrete/summations';
 import { checksol, denoms, polynomialInGenerator, solve } from './solve';
 import { compareKeys, sortKey } from '../printing/sortkey';
 import {
@@ -1666,6 +1667,8 @@ export const isIncreasing = (f: ExprLike, iv: SetExpr = Reals, x?: Sym): boolean
 export const isStrictlyIncreasing = (f: ExprLike, iv: SetExpr = Reals, x?: Sym): boolean | undefined => monotonic(sympify(f), 'Gt', iv, x);
 export const isDecreasing = (f: ExprLike, iv: SetExpr = Reals, x?: Sym): boolean | undefined => monotonic(sympify(f), 'Le', iv, x);
 export const isStrictlyDecreasing = (f: ExprLike, iv: SetExpr = Reals, x?: Sym): boolean | undefined => monotonic(sympify(f), 'Lt', iv, x);
+convergenceTools.isDecreasing = (f, iv) => monotonic(f, 'Le', iv);
+convergenceTools.solveset = (f, x, domain) => solveset(f, x, domain);
 export function isMonotonic(f: ExprLike, iv: SetExpr = Reals, x?: Sym): boolean | undefined {
   const inc = isIncreasing(f, iv, x);
   if (inc) return true;

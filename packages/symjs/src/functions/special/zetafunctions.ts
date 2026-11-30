@@ -17,6 +17,7 @@ import { isIntegerQ, isNegative, isPositive, isZero } from '../../core/assumptio
 import { add, exp, mul, neg, pow, sqrt } from '../../core/ops';
 import { Eq, piecewise } from '../../core/logic';
 import { subs } from '../../core/traverse';
+import { fact } from '../../core/exprfacts';
 import { diff, fnPartials, unavailablePartials } from '../../calculus/diff';
 import { mpFns } from '../../numeric/mpeval';
 import * as F from '../../numeric/mpf';
@@ -339,7 +340,7 @@ expandFuncRules.zeta = (e) => {
   // (harmonic(n, s) of an integer n is the sum of k**(-s))
   if (a instanceof Rational && a.isPositive) return add(zeta(s), ...Array.from({ length: Number(a.p) - 1 }, (_, k) => neg(pow(R(k + 1), neg(s)))));
   if (isPositive(a) === true) return add(zeta(s), neg(fn('harmonic', [add(a, -1), s])));
-  if (isPositive(a) === false && (isIntegerQ(s) === false || isPositive(s) === true)) return S.NaN;
+  if (fact(a, 'nonpositive') === true && (isIntegerQ(s) === false || fact(s, 'nonpositive') === false)) return S.NaN;
   return undefined;
 };
 
@@ -365,6 +366,14 @@ registerRewrite('dirichlet_eta', 'zeta', (args) => {
   return piecewise(
     [add(log(2), neg(digamma(a)), digamma(mul(add(a, 1), S.Half))), Eq(s, 1)],
     [add(zeta(s, a), mul(-1, pow(2, add(1, neg(s))), zeta(s, mul(add(a, 1), S.Half)))), true],
+  );
+});
+// SymPy dirichlet_eta._eval_rewrite_as_genocchi
+registerRewrite('dirichlet_eta', 'genocchi', (args) => {
+  const [s, a] = [at(args, 0), args[1] ?? S.One];
+  return piecewise(
+    [add(log(2), neg(digamma(a)), digamma(mul(add(a, 1), S.Half))), Eq(s, 1)],
+    [mul(fn('genocchi', isRat(a, 1n) ? [add(1, neg(s))] : [add(1, neg(s)), a]), pow(mul(2, add(s, -1)), -1)), true],
   );
 });
 // eta(s, a) = zeta(s, a) - 2**(1 - s)*zeta(s, (a + 1)/2), at s = 1 log(2) - digamma(a) + digamma((a + 1)/2)

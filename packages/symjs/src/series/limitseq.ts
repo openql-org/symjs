@@ -15,14 +15,14 @@ import { at, last } from '../core/guard';
 import { asNumerDenom, coeff } from '../core/methods';
 import { add, mul, neg, pow, sub, sympify } from '../core/ops';
 import { freeSymbols, mapBottomUp, rebuild, subs, xreplace } from '../core/traverse';
-import { type UnsolvedResult, orUnsolved } from '../core/truth';
+import { type UnsolvedResult, isUnsolved, orUnsolved } from '../core/truth';
 import { fn } from '../functions/elementary/elementary';
 import { expand } from '../simplify/expand';
 import { sympyArgs } from '../simplify/csemain';
 import { gammasimp } from '../simplify/gammasimp';
 import { rewrite } from '../simplify/rewrite';
 import { factor } from '../polys/sympoly';
-import { doitConcrete } from '../concrete/summations';
+import { convergenceTools, doitConcrete } from '../concrete/summations';
 import { accumBounds } from '../core/accumbounds';
 import { isNegative, isReal } from '../core/assumptions';
 import { Expander } from './puiseux';
@@ -308,3 +308,8 @@ export function limitSeq(ex: ExprLike, n?: Sym, trials = 5): Expr | UnsolvedResu
   }
   return orUnsolved(limitSeqImpl(e, v, trials, 0));
 }
+
+convergenceTools.limitSeq = (e, n) => {
+  const v = limitSeq(e, n);
+  return isUnsolved(v) ? undefined : v;
+};

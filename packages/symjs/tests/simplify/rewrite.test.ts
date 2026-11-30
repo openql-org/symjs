@@ -421,3 +421,25 @@ describe('rewrites of Piecewise as ITE and of the exponential integrals', () => 
     expect(sstr(rewrite(fn('expint', [2, x]), 'Si'))).toBe('expint(2, x)');
   });
 });
+
+describe('rewrite(sqrt) of trigonometric functions at rational multiples of pi (SymPy cos._eval_rewrite_as_sqrt)', () => {
+  const noTrig = (s: string, target = 'sqrt'): boolean => !/\b(sin|cos|tan|cot|sec|csc)\(/.test(sstr(rewrite(parse(s), target)));
+  it.each(['cos(pi/17)', 'sin(pi/17)', 'cos(pi/136)', 'cos(pi/51)', 'tan(pi/17)', 'cot(pi/17)', 'sec(pi/17)', 'csc(pi/17)', 'cos(3*pi/34)'])('%s has radicals only', (s) => {
+    expect(noTrig(s)).toBe(true);
+  });
+  it('rewrites with pow like with sqrt', () => {
+    expect(noTrig('cos(pi/34)', 'pow')).toBe(true);
+    expect(noTrig('tan(pi/34)', 'pow')).toBe(true);
+  });
+  it('keeps denominators that are not built from Fermat primes', () => {
+    expect(sstr(rewrite(parse('cos(pi/7)'), 'sqrt'))).toBe('cos(pi/7)');
+    expect(sstr(rewrite(parse('sin(pi/7)'), 'sqrt'))).toBe('sqrt(1/2 - cos(2*pi/7)/2)');
+    expect(sstr(rewrite(parse('tan(pi/7)'), 'sqrt'))).toBe('tan(pi/7)');
+    expect(sstr(rewrite(parse('cos(x)'), 'sqrt'))).toBe('cos(x)');
+    expect(sstr(rewrite(parse('cos(pi*x)'), 'sqrt'))).toBe('cos(pi*x)');
+  });
+  it('agrees numerically', () => {
+    expect(toComplex(rewrite(parse('cos(pi/17)'), 'sqrt')).re).toBeCloseTo(Math.cos(Math.PI / 17), 12);
+    expect(toComplex(rewrite(parse('cos(5*pi/136)'), 'sqrt')).re).toBeCloseTo(Math.cos(5 * Math.PI / 136), 12);
+  });
+});

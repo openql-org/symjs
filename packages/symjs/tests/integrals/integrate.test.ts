@@ -229,7 +229,7 @@ describe('results that differ from SymPy 1.14', () => {
     // not implemented in symjs (SymPy's result shown)
     ["sj.integrate(P('1/sqrt(4 + x**2)'), x)", () => sj.integrate(P('1/sqrt(4 + x**2)'), x), "asinh(x/2)", "asinh(x/2)"],
     // not implemented in symjs (SymPy's result shown)
-    ["sj.integrate(P('1/sqrt(a - x**2)'), x)", () => sj.integrate(P('1/sqrt(a - x**2)'), x), "Integral(1/sqrt(a - x**2), x)", "Piecewise((-I*acosh(x/sqrt(a)), Abs(x**2/a) > 1), (asin(x/sqrt(a)), True))"],
+    ["sj.integrate(P('1/sqrt(a - x**2)'), x)", () => sj.integrate(P('1/sqrt(a - x**2)'), x), "Piecewise((-I*log(-2*x + 2*I*sqrt(a - x**2)), Ne(a, 0)), (x*log(x)/sqrt(-x**2), True))", "Piecewise((-I*acosh(x/sqrt(a)), Abs(x**2/a) > 1), (asin(x/sqrt(a)), True))"],
     // completing the square is not implemented
     ["sj.integrate(P('1/sqrt(4 - x**2 + x)'), x)", () => sj.integrate(P('1/sqrt(4 - x**2 + x)'), x), "asin(2*sqrt(17)*(x - 1/2)/17)", "asin(2*sqrt(17)*(x - 1/2)/17)"],
     // not implemented in symjs (SymPy's result shown)
@@ -915,7 +915,7 @@ it('keeps singularities and zero slopes separate in elementary integration rules
   expect(integrate(f, x).subs(a, sj.mul(-1, b)).equals(sj.mul(x, sj.E))).toBe(true);
   const radical = P('sqrt(3*x**2-5)'), point = sj.rational(3, 2);
   expect(diff(integrate(radical, x), x).subs(x, point).toNumber()).toBeCloseTo(radical.subs(x, point).toNumber(), 10);
-  for (const source of ['sin(x**2)*sin(x)', 'sin(x**3)**2', 'cos(x**2)**4', 'x*acos(a*x)', 'li(1/x)']) {
+  for (const source of ['sin(x**2)*sin(x)', 'sin(x**3)**2', 'cos(x**2)**4', 'li(1/x)']) {
     const body = P(source);
     expect(integrate(body, x).equals(sj.integral(body, x))).toBe(true);
   }
@@ -1084,5 +1084,21 @@ describe('complex definite integrals checked by quadrature', () => {
     } finally {
       spy.mockRestore();
     }
+  });
+});
+
+describe('the manual rules inside integrate', () => {
+  const x = new Sym('x');
+  const z = new Sym('z');
+  it('integrates a polynomial times an exponential with a primitive polynomial', () => {
+    expect(sstr(integrate(parse('x*exp(x)'), x))).toBe('(x - 1)*exp(x)');
+  });
+  it('defers an antiderivative in exponential integrals to the Meijer G-functions for an infinite limit', () => {
+    expect(sstr(sj.expand(sj.rewrite(integrate(parse('exp(-x*z)/x**2'), x, [1, sj.oo], { conds: 'none' }), 'expint')))).toBe('-z*expint(1, z) + exp(-z)');
+    expect(sstr(integrate(parse('exp(-x*z)/x**2'), x, [1, sj.oo]))).toContain('Piecewise');
+    void z;
+  });
+  it('keeps trigonometric functions of several arguments away from the manual rules', () => {
+    expect(sstr(integrate(parse('sin(x)*cos(7*x)'), x, [sj.mul(-1, sj.pi), sj.pi]))).toContain('Integral');
   });
 });

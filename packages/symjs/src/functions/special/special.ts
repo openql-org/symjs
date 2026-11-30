@@ -30,6 +30,7 @@ import {
   Sym,
   isNum, registerFunctionHeads } from '../../core/nodes';
 import { numAdd, numMul } from '../../core/num';
+import { extractMultiplicatively } from '../../core/methods';
 import { derivative } from '../../core/undef';
 import { SubsNode } from '../../core/subsnode';
 import { Concrete } from '../../core/concrete';
@@ -648,22 +649,38 @@ function evalLiOffset(z: Expr): Expr | undefined {
   return undefined;
 }
 
+/**
+ * SymPy TrigonometricIntegral.eval for a factor of polar_lift(I), polar_lift(-I) or polar_lift(-1)
+ * (or I and -1 for the odd Si and Shi): Si(I*z) = I*Shi(z), Ci(I*z) = Chi(z) + I*pi/2,
+ * Ci(-z) = Ci(z) + I*pi and the analogous rules of Shi and Chi.
+ */
+function trigIntegralFactor(name: 'Si' | 'Ci' | 'Shi' | 'Chi', z: Expr): Expr | undefined {
+  const isOdd = name === 'Si' || name === 'Shi';
+  const polar = (c: Expr): Expr => fnN('exp_polar', mul(c, S.Pi, S.I));
+  const extract = (c: Expr): Expr | undefined => extractMultiplicatively(z, c);
+  const partner = ({ Si: 'Shi', Shi: 'Si', Ci: 'Chi', Chi: 'Ci' } as const)[name];
+  const ifactor = (w: Expr, sign: number): Expr => (isOdd ? mul(S.I, fnN(partner, w), sign) : add(fnN(partner, w), mul(S.Half, S.Pi, S.I, sign)));
+  const plusI = extract(polar(S.Half)) ?? (isOdd ? extract(S.I) : undefined);
+  if (plusI !== undefined) return ifactor(plusI, 1);
+  const minusI = extract(polar(S.NegHalf));
+  if (minusI !== undefined) return ifactor(minusI, -1);
+  const minus = extract(polar(S.One)) ?? (isOdd ? extract(S.NegOne) : undefined);
+  if (minus !== undefined) return isOdd ? neg(fnN(name, minus)) : add(fnN(name, minus), mul(S.Pi, S.I));
+  return undefined;
+}
+
 function evalSi(z: Expr): Expr | undefined {
   if (z instanceof Rational && z.isZero) return S.Zero;
   if (isOo(z)) return mul(S.Half, S.Pi);
   if (isNegOo(z)) return mul(S.NegHalf, S.Pi);
-  const w = imagFactor(z);
-  if (w !== undefined) return mul(S.I, fnN('Shi', w));
-  return odd('Si', z);
+  return trigIntegralFactor('Si', z) ?? odd('Si', z);
 }
 
 function evalShi(z: Expr): Expr | undefined {
   if (z instanceof Rational && z.isZero) return S.Zero;
   if (isOo(z)) return S.Infinity;
   if (isNegOo(z)) return S.NegativeInfinity;
-  const w = imagFactor(z);
-  if (w !== undefined) return mul(S.I, fnN('Si', w));
-  return odd('Shi', z);
+  return trigIntegralFactor('Shi', z) ?? odd('Shi', z);
 }
 
 /** SymPy Ci.eval: the values at 0 (a logarithmic branch point) and at +-oo. */
@@ -671,13 +688,13 @@ function evalCi(z: Expr): Expr | undefined {
   if (z instanceof Rational && z.isZero) return S.ComplexInfinity;
   if (isOo(z)) return S.Zero;
   if (isNegOo(z)) return mul(S.I, S.Pi);
-  return undefined;
+  return trigIntegralFactor('Ci', z);
 }
 
 function evalChi(z: Expr): Expr | undefined {
   if (z instanceof Rational && z.isZero) return S.ComplexInfinity;
   if (isOo(z) || isNegOo(z)) return S.Infinity;
-  return undefined;
+  return trigIntegralFactor('Chi', z);
 }
 
 /** SymPy expint.eval: E_nu(z) = z**(nu - 1) uppergamma(1 - nu, z) for an integer nu <= 0 or a half-integer nu. */

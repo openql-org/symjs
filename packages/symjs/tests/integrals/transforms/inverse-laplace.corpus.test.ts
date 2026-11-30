@@ -766,12 +766,12 @@ describe("sympy/integrals/tests/test_laplace.py", () => {
     const b = new Sym('b', { positive: true });
     expect(sympyStr(laplaceTransform(new Mul([DiracDelta(new Add([a, new Mul([t, b])])), new AppliedUndef('f', [t])]), t, s, { noconds: false, simplify: false }), 't')).toBe('(0, -oo, True)');
   });
-  it.fails("test_laplace_transform:424", () => {
+  it("test_laplace_transform:424", () => {
     const [t, s] = symbols('t s');
     const a = new Sym('a', { positive: true });
     expect(sympyStr(at(laplaceTransform(SingularityFunction(t, a, rational(-1)), t, s, { noconds: false, simplify: false }), 0))).toBe('exp(-a*s)');
   });
-  it.fails("test_laplace_transform:425", () => {
+  it("test_laplace_transform:425", () => {
     const [t, s] = symbols('t s');
     const a = new Sym('a', { positive: true });
     expect(sympyStr(at(laplaceTransform(SingularityFunction(t, a, rational(1)), t, s, { noconds: false, simplify: false }), 0))).toBe('exp(-a*s)/s**2');

@@ -21,7 +21,8 @@ import { add, exp, mul, pow, sympify } from '../core/ops';
 import { freeSymbols, mapBottomUp, some, subs, xreplace } from '../core/traverse';
 import { abs, fn, log, re, sin, tan } from '../functions/elementary/elementary';
 import { bernoulliNumber, factorial, harmonic, zeta } from '../functions/special/special';
-import { contains, Naturals0 } from '../sets/sets';
+import { EmptySet, FiniteSet, SetExpr, contains, inf, interval, Naturals0, sup } from '../sets/sets';
+import { O } from '../series/series';
 import { fact } from '../core/exprfacts';
 import { rf } from '../functions/combinatorial/factorials';
 import { polyCoefficients, roots } from '../polys/poly';
@@ -29,7 +30,7 @@ import { expand as expandFull, expandMul, withFactoredDenominators } from '../si
 
 /** Distribution over sums with the denominators left factored: the summation rules match the factors of a term. */
 const expand = (e: ExprLike): Expr => withFactoredDenominators(() => expandMul(e));
-import { combsimp, hypersimp } from '../simplify/gammasimp';
+import { combsimp, gammasimp, hypersimp } from '../simplify/gammasimp';
 import { powsimp } from '../simplify/powsimp';
 import { factorTerms } from '../simplify/exprtools';
 import { match } from '../core/match';
@@ -943,16 +944,6 @@ function limOo(f: Expr, k: Sym): Expr | undefined {
   return l instanceof Limit ? undefined : l;
 }
 
-/** Decay order p of a rational function f(k) ~ C*k**(-p) (or k**(-p) with rational p). */
-function pSeriesOrder(f: Expr, k: Sym): number | undefined {
-  if (f instanceof Pow && f.base.key === k.key && f.exp instanceof Rational) return -f.exp.value;
-  const [n, d] = fractionOf(f);
-  const pn = polyCoefficients(expand(n), k);
-  const pd = polyCoefficients(expand(d), k);
-  if (!pn || !pd) return undefined;
-  return Math.max(...pd.keys()) - Math.max(...pn.keys());
-}
-
 function fractionOf(f: Expr): [Expr, Expr] {
   const fs = f instanceof Mul ? f.args : [f];
   const num: Expr[] = [];
@@ -999,63 +990,196 @@ export function sumIsConvergent(c: Concrete): boolean | undefined {
   if (!isOo(b)) return undefined;
   // other symbols (Sum(x**k, ...)): the answer depends on them (SymPy raises NotImplementedError)
   if ([...freeSymbols(f0)].some((v) => v.key !== k0.key)) throw new NotImplementedError('convergence checking for more than one symbol containing series is not handled');
-  const f = xreplace(f0, [[k0, k]]);
   // a product converges with the sum of the logarithms of its factors (SymPy), which needs factors -> 1
   if (c.kind2 === 'Product') {
-    const l = limOo(f, k);
+    const l = limOo(xreplace(f0, [[k0, k]]), k);
     if (l !== undefined && !(l instanceof Rational && l.isOne)) return false;
     return sumIsConvergent(new Concrete('Sum', [log(f0), ...c.args.slice(1)]));
   }
-  // divergence test: the terms (or their moduli) do not tend to 0
-  const l = limOo(f, k);
-  if (l !== undefined && !(l instanceof Rational && l.isZero)) return false;
-  const la = limOo(impl.abs(f), k);
-  if (la !== undefined && !(la instanceof Rational && la.isZero)) return false;
-  // p-series: f ~ C*k**(-p) for rational functions
-  const r = pSeriesOrder(f, k);
-  if (r !== undefined) return r > 1;
-  // limit comparison with a p-series: f ~ c*k**(-p) as k -> oo with a constant c != 0 (for a
-  // complex c the real or the imaginary part compares, and |f| ~ |c|*k**(-p))
+  return sumTestsConvergence(xreplace(impl.simplify(f0), [[k0, k]]), k, a, b);
+}
+
+/** Hooks of modules that import this one: the limit of a sequence and the monotonicity and root solvers. */
+export const convergenceTools: {
+  /** SymPy limit_seq; undefined for SymPy's None. */
+  limitSeq?: (e: Expr, n: Sym) => Expr | undefined;
+  /** SymPy is_decreasing on an interval. */
+  isDecreasing?: (f: Expr, iv: SetExpr) => boolean | undefined;
+  /** SymPy solveset over a real interval. */
+  solveset?: (f: Expr, x: Sym, domain: SetExpr) => SetExpr;
+} = {};
+
+/** limit_seq with NotImplementedError read as no answer. */
+function seqLimit(e: Expr, n: Sym): Expr | undefined {
   try {
-    const t = new Sym('_t', { positive: true });
-    const [c0, e0] = defined(impl.leadterm?.(xreplace(f, [[k, pow(t, -1)]]), t), 'impl.leadterm');
-    // f ~ C*k**(-p)*log(k)**(-q) (log(t) = -log(k) in the coefficient of t**p): it converges for p > 1,
-    // or p = 1 and q > 1 (SymPy's comparison with 1/(n**p*log(n)**q))
-    const logT = log(t);
-    let q = 0;
-    const rest: Expr[] = [];
-    for (const g of c0 instanceof Mul ? c0.args : [c0]) {
-      if (g.key === logT.key) q -= 1;
-      else if (g instanceof Pow && g.base.key === logT.key && g.exp instanceof Rational) q -= g.exp.value;
-      else rest.push(g);
-    }
-    const C = mul(...rest);
-    if (e0 instanceof Rational && C.freeSymbols().size === 0 && !(C instanceof Rational && C.isZero)) return e0.value > 1 || (e0.value === 1 && q > 1);
-  } catch {
-    // no asymptotic expansion
+    return defined(convergenceTools.limitSeq, 'convergenceTools.limitSeq')(e, n);
+  } catch (err) {
+    if (err instanceof NotImplementedError) return undefined;
+    throw err;
   }
-  // ratio test
-  // SymPy simplifies the ratio with combsimp(powsimp(...)) first
-  const ratio = limOo(impl.abs(combsimp(powsimp(mul(xreplace(f, [[k, add(k, 1)]]), pow(f, -1))))), k);
-  // (an accumulation interval is not a number: SymPy requires lim_ratio.is_number)
-  if (ratio?.freeSymbols().size === 0 && !(ratio instanceof Special) && !defined(impl.accumBounds, 'accumBounds').is(ratio)) {
-    const v = ratio.toNumber();
-    if (v < 1) return true;
-    if (v > 1) return false;
+}
+
+/** The set of values where a condition holds (SymPy as_set). */
+const asSetOf = (cond: Expr): Expr => {
+  if (impl.asSet === undefined) throw new NotImplementedError('as_set is not loaded');
+  return impl.asSet(cond);
+};
+
+/** An accumulation interval of positive width. */
+const oscillates = (e: Expr): boolean => {
+  const ab = defined(impl.accumBounds, 'accumBounds');
+  if (!ab.is(e)) return false;
+  const [lo, hi] = ab.bounds(e);
+  return isPositive(add(hi, mul(-1, lo))) === true;
+};
+
+const isNumberValue = (e: Expr | undefined): e is Expr => e !== undefined && e.isNumber && !defined(impl.accumBounds, 'accumBounds').is(e);
+
+/**
+ * The exponents (p, q, r) of k**(-p)*log(1/k)**(-q)*log(-log(1/k))**(-r) (with -log(1/k) in place of
+ * log(1/k) as well), the comparison series of SymPy's convergence test.
+ */
+function logComparisonExponents(e: Expr, k: Sym): [number, number, number] | undefined {
+  const logInv = log(pow(k, -1));
+  const loglog = log(mul(-1, logInv));
+  let [p, q, r] = [0, 0, 0];
+  for (const g of e instanceof Mul ? e.args : [e]) {
+    const [base, ex] = g instanceof Pow ? [g.base, g.exp] : [g, S.One];
+    if (!(ex instanceof Rational)) return undefined;
+    if (base.key === k.key) p -= ex.value;
+    else if (base.key === logInv.key || base.key === mul(-1, logInv).key) q -= ex.value;
+    else if (base.key === loglog.key) r -= ex.value;
+    else return undefined;
   }
-  if (ratio instanceof Special && ratio.name === 'oo') return false;
-  // root test: lim |f|**(1/k) < 1 (a limit above 1 makes the terms grow, which the divergence test decides)
-  const root = limOo(pow(impl.abs(f), pow(k, -1)), k);
-  if (root?.freeSymbols().size === 0 && !(root instanceof Special) && !defined(impl.accumBounds, 'accumBounds').is(root) && root.toNumber() < 1) return true;
-  // alternating series (-1)**k * g(k) with g -> 0 monotonically
+  return [p, q, r];
+}
+
+/** f = (-1)**(k + p)*q with p free of k: q, or undefined (SymPy's match against (-1)**(sym + p)*q). */
+function alternatingFactor(f: Expr, k: Sym): Expr | undefined {
   const fs = f instanceof Mul ? f.args : [f];
-  const alt = fs.find((t) => t instanceof Pow && t.base instanceof Rational && t.base.p === -1n && t.base.q === 1n && t.exp.key === k.key);
-  if (alt) {
-    const g = mul(...fs.filter((t) => t !== alt));
-    const lg = limOo(g, k);
-    if (lg instanceof Rational && lg.isZero) return true;
+  const sign = fs.find((t) => t instanceof Pow && t.base.key === S.NegOne.key && !add(t.exp, mul(-1, k)).has(k) && t.exp.has(k));
+  return sign === undefined ? undefined : mul(...fs.filter((t) => t !== sign));
+}
+
+/** The convergence tests of SymPy Sum.is_convergent for the term f of the positive integer k on [a, b]. */
+function sumTestsConvergence(f: Expr, k: Sym, a: Expr, b: Expr): boolean | undefined {
+  const iv = interval(a, b);
+  if (f instanceof Piecewise) {
+    for (const [func, cond] of f.pairs) {
+      if (cond.key === S.true.key || sup(cast(asSetOf(cond), SetExpr, 'set')).key === S.Infinity.key) return sumTestsConvergence(func, k, a, b);
+    }
+    return true;
+  }
+  // divergence test
+  const lim = seqLimit(f, k);
+  if (lim !== undefined && isZeroQ(lim) === false) return false;
+  // an accumulation interval of positive width: the terms have no limit, so they do not tend to 0
+  if (lim !== undefined && oscillates(lim)) return false;
+  const limAbs = seqLimit(abs(f), k);
+  if (limAbs !== undefined && isZeroQ(limAbs) === false) return false;
+  let order: Expr = f;
+  try {
+    order = first(O(f, [k], S.Infinity).args);
+  } catch (err) {
+    if (!(err instanceof NotImplementedError)) throw err;
+  }
+  // The order term bounds |f| from above, which proves convergence; divergence also needs f to be
+  // of the exact size of the order term (sin(k)/k is O(1/k) and converges).
+  const sameSize = (): boolean => {
+    const ratioLimit = seqLimit(mul(f, pow(order, -1)), k);
+    return isNumberValue(ratioLimit) && isZeroQ(ratioLimit) === false && fact(ratioLimit, 'finite') === true;
+  };
+  // p-series test
+  const pm = order.key === k.key ? S.One : order instanceof Pow && order.base.key === k.key ? order.exp : order.key === S.One.key ? S.Zero : undefined;
+  if (pm instanceof Rational) {
+    if (pm.value < -1) return true;
+    if (sameSize()) return false;
+  }
+  // comparison with 1/(k**p*log(k)**q*log(log(k))**r)
+  const pqr = logComparisonExponents(order, k);
+  if (pqr !== undefined && pm === undefined) {
+    const [p, q, r] = pqr;
+    if (p > 1 || (p === 1 && q > 1) || (p === 1 && q === 1 && r > 1)) return true;
+    if (sameSize()) return false;
+  }
+  // limit comparison with 1/k
+  const limComp = seqLimit(mul(k, f), k);
+  if (isNumberValue(limComp) && isPositive(limComp) === true) return false;
+  // ratio test
+  const ratio = combsimp(powsimp(mul(xreplace(f, [[k, add(k, 1)]]), pow(f, -1))));
+  const limRatio = seqLimit(ratio, k);
+  if (isNumberValue(limRatio) && limRatio.key !== S.NaN.key) {
+    const excess = add(abs(limRatio), -1);
+    if (isPositive(excess) === true) return false;
+    if (isNegative(excess) === true) return true;
+  }
+  // Raabe's test
+  if (limRatio?.key === S.One.key) {
+    const raabe = seqLimit(gammasimp(mul(k, add(mul(f, pow(subs(f, [[k, add(k, 1)]]), -1)), -1))), k);
+    if (isNumberValue(raabe)) {
+      if (isPositive(add(raabe, -1)) === true) return true;
+      if (isNegative(add(raabe, -1)) === true) return false;
+    }
+  }
+  // root test
+  const root = seqLimit(pow(abs(f), pow(k, -1)), k);
+  if (isNumberValue(root)) {
+    if (isNegative(add(root, -1)) === true) return true;
+    if (isPositive(add(root, -1)) === true) return false;
+  }
+  const isDecreasing = defined(convergenceTools.isDecreasing, 'convergenceTools.isDecreasing');
+  const decreasing = (g: Expr, on: SetExpr): boolean | undefined => {
+    try {
+      return isDecreasing(g, on);
+    } catch (err) {
+      if (err instanceof NotImplementedError) return undefined;
+      throw err;
+    }
+  };
+  // alternating series test
+  const q = alternatingFactor(f, k);
+  if (q !== undefined && decreasing(q, iv) === true) return true;
+  // integral test
+  let checkInterval: SetExpr | undefined;
+  try {
+    const maxima = defined(convergenceTools.solveset, 'convergenceTools.solveset')(impl.diff(f, k, 1), k, iv);
+    if (maxima === EmptySet) checkInterval = iv;
+    else if (maxima instanceof FiniteSet && sup(maxima).isNumber) checkInterval = interval(sup(maxima), sup(iv));
+  } catch (err) {
+    if (!(err instanceof NotImplementedError)) throw err;
+  }
+  if (checkInterval !== undefined && (decreasing(f, checkInterval) === true || decreasing(mul(-1, f), checkInterval) === true)) {
+    const value = impl.integrate(f, k, [a, b]);
+    if (!(value instanceof Integral) && value.isNumber) return fact(value, 'finite');
+  }
+  // Dirichlet and bounded times convergent tests
+  if (order instanceof Mul) {
+    const args = order.args;
+    const m = new Dummy('m', { integer: true });
+    for (let size = 1; size < args.length; size++) {
+      for (const chosen of combinations(args.length, size)) {
+        const an = mul(...chosen.map((i) => at(args, i)));
+        const bn = mul(...args.filter((_, i) => !chosen.includes(i)));
+        if (decreasing(an, iv) === true) {
+          const partial = seqLimit(doitConcrete(new Concrete('Sum', [bn, k, inf(iv), m])), m);
+          if (partial !== undefined && fact(partial, 'finite') === true) return true;
+        }
+        const bound = seqLimit(an, k);
+        const ab = defined(impl.accumBounds, 'accumBounds');
+        const bounded = bound !== undefined && (fact(bound, 'finite') === true || (ab.is(bound) && fact(add(...ab.bounds(bound).map((v, i) => (i === 0 ? mul(-1, v) : v))), 'finite') === true));
+        if (bounded && sumIsAbsolutelyConvergent(new Concrete('Sum', [bn, k, a, b])) === true) return true;
+      }
+    }
   }
   return undefined;
+}
+
+/** The index sets of size r out of 0..n-1 in lexicographic order (itertools.combinations). */
+function combinations(n: number, r: number): number[][] {
+  if (r === 0) return [[]];
+  const out: number[][] = [];
+  for (let i = 0; i <= n - r; i++) for (const rest of combinations(n - i - 1, r - 1)) out.push([i, ...rest.map((j) => j + i + 1)]);
+  return out;
 }
 
 /** Sum(|f|) converges. */

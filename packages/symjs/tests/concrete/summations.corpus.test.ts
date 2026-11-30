@@ -3137,7 +3137,7 @@ describe("sympy/concrete/tests/test_sums_products.py", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(isConvergent(asInstance(Sum(fn('sin', [n], { evaluate: false }), [n, rational(1), oo]), Concrete)))).toBe('False');
   });
-  it.fails("test_is_convergent:1087", () => {
+  it("test_is_convergent:1087", () => {
     const m = new Sym('m');
     const n = new Sym('n', { integer: true });
     expect(sympyStr(isConvergent(asInstance(Sum(new Mul([new Pow(Product(new Add([rational(4), new Mul([rational(3), m])]), [m, rational(1), n]), rational(-1)), Product(new Mul([rational(3), m]), [m, rational(1), n])]), [n, rational(1), oo]), Concrete)))).toBe('True');
@@ -3162,15 +3162,15 @@ describe("sympy/concrete/tests/test_sums_products.py", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(isConvergent(asInstance(Sum(new Pow(n, rational(-1)), [n, rational(2), oo]), Concrete)))).toBe('False');
   });
-  it.fails("test_is_convergent:1099", () => {
+  it("test_is_convergent:1099", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(isConvergent(asInstance(Sum(new Mul([new Pow(fn('factorial', [new Add([rational(2), n])]), rational(-1)), fn('factorial', [n])]), [n, rational(1), oo]), Concrete)))).toBe('True');
   });
-  it.fails("test_is_convergent:1100", () => {
+  it("test_is_convergent:1100", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(isConvergent(asInstance(Sum(new Mul([new Pow(fn('rf', [rational(7), n]), rational(-1)), fn('rf', [rational(5), n])]), [n, rational(1), oo]), Concrete)))).toBe('True');
   });
-  it.fails("test_is_convergent:1101", () => {
+  it("test_is_convergent:1101", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(isConvergent(asInstance(Sum(new Mul([new Pow(fn('rf', [rational(3), n]), rational(-1)), fn('rf', [rational(2), n])]), [n, rational(1), oo]), Concrete)))).toBe('False');
   });
@@ -3186,7 +3186,7 @@ describe("sympy/concrete/tests/test_sums_products.py", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(isConvergent(asInstance(Sum(new Mul([new Pow(n, rational(-1)), new Pow(fn('log', [n], { evaluate: false }), rational(-1))]), [n, rational(2), oo]), Concrete)))).toBe('False');
   });
-  it.fails("test_is_convergent:1107", () => {
+  it("test_is_convergent:1107", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(isConvergent(asInstance(Sum(new Mul([rational(2), new Pow(n, rational(-1)), new Pow(fn('log', [n], { evaluate: false }), rational(-1)), new Pow(fn('log', [fn('log', [n], { evaluate: false })], { evaluate: false }), rational(-2))]), [n, rational(5), oo]), Concrete)))).toBe('True');
   });
@@ -3198,7 +3198,7 @@ describe("sympy/concrete/tests/test_sums_products.py", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(isConvergent(asInstance(Sum(new Mul([new Pow(n, rational(-2)), new Pow(fn('log', [n], { evaluate: false }), rational(-3)), new Add([rational(-1), n])]), [n, rational(2), oo]), Concrete)))).toBe('True');
   });
-  it.fails("test_is_convergent:1110", () => {
+  it("test_is_convergent:1110", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(isConvergent(asInstance(Sum(new Mul([new Pow(n, rational(-1)), new Pow(fn('log', [n], { evaluate: false }), rational(-1)), new Pow(fn('log', [fn('log', [n], { evaluate: false })], { evaluate: false }), rational(-1))]), [n, rational(5), oo]), Concrete)))).toBe('False');
   });
@@ -3210,11 +3210,11 @@ describe("sympy/concrete/tests/test_sums_products.py", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(isConvergent(asInstance(Sum(new Mul([rational(2), new Pow(n, rational(-2)), new Pow(fn('log', [n], { evaluate: false }), rational(-1))]), [n, rational(2), oo]), Concrete)))).toBe('True');
   });
-  it.fails("test_is_convergent:1113", () => {
+  it("test_is_convergent:1113", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(isConvergent(asInstance(Sum(new Mul([new Pow(n, rational(-1)), new Pow(fn('log', [n], { evaluate: false }), rational(-1, 2)), new Pow(fn('log', [fn('log', [n], { evaluate: false })], { evaluate: false }), rational(-1))]), [n, rational(100), oo]), Concrete)))).toBe('False');
   });
-  it.fails("test_is_convergent:1114", () => {
+  it("test_is_convergent:1114", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(isConvergent(asInstance(Sum(new Mul([new Pow(n, rational(-1)), new Pow(fn('log', [n], { evaluate: false }), rational(-2)), fn('log', [fn('log', [n], { evaluate: false })], { evaluate: false })]), [n, rational(100), oo]), Concrete)))).toBe('True');
   });
@@ -3222,7 +3222,7 @@ describe("sympy/concrete/tests/test_sums_products.py", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(isConvergent(asInstance(Sum(new Mul([new Pow(n, rational(-2)), fn('log', [n], { evaluate: false })]), [n, rational(5), oo]), Concrete)))).toBe('True');
   });
-  it.fails("test_is_convergent:1118", () => {
+  it("test_is_convergent:1118", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(isConvergent(asInstance(Sum(new Mul([new Pow(rational(-1), new Add([rational(-1), n])), new Pow(new Add([rational(-1), new Pow(n, rational(2))]), rational(-1))]), [n, rational(3), oo]), Concrete)))).toBe('True');
   });
@@ -3266,7 +3266,7 @@ describe("sympy/concrete/tests/test_sums_products.py", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(isConvergent(asInstance(Sum(new Mul([rational(-1), new Pow(n, rational(-3)), fn('log', [n], { evaluate: false })]), [n, rational(1), oo]), Concrete)))).toBe('True');
   });
-  it.fails("test_is_convergent:1141", () => {
+  it("test_is_convergent:1141", () => {
     const x = new Sym('x');
     expect(sympyStr(isConvergent(asInstance(Sum(new Mul([new Add([rational(-2), x]), new Add([rational(4), new Pow(x, rational(2)), new Mul([rational(-6), x])]), new Pow(E, new Mul([rational(-1), x]))]), [x, rational(1), oo]), Concrete)))).toBe('True');
   });
@@ -3329,7 +3329,7 @@ describe("sympy/concrete/tests/test_sums_products.py", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(isConvergent(asInstance(Sum(new Mul([new Pow(fn('log', [n], { evaluate: false }), rational(-1)), new Add([new Pow(new Add([rational(1), new Pow(n, rational(3))]), rational(1, 3)), new Mul([rational(-1), n])])]), [n, rational(1), oo]), Concrete)))).toBe('True');
   });
-  it.fails("test_issue_14103:1186", () => {
+  it("test_issue_14103:1186", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(isConvergent(asInstance(Sum(new Add([rational(-1), new Pow(fn('cos', [n], { evaluate: false }), rational(2)), new Pow(fn('sin', [n], { evaluate: false }), rational(2))]), [n, rational(1), oo]), Concrete)))).toBe('True');
   });
@@ -3363,7 +3363,7 @@ describe("sympy/concrete/tests/test_sums_products.py", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(isConvergent(asInstance(Sum(new Pow(n, rational(-1)), [n, rational(1), oo]), Concrete)))).toBe('False');
   });
-  it.fails("test_issue_14112:1208", () => {
+  it("test_issue_14112:1208", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(isConvergent(asInstance(Sum(new Add([new Pow(rational(-3), n), new Pow(rational(-2), n)]), [n, rational(1), oo]), Concrete)))).toBe('False');
   });
@@ -3371,15 +3371,15 @@ describe("sympy/concrete/tests/test_sums_products.py", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(doit(Sum(ImmutableDenseMatrix(Matrix.of([[new Pow(rational(0), n), rational(0), rational(0)], [rational(0), new Pow(rational(2), n), rational(0)], [rational(0), rational(0), new Pow(rational(-3), n)]])), [n, rational(0), rational(3)])))).toBe('Matrix([[1, 0, 0], [0, 15, 0], [0, 0, -20]])');
   });
-  it.fails("test_sin_times_absolutely_convergent:1218", () => {
+  it("test_sin_times_absolutely_convergent:1218", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(isConvergent(asInstance(Sum(new Mul([new Pow(n, rational(-3)), fn('sin', [n], { evaluate: false })]), [n, rational(1), oo]), Concrete)))).toBe('True');
   });
-  it.fails("test_sin_times_absolutely_convergent:1219", () => {
+  it("test_sin_times_absolutely_convergent:1219", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(isConvergent(asInstance(Sum(new Mul([new Pow(n, rational(-3)), fn('log', [n], { evaluate: false }), fn('sin', [n], { evaluate: false })]), [n, rational(1), oo]), Concrete)))).toBe('True');
   });
-  it.fails("test_issue_14111:1223", () => {
+  it("test_issue_14111:1223", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(isConvergent(asInstance(Sum(new Pow(fn('log', [fn('log', [n], { evaluate: false })], { evaluate: false }), rational(-1)), [n, rational(22), oo]), Concrete)))).toBe('False');
   });
@@ -4000,7 +4000,7 @@ describe("sympy/concrete/tests/test_sums_products.py", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(simplify(piecewise([new Mul([rational(-1), new Pow(new Add([rational(-1), x]), rational(-1))]), And(Relational(x, rational(-1), '>', { evaluate: false }), Relational(x, rational(1), '<', { evaluate: false }))], [new Mul([x, Sum(new Pow(x, n), [n, rational(-1), oo])]), true], { evaluate: false })))).toBe('Piecewise((-1/(x - 1), (x > -1) & (x < 1)), (x*Sum(x**n, (n, -1, oo)), True))');
   });
-  it.fails("test_issue_19379:1467", () => {
+  it("test_issue_19379:1467", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(isConvergent(asInstance(Sum(new Mul([new Pow(fn('factorial', [new Add([rational(2), n])]), rational(-1)), fn('factorial', [n])]), [n, rational(1), oo]), Concrete)))).toBe('True');
   });

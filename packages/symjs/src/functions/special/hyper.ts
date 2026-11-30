@@ -443,13 +443,27 @@ export class MeijerG extends ExtensionExpr {
     const prec = F.dpsToPrec(dps), wp = prec + 10;
     const [n, r, m, s] = this.sizes;
     const p = n + r, q = m + s;
-    const z = evalMp(this.argument, wp);
+    // SymPy meijerg._eval_evalf: an argument c*exp_polar(I*b) on another sheet is the power
+    // w**sheets of w = c**(1/sheets)*exp(I*b/sheets), sheets = ceiling(|b/pi|) + 1
+    const factors = this.argument instanceof Mul ? this.argument.args : [this.argument];
+    const polars = factors.filter((f) => f instanceof Fn && f.name === 'exp_polar');
+    if (polars.length > 1) return undefined;
+    let z: Mpc;
+    let sheets = 1;
+    const polar = polars[0];
+    if (polar === undefined) z = evalMp(this.argument, wp);
+    else {
+      const coefficient = mul(...factors.filter((f) => f !== polar));
+      const branch = evalMp(mul(first(polar.args), -1, S.I), wp)[0];
+      sheets = Number(F.floor(F.div(F.abs(branch), M.mpPi(wp), wp))) + 2;
+      z = M.cmul(M.cpow(evalMp(coefficient, wp), [F.fromRational(1n, BigInt(sheets), wp), F.ZERO], wp), M.cexp([F.ZERO, F.div(branch, F.fromInt(BigInt(sheets)), wp)], wp), wp);
+    }
     const params = this.args.slice(1).map((e) => evalMp(e, wp));
     const invert = p > q || p === q && m + n === p && mpAbs(z) > 1;
     // Inversion interchanges the two residue expansions: G(z | a; b) = G(1/z | 1-b; 1-a).
     const value = invert
-      ? mpMeijerResidues(params.slice(p).map((b) => M.csub(M.C1, b, wp)), params.slice(0, p).map((a) => M.csub(M.C1, a, wp)), M.cdiv(M.C1, z, wp), m, n, prec)
-      : mpMeijerResidues(params.slice(0, p), params.slice(p), z, n, m, prec);
+      ? mpMeijerResidues(params.slice(p).map((b) => M.csub(M.C1, b, wp)), params.slice(0, p).map((a) => M.csub(M.C1, a, wp)), M.cdiv(M.C1, z, wp), m, n, prec, sheets)
+      : mpMeijerResidues(params.slice(0, p), params.slice(p), z, n, m, prec, sheets);
     return fromMpc(value, prec);
   }
   /**
@@ -581,16 +595,18 @@ export class MeijerG extends ExtensionExpr {
 }
 
 /** Slater's residue expansion at zero, with hypercomb taking limits at coincident poles. */
-function mpMeijerResidues(a: readonly Mpc[], b: readonly Mpc[], z: Mpc, n: number, m: number, prec: number): Mpc {
+function mpMeijerResidues(a: readonly Mpc[], b: readonly Mpc[], z: Mpc, n: number, m: number, prec: number, sheets = 1): Mpc {
   const p = a.length, q = b.length;
-  const hz = (p - m - n) % 2 === 0 ? z : M.cneg(z);
+  const zr = sheets === 1 ? z : M.cpowInt(z, BigInt(sheets), prec + 20);
+  const hz = (p - m - n) % 2 === 0 ? zr : M.cneg(zr);
+  const scale = (bk: Mpc, wp: number): Mpc => (sheets === 1 ? bk : M.cmul(bk, [F.fromInt(BigInt(sheets)), F.ZERO], wp));
   return hypercomb((parameters, wp) => {
     const upper = parameters.slice(0, p), lower = parameters.slice(p);
     return lower.slice(0, m).map((bk, k): HyperTerm => {
       const nu = upper.map((aj) => M.cadd(M.C1, M.csub(bk, aj, wp), wp));
       const differences = lower.map((bj) => M.csub(bj, bk, wp));
       const de = differences.map((bj) => M.csub(M.C1, bj, wp));
-      return [[z], [bk], [...differences.slice(0, m).filter((_, j) => j !== k), ...nu.slice(0, n)],
+      return [[z], [scale(bk, wp)], [...differences.slice(0, m).filter((_, j) => j !== k), ...nu.slice(0, n)],
         [...upper.slice(n).map((aj) => M.csub(aj, bk, wp)), ...de.slice(m)], nu, de.filter((_, j) => j !== k && j < q), hz];
     });
   }, [...a, ...b], prec);

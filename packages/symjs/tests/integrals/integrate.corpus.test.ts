@@ -2848,11 +2848,11 @@ describe("sympy/integrals/tests/test_integrals.py", () => {
     const x = new Sym('x');
     expect(sympyStr(integrate(new Mul([new Pow(new Add([rational(1), new Mul([rational(-1), new Pow(x, rational(2))])]), rational(1, 2)), new Pow(new Add([rational(-1, 4), new Pow(x, rational(2))]), rational(2))]), x, [rational(-1), rational(1)], { conds: 'piecewise', heurisch: false }))).toBe('pi/32');
   });
-  it.fails("test_issue_21671:1922", () => {
+  it("test_issue_21671:1922", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(integrate(integrate(integrate(rational(1), z, [new Add([new Pow(x, rational(2)), new Pow(y, rational(2))]), new Add([rational(2), new Mul([rational(-1), new Pow(x, rational(2))]), new Mul([rational(-1), new Pow(y, rational(2))])])], { conds: 'piecewise', heurisch: false }), y, [new Mul([rational(-1), new Pow(new Add([rational(1), new Mul([rational(-1), new Pow(x, rational(2))])]), rational(1, 2))]), new Pow(new Add([rational(1), new Mul([rational(-1), new Pow(x, rational(2))])]), rational(1, 2))], { conds: 'piecewise', heurisch: false }), x, [rational(-1), rational(1)], { conds: 'piecewise', heurisch: false }))).toBe('pi');
   });
-  it.fails("test_issue_21671:1923", () => {
+  it("test_issue_21671:1923", () => {
     const x = new Sym('x');
     expect(sympyStr(integrate(new Add([new Mul([rational(-4, 3), new Pow(new Add([rational(1), new Mul([rational(-1), new Pow(x, rational(2))])]), rational(3, 2))]), new Mul([rational(2), new Pow(new Add([rational(1), new Mul([rational(-1), new Pow(x, rational(2))])]), rational(1, 2)), new Add([rational(2), new Mul([rational(-2), new Pow(x, rational(2))])])])]), x, [rational(-1), rational(1)], { conds: 'piecewise', heurisch: false }))).toBe('pi');
   });
@@ -3360,7 +3360,7 @@ describe("sympy/integrals/tests/test_manual.py", () => {
     const x = new Sym('x');
     expect(sympyStr(manualintegrate(new Mul([new Pow(fn('cos', [x], { evaluate: false }), rational(2)), new Pow(fn('sin', [x], { evaluate: false }), rational(3))]), x))).toBe('cos(x)**5/5 - cos(x)**3/3');
   });
-  it.fails("test_manualintegrate_trigpowers:128", () => {
+  it("test_manualintegrate_trigpowers:128", () => {
     const x = new Sym('x');
     expect(sympyStr(manualintegrate(new Mul([new Pow(fn('tan', [x], { evaluate: false }), rational(3)), fn('sec', [x], { evaluate: false })]), x))).toBe('sec(x)**3/3 - sec(x)');
   });
@@ -3368,11 +3368,11 @@ describe("sympy/integrals/tests/test_manual.py", () => {
     const x = new Sym('x');
     expect(sympyStr(manualintegrate(new Mul([new Pow(fn('sec', [x], { evaluate: false }), rational(2)), fn('tan', [x], { evaluate: false })]), x))).toBe('sec(x)**2/2');
   });
-  it.fails("test_manualintegrate_trigpowers:131", () => {
+  it("test_manualintegrate_trigpowers:131", () => {
     const x = new Sym('x');
     expect(sympyStr(manualintegrate(new Mul([new Pow(fn('cot', [x], { evaluate: false }), rational(5)), fn('csc', [x], { evaluate: false })]), x))).toBe('-csc(x)**5/5 + 2*csc(x)**3/3 - csc(x)');
   });
-  it.fails("test_manualintegrate_trigpowers:133", () => {
+  it("test_manualintegrate_trigpowers:133", () => {
     const x = new Sym('x');
     expect(sympyStr(manualintegrate(new Mul([new Pow(fn('cot', [x], { evaluate: false }), rational(2)), new Pow(fn('csc', [x], { evaluate: false }), rational(6))]), x))).toBe('-cot(x)**7/7 - 2*cot(x)**5/5 - cot(x)**3/3');
   });
@@ -3418,7 +3418,7 @@ describe("sympy/integrals/tests/test_manual.py", () => {
     const x = new Sym('x');
     expect(sympyStr(manualintegrate(new Pow(new Add([rational(4), new Mul([rational(4), new Pow(x, rational(2))])]), rational(-1)), x))).toBe('atan(x)/4');
   });
-  it.fails("test_manualintegrate_inversetrig:158", () => {
+  it("test_manualintegrate_inversetrig:158", () => {
     const [a, b, x] = symbols('a b x');
     expect(sympyStr(manualintegrate(new Pow(new Add([a, new Mul([b, new Pow(x, rational(2))])]), rational(-1)), x))).toBe('Piecewise((atan(x/sqrt(a/b))/(b*sqrt(a/b)), Ne(a, 0)), (-1/(b*x), True))');
   });
@@ -3454,12 +3454,12 @@ describe("sympy/integrals/tests/test_manual.py", () => {
     const x = new Sym('x');
     expect(sympyStr(manualintegrate(new Pow(new Add([rational(1), new Mul([rational(4), new Pow(x, rational(2))])]), rational(-1, 2)), x))).toBe('asinh(2*x)/2');
   });
-  it.fails("test_manualintegrate_inversetrig:176", () => {
+  it("test_manualintegrate_inversetrig:176", () => {
     const x = new Sym('x');
     const a = new Sym('a', { real: true });
     expect(sympyStr(manualintegrate(new Pow(new Add([rational(1), new Mul([a, new Pow(x, rational(2))])]), rational(-1, 2)), x))).toBe('Piecewise((asin(x*sqrt(-a))/sqrt(-a), a < 0), (asinh(sqrt(a)*x)/sqrt(a), a > 0), (x, True))');
   });
-  it.fails("test_manualintegrate_inversetrig:178", () => {
+  it("test_manualintegrate_inversetrig:178", () => {
     const x = new Sym('x');
     const a = new Sym('a', { real: true });
     expect(sympyStr(manualintegrate(new Pow(new Add([a, new Pow(x, rational(2))]), rational(-1, 2)), x))).toBe('Piecewise((asinh(x*sqrt(1/a)), a > 0), (log(2*x + 2*sqrt(a + x**2)), True))');
@@ -3485,7 +3485,7 @@ describe("sympy/integrals/tests/test_manual.py", () => {
     const a = new Sym('a', { real: true });
     expect(sympyStr(manualintegrate(new Pow(new Add([rational(-4), new Mul([a, new Pow(x, rational(2))])]), rational(-1, 2)), x))).toBe('Piecewise((log(2*sqrt(a)*sqrt(a*x**2 - 4) + 2*a*x)/sqrt(a), Ne(a, 0)), (-I*x/2, True))');
   });
-  it.fails("test_manualintegrate_inversetrig:188", () => {
+  it("test_manualintegrate_inversetrig:188", () => {
     const x = new Sym('x');
     const a = new Sym('a', { real: true });
     expect(sympyStr(manualintegrate(new Pow(new Add([new Mul([rational(-1), a]), new Mul([rational(4), new Pow(x, rational(2))])]), rational(-1, 2)), x))).toBe('Piecewise((asinh(2*x*sqrt(-1/a))/2, a < 0), (log(8*x + 4*sqrt(-a + 4*x**2))/2, True))');
@@ -3498,7 +3498,7 @@ describe("sympy/integrals/tests/test_manual.py", () => {
     const [a, x] = symbols('a x');
     expect(equivalent(sympyStr(manualintegrate(fn('asin', [new Mul([a, x])], { evaluate: false }), x)), 'Piecewise(((a*x*asin(a*x) + sqrt(-a**2*x**2 + 1))/a, Ne(a, 0)), (0, True))', [a, x], { fn: 'manualintegrate', input: 'asin(a*x)' })).toBe(true);
   });
-  it.fails("test_manualintegrate_inversetrig:195", () => {
+  it("test_manualintegrate_inversetrig:195", () => {
     const [x, a] = symbols('x a');
     expect(sympyStr(manualintegrate(new Mul([x, fn('asin', [new Mul([a, x])], { evaluate: false })]), x))).toBe('-a*Piecewise((-x*sqrt(-a**2*x**2 + 1)/(2*a**2) + log(-2*a**2*x + 2*sqrt(-a**2)*sqrt(-a**2*x**2 + 1))/(2*a**2*sqrt(-a**2)), Ne(a**2, 0)), (x**3/3, True))/2 + x**2*asin(a*x)/2');
   });
@@ -3510,7 +3510,7 @@ describe("sympy/integrals/tests/test_manual.py", () => {
     const [a, x] = symbols('a x');
     expect(equivalent(sympyStr(manualintegrate(fn('acos', [new Mul([a, x])], { evaluate: false }), x)), 'Piecewise(((a*x*acos(a*x) - sqrt(-a**2*x**2 + 1))/a, Ne(a, 0)), (pi*x/2, True))', [a, x], { fn: 'manualintegrate', input: 'acos(a*x)' })).toBe(true);
   });
-  it.fails("test_manualintegrate_inversetrig:202", () => {
+  it("test_manualintegrate_inversetrig:202", () => {
     const [x, a] = symbols('x a');
     expect(sympyStr(manualintegrate(new Mul([x, fn('acos', [new Mul([a, x])], { evaluate: false })]), x))).toBe('a*Piecewise((-x*sqrt(-a**2*x**2 + 1)/(2*a**2) + log(-2*a**2*x + 2*sqrt(-a**2)*sqrt(-a**2*x**2 + 1))/(2*a**2*sqrt(-a**2)), Ne(a**2, 0)), (x**3/3, True))/2 + x**2*acos(a*x)/2');
   });
@@ -3522,31 +3522,31 @@ describe("sympy/integrals/tests/test_manual.py", () => {
     const [a, x] = symbols('a x');
     expect(equivalent(sympyStr(manualintegrate(fn('atan', [new Mul([a, x])], { evaluate: false }), x)), 'Piecewise(((a*x*atan(a*x) - log(a**2*x**2 + 1)/2)/a, Ne(a, 0)), (0, True))', [a, x], { fn: 'manualintegrate', input: 'atan(a*x)' })).toBe(true);
   });
-  it.fails("test_manualintegrate_inversetrig:209", () => {
+  it("test_manualintegrate_inversetrig:209", () => {
     const [x, a] = symbols('x a');
     expect(sympyStr(manualintegrate(new Mul([x, fn('atan', [new Mul([a, x])], { evaluate: false })]), x))).toBe('-a*(x/a**2 - atan(x/sqrt(a**(-2)))/(a**4*sqrt(a**(-2))))/2 + x**2*atan(a*x)/2');
   });
-  it.fails("test_manualintegrate_inversetrig:211", () => {
+  it("test_manualintegrate_inversetrig:211", () => {
     const x = new Sym('x');
     expect(sympyStr(manualintegrate(fn('acsc', [x], { evaluate: false }), x))).toBe('x*acsc(x) + Integral(1/(x*sqrt(1 - 1/x**2)), x)');
   });
-  it.fails("test_manualintegrate_inversetrig:212", () => {
+  it("test_manualintegrate_inversetrig:212", () => {
     const [a, x] = symbols('a x');
     expect(sympyStr(manualintegrate(fn('acsc', [new Mul([a, x])], { evaluate: false }), x))).toBe('x*acsc(a*x) + Integral(1/(x*sqrt(1 - 1/(a**2*x**2))), x)/a');
   });
-  it.fails("test_manualintegrate_inversetrig:213", () => {
+  it("test_manualintegrate_inversetrig:213", () => {
     const [x, a] = symbols('x a');
     expect(sympyStr(manualintegrate(new Mul([x, fn('acsc', [new Mul([a, x])], { evaluate: false })]), x))).toBe('x**2*acsc(a*x)/2 + Integral(1/sqrt(1 - 1/(a**2*x**2)), x)/(2*a)');
   });
-  it.fails("test_manualintegrate_inversetrig:215", () => {
+  it("test_manualintegrate_inversetrig:215", () => {
     const x = new Sym('x');
     expect(sympyStr(manualintegrate(fn('asec', [x], { evaluate: false }), x))).toBe('x*asec(x) - Integral(1/(x*sqrt(1 - 1/x**2)), x)');
   });
-  it.fails("test_manualintegrate_inversetrig:216", () => {
+  it("test_manualintegrate_inversetrig:216", () => {
     const [a, x] = symbols('a x');
     expect(sympyStr(manualintegrate(fn('asec', [new Mul([a, x])], { evaluate: false }), x))).toBe('x*asec(a*x) - Integral(1/(x*sqrt(1 - 1/(a**2*x**2))), x)/a');
   });
-  it.fails("test_manualintegrate_inversetrig:217", () => {
+  it("test_manualintegrate_inversetrig:217", () => {
     const [x, a] = symbols('x a');
     expect(sympyStr(manualintegrate(new Mul([x, fn('asec', [new Mul([a, x])], { evaluate: false })]), x))).toBe('x**2*asec(a*x)/2 - Integral(1/sqrt(1 - 1/(a**2*x**2)), x)/(2*a)');
   });
@@ -3558,17 +3558,17 @@ describe("sympy/integrals/tests/test_manual.py", () => {
     const [a, x] = symbols('a x');
     expect(equivalent(sympyStr(manualintegrate(fn('acot', [new Mul([a, x])], { evaluate: false }), x)), 'Piecewise(((a*x*acot(a*x) + log(a**2*x**2 + 1)/2)/a, Ne(a, 0)), (pi*x/2, True))', [a, x], { fn: 'manualintegrate', input: 'acot(a*x)' })).toBe(true);
   });
-  it.fails("test_manualintegrate_inversetrig:221", () => {
+  it("test_manualintegrate_inversetrig:221", () => {
     const [x, a] = symbols('x a');
     expect(sympyStr(manualintegrate(new Mul([x, fn('acot', [new Mul([a, x])], { evaluate: false })]), x))).toBe('a*(x/a**2 - atan(x/sqrt(a**(-2)))/(a**4*sqrt(a**(-2))))/2 + x**2*acot(a*x)/2');
   });
-  it.fails("test_manualintegrate_inversetrig:224", () => {
+  it("test_manualintegrate_inversetrig:224", () => {
     const x = new Sym('x');
     const a = new Sym('a', { real: true });
     const b = new Sym('b', { real: true });
     expect(sympyStr(manualintegrate(new Pow(new Add([a, new Mul([rational(-1), b, new Pow(x, rational(2))])]), rational(-1, 2)), x))).toBe('Piecewise((asin(x*sqrt(b/a))/sqrt(b), (a > 0) & (b > 0)), (asinh(x*sqrt(-b/a))/sqrt(-b), (a > 0) & (b < 0)), (log(-2*b*x + 2*sqrt(-b)*sqrt(a - b*x**2))/sqrt(-b), Ne(b, 0)), (x/sqrt(a), True))');
   });
-  it.fails("test_manualintegrate_inversetrig:229", () => {
+  it("test_manualintegrate_inversetrig:229", () => {
     const x = new Sym('x');
     const a = new Sym('a', { real: true });
     const b = new Sym('b', { real: true });
@@ -3960,7 +3960,7 @@ describe("sympy/integrals/tests/test_manual.py", () => {
     const v1 = manualintegrate(fn('assoc_laguerre', [n, t, x]), t);
     expect(v1 instanceof Integral).toBe(true);
   });
-  it.fails("test_issue_6799:367", () => {
+  it("test_issue_6799:367", () => {
     const [x, phi] = symbols('x phi');
     const n = new Sym('n', { integer: true, positive: true });
     expect(sympyStr(manualintegrate(new Mul([fn('cos', [new Mul([x, n])], { evaluate: false }), fn('cos', [new Mul([n, new Add([x, new Mul([rational(-1), phi])])])], { evaluate: false })]), x))).toBe('((n*x/2 + sin(2*n*x)/4)*cos(n*phi) - sin(n*phi)*cos(n*x)**2/2)/n');
@@ -4051,15 +4051,15 @@ describe("sympy/integrals/tests/test_manual.py", () => {
     const b = new Sym('b', { negative: true });
     expect(sympyStr(manualintegrate(new Pow(new Add([x, new Mul([rational(-1), new Pow(a, x)]), new Mul([x, new Pow(b, rational(2))])]), rational(-1)), x))).toBe('Integral(1/(-a**x + b**2*x + x), x)');
   });
-  it.fails("test_issue_2850:432", () => {
+  it("test_issue_2850:432", () => {
     const x = new Sym('x');
     expect(sympyStr(manualintegrate(new Mul([fn('asin', [x], { evaluate: false }), fn('log', [x], { evaluate: false })]), x))).toBe('-x*asin(x) - sqrt(1 - x**2) + (x*asin(x) + sqrt(1 - x**2))*log(x) - Integral(sqrt(1 - x**2)/x, x)');
   });
-  it.fails("test_issue_2850:434", () => {
+  it("test_issue_2850:434", () => {
     const x = new Sym('x');
     expect(sympyStr(manualintegrate(new Mul([fn('acos', [x], { evaluate: false }), fn('log', [x], { evaluate: false })]), x))).toBe('-x*acos(x) + sqrt(1 - x**2) + (x*acos(x) - sqrt(1 - x**2))*log(x) + Integral(sqrt(1 - x**2)/x, x)');
   });
-  it.fails("test_issue_2850:436", () => {
+  it("test_issue_2850:436", () => {
     const x = new Sym('x');
     expect(sympyStr(manualintegrate(new Mul([fn('atan', [x], { evaluate: false }), fn('log', [x], { evaluate: false })]), x))).toBe('-x*atan(x) + (x*atan(x) - log(x**2 + 1)/2)*log(x) + log(x**2 + 1)/2 + Integral(log(x**2 + 1)/x, x)/2');
   });
@@ -4091,7 +4091,7 @@ describe("sympy/integrals/tests/test_manual.py", () => {
     const x = new Sym('x');
     expect(equivalent(sympyStr(manualintegrate(new Mul([new Pow(new Add([rational(1), new Pow(x, rational(6)), new Mul([rational(2), x]), new Mul([rational(2), new Pow(x, rational(5))]), new Mul([rational(3), new Pow(x, rational(2))]), new Mul([rational(3), new Pow(x, rational(4))]), new Mul([rational(4), new Pow(x, rational(3))])]), rational(-1)), new Add([rational(8), new Mul([rational(4), new Pow(x, rational(3))]), new Mul([rational(4), new Pow(x, rational(4))]), new Mul([rational(12), x]), new Mul([rational(16), new Pow(x, rational(2))])])]), x)), '2*x/(x**2 + 1) + 3*atan(x) - 1/(x**2 + 1) - 3/(x + 1)', [x], { fn: 'manualintegrate', input: '(4*x**4 + 4*x**3 + 16*x**2 + 12*x + 8)/(x**6 + 2*x**5 + 3*x**4 + 4*x**3 + 3*x**2 + 2*x + 1)' })).toBe(true);
   });
-  it.fails("test_issue_10847:468", () => {
+  it("test_issue_10847:468", () => {
     const [x, c] = symbols('x c');
     expect(sympyStr(manualintegrate(new Mul([new Pow(x, rational(2)), new Pow(new Add([new Pow(x, rational(2)), new Mul([rational(-1), c])]), rational(-1))]), x))).toBe('c*Piecewise((atan(x/sqrt(-c))/sqrt(-c), Ne(c, 0)), (-1/x, True)) + x');
   });
@@ -4101,11 +4101,11 @@ describe("sympy/integrals/tests/test_manual.py", () => {
   //                        ((log(-sqrt(rc) + x) - log(sqrt(rc) + x))/(2*sqrt(rc)), True)) + x
   //   => c*Piecewise((atan(x/sqrt(-c))/sqrt(-c), c < 0), ((log(-sqrt(c) + x) - log(sqrt(c) + x))/(2*sqrt(c)), True)) + x
   it.todo("test_issue_10847:472");
-  it.fails("test_issue_10847:476", () => {
+  it("test_issue_10847:476", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(manualintegrate(new Mul([new Pow(new Add([x, new Mul([rational(-1), y])]), rational(1, 2)), fn('log', [new Mul([z, new Pow(x, rational(-1))])], { evaluate: false })]), x))).toBe('4*y**2*Piecewise((atan(sqrt(x - y)/sqrt(y))/sqrt(y), Ne(y, 0)), (-1/sqrt(x - y), True))/3 - 4*y*sqrt(x - y)/3 + 2*(x - y)**(3/2)*log(z/x)/3 + 4*(x - y)**(3/2)/9');
   });
-  it.fails("test_issue_10847:482", () => {
+  it("test_issue_10847:482", () => {
     const x = new Sym('x');
     const y = new Sym('y', { real: true });
     const z = new Sym('z', { real: true });
@@ -4115,7 +4115,7 @@ describe("sympy/integrals/tests/test_manual.py", () => {
     const x = new Sym('x');
     expect(sympyStr(manualintegrate(new Mul([new Pow(x, rational(1, 2)), fn('log', [x], { evaluate: false })]), x))).toBe('2*x**(3/2)*log(x)/3 - 4*x**(3/2)/9');
   });
-  it.fails("test_issue_10847:491", () => {
+  it("test_issue_10847:491", () => {
     const [x, b, a] = symbols('x b a');
     expect(sympyStr(manualintegrate(new Mul([new Pow(x, rational(-1)), new Pow(new Add([b, new Mul([a, x])]), rational(1, 2))]), x))).toBe('Piecewise((-2*b*Piecewise((-atan(sqrt(a*x + b)/sqrt(-b))/sqrt(-b), Ne(b, 0)), (1/sqrt(a*x + b), True)) + 2*sqrt(a*x + b), Ne(a, 0)), (sqrt(b)*log(x), True))');
   });
@@ -4123,7 +4123,7 @@ describe("sympy/integrals/tests/test_manual.py", () => {
     const [b, a, x] = symbols('b a x');
     expect(sympyStr(piecewiseFold(piecewise([new Add([new Mul([rational(2), new Pow(new Add([b, new Mul([a, x])]), rational(1, 2))]), new Mul([rational(-2), b, piecewise([new Mul([rational(-1), new Pow(new Mul([rational(-1), b]), rational(-1, 2)), fn('atan', [new Mul([new Pow(new Mul([rational(-1), b]), rational(-1, 2)), new Pow(new Add([b, new Mul([a, x])]), rational(1, 2))])], { evaluate: false })]), Relational(b, rational(0), '!=', { evaluate: false })], [new Pow(new Add([b, new Mul([a, x])]), rational(-1, 2)), true], { evaluate: false })])]), Relational(a, rational(0), '!=', { evaluate: false })], [new Mul([new Pow(b, rational(1, 2)), fn('log', [x], { evaluate: false })]), true], { evaluate: false })))).toBe('Piecewise((2*b*atan(sqrt(a*x + b)/sqrt(-b))/sqrt(-b) + 2*sqrt(a*x + b), Ne(a, 0) & Ne(b, 0)), (-2*b/sqrt(a*x + b) + 2*sqrt(a*x + b), Ne(a, 0)), (sqrt(b)*log(x), True))');
   });
-  it.fails("test_issue_10847:502", () => {
+  it("test_issue_10847:502", () => {
     const x = new Sym('x');
     const b = new Sym('b', { real: true });
     const a = new Sym('a', { real: true });
@@ -4152,7 +4152,7 @@ describe("sympy/integrals/tests/test_manual.py", () => {
     const x = new Sym('x');
     expect(sympyStr(manualintegrate(new Mul([new Pow(x, rational(-3)), fn('log', [x], { evaluate: false })]), x))).toBe('-log(x)/(2*x**2) - 1/(4*x**2)');
   });
-  it.fails("test_issue_10847:523", () => {
+  it("test_issue_10847:523", () => {
     const y = new Sym('y');
     expect(sympyStr(manualintegrate(new Mul([new Pow(y, rational(-2)), new Pow(new Add([rational(1), new Mul([rational(-1), new Pow(y, rational(-1))])]), rational(-1)), fn('log', [y], { evaluate: false })]), y))).toBe('log(y)*log(-1 + 1/y) - Integral(log(-1 + 1/y)/y, y)');
   });
