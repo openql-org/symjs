@@ -18,6 +18,7 @@ import * as dg from '@symjs/symjs/diffgeom';
 import * as categories from '../../packages/symjs/src/categories';
 import { intervalEvaluate } from '../../packages/symjs/src/plotting/series';
 import * as plotting from '../../packages/symjs/src/plotting';
+import * as calculus from '../../packages/symjs/src/calculus';
 import * as parsing from '../../packages/symjs/src/parsing';
 import { allcombinations } from '../../packages/symjs/src/unify/core';
 import * as strategyTree from '../../packages/symjs/src/strategies/tree';
@@ -1568,8 +1569,8 @@ export function deserialize(tree: Tree): unknown {
       return new sj.FracElement(field, poly(tree['num'] as Tree), poly(tree['den'] as Tree));
     }
     case 'FactLogic': {
-      const args = (tree['args'] as Tree[]).map(t => t.t === 'Str' ? new Sym(String(t['v'])) : asExpr(deserialize(t)));
-      return tree['op'] === 'And' ? sj.and(...args) : tree['op'] === 'Or' ? sj.or(...args) : sj.not(args[0]!);
+      const args = (tree['args'] as Tree[]).map(t => logicTerm(deserialize(t)));
+      return tree['op'] === 'And' ? sj.LogicAnd.of(...args) : tree['op'] === 'Or' ? sj.LogicOr.of(...args) : sj.LogicNot.of(args[0]);
     }
     case 'GrowableGrid': {
       const cells = tree['cells'] as Tree[][];
@@ -3318,23 +3319,11 @@ export const ADAPTERS: Record<string, Adapter> = {
     const degree = asPoly(f).rem(asPoly(g)).degree();
     return asPoly(g).degree() >= degree || degree === 0;
   },
-  scalar_lambdify_call: ([variable, expression, value], kw) => {
-    noKw(kw);
-    const input = value instanceof JsFloat ? value.v : asExpr(value).toComplex();
-    const output = sj.lambdify(asExpr(expression), [asSym(variable)])(input);
-    return output.im === 0 ? output.re : output;
-  },
-  // f(*values) of f = lambdify(params, expression): the numerical function at Python numbers
+  // f(*values) of f = lambdify(params, expression, **options), in SymPy's argument order
   lambdify_call: ([vars, expression, values], kw) => {
-    noKw(kw);
-    const params = vars instanceof Sym ? [vars] : asExprList(vars).map(asSym);
     if (!(values instanceof JsTuple)) throw new Unsupported('lambdified call arguments');
-    const inputs = values.items.map((v) => v instanceof JsFloat ? v.v : asExpr(v).toComplex());
-    const output = sj.lambdify(asExpr(expression), params)(...inputs);
-    if (output.im === 0) return output.re;
-    // a Python complex result compares exactly with the expected complex number
-    const imaginary = sj.mul(sj.Float.fromPrec(output.im), S.I);
-    return output.re === 0 ? imaginary : sj.add(sj.Float.fromPrec(output.re), imaginary);
+    const f = sj.lambdify(lambdifyArgs(vars), lambdifyBody(expression), lambdifyOptions(kw));
+    return lambdifiedResult(f(...values.items.map(lambdifyValue)), expression);
   },
   invert_equation: invertEquationAdapter,
   endpoint_difference: ([input, variable, left, right], kw) => {
@@ -3468,6 +3457,11 @@ export const ADAPTERS: Record<string, Adapter> = {
     return new JsTuple(sj.isNoMatch(result) ? [null, null] : result);
   },
   'Basic.is_same': ([a, b], kw) => (noKw(kw), sj.isSame(a, b)),
+  // the fact logic of sympy.core.logic, whose And, Or and Not are not boolalg's
+  'Logic.And': (args, kw) => (noKw(kw), sj.LogicAnd.of(...args.map(logicTerm))),
+  'Logic.Or': (args, kw) => (noKw(kw), sj.LogicOr.of(...args.map(logicTerm))),
+  'Logic.Not': ([arg], kw) => (noKw(kw), sj.LogicNot.of(arg)),
+  'Logic.fromstring': ([text], kw) => (noKw(kw), sj.Logic.fromstring(String(text))),
   'Permutation.rmul': ([first, ...rest], kw) => {
     noKw(kw);
     if (!(first instanceof sj.Permutation) || !rest.every(p => p instanceof sj.Permutation)) throw new Unsupported('rmul operands');
@@ -6440,7 +6434,8 @@ export const ADAPTERS: Record<string, Adapter> = {
     return new JsTuple(self.bq);
   },
   '.delta_range': (_args, kw, self) => (noKw(kw), (self as sj.Fn).args[2] === undefined ? null : new JsTuple(((self as sj.Fn).args[2] as Expr).args)),
-  '.integrand': (args, kw, self) => (noKw(kw), (self as sj.MeijerG).integrand(asExpr(args[0]))),
+  // the integrand of a manual integration step, or MeijerG.integrand at a point
+  '.integrand': (args, kw, self) => (noKw(kw), self instanceof calculus.Rule ? self.integrand : (self as sj.MeijerG).integrand(asExpr(args[0]))),
   hyper: (args, kw) => {
     for (const k of Object.keys(kw)) if (k !== 'evaluate') throw new Unsupported(`kwargs ${k}`);
     return sj.hyper(asExprList(args[0]), asExprList(args[1]), asExpr(args[2]), { evaluate: kw['evaluate'] !== false });
@@ -7914,7 +7909,8 @@ export interface Case {
   ddmEdits?: [number, number, Tree][];
   coordinateReference?: number[];
   intervalBound?: ['start' | 'end', number, number];
-  lambdified?: { values: (number | [number, number])[]; reference: [number, number]; tolerance: number };
+  /** abs(f(*values)[item] - reference) < tolerance; without values, f is called with the recorded call arguments */
+  lambdified?: { values?: (number | [number, number])[]; item?: number; reference: [number, number]; tolerance: number };
   mathmlNode?: { path: number[]; field: 'length' | 'nodeName' | 'nodeValue' | 'hasChildNodes' | 'toxml'; compare?: { printer: Tree; expr: Tree } };
   pick?: number | number[];
   /** Collection, printing, membership or symbolic type projection applied to the public call result. */
@@ -8315,10 +8311,92 @@ export function equalsSerializedOperand(value: unknown, operand: Tree): boolean 
   return pyEquals(left, right);
 }
 
+/** The arguments of lambdify in SymPy's order: Python lists and tuples are arrays. */
+function lambdifyArgs(v: unknown): sj.LambdifyArgs {
+  if (v instanceof JsTuple || v instanceof JsList) return v.items.map(lambdifyArgs);
+  if (typeof v === 'string' || v instanceof Expr || v instanceof Matrix) return v;
+  throw new Unsupported('lambdify argument');
+}
+
+/** The expression of lambdify: Python lists and tuples are arrays, dicts are maps. */
+function lambdifyBody(v: unknown): sj.LambdifyBody {
+  if (v instanceof JsTuple || v instanceof JsList) return v.items.map(lambdifyBody);
+  if (v instanceof JsDict) return new Map(v.entries.map(([k, x]) => [lambdifyBody(k), lambdifyBody(x)]));
+  if (v instanceof JsFloat) return sj.Float.fromPrec(v.v);
+  if (typeof v === 'string' || typeof v === 'boolean' || typeof v === 'number' || v instanceof Expr || v instanceof Matrix) return v;
+  throw new Unsupported('lambdify expression');
+}
+
+/** The modules and flags of a lambdify call. */
+function lambdifyOptions(kw: Record<string, unknown>): sj.LambdifyOptions {
+  const known = new Set(['modules', 'dummify', 'cse', 'use_imps']);
+  for (const key of Object.keys(kw)) if (!known.has(key)) throw new Unsupported(`lambdify option ${key}`);
+  const flag = (key: string): boolean | undefined => {
+    const v = kw[key];
+    if (v === undefined || typeof v === 'boolean') return v;
+    // dummify=None is SymPy's default
+    if (v === null && key === 'dummify') return undefined;
+    throw new Unsupported(`lambdify option ${key}`);
+  };
+  const implementation = (v: unknown): sj.LambdifyImplementation => {
+    if (v instanceof JsFloat) return v.v;
+    if (v instanceof JsLambda) return (...xs) => v.call(...xs.map((x) => (typeof x === 'number' ? sj.Float.fromPrec(x) : lambdifyValue(x))));
+    if (v instanceof Expr) return v.toComplex();
+    throw new Unsupported('lambdify namespace entry');
+  };
+  const module = (v: unknown): sj.LambdifyModule => {
+    if (v === 'math' || v === 'mpmath' || v === 'cmath' || v === 'sympy') return v;
+    if (v instanceof JsDict) return Object.fromEntries(v.entries.map(([k, x]) => [String(k), implementation(x)]));
+    throw new Unsupported('lambdify module');
+  };
+  const modules = kw['modules'];
+  const dummify = flag('dummify'), cse = flag('cse'), useImps = flag('use_imps');
+  return {
+    ...(modules === undefined ? {} : { modules: modules instanceof JsTuple || modules instanceof JsList ? modules.items.map(module) : module(modules) }),
+    ...(dummify === undefined ? {} : { dummify }), ...(cse === undefined ? {} : { cse }), ...(useImps === undefined ? {} : { useImps }),
+  };
+}
+
+/** A value passed to a lambdified function: Python floats are numbers, lists and tuples arrays. */
+function lambdifyValue(v: unknown): sj.LambdifyValue {
+  if (v instanceof JsFloat) return v.v;
+  if (v instanceof JsTuple || v instanceof JsList) return v.items.map(lambdifyValue);
+  if (typeof v === 'boolean' || typeof v === 'number' || v instanceof Expr || v instanceof Matrix) return v;
+  if (typeof v === 'object' && v !== null && 're' in v && 'im' in v) return v as sj.LambdifyValue;
+  throw new Unsupported('lambdified call argument');
+}
+
+/** A lambdified result as the Python value it stands for: arrays are the lists and tuples of the expression. */
+function lambdifiedResult(v: sj.LambdifyValue, body: unknown): unknown {
+  if (Array.isArray(v)) {
+    const shape = body instanceof JsTuple || body instanceof JsList ? body.items : undefined;
+    const items = v.map((x, i) => lambdifiedResult(x, shape?.[i]));
+    return body instanceof JsList || body instanceof JsTuple && body.isList ? new JsList(items) : new JsTuple(items);
+  }
+  if (v instanceof Map) {
+    const entries = body instanceof JsDict ? body.entries : [];
+    return new JsDict([...v].map(([k, x], i) => [lambdifiedResult(k, entries[i]?.[0]), lambdifiedResult(x, entries[i]?.[1])]));
+  }
+  if (typeof v === 'object' && !(v instanceof Expr) && 're' in v && 'im' in v) {
+    if (v.im === 0) return v.re;
+    // a Python complex result compares exactly with the expected complex number
+    const imaginary = sj.mul(sj.Float.fromPrec(v.im), S.I);
+    return v.re === 0 ? imaginary : sj.add(sj.Float.fromPrec(v.re), imaginary);
+  }
+  return v;
+}
+
+/** A term of the fact logic: a string atom, a truth value or a compound term. */
+function logicTerm(v: unknown): sj.LogicTerm {
+  if (typeof v === 'string' || typeof v === 'boolean' || v instanceof sj.Logic) return v;
+  throw new Unsupported('fact-logic term');
+}
+
 /** Python == of two values: SymPy structural equality, or the JS equality of plain values and their lists. */
 export function pyEquals(a0: unknown, b0: unknown): boolean {
   const a = plain(a0);
   const b = plain(b0);
+  if (a instanceof sj.Logic || b instanceof sj.Logic) return a instanceof sj.Logic && a.equals(b);
   if (a instanceof TypeRef && b instanceof TypeRef) return a.name === b.name;
   if (a instanceof Set && b instanceof Set) return a.size === b.size && [...a].every((x) => [...b].some((y) => pyEquals(x, y)));
   if (a instanceof Map && b instanceof Map) return a.size === b.size && [...a].every(([k, x]) => [...b].some(([l, y]) => pyEquals(k, l) && pyEquals(x, y)));
@@ -9082,21 +9160,20 @@ function serializedReceiverAdapter(c: Case): Adapter | undefined {
     const literal = (v: unknown): string => {
       if (typeof v === 'string') return v;
       if (v instanceof Sym) return v.name;
-      if (v instanceof sj.BoolOp && v.op === 'Not') return '!' + literal(v.args[0]);
+      if (v instanceof sj.LogicNot) return '!' + v.arg;
       throw new Unsupported('expected a signed fact name');
     };
     const routes = sj.FactRules.applyBetaToAlphaRoute(
       new Map((alpha as JsDict).entries.map(([k, v]) => [literal(k), new Set((v as JsSet).items.map(literal))])),
       (beta as JsTuple).items.map(pair => {
         const [condition, conclusion] = (pair as JsTuple).items;
-        if (!(condition instanceof sj.BoolOp) || condition.op !== 'And') throw new TypeError('condition must be And');
+        if (!(condition instanceof sj.LogicAnd)) throw new TypeError('condition must be And');
         return [condition.args.map(literal), literal(conclusion)];
       }));
     const fact = (v: string) => v.startsWith('!') ? { toString: () => `Not(${v.slice(1)})` } : v;
     return new JsDict([...routes].map(([k, [consequences, candidates]]) =>
       [fact(k), new JsTuple([new JsSet([...consequences].map(fact)), new JsList(candidates)])]));
   };
-  if (c.self?.t === 'FactLogic' && c.fn === '.expand') return (_args, _kw, self) => sj.toDnf(asExpr(self));
   if (c.ddmEdits) {
     const edits = c.ddmEdits;
     return ([row, column], _kw, matrix) => {
@@ -9142,11 +9219,15 @@ function serializedReceiverAdapter(c: Case): Adapter | undefined {
     };
   }
   if (c.fn === 'lambdify_at' && c.lambdified) {
-    const { reference, values, tolerance } = c.lambdified;
-    return ([vars, body]) => {
-      const params = vars instanceof Sym ? [vars] : asExprList(vars).map(asSym);
-      const f = sj.lambdify(asExpr(body), params);
-      const value = f(...values.map(v => typeof v === 'number' ? v : { re: v[0], im: v[1] }));
+    const { reference, values, item, tolerance } = c.lambdified;
+    return ([vars, body, called], kw) => {
+      const f = sj.lambdify(lambdifyArgs(vars), lambdifyBody(body), lambdifyOptions(kw));
+      const inputs = values ? values.map(v => typeof v === 'number' ? v : { re: v[0], im: v[1] }) : called instanceof JsTuple ? called.items.map(lambdifyValue) : undefined;
+      if (inputs === undefined) throw new Unsupported('lambdified call arguments');
+      const result = f(...inputs);
+      const value = item === undefined ? result : Array.isArray(result) ? result[item] : undefined;
+      if (typeof value === 'number') return sympyChecks.complexClose({ re: value, im: 0 }, reference, tolerance);
+      if (!(typeof value === 'object' && 're' in value && 'im' in value)) throw new TypeError('expected a number');
       return sympyChecks.complexClose(value, reference, tolerance);
     };
   }

@@ -907,6 +907,49 @@ it('calls a lambdified function with a complex result and applies an undefined f
   expect(runTestCase(applied as TestCase)).toEqual({ status: 'pass' });
 });
 
+it('calls lambdify in the argument order of SymPy with its modules and returns Python containers', () => {
+  const x: Tree = { t: 'Symbol', name: 'x', assume: {} };
+  const y: Tree = { t: 'Symbol', name: 'y', assume: {} };
+  const int = (n: number): Tree => ({ t: 'Rational', p: String(n), q: '1', py: true });
+  const call = { ...base, module: 'sympy.utilities.tests.test_fixture', category: 'utilities', fn: 'lambdify_call', op: '==' as const };
+  const pair: Tree = { t: 'Tuple', items: [y, x] };
+  expect(runTestCase({ ...call, args: [{ t: 'Tuple', items: [x, y], list: true }, pair, { t: 'Tuple', items: [int(1), int(2)] }], expected: '(2, 1)' } as TestCase)).toEqual({ status: 'pass' });
+  const nested: Tree = { t: 'Tuple', items: [x, { t: 'Tuple', items: [y], list: true }], list: true };
+  expect(runTestCase({ ...call, args: [nested, { t: 'Tuple', items: [x, y], list: true }, { t: 'Tuple', items: [int(1), { t: 'Tuple', items: [int(2)] }] }], expected: '[1, 2]' } as TestCase)).toEqual({ status: 'pass' });
+  const sin: Tree = { t: 'Fn', name: 'sin', args: [x] };
+  const symbolic = { ...call, args: [x, sin, { t: 'Tuple', items: [y] }], kwargs: { modules: { t: 'Str', v: 'sympy' } }, expected: 'sin(y)' };
+  expect(runTestCase(symbolic as TestCase)).toEqual({ status: 'pass' });
+  const namespace: Tree = { t: 'Dict', items: [[{ t: 'Str', v: 'sin' }, { t: 'Float', v: 0.5, py: true }]] };
+  expect(runTestCase({ ...call, args: [x, sin, { t: 'Tuple', items: [int(3)] }], kwargs: { modules: namespace }, expected: '0.5' } as TestCase)).toEqual({ status: 'pass' });
+  expect(runTestCase({ ...call, args: [x, sin, { t: 'Tuple', items: [int(3)] }], kwargs: { printer: { t: 'Str', v: 'p' } }, expected: '0' } as TestCase).status).toBe('unsupported');
+  // abs(f(*values)[item] - reference) < tolerance of a bound result
+  const bound: TestCase = { ...call, fn: 'lambdify_at', args: [x, { t: 'Tuple', items: [{ t: 'Fn', name: 'cos', args: [x] }, sin], list: true }, { t: 'Tuple', items: [{ t: 'Const', name: 'pi' }] }],
+    kwargs: { modules: { t: 'Str', v: 'math' } }, lambdified: { item: 0, reference: [-1, 0], tolerance: 1e-11 }, expected: 'True' };
+  expect(runTestCase(bound)).toEqual({ status: 'pass' });
+  expect(runTestCase({ ...bound, lambdified: { item: 0, reference: [1, 0], tolerance: 1e-11 } }).status).toBe('fail');
+});
+
+it('replays the fact logic of sympy.core.logic and the steps of manual integration', () => {
+  const a: Tree = { t: 'Str', v: 'a' };
+  const b: Tree = { t: 'Str', v: 'b' };
+  const not = (t: Tree): Tree => ({ t: 'FactLogic', op: 'Not', args: [t] });
+  const and: Tree = { t: 'FactLogic', op: 'And', args: [not(b), a] };
+  const logic = { ...base, test: 'test_logic', op: '==' as const };
+  expect(runTestCase({ ...logic, fn: 'Logic.And', args: [a, not(b)], expected: 'And(Not(b), a)', expectedOperand: and } as TestCase)).toEqual({ status: 'pass' });
+  expect(runTestCase({ ...logic, fn: 'Logic.Or', args: [a, not(b)], expected: 'And(Not(b), a)', expectedOperand: and } as TestCase).status).toBe('fail');
+  expect(runTestCase({ ...logic, op: '!=', fn: 'Logic.Not', args: [a], expected: '!a', text: true, expectedOperand: { t: 'Str', v: '!a' } } as TestCase)).toEqual({ status: 'pass' });
+  expect(runTestCase({ ...logic, fn: 'Logic.fromstring', args: [{ t: 'Str', v: 'a & !b' }], expected: 'And(a, Not(b))', expectedOperand: and } as TestCase)).toEqual({ status: 'pass' });
+  expect(runTestCase({ ...logic, fn: 'Logic.fromstring', args: [{ t: 'Str', v: 'a&b' }], expected: 'None', op: 'is', raises: 'ValueError' } as TestCase)).toEqual({ status: 'pass' });
+  expect(runTestCase({ ...logic, fn: '.__lt__', self: not(a), args: [not(b)], expected: 'True', op: 'truthy' } as TestCase)).toEqual({ status: 'pass' });
+  expect(runTestCase({ ...logic, fn: '.expand', self: { t: 'FactLogic', op: 'And', args: [{ t: 'FactLogic', op: 'Or', args: [a, not(b)] }, b] }, args: [],
+    expected: 'And(a, b)', expectedOperand: { t: 'FactLogic', op: 'And', args: [a, b] } } as TestCase)).toEqual({ status: 'pass' });
+  const x: Tree = { t: 'Symbol', name: 'x', assume: {} };
+  const steps = { ...base, module: 'sympy.integrals.tests.test_fixture', category: 'integrals', fn: 'integral_steps',
+    args: [{ t: 'Mul', args: [{ t: 'Fn', name: 'sin', args: [x] }, { t: 'Fn', name: 'exp', args: [x] }] }, x] };
+  expect(runTestCase({ ...steps, resultOperations: [{ fn: '.contains_dont_know', args: [], kwargs: {} }], expected: 'False', op: 'falsy' } as TestCase)).toEqual({ status: 'pass' });
+  expect(runTestCase({ ...steps, args: [{ t: 'Fn', name: 'sin', args: [x] }, x], resultOperations: [{ fn: '.integrand', args: [], kwargs: {} }], expected: 'sin(x)', op: '==' } as TestCase)).toEqual({ status: 'pass' });
+});
+
 it('replays the state, membership, iterator and projection forms of the unit-test extractor', () => {
   const replay = (tree: string): unknown => runTestCase({ ...base, ...(JSON.parse(tree) as Partial<TestCase>) }).status;
   // m.module is F of m = F.convert(...), and v.module is B of u, v = C(0).unify(D(0)) against the argument's parent

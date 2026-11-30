@@ -1932,9 +1932,9 @@ class PublicCounterpartTests(unittest.TestCase):
                 assert h(1) == 2
         """, "sympy.utilities.tests.test_fixture", "utilities")
         case, nested, option = events
-        self.assertEqual((case["fn"], case["args"][2]["t"]), ("lambdify_call", "Tuple"))
-        self.assertIn("lambdify arguments other than a flat list of symbols", nested["detail"])
-        self.assertTrue(option["detail"].endswith("symjs has no lambdify options dummify"))
+        self.assertEqual((case["fn"], case["args"][2]["t"], case["kwargs"]), ("lambdify_call", "Tuple", {"modules": {"t": "Str", "v": "math"}}))
+        self.assertEqual((nested["fn"], nested["args"][0]["items"][1]["t"]), ("lambdify_call", "Tuple"))
+        self.assertEqual((option["fn"], option["kwargs"]), ("lambdify_call", {"dummify": {"t": "Js", "v": False}}))
 
     def test_an_inline_lambdify_call_complex_result_and_arity_error_are_replayed(self):
         events = self.run_module("""
@@ -1952,11 +1952,78 @@ class PublicCounterpartTests(unittest.TestCase):
                 assert h(1) == (1, 1)
         """, "sympy.utilities.tests.test_fixture", "utilities")
         inline, assigned, complex_result, arity, nullary, pair = events
-        self.assertEqual([e.get("fn") for e in (inline, assigned, complex_result, arity, nullary)], ["lambdify_call"] * 5)
+        self.assertEqual([e.get("fn") for e in events], ["lambdify_call"] * 6)
         self.assertEqual(inline["args"][1]["t"], "Fn")
-        self.assertEqual(complex_result["expected"], "1j")
+        self.assertEqual((complex_result["expected"], complex_result["kwargs"]["modules"]["v"]), ("1j", "cmath"))
         self.assertEqual((arity["raises"], arity["args"][2]["items"][0]["p"]), ("TypeError", "-1"))
-        self.assertIn("lambdified Tuple result", pair["detail"])
+        self.assertEqual((pair["args"][1]["t"], pair["expected"]), ("Tuple", "(1, 1)"))
+
+    def test_lambdify_gaps_name_the_precision_the_backend_and_the_callback(self):
+        events = self.run_module("""
+            import math
+            import mpmath
+            def test_lambdified():
+                x = symbols("x")
+                g = lambdify(x, sin(x), "mpmath")
+                mpmath.mp.dps = 50
+                try:
+                    assert g(0) == 0
+                finally:
+                    mpmath.mp.dps = 15
+                h = lambdify(x, sin(x), {"sin": lambda t: 1})
+                assert h(5) == 1
+                k = lambdify(x, sin(x), math)
+                assert k(0) == 0.0
+        """, "sympy.utilities.tests.test_fixture", "utilities")
+        precision, namespace, module = events
+        record = {"fn": "lambdify", "args": [{"t": "Symbol", "name": "x"}, {"t": "Symbol", "name": "x"}, {"t": "Str", "v": "numpy"}], "kwargs": {}}
+        self.assertEqual(unit.Capture.lambdify_options(None, record, "f"), {"reason": "optional-dependency", "detail": "numpy lambdify backend"})
+        printer = {**record, "args": record["args"][:2], "kwargs": {"printer": {"t": "JsFunc", "name": "P"}}}
+        self.assertEqual(unit.Capture.lambdify_options(None, printer, "f")["detail"], "f: symjs has no lambdify options printer")
+        self.assertIn("mpmath precision mp.dps 50", precision["detail"])
+        self.assertEqual((namespace["fn"], namespace["kwargs"]["modules"]["items"][0][1]["t"]), ("lambdify_call", "JsLambda"))
+        self.assertEqual((module["fn"], module["kwargs"]["modules"]), ("lambdify_call", {"t": "Str", "v": "math"}))
+
+    def test_a_bound_result_of_a_lambdified_list_is_checked_by_item(self):
+        events = self.run_module("""
+            def test_trig():
+                x = symbols("x")
+                f = lambdify([x], [cos(x), sin(x)], 'math')
+                d = f(pi)
+                prec = 1e-11
+                assert -prec < d[0] + 1 < prec
+        """, "sympy.utilities.tests.test_fixture", "utilities")
+        case, = events
+        self.assertEqual((case["fn"], case["lambdified"]["item"], case["lambdified"]["reference"]), ("lambdify_at", 0, [-1.0, 0.0]))
+        self.assertEqual((case["args"][1]["t"], case["args"][2]["items"][0]["name"]), ("Tuple", "pi"))
+
+    def test_fact_logic_terms_are_logic_calls_compared_by_structure(self):
+        events = self.run_module("""
+            from sympy.core.logic import And, Not, Logic
+            def test_logic():
+                assert And('a', Not('b')) == And(Not('b'), 'a')
+                assert Logic.fromstring('a & b') == And('a', 'b')
+                raises(ValueError, lambda: Not(1))
+        """)
+        term, parsed, error = events
+        self.assertEqual((term["fn"], term["expectedOperand"]["t"]), ("Logic.And", "FactLogic"))
+        self.assertEqual((parsed["fn"], parsed["args"]), ("Logic.fromstring", [{"t": "Str", "v": "a & b"}]))
+        self.assertEqual((error["fn"], error["raises"]), ("Logic.Not", "ValueError"))
+
+    def test_integral_steps_fields_are_read_from_the_replayed_steps(self):
+        events = self.run_module("""
+            from sympy.integrals.manualintegrate import integral_steps
+            def test_steps():
+                x = symbols("x")
+                assert not integral_steps(sin(x)*exp(x), x).contains_dont_know()
+                steps = integral_steps(tan(x), x)
+                step = steps.substep.substep
+                assert step.integrand == step.constant * step.other
+        """, "sympy.integrals.tests.test_fixture", "integrals")
+        dont_know, field = events
+        self.assertEqual((dont_know["fn"], dont_know["resultOperations"][0]["fn"], dont_know["op"]),
+                         ("integral_steps", ".contains_dont_know", "falsy"))
+        self.assertEqual([step["fn"] for step in field["resultOperations"]][-1], ".integrand")
 
     def test_numpy_assertions_on_sampled_series_keep_each_series_and_the_tolerance(self):
         events = self.run_module("""
