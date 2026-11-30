@@ -1900,7 +1900,7 @@ export function deserialize(tree: Tree): unknown {
       // a factorial too large to evaluate was built with evaluate=False in SymPy
       if (tree['name'] === 'factorial') {
         const a = deserialize((tree['args'] as Tree[])[0]!);
-        if (a instanceof sj.Rational && a.q === 1n && a.p > 100000n) return new Fn('factorial', [a]);
+        if (a instanceof sj.Rational && a.q === 1n && a.p > 100000n) return sj.fn('factorial', [a], { evaluate: false });
       }
       // Preserve the recorded Abs argument, including unevaluated products.
       if (tree['name'] === 'Abs') return sj.fn('abs', (tree['args'] as Tree[]).map((a) => asExpr(deserialize(a))), { evaluate: false });
@@ -4055,6 +4055,7 @@ export const ADAPTERS: Record<string, Adapter> = {
   '.is_rational': (_args, kw, self) => (noKw(kw), none(new sj.AssumptionsWrapper(asExpr(self)).isRational)),
   '.is_infinite': (_args, kw, self) => (noKw(kw), none(sj.isInfinite(asExpr(self)))),
   failing_assumptions: (args, kw) => fromJs(sj.failingAssumptions(asExpr(args[0]), kw as sj.AssumptionValues)),
+  '.assumptions0': (_args, kw, self) => (noKw(kw), fromJs(self instanceof sj.Indexed || self instanceof sj.IndexedBase ? self.assumptions0 : sj.assumptions0(asExpr(self)))),
   check_assumptions: (args, kw) => {
     if (args[1] != null && Object.keys(kw).length) throw new RangeError('give either a reference expression or assumption keywords');
     return none(sj.checkAssumptions(asExpr(args[0]), args[1] == null ? kw as sj.AssumptionValues : asExpr(args[1])));
@@ -4269,6 +4270,8 @@ export const ADAPTERS: Record<string, Adapter> = {
       return syms.length === 1 && !isSeq ? syms[0] : new JsTuple(syms);
     };
     const first = args[0];
+    // function classes of one string of names: the functions the public call returns
+    if (asFunctions && typeof first === 'string' && Object.keys(kw).length === 1 && sj.expandSymbolNames(first).length > 1) return new JsTuple(sj.symbols(first, { cls: sj.SymFunction }));
     if (first instanceof JsSet) return new JsSet(first.items.map((s) => one(String(s))));
     if (first instanceof JsList || (first instanceof JsTuple && first.isList)) return new JsList((first as JsTuple).items.map((s) => one(String(s))));
     if (first instanceof JsTuple) return new JsTuple(first.items.map((s) => one(String(s))));
@@ -5591,7 +5594,12 @@ export const ADAPTERS: Record<string, Adapter> = {
     noKw(kw);
     return sj.rcall(asExpr(lambdaAsNode(self)), ...args.map(asExpr));
   },
-  '.fromiter': (args, kw) => (noKw(kw), sj.Tuple(...resultItems(args[0], 'fromiter').map(expressionContainer))),
+  '.fromiter': (args, kw) => {
+    noKw(kw);
+    // a Python generator is a JavaScript generator of the same items
+    if (args[0] instanceof JsIterator && !args[0].prefix) return sj.Tuple.fromiter(sympyChecks.generatorOf(args[0].items.map(asExpr)));
+    return sj.Tuple(...resultItems(args[0], 'fromiter').map(expressionContainer));
+  },
   Xor: (args, kw) => {
     for (const k of Object.keys(kw)) if (k !== 'evaluate') throw new Unsupported(`kwargs ${k}`);
     return sj.Xor(...args.map(asExpr));
@@ -6636,6 +6644,9 @@ export const ADAPTERS: Record<string, Adapter> = {
     };
     // a Python function argument is no node of the tree
     const patterns = args.filter((a) => !(a instanceof JsFunc));
+    if (!args.length && self instanceof Expr) return self.has();
+    // a SymPy function that is no class (sqrt) is the public function of the same name
+    if (args.length === 1 && args[0] instanceof JsFunc && args[0].name === 'sqrt' && self instanceof Expr) return self.has(sj.sqrt);
     if (!patterns.length) return false;
     // the library's own has() when the patterns are expressions
     const exprs = patterns.every((a) => a instanceof Expr) ? patterns as Expr[] : undefined;
@@ -6672,12 +6683,14 @@ export const ADAPTERS: Record<string, Adapter> = {
       return new JsTuple([matrix, new JsDict([...changes])]);
     }
     if (self instanceof Matrix) return self.replace(q, value, { exact: kw['exact'] === undefined ? undefined : Boolean(kw['exact']), apply: applyFn });
-    const r = sj.replace(asExpr(self), q, value, {
-      exact: kw['exact'] === undefined ? undefined : Boolean(kw['exact']),
-      map: Boolean(kw['map']),
-      simultaneous: kw['simultaneous'] !== false,
-      apply: applyFn,
-    });
+    // the options the doctest gives; a function class as the replacement needs its constructor
+    const options = {
+      ...(kw['exact'] === undefined ? {} : { exact: Boolean(kw['exact']) }),
+      ...(kw['map'] ? { map: true } : {}),
+      ...(kw['simultaneous'] === false ? { simultaneous: false } : {}),
+      ...(typeof value === 'object' && !(value instanceof Expr) && 'fn' in value ? { apply: applyFn } : {}),
+    };
+    const r = Object.keys(options).length ? sj.replace(asExpr(self), q, value, options) : sj.replace(asExpr(self), q, value);
     if (Array.isArray(r)) return new JsTuple([r[0], new JsDict([...r[1]])]);
     return r;
   },
@@ -6746,12 +6759,11 @@ export const ADAPTERS: Record<string, Adapter> = {
   count_ops: (args, kw) => {
     for (const k of Object.keys(kw)) if (k !== 'visual') throw new Unsupported(`kwargs ${k}`);
     const visual = Boolean(kw['visual'] ?? args[1]);
-    if (args[0] instanceof JsDict) return ADAPTERS['count_ops']!([new JsList(args[0].entries.flat())], kw);
-    if (args[0] instanceof JsList || args[0] instanceof JsTuple) {
-      // None and booleans count as nothing
-      const items = (args[0] as JsList).items.filter((i) => i !== null && typeof i !== 'boolean').map(asExpr);
-      return visual ? sj.add(...items.map(sj.countOpsVisual)) : items.reduce((n, e) => n + sj.countOps(e), 0);
-    }
+    // a list or dict is counted item by item (None and booleans count as nothing)
+    const item = (i: unknown): sj.CountOpsInput => (i === null || typeof i === 'boolean' ? i : asExpr(i));
+    const container = args[0] instanceof JsDict ? new Map(args[0].entries.map(([k, v]) => [item(k), item(v)]))
+      : args[0] instanceof JsList || args[0] instanceof JsTuple ? (args[0] as JsList).items.map(item) : undefined;
+    if (container !== undefined) return visual ? sj.countOps(container, { visual: true }) : sj.countOps(container);
     return visual ? sj.countOpsVisual(asExpr(args[0])) : sj.countOps(asExpr(args[0]));
   },
   '.count_ops': (args, kw, self) => ADAPTERS['count_ops']!([self, ...args], kw),
@@ -6867,9 +6879,12 @@ export const ADAPTERS: Record<string, Adapter> = {
     // filters that the public atoms takes as they are: the Symbol class, and integers other than 1 and other
     // rationals as representatives of their classes
     const filters = args.map((a) => {
+      // the classes Number and NumberSymbol are the public SymNumber and NumberSymbol
+      if (a instanceof TypeRef && a.name === 'Number') return sj.SymNumber;
+      if (a instanceof TypeRef && a.name === 'NumberSymbol') return sj.NumberSymbol;
       if (a instanceof FnClass || a instanceof TypeRef || a instanceof UFnClass || !(a instanceof Expr)) return undefined;
       if (a instanceof Sym) return sj.Sym;
-      return a instanceof sj.Rational && !a.isOne ? a : undefined;
+      return a instanceof sj.Rational || a instanceof sj.NumberSymbol ? a : undefined;
     });
     if (filters.length && filters.every((f) => f !== undefined) && (self instanceof Expr || self instanceof JsTuple) && !(self instanceof sj.Poly)) {
       return new JsSet(sj.atoms(self instanceof JsTuple ? expressionContainer(self) : self, ...filters));
@@ -6879,6 +6894,7 @@ export const ADAPTERS: Record<string, Adapter> = {
     if (args.some((a) => a instanceof FnClass || a instanceof TypeRef || a instanceof UFnClass)) {
       return new JsSet(sj.find(asExpr(self), pred));
     }
+    if (!args.length) return new JsSet(sj.atoms(self instanceof JsTuple ? expressionContainer(self) : asExpr(self)));
     return new JsSet(sj.atoms(self instanceof JsTuple ? expressionContainer(self) : asExpr(self), pred));
   },
   '.as_ordered_terms': (args, kw, self) => {
@@ -9348,10 +9364,12 @@ function autoAdapter(c: Case): Adapter | undefined {
     if (args.length || !(self instanceof sj.SingleFiniteDistribution)) throw new Unsupported('finite distribution items');
     return self.dict;
   };
-  if (c.self?.t === 'Dict' && (['.get', '.has'].includes(c.fn) || (c.fn === '.items' && c.post === 'set'))) return (args, kw, self) => {
+  if (c.self?.t === 'Dict' && (['.get', '.has', '.__contains__'].includes(c.fn) || (c.fn === '.items' && c.post === 'set'))) return (args, kw, self) => {
     noKw(kw);
     if (!(self instanceof JsDict)) throw new Unsupported('dictionary');
     const dict = expressionContainer(self) as sj.Dict;
+    // SymPy Dict.__contains__: a string is not sympified and is no key
+    if (c.fn === '.__contains__') return dict.containsKey(typeof args[0] === 'string' ? args[0] : asExpr(args[0]));
     if (c.fn === '.items') return new JsList(dict.items().map(([k, v]) => sj.Tuple(k, v)));
     if (c.fn === '.has') return args.some((arg) => dict.has(asExpr(arg)));
     const key = typeof args[0] === 'string' ? sj.parse(args[0]) : asExpr(args[0]);

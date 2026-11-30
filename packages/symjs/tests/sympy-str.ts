@@ -330,6 +330,7 @@ export function sympyMatches(v: unknown, expected0: string, brackets = ''): bool
     const b = topLevelItems(expected).sort();
     return a.length === b.length && a.every((x, i) => x === b[i]);
   }
-  if (Array.isArray(v)) return asList(got) === asList(expected) || normalizeSets(asList(got)) === normalizeSets(asList(expected));
+  // (a matrix inside a list of pairs: both the brackets and the layout of the nested repr differ)
+  if (Array.isArray(v)) return asList(got) === asList(expected) || normalizeSets(asList(got)) === normalizeSets(asList(expected)) || asList(normalizeLayout(got)) === asList(normalizeLayout(expected));
   return false;
 }

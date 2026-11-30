@@ -887,3 +887,163 @@ export function sampleChecks(series: plotting.BaseSeries, checks: readonly Sampl
     return typeof left === 'number' && typeof right === 'number' && (op === 'Lt' ? left < right : left > right);
   });
 }
+
+/** The Expr.diff doctest's `class MyScalar(Expr): _diff_wrt = True`. */
+export class MyScalar extends sj.ExtensionExpr {
+  constructor() {
+    super('MyScalar', []);
+  }
+  withArgs(): sj.Expr {
+    return new MyScalar();
+  }
+}
+
+/** The Expr.diff doctest's `class MySymbol(Expr): _diff_wrt = True; is_scalar = False`. */
+export class MySymbol extends sj.ExtensionExpr {
+  constructor() {
+    super('MySymbol', []);
+  }
+  withArgs(): sj.Expr {
+    return new MySymbol();
+  }
+  override get isScalar(): boolean {
+    return false;
+  }
+}
+
+/** `cos(pi/2 - x, evaluate=False)`. */
+const shiftedCos = (x: sj.Expr): sj.Expr => sj.fn('cos', [sj.sub(sj.mul(sj.pi, sj.rational(1, 2)), x)], { evaluate: false });
+
+/**
+ * The Basic.rewrite doctest's `MySin` with `_eval_rewrite(self, rule, args, **hints)`: `cos(pi/2 - x, evaluate=False)`
+ * for the rule `cos` and `sqrt(1 - cos(x)**2)` for the rule `sqrt`.
+ */
+export class MySin extends sj.ExtensionExpr {
+  constructor(arg: sj.ExprLike) {
+    super('MySin', [sj.sympify(arg)]);
+  }
+  withArgs(args: readonly sj.Expr[]): sj.Expr {
+    return new MySin(defined(args[0], 'argument'));
+  }
+  override rewriteSelf(target: string, args: readonly sj.Expr[]): sj.Expr | undefined {
+    const x = defined(args[0], 'argument');
+    if (target === 'cos') return shiftedCos(x);
+    if (target === 'sqrt') return sj.sqrt(sj.sub(1, sj.pow(sj.cos(x), 2)));
+    return undefined;
+  }
+}
+
+/** The Basic.rewrite doctest's second `MySin`, which defines `_eval_rewrite_as_cos(self, *args, **hints)` only. */
+export class MySinRewriteAsCos extends sj.ExtensionExpr {
+  constructor(arg: sj.ExprLike) {
+    super('MySin', [sj.sympify(arg)]);
+  }
+  withArgs(args: readonly sj.Expr[]): sj.Expr {
+    return new MySinRewriteAsCos(defined(args[0], 'argument'));
+  }
+  override rewriteSelf(target: string, args: readonly sj.Expr[]): sj.Expr | undefined {
+    return target === 'cos' ? shiftedCos(defined(args[0], 'argument')) : undefined;
+  }
+}
+
+/**
+ * The expand doctest's `MyClass` with `_eval_expand_double(self, *, force=False, **hints)`: the arguments twice,
+ * unless there are more than four of them and `force` is not set.
+ */
+export class MyClass extends sj.ExtensionExpr {
+  constructor(...args: sj.ExprLike[]) {
+    super('MyClass', args.map((a) => sj.sympify(a)));
+  }
+  withArgs(args: readonly sj.Expr[]): sj.Expr {
+    return new MyClass(...args);
+  }
+  override expandSelf(hint: string, hints: Readonly<Record<string, unknown>>): sj.Expr | undefined {
+    if (hint !== 'double') return undefined;
+    if (hints['force'] !== true && this.args.length > 4) return this;
+    return new MyClass(...this.args, ...this.args);
+  }
+}
+
+/** A Python generator expression over the items (`i for i in range(5)`). */
+export function* generatorOf<T>(items: readonly T[]): Generator<T, void, undefined> {
+  yield* items;
+}
+
+/** Python's `item in container` for a set or list of expressions (`x in I.free_symbols`). */
+export function containsExpr(container: Iterable<sj.Expr>, item: sj.Expr): boolean {
+  for (const member of container) {
+    if (member.equals(item)) return true;
+  }
+  return false;
+}
+
+/** The Basic.replace doctest's query `lambda x: x.is_Pow and x.exp.is_Add and x.exp.args[0] == 1`. */
+export function isPowOfOnePlus(e: sj.Expr): boolean {
+  return sj.isInstance(e, 'Pow') && e instanceof sj.Pow && sj.isInstance(e.exp, 'Add') && e.exp.args[0]?.equals(sj.S.One) === true;
+}
+
+/** The Basic.replace doctest's value `lambda x: x.base**(1 - (x.exp - 1))`. */
+export function powOfReflectedExponent(e: sj.Expr): sj.Expr {
+  if (!(e instanceof sj.Pow)) throw new TypeError('expected a power');
+  return sj.pow(e.base, sj.sub(1, sj.sub(e.exp, 1)));
+}
+
+/** The Derivative.as_finite_difference doctest's value `lambda arg: arg.as_finite_difference()`. */
+export function derivativeAsFiniteDifference(e: sj.Expr): sj.Expr {
+  if (!(e instanceof sj.Derivative)) throw new TypeError('expected a derivative');
+  return sj.asFiniteDifference(e);
+}
+
+/** Python's `max(*args)` of numbers. */
+export function pyMax(...xs: number[]): number {
+  return Math.max(...xs);
+}
+
+/** Python's `min(*args)` of numbers. */
+export function pyMin(...xs: number[]): number {
+  return Math.min(...xs);
+}
+
+/** The treeapply doctest's `add = lambda *args: sum(args)`. */
+export function sumOfArgs(...xs: number[]): number {
+  return xs.reduce((total, x) => total + x, 0);
+}
+
+/** The treeapply doctest's `mul(*args)`: the product of the arguments. */
+export function productOfArgs(...xs: number[]): number {
+  return xs.reduce((total, x) => total * x, 1);
+}
+
+/** The minimize doctest's `inc = lambda x: x + 1`. */
+export function inc(x: sj.Expr): sj.Expr {
+  return sj.add(x, 1);
+}
+
+/** The minimize doctest's `dec = lambda x: x - 1`. */
+export function dec(x: sj.Expr): sj.Expr {
+  return sj.sub(x, 1);
+}
+
+/** The minimize doctest's objective `lambda x: -x`. */
+export function negated(x: sj.Expr): sj.Expr {
+  return sj.mul(-1, x);
+}
+
+/** The fu doctest's measure `lambda x: -x.count_ops()`. */
+export function negatedCountOps(e: sj.Expr): number {
+  return -sj.countOps(e);
+}
+
+/**
+ * The simplify doctest's `my_measure`: `count_ops(expr, visual=True).subs(POW, 10)` with every other operation
+ * replaced by 1 (`count.replace(Symbol, type(S.One))`).
+ */
+export function myMeasure(expr: sj.Expr): sj.Expr {
+  const count = sj.subs(sj.countOps(expr, { visual: true }), [[new sj.Sym('POW'), 10]]);
+  return sj.xreplace(count, sj.atoms(count, sj.Sym).map((s) => [s, sj.S.One] as const));
+}
+
+/** The sqrt doctest's query `lambda i: i.is_Pow and abs(i.exp) is S.Half`. */
+export function isPowOfHalf(e: sj.Expr): boolean {
+  return sj.isInstance(e, 'Pow') && e instanceof sj.Pow && sj.abs(e.exp).equals(sj.S.Half);
+}

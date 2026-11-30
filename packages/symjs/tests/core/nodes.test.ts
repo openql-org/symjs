@@ -522,6 +522,11 @@ it('uses constant rewrite targets and delegates order membership', () => {
 it('distinguishes string patterns and handles explicit derivative hints', () => {
   const x = new sj.Sym('x');
   expect(x.has('x')).toBe(false);
+  // SymPy has(*patterns): any of the patterns, and False without patterns
+  expect([x.has(), x.has(y, x), x.has(y, 'x'), sj.add(x, 1).has(y, sj.S.One, x)]).toEqual([false, true, false, true]);
+  // SymPy sqrt(x).has(sqrt) is False (sqrt is no class); an undefined function class selects its applications
+  const f = sj.SymFunction('f');
+  expect([sj.sqrt(x).has(sj.sqrt), sj.add(1, f(x)).has(f), sj.add(1, f(x)).has(sj.SymFunction('g'))]).toEqual([false, true, false]);
   expect(new sj.Derivative([x, x]).doit({ deep: true }).equals(1)).toBe(true);
 });
 

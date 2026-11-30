@@ -21,90 +21,13 @@ import type { Case } from './harness';
 import { fmt, JsDict, JsList, JsSet, JsTuple } from './harness';
 import { DifferentialExtension } from '../../packages/symjs/src/integrals/risch';
 import { partition as unifyPartition } from '../../packages/symjs/src/unify/core';
+import * as sympyChecks from '../../packages/symjs/tests/sympy-checks';
 
 const sym = (names: string, assumptions?: sj.Assumptions) => sj.symbols(names, assumptions) as sj.Sym[];
 const [x, y, z] = sym('x y z') as [sj.Sym, sj.Sym, sj.Sym];
 const half = sj.Rational.of(1n, 2n);
 
-// ---- sympy.core.expr: Expr._diff_wrt ------------------------------------------------
-
-/** class MyScalar(Expr): _diff_wrt = True */
-class MyScalar extends sj.ExtensionExpr {
-  constructor() {
-    super('MyScalar', []);
-  }
-  withArgs(): Expr {
-    return new MyScalar();
-  }
-}
-/** class MySymbol(Expr): _diff_wrt = True; is_scalar = False */
-class MySymbol extends sj.ExtensionExpr {
-  constructor() {
-    super('MySymbol', []);
-  }
-  withArgs(): Expr {
-    return new MySymbol();
-  }
-  override get isScalar(): boolean {
-    return false;
-  }
-}
-
-// ---- sympy.core.basic: Basic.rewrite ---------------------------------------------------
-
-/**
- * class MySin(Expr):
- *     def _eval_rewrite(self, rule, args, **hints):
- *         if rule == cos: return cos(pi/2 - x, evaluate=False)
- *         if rule == sqrt: return sqrt(1 - cos(x)**2)
- */
-class MySin extends sj.ExtensionExpr {
-  constructor(arg: Expr) {
-    super('MySin', [arg]);
-  }
-  withArgs(args: readonly Expr[]): Expr {
-    return new MySin(args[0]!);
-  }
-  override rewriteSelf(target: string, [a]: readonly Expr[]): Expr | undefined {
-    if (target === 'cos') return sj.fn('cos', [sj.sub(sj.mul(sj.pi, half), a!)], { evaluate: false });
-    if (target === 'sqrt') return sj.sqrt(sj.sub(1, sj.pow(sj.cos(a!), 2)));
-    return undefined;
-  }
-}
-/** The second MySin of the doctest only defines _eval_rewrite_as_cos. */
-class MySinCos extends sj.ExtensionExpr {
-  constructor(arg: Expr) {
-    super('MySin', [arg]);
-  }
-  withArgs(args: readonly Expr[]): Expr {
-    return new MySinCos(args[0]!);
-  }
-  override rewriteSelf(target: string, [a]: readonly Expr[]): Expr | undefined {
-    return target === 'cos' ? sj.fn('cos', [sj.sub(sj.mul(sj.pi, half), a!)], { evaluate: false }) : undefined;
-  }
-}
-
-// ---- sympy.core.function: expand ----------------------------------------------------------
-
-/**
- * class MyClass(Expr):
- *     def _eval_expand_double(self, *, force=False, **hints):
- *         if not force and len(self.args) > 4: return self
- *         return self.func(*(self.args + self.args))
- */
-class MyClass extends sj.ExtensionExpr {
-  constructor(...args: sj.ExprLike[]) {
-    super('MyClass', args.map((a) => sj.sympify(a)));
-  }
-  withArgs(args: readonly Expr[]): Expr {
-    return new MyClass(...args);
-  }
-  override expandSelf(hint: string, hints: Readonly<Record<string, unknown>>): Expr | undefined {
-    if (hint !== 'double') return undefined;
-    if (!hints['force'] && this.args.length > 4) return this;
-    return new MyClass(...this.args, ...this.args);
-  }
-}
+const { MyScalar, MySymbol, MySin, MySinRewriteAsCos, MyClass } = sympyChecks;
 const myA = () => new MyClass(1, 2, new MyClass(3, 4));
 const myB = () => new MyClass(1, 2, 3, 4, 5);
 
@@ -115,22 +38,12 @@ const ns: Record<string, sj.ExprLike | ((...args: Expr[]) => sj.ExprLike)> = { b
 
 // ---- sympy.simplify.simplify -------------------------------------------------------------
 
-/**
- * def my_measure(expr):
- *     count = count_ops(expr, visual=True).subs(POW, 10)
- *     count = count.replace(Symbol, type(S.One))
- */
-function myMeasure(e: Expr): Expr {
-  const count = sj.subs(sj.countOps(e, { visual: true }), [[new sj.Sym('POW'), 10]]);
-  return sj.replace(count, (u) => u instanceof sj.Sym, () => sj.S.One) as Expr;
-}
-
 /** A port, or one port per occurrence of a doctest source that occurs after different setup lines. */
 /** The simplify docstring example with a custom measure that penalizes powers. */
 function simplifyWithMeasure(): unknown {
   const [a, b] = sym('a b', { positive: true });
   const g = sj.add(sj.log(a!), sj.log(b!), sj.mul(sj.log(a!), sj.log(sj.pow(b!, -1))));
-  return sj.simplify(g, { measure: myMeasure });
+  return sj.simplify(g, { measure: sympyChecks.myMeasure });
 }
 
 // ---- sympy.tensor.tensor: dict updates and commutation groups ------------------------
@@ -324,6 +237,7 @@ export const PORTS: Record<string, (() => unknown) | readonly (() => unknown)[]>
     const { i0, i1, A, G } = commSetup();
     return sj.canonBp(sj.mul(G.at(i1), A.at(i0)));
   },
+  'sympy.core.expr:x in I.free_symbols': () => sympyChecks.containsExpr(sj.I.freeSymbols(), x),
   'sympy.core.expr:MyScalar().diff(MyScalar())': () => sj.diff(new MyScalar(), new MyScalar()),
 
   // DE = DifferentialExtension(log(x) + exp(x), x, handle_first='exp')
@@ -347,29 +261,29 @@ export const PORTS: Record<string, (() => unknown) | readonly (() => unknown)[]>
   // inc = lambda x: x + 1; dec = lambda x: x - 1
   // rl = minimize(inc, dec); rl(4) and rl = minimize(inc, dec, objective=lambda x: -x); rl(4)
   'sympy.strategies.core:rl(4)': [
-    () => sj.minimize((v: Expr) => sj.add(v, 1), (v: Expr) => sj.sub(v, 1))(sj.Rational.of(4)),
-    () => sj.minimize((v: Expr) => sj.add(v, 1), (v: Expr) => sj.sub(v, 1), { objective: (v: Expr) => sj.mul(-1, v) })(sj.Rational.of(4)),
+    () => sj.minimize(sympyChecks.inc, sympyChecks.dec)(sj.Rational.of(4)),
+    () => sj.minimize(sympyChecks.inc, sympyChecks.dec, { objective: sympyChecks.negated })(sj.Rational.of(4)),
   ],
   // tree = [(3, 2), (4, 1)]: a Python list is an array, a tuple a TreeTuple, and the types are the join keys
   'sympy.strategies.tree:treeapply(tree, {list: max, tuple: min})': () =>
-    sj.tree.treeapply([new sj.tree.TreeTuple(3, 2), new sj.tree.TreeTuple(4, 1)], new Map<sj.tree.TreeContainer, sj.tree.TreeFunction>([[Array, Math.max], [sj.tree.TreeTuple, Math.min]])),
+    sj.tree.treeapply([new sj.tree.TreeTuple(3, 2), new sj.tree.TreeTuple(4, 1)], new Map<sj.tree.TreeContainer, sj.tree.TreeFunction>([[Array, sympyChecks.pyMax], [sj.tree.TreeTuple, sympyChecks.pyMin]])),
   // add = lambda *args: sum(args); def mul(*args): (the product of args)
   'sympy.strategies.tree:treeapply(tree, {list: mul, tuple: add})': () =>
     sj.tree.treeapply(
       [new sj.tree.TreeTuple(3, 2), new sj.tree.TreeTuple(4, 1)],
-      new Map<sj.tree.TreeContainer, sj.tree.TreeFunction>([
-        [Array, (...a: number[]) => a.reduce((p, q) => p * q, 1)],
-        [sj.tree.TreeTuple, (...a: number[]) => a.reduce((p, q) => p + q, 0)],
-      ]),
+      new Map<sj.tree.TreeContainer, sj.tree.TreeFunction>([[Array, sympyChecks.productOfArgs], [sj.tree.TreeTuple, sympyChecks.sumOfArgs]]),
     ),
   // key = lambda x: x.as_coeff_Mul()[1]; count = lambda x: x.as_coeff_Mul()[0]
   // combine = lambda cnt, arg: cnt * arg; rl = glom(key, count, combine)
-  'sympy.strategies.rl:rl(Add(x, -x, 3*x, 2, 3, evaluate=False))': () =>
-    sj.glom(
+  'sympy.strategies.rl:rl(Add(x, -x, 3*x, 2, 3, evaluate=False))': () => {
+    // a symbol of the case's own (the module's x is also a result of other cases)
+    const s = new sj.Sym('x');
+    return sj.glom(
       (v) => sj.splitCoeff(v)[1],
       (v) => sj.splitCoeff(v)[0],
       (cnt, arg) => sj.mul(cnt, arg),
-    )(new sj.Add([x, sj.mul(-1, x), sj.mul(3, x), sj.Rational.of(2), sj.Rational.of(3)])),
+    )(new sj.Add([s, sj.mul(-1, s), sj.mul(3, s), sj.Rational.of(2), sj.Rational.of(3)]));
+  },
   // from sympy.unify.core import partition (an internal helper of the unification algorithm)
   'sympy.unify.core:partition((10, 20, 30, 40), [[0, 1, 2], [3]])': () =>
     new JsTuple(unifyPartition([10, 20, 30, 40].map((i) => sj.Rational.of(i)), [[0, 1, 2], [3]]).map((p) => new JsTuple(p))),
@@ -388,19 +302,19 @@ export const PORTS: Record<string, (() => unknown) | readonly (() => unknown)[]>
   'sympy.core.basic:(1 + x**(1 + y)).replace(\nlambda x: x.is_Pow and x.exp.is_Add and x.exp.args[0] == 1,\nlambda x: x.base**(1 - (x.exp - 1)))': () =>
     sj.replace(
       sj.add(1, sj.pow(x, sj.add(1, y))),
-      (e) => e instanceof sj.Pow && e.exp instanceof sj.Add && e.exp.args[0]!.key === sj.S.One.key,
-      (e) => sj.pow((e as sj.Pow).base, sj.sub(1, sj.sub((e as sj.Pow).exp, 1))),
+      sympyChecks.isPowOfOnePlus,
+      sympyChecks.powOfReflectedExponent,
     ),
   'sympy.core.basic:MySin(MySin(x)).rewrite(cos)': () => sj.rewrite(new MySin(new MySin(x)), 'cos'),
   'sympy.core.basic:MySin(x).rewrite(sqrt)': () => sj.rewrite(new MySin(x), 'sqrt'),
-  'sympy.core.basic:MySin(x).rewrite(cos)': () => sj.rewrite(new MySinCos(x), 'cos'),
+  'sympy.core.basic:MySin(x).rewrite(cos)': () => sj.rewrite(new MySinRewriteAsCos(x), 'cos'),
 
   'sympy.core.function:(1 + 42**f(x).diff(x)).replace(lambda arg: arg.is_Derivative,\n    lambda arg: arg.as_finite_difference())': () => {
     const f = sj.SymFunction('f');
     return sj.replace(
       sj.add(1, sj.pow(42, sj.diff(f(x), x))),
-      (e) => e instanceof sj.Derivative,
-      (e) => sj.asFiniteDifference(e as sj.Derivative),
+      (e) => sj.isInstance(e, 'Derivative'),
+      sympyChecks.derivativeAsFiniteDifference,
     );
   },
   // the combined series objects of sympy.series.formal (FormalPowerSeriesProduct, ...Compose, ...Inverse)
@@ -442,7 +356,7 @@ export const PORTS: Record<string, (() => unknown) | readonly (() => unknown)[]>
   'sympy.core.sympify:sympify(MyList2())': () => sj.sympify(new checks.MyList2()),
 
   'sympy.functions.elementary.miscellaneous:(x + 1/sqrt(x)).find(lambda i: i.is_Pow and abs(i.exp) is S.Half)': () =>
-    new JsSet(sj.find(sj.add(x, sj.pow(sj.sqrt(x), -1)), (e) => e instanceof sj.Pow && sj.abs(e.exp).key === half.key)),
+    new JsSet(sj.find(sj.add(x, sj.pow(sj.sqrt(x), -1)), sympyChecks.isPowOfHalf)),
 
   'sympy.simplify.simplify:simplify(g, measure=my_measure)': () => simplifyWithMeasure(),
   // the docstring of simplify, repeated in BasisDependent.simplify
@@ -542,7 +456,7 @@ export const PORTS: Record<string, (() => unknown) | readonly (() => unknown)[]>
 
   // ---- sympy.simplify.fu: a measure given as a lambda ----
   'sympy.simplify.fu:fu(sin(x)/cos(x), measure=lambda x: -x.count_ops()) # maximize op count': () =>
-    sj.fu(sj.mul(sj.sin(x), sj.pow(sj.cos(x), -1)), { measure: (e: Expr) => -sj.countOps(e) }),
+    sj.fu(sj.mul(sj.sin(x), sj.pow(sj.cos(x), -1)), { measure: sympyChecks.negatedCountOps }),
 
   // ---- sympy.sets: Range and DisjointUnion objects (the extractor does not serialize them) ----
   'sympy.sets.fancysets:Range(0, 10, 2).intersect(Interval(3, 7))': () => sj.Intersection(sj.Range.of(0, 10, 2), sj.Interval.of(3, 7)),

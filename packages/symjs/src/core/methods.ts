@@ -987,15 +987,21 @@ export type AtomFilter = Expr | ((a: Expr) => unknown) | { readonly prototype: E
  *
  * @remarks
  * For `(1 + x + 2*sin(y + I*pi)).atoms()`, SymPy displays `{1, 2, pi, y, x, I}`.
+ *
+ * A filter is a class or an instance standing for its SymPy class: `0`, `1`, `-1` and `1/2` select themselves
+ * (the classes Zero, One, NegativeOne and Half), another integer selects the integers, and the class
+ * `NumberSymbol` selects the number symbols other than the imaginary unit.
  * @param eIn - The input expression.
  * @param predicate - The predicate that selects matching expressions.
  * @returns The distinct matching atoms.
  * @see SymPy `sympy.core.basic.Basic.atoms`
  * @example
  * ```ts
- * import { atoms, ex } from '@symjs/symjs';
+ * import { NumberSymbol, S, SymNumber, atoms, ex } from '@symjs/symjs';
  *
  * atoms(ex`x + 2*sin(y + I*pi) + 1`); // => [1, x, 2, y, I, pi]
+ * atoms(ex`x + 2*sin(y + I*pi) + 1`, SymNumber, NumberSymbol); // => [1, 2, pi]
+ * atoms(ex`x + 2*sin(y + I*pi) + 1`, S.One); // => [1]
  * ```
  */
 export function atoms(eIn: ExprLike, predicate: (atom: Expr) => boolean): Expr[];
@@ -1007,12 +1013,15 @@ export function atoms(eIn: ExprLike, ...filters: AtomFilter[]): Expr[] {
   const accepts = (x: Expr, filter: AtomFilter): boolean => {
     if (filter === undefined) return x.args.length === 0;
     if (filter instanceof Expr) {
+      if (filter instanceof Rational && (filter.q === 1n ? filter.p >= -1n && filter.p <= 1n : filter.p === 1n && filter.q === 2n)) return x.key === filter.key;
       if (filter instanceof Rational && filter.isInteger) return x instanceof Rational && x.isInteger;
       if (filter instanceof Constant) return x instanceof Constant && x.name === filter.name;
       return Object.getPrototypeOf(filter).isPrototypeOf(x);
     }
     if (typeof filter !== 'function') throw new TypeError('atoms requires a type, representative atom or predicate');
     if (filter === SymFunction) return x instanceof Fn || x instanceof UndefFn;
+    const cls: unknown = filter;
+    if (cls === Constant) return x instanceof Constant && x.name !== 'I';
     if (filter.prototype instanceof Expr || filter.prototype === Expr.prototype || Object.hasOwn(filter, Symbol.hasInstance)) return x instanceof filter;
     return x.args.length === 0 && Reflect.apply(filter, undefined, [x]) === true;
   };
