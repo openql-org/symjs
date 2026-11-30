@@ -306,7 +306,8 @@ export function isqrt(value: bigint | Rational | Float): bigint {
   } else if (value instanceof Float) {
     if (value.mpf.man < 0n) throw new RangeError('n must be nonnegative');
     n = value.mpf.exp >= 0n ? value.mpf.man << value.mpf.exp : value.mpf.man >> -value.mpf.exp;
-  } else n = value;
+  } else if (typeof value !== 'bigint') throw new TypeError(`isqrt() argument must be an integer, not ${typeof value}`);
+  else n = value;
   if (n < 0n) throw new RangeError('n must be nonnegative');
   return integerNthroot(n, 2)[0];
 }

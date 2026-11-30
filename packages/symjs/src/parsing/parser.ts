@@ -16,7 +16,7 @@
 import type { Assumptions, ExprLike, FnName, RelOp, SpecialFnName } from '../core/nodes';
 import { Add, BoolAtom, Expr, Float, Integral, Limit, Mul, Order, Pow, Rational, Rel, S, Sym, impl } from '../core/nodes';
 import { exprHooks, type Sympifiable } from '../core/sympify';
-import { NotImplementedError, SympifyError } from '../core/errors';
+import { ExpressionSyntaxError, NotImplementedError, SympifyError } from '../core/errors';
 import { Product, Sum } from '../core/concrete';
 import { Subs } from '../core/subsnode';
 import { float } from '../numeric/floatctor';
@@ -95,7 +95,7 @@ function tokenize(src: string, offset: number, out: Token[]): void {
     if (/^\s*$/.test(src.slice(i))) return;
     re.lastIndex = i;
     const m = re.exec(src);
-    if (!m) throw new SyntaxError(`Unexpected character '${src[i]?.trim() || src.slice(i).trim()[0]}' at ${offset + i}`);
+    if (!m) throw new ExpressionSyntaxError(`Unexpected character '${src[i]?.trim() || src.slice(i).trim()[0]}' at ${offset + i}`);
     const pos = offset + i + (m[0].length - m[0].trimStart().length);
     if (m[1] !== undefined) out.push({ t: 'value', v: repeatingDecimal(m[1].replaceAll('_', '')), pos });
     else if (m[2] !== undefined) out.push({ t: 'num', v: m[2], pos });
@@ -223,7 +223,7 @@ const SPECIAL_NAMES: SpecialFnName[] = [
  */
 function argAt(args: readonly Expr[], i: number, name: string): Expr {
   const a = args[i];
-  if (a === undefined) throw new SyntaxError(`${name}() takes at least ${i + 1} arguments`);
+  if (a === undefined) throw new ExpressionSyntaxError(`${name}() takes at least ${i + 1} arguments`);
   return a;
 }
 
@@ -340,7 +340,7 @@ const isTuple = (a: Arg): a is readonly Expr[] => Array.isArray(a);
 /** The arguments of a call that does not take tuples. */
 function plainArgs(args: readonly Arg[], name: string): Expr[] {
   return args.map((a) => {
-    if (isTuple(a)) throw new SyntaxError(`${name}() does not take a tuple argument`);
+    if (isTuple(a)) throw new ExpressionSyntaxError(`${name}() does not take a tuple argument`);
     return a;
   });
 }
@@ -348,12 +348,12 @@ function plainArgs(args: readonly Arg[], name: string): Expr[] {
 /** The first argument (a call has at least one) and the others. */
 function splitArgs(args: readonly Arg[], name: string): [Expr, Arg[]] {
   const e = at(args, 0);
-  if (isTuple(e)) throw new SyntaxError(`${name}() does not take a tuple as its first argument`);
+  if (isTuple(e)) throw new ExpressionSyntaxError(`${name}() does not take a tuple as its first argument`);
   return [e, args.slice(1)];
 }
 
 function asSym(e: Expr, name: string): Sym {
-  if (!(e instanceof Sym)) throw new SyntaxError(`${name}(): ${e.toString()} is not a symbol`);
+  if (!(e instanceof Sym)) throw new ExpressionSyntaxError(`${name}(): ${e.toString()} is not a symbol`);
   return e;
 }
 
@@ -361,7 +361,7 @@ function asSym(e: Expr, name: string): Sym {
 function onlySymbol(e: Expr, name: string): Sym {
   const syms = [...e.freeSymbols()].filter((s) => s instanceof Sym);
   const [v] = syms;
-  if (v === undefined || syms.length > 1) throw new SyntaxError(`${name}() takes at least 2 arguments when the expression has not exactly one free symbol`);
+  if (v === undefined || syms.length > 1) throw new ExpressionSyntaxError(`${name}() takes at least 2 arguments when the expression has not exactly one free symbol`);
   return v;
 }
 
@@ -378,10 +378,10 @@ function variableCounts(e: Expr, args: readonly Arg[], name: string): [Expr, num
     const prev = vc.at(-1);
     if (isTuple(a)) {
       const [v, n] = a;
-      if (v === undefined || a.length !== 2 || !isCount(n)) throw new SyntaxError(`${name}(): expected (variable, count)`);
+      if (v === undefined || a.length !== 2 || !isCount(n)) throw new ExpressionSyntaxError(`${name}(): expected (variable, count)`);
       vc.push([v, Number(n.p)]);
     } else if (a instanceof Rational && a.isInteger && prev) {
-      if (!isCount(a)) throw new SyntaxError(`${name}(): expected (variable, count)`);
+      if (!isCount(a)) throw new ExpressionSyntaxError(`${name}(): expected (variable, count)`);
       prev[1] += Number(a.p) - 1;
     } else vc.push([a, 1]);
   }
@@ -390,11 +390,11 @@ function variableCounts(e: Expr, args: readonly Arg[], name: string): [Expr, num
 
 /** The limits (k, a, b) of Sum and Product. */
 function concreteLimits(args: readonly Arg[], name: string): [Sym, Expr, Expr][] {
-  if (!args.length) throw new SyntaxError(`${name}() needs limits (k, a, b)`);
+  if (!args.length) throw new ExpressionSyntaxError(`${name}() needs limits (k, a, b)`);
   return args.map((a) => {
     const t = isTuple(a) ? a : [];
     const [k, lo, hi] = t;
-    if (k === undefined || lo === undefined || hi === undefined || t.length !== 3) throw new SyntaxError(`${name}(): expected limits (k, a, b)`);
+    if (k === undefined || lo === undefined || hi === undefined || t.length !== 3) throw new ExpressionSyntaxError(`${name}(): expected limits (k, a, b)`);
     return [asSym(k, name), lo, hi];
   });
 }
@@ -406,7 +406,7 @@ function integral(args: readonly Arg[]): Expr {
   for (const l of lims.length ? lims : [onlySymbol(f, 'Integral')]) {
     const [v, a, b] = isTuple(l) ? l : [l];
     const n = isTuple(l) ? l.length : 1;
-    if (v === undefined || (n !== 1 && n !== 3)) throw new SyntaxError('Integral(): expected x, (x,) or (x, a, b)');
+    if (v === undefined || (n !== 1 && n !== 3)) throw new ExpressionSyntaxError('Integral(): expected x, (x,) or (x, a, b)');
     const x = asSym(v, 'Integral');
     e = a !== undefined && b !== undefined ? new Integral([e, x, a, b]) : new Integral([e, x]);
   }
@@ -444,7 +444,7 @@ function order(args: readonly Arg[]): Expr {
   const points: Expr[] = [];
   for (const a of rest) {
     const [v, p] = isTuple(a) ? a : [a, S.Zero];
-    if (v === undefined || p === undefined || (isTuple(a) && a.length !== 2)) throw new SyntaxError('O(): expected x or (x, point)');
+    if (v === undefined || p === undefined || (isTuple(a) && a.length !== 2)) throw new ExpressionSyntaxError('O(): expected x or (x, point)');
     vars.push(asSym(v, 'O'));
     points.push(p);
   }
@@ -480,7 +480,7 @@ const TUPLE_FUNCTIONS: Record<string, (args: readonly Arg[]) => Expr> = {
   },
   Subs: (args) => {
     const [e, [vs, ps, ...more]] = splitArgs(args, 'Subs');
-    if (vs === undefined || ps === undefined || more.length) throw new SyntaxError('Subs() takes an expression, variables and points');
+    if (vs === undefined || ps === undefined || more.length) throw new ExpressionSyntaxError('Subs() takes an expression, variables and points');
     return Subs(e, vs, ps);
   },
   O: order,
@@ -489,7 +489,7 @@ const TUPLE_FUNCTIONS: Record<string, (args: readonly Arg[]) => Expr> = {
     piecewise(
       ...args.map((a): [Expr, Expr] => {
         const [e, cond, ...more] = isTuple(a) ? a : [];
-        if (e === undefined || cond === undefined || more.length) throw new SyntaxError('Piecewise(): expected (expression, condition) pairs');
+        if (e === undefined || cond === undefined || more.length) throw new ExpressionSyntaxError('Piecewise(): expected (expression, condition) pairs');
         return [e, cond];
       }),
     ),
@@ -536,7 +536,7 @@ class Parser {
   private i = 0;
   private readonly symbols = new Map<string, Expr>();
 
-  constructor(private readonly tokens: Token[], private readonly opts: ParseOptions) {
+  constructor(private readonly tokens: Token[], private readonly opts: ParseOptions, private readonly template = false) {
     const s = opts.symbols;
     if (isSymbolList(s)) for (const sym of s) this.symbols.set(sym.name, sym);
     else if (s) for (const [k, v] of Object.entries(s)) this.symbols.set(k, v);
@@ -561,6 +561,11 @@ class Parser {
   /** The names of the locals that are expressions (calling one is a TypeError, as in Python). */
   private readonly localValues = new Set<string>();
 
+  /** Whether the token at an index is an arithmetic operator. */
+  private arithmeticAt(index: number): boolean {
+    const t = this.tokens[index];
+    return t !== undefined && t.t === 'op' && ['+', '-', '*', '/', '**'].includes(t.v);
+  }
   private peek(): Token {
     // the end token stops every rule, so the parser never reads past it
     return at(this.tokens, this.i);
@@ -579,12 +584,12 @@ class Parser {
     return token.t === 'name' && token.v === name;
   }
   private expectKeyword(name: string): void {
-    if (!this.isKeyword(name)) throw new SyntaxError(`Expected '${name}' at ${this.peek().pos}`);
+    if (!this.isKeyword(name)) throw new ExpressionSyntaxError(`Expected '${name}' at ${this.peek().pos}`);
     this.next();
   }
   private expect(v: string): void {
     const t = this.next();
-    if (t.t !== 'op' || t.v !== v) throw new SyntaxError(`Expected '${v}' at ${t.pos}`);
+    if (t.t !== 'op' || t.v !== v) throw new ExpressionSyntaxError(`Expected '${v}' at ${t.pos}`);
   }
 
   /** Is the transformation enabled ('implicit' enables all but the splitting of symbols, 'all' every one)? */
@@ -615,7 +620,7 @@ class Parser {
     const t = this.peek();
     if (t.t !== 'end') {
       const hint = t.t === 'name' || t.t === 'num' || (t.t === 'op' && t.v === '(') || t.t === 'value' ? ` (${missingProduct})` : '';
-      throw new SyntaxError(`Unexpected token at ${t.pos}${hint}`);
+      throw new ExpressionSyntaxError(`Unexpected token at ${t.pos}${hint}`);
     }
     return e;
   }
@@ -776,7 +781,7 @@ class Parser {
   private factorials(e0: Expr): Expr {
     let e = e0;
     for (let t = this.peek(); t.t === 'op' && /^!+$/.test(t.v); t = this.peek()) {
-      if (t.v.length > 2) throw new SyntaxError(`Unexpected '${t.v}' at ${t.pos}`);
+      if (t.v.length > 2) throw new ExpressionSyntaxError(`Unexpected '${t.v}' at ${t.pos}`);
       this.next();
       e = fn(t.v.length === 1 ? 'factorial' : 'factorial2', [e], { evaluate: !this.raw });
     }
@@ -819,14 +824,14 @@ class Parser {
       if (value.t === 'str') {
         this.next();
         dir = value.v;
-      } else if (keyword) throw new SyntaxError(`Expected a string at ${value.pos}`);
+      } else if (keyword) throw new ExpressionSyntaxError(`Expected a string at ${value.pos}`);
       else args.push(this.sum());
       if (!this.isOp(',')) break;
       this.next();
     }
     this.expect(')');
     const [e, z, z0] = args;
-    if (e === undefined || z === undefined || z0 === undefined || args.length !== 3) throw new SyntaxError(`${name}() takes an expression, a variable, a point and a direction`);
+    if (e === undefined || z === undefined || z0 === undefined || args.length !== 3) throw new ExpressionSyntaxError(`${name}() takes an expression, a variable, a point and a direction`);
     if (dir !== undefined && dir !== '+' && dir !== '-' && dir !== '+-') throw new RangeError(`direction must be one of '+', '-' or '+-', not ${dir}`);
     if (name === 'limit') return defined(parserHooks.limit, 'limit evaluation')(e, asSym(z, name), z0, dir ?? '+');
     // SymPy: the direction at an infinite point is fixed by the point
@@ -868,7 +873,7 @@ class Parser {
           if (nameOnly) this.next();
           const e = nameOnly ? this.symbolOf(nt.v) : this.atom();
           // without implicit application the argument is in parentheses
-          if (!this.isOp('(') && !this.enabled('implicitApplication')) throw new SyntaxError(`Expected '(' at ${this.peek().pos}`);
+          if (!this.isOp('(') && !this.enabled('implicitApplication')) throw new ExpressionSyntaxError(`Expected '(' at ${this.peek().pos}`);
           const arg = this.isOp('(') ? this.atom() : this.power();
           return this.pow2(knownFn([arg]), e);
         }
@@ -886,7 +891,7 @@ class Parser {
         // a function that is not applied: Python multiplies or raises the function class (sin x, sin**2(x))
         if (knownFn !== undefined && this.enabled('implicitMultiplication') && !this.isOp('(')) {
           if (this.isOp('**') || this.isOp('^')) throw new TypeError(`unsupported operand: the function ${t.v} raised to a power`);
-          if (this.startsFactor()) throw new SyntaxError(`the function ${t.v} is not applied at ${t.pos}`);
+          if (this.startsFactor()) throw new ExpressionSyntaxError(`the function ${t.v} is not applied at ${t.pos}`);
         }
         // with implicit multiplication a known symbol before '(' multiplies (x(y + 1))
         const tupleFn = this.localFns.has(t.v) ? undefined : TUPLE_FUNCTIONS[t.v] ?? parserHooks.tupleConstructors.get(t.v);
@@ -906,6 +911,10 @@ class Parser {
           this.expect(')');
           return tupleFn ? tupleFn(args) : f(plainArgs(args, t.v));
         }
+        // a function that is an operand of arithmetic: Python cannot add or multiply the function class (O + 1)
+        if (!this.template && (knownFn !== undefined || tupleFn !== undefined) && !this.symbols.has(t.v) && !this.localFns.has(t.v) && (this.arithmeticAt(this.i) || this.arithmeticAt(this.i - 2))) {
+          throw new TypeError(`unsupported operand: the function ${t.v} is not applied at ${t.pos}`);
+        }
         return this.symbolOf(t.v);
       }
       case 'op':
@@ -914,11 +923,11 @@ class Parser {
           this.expect(')');
           return e;
         }
-        throw new SyntaxError(`Unexpected '${t.v}' at ${t.pos}`);
+        throw new ExpressionSyntaxError(`Unexpected '${t.v}' at ${t.pos}`);
       case 'str':
-        throw new SyntaxError(`Unexpected string at ${t.pos}`);
+        throw new ExpressionSyntaxError(`Unexpected string at ${t.pos}`);
       case 'end':
-        throw new SyntaxError('Unexpected end of input');
+        throw new ExpressionSyntaxError('Unexpected end of input');
     }
   }
 }
@@ -998,5 +1007,5 @@ export function ex(strings: TemplateStringsArray, ...values: (ExprLike | Sympifi
     }
   });
   tokens.push({ t: 'end', pos: offset });
-  return new Parser(tokens, { symbols }).parse();
+  return new Parser(tokens, { symbols }, true).parse();
 }

@@ -142,7 +142,7 @@ export type {
   RelOp,
 } from './core/nodes';
 export { sympify, sympifyMethod, converter } from './core/sympify';
-export type { Sympifiable } from './core/sympify';
+export type { Sympifiable, SympifyOptions } from './core/sympify';
 export {
   add,
   mul,

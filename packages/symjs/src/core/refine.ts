@@ -25,6 +25,7 @@ import { BoolOp, and, not, or, xor } from './boolalg';
 import type { Truth } from './truth';
 import { at, getOrThrow, pair } from './guard';
 import { SympifyError } from './errors';
+import { BooleanKind, type Kind } from './kind';
 
 /** Predicate names of Q (SymPy Q.<name>). */
 export type PredicateName =
@@ -143,6 +144,15 @@ export class AppliedPredicate extends ExtensionExpr {
    */
   get arg(): Expr {
     return at(this.args, 0);
+  }
+  /**
+   * Reports the kind of the application: a predicate applied to arguments is a boolean.
+   *
+   * @returns BooleanKind.
+   * @see SymPy `sympy.logic.boolalg.Boolean.kind`
+   */
+  override kindSelf(): Kind {
+    return BooleanKind;
   }
   /**
    * Formats the node in LaTeX using the supplied child printer.
