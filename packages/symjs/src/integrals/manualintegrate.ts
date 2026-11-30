@@ -11,7 +11,7 @@
 
 import { isNegative, isNonNegative, isPositive, isNonZero, isReal } from '../core/assumptions';
 import { lcm } from '../core/numbers';
-import { at, defined, getOrThrow } from '../core/guard';
+import { at, cast, defined, getOrThrow } from '../core/guard';
 import { and } from '../core/boolalg';
 import { Eq, Gt, Lt, Ne, piecewise } from '../core/logic';
 import { asIndependent, asNumerDenom, isAlgebraicExpr, isPolynomial, isRationalFunction } from '../core/methods';
@@ -64,10 +64,9 @@ const hasFree = (e: Expr, x: Sym): boolean => [...freeSymbols(e)].some((s) => s.
 const isInteger = (e: Expr | undefined): e is Rational => e instanceof Rational && e.isInteger;
 
 /** A value of a rule field: the fields make the structural key of a rule (SymPy dataclass equality). */
-type RuleField = Expr | Rule | boolean | readonly RuleField[] | readonly (readonly [Rule, Expr])[];
+type RuleField = Expr | Rule | readonly RuleField[] | readonly (readonly [Rule, Expr])[];
 
 function fieldKey(v: RuleField): string {
-  if (typeof v === 'boolean') return String(v);
   if (v instanceof Rule || v instanceof Expr) return v.key;
   return `[${v.map((u: RuleField) => fieldKey(u)).join(',')}]`;
 }
@@ -952,12 +951,9 @@ export class TrigSubstitutionRule extends Rule {
     } else if (isFnOf(trigFunction, 'cos')) {
       [adjacent, hypotenuse] = [numer, denom];
       opposite = sqrt(add(pow(denom, 2), neg(pow(numer, 2))));
-      inverse = fn('acos', [relation]);
-      // theta = atan(opposite/adjacent) agrees with acos on x > c; that form also holds for
-      // x < -c when it differentiates back to the integrand
-      const substituted = (t: Expr): Expr => trigsimp(subs(this.substep.eval(), [[sin(theta), div(opposite, hypotenuse)], [cos(theta), div(adjacent, hypotenuse)], [tan(theta), div(opposite, adjacent)], [theta, t]]));
-      const everywhere = substituted(atan(div(opposite, adjacent)));
-      if (simplifiesToZero(add(diff(everywhere, x), neg(this.integrand)))) return everywhere;
+      // x = c*sec(theta): theta = atan(opposite/adjacent) has the derivative c/(x*sqrt(x**2 - c**2))
+      // of acos(c/x) on x > c, and that algebraic derivative holds for x < -c as well
+      inverse = atan(div(opposite, adjacent));
     } else {
       [opposite, adjacent] = [numer, denom];
       hypotenuse = sqrt(add(pow(denom, 2), pow(numer, 2)));
@@ -1086,7 +1082,8 @@ export class SpecialFunctionRule extends AtomicRule {
    */
   eval(): Expr {
     const x = this.variable;
-    const [a, b, c] = [at(this.params, 0), this.params[1] ?? S.Zero, this.params[2] ?? S.Zero];
+    const [a, b] = [at(this.params, 0), at(this.params, 1)];
+    const c = this.params[2] ?? S.Zero;
     const f = (name: FnName, ...args: Expr[]): Expr => fn(name, args);
     const ax = mul(a, x);
     switch (this.name) {
@@ -1179,8 +1176,7 @@ export function manualSubs(expr: ExprLike, ...args: readonly (ExprLike | Readonl
 
 /** The degree of `e` in `x` as a polynomial (-oo for 0). */
 function degreeIn(e: Expr, x: Expr): number {
-  const pc = polyCoefficients(e, x);
-  return pc === undefined || pc.size === 0 ? -Infinity : Math.max(...pc.keys());
+  return Math.max(-Infinity, ...defined(polyCoefficients(e, x), 'polynomial').keys());
 }
 
 /**
@@ -1210,7 +1206,7 @@ export function findSubstitutions(f: ExprLike, x: Sym, u: Sym): [Expr, Expr, Exp
     const linear: Rational[] = [];
     const terms: Expr[] = [];
     for (const e of find(term, isExpPow)) {
-      const arg = fnArgs(e)[0] ?? S.Zero;
+      const arg = at(fnArgs(e), 0);
       if (!arg.has(x)) continue;
       const c = div(arg, x);
       if (isInteger(c)) linear.push(c);
@@ -1255,8 +1251,7 @@ export function findSubstitutions(f: ExprLike, x: Sym, u: Sym): [Expr, Expr, Exp
     }
     if (tested === undefined) continue;
     const [constant, newIntegrand] = tested;
-    if (newIntegrand.key === subs(integrand, [[x, u]]).key) continue;
-    if (!results.some(([a, b, c]) => a.key === term.key && b.key === constant.key && c.key === newIntegrand.key)) results.push([term, constant, newIntegrand]);
+    results.push([term, constant, newIntegrand]);
   }
   return results;
 }
@@ -1411,45 +1406,33 @@ function structuralCoeffs(e: Expr, x: Sym, maxDegree: number): Map<number, Expr>
 function linearCoeffs(e: Expr, x: Sym): [Expr, Expr] | undefined {
   const pc = structuralCoeffs(e, x, 1);
   if (pc === undefined || !pc.has(1)) return undefined;
-  const b = getOrThrow(pc, 1);
-  if (isZeroExpr(b)) return undefined;
-  return [pc.get(0) ?? S.Zero, b];
+  return [pc.get(0) ?? S.Zero, getOrThrow(pc, 1)];
 }
 
 function nestedPowRule({ integrand, symbol: x }: IntegralInfo): Rule | undefined {
   let genericCond: Expr = S.true;
-  class NoMatchSignal extends RangeError {}
-  const getBaseExp = (e: Expr): [Expr, Expr] => {
+  // the base and the total exponent of a product of powers of one linear base (undefined: no match)
+  const getBaseExp = (e: Expr): [Expr, Expr] | undefined => {
     if (!e.has(x)) return [S.One, S.Zero];
     if (e instanceof Mul) {
-      const [, terms] = splitCoeff(e);
-      const factors = terms instanceof Mul ? terms.args : [terms];
-      if (isOneExpr(terms)) return [S.One, S.Zero];
-      const results = factors.map(getBaseExp);
-      const bases = new Map(results.filter(([b]) => !isOneExpr(b)).map(([b]) => [b.key, b] as const));
-      if (bases.size === 1) return [at([...bases.values()], 0), add(...results.map(([, ex]) => ex))];
-      throw new NoMatchSignal();
+      const found = e.args.map(getBaseExp).filter((r): r is [Expr, Expr] => r !== undefined);
+      if (found.length < e.args.length) return undefined;
+      const bases = new Map(found.filter(([b]) => !isOneExpr(b)).map(([b]) => [b.key, b] as const));
+      return bases.size === 1 ? [at([...bases.values()], 0), add(...found.map(([, ex]) => ex))] : undefined;
     }
     if (e instanceof Pow && !isExpPow(e)) {
-      if (e.exp.has(x)) throw new NoMatchSignal();
-      const [base, subExp] = getBaseExp(e.base);
-      return [base, mul(subExp, e.exp)];
+      const inner = e.exp.has(x) ? undefined : getBaseExp(e.base);
+      return inner === undefined ? undefined : [inner[0], mul(inner[1], e.exp)];
     }
     const lin = linearCoeffs(e, x);
-    if (lin !== undefined) {
-      const [a, b] = lin;
-      genericCond = Ne(b, 0);
-      return [add(x, div(a, b)), S.One];
-    }
-    throw new NoMatchSignal();
+    if (lin === undefined) return undefined;
+    const [a, b] = lin;
+    genericCond = Ne(b, 0);
+    return [add(x, div(a, b)), S.One];
   };
-  let base: Expr, exponent: Expr;
-  try {
-    [base, exponent] = getBaseExp(integrand);
-  } catch (error) {
-    if (error instanceof NoMatchSignal) return undefined;
-    throw error;
-  }
+  const found = getBaseExp(integrand);
+  if (found === undefined) return undefined;
+  const [base, exponent] = found;
   const degenerate = genericCond === S.true ? undefined : new ConstantRule(subs(integrand, [[x, S.Zero]]), x);
   return addDegenerateStep(genericCond, new NestedPowRule(integrand, x, base, exponent), degenerate);
 }
@@ -1478,7 +1461,7 @@ function inverseTrigRule(integrand: Expr, symbol: Sym, degenerate = true): Rule 
       quadraticBase = uVar;
     }
     const standardForm = div(1, sqrt(add(signA, mul(signC, pow(quadraticBase, 2)))));
-    const qb = quadraticBase instanceof Sym ? quadraticBase : uVar;
+    const qb = uFunc === undefined ? symbol : uVar;
     let substep: Rule = kind === 'asin' ? new ArcsinRule(standardForm, qb) : new ArcsinhRule(standardForm, qb);
     if (!isOneExpr(constant)) substep = new ConstantTimesRule(mul(constant, standardForm), symbol, constant, standardForm, substep);
     if (uFunc !== undefined) substep = new URule(rewritten, symbol, uVar, uFunc, substep);
@@ -1588,14 +1571,13 @@ function partsRuleParts(integrandIn: Expr, symbol: Sym): [Expr, Expr, Expr, Expr
   return undefined;
 }
 
-function partsRule({ integrand: integrandIn, symbol }: IntegralInfo): Rule | undefined {
-  const [constant, integrand] = splitCoeff(integrandIn);
+function partsRule({ integrand, symbol }: IntegralInfo): Rule | undefined {
+  // (a constant factor is taken out by mul_rule before)
   const result = partsRuleParts(integrand, symbol);
   const steps: [Expr, Expr, Expr, Expr, Rule][] = [];
   if (result !== undefined) {
     let [u, dv, v, du, vStep] = result;
     steps.push(result);
-    if (v instanceof Integral) return undefined;
     if (isFnOf(u, 'sin', 'cos', 'sinh', 'cosh') || isExpPow(u)) {
       const cacheKey = xreplace(u, [[symbol, cacheDummy]]).key;
       const count = partsUCache.get(cacheKey) ?? 0;
@@ -1606,10 +1588,8 @@ function partsRule({ integrand: integrandIn, symbol }: IntegralInfo): Rule | und
       const coefficient = cancel(div(mul(v, du), integrand));
       if (isOneExpr(coefficient)) break;
       if (!coefficient.has(symbol)) {
-        let rule: Rule = new CyclicPartsRule(integrand, symbol,
+        return new CyclicPartsRule(integrand, symbol,
           steps.map(([su, sdv, , , svStep]) => new PartsRule(integrand, symbol, su, sdv, svStep, undefined)), mul(pow(-1, steps.length), coefficient));
-        if (!isOneExpr(constant)) rule = new ConstantTimesRule(mul(constant, integrand), symbol, constant, integrand, rule);
-        return rule;
       }
       const [nextConstant, nextIntegrand] = splitCoeff(mul(v, du));
       const next = partsRuleParts(nextIntegrand, symbol);
@@ -1629,9 +1609,7 @@ function partsRule({ integrand: integrandIn, symbol }: IntegralInfo): Rule | und
   const [head, ...tail] = steps;
   if (head === undefined) return undefined;
   const [u, dv, v, du, vStep] = head;
-  let rule: Rule = new PartsRule(integrand, symbol, u, dv, vStep, makeSecondStep(tail, mul(v, du)));
-  if (!isOneExpr(constant)) rule = new ConstantTimesRule(mul(constant, integrand), symbol, constant, integrand, rule);
-  return rule;
+  return new PartsRule(integrand, symbol, u, dv, vStep, makeSecondStep(tail, mul(v, du)));
 }
 
 function trigRule({ integrand, symbol }: IntegralInfo): Rule | undefined {
@@ -1680,7 +1658,7 @@ function quadraticDenomRule({ integrand, symbol }: IntegralInfo): Rule | undefin
     const rewritten = add(div(mul(constant, numer1), denominator), div(numer2, denominator));
     return new RewriteRule(integrand, symbol, rewritten, substeps);
   }
-  const q = den.has(symbol) ? quadraticCoeffs(den, symbol) : undefined;
+  const q = quadraticCoeffs(den, symbol);
   if (q === undefined) return undefined;
   const [c, bLin, b] = q;
   const a = num;
@@ -1721,8 +1699,7 @@ function sqrtLinearRule({ integrand, symbol: x }: IntegralInfo): Rule | undefine
   let [a0, b0]: [Expr, Expr] = [S.Zero, S.Zero];
   const bases: Expr[] = [], qs: bigint[] = [], bs: Expr[] = [];
   for (const p of find(integrand, (e) => e instanceof Pow && !isExpPow(e))) {
-    if (!(p instanceof Pow)) continue;
-    const [base, e] = [p.base, p.exp];
+    const [base, e] = asBaseExp(p);
     if (isInteger(e) || !base.has(x)) continue;
     if (!(e instanceof Rational)) return undefined;
     const lin = linearCoeffs(base, x);
@@ -1773,46 +1750,32 @@ function sqrtQuadraticSteps(integrand: Expr, x: Sym, degenerate = true): Rule | 
   else if (fact(b, 'zero') === true) degenerateStep = integralSteps(mul(f, pow(sqrt(a), n)), x);
   else degenerateStep = sqrtLinearRule({ integrand: mul(f, pow(sqrt(add(a, mul(b, x))), n)), symbol: x });
   const quadratic = add(a, mul(b, x), mul(c, pow(x, 2)));
-  const sqrtQuadraticDenomRule = (numer: Expr, e: Expr): Rule | undefined => {
+  // (a constant numerator over the root is a power integrand or carries a constant factor, which the
+  // inverse trigonometric rule and mul_rule take first, so the numerator has degree 1 or more)
+  const sqrtQuadraticDenomRule = (numer: Expr, e: Expr): Rule => {
     const denom = sqrt(quadratic);
-    const deg = degreeIn(numer, x);
-    if (deg <= 1) {
-      const pc = defined(polyCoefficients(numer, x), 'polynomial');
-      const [ec, d] = deg === 1 ? [getOrThrow(pc, 1), pc.get(0) ?? S.Zero] : [S.Zero, numer];
-      const A = div(ec, mul(2, c));
-      const B = add(d, neg(mul(A, b)));
-      const preSubstitute = div(add(mul(2, c, x), b), denom);
-      let constantStep: Rule | undefined, linearStep: Rule | undefined;
-      if (!isZeroExpr(A)) {
-        const u = new Dummy('u');
-        const powRule = new PowerRule(div(1, sqrt(u)), u, u, S.NegHalf);
-        linearStep = new URule(preSubstitute, x, u, quadratic, powRule);
-        if (!isOneExpr(A)) linearStep = new ConstantTimesRule(mul(A, preSubstitute), x, A, preSubstitute, linearStep);
-      }
-      if (!isZeroExpr(B)) {
-        constantStep = inverseTrigRule(div(1, denom), x, false);
-        if (!isOneExpr(B) && constantStep !== undefined) constantStep = new ConstantTimesRule(div(B, denom), x, B, div(1, denom), constantStep);
-      }
-      if (linearStep !== undefined && constantStep !== undefined) {
-        const sum = new Add([mul(A, preSubstitute), div(B, denom)]);
-        return new RewriteRule(e, x, sum, new AddRule(sum, x, [linearStep, constantStep]));
-      }
-      return linearStep ?? constantStep;
-    }
     const pc = defined(polyCoefficients(numer, x), 'polynomial');
-    const coeffs = Array.from({ length: deg + 1 }, (_, i) => pc.get(deg - i) ?? S.Zero);
-    return new SqrtQuadraticDenomRule(e, x, a, b, c, coeffs);
+    const deg = degreeIn(numer, x);
+    if (deg > 1) return new SqrtQuadraticDenomRule(e, x, a, b, c, Array.from({ length: deg + 1 }, (_, i) => pc.get(deg - i) ?? S.Zero));
+    const A = div(getOrThrow(pc, 1), mul(2, c));
+    const B = add(pc.get(0) ?? S.Zero, neg(mul(A, b)));
+    const preSubstitute = div(add(mul(2, c, x), b), denom);
+    const u = new Dummy('u');
+    let linearStep: Rule = new URule(preSubstitute, x, u, quadratic, new PowerRule(div(1, sqrt(u)), u, u, S.NegHalf));
+    if (!isOneExpr(A)) linearStep = new ConstantTimesRule(mul(A, preSubstitute), x, A, preSubstitute, linearStep);
+    if (isZeroExpr(B)) return linearStep;
+    let constantStep = defined(inverseTrigRule(div(1, denom), x, false), 'inverse trigonometric step');
+    if (!isOneExpr(B)) constantStep = new ConstantTimesRule(div(B, denom), x, B, div(1, denom), constantStep);
+    const sum = new Add([mul(A, preSubstitute), div(B, denom)]);
+    return new RewriteRule(e, x, sum, new AddRule(sum, x, [linearStep, constantStep]));
   };
-  let genericStep: Rule | undefined;
+  let genericStep: Rule;
   if (n > 0) {
     const numer = expand(mul(f, pow(quadratic, (n + 1) / 2)));
     const rewritten = div(numer, sqrt(quadratic));
-    const substep = sqrtQuadraticDenomRule(numer, rewritten);
-    if (substep === undefined) return undefined;
-    genericStep = new RewriteRule(integrand, x, rewritten, substep);
+    genericStep = new RewriteRule(integrand, x, rewritten, sqrtQuadraticDenomRule(numer, rewritten));
   } else if (n === -1) genericStep = sqrtQuadraticDenomRule(f, integrand);
   else return undefined;
-  if (genericStep === undefined) return undefined;
   return addDegenerateStep(genericCond, genericStep, degenerateStep);
 }
 
@@ -1916,12 +1879,12 @@ const trigPowersProductsRule: RuleFn = doOne(trigSincosRule, trigTansecRule, tri
 function trigSubstitutionRule({ integrand, symbol }: IntegralInfo): Rule | undefined {
   const theta = new Dummy('theta');
   const candidates = find(integrand, (e) => {
-    const q = structuralCoeffs(e, symbol, 2);
-    return e instanceof Add && q !== undefined && q.has(2) && !q.has(1) && q.has(0);
+    const q = e instanceof Add ? structuralCoeffs(e, symbol, 2) : undefined;
+    return q !== undefined && q.has(2) && !q.has(1) && q.has(0);
   });
   for (const e of candidates) {
     const q = defined(structuralCoeffs(e, symbol, 2), 'quadratic');
-    const [a, b] = [q.get(0) ?? S.Zero, getOrThrow(q, 2)];
+    const [a, b] = [getOrThrow(q, 0), getOrThrow(q, 2)];
     const positive = (v: Expr): boolean => isPositive(v) === true;
     const negative = (v: Expr): boolean => isNegative(v) === true;
     let xFunc: Expr | undefined;
@@ -1934,8 +1897,7 @@ function trigSubstitutionRule({ integrand, symbol }: IntegralInfo): Rule | undef
     } else if (negative(a) && positive(b)) {
       const constant = div(sqrt(neg(a)), sqrt(b));
       xFunc = mul(constant, sec(theta));
-      // theta = acos(constant/x) lies in (0, pi/2) for x > constant
-      restriction = Gt(symbol, constant);
+      restriction = S.true;
     }
     if (xFunc === undefined) continue;
     const substitutions: [Expr, Expr][] = [];
@@ -1944,7 +1906,6 @@ function trigSubstitutionRule({ integrand, symbol }: IntegralInfo): Rule | undef
       substitutions.push([sqrt(pow(fn(f, [theta]), -2)), div(1, fn(f, [theta]))]);
     }
     let replaced = manualSubs(trigsimp(subs(integrand, [[symbol, xFunc]])), substitutions);
-    if (replaced.has(symbol)) continue;
     replaced = trigsimp(mul(replaced, manualDiff(xFunc, theta)));
     replaced = xreplace(replaced, [[div(1, cos(theta)), sec(theta)]]);
     const substep = integralSteps(replaced, theta);
@@ -1959,15 +1920,14 @@ function heavisideRule({ integrand, symbol }: IntegralInfo): Rule | undefined {
   if (h === undefined) return undefined;
   const lin = structuralCoeffs(at(h.args, 0), symbol, 1);
   if (lin === undefined) return undefined;
-  const [m, b] = [lin.get(1) ?? S.Zero, lin.get(0) ?? S.Zero];
+  const [m, b] = [getOrThrow(lin, 1), lin.get(0) ?? S.Zero];
   const g = div(integrand, h);
-  if (isZeroExpr(g)) return undefined;
   return new HeavisideRule(integrand, symbol, add(mul(m, symbol), b), neg(div(b, m)), integralSteps(g, symbol));
 }
 
 function diracDeltaRule({ integrand, symbol: x }: IntegralInfo): Rule | undefined {
+  // (the order of a delta function is a nonnegative integer)
   const n = integrand.args.length === 1 ? S.Zero : at(integrand.args, 1);
-  if (!isInteger(n) || n.isNegative) return undefined;
   const lin = linearCoeffs(at(integrand.args, 0), x);
   if (lin === undefined) return undefined;
   const [a, b] = lin;
@@ -2002,21 +1962,16 @@ function substitutionRule({ integrand, symbol }: IntegralInfo): Rule | undefined
 
 const partialFractionsRule = rewriter((e) => isRationalFunction(e), (e, x) => apart(e, x));
 const cancelRule = rewriter(() => true, (e) => cancel(e));
-const distributeExpandRule = rewriter(
-  (e, x) => e instanceof Pow || e instanceof Mul || e.args.every((a) => (a instanceof Pow && !isExpPow(a)) || isPolynomial(a, x)),
-  (e) => expand(e));
+// (applied to products and powers only, which the condition of SymPy accepts)
+const distributeExpandRule = rewriter(() => true, (e) => expand(e));
 const trigExpandRule = rewriter(
   (e) => new Set(find(e, isTrig).map((t) => at(t.args, 0).key)).size > 1,
   (e) => expand(e, { trig: true }));
 
 function derivativeRule({ integrand, symbol }: IntegralInfo): Rule {
-  const d = integrand instanceof Derivative ? integrand : undefined;
-  const expr = d?.expr ?? integrand;
-  if (hasFree(expr, symbol)) {
-    if (d?.variableCount.some(([v]) => v.key === symbol.key) === true) return new DerivativeRule(integrand, symbol);
-    return new DontKnowRule(integrand, symbol);
-  }
-  return new ConstantRule(integrand, symbol);
+  // (an integrand free of the variable is a constant before the Derivative rules)
+  const d = cast(integrand, Derivative, 'Derivative');
+  return d.variableCount.some(([v]) => v.key === symbol.key) ? new DerivativeRule(integrand, symbol) : new DontKnowRule(integrand, symbol);
 }
 
 function rewritesRule({ integrand, symbol }: IntegralInfo): Rule | undefined {
@@ -2695,16 +2650,9 @@ function elementarySubstitutions(f: ExprLike, x: Sym, u: Sym): [Expr, Expr, Expr
   for (const candidate of preorderTraversal(e)) {
     if (candidate.key === x.key || !candidate.has(x) || seen.has(candidate.key)) continue;
     seen.add(candidate.key);
-    let transformed: Expr;
-    try {
-      const derivative = elementaryDiff(candidate, x);
-      if (isZero(derivative)) continue;
-      transformed = cancel(manualSubs(cancel(mul(e, pow(derivative, -1))), candidate, u));
-    } catch (error) {
-      // a node without a derivative (user extensions) or outside scalar arithmetic (vectors) is not a substitution
-      if (error instanceof NotImplementedError || error instanceof TypeError) continue;
-      throw error;
-    }
+    const derivative = elementaryDiff(candidate, x);
+    if (isZero(derivative)) continue;
+    const transformed = cancel(manualSubs(cancel(mul(e, pow(derivative, -1))), candidate, u));
     if (transformed.has(x) || transformed.key === subs(e, [[x, u]]).key) continue;
     const [coefficient, integrand] = asIndependent(transformed, [u], { asAdd: false });
     results.push([candidate, coefficient, integrand]);

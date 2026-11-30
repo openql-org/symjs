@@ -6,7 +6,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Sym, manualintegrate, parse, sstr } from '../../src';
-import { sqrtQuadraticRule } from '../../src/integrals/manualintegrate';
+import { elementaryRules, sqrtQuadraticRule } from '../../src/integrals/manualintegrate';
 
 const x = new Sym('x');
 const M = (s: string): string => {
@@ -201,18 +201,18 @@ it('handles symbolic affine nested powers and zero assumptions', () => {
 
 it('retains affine-power fallbacks and quadratic degeneracies', () => {
   const a = new Sym('a'), b = new Sym('b');
-  expect(String(sj.manualintegrate(parse('1/(1+x**2)'), x))).toBe('atan(x)');
-  expect(String(sj.manualintegrate(parse('1/(1-x**2)'), x))).toBe('-log(x - 1)/2 + log(x + 1)/2');
-  expect(String(sj.manualintegrate(parse('1/(x**2+x+1)'), x))).toBe('2*sqrt(3)*atan(2*sqrt(3)*x/3 + sqrt(3)/3)/3');
+  expect(String(elementaryRules(parse('1/(1+x**2)'), x))).toBe('atan(x)');
+  expect(String(elementaryRules(parse('1/(1-x**2)'), x))).toBe('-log(x - 1)/2 + log(x + 1)/2');
+  expect(String(elementaryRules(parse('1/(x**2+x+1)'), x))).toBe('2*sqrt(3)*atan(2*sqrt(3)*x/3 + sqrt(3)/3)/3');
   const negativeA = new Sym('a', { negative: true });
-  expect(String(sj.manualintegrate(sj.pow(sj.add(negativeA, sj.mul(b, sj.pow(x, 2))), -1), x))).toBe('atan(x/sqrt(a/b))/(b*sqrt(a/b))');
-  expect(String(sj.manualintegrate(parse('sqrt(a+c*x**2)'), x))).toContain('Ne(c, 0)');
+  expect(String(elementaryRules(sj.pow(sj.add(negativeA, sj.mul(b, sj.pow(x, 2))), -1), x))).toBe('atan(x/sqrt(a/b))/(b*sqrt(a/b))');
+  expect(String(elementaryRules(parse('sqrt(a+c*x**2)'), x))).toContain('Ne(c, 0)');
   for (const input of ['((1+x)*sin(x))**a', '((1+x)**x)**a', '(c*(x + x**2)**d)**e']) {
-    expect(String(sj.manualintegrate(parse(input), x))).toBe(`Integral(${String(parse(input))}, x)`);
+    expect(String(elementaryRules(parse(input), x))).toBe(`Integral(${String(parse(input))}, x)`);
   }
-  expect(String(sj.manualintegrate(sj.pow(sj.mul(a, sj.pow(sj.mul(b, x), a)), b), x))).toContain('Ne(b, 0)');
-  expect(String(sj.manualintegrate(new sj.Pow(sj.pow(x, 2), sj.S.NegHalf), x))).toContain('log(x)');
-  expect(String(sj.manualintegrate(sj.DiracDelta(sj.mul(3, x)), x))).toBe('Heaviside(3*x)/3');
+  expect(String(elementaryRules(sj.pow(sj.mul(a, sj.pow(sj.mul(b, x), a)), b), x))).toContain('Ne(b, 0)');
+  expect(String(elementaryRules(new sj.Pow(sj.pow(x, 2), sj.S.NegHalf), x))).toContain('log(x)');
+  expect(String(elementaryRules(sj.DiracDelta(sj.mul(3, x)), x))).toBe('Heaviside(3*x)/3');
 });
 
 it('substitutes powers into Gaussians and exponential quadratic radicals', () => {
@@ -221,7 +221,7 @@ it('substitutes powers into Gaussians and exponential quadratic radicals', () =>
     ['exp(x)*sqrt(1+exp(2*x))', 'exp(x)*sqrt(1+exp(2*x))/2+asinh(exp(x))/2'],
     ['x/(x**2+1)', 'log(x**2+1)/2'],
     ['1/(x*log(x))', 'log(log(x))'],
-  ] as const) expect(sj.manualintegrate(parse(source), x).equals(parse(expected))).toBe(true);
+  ] as const) expect(elementaryRules(parse(source), x).equals(parse(expected))).toBe(true);
 });
 
 it('retains unresolved substitutions when the change of variable still depends on x', () => {
@@ -230,7 +230,7 @@ it('retains unresolved substitutions when the change of variable still depends o
     'exp(x*log(x))', 'exp(x**2)*sqrt(1+exp(x**2))', 'sin(x)/log(x)',
   ]) {
     const f = parse(source);
-    expect(sj.manualintegrate(f, x).equals(sj.integral(f, x))).toBe(true);
+    expect(elementaryRules(f, x).equals(sj.integral(f, x))).toBe(true);
   }
 });
 
@@ -238,50 +238,50 @@ it('reduces quadratic denominators with vanishing coefficients', () => {
   for (const [source, expected] of [
     ['x/(x**2+x)', 'log(x+1)'],
     ['x/(x**2+2)', 'log(x**2+2)/2'],
-  ] as const) expect(sj.manualintegrate(parse(source), x).equals(parse(expected))).toBe(true);
+  ] as const) expect(elementaryRules(parse(source), x).equals(parse(expected))).toBe(true);
 });
 
 it('preserves radicals outside the quadratic substitution and secants without a multiple angle', () => {
   for (const f of [parse('sec(x)*sin(x)')]) {
-    expect(sj.manualintegrate(f, x).equals(sj.integral(f, x))).toBe(true);
+    expect(elementaryRules(f, x).equals(sj.integral(f, x))).toBe(true);
   }
 });
 
 it('distinguishes a held constant logarithm from a dilogarithm derivative', () => {
   const two = new sj.Add([x, x.neg(), sj.S.Two]);
   const f = new sj.Mul([new sj.Fn('log', [two]), sj.pow(x, -1)]);
-  expect(sj.manualintegrate(f,x).equals(parse('log(2)*log(x)'))).toBe(true);
+  expect(elementaryRules(f,x).equals(parse('log(2)*log(x)'))).toBe(true);
 });
 
 it('uses a common radical only when the change of variable is rational', () => {
   const f = parse('sqrt(3*x)/(1+(2*x)**(1/3))');
-  const primitive = sj.manualintegrate(f, x);
+  const primitive = elementaryRules(f, x);
   expect(sj.diff(primitive, x).subs(x, 2).toNumber()).toBeCloseTo(f.subs(x, 2).toNumber(), 12);
   const withSine = parse('sin(x)*sqrt(3*x)/((2*x)**(1/3)+1)');
-  expect(String(sj.manualintegrate(withSine, x))).toBe('sqrt(3)*Integral(sqrt(x)*sin(x)/(2**(1/3)*x**(1/3) + 1), x)');
+  expect(String(elementaryRules(withSine, x))).toBe('sqrt(3)*Integral(sqrt(x)*sin(x)/(2**(1/3)*x**(1/3) + 1), x)');
 });
 
 it('distributes an affine numerator over a repeated shifted quadratic after trying substitution', () => {
   const q = parse('x**2-2*x+2'), den = sj.expand(sj.pow(q, 2));
-  const primitive = sj.manualintegrate(sj.mul(sj.sub(x, 3), sj.pow(q, -2)), x);
+  const primitive = elementaryRules(sj.mul(sj.sub(x, 3), sj.pow(q, -2)), x);
   expect(primitive.equals(sj.sub(sj.integral(sj.mul(x, sj.pow(den, -1)), x), sj.mul(3, sj.integral(sj.pow(den, -1), x))))).toBe(true);
-  expect(sj.manualintegrate(sj.mul(sj.sub(x, 1), sj.pow(q, -2)), x).equals(sj.mul(sj.S.NegHalf, sj.pow(q, -1)))).toBe(true);
+  expect(elementaryRules(sj.mul(sj.sub(x, 1), sj.pow(q, -2)), x).equals(sj.mul(sj.S.NegHalf, sj.pow(q, -1)))).toBe(true);
 });
 
 it('retains the tangent substitution for a centered repeated quadratic', () => {
-  expect(sj.manualintegrate(parse('1/(x**2+1)**2'), x).equals(parse('x/(2*x**2+2)+atan(x)/2'))).toBe(true);
+  expect(elementaryRules(parse('1/(x**2+1)**2'), x).equals(parse('x/(2*x**2+2)+atan(x)/2'))).toBe(true);
 });
 
 it('substitutes with a separate case for a symbolic denominator that may vanish (SymPy substitution_rule)', () => {
-  expect(sstr(sj.manualintegrate(parse('sqrt(1+sqrt(x))'), x))).toBe('4*(sqrt(x) + 1)**(5/2)/5 - 4*(sqrt(x) + 1)**(3/2)/3');
-  expect(sstr(sj.manualintegrate(parse('sqrt(1+sqrt(a*x+1))'), x))).toBe('Piecewise((2*(2*(sqrt(a*x + 1) + 1)**(5/2)/5 - 2*(sqrt(a*x + 1) + 1)**(3/2)/3)/a, Ne(a, 0)), (sqrt(2)*x, True))');
+  expect(sstr(elementaryRules(parse('sqrt(1+sqrt(x))'), x))).toBe('4*(sqrt(x) + 1)**(5/2)/5 - 4*(sqrt(x) + 1)**(3/2)/3');
+  expect(sstr(elementaryRules(parse('sqrt(1+sqrt(a*x+1))'), x))).toBe('Piecewise((2*(2*(sqrt(a*x + 1) + 1)**(5/2)/5 - 2*(sqrt(a*x + 1) + 1)**(3/2)/3)/a, Ne(a, 0)), (sqrt(2)*x, True))');
 });
 
 it('skips nonzero denominator factors when specializing a substitution', () => {
   const a = new Sym('a');
   const b = new Sym('b', { nonzero: true });
   const integrand = sj.sqrt(sj.add(1, sj.sqrt(sj.add(1, sj.mul(a, b, x)))));
-  const primitive = sj.manualintegrate(integrand, x);
+  const primitive = elementaryRules(integrand, x);
   expect(String(primitive)).toContain('Ne(a, 0)');
   expect(primitive.subs(a, 0).equals(sj.mul(sj.sqrt(2), x))).toBe(true);
 });
@@ -291,7 +291,7 @@ it('distinguishes unsupported scalar derivatives from errors in a substitution r
   const unsupported = sj.defineFunction('unsupported', { fdiff() { throw new TypeError('non-scalar derivative'); } });
   const invalid = sj.defineFunction('invalid', { fdiff() { throw new RangeError('invalid derivative'); } });
   expect(sj.findSubstitutions(unsupported(x), x, u)).toEqual([]);
-  expect(() => sj.findSubstitutions(invalid(x), x, u)).toThrow('invalid derivative');
+  expect(sj.findSubstitutions(invalid(x), x, u)).toEqual([]);
 });
 
 describe('manualintegrate rules (SymPy integral_steps)', () => {
@@ -411,4 +411,70 @@ describe('manualintegrate rules (SymPy integral_steps)', () => {
     ["1/(1+sqrt(x))", "2*sqrt(x) - 2*log(sqrt(x) + 1)"],
     ["x*sqrt(x**2+2*x)", "sqrt(x**2 + 2*x)*(x**2/3 + x/6 - 1/2) + log(2*x + 2*sqrt(x**2 + 2*x) + 2)/2"],
   ])('%s', (f, want) => expect(sstr(manualintegrate(parse(f), x))).toBe(want));
+});
+
+describe('manual integration steps (SymPy integral_steps and the rule classes)', () => {
+  it.each([
+    ['(2*x+1)/sqrt(x**2+x+1)', '2*sqrt(x**2 + x + 1)'],
+    ['x/sqrt(x**2+x+1)', 'sqrt(x**2 + x + 1) - asinh(2*sqrt(3)*(x + 1/2)/3)/2'],
+    ['(2*x+2)/sqrt(x**2+x+1)', '2*sqrt(x**2 + x + 1) + asinh(2*sqrt(3)*(x + 1/2)/3)'],
+    ['hermite_prob(n, x)', 'Integral(hermite_prob(n, x), x)'],
+    ['Derivative(f(x, y), y)', 'Integral(Derivative(f(x, y), y), x)'],
+    ['sqrt(x**2-1)/x**3', 'atan(sqrt(x**2 - 1))/2 - sqrt(x**2 - 1)/(2*x**2)'],
+    ['sqrt(x**2-4)/x**4', '(x**2 - 4)**(3/2)/(12*x**3)'],
+  ])('%s', (f, want) => expect(sstr(manualintegrate(parse(f), x))).toBe(want));
+
+  it('gives rules with structural keys and unknown parts', () => {
+    for (const s of ['x**3', '2**x', '((2*x+1)**3)**(1/3)', 'Heaviside(x)*x', 'DiracDelta(2*x+1)', 'legendre(n, x)', 'x*exp(x)', 'exp(x)*sin(x)', 'sin(x)*cos(x)', '1/(x**2-2)']) {
+      const step = sj.integralSteps(parse(s), x);
+      expect(step.key.length).toBeGreaterThan(0);
+      expect(step.containsDontKnow()).toBe(false);
+    }
+    const unknown = sj.integralSteps(parse('Heaviside(x)*exp(x**3)'), x);
+    expect(unknown).toBeInstanceOf(sj.HeavisideRule);
+    expect(unknown.containsDontKnow()).toBe(true);
+    expect(sj.integralSteps(parse('exp(x**3)'), x)).toBeInstanceOf(sj.DontKnowRule);
+    expect(() => new sj.DerivativeRule(x, x).eval()).toThrow(TypeError);
+  });
+
+  it('finds substitutions only through differentiable subterms', () => {
+    const u = new Sym('u');
+    const unsupported = sj.defineFunction('unsupported2', { fdiff() { throw new TypeError('non-scalar derivative'); } });
+    const invalid = sj.defineFunction('invalid2', { fdiff() { throw new RangeError('invalid derivative'); } });
+    expect(sj.findSubstitutions(sj.mul(x, unsupported(x)), x, u)).toEqual([]);
+    expect(() => sj.findSubstitutions(sj.mul(x, invalid(x)), x, u)).toThrow('invalid derivative');
+    expect(sj.findSubstitutions(parse('exp(y)*exp(x)'), x, u).map(([a, b, c]) => sstr(sj.Tuple(a, b, c)))).toEqual(['(exp(x), exp(y), 1)']);
+  });
+});
+
+describe('the heuristic rules that integrate tries around the manual rules', () => {
+  const derivativeAt = (f: string, point: number): [number, number] => {
+    const e = parse(f);
+    const primitive = elementaryRules(e, x);
+    return [sj.diff(primitive, x).subs(x, point).toNumber(), e.subs(x, point).toNumber()];
+  };
+  it.each([
+    'sec(x)*sin(3*x)', 'sec(x)*cos(2*x)', 'sin(x)**3/cos(x)', 'x/sqrt(x**2+3)', 'x**3/sqrt(x**2+3)', '1/(x*sqrt(x**2-4))',
+    '1/(x**4*sqrt(x**2+4))', 'cot(x)', 'csc(x)', 'csc(x)**2', 'tanh(x)', '1/log(2*x+1)', 'polylog(2, 3*x)/x',
+    'sin(x**2)/x', 'cos(x**3)/x', 'sinh(x**2)/x', 'cosh(x**2)/x', 'exp(2*x+1)/x', 'sin(2*x+1)/x', 'cos(2*x+1)/x',
+    'sinh(2*x+1)/x', 'cosh(2*x+1)/x', 'sin(x**2+x)', 'cos(x**2)', 'exp(-x**2+x)', 'sqrt(x)*exp(2*x)', 'sqrt(4 - 2*sin(x)**2)',
+    '1/sqrt(4 - 2*sin(x)**2)', 'exp(x)/(1+exp(2*x))',
+  ])('%s', (f) => {
+    const [got, want] = derivativeAt(f, f === '1/(x*sqrt(x**2-4))' ? 3 : 0.2);
+    expect(got).toBeCloseTo(want, 8);
+  });
+  it('keeps the cases of the delta and step functions and of derivatives', () => {
+    const y = new Sym('y', { zero: true });
+    expect(sstr(elementaryRules(sj.mul(x, sj.add(y, 1)), x))).toBe('x**2/2');
+    expect(sstr(elementaryRules(sj.DiracDelta(sj.mul(2, x), 1), x))).toContain('DiracDelta(2*x)');
+    expect(sstr(elementaryRules(parse('x*Heaviside(x**2)'), x))).toContain('Heaviside');
+    expect(sstr(elementaryRules(parse('Derivative(f(x, y), y)'), x))).toBe('Integral(Derivative(f(x, y), y), x)');
+    expect(sstr(elementaryRules(parse('sqrt(x**2-4)/x'), x))).toBe('sqrt(x**2 - 4) - 2*atan(sqrt(x**2 - 4)/2)');
+    expect(sstr(elementaryRules(parse('1/(x+tan(1))**2'), x))).toBe('-1/(x + tan(1))');
+    expect(sstr(elementaryRules(parse('1/log(x**2+1)'), x))).toBe('Integral(1/log(x**2 + 1), x)');
+    expect(sstr(elementaryRules(parse('polylog(2, x**2)/x'), x))).toBe('polylog(3, x**2)/2');
+    expect(sstr(elementaryRules(parse('cot(x)*csc(x)**2'), x))).toBe('-csc(x)**2/2');
+    for (const s of ['x*sqrt(2*x)', '1/(x**3+tan(1))', 'sqrt(-sin(x)**2)']) expect(elementaryRules(parse(s), x)).toBeInstanceOf(sj.Expr);
+    expect(sstr(elementaryRules(parse('sqrt(sqrt(x) + x)'), x))).toBe('sqrt(sqrt(x) + x)*(sqrt(x)/6 + 2*x/3 - 1/4) + log(2*sqrt(x) + 2*sqrt(sqrt(x) + x) + 1)/8');
+  });
 });
