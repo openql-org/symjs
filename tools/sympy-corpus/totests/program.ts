@@ -24,6 +24,11 @@ export class SetOf {
   constructor(readonly inner: ResultOf) {}
 }
 
+/** The map of the (key, value) pairs of an array result (Python's dict of the pairs that SymPy returns as a dict). */
+export class MapOf {
+  constructor(readonly inner: ResultOf) {}
+}
+
 /** The items of an iterable result (Python's tuple of an intervalMembership), spread into an array. */
 export class SpreadOf {
   constructor(readonly inner: ResultOf) {}
@@ -70,7 +75,7 @@ export class Program {
 
   /** Count how often each node is referenced from the values that will be printed. */
   count(v: unknown, seen = new Set<unknown>()): void {
-    if (v instanceof Negated || v instanceof SetOf || v instanceof SpreadOf) return this.count(v.inner, seen);
+    if (v instanceof Negated || v instanceof SetOf || v instanceof SpreadOf || v instanceof MapOf) return this.count(v.inner, seen);
     const n = v instanceof ResultOf || v instanceof Snap ? v.node : provenanceOf(v);
     if (n !== undefined) {
       this.countNode(n, seen);
@@ -148,6 +153,7 @@ export class Program {
     // the items are not typed: a result typed as a union of arrays (Expr[][] | Expr[]) is not one iterable type
     if (v instanceof SetOf) return `new Set<unknown>(${this.expr(v.inner)})`;
     if (v instanceof SpreadOf) return `[...${this.expr(v.inner)}]`;
+    if (v instanceof MapOf) return `new Map(${this.expr(v.inner)})`;
     if (v instanceof Negated) return `!${this.expr(v.inner)}`;
     const n = v instanceof ResultOf || v instanceof Snap ? v.node : provenanceOf(v);
     if (n !== undefined) return this.node(n);
@@ -400,6 +406,7 @@ export class Program {
       const shapeOf = (b: CallbackInfo['bodies'][number]): string | undefined => (b.from === undefined ? undefined : shape(new Snap(b.from), info, b.exported));
       const first = shapeOf(body);
       if (from === undefined || first === undefined || info.bodies.some((b) => shapeOf(b) !== first)) {
+        if (process.env['TRACE_TODOS']) console.log(`callback bodies: ${info.bodies.map((b) => `${String(b.result)} from ${shapeOf(b) ?? (b.from === undefined ? 'no call' : 'no shape')}`).join(' | ').slice(0, 1500)}`);
         throw new Unprintable('a callback whose invocations return different values');
       }
       body = { ...body, result: new ResultOf(from) };
@@ -448,6 +455,8 @@ function shape(v: unknown, info: CallbackInfo, exported?: ReadonlyMap<Node, numb
     }
   }
   if (Array.isArray(v)) return join('[', all(v), ']');
+  // an options object: its entries by name
+  if (isPlain(v)) return join('{', all(Object.entries(v).sort(([a], [b]) => (a < b ? -1 : 1)).flat()), '}');
   if (isObjectLike(v)) return undefined;
   return `${typeof v}:${String(v)}`;
 }

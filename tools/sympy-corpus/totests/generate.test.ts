@@ -333,6 +333,8 @@ it('converts the corpora', async () => {
       if (isAbsenceTest(r.node)) continue;
       const v = tr.unwrap(r.value);
       if (sameItems(v, pv)) return lastCall.get(v) ?? new P.ResultOf(r.node);
+      // a dict that the replay made of the (key, value) pairs the library returned (ground_roots)
+      if (pv instanceof Map && Array.isArray(v) && v.length === pv.size && v.every((x) => Array.isArray(tr.unwrap(x)) && (tr.unwrap(x) as unknown[]).length === 2) && sameItems(v, [...pv])) return new P.MapOf(lastCall.get(v) ?? new P.ResultOf(r.node));
       // a set that the replay made of a list the library returned (atoms, find)
       if (pv instanceof Set && Array.isArray(v) && sameItems(v, [...pv])) return new P.SetOf(lastCall.get(v) ?? new P.ResultOf(r.node));
       const nested = inside(v, 0);
@@ -413,6 +415,7 @@ it('converts the corpora', async () => {
     if (v instanceof P.ResultOf) return valueOf.get(v.node);
     if (v instanceof P.Negated) return !valueOf.get(v.inner.node);
     if (v instanceof P.SetOf) return new Set(deepUnwrap(v.inner) as unknown[]);
+    if (v instanceof P.MapOf) return new Map(deepUnwrap(v.inner) as [unknown, unknown][]);
     if (v instanceof P.SpreadOf) return [...(deepUnwrap(v.inner) as Iterable<unknown>)];
     return tr.unwrap(v);
   };
@@ -790,7 +793,10 @@ it('converts the corpora', async () => {
           p.helpers.add('pyEquals');
         } else if (c.text) {
           const ws = Boolean(c.ws);
-          if (typeof value === 'string') {
+          if (value === 'unknown' && c.expected === 'None' && pv instanceof P.ResultOf) {
+            // print() of a three-valued result that SymPy gives as None: the library's 'unknown'
+            check = { call: (e) => e, actual: () => value, expected: 'unknown' };
+          } else if (typeof value === 'string') {
             check = { call: (e) => `text(${e}${ws ? ', true' : ''})`, actual: () => helpers.text(value, ws), expected: helpers.text(c.expected, ws) };
           } else {
             // print(obj) of a result that is not text: Python's str() of the result

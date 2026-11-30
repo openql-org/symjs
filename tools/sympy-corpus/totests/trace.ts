@@ -248,8 +248,12 @@ function traceCallback(f: (...a: unknown[]) => unknown): (...a: unknown[]) => un
     const savedJournal = journal;
     journal = earlier;
     const start = results.length;
+    // a function taking its arguments as a rest parameter (a Python lambda the replay interprets) has the parameters it is given
+    info.params = Math.max(info.params, args.length);
     try {
-      const wrapped = args.map((a, i) => wrapOut(a, { k: 'param', fn: info, index: i }));
+      // the last argument first: an object that is an argument and an item of a later one (Array.map's element and array)
+      // is the earlier parameter
+      const wrapped = args.map((a, i) => [a, i] as const).reverse().map(([a, i]) => wrapOut(a, { k: 'param', fn: info, index: i })).reverse();
       const result = f.apply(this, wrapped);
       for (let i = start; i < results.length; i++) madeInCallback.add((results[i] as { node: Node }).node);
       // the last library result inside the callback, when the callback returned it

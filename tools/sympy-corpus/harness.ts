@@ -155,28 +155,13 @@ export class JsPred {
   constructor(readonly attr: string) {}
   test(e: Expr): boolean {
     switch (this.attr) {
-      case 'is_Number':
-        return e instanceof sj.Rational || e instanceof sj.Float;
-      case 'is_Integer':
-        return e instanceof sj.Rational && e.isInteger;
-      case 'is_Rational':
-        return e instanceof sj.Rational;
+      // the class tests are the library's isInstance (a generated test makes the same call)
+      case 'is_Number': case 'is_Integer': case 'is_Rational': case 'is_Mul': case 'is_Add': case 'is_Pow': case 'is_Symbol': case 'is_Derivative': case 'is_Function':
+        return sj.isInstance(e, this.attr.slice(3));
       case 'is_rational':
         return sj.ask(sj.Q.rational(e)) === true;
       case 'is_commutative':
         return e.isCommutative;
-      case 'is_Mul':
-        return e instanceof sj.Mul;
-      case 'is_Add':
-        return e instanceof sj.Add;
-      case 'is_Pow':
-        return e instanceof sj.Pow;
-      case 'is_Symbol':
-        return e instanceof Sym;
-      case 'is_Derivative':
-        return e instanceof sj.Derivative;
-      case 'is_Function':
-        return e instanceof sj.Fn || e instanceof sj.UndefFn;
       default: {
         const predicate = this.attr.startsWith('is_') ? sj.Q[this.attr.slice(3)] : undefined;
         if (predicate !== undefined) return sj.ask(predicate(e)) === true;
