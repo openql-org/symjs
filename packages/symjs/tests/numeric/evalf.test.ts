@@ -523,6 +523,12 @@ describe('lambdify in SymPy argument order (SymPy test_lambdify)', () => {
     expect(L([X, x], add(X.at(1), x))([1, 2], 3)).toBe(5);
     expect(L([x], add(new sj.Sym('Y[0]'), x))).toBeTypeOf('function');
   });
+  it('evaluates unevaluated expressions (SymPy test_own_module)', () => {
+    const [p, q, r] = symbols('p q r', { real: true });
+    const ae = sj.abs(exp(add(p, new sj.UnevaluatedExpr(add(q, r)))));
+    const values = L([p, q, r], [ae, ae], { modules: 'math' })(1, 1e18, -1e18);
+    expect(Array.isArray(values) && values.every((v) => typeof v === 'number' && Math.abs(v - Math.E) < 1e-15)).toBe(true);
+  });
   it('rejects missing expressions', () => {
     expect(() => L(1 as never)).toThrow(TypeError);
     expect(() => L([1, 2] as never)).toThrow(TypeError);

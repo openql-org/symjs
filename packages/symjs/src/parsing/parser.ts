@@ -884,7 +884,7 @@ class Parser {
           return this.atom();
         }
         // a function that is not applied: Python multiplies or raises the function class (sin x, sin**2(x))
-        if (knownFn && this.enabled('implicitMultiplication') && !this.isOp('(')) {
+        if (knownFn !== undefined && this.enabled('implicitMultiplication') && !this.isOp('(')) {
           if (this.isOp('**') || this.isOp('^')) throw new TypeError(`unsupported operand: the function ${t.v} raised to a power`);
           if (this.startsFactor()) throw new SyntaxError(`the function ${t.v} is not applied at ${t.pos}`);
         }

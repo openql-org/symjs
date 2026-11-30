@@ -233,6 +233,8 @@ export const numericFns: Partial<Record<Fn['name'], (args: C[]) => C>> = Object.
 export const numericExtensions: Partial<Record<string, (args: C[]) => C>> = {
   // Python's float %: the remainder of the real parts with the sign of the divisor
   Mod: (zs) => c(at(zs, 0).re - at(zs, 1).re * Math.floor(at(zs, 0).re / at(zs, 1).re)),
+  // the value of the expression held unevaluated
+  UnevaluatedExpr: (zs) => at(zs, 0),
 };
 
 const CONSTANT_VALUES: Record<ConstantName, C> = {
