@@ -305,6 +305,8 @@ const evalTanh: Evaluator = (x) => {
 
 /** Does e contain a function call (an angle that did not evaluate to a multiple of pi)? */
 const hasFn = (e: Expr): boolean => e instanceof Fn || e.args.some(hasFn);
+/** A polar number (exp_polar) among the subexpressions: its Abs and arg do not reduce the sum. */
+const hasPolar = (e: Expr): boolean => (e instanceof Fn && e.name === 'exp_polar') || e.args.some(hasPolar);
 
 const evalLog: Evaluator = (x, ...more) => {
   // log(x, base) written as a call with two arguments (parsed SymPy source)
@@ -347,7 +349,7 @@ const evalLog: Evaluator = (x, ...more) => {
     if (isNegative(coefficient) === true) return add(log(neg(coefficient)), mul(S.NegHalf, S.I, S.Pi));
   }
   // a + b*I whose argument is a rational multiple of pi
-  if (x instanceof Add && x.freeSymbols().size === 0 && !isReal(x) && !x.args.some((a) => a instanceof Float)) {
+  if (x instanceof Add && x.freeSymbols().size === 0 && !isReal(x) && !x.args.some((a) => a instanceof Float) && !hasPolar(x)) {
     const t = arg(x);
     if (!hasFn(t)) return add(log(abs(x)), mul(S.I, t));
   }
@@ -375,6 +377,8 @@ function isEven(e: Expr): boolean {
 
 const evalAbs: Evaluator = (x) => {
   if (x.kind === 'Set') throw new TypeError('Abs requires an expression');
+  // SymPy: Bad argument type for Abs(): BooleanAtom
+  if (x.kind === 'Bool') throw new TypeError('Abs requires an expression, not a truth value');
   if (isNum(x)) return numAbs(x);
   if (!isNonNegative(x) && !isNegative(x)) {
     const sg = numericSign(x);

@@ -7,7 +7,7 @@
 
 import { describe, expect, it } from 'vitest';
 import type { ExprLike, FnName } from '../../src';
-import { I, SymFunction, add, defineFunction, fn, harmonic, mul, parse, rational, rewrite, sstr, sub, subs, symbol, symbols, toComplex, zeta } from '../../src';
+import { I, NotImplementedError, SymFunction, add, defineFunction, fn, harmonic, mul, parse, rational, rewrite, sstr, sub, subs, symbol, symbols, toComplex, zeta } from '../../src';
 import { registerRewrite, rewriteRules } from '../../src/core/nodes';
 
 it('rewrites harmonic sums to polygamma or zeta where the order allows it', () => {
@@ -43,10 +43,9 @@ it('rewrites exact tangent and cotangent values through sine and cosine radicals
 
 it('rewrites Piecewise to ITE only with a Boolean value on every branch', () => {
   expect(sstr(rewrite(P('Piecewise((x < 1, x > 1), (y < 2, True))'), 'ITE'))).toBe('ITE(x > 1, x < 1, y < 2)');
-  for (const source of ['Piecewise((x < 1, x > 1))', 'Piecewise((x < 1, x > 1), (3, True))', 'Piecewise((3, x > 1), (y < 2, True))']) {
-    const value = P(source);
-    expect(rewrite(value, 'ITE').equals(value)).toBe(true);
-  }
+  // SymPy raises ValueError without a covering, TypeError for a value that is not Boolean
+  expect(() => rewrite(P('Piecewise((x < 1, x > 1))'), 'ITE')).toThrow(RangeError);
+  for (const source of ['Piecewise((x < 1, x > 1), (3, True))', 'Piecewise((3, x > 1), (y < 2, True))']) expect(() => rewrite(P(source), 'ITE')).toThrow(TypeError);
 });
 
 describe('rewrite', () => {
@@ -411,7 +410,8 @@ describe('rewrites of Piecewise as ITE and of the exponential integrals', () => 
   it('stops at a condition that covers the reals', () => {
     expect(sstr(rewrite(parse('Piecewise((a, x < 1), (b, (x < oo) | (y < 1)))'), 'ITE'))).toBe('ITE(x < 1, a, b)');
     // conditions without a symbol and conditions that do not cover the reals
-    expect(sstr(rewrite(parse('Piecewise((a, x < 1), (b, x > 3))'), 'ITE'))).toBe('Piecewise((a, x < 1), (b, x > 3))');
+    expect(() => rewrite(parse('Piecewise((a, x < 1), (b, x > 3))'), 'ITE')).toThrow(RangeError);
+    expect(() => rewrite(parse('Piecewise((x, x < y), (y, x >= a))'), 'ITE')).toThrow(NotImplementedError);
     expect(sstr(rewrite(parse('Piecewise((a, x < y), (b, True))'), 'ITE'))).toBe('ITE(x < y, a, b)');
     expect(sstr(rewrite(parse('Piecewise((a, sin(x) < x), (b, True))'), 'ITE'))).toBe('ITE(x > sin(x), a, b)');
   });

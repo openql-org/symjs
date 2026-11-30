@@ -7,6 +7,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Expr } from '../../src';
 import { MutableSparseMatrix, Rational } from '../../src';
+import { Rational as Rat, Tuple, kindOf as kindOfTuple } from '../../src';
 import {
   I,
   Integral,
@@ -857,4 +858,8 @@ it('gives the kinds of explicit matrices, matrix sets, complex regions and produ
   expect(sj.kindOf(mul(x, y))).toBe(sj.NumberKind);
   expect(sj.kindOf(new sj.Mul([new Sym('A', { commutative: false }), x]))).toBe(sj.UndefinedKind);
   expect(sj.kindOf(new sj.Mul([new Sym('A', { commutative: false }), new Sym('B', { commutative: false })]))).toBe(sj.UndefinedKind);
+});
+
+it('gives the kinds of the elements of a Tuple (SymPy TupleKind)', () => {
+  expect(String(kindOfTuple(Tuple(Rat.of(1n), Rat.of(2n))))).toBe('TupleKind(NumberKind, NumberKind)');
 });

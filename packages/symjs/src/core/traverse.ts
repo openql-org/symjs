@@ -11,7 +11,7 @@ import { Concrete } from './concrete';
 import { compareKeys, sortKey } from '../printing/sortkey';
 import type { Key } from '../printing/sortkey';
 import type { ExprLike, Substitution } from './nodes';
-import { Add, Derivative, Dummy, Expr, ExtensionExpr, Float, Fn, Integral, Limit, Mul, Order, Piecewise, Pow, Rational, Rel, S, Sym, UndefFn, asRational, impl, isNum } from './nodes';
+import { Add, Derivative, Dummy, Expr, ExtensionExpr, Float, Fn, Integral, Limit, Mul, Order, Piecewise, Pow, Rational, Rel, S, Special, Sym, UndefFn, asRational, impl, isNum } from './nodes';
 import { add, mul, pow, splitCoeff, sympify } from './ops';
 import { isIntegerQ, isNonNegative, isPositive, isReal } from './assumptions';
 import { SubsNode } from './subsnode';
@@ -656,6 +656,11 @@ export function subs(e: Expr, s: Substitution, opts: { simultaneous?: boolean; h
       const d = substitutionSize(b[0]) - substitutionSize(a[0]);
       return d !== 0 ? d : compareKeys(sortKey(a[0]), sortKey(b[0]));
     });
+    // the infinities and nan first (SymPy _illegal), so that 1**y with y = oo is nan
+    if (!opts.simultaneous) {
+      const illegal = (v: ExprLike): boolean => v instanceof Special;
+      pairs = [...pairs.filter(([, n]) => illegal(n)), ...pairs.filter(([, n]) => !illegal(n))];
+    }
   }
   if (opts.simultaneous) {
     const dummies = pairs.map((_, i) => new Sym(`_subs${i}`));

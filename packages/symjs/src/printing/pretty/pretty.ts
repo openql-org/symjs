@@ -1534,7 +1534,8 @@ export class PrettyPrinter {
     const named = this.printNamedFunction(e.name, e.args);
     if (named !== undefined) return named;
     const u = this.useUnicode;
-    if (isSequence(e) && !hasSymbolicBounds(e)) {
+    if (isSequence(e) && hasSymbolicBounds(e)) throw new NotImplementedError('Pretty printing of sequences with symbolic bound not implemented');
+    if (isSequence(e)) {
       // SymPy _print_SeqFormula (and SeqPer, SeqAdd, SeqMul): the first terms as a list
       return this.printSeq(sequencePrintset(e).map((t) => (t === DOTS ? (u ? defined(prettyAtom('Dots')) : '...') : t)), '[', ']');
     }

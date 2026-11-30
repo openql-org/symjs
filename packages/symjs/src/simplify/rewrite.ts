@@ -21,6 +21,7 @@ import { Chi, Ci, Ei, Li, Shi, Si, binomial, factorial, gamma, harmonic, li, pol
 import { factorial2Gamma, factorialRewrites, ff } from '../functions/combinatorial/factorials';
 import { Sum } from '../core/concrete';
 import { at, cast, defined, first, pair } from '../core/guard';
+import { NotImplementedError } from '../core/errors';
 import { unpolarify } from '../functions/elementary/complexes';
 
 export type { RewriteRule };
@@ -466,19 +467,22 @@ registerRewrite('Piecewise', 'ITE', (args) => {
   const boolean = (value: Expr): boolean => value instanceof Sym || value === S.true || value === S.false || value.kind === 'Rel' || value.kind === 'BoolOp';
   const pairs: [Expr, Expr][] = [];
   for (let i = 0; i + 1 < args.length; i += 2) pairs.push([at(args, i), at(args, i + 1)]);
-  if (pairs.some(([value]) => !boolean(value))) return undefined;
+  const hasDefault = pairs.some(([, condition]) => condition === S.true);
   const byFree = new Map<string, Expr[]>();
-  const covers = (conditions: readonly Expr[]): boolean => {
+  const covers = (conditions: readonly Expr[], c: Expr): boolean => {
     try {
+      if ([...c.freeSymbols()].length !== 1) throw new NotImplementedError('a multivariate condition');
       const set = impl.asSet?.(or(...conditions));
       return set !== undefined && (String(set) === 'Reals' || String(set) === 'UniversalSet');
     } catch {
-      return false;
+      if (hasDefault) return false;
+      throw new NotImplementedError(`A method to determine whether a multivariate conditional is consistent with a complete coverage of all variables has not been implemented so the rewrite is being stopped after encountering ${c.toString()}. This error would not occur if a default expression like (foo, True) were given.`);
     }
   };
   let last: Expr | undefined;
   let end = 0;
   for (const [i, [value, condition]] of pairs.entries()) {
+    if (!boolean(value)) throw new TypeError(`Expecting Boolean or bool but got ${value.toString()}`);
     if (condition === S.true) {
       [last, end] = [value, i];
       break;
@@ -487,16 +491,16 @@ registerRewrite('Piecewise', 'ITE', (args) => {
       // (the conditions on one symbol are collected under its key)
       const free = [...c.freeSymbols()].map((s) => s.key);
       const key = String(free[0]);
-      const known = byFree.get(key) ?? [];
-      byFree.set(key, [...known, c]);
-      if (free.length === 1 && covers([...known, c])) {
+      const known = [...(byFree.get(key) ?? []), c];
+      byFree.set(key, known);
+      if (covers(known, c)) {
         [last, end] = [value, i];
         break;
       }
     }
     if (last !== undefined) break;
   }
-  if (last === undefined) return undefined;
+  if (last === undefined) throw new RangeError('Conditions must cover all reals or a final default condition (foo, True) must be given.');
   for (let i = end - 1; i >= 0; i--) {
     const [value, condition] = at(pairs, i);
     last = new BoolOp('ITE', [condition, value, last]);

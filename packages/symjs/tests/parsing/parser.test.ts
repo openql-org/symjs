@@ -535,3 +535,18 @@ it('distinguishes unsupported comparisons and subscripts from incomplete syntax'
   expect(() => parse('0xff[1 + 2]')).toThrow(TypeError);
   expect(() => parse('1[1 + ]')).toThrow(SyntaxError);
 });
+
+describe('split_symbols with implicit multiplication (SymPy test_implicit_multiplication, test_split_symbols_function)', () => {
+  const tr = { transformations: ['splitSymbols', 'implicitMultiplication'] as sj.ParseTransformation[] };
+  it('splits a name before a parenthesis', () => {
+    expect(sstr(parse('ay(x+1)', tr))).toBe('a*y*(x + 1)');
+    expect(sstr(parse('af(x+1)', { ...tr, locals: { f: sj.SymFunction('f') } }))).toBe('a*f(x + 1)');
+    expect(sstr(parse('xy', tr))).toBe('x*y');
+  });
+  it('rejects a function that is not applied', () => {
+    for (const s of ['sin x', 'cos 2*x', 'sin cos x']) expect(() => parse(s, tr)).toThrow(SyntaxError);
+    expect(() => parse('sin**2(x)', tr)).toThrow(TypeError);
+    expect(() => parse('sin^2(x)', tr)).toThrow(TypeError);
+    expect(sstr(parse('sin(x) + 1', tr))).toBe('sin(x) + 1');
+  });
+});

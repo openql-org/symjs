@@ -75,6 +75,8 @@ export function numPowInt(a: Num, n: bigint): Num {
     if (a.isZero) throw new RangeError('Division by zero: 0 raised to a negative power');
     return Rational.of(ipow(a.q, -n), ipow(a.p, -n));
   }
+  // a positive power of a zero Float is that zero (SymPy Float(0)**2 == 0.0)
+  if (a.isZero && n > 0n) return a;
   return mkFloat(F.powInt(a.mpf, n, a.prec), a.prec);
 }
 

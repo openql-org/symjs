@@ -5,7 +5,7 @@
 // Numeric helpers. Expected values are SymPy 1.14's.
 
 import { describe, expect, it } from 'vitest';
-import '../../src';
+import * as sj from '../../src';
 import { Expr, Float, Rational, S } from '../../src/core/nodes';
 import { numAdd, numCmp, numDiv, numInv, numMul, numPowInt } from '../../src/core/num';
 
@@ -30,4 +30,14 @@ it('divides numeric values at a common precision without rounding the inverse fi
   expect(s(numDiv(new Float(0.0016015624999998757), Float.fromPrec(3.1416015625, 17)))).toBe('0.000509791731426756');
   expect(s(numDiv(R(3), new Float(2)))).toBe('1.50000000000000');
   expect(() => numDiv(R(1), R(0))).toThrow(RangeError);
+});
+
+describe('the zero Float (SymPy test_negation, test_zero)', () => {
+  it('keeps the zero Float under negation and positive powers', () => {
+    const zero = sj.Float.fromPrec(0, 53);
+    expect(zero.neg()).toBe(zero);
+    expect(zero.pow(2)).toBe(zero);
+    expect(String(new sj.Float(2).neg())).toBe('-2.00000000000000');
+    expect(String(sj.pow(new sj.Float(2), 3))).toBe('8.00000000000000');
+  });
 });

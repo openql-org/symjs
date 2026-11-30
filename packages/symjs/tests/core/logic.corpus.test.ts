@@ -9519,15 +9519,15 @@ describe("sympy/functions/elementary/tests/test_piecewise.py", () => {
     const [a, x, b, y] = symbols('a x b y');
     expect(sympyStr(rewrite(Piecewise([a, Relational(x, rational(0), '<', { evaluate: false })], [b, Or(Relational(x, oo, '<', { evaluate: false }), Relational(y, rational(1), '<', { evaluate: false }))], { evaluate: true }), 'ITE'))).toBe('ITE(x < 0, a, b)');
   });
-  it.fails("test_Piecewise_rewrite_as_ITE:1330", () => {
+  it("test_Piecewise_rewrite_as_ITE:1330", () => {
     const x = new Sym('x');
     expect(() => rewrite(Piecewise([new Add([rational(1), x]), Relational(x, rational(1), '<', { evaluate: false })], [x, true], { evaluate: true }), 'ITE')).toThrow(TypeError);
   });
-  it.fails("test_Piecewise_rewrite_as_ITE:1334", () => {
+  it("test_Piecewise_rewrite_as_ITE:1334", () => {
     const [x, y, a] = symbols('x y a');
     expect(() => rewrite(Piecewise([x, Relational(x, y, '<', { evaluate: false })], [y, Relational(x, a, '>=', { evaluate: false })], { evaluate: true }), 'ITE')).toThrow(NotImplementedError);
   });
-  it.fails("test_Piecewise_rewrite_as_ITE:1335", () => {
+  it("test_Piecewise_rewrite_as_ITE:1335", () => {
     const [a, x, b] = symbols('a x b');
     expect(() => rewrite(Piecewise([a, Relational(x, rational(2), '<', { evaluate: false })], [b, Relational(x, rational(3), '>', { evaluate: false })], { evaluate: true }), 'ITE')).toThrow(RangeError);
   });

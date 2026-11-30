@@ -202,7 +202,8 @@ describe('toComplex', () => {
     expect([ev(pw(sj.Eq(x, 0)), 0), ev(pw(sj.Eq(x, 0)), 1)]).toEqual([1, 2]);
     expect([ev(pw(sj.Ne(x, 0)), 1), ev(pw(sj.Ne(x, 0)), 0)]).toEqual([1, 2]);
     expect(() => ev(sj.Piecewise([1, sj.Gt(x, 0)]), -1)).toThrow(RangeError);
-    expect(() => ev(sj.Piecewise([1, sj.And(sj.Gt(x, 0), sj.Lt(x, 2))], [2, true]), 1)).toThrow(TypeError);
+    const band = sj.Piecewise([1, sj.And(sj.Gt(x, 0), sj.Lt(x, 2))], [2, true]);
+    expect([ev(band, 1), ev(band, 3)]).toEqual([1, 2]);
   });
 });
 
@@ -408,9 +409,143 @@ it('retains symbolic indexed expressions during numeric evaluation', () => {
 });
 
 it('binds a single formal argument in SymPy argument order', () => {
-  expect(sj.lambdify(x, x.add(1))(2)).toEqual({ re: 3, im: 0 });
-  expect(sj.lambdify(x, 4)(2)).toEqual({ re: 4, im: 0 });
+  expect(sj.lambdify(x, x.add(1))(2)).toBe(3);
+  expect(sj.lambdify(x, 4)(2)).toBe(4);
   expect(() => sj.lambdify(x.add(y), x)).toThrow(SyntaxError);
+});
+
+describe('lambdify in SymPy argument order (SymPy test_lambdify)', () => {
+  const [w, z, t] = symbols('w z t');
+  const String = (v: sj.LambdifyValue): string => (v instanceof sj.Expr || v instanceof sj.Matrix ? v.toString() : 'not an expression');
+  const L = sj.lambdify;
+  it('unpacks nested arguments', () => {
+    expect(L([[w, x]], [w, x])([91, 2])).toEqual([91, 2]);
+    expect(() => L([[w, x]], [w, x])(1, 2)).toThrow(TypeError);
+    expect(L([[w, x], [y, z]], [w, x, y, z])([18, 12], [73, 4])).toEqual([18, 12, 73, 4]);
+    expect(() => L([[w, x], [y, z]], [w, x, y, z])(3, 4)).toThrow(TypeError);
+    expect(L([w, [[[x]], y], z], [w, x, y, z])(10, [[[52]], 31], 44)).toEqual([10, 52, 31, 44]);
+    expect(L([x, new sj.TupleNode([y, z])], x.add(y))(1, [2, 4])).toBe(3);
+    expect(L(sj.Matrix.of([[x], [y]]), x.add(y))(1, 2)).toBe(3);
+  });
+  it('parses strings of arguments and expressions', () => {
+    expect(L('x,y,z', 'z,y,x')(3, 2, 1)).toEqual([1, 2, 3]);
+    expect(() => L('x,y,z', 'z,y,x')(0)).toThrow(TypeError);
+    expect(L('x', 'f(x, 2) + x')).toBeTypeOf('function');
+    expect(L('x', 'x**2')(3)).toBe(9);
+  });
+  it('takes namespaces of implementations', () => {
+    expect(L(x, sj.sin(x), { modules: { sin: () => 1 } })(0.1)).toBe(1);
+    expect(L(x, sj.sin(x), { modules: [{ sin: () => true }, 'math'] })(1)).toBe(1);
+    expect(L(x, sj.sin(x), { modules: [{ sin: () => ({ re: 0, im: 2 }) }, 'math'] })(1)).toEqual({ re: 0, im: 2 });
+    expect(L(x, sj.sin(x), { modules: { sin: () => S.Half } })(1)).toBe(0.5);
+    expect(() => L(x, sj.sin(x), { modules: { sin: () => [1] } })(1)).toThrow(TypeError);
+    expect(L(x, add(sj.pi, x), { modules: { pi: 3.14 } })(0)).toBe(3.14);
+    expect(L(x, add(I, x), { modules: { I: { re: 0, im: 1 } } })(1)).toEqual({ re: 1, im: 1 });
+    const f = sj.implementedFunction('f', (a) => a + 100);
+    expect([L(x, f(x))(0), L(x, f(x), { modules: { f: (a) => Number(a) + 99 } })(3), L(x, f(x), { modules: { f: (a) => Number(a) + 99 }, useImps: false })(3)]).toEqual([100, 103, 102]);
+    expect(L(x, [f(x), x])(3)).toEqual([103, 3]);
+    expect(L(x, new Map([[f(x), x]]))(3)).toEqual(new Map([[103, 3]]));
+    expect(L(x, sj.SymFunction('g')(x), { modules: { g: (a) => Number(a) * 2 } })(4)).toBe(8);
+  });
+  it('substitutes with the sympy module and at symbolic arguments', () => {
+    expect(String(L(x, sj.sin(x), { modules: 'sympy' })(x))).toBe('sin(x)');
+    expect(String(L(x, sj.sin(x), { modules: 'sympy' })(Rational.of(1n, 5n)))).toBe('sin(1/5)');
+    expect(() => L(x, sj.sin(x), { modules: 'math' })(x)).toThrow(TypeError);
+    expect(String(L(x, mul(x, y))(z))).toBe('y*z');
+    expect(String(L([x, y], add(x, y, z))(1, 2))).toBe('z + 3');
+    expect(String(L([x, y], add(x, y), { modules: 'sympy' })(true, { re: 1, im: 2 }))).toBe('True + 1 + 2*I');
+    expect(String(L([x, y], add(x, y), { modules: 'sympy' })(false, 1))).toBe('False + 1');
+    const a = new sj.IndexedBase('a');
+    expect(String(L([a, x], add(a.at(0), x), { modules: 'sympy' })([1], y))).toBe('y + a[0]');
+    expect(() => L([x, y], add(x, y), { modules: 'sympy' })([1], 2)).toThrow(TypeError);
+    const A = sj.Matrix.of([[x, mul(x, y)], [add(sj.sin(z), 4), sj.pow(x, z)]]);
+    expect(String(L([x, y, z], A, { modules: 'sympy' })(1, 2, 3))).toBe('Matrix([[1, 2], [sin(3) + 4, 1]])');
+    expect(String(L([x, y, z], A)(1, 2, 3))).toBe('Matrix([[1, 2], [sin(3) + 4, 1]])');
+    expect(String(L([sj.SymFunction('F')(t)], sj.Matrix.of([[sj.SymFunction('F')(t)]]), { modules: 'sympy' })(2))).toBe('Matrix([[2]])');
+    const d = new sj.Dummy();
+    expect(L([x, d], new Map([[x, 3], [d, 3]]), { modules: 'sympy' })(2, 3)).toEqual(new Map([[2, Rational.of(3n)], [3, Rational.of(3n)]]));
+    const integral = sj.integral(exp(mul(-1, sj.pow(x, 2))), [x, S.NegativeInfinity, sj.oo]);
+    expect(String(L(x, integral, { modules: 'sympy' })(y))).toBe('Integral(exp(-y**2), (y, -oo, oo))');
+  });
+  it('evaluates numerically', () => {
+    const r = L([x], [sj.cos(x), sj.sin(x)], { modules: 'math' })(sj.pi);
+    expect(Array.isArray(r) && Math.abs(Number(r[0]) + 1) < 1e-12).toBe(true);
+    expect(L([x, y, z], new sj.TupleNode([z, y, x]))(3, 2, 1)).toEqual([1, 2, 3]);
+    expect(() => L(x, [mul(-1, sj.pow(x, -1)), sj.pow(x, -1)])(0)).toThrow(RangeError);
+    expect(L(x, [mul(-1, sj.pow(x, -1)), sj.pow(x, -1)])(2)).toEqual([-0.5, 0.5]);
+    expect(L(x, sqrt(x))(4)).toBe(2);
+    expect(L(x, sqrt(x))(-4)).toMatchObject({ im: 2 });
+    expect([L([], S.true)(), L([], false)(), L(x, sj.Lt(x, 1))(0)]).toEqual([true, false, true]);
+    expect([L([x, y, z], sj.ITE(x, y, z))(true, 5, 3), L([x, y, z], sj.ITE(x, y, z))(false, 5, 3)]).toEqual([5, 3]);
+    const ite = L([x, y, z], new sj.BoolOp('ITE', [x, y, z]));
+    expect([ite(false, 5, 3), ite(true, 5, 3), ite(true, 5, 3)]).toEqual([3, 5, 5]);
+    const cond = L([x, y], sj.ITE(x, sj.Gt(y, 1), sj.Lt(y, 0)));
+    expect([cond(true, 2), cond(false, 2)]).toEqual([true, false]);
+    const boolIte = L([x, y], new sj.BoolOp('ITE', [x, sj.Gt(y, 1), sj.Lt(y, 0)]));
+    expect([boolIte(false, 2), boolIte(true, 2)]).toEqual([false, true]);
+    expect(() => L([x], new sj.BoolOp('And', [x, sj.SymFunction('p')(x)]))(1)).toThrow(TypeError);
+    expect(L([], true)()).toBe(true);
+    expect(L(x, sj.sin(x), { modules: { sin: () => false } })(1)).toBe(0);
+    expect(L([x], new sj.DictNode([new sj.TupleNode([x, Rational.of(1n)])]))(3)).toEqual(new Map([[3, 1]]));
+    expect(L([x, y], [new sj.BoolOp('And', [x, y]), new sj.BoolOp('Or', [x, y]), new sj.BoolOp('Not', [x]), new sj.BoolOp('Xor', [x, y])])(true, false)).toEqual([false, true, false, true]);
+    expect(L([z], sj.Sum(z, [y, 0, x], [x, 0, 10]))(7)).toBe(462);
+    expect(L([x, y], mul(-1, sj.Mod(x, y)))(7, 4)).toBe(-3);
+    expect([L(x, sj.piecewise([7, sj.isinf(x)], [3, true]))(sj.oo), L(x, sj.piecewise([7, sj.isnan(x)], [3, true]))(0)]).toEqual([7, 3]);
+    expect([L(x, sj.isinf(x))(1), L(x, sj.isnan(x))(sj.nan)]).toEqual([false, true]);
+    expect(L(x, sj.asin(x), { modules: 'cmath' })(2)).toEqual({ re: Math.PI / 2, im: 1.3169578969248166 });
+    expect(L(x, sj.asin(x), { modules: 'cmath' })(0.5)).toBeCloseTo(Math.asin(0.5), 15);
+    expect(L(x, sj.asin(x), { modules: 'cmath' })({ re: 2, im: -0 })).toEqual({ re: Math.PI / 2, im: -1.3169578969248166 });
+    expect(L(x, sj.asin(x))(2)).toEqual({ re: Math.PI / 2, im: -1.3169578969248166 });
+    expect(L(x, sj.cos(x), { modules: 'cmath' })(0)).toBe(1);
+  });
+  it('replaces applied functions, derivatives and dummies', () => {
+    const [F, G] = [sj.SymFunction('F'), sj.SymFunction('G')];
+    expect(L([F(t), G(t)], mul(2, sj.pow(F(t), 2), sj.pow(G(t), -1)))(3, 9)).toBe(2);
+    expect(String(L(sj.sin(t), mul(2, sj.pow(sj.sin(t), 2)))(F(t)))).toBe('2*F(t)**2');
+    expect(() => L(mul(F(t), G(t)), add(mul(F(t), G(t)), 5))).toThrow(SyntaxError);
+    expect(() => L([Rational.of(2n)], x)).toThrow(SyntaxError);
+    expect(() => L([{ re: 1, im: 0 }] as never, x)).toThrow(SyntaxError);
+    const fx = sj.SymFunction('f')(x);
+    const dfx = sj.diff(fx, x);
+    expect([L([fx, dfx], add(fx, dfx))(10, 5), L(dfx, add(1, dfx))(41)]).toEqual([15, 42]);
+    const d = new sj.Dummy();
+    expect([L(d, add(d, 1), { dummify: false, cse: true })(2), L([[d]], add(d, 1))([2])]).toEqual([3, 3]);
+    const v = sj.MatrixSymbol('{v}', 2, 1);
+    expect(L(v, v)(1)).toBe(1);
+  });
+  it('indexes array arguments', () => {
+    const a = new sj.IndexedBase('a');
+    const i = sj.Idx('i');
+    expect(L([a, i], a.at(i))([1, 2, 3], 2)).toBe(3);
+    expect(() => L([a, i], a.at(i))([1, 2, 3], 5)).toThrow(RangeError);
+    expect(String(L([i], a.at(i))(1))).toBe('a[1]');
+    const X = new sj.DeferredVector('X');
+    expect(L([X, x], add(X.at(1), x))([1, 2], 3)).toBe(5);
+    expect(L([x], add(new sj.Sym('Y[0]'), x))).toBeTypeOf('function');
+  });
+  it('evaluates unevaluated expressions (SymPy test_own_module)', () => {
+    const [p, q, r] = symbols('p q r', { real: true });
+    const ae = sj.abs(exp(add(p, new sj.UnevaluatedExpr(add(q, r)))));
+    const values = L([p, q, r], [ae, ae], { modules: 'math' })(1, 1e18, -1e18);
+    expect(Array.isArray(values) && values.every((v) => typeof v === 'number' && Math.abs(v - Math.E) < 1e-15)).toBe(true);
+  });
+  it('rejects missing expressions', () => {
+    expect(() => L(1 as never)).toThrow(TypeError);
+    expect(() => L([1, 2] as never)).toThrow(TypeError);
+  });
+});
+
+it('evaluates integrals that do not depend on their variable, and keeps the others', () => {
+  expect(String(sj.integral(y, [x, 1, 1]).evalf())).toBe('0');
+  expect(String(sj.integral(y, [x, 1, 3]).evalf())).toBe('2.0*y');
+  const undefinedIntegral = sj.integral(sj.SymFunction('f')(x), [x, 0, 1]);
+  expect(String(undefinedIntegral.evalf())).toContain('Integral(f(x)');
+  const hook = vi.spyOn(impl, 'doit').mockReturnValue(undefined as never);
+  try {
+    expect(String(undefinedIntegral.evalf())).toContain('Integral(f(x)');
+  } finally {
+    hook.mockRestore();
+  }
 });
 
 it('rejects a concrete sum with no numerical implementation', () => {

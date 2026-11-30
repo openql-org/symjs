@@ -1171,7 +1171,7 @@ describe("sympy/core/tests/test_expr.py", () => {
     const x = new Sym('x');
     expect(sympyStr(asLeadingTerm(new Pow(x, rational(2)), x, {}))).toBe('x**2');
   });
-  it.fails("test_as_leading_term:476", () => {
+  it("test_as_leading_term:476", () => {
     const x = new Sym('x');
     expect(sympyStr(asLeadingTerm(new Add([oo, x]), x, {}))).toBe('oo');
   });
@@ -2965,7 +2965,7 @@ describe("sympy/core/tests/test_expr.py", () => {
     const x = new Sym('x');
     expect(sympyStr(extractMultiplicatively(new Mul([rational(2), x]), rational(1)))).toBe('2*x');
   });
-  it.fails("test_extractions:1326", () => {
+  it("test_extractions:1326", () => {
     expect(sympyStr(extractMultiplicatively(S.NegativeInfinity, rational(5)))).toBe('-oo');
   });
   it("test_extractions:1327", () => {

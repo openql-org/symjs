@@ -2547,7 +2547,7 @@ describe("sympy/logic/tests/test_boolalg.py", () => {
   //   raises(TypeError, lambda: -t)
   //   => None
   it.todo("test_issue_8571:963");
-  it.fails("test_issue_8571:964", () => {
+  it("test_issue_8571:964", () => {
     expect(() => abs(S['true'])).toThrow(TypeError);
   });
   // the error comes from the replay, not from the library
@@ -2698,7 +2698,7 @@ describe("sympy/logic/tests/test_boolalg.py", () => {
   //   raises(TypeError, lambda: -t)
   //   => None
   it.todo("test_issue_8571:963 (2)");
-  it.fails("test_issue_8571:964 (2)", () => {
+  it("test_issue_8571:964 (2)", () => {
     expect(() => abs(S['false'])).toThrow(TypeError);
   });
   // the error comes from the replay, not from the library

@@ -289,10 +289,10 @@ describe("sympy/core/tests/test_containers.py", () => {
   it("test_iterable_is_sequence:152 (2)", () => {
     expect(sympyStr(iterable('', null))).toBe('True');
   });
-  it.fails("test_TupleKind:157", () => {
+  it("test_TupleKind:157", () => {
     expect(sympyStr(kindOf(Tuple(rational(1), ImmutableDenseMatrix(Matrix.of([[rational(1)], [rational(2)]])))))).toBe('TupleKind(NumberKind, MatrixKind(NumberKind))');
   });
-  it.fails("test_TupleKind:158", () => {
+  it("test_TupleKind:158", () => {
     expect(sympyStr(kindOf(Tuple(rational(1), rational(2))))).toBe('TupleKind(NumberKind, NumberKind)');
   });
   it("test_TupleKind:159", () => {

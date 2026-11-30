@@ -6,6 +6,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { UndefFn, SymFunction, piecewise, Eq, Ne, Ge, Gt, Le, Lt, and, I, KroneckerDelta, add, cancel, cos, countOps, exp, exptotrig, hyper, mul, parse, pow, rational, simplify, sin, symbol, symbols, together, trigsimp } from '../../src';
 import type { Expr } from '../../src';
+import * as sj from '../../src';
 import { clearCoefficients, factorSum, inversecombine, ncSimplify, nthroot, fn, S, Sum, Mul, Pow } from '../../src';
 import { Add, And, Or, Piecewise, Rel, Tuple, pi, sstr } from '../../src';
 
@@ -549,4 +550,14 @@ it('uses a positional radical search bound and simplifies exponential conditions
   expect(simplify(expression).equals(expression)).toBe(true);
   const n = symbol('n', { integer: true });
   expect(simplify(new Pow(S.E, mul(2, pi, I, n))).equals(1)).toBe(true);
+});
+
+describe('integrals known to be zero and derivatives of a symbolic order (SymPy test_issue_7971_21740, test_issue_22210)', () => {
+  it('simplifies them', () => {
+    const x = sj.symbol('x');
+    const d = sj.symbol('d', { integer: true });
+    expect(sj.simplify(sj.integral(x, [x, 1, 1]))).toBe(sj.S.Zero);
+    expect(sj.simplify(sj.integral(0, [x, 0, 1]))).toBe(sj.S.Zero);
+    expect(String(sj.simplify(sj.mul(2, sj.derivative(sj.sin(x), [[x, d]]))))).toBe('2*Derivative(sin(x), (x, d))');
+  });
 });

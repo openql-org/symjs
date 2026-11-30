@@ -38,7 +38,7 @@ import { classKey as classKeyOf, sortKey as sortKeyOf } from '../printing/sortke
 import type { Key } from '../printing/sortkey';
 import { dpsToPrec, precToDps, toRational } from '../numeric/mpf';
 import { evalAdaptive, fromMpc } from '../numeric/mpeval';
-import { numericExtensions } from '../numeric/evalf';
+import { booleanExtensions, numericExtensions } from '../numeric/evalf';
 import { c, cadd, cdiv, cexp, clog, cmul, cpow } from '../numeric/complex';
 import { log } from '../functions/elementary/elementary';
 import { expandFuncRules, floor } from '../functions/special/special';
@@ -80,7 +80,7 @@ interface Rules {
    */
   readonly numeric?: (args: readonly Expr[]) => Expr | undefined;
   /** The value for complex arguments, used by lambdify. */
-  readonly lambdify?: (args: readonly C[]) => C;
+  readonly lambdify: (args: readonly C[]) => C;
   /**
    * Rewrites a symbolic `log2` application in terms of the natural logarithm for numerical
    * evaluation.
@@ -553,7 +553,8 @@ function defineClass(name: string, rules: Rules): CFunctionClass & CBooleanFunct
   REGISTRY.set(name, entry);
   const expand = rules.expandFunc;
   if (expand) expandFuncRules[name] = (e) => expand(e.args);
-  if (rules.lambdify) numericExtensions[name] = rules.lambdify;
+  numericExtensions[name] = rules.lambdify;
+  if (rules.boolean) booleanExtensions.add(name);
   for (const [predicate, rule] of Object.entries(rules.assumptions ?? {})) {
     registerHandler(predicate, (e, assumptions) => (e instanceof Node ? rule(e.args, assumptions) : 'unknown'));
   }
@@ -885,6 +886,7 @@ export const isnan: CBooleanFunctionClass = /* @__PURE__ */ defineClass('isnan',
   nargs: 1,
   boolean: true,
   eval: (args) => (a0(args) === S.NaN ? S.true : a0(args).isNumber ? S.false : undefined),
+  lambdify: (zs) => c(Number.isNaN(at(zs, 0).re) || Number.isNaN(at(zs, 0).im) ? 1 : 0),
 });
 
 /**
@@ -904,4 +906,5 @@ export const isinf: CBooleanFunctionClass = /* @__PURE__ */ defineClass('isinf',
   nargs: 1,
   boolean: true,
   eval: (args) => (ask(Q.infinite(a0(args))) === true ? S.true : ask(Q.finite(a0(args))) === true ? S.false : undefined),
+  lambdify: (zs) => c([at(zs, 0).re, at(zs, 0).im].some((v) => v === Infinity || v === -Infinity) ? 1 : 0),
 });

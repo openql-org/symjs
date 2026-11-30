@@ -175,13 +175,15 @@ describe('hyperexpand: the results of SymPy', () => {
     [["G", [["1"], [], ["1/2", "1", "1"], []], "z"], "-sqrt(pi)*sqrt(z)*(2*(Si(2*sqrt(z)) - pi/2)*cos(2*sqrt(z)) - 2*sin(2*sqrt(z))*Ci(2*sqrt(z)))"],
     [["G", [[], ["1"], ["0", "0"], []], "z"], "z*((log(z*exp_polar(I*pi)) - Ei(z*exp_polar(I*pi)))/z + EulerGamma/z) - log(z) - EulerGamma"],
     [["G", [["a"], [], ["a", "a", "a + 1/2"], []], "z"], "-sqrt(pi)*z**a*(2*(Si(2*sqrt(z)) - pi/2)*sin(2*sqrt(z)) + 2*cos(2*sqrt(z))*Ci(2*sqrt(z)))"],
+    [["H", [["1/2", "1/2"], ["1"]], "z"], "2*elliptic_k(z)/pi"],
+    [["H", [["-1/2", "1/2"], ["1"]], "z"], "2*elliptic_e(z)/pi"],
     [["H", [["-2", "a"], ["a + 3"]], "-1"], "(a*(a + 1) + 2*a*(a + 4) + (a + 3)*(a + 4))/((a + 3)*(a + 4))"],
   ];
   it.each(same)('%j', (spec, want) => expect(sstr(hyperexpand(build(spec)))).toBe(want));
 });
 
 describe('hyperexpand: the same functions in other forms than SymPy', () => {
-  const other: [Spec, string, [number, number]][] = [
+  const other: [Spec, string, [number, number], boolean?][] = [
     // SymPy: z**(1/4 - a/2)*(besseli(2*a - 1, 4*z**(1/4)) + besselj(2*a - 1, 4*z**(1/4)))*gamma(2*a)/2**(2*a)
     [["H", [[], ["1/2", "a", "a + 1/2"]], "z"], "(1/4)**a*z**(1/4 - a/2)*(besseli(2*a - 1, 4*z**(1/4)) + besselj(2*a - 1, 4*z**(1/4)))*gamma(2*a)", [2.937117338405986, 0.0]],
     // SymPy: 2**(2*a - 1)*z**(1/2 - a)*besseli(2*a - b, sqrt(z))*besseli(b - 1, sqrt(z))*gamma(b)*gamma(2*a - b + 1)
@@ -200,15 +202,20 @@ describe('hyperexpand: the same functions in other forms than SymPy', () => {
     [["H", [["1", "3"], ["2"]], "z"], "(z - 2)/((1 - z)*(2*z - 2))", [1.7346938775510203, 0.0]],
     // SymPy: -4/z + 4*polylog(2, z)/z**2
     [["H", [["1", "2", "2"], ["3", "3"]], "z"], "-4/z + 4*polylog(2, z)/z**2", [1.1613115589100476, 0.0]],
-    // SymPy: 2*elliptic_k(z)/pi
-    [["H", [["1/2", "1/2"], ["1"]], "z"], "hyper((1/2, 1/2), (1,), z)", [1.0910959103627815, 0.0]],
     // SymPy: 2/(5*z) + 2*log(1 - z)/(5*z**2) - 2*log(1 - z**(1/3))/(5*z**(1/3)) - 2*exp(-2*I*pi/3)*log(-z**(1/3)*exp_polar(2*I*pi/3) + 1)/(5*z**(1/3)) - 2*exp(2*I*pi/3)*log(-z**(1/3)*exp_polar(4*I*pi/3) + 1)/(5*z**(1/3))
-    [["H", [["1/3", "1", "2"], ["4/3", "3"]], "z"], "hyper((1/3, 1, 2), (4/3, 3), z)", [1.0577721530161595, 0.0]],
+    [["H", [["1/3", "1", "2"], ["4/3", "3"]], "z"], "2/(5*z) + 2*log(1 - z)/(5*z**2) - 2*log(1 - z**(1/3))/(5*z**(1/3)) + 2*(-1)**(1/3)*log(-z**(1/3)*exp_polar(2*I*pi/3) + 1)/(5*z**(1/3)) - 2*(-1)**(2/3)*log(-z**(1/3)*exp_polar(4*I*pi/3) + 1)/(5*z**(1/3))", [1.0577721530161595, 0.0], true],
+    // SymPy: -1/(3*z - 3) - 2*log(1 - z**(1/3))/(9*z**(1/3)) - 2*exp(-2*I*pi/3)*log(-z**(1/3)*exp_polar(2*I*pi/3) + 1)/(9*z**(1/3)) - 2*exp(2*I*pi/3)*log(-z**(1/3)*exp_polar(4*I*pi/3) + 1)/(9*z**(1/3))
+    [["H", [["2", "1/3"], ["4/3"]], "z"], "-1/(3*z - 3) - 2*log(1 - z**(1/3))/(9*z**(1/3)) + 2*(-1)**(1/3)*log(-z**(1/3)*exp_polar(2*I*pi/3) + 1)/(9*z**(1/3)) - 2*(-1)**(2/3)*log(-z**(1/3)*exp_polar(4*I*pi/3) + 1)/(9*z**(1/3))", [1.20377980549262, 0.0], true],
+    // SymPy: (8 - 5*z)/(18*z**2 - 36*z + 18) - 5*log(1 - z**(1/3))/(27*z**(1/3)) - 5*exp(-2*I*pi/3)*log(-z**(1/3)*exp_polar(2*I*pi/3) + 1)/(27*z**(1/3)) - 5*exp(2*I*pi/3)*log(-z**(1/3)*exp_polar(4*I*pi/3) + 1)/(27*z**(1/3))
+    [["H", [["3", "1/3"], ["4/3"]], "z"], "(8 - 5*z)/(18*z**2 - 36*z + 18) - 5*log(1 - z**(1/3))/(27*z**(1/3)) + 5*(-1)**(1/3)*log(-z**(1/3)*exp_polar(2*I*pi/3) + 1)/(27*z**(1/3)) - 5*(-1)**(2/3)*log(-z**(1/3)*exp_polar(4*I*pi/3) + 1)/(27*z**(1/3))", [1.3432858923322855, 0.0], true],
   ];
-  it.each(other)('%j', (spec, want, [re, im]) => {
+  it.each(other)('%j', (spec, want, [re, im], principal) => {
     const r = hyperexpand(build(spec));
     expect(sstr(r)).toBe(want);
-    const v = r.subs(vals).evalf(20).toComplex();
+    // with principal, the value on the principal sheet, as SymPy's test helper evaluates it (exp_polar is exp)
+    const unbranched = principal === true ? sj.replace(r, { fn: 'exp_polar' }, { fn: 'exp' }, { apply: (_name, [x]) => sj.exp(x ?? sj.S.Zero) }) : r;
+    if (!(unbranched instanceof sj.Expr)) throw new TypeError('not an expression');
+    const v = unbranched.subs(vals).evalf(20).toComplex();
     expect(Math.hypot(v.re - re, v.im - im)).toBeLessThan(1e-10);
   });
 });

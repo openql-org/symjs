@@ -51,7 +51,8 @@ import { SetExpr, SetKind, setKindOf } from '../sets/sets';
 import { MatrixSetNode } from '../matrices/expressions/misc';
 import { ComplexRegionNode } from '../sets/complexregion';
 import type { Kind } from '../core/kind';
-import { ArrayKindNode, BooleanKind, NumberKind, UndefinedKind } from '../core/kind';
+import { ArrayKindNode, BooleanKind, NumberKind, TupleKind, UndefinedKind } from '../core/kind';
+import { TupleNode } from '../core/containers';
 
 const isPair = (v: unknown): v is readonly [Expr, ExprLike] => Array.isArray(v);
 
@@ -1681,6 +1682,7 @@ export function kindOf(e: Expr | Matrix): Kind {
   if (e instanceof NDimArray) return ArrayKindNode.union(e.flatElements().map(kindOf));
   if (e instanceof BoolAtom || e instanceof Rel || e instanceof BoolOp) return BooleanKind;
   if (e instanceof Integral || e instanceof Derivative) return kindOf(at(e.args, 0));
+  if (e instanceof TupleNode) return new TupleKind(...e.args.map(kindOf));
   const own = e instanceof ExtensionExpr ? e.kindSelf() : undefined;
   if (own !== undefined) return own;
   if (e instanceof ExtensionExpr && !(e instanceof Indexed) && e.isScalar === false) return UndefinedKind;

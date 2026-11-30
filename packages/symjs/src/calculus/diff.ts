@@ -290,6 +290,18 @@ function diffIndexed(e: Expr, x: Indexed): Expr {
 }
 
 /**
+ * The derivative of a symbolic order of a product by the general Leibniz rule (SymPy
+ * Mul._eval_derivative_n_times): a sum over the orders k1, ..., k(m-1) of the first factors.
+ */
+function productDerivative(factors: readonly Expr[], x: Expr, n: Expr): Expr {
+  const ks = factors.slice(1).map((_, i) => new Dummy(`k${i + 1}`));
+  const klast = add(n, mul(-1, ...ks));
+  const coefficient = mul(fn('factorial', [n]), ...ks.map((k) => pow(fn('factorial', [k]), -1)), pow(fn('factorial', [klast]), -1));
+  const derivatives = factors.map((f, t) => diff(f, x, t < ks.length ? at(ks, t) : fn('Max', [S.Zero, klast])));
+  return new Concrete('Sum', [mul(coefficient, ...derivatives), ...ks.flatMap((k) => [k, S.Zero, n])]);
+}
+
+/**
  * Differentiates `ex` with respect to `x` to the given order, which defaults to one.
  *
  * @see SymPy `sympy.core.function.diff`
@@ -313,6 +325,7 @@ export function diff(ex: ExprLike, x: Expr, order: ExprLike = 1): Expr {
       if (e.key === x.key) cases.push([S.One, Eq(count, S.One)]);
       return piecewise(...cases, [S.Zero, S.true]);
     }
+    if (e instanceof Mul && (x instanceof Sym || x instanceof UndefFn)) return productDerivative(e.args, x, count);
     return derivative(e, [[x, count]], true);
   }
   const n = Number(count.p);

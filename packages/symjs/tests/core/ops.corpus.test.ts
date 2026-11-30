@@ -1021,7 +1021,7 @@ describe("sympy/core/tests/test_power.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(rational(0).pow(new Mul([rational(-2), x, y])))).toBe('zoo**(x*y)');
   });
-  it.fails("test_zero:268", () => {
+  it("test_zero:268", () => {
     expect(sympyStr(Float.fromPrec({ man: 0n, exp: 0n }, 53).pow(2))).not.toBe('0');
   });
   it("test_zero:269", () => {
