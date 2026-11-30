@@ -876,11 +876,14 @@ it('converts the corpora', async () => {
   const only = process.env['ONLY'];
   // a test file holds the cases of several corpus modules; writing a subset would drop the others
   if (only && process.env['UPDATE_CORPUS_TESTS']) throw new Error('ONLY selects cases to inspect; UPDATE_CORPUS_TESTS writes every file');
-  for (const c of readCases<CorpusCase>('doctest')) {
+  // CORPUS_KIND=doctest or unittest inspects one corpus
+  const kind = process.env['CORPUS_KIND'];
+  if (kind && process.env['UPDATE_CORPUS_TESTS']) throw new Error('CORPUS_KIND selects cases to inspect; UPDATE_CORPUS_TESTS writes every file');
+  for (const c of kind === 'unittest' ? [] : readCases<CorpusCase>('doctest')) {
     if (only && !c.module.includes(only)) continue;
     convert(c, `doctests of ${c.module}`, (c.src.split('\n')[0] ?? '').slice(0, 100), false);
   }
-  for (const c of readCases<CorpusCase>('unittest')) {
+  for (const c of kind === 'doctest' ? [] : readCases<CorpusCase>('unittest')) {
     if (only && !c.module.includes(only)) continue;
     convert(c, `${c.module.replace(/\./g, '/')}.py`, `${c.test ?? ''}:${c.line ?? ''}`, true);
   }
