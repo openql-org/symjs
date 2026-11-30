@@ -111,8 +111,15 @@ function wrapOut(v: unknown, n: Node): unknown {
   if (!isObjectLike(v)) return v;
   valueAt.set(n, targetOf.get(v) ?? v);
   if (targetOf.has(v)) return v;
-  // plain containers are left as they are; their items are registered by identity
-  if (Array.isArray(v) || v instanceof Map) {
+  // an array is wrapped so that the objects read from it are wrapped too; a map is left as it is;
+  // the items of both are registered by identity
+  if (Array.isArray(v)) {
+    registerItems(v, n);
+    const p = arrayProxyFor(v);
+    setProvenance(p, n);
+    return p;
+  }
+  if (v instanceof Map) {
     registerItems(v, n);
     return v;
   }
@@ -134,6 +141,32 @@ function registerItems(v: unknown[] | Map<unknown, unknown>, n: Node): void {
   if (Array.isArray(v)) v.forEach((x, i) => item(x, { k: 'get', obj: n, name: String(i) }));
   else for (const [key, x] of v) item(x, { k: 'method', obj: n, name: 'get', args: [snap(key)] });
 }
+
+/** An array result whose object items come out wrapped, with the node of the item (later calls on them are recorded). */
+function arrayProxyFor(v: unknown[]): unknown[] {
+  const cached = proxyOf.get(v);
+  if (cached !== undefined) return cached as unknown[];
+  const p = new Proxy(v, arrayHandler);
+  proxyOf.set(v, p);
+  targetOf.set(p, v);
+  return p;
+}
+
+const arrayHandler: ProxyHandler<unknown[]> = {
+  get(target, prop) {
+    const v: unknown = Reflect.get(target, prop);
+    if (depth > 0 || typeof prop !== 'string' || !/^\d+$/.test(prop) || !isObjectLike(v) || targetOf.has(v)) return v;
+    const self = nodeOf.get(target);
+    if (self === undefined) return v;
+    const known = nodeOf.get(v);
+    if (known === undefined) return wrapOut(v, { k: 'get', obj: self, name: prop });
+    // an item keeps the provenance it has (reading it again does not make this array its source)
+    if (!Array.isArray(v)) return proxyOf.get(v) ?? wrapOut(v, known);
+    const p = arrayProxyFor(v);
+    if (nodeOf.get(p) === undefined) setProvenance(p, known);
+    return p;
+  },
+};
 
 function proxyFor(v: object): object {
   const cached = proxyOf.get(v);
@@ -410,6 +443,8 @@ const handler: ProxyHandler<object> = {
     const n: Node = { k: 'get', obj: self, name: prop };
     // an array attribute (shape, coeffs) is a result as a whole: the harness copies it item by item
     if (Array.isArray(v)) results.push({ node: n, value: v });
+    // the item of an iterator step is a result too: the test reads it from the step, not from where it was made
+    if (prop === 'value' && typeof Reflect.get(target, 'done') === 'boolean') results.push({ node: n, value: v });
     return wrapOut(v, n);
   },
   apply(target, thisArg, args) {

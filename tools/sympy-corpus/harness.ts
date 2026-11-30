@@ -7059,6 +7059,13 @@ export const ADAPTERS: Record<string, Adapter> = {
     return sj.lcm(a, b, opts);
   },
   div: divisionAdapter('div'),
+  // the kind of Stirling number is a JS number
+  stirling: (args, kw) => {
+    for (const k of Object.keys(kw)) if (!['d', 'kind', 'signed'].includes(k)) throw new Unsupported(`kwargs ${k}`);
+    const [n, k, d] = [...args, kw['d']].map((a) => (a === null || a === undefined ? undefined : intArg(a)));
+    if (n === undefined || k === undefined) throw new Unsupported('stirling arity');
+    return fromJs(sj.stirling(n, k, d, { ...(kw['kind'] === undefined ? {} : { kind: intArg(kw['kind']) }), ...(kw['signed'] === undefined ? {} : { signed: kw['signed'] === true }) }));
+  },
   rem: divisionAdapter('rem'),
   quo: divisionAdapter('quo'),
   factor_list: (args, kw) => {
@@ -10205,9 +10212,18 @@ function autoAdapter(c: Case): Adapter | undefined {
           return { toString: () => `DMF((${fmt(fromJs(encode(n).toList()))}, ${fmt(fromJs(encode(d).toList()))}), ${self.dom})` };
         }
       }
-      if (self instanceof sj.Poly && (name === 'domain' || name === 'getDomain')) return (noKw(kw), new UFnClass(self.domain));
+      if (self instanceof sj.Poly && (name === 'domain' || name === 'getDomain')) {
+        noKw(kw);
+        // the public domain object, when it prints as the domain's name
+        const domain = self.getDomain();
+        if (String(domain) === self.domain) return domain;
+        return new UFnClass(self.domain);
+      }
       if (self instanceof sj.Poly && name === 'rep') {
         noKw(kw);
+        // the public representation, when it gives SymPy's result
+        const own = self.rep;
+        if (matches(own, c.expected)) return own;
         const finite = /^GF\((\d+)\)$/.exec(self.domain);
         const known: Record<string, sj.Domain> = { RR: sj.RR, CC: sj.CC, EX: sj.EX, ZZ_I: sj.ZZ_I, QQ_I: sj.QQ_I };
         const K = finite ? sj.GF(BigInt(definedOr(finite[1], 'finite modulus')))

@@ -58,6 +58,7 @@ interface CorpusCase {
   memberCall?: { fn: string; args?: Tree[]; kwargs?: Record<string, unknown>; self?: Tree };
   ws?: boolean;
   unsupportedArg?: string;
+  integerInputs?: { start: number; bits: string; position?: number };
   expectedOperand?: Tree;
   self?: Tree;
   args?: Tree[];
@@ -121,6 +122,8 @@ function testFile(c: CorpusCase): string | undefined {
 const SLOW_SECONDS = 4;
 /** A serialized case larger than this (a huge matrix or expression) is not written as a test. */
 const MAX_CASE_CHARS = 200_000;
+/** A test checks at most this many library results that the replay tested on its way to the result. */
+const MAX_REPLAY_CHECKS = 50;
 
 /** Python exceptions and the JS errors symjs throws for them. */
 /** Python's built-in exceptions as the JavaScript errors symjs throws for them (Exception: any error). */
@@ -354,9 +357,13 @@ it('converts the corpora', async () => {
         return new Set([...pv].map(item));
       } catch (e) {
         // a container whose items no call returned one by one: the last call that returned the whole container
-        const whole = e instanceof P.Unprintable ? [...tr.results].reverse().find((r) => sameItems(tr.unwrap(r.value), pv)) : undefined;
-        if (whole === undefined) throw e;
-        return new P.ResultOf(whole.node);
+        if (!(e instanceof P.Unprintable)) throw e;
+        const whole = [...tr.results].reverse().find((r) => sameItems(tr.unwrap(r.value), pv));
+        if (whole !== undefined) return new P.ResultOf(whole.node);
+        // a container inside a library result (the factor list of a (coefficient, factors) pair)
+        const nested = outermost ? undefined : wholeOf(pv);
+        if (nested === undefined) throw e;
+        return nested;
       }
     }
     const objectLike = (typeof pv === 'object' && pv !== null) || typeof pv === 'function';
@@ -366,7 +373,7 @@ it('converts the corpora', async () => {
     // Python's != on objects without one: the negation of the last equals
     if (typeof pv === 'boolean' && caseFn === '.__ne__') {
       const last = [...tr.results].reverse().find((r) => !isAbsenceTest(r.node));
-      if (last?.node.k === 'method' && last.node.name === 'equals' && last.value === !pv) return new P.Negated(new P.ResultOf(last.node));
+      if (last?.node.k === 'method' && (last.node.name === 'equals' || last.node.name === 'eq') && last.value === !pv) return new P.Negated(new P.ResultOf(last.node));
     }
     throw new P.Unprintable(objectLike ? 'a result object that did not come from the library' : 'a primitive result that no library call returned');
   };
@@ -405,6 +412,70 @@ it('converts the corpora', async () => {
     if (v instanceof P.SetOf) return new Set(deepUnwrap(v.inner) as unknown[]);
     if (v instanceof P.SpreadOf) return [...(deepUnwrap(v.inner) as Iterable<unknown>)];
     return tr.unwrap(v);
+  };
+
+  /**
+   * Assertions of the library results that the replay tested without the generated test using them (a
+   * truth value it branched on, a list it inspected): each is checked to be what the replay saw, after the
+   * test's own assertion. The test with them, or undefined when they cannot be written.
+   */
+  const replayChecks = (p: InstanceType<typeof P.Program>, unused: { node: TraceNode; value: unknown }[]): string[] | undefined => {
+    // a result made inside a callback (it reads the callback's parameters) is checked by the callback, not here
+    const inCallback = (v: unknown, seen: Set<unknown>): boolean => {
+      if (typeof v !== 'object' || v === null || seen.has(v)) return false;
+      seen.add(v);
+      if (v instanceof tr.Snap) return inCallback(v.node, seen);
+      if ('k' in v && v.k === 'param') return true;
+      return Object.entries(v).some(([k, x]) => k !== 'fn' || !(typeof x === 'object' && x !== null && 'bodies' in x) ? inCallback(x, seen) : false);
+    };
+    if (unused.length > MAX_REPLAY_CHECKS || unused.some((r) => inCallback(r.node, new Set()))) return undefined;
+    const before = p.lines.length;
+    // printed in place (not counted): a value that the test's assertion already computed is computed again
+    const results = unused.map((r) => new P.ResultOf(r.node));
+    try {
+      const checks = unused.map((r, i) => {
+        const e = p.expr(results[i]);
+        const v = tr.unwrap(r.value);
+        if (typeof v === 'boolean') return `expect(${e}).toBe(${v});`;
+        const shown = tr.quiet(() => helpers.sympyStr(v));
+        return `expect(sympyStr(${e})).toBe(${P.quote(shown)});`;
+      });
+      return p.extend([...p.lines.slice(before), ...checks]);
+    } catch {
+      // a result that cannot be printed (or printed as a string) is not checked
+      return undefined;
+    }
+  };
+
+  /**
+   * A call that SymPy's test makes for each integer of a bitmap (a loop) and the replay made once per
+   * integer: a loop over the integers with the same call. Undefined unless every call is the same but for
+   * one argument, that argument runs over the integers and every call gave the expected truth value.
+   */
+  const integerLoop = (p: InstanceType<typeof P.Program>, c: CorpusCase, own: { node: TraceNode; value: unknown }[]): string[] | undefined => {
+    const inputs = c.integerInputs;
+    if (inputs === undefined || (c.expected !== 'True' && c.expected !== 'False')) return undefined;
+    const expected = c.expected === 'True';
+    const values = tr.quiet(() => helpers.integerInputs(inputs.start, inputs.bits));
+    const calls = own.filter((r) => r.node.k === 'call' && !isAbsenceTest(r.node)).map((r) => ({ node: r.node as Extract<TraceNode, { k: 'call' }>, value: r.value }));
+    const last = calls.at(-1);
+    if (last === undefined || calls.length !== values.length || calls.some((r) => r.value !== expected || r.node.fn !== last.node.fn || r.node.args.length !== last.node.args.length)) return undefined;
+    // the integer an argument holds (a number, a bigint or a Rational the replay made of a Python int)
+    const integer = (a: unknown): number | undefined => {
+      if (typeof a === 'number') return a;
+      if (typeof a === 'bigint') return Number(a);
+      const n = a instanceof tr.Snap ? a.node : undefined;
+      return n?.k === 'method' && n.obj.k === 'ref' && n.obj.name === 'Rational' && n.name === 'of' && n.args[1] === 1n && typeof n.args[0] === 'bigint' ? Number(n.args[0]) : undefined;
+    };
+    const key = (a: unknown): string => JSON.stringify(a, (k, v: unknown) => (typeof v === 'bigint' ? `${v}n` : k === 'fn' && typeof v === 'object' && v !== null && 'bodies' in v ? '<callback>' : v));
+    const same = (a: unknown, b: unknown): boolean => key(a) === key(b);
+    const index = last.node.args.findIndex((_, i) => calls.every((r, j) => integer(r.node.args[i]) === values[j]));
+    if (index < 0 || !calls.every((r) => r.node.args.every((a, i) => i === index || same(a, last.node.args[i])))) return undefined;
+    const arg = last.node.args[index];
+    const code = typeof arg === 'number' ? 'v0' : typeof arg === 'bigint' ? 'BigInt(v0)' : `${p.importName('index', 'rational')}(v0)`;
+    p.helpers.add('integerInputs');
+    const call = p.callWith(last.node, index, code);
+    return p.finish([...p.lines, `for (const v0 of integerInputs(${inputs.start}, ${P.quote(inputs.bits)})) expect(${call}).toBe(${expected});`]);
   };
 
   const out = new Map<string, Generated[]>();
@@ -750,7 +821,10 @@ it('converts the corpora', async () => {
         }
         p.count(pv);
         // a mutating method of an object the test reads, or of an exported class (CRootOf.clearCache())
-        for (const r of tr.results) if (r.value === undefined && r.node.k === 'method' && (p.uses_(r.node.obj) || r.node.obj.k === 'ref')) p.effect(r.node);
+        // and the steps of an iterator before the step that the test reads (the second next(e))
+        const read = new Set<TraceNode>();
+        const step = (n: TraceNode): boolean => iterated === undefined && n.k === 'method' && n.name === 'next' && !read.has(n.obj) && !(p.used(n) && read.add(n.obj));
+        for (const r of tr.results) if (r.node.k === 'method' && (step(r.node) || r.value === undefined) && (p.uses_(r.node.obj) || r.node.obj.k === 'ref')) p.effect(r.node);
         // an in-place function (ddm_irref(a)) whose result is the argument it wrote into: the call is made first
         let written: string | undefined;
         if (c.mutatedArgument !== undefined) {
@@ -790,7 +864,10 @@ it('converts the corpora', async () => {
       const inspected = (v: unknown): boolean => typeof v === 'boolean' || Array.isArray(tr.unwrap(v));
       const own = c.post === undefined ? tr.results.slice(0, firstResults) : tr.results;
       const unused = own.filter((r) => (r.node.k === 'call' || r.node.k === 'method') && !isAbsenceTest(r.node) && !REPLAY_CALLS.has(calleeName(r.node)) && inspected(r.value) && !p.uses_(r.node) && !tr.inCallback(r.node));
-      if (unused.length) return todo('the replay tests a library result that the generated test does not use');
+      // they are checked only in a test that gives SymPy's result (a failing assertion would hide whether they hold)
+      const checked = !unused.length ? [] : !passing ? undefined : integerLoop(p, c, own) ?? replayChecks(p, unused);
+      if (checked === undefined) return todo('the replay tests a library result that the generated test does not use');
+      if (checked.length) body = checked;
     }
     count(passing ? 'it' : 'it.fails');
     list.push({ ...base, kind: passing ? 'pass' : 'fails', body, imports: p.imports, helpers: p.helpers });
