@@ -2870,6 +2870,26 @@
   "note": "Review required; a passing result is not counted as verified public-API behavior."
  },
  {
+  "name": "Logic.And",
+  "status": "unreviewed-adapter",
+  "note": "Review required; a passing result is not counted as verified public-API behavior."
+ },
+ {
+  "name": "Logic.Not",
+  "status": "unreviewed-adapter",
+  "note": "Review required; a passing result is not counted as verified public-API behavior."
+ },
+ {
+  "name": "Logic.Or",
+  "status": "unreviewed-adapter",
+  "note": "Review required; a passing result is not counted as verified public-API behavior."
+ },
+ {
+  "name": "Logic.fromstring",
+  "status": "unreviewed-adapter",
+  "note": "Review required; a passing result is not counted as verified public-API behavior."
+ },
+ {
   "name": "Lt",
   "status": "unreviewed-adapter",
   "note": "Review required; a passing result is not counted as verified public-API behavior."
@@ -4665,6 +4685,11 @@
   "note": "invertReal; preserve the result tuple"
  },
  {
+  "name": "is_combining",
+  "status": "unreviewed-adapter",
+  "note": "Review required; a passing result is not counted as verified public-API behavior."
+ },
+ {
   "name": "is_convex",
   "status": "unreviewed-adapter",
   "note": "Review required; a passing result is not counted as verified public-API behavior."
@@ -5675,11 +5700,6 @@
   "note": "Review required; a passing result is not counted as verified public-API behavior."
  },
  {
-  "name": "scalar_lambdify_call",
-  "status": "unreviewed-adapter",
-  "note": "Review required; a passing result is not counted as verified public-API behavior."
- },
- {
   "name": "sdm_contains_igrlex",
   "status": "unreviewed-adapter",
   "note": "Review required; a passing result is not counted as verified public-API behavior."
@@ -5936,6 +5956,11 @@
  },
  {
   "name": "stieltjes",
+  "status": "unreviewed-adapter",
+  "note": "Review required; a passing result is not counted as verified public-API behavior."
+ },
+ {
+  "name": "stirling",
   "status": "unreviewed-adapter",
   "note": "Review required; a passing result is not counted as verified public-API behavior."
  },
