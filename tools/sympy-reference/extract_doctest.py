@@ -2385,6 +2385,17 @@ def python_statement_detail(record, call, globs, result, has_output):
     return None
 
 
+def receiver_after(call, globs, result):
+    """str() of the mutable matrix that a method returning None changed in place (M.simplify()), or None:
+    the value that the call leaves in the receiver."""
+    if (result is not None or not isinstance(call, ast.Call) or not isinstance(call.func, ast.Attribute)
+            or not isinstance(call.func.value, ast.Name)):
+        return None
+    receiver = globs.get(call.func.value.id)
+    from sympy.matrices.repmatrix import MutableRepMatrix
+    return str(receiver) if isinstance(receiver, MutableRepMatrix) else None
+
+
 def printed_result_type(result):
     """Whether a result that is not a Basic is a value of the public API that its str() identifies:
     kinds, classes, Factors, CNF literals and clauses, elliptic curves and their points, frozensets,
@@ -3358,6 +3369,9 @@ def main(dst, baseline_path=None, refresh=False, only=()):
                     else:
                         omit("serialization-error", modname, ex, f"{type(error).__name__} while serializing the inputs of the call")
                     continue
+                after = receiver_after(call, globs, result) if raises is None and bound is None else None
+                if after is not None:
+                    record["selfAfter"] = after
                 if post is not None and raises is None:
                     record.update({"category": category, "module": modname, "src": src, "post": post,
                                    "expected": (repr if post == "repr" else str)(result)})

@@ -93,6 +93,8 @@ it('checks imaginary candidates and retains raw denominators only for unchecked 
   expect(solve(parse('sqrt(x**2+y**2)-3').subs(new Map([[x, a], [y, b]])), a)).toEqual([]);
   const equation = parse('sqrt((1+1/x)**2+1)-sqrt(5)');
   expect(solve(equation, x, { check: false, simplify: false }).some((root) => root.equals(S.Zero))).toBe(true);
+  expect(solve(equation, { check: false, simplify: false }).some((root) => root.equals(S.Zero))).toBe(true);
+  expect(solve(parse('x**2-4'), { dict: true }).map((solution) => show([...solution.values()]))).toEqual(['[-2]', '[2]']);
   expect(solve(equation, x).some((root) => root.equals(S.Zero))).toBe(false);
   expect(show(solve(parse('(x-1)**x-1'), x))).toBe('[0, 2]');
   expect(show(solve(parse('x**3 - 8*y**6 + 48*y**5 - 120*y**4 + 160*y**3 - 120*y**2 + 48*y - 8'), x))).toContain('2*(y - 1)**2');

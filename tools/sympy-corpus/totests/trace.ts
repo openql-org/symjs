@@ -24,9 +24,10 @@ export interface CallbackInfo {
   params: number;
   /**
    * The nodes created while the library ran the callback, by invocation, and its result; `from` is the
-   * last library call or property read inside the callback, when it returned the callback's primitive result.
+   * last library call or property read inside the callback, when it returned the callback's primitive result;
+   * `primitives` are the arguments of the invocation that are not objects, by position.
    */
-  bodies: { created: Node[]; result: unknown; from?: Node; exported?: Map<Node, number> }[];
+  bodies: { created: Node[]; result: unknown; from?: Node; exported?: Map<Node, number>; primitives?: unknown[] }[];
 }
 
 /** An argument as it was when the call was made: the node that last produced the object. */
@@ -293,7 +294,8 @@ function traceCallback(f: (...a: unknown[]) => unknown): (...a: unknown[]) => un
       // the arguments that are exports keep their names: they are parameters of this invocation all the same
       const exported = new Map<Node, number>();
       args.forEach((a, i) => { const n = isObjectLike(a) ? nodeOf.get(a) : undefined; if (n?.k === 'ref') exported.set(n, i); });
-      info.bodies.push({ created, result: snap(result), ...(from === undefined ? {} : { from }), ...(exported.size ? { exported } : {}) });
+      const primitives = args.map((a) => (isObjectLike(a) ? undefined : a));
+      info.bodies.push({ created, result: snap(result), ...(from === undefined ? {} : { from }), ...(exported.size ? { exported } : {}), primitives });
       return unwrapIn(result);
     } finally {
       depth = savedDepth;
@@ -412,16 +414,35 @@ const ABSENT_EXPORTS: ReadonlySet<string> = new Set(['NoMatch', 'Unsolved']);
 
 const privateRead =(e: unknown): boolean => e instanceof TypeError && e.message.includes('private member');
 
+const innerIterators = new WeakMap<Node, Node>();
+
+/**
+ * For an iterator that the iteration of a library object made by calling one of the object's own methods (a
+ * traversal's generator): the node of that object, which a test iterates itself.
+ */
+export function iteratedObject(n: Node): Node | undefined {
+  return innerIterators.get(n);
+}
+
 /** The iteration of a traced object: through the proxy, or again on the object itself when its first step reads a private field. */
 function iterateOn(target: object, method: () => Iterator<unknown>): () => Iterator<unknown> {
   return function (this: unknown): Iterator<unknown> {
+    const first = results.length;
     let it = Reflect.apply(method, this, []) as Iterator<unknown>;
     let started = this !== proxyOf.get(target);
     const step: Iterator<unknown> = {
       next: (...a: [] | [unknown]) => {
         try {
+          const fresh = !started;
           const r = it.next(...a);
           started = true;
+          const self = fresh ? nodeOf.get(target) : undefined;
+          if (self !== undefined) {
+            for (const made of results.slice(first)) {
+              const v = unwrap(made.value);
+              if (made.node.k === 'method' && made.node.obj === self && isObjectLike(v) && typeof Reflect.get(v, 'next') === 'function') innerIterators.set(made.node, self);
+            }
+          }
           return r;
         } catch (e) {
           if (started || !privateRead(e)) throw e;

@@ -47,6 +47,7 @@ describe('rationalize', () => {
   it('identifies rationals from floating-point values', () => {
     expect(s(rationalize(F(0.5000000000000001)))).toBe('1/2');
     expect(s(rationalize(F('0.333333333333333')))).toBe('1/3');
+    expect(s(rationalize(new sj.MPContext(53).mpf('0.333333333333333')))).toBe('1/3');
     expect(s(rationalize(F(-0.75)))).toBe('-3/4');
     expect(s(rationalize(F(1 / 7)))).toBe('1/7');
   });

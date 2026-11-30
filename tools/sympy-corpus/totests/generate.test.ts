@@ -446,7 +446,8 @@ it('converts the corpora', async () => {
     const last = steps.at(-1);
     if (last?.done !== true || steps.slice(0, -1).some((s) => s?.done !== false)) return undefined;
     const items = steps.slice(0, -1).map((s) => s?.value);
-    return items.length === pv.length && items.every((x, i) => sameItems(x, pv[i])) ? new P.ResultOf(source.node) : undefined;
+    // an iterator that the iteration of a library object made itself (a traversal's generator): the test iterates the object
+    return items.length === pv.length && items.every((x, i) => sameItems(x, pv[i])) ? new P.ResultOf(tr.iteratedObject(source.node) ?? source.node) : undefined;
   };
   const deepUnwrap = (v: unknown): unknown => {
     if (Array.isArray(v)) return v.map(deepUnwrap);
@@ -823,12 +824,18 @@ it('converts the corpora', async () => {
             case 'len': check = { call: (e) => `pyLen(${e})`, actual: () => helpers.pyLen(value), expected: Number(c.expected) }; break;
             case 'str-items': check = { call: (e) => `sympyStr(strItems(${e}))`, actual: () => helpers.sympyStr(helpers.strItems(value)), expected: c.expected }; break;
             case 'list': case 'tuple': {
+              // the items are read once: an iterator that the replay did not step is consumed by reading it
+              const listed = tr.quiet(() => helpers.pyItems(value));
               // the items of an iterator have the brackets SymPy printed (tuples), when the replay recorded none:
               // the kinds are read from the expected text and used only if the result then prints exactly as expected
               const printed = [...c.expected].filter((ch) => ch === '(' || ch === '[').map((ch) => (ch === '[' ? 'l' : 't')).join('').replace(/l+$/, '');
-              const exact = (kinds: string): boolean => tr.quiet(() => { try { return helpers.sympyStr(helpers.pyItems(value), kinds) === c.expected; } catch { return false; } });
+              const exact = (kinds: string): boolean => tr.quiet(() => { try { return helpers.sympyStr(listed, kinds) === c.expected; } catch { return false; } });
               const kindsOfItems = !exact(ks) && exact(printed) ? printed : ks;
-              check = { call: (e) => `sympyStr(pyItems(${e})${q(kindsOfItems)})`, actual: () => helpers.sympyStr(helpers.pyItems(value), kindsOfItems), expected: c.expected };
+              // the same items up to list or tuple brackets and the MPQ notation of rational ground elements
+              const alike = passing && !exact(kindsOfItems) && tr.quiet(() => { try { return helpers.sympyMatches(listed, c.expected, ks); } catch { return false; } });
+              check = alike
+                ? { call: (e) => (p.helpers.add('sympyMatches'), `sympyMatches(pyItems(${e}), ${P.quote(c.expected)}${q(ks)})`), actual: () => helpers.sympyMatches(listed, c.expected, ks), expected: true }
+                : { call: (e) => `sympyStr(pyItems(${e})${q(kindsOfItems)})`, actual: () => helpers.sympyStr(listed, kindsOfItems), expected: c.expected };
               break;
             }
             default: throw new P.Unprintable(`printed with ${post}`);
@@ -851,8 +858,12 @@ it('converts the corpora', async () => {
             check = { call: (e) => `text(${narrow ? `String(${e})` : e}${ws ? ', true' : ''})`, actual: () => helpers.text(value, ws), expected: helpers.text(c.expected, ws) };
           } else {
             // print(obj) of a result that is not text: Python's str() of the result
-            const k = kinds.join('').replace(/l+$/, '');
-            check = { call: (e) => `text(pyStr(${e}${k ? `, ${P.quote(k)}` : ''})${ws ? ', true' : ''})`, actual: () => helpers.text(helpers.pyStr(value, kinds.join('')), ws), expected: helpers.text(c.expected, ws) };
+            // the brackets SymPy printed (a tuple the library gives as an array), when the result then prints exactly as expected
+            const recorded = kinds.join('').replace(/l+$/, '');
+            const printed = [...c.expected].filter((ch) => ch === '(' || ch === '[').map((ch) => (ch === '[' ? 'l' : 't')).join('').replace(/l+$/, '');
+            const shows = (given: string): boolean => tr.quiet(() => { try { return helpers.text(helpers.pyStr(value, given), ws) === helpers.text(c.expected, ws); } catch { return false; } });
+            const k = Array.isArray(value) && !shows(recorded) && shows(printed) ? printed : recorded;
+            check = { call: (e) => `text(pyStr(${e}${k ? `, ${P.quote(k)}` : ''})${ws ? ', true' : ''})`, actual: () => helpers.text(helpers.pyStr(value, k), ws), expected: helpers.text(c.expected, ws) };
             p.helpers.add('pyStr');
           }
           if (check.call('').startsWith('text(')) p.helpers.add('text');

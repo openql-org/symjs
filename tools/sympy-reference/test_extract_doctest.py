@@ -1286,6 +1286,24 @@ class ExtractTests(unittest.TestCase):
                          ("not-exported-api", "sympy.core.operations.AssocOpDispatcher.register_handlerclass: symjs has no "
                                               "dispatcher of handler classes for Add and Mul"))
 
+    def test_in_place_matrix_methods_record_the_receiver_after_the_call(self):
+        corpus = self.extract_examples("""
+            >>> from sympy import Matrix, ImmutableMatrix, symbols
+            >>> x = symbols('x')
+            >>> A = Matrix([x**2 - x, 0])
+            >>> A.simplify()
+            >>> A.simplify() == A.simplify()
+            True
+            >>> ImmutableMatrix([x**2 - x]).simplify()
+            Matrix([[x*(x - 1)]])
+        """, module="sympy.matrices.repmatrix")
+        self.assertEqual([(c["src"], c["expected"], c.get("selfAfter")) for c in corpus["cases"]], [
+            ("A.simplify()", "None", "Matrix([[x*(x - 1)], [0]])"),
+            ("A.simplify() == A.simplify()", "None", "Matrix([[x*(x - 1)], [0]])"),
+            ("A.simplify() == A.simplify()", "None", "Matrix([[x*(x - 1)], [0]])"),
+            ("ImmutableMatrix([x**2 - x]).simplify()", "Matrix([[x*(x - 1)]])", None),
+        ])
+
     def test_examples_without_a_reference_say_why(self):
         corpus = self.extract_examples("""
             >>> from sympy import factor

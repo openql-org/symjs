@@ -7633,6 +7633,13 @@ const errorAdapter = (E: new (m: string) => Error): Adapter => (args, kw) => (no
 
 Object.assign(ADAPTERS, {
   // ---- base classes
+  // the mpf tuple (sign, mantissa, exponent, bit count): the mantissa and the exponent are big integers
+  fastlog: ([t], kw) => {
+    noKw(kw);
+    if (!(t instanceof JsTuple) || t.items.length !== 4) throw new Unsupported('mpf tuple');
+    const [sign, mantissa, exponent, bits] = t.items.map(intArg) as [number, number, number, number];
+    return sj.fastlog([sign, BigInt(mantissa), BigInt(exponent), bits]);
+  },
   Basic: generic((...a) => sj.Basic(...a)),
   Expr: generic((...a) => sj.genericExpr(...a)),
   Atom: generic((...a) => sj.Atom(...a)),
@@ -7814,8 +7821,8 @@ Object.assign(ADAPTERS, {
   '.col_del': matrixMethod((m, [j]) => sj.colDel(m, intArg(j))),
   '.row_swap': mutating((m, [i, j]) => m.rowSwap(intArg(i), intArg(j))),
   '.col_swap': mutating((m, [i, j]) => m.colSwap(intArg(i), intArg(j))),
-  '.row_op': mutating((m, [i, f]) => m.rowOp(intArg(i), (v, j) => lambdaArg(f)(v, sj.Rational.of(j)))),
-  '.col_op': mutating((m, [j, f]) => m.colOp(intArg(j), (v, i) => lambdaArg(f)(v, sj.Rational.of(i)))),
+  '.row_op': mutating((m, [i, f]) => m.rowOp(intArg(i), (v, j) => lambdaArg(f)(v, j))),
+  '.col_op': mutating((m, [j, f]) => m.colOp(intArg(j), (v, i) => lambdaArg(f)(v, i))),
   '.zip_row_op': mutating((m, [i, k, f]) => m.zipRowOp(intArg(i), intArg(k), (v, u) => lambdaArg(f)(v, u))),
   '.row_add': mutating((m, [s0, t, k]) => m.rowAdd(intArg(s0), intArg(t), asExpr(k))),
   '.row_mult': mutating((m, [i, k]) => m.rowMult(intArg(i), asExpr(k))),

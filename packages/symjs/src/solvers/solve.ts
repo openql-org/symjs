@@ -1444,7 +1444,8 @@ export interface SolveOptions {
  * domain are given by `solveset`.
  *
  * @param e - The expression equal to zero, or an `Eq`; or the equations of a system.
- * @param x - The unknown (by default the only free symbol of `e`), or the unknowns of a system.
+ * @param x - The unknown (by default the only free symbol of `e`), or the unknowns of a system; the options
+ * may follow the equation directly.
  * @param opts - See {@link SolveOptions}.
  * @returns The solutions.
  * @see SymPy `sympy.solvers.solvers.solve`
@@ -1456,6 +1457,7 @@ export interface SolveOptions {
  * solve(ex`x - 3`, x); // => [3]
  * solve(Eq(x, 3), x); // => [3]
  * solve(ex`x**2 - 4`); // => [-2, 2]
+ * solve(ex`x**2 - 4`, { check: false }); // => [-2, 2]
  * solve([ex`x + y - 3`, ex`x - y - 1`], [x, y]); // => {x: 2, y: 1}
  * solve([ex`x + y - 3`, ex`x - y - 1`], x, y); // => {x: 2, y: 1}
  * solve([ex`x**2 - y`, ex`x - 1`], [x, y]); // => [[1, 1]]
@@ -1463,6 +1465,8 @@ export interface SolveOptions {
  * ```
  */
 export function solve(e: ExprLike, x?: Expr, opts?: SolveOptions): Expr[];
+export function solve(e: ExprLike, opts: SolveOptions & { dict: true }): ExprMap<Expr>[];
+export function solve(e: ExprLike, opts: SolveOptions): Expr[];
 export function solve(system: ExprLike | readonly ExprLike[], symbols: Expr | readonly Expr[] | undefined, opts: SolveOptions & { dict: true }): ExprMap<Expr>[];
 export function solve(system: readonly ExprLike[], symbols?: Expr | readonly Expr[], opts?: SolveOptions): SolveSystemResult;
 export function solve(system: ExprLike, symbols: readonly Expr[], opts?: SolveOptions): SolveSystemResult;
