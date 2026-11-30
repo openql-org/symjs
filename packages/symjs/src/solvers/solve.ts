@@ -1208,6 +1208,8 @@ function radicalsOfX(num: Expr, x: Sym): Expr[] | undefined {
   // a polynomial with rational coefficients in the original variable name (SymPy prints CRootOf in x)
   const [n] = fraction(together(sub));
   const P = Poly.from(expandMul(xreplace(n, [[t, x]])), [x]);
+  // the roots are isolated over the rationals only: with other coefficients no exact root is found (SymPy: [])
+  if (!P.termList.every((term) => term.coeff instanceof Rational)) return [];
   const out: Expr[] = [];
   for (const r of uniqueKeys(P.allRoots())) {
     const cand = pow(r, Rational.of(L));
