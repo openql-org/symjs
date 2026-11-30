@@ -776,6 +776,118 @@ class ExtractTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             extract.preserve_references([{**fresh, "fn": ".subs"}], [{**old, "fn": ".subs"}])
 
+    def test_builtin_projections_keep_the_projected_call(self):
+        corpus = self.extract_examples('''
+            >>> from sympy import primerange, satisfiable, divisors, factorint, SeqFormula
+            >>> from sympy.abc import A, B, n
+            >>> list(primerange(7, 19))
+            [7, 11, 13, 17]
+            >>> len(list(primerange(7, 19)))
+            4
+            >>> sorted(divisors(6, generator=True))
+            [1, 2, 3, 6]
+            >>> sorted(factorint(12).items())
+            [(2, 2), (3, 1)]
+            >>> models = satisfiable(A | B, all_models=True)
+            >>> len(next(models))
+            2
+            >>> models = satisfiable(A & B, all_models=True)
+            >>> next(models)
+            {A: True, B: True}
+            >>> next(models)
+            Traceback (most recent call last):
+            ...
+            StopIteration
+            >>> s = SeqFormula(n**2, (n, 0, 2))
+            >>> n + 1
+            n + 1
+            >>> list(s)
+            [0, 1, 4]
+            >>> list(i for i in primerange(7, 19))
+            [7, 11, 13, 17]
+        ''', 'sympy.ntheory.generate')
+        cases = {c['src']: c for c in corpus['cases']}
+        self.assertEqual((cases['list(primerange(7, 19))']['fn'], cases['list(primerange(7, 19))']['post']), ('primerange', 'list'))
+        self.assertEqual(cases['list(primerange(7, 19))']['expected'], '[7, 11, 13, 17]')
+        self.assertEqual(cases['len(list(primerange(7, 19)))']['post'], 'iterated-length')
+        self.assertEqual(cases['sorted(divisors(6, generator=True))']['post'], 'sorted')
+        self.assertEqual((cases['next(models)']['fn'], cases['next(models)']['iteratorItem']), ('satisfiable', 0))
+        self.assertNotIn('post', cases['next(models)'])
+        omitted = {o['src']: (o['reason'], o.get('detail')) for o in corpus['extraction']['omitted']}
+        self.assertEqual(omitted['sorted(factorint(12).items())'],
+                         ('not-exported-api', 'builtins.sorted: Python ordering of items other than integers or strings'))
+        self.assertEqual(omitted['len(next(models))'][0], 'not-exported-api')
+        self.assertEqual(omitted['list(s)'], ('not-exported-api', 'builtins.list: the operand is a saved object, not the result of a call'))
+        self.assertEqual(omitted['list(i for i in primerange(7, 19))'],
+                         ('not-exported-api', 'builtins.list: the operand is a Python expression, not the result of a call'))
+
+    def test_consecutive_next_examples_record_the_position_of_the_item(self):
+        corpus = self.extract_examples('''
+            >>> from sympy.ntheory.continued_fraction import continued_fraction_iterator
+            >>> from sympy import Rational
+            >>> it = continued_fraction_iterator(Rational(3, 8))
+            >>> next(it)
+            0
+            >>> next(it)
+            2
+            >>> list(it)
+            [1, 2]
+        ''', 'sympy.ntheory.continued_fraction')
+        self.assertEqual([(c['fn'], c['iteratorItem'], c['expected']) for c in corpus['cases']],
+                         [('continued_fraction_iterator', 0, '0'), ('continued_fraction_iterator', 1, '2')])
+        omitted, = corpus['extraction']['omitted']
+        self.assertEqual(omitted['detail'], 'builtins.list: the iterator was advanced before the call')
+
+    def test_callees_resolve_to_their_defining_module_or_get_a_detail(self):
+        corpus = self.extract_examples('''
+            >>> from sympy import poly, Function, lambdify, sin, pi
+            >>> from sympy.polys.dispersion import dispersion
+            >>> from sympy.functions.elementary.trigonometric import _pi_coeff
+            >>> from sympy.abc import x
+            >>> dispersion(poly(x*(x + 3), x))
+            3
+            >>> from sympy.core.random import seed
+            >>> seed(1)
+            >>> _pi_coeff(3*x*pi)
+            3*x
+            >>> type(sin(x))
+            sin
+            >>> def twice(e):
+            ...     return 2*e
+            >>> twice(x)
+            2*x
+            >>> _x = sin(x)
+            >>> _x.is_real
+            >>> _x.args
+            (x,)
+            >>> f = Function('f')
+            >>> f(x)
+            f(x)
+            >>> g = lambdify(x, x**2)
+            >>> g(3)
+            9
+            >>> g(4)
+            16
+            >>> print(x + x)
+            2*x
+            >>> print(x)
+            x
+        ''', 'sympy.polys.polytools')
+        cases = {c['src']: c for c in corpus['cases']}
+        self.assertEqual(cases['dispersion(poly(x*(x + 3), x))']['fn'], 'dispersion')
+        self.assertNotIn('seed', [c['fn'] for c in corpus['cases']])
+        self.assertEqual(cases['_x.args']['fn'], '.args')
+        self.assertEqual((cases['f(x)']['fn'], cases['f(x)']['self']), ('.__call__', extract.ser(sympy.Function('f'))))
+        for src, argument in (('g(3)', 3), ('g(4)', 4)):
+            self.assertEqual(cases[src]['fn'], 'lambdify')
+            self.assertEqual(cases[src]['resultOperations'], [{'fn': '.__call__', 'args': [extract.ser(argument)], 'kwargs': {}}])
+        self.assertEqual((cases['print(x + x)']['fn'], cases['print(x + x)']['text']), ('.__add__', True))
+        omitted = {o['src']: (o['reason'], o.get('detail')) for o in corpus['extraction']['omitted']}
+        self.assertEqual(omitted['_pi_coeff(3*x*pi)'], ('private-api', 'sympy.functions.elementary.trigonometric._pi_coeff'))
+        self.assertEqual(omitted['type(sin(x))'], ('not-exported-api', 'builtins.type'))
+        self.assertEqual(omitted['twice(x)'], ('not-exported-api', 'a Python function defined by the example'))
+        self.assertEqual(omitted['print(x)'], ('not-exported-api', 'builtins.print: the printed value is not the result of a call'))
+
     def test_documented_domain_linsolve_helpers_are_measured(self):
         names = extract.subpackage_public("sympy.polys.matrices.linsolve")
         for name in ("_linsolve", "_linear_eq_to_dict", "_lin_eq2dict", "sympy_dict_to_dm"):

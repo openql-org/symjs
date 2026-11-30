@@ -2,11 +2,6 @@
  "omitted": [
   {
    "module": "sympy.combinatorics.perm_groups",
-   "src": "P10('ABC')",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.combinatorics.perm_groups",
    "src": "H",
    "reason": "non-call-expression"
   },
@@ -23,7 +18,8 @@
   {
    "module": "sympy.combinatorics.perm_groups",
    "src": "_verify_bsgs(S1, base, gens)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.testutil._verify_bsgs"
   },
   {
    "module": "sympy.combinatorics.perm_groups",
@@ -53,27 +49,8 @@
   {
    "module": "sympy.combinatorics.perm_groups",
    "src": "len(G)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.combinatorics.perm_groups",
-   "src": "list(G.generate())",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.combinatorics.perm_groups",
-   "src": "len(A.derived_series())",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.combinatorics.perm_groups",
-   "src": "len(S.derived_series())",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.combinatorics.perm_groups",
-   "src": "list(C.generate(af=True))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.len: the operand is a saved object, not the result of a call"
   },
   {
    "module": "sympy.combinatorics.perm_groups",
@@ -87,38 +64,20 @@
   },
   {
    "module": "sympy.combinatorics.perm_groups",
-   "src": "list(g.generate_dimino(af=True))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.combinatorics.perm_groups",
-   "src": "list(g.generate_schreier_sims(af=True))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.combinatorics.perm_groups",
    "src": "G3.is_transitive() or G3.is_transitive(strict=False)",
    "reason": "non-call-expression"
   },
   {
    "module": "sympy.combinatorics.perm_groups",
-   "src": "len(A.lower_central_series())",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.combinatorics.perm_groups",
    "src": "len(G)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.combinatorics.perm_groups",
-   "src": "list(G.generate())",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.len: the operand is a saved object, not the result of a call"
   },
   {
    "module": "sympy.combinatorics.perm_groups",
    "src": "_verify_bsgs(A, base, strong_gens)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.testutil._verify_bsgs"
   },
   {
    "module": "sympy.combinatorics.perm_groups",
@@ -133,7 +92,8 @@
   {
    "module": "sympy.combinatorics.perm_groups",
    "src": "_verify_bsgs(G, base, G.generators)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.testutil._verify_bsgs"
   },
   {
    "module": "sympy.combinatorics.perm_groups",
@@ -148,27 +108,32 @@
   {
    "module": "sympy.combinatorics.perm_groups",
    "src": "_orbit(G.degree, G.generators, 0)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.perm_groups._orbit"
   },
   {
    "module": "sympy.combinatorics.perm_groups",
    "src": "_orbit(G.degree, G.generators, [0, 4], 'union')",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.perm_groups._orbit"
   },
   {
    "module": "sympy.combinatorics.perm_groups",
    "src": "_orbit_transversal(G.degree, G.generators, 0, False)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.perm_groups._orbit_transversal"
   },
   {
    "module": "sympy.combinatorics.perm_groups",
    "src": "_orbits(a.size, [a, b])",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.perm_groups._orbits"
   },
   {
    "module": "sympy.combinatorics.perm_groups",
    "src": "_stabilizer(G.degree, G.generators, 5)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.perm_groups._stabilizer"
   },
   {
    "module": "sympy.combinatorics.named_groups",
@@ -178,27 +143,19 @@
   {
    "module": "sympy.combinatorics.named_groups",
    "src": "len(a)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.len: the operand is a saved object, not the result of a call"
   },
   {
    "module": "sympy.combinatorics.named_groups",
    "src": "all(perm.is_even for perm in a)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.combinatorics.named_groups",
-   "src": "list(G.generate_schreier_sims(af=True))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.all"
   },
   {
    "module": "sympy.combinatorics.named_groups",
    "src": "[perm.cyclic_form for perm in a]",
    "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.combinatorics.named_groups",
-   "src": "list(G.generate_schreier_sims(af=True))",
-   "reason": "not-exported-api"
   },
   {
    "module": "sympy.combinatorics.permutations",
@@ -218,7 +175,8 @@
   {
    "module": "sympy.combinatorics.permutations",
    "src": "list(a)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.list: the operand is a saved object, not the result of a call"
   },
   {
    "module": "sympy.combinatorics.permutations",
@@ -232,18 +190,8 @@
   },
   {
    "module": "sympy.combinatorics.permutations",
-   "src": "list(Cycle(1, 2).items())",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.combinatorics.permutations",
    "src": "Cycle(1, 2)(2, 3)",
    "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.combinatorics.permutations",
-   "src": "a(2, 3)",
-   "reason": "not-exported-api"
   },
   {
    "module": "sympy.combinatorics.permutations",
@@ -254,11 +202,6 @@
    "module": "sympy.combinatorics.permutations",
    "src": "print(_)",
    "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.combinatorics.permutations",
-   "src": "list(Cycle(1, 2).items())",
-   "reason": "not-exported-api"
   },
   {
    "module": "sympy.combinatorics.permutations",
@@ -318,7 +261,8 @@
   {
    "module": "sympy.combinatorics.permutations",
    "src": "all(p == I for p in [\nPermutation(3),\nPermutation(range(4)),\nPermutation([], size=4),\nPermutation(size=4)])",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.all"
   },
   {
    "module": "sympy.combinatorics.permutations",
@@ -347,11 +291,6 @@
   },
   {
    "module": "sympy.combinatorics.permutations",
-   "src": "q(1) # the easy way",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.combinatorics.permutations",
    "src": "{i: q(i) for i in range(q.size)} # showing the bijection",
    "reason": "non-call-expression"
   },
@@ -367,28 +306,8 @@
   },
   {
    "module": "sympy.combinatorics.permutations",
-   "src": "list(q*p)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.combinatorics.permutations",
-   "src": "list(p*q)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.combinatorics.permutations",
    "src": "[q(p(i)) for i in range(p.size)]",
    "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.combinatorics.permutations",
-   "src": "p(['zero', 'one', 'four', 'two'])",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.combinatorics.permutations",
-   "src": "p('zo42')",
-   "reason": "not-exported-api"
   },
   {
    "module": "sympy.combinatorics.permutations",
@@ -402,11 +321,6 @@
   },
   {
    "module": "sympy.combinatorics.permutations",
-   "src": "p([x, 1, 0, x**2])",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.combinatorics.permutations",
    "src": "_ == p**-1",
    "reason": "reference-exception"
   },
@@ -417,23 +331,14 @@
   },
   {
    "module": "sympy.combinatorics.permutations",
-   "src": "list(Permutation(range(3)))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.combinatorics.permutations",
-   "src": "list(a*b)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.combinatorics.permutations",
    "src": "[b(a(i)) for i in range(3)]",
    "reason": "non-call-expression"
   },
   {
    "module": "sympy.combinatorics.permutations",
    "src": "_af_rmul(al, bl)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.permutations._af_rmul"
   },
   {
    "module": "sympy.combinatorics.permutations",
@@ -468,7 +373,8 @@
   {
    "module": "sympy.combinatorics.permutations",
    "src": "all(i^p == p(i) for i in range(p.size))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.all"
   },
   {
    "module": "sympy.combinatorics.permutations",
@@ -527,18 +433,8 @@
   },
   {
    "module": "sympy.combinatorics.permutations",
-   "src": "list(Permutation.rmul(a, b))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.combinatorics.permutations",
    "src": "[a(b(i)) for i in range(3)]",
    "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.combinatorics.permutations",
-   "src": "list(a*b)",
-   "reason": "not-exported-api"
   },
   {
    "module": "sympy.combinatorics.permutations",
@@ -553,12 +449,14 @@
   {
    "module": "sympy.combinatorics.permutations",
    "src": "_af_commutes_with([1, 2, 0], [0, 2, 1])",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.permutations._af_commutes_with"
   },
   {
    "module": "sympy.combinatorics.permutations",
    "src": "_af_invert(A)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.permutations._af_invert"
   },
   {
    "module": "sympy.combinatorics.permutations",
@@ -573,32 +471,31 @@
   {
    "module": "sympy.combinatorics.permutations",
    "src": "_af_parity([0, 1, 2, 3])",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.permutations._af_parity"
   },
   {
    "module": "sympy.combinatorics.permutations",
    "src": "_af_parity([3, 2, 0, 1])",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.permutations._af_parity"
   },
   {
    "module": "sympy.combinatorics.permutations",
    "src": "_af_pow(p._array_form, 4)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.permutations._af_pow"
   },
   {
    "module": "sympy.combinatorics.permutations",
    "src": "_af_rmul(a, b)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.permutations._af_rmul"
   },
   {
    "module": "sympy.combinatorics.permutations",
    "src": "[a[b[i]] for i in range(3)]",
    "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.combinatorics.permutations",
-   "src": "list(a*b)",
-   "reason": "not-exported-api"
   },
   {
    "module": "sympy.combinatorics.permutations",
@@ -608,17 +505,13 @@
   {
    "module": "sympy.combinatorics.permutations",
    "src": "_af_rmul(a, b)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.permutations._af_rmul"
   },
   {
    "module": "sympy.combinatorics.permutations",
    "src": "[a[b[i]] for i in range(3)]",
    "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.combinatorics.permutations",
-   "src": "list(a*b)",
-   "reason": "not-exported-api"
   },
   {
    "module": "sympy.combinatorics.permutations",
@@ -658,7 +551,8 @@
   {
    "module": "sympy.combinatorics.partitions",
    "src": "len(a)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.len: the operand is a saved object, not the result of a call"
   },
   {
    "module": "sympy.combinatorics.partitions",
@@ -666,59 +560,9 @@
    "reason": "statement-or-setup"
   },
   {
-   "module": "sympy.combinatorics.subsets",
-   "src": "list(ksubsets([1, 2, 3], 2))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.combinatorics.subsets",
-   "src": "list(ksubsets([1, 2, 3, 4, 5], 2))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.combinatorics.graycode",
-   "src": "list(a.generate_gray())",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.combinatorics.graycode",
-   "src": "list(a.generate_gray())",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.combinatorics.graycode",
-   "src": "list(a.generate_gray())",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.combinatorics.graycode",
-   "src": "list(a.generate_gray(start='011'))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.combinatorics.graycode",
-   "src": "list(a.generate_gray(rank=4))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.combinatorics.graycode",
-   "src": "list(a.generate_gray())",
-   "reason": "not-exported-api"
-  },
-  {
    "module": "sympy.combinatorics.graycode",
    "src": "for i in a.generate_gray():\n    if i == '010':\n        a.skip()\n    print(i)",
    "reason": "statement-or-setup"
-  },
-  {
-   "module": "sympy.combinatorics.graycode",
-   "src": "list(graycode_subsets(['a', 'b', 'c']))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.combinatorics.graycode",
-   "src": "list(graycode_subsets(['a', 'b', 'c', 'c']))",
-   "reason": "not-exported-api"
   },
   {
    "module": "sympy.combinatorics.graycode",
@@ -773,17 +617,8 @@
   {
    "module": "sympy.combinatorics.free_groups",
    "src": "len(w)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.combinatorics.free_groups",
-   "src": "len(a**17)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.combinatorics.free_groups",
-   "src": "len(w**0)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.len: the operand is a saved object, not the result of a call"
   },
   {
    "module": "sympy.combinatorics.free_groups",
@@ -807,28 +642,27 @@
   },
   {
    "module": "sympy.combinatorics.fp_groups",
-   "src": "T(K.generators)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.combinatorics.fp_groups",
    "src": "_simplify_relators(w1)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.fp_groups._simplify_relators"
   },
   {
    "module": "sympy.combinatorics.fp_groups",
    "src": "_simplify_relators(w2)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.fp_groups._simplify_relators"
   },
   {
    "module": "sympy.combinatorics.fp_groups",
    "src": "_simplify_relators(w3)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.fp_groups._simplify_relators"
   },
   {
    "module": "sympy.combinatorics.fp_groups",
    "src": "_simplify_relators(w4)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.fp_groups._simplify_relators"
   },
   {
    "module": "sympy.combinatorics.fp_groups",
@@ -838,17 +672,14 @@
   {
    "module": "sympy.combinatorics.group_numbers",
    "src": "_holder_formula({2}) # n = 2",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.group_numbers._holder_formula"
   },
   {
    "module": "sympy.combinatorics.group_numbers",
    "src": "_holder_formula({2, 3}) # n = 2*3 = 6",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.combinatorics.homomorphisms",
-   "src": "T(b*a*b**-1*a**-1*b**-1)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.group_numbers._holder_formula"
   },
   {
    "module": "sympy.combinatorics.pc_groups",
@@ -868,7 +699,8 @@
   {
    "module": "sympy.combinatorics.pc_groups",
    "src": "len(pcgs)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.len: the operand is a saved object, not the result of a call"
   },
   {
    "module": "sympy.combinatorics.polyhedron",
@@ -883,12 +715,14 @@
   {
    "module": "sympy.combinatorics.polyhedron",
    "src": "show()",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
   },
   {
    "module": "sympy.combinatorics.polyhedron",
    "src": "show()",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
   },
   {
    "module": "sympy.combinatorics.polyhedron",
@@ -918,7 +752,8 @@
   {
    "module": "sympy.combinatorics.tensor_can",
    "src": "_min_dummies([list(range(2, 8))], [0], list(range(10)))",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.tensor_can._min_dummies"
   },
   {
    "module": "sympy.combinatorics.tensor_can",
@@ -928,27 +763,32 @@
   {
    "module": "sympy.combinatorics.util",
    "src": "_base_ordering(S.base, S.degree)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.util._base_ordering"
   },
   {
    "module": "sympy.combinatorics.util",
    "src": "_check_cycles_alt_sym(a)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.util._check_cycles_alt_sym"
   },
   {
    "module": "sympy.combinatorics.util",
    "src": "_check_cycles_alt_sym(b)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.util._check_cycles_alt_sym"
   },
   {
    "module": "sympy.combinatorics.util",
    "src": "_distribute_gens_by_base(D.base, D.strong_gens)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.util._distribute_gens_by_base"
   },
   {
    "module": "sympy.combinatorics.util",
    "src": "_handle_precomputed_bsgs(D.base, D.strong_gens,\nbasic_orbits=D.basic_orbits)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.util._handle_precomputed_bsgs"
   },
   {
    "module": "sympy.combinatorics.util",
@@ -958,43 +798,26 @@
   {
    "module": "sympy.combinatorics.util",
    "src": "len(new_gens)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.len: the operand is a saved object, not the result of a call"
   },
   {
    "module": "sympy.combinatorics.util",
    "src": "_verify_bsgs(S, base, new_gens)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.testutil._verify_bsgs"
   },
   {
    "module": "sympy.combinatorics.util",
    "src": "_strip(g, S.base, S.basic_orbits, S.basic_transversals)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.util._strip"
   },
   {
    "module": "sympy.combinatorics.util",
    "src": "_strong_gens_from_distr(strong_gens_distr)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.combinatorics.generators",
-   "src": "list(alternating(3))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.combinatorics.generators",
-   "src": "list(cyclic(5))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.combinatorics.generators",
-   "src": "list(dihedral(3))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.combinatorics.generators",
-   "src": "list(symmetric(3))",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.util._strong_gens_from_distr"
   }
- ],
- "preservedReferences": []
+ ]
 }

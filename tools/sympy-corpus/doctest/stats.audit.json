@@ -3,7 +3,8 @@
   {
    "module": "sympy.stats.rv",
    "src": "isinstance(s, Symbol)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.isinstance"
   },
   {
    "module": "sympy.stats.rv",
@@ -13,17 +14,20 @@
   {
    "module": "sympy.stats.rv",
    "src": "isinstance(r, Symbol)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.isinstance"
   },
   {
    "module": "sympy.stats.rv",
    "src": "_value_check(2 < 3, '')",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.stats.rv._value_check"
   },
   {
    "module": "sympy.stats.rv",
    "src": "_value_check(a < b, '')",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.stats.rv._value_check"
   },
   {
    "module": "sympy.stats.rv",
@@ -33,22 +37,26 @@
   {
    "module": "sympy.stats.rv",
    "src": "_value_check((a < 0, b < 0, c < 0), '')",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.stats.rv._value_check"
   },
   {
    "module": "sympy.stats.rv",
    "src": "_value_check((i < 0 for i in (a, b, c)), '')",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.stats.rv._value_check"
   },
   {
    "module": "sympy.stats.rv",
    "src": "all(_value_check(i < 0, '') for i in (a, b, c))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.all"
   },
   {
    "module": "sympy.stats.rv",
    "src": "_value_check(And(a < 0, b < 0, c < 0), '')",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.stats.rv._value_check"
   },
   {
    "module": "sympy.stats.rv",
@@ -119,13 +127,6 @@
    "module": "sympy.stats.stochastic_process_types",
    "src": "get_timerv_swaps((X(t)**2 + X(d)**2), Contains(t, Interval.Lopen(0, 1))\n& Contains(d, Interval.Ropen(1, 4))) # doctest: +SKIP",
    "reason": "upstream-skip"
-  }
- ],
- "preservedReferences": [
-  {
-   "module": "sympy.stats.rv",
-   "src": "samp in N.pspace.domain.set",
-   "reason": "Preserve established anonymous Dummy names, simultaneous replacement-map order or the recorded external real sample."
   }
  ]
 }

@@ -5,6 +5,5 @@
    "src": "c.group_order()",
    "reason": "unsupported-result-type"
   }
- ],
- "preservedReferences": []
+ ]
 }

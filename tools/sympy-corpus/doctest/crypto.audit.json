@@ -108,12 +108,14 @@
   {
    "module": "sympy.crypto.crypto",
    "src": "round_trip(msg, key)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
   },
   {
    "module": "sympy.crypto.crypto",
    "src": "round_trip(msg.replace(\"J\", \"I\"), key)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
   },
   {
    "module": "sympy.crypto.crypto",
@@ -138,7 +140,8 @@
   {
    "module": "sympy.crypto.crypto",
    "src": "encipher('NAVY')",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
   },
   {
    "module": "sympy.crypto.crypto",
@@ -180,6 +183,5 @@
    "src": "rsa_public_key(*args)",
    "reason": "non-call-expression"
   }
- ],
- "preservedReferences": []
+ ]
 }

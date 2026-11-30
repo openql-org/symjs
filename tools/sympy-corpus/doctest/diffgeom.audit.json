@@ -30,6 +30,5 @@
    "src": "non_trivial_metric",
    "reason": "non-call-expression"
   }
- ],
- "preservedReferences": []
+ ]
 }

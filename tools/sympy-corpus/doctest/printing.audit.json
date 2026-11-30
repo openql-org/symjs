@@ -3,22 +3,26 @@
   {
    "module": "sympy.printing.str",
    "src": "printer._print_Pow(sqrt(x), rational=True)",
-   "reason": "private-api"
+   "reason": "private-api",
+   "detail": "sympy.printing.str.StrPrinter._print_Pow"
   },
   {
    "module": "sympy.printing.str",
    "src": "printer._print_Pow(sqrt(x), rational=False)",
-   "reason": "private-api"
+   "reason": "private-api",
+   "detail": "sympy.printing.str.StrPrinter._print_Pow"
   },
   {
    "module": "sympy.printing.str",
    "src": "printer._print_Pow(1/sqrt(x), rational=True)",
-   "reason": "private-api"
+   "reason": "private-api",
+   "detail": "sympy.printing.str.StrPrinter._print_Pow"
   },
   {
    "module": "sympy.printing.str",
    "src": "printer._print_Pow(1/sqrt(x), rational=False)",
-   "reason": "private-api"
+   "reason": "private-api",
+   "detail": "sympy.printing.str.StrPrinter._print_Pow"
   },
   {
    "module": "sympy.printing.dot",
@@ -28,13 +32,14 @@
   {
    "module": "sympy.printing.pretty.stringpict",
    "src": "print(stringPict(\"x+3\").below(\n      stringPict.LINE, '3')[0]) #doctest: +NORMALIZE_WHITESPACE",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.print: the operand is a Python value, not a SymPy object"
   },
   {
    "module": "sympy.printing.pretty.stringpict",
    "src": "print(stringPict(\"10\").right(\" + \",stringPict(\"1\\r-\\r2\",1))[0])",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.print: the operand is a Python value, not a SymPy object"
   }
- ],
- "preservedReferences": []
+ ]
 }

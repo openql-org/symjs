@@ -2,11 +2,6 @@
  "omitted": [
   {
    "module": "sympy.matrices.matrixbase",
-   "src": "func( [1, 2, 3] )",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.matrices.matrixbase",
    "src": "Matrix(eye(2)).D",
    "reason": "reference-exception"
   },
@@ -33,22 +28,26 @@
   {
    "module": "sympy.matrices.matrixbase",
    "src": "m._eval_matrix_exp_jblock()",
-   "reason": "private-api"
+   "reason": "private-api",
+   "detail": "sympy.matrices.dense.MutableDenseMatrix._eval_matrix_exp_jblock"
   },
   {
    "module": "sympy.matrices.matrixbase",
    "src": "m._eval_matrix_exp_jblock()",
-   "reason": "private-api"
+   "reason": "private-api",
+   "detail": "sympy.matrices.dense.MutableDenseMatrix._eval_matrix_exp_jblock"
   },
   {
    "module": "sympy.matrices.matrixbase",
    "src": "m._eval_matrix_log_jblock()",
-   "reason": "private-api"
+   "reason": "private-api",
+   "detail": "sympy.matrices.dense.MutableDenseMatrix._eval_matrix_log_jblock"
   },
   {
    "module": "sympy.matrices.matrixbase",
    "src": "m._eval_matrix_log_jblock()",
-   "reason": "private-api"
+   "reason": "private-api",
+   "detail": "sympy.matrices.dense.MutableDenseMatrix._eval_matrix_log_jblock"
   },
   {
    "module": "sympy.matrices.matrixbase",
@@ -78,7 +77,8 @@
   {
    "module": "sympy.matrices.matrixbase",
    "src": "func_name(Matrix.diag(1, cls=ImmutableMatrix))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "sympy.utilities.misc.func_name: the corpus records an immutable matrix as a mutable one"
   },
   {
    "module": "sympy.matrices.matrixbase",
@@ -108,17 +108,8 @@
   {
    "module": "sympy.matrices.matrixbase",
    "src": "bool(m.is_symmetric(simplify=False))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.matrices.matrixbase",
-   "src": "list(m.iter_items())",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.matrices.matrixbase",
-   "src": "list(m.iter_values())",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.bool"
   },
   {
    "module": "sympy.matrices.matrixbase",
@@ -183,7 +174,8 @@
   {
    "module": "sympy.matrices.matrixbase",
    "src": "print('[%s]' % M.table(printer, rowsep=',\\n'))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.print: the printed value is not the result of a call"
   },
   {
    "module": "sympy.matrices.matrixbase",
@@ -313,7 +305,8 @@
   {
    "module": "sympy.matrices.expressions.matmul",
    "src": "print(expr)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.print: the printed value is not the result of a call"
   },
   {
    "module": "sympy.matrices.expressions.matmul",
@@ -358,7 +351,8 @@
   {
    "module": "sympy.matrices.expressions.hadamard",
    "src": "isinstance(hadamard_product(A, B), HadamardProduct)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.isinstance"
   },
   {
    "module": "sympy.matrices.expressions.hadamard",
@@ -373,7 +367,8 @@
   {
    "module": "sympy.matrices.expressions.kronecker",
    "src": "isinstance(KroneckerProduct(A, B), KroneckerProduct)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.isinstance"
   },
   {
    "module": "sympy.matrices.expressions.diagonal",
@@ -393,7 +388,8 @@
   {
    "module": "sympy.matrices.expressions.funcmatrix",
    "src": "isinstance(Y*Y, MatPow) # this is an expression object",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.isinstance"
   },
   {
    "module": "sympy.matrices.sparse",
@@ -508,7 +504,8 @@
   {
    "module": "sympy.matrices.common",
    "src": "bool(m.is_symmetric(simplify=False))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.bool"
   },
   {
    "module": "sympy.matrices.common",
@@ -523,7 +520,8 @@
   {
    "module": "sympy.matrices.common",
    "src": "func_name(Matrix.diag(1, cls=ImmutableMatrix))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "sympy.utilities.misc.func_name: the corpus records an immutable matrix as a mutable one"
   },
   {
    "module": "sympy.matrices.common",
@@ -628,12 +626,14 @@
   {
    "module": "sympy.matrices.kind",
    "src": "isinstance(intM, MatrixExpr)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.isinstance"
   },
   {
    "module": "sympy.matrices.kind",
    "src": "isinstance(M.kind, MatrixKind)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.isinstance"
   },
   {
    "module": "sympy.matrices.kind",
@@ -643,12 +643,14 @@
   {
    "module": "sympy.matrices.sparsetools",
    "src": "_csrtodok([[5, 8, 3, 6], [0, 1, 2, 1], [0, 0, 2, 3, 4], [4, 3]])",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.matrices.sparsetools._csrtodok"
   },
   {
    "module": "sympy.matrices.sparsetools",
    "src": "_doktocsr(m)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.matrices.sparsetools._doktocsr"
   },
   {
    "module": "sympy.matrices.sparsetools",
@@ -665,6 +667,5 @@
    "src": "banded({0: (2,)*5, 1: (ones(2),)*3})",
    "reason": "reference-exception"
   }
- ],
- "preservedReferences": []
+ ]
 }

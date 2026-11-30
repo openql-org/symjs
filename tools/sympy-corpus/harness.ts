@@ -4108,6 +4108,12 @@ export const ADAPTERS: Record<string, Adapter> = {
   },
   power_representation: (args, kw) => fromJs(sj.powerRepresentation(asExpr(args[0]), asExpr(args[1]), asExpr(args[2]), { zeros: (kw['zeros'] ?? args[3]) === true })),
   sum_of_squares: (args, kw) => fromJs(sj.sumOfSquares(asExpr(args[0]), asExpr(args[1]), { zeros: (kw['zeros'] ?? args[2]) === true })),
+  PQa: (args, kw) => {
+    noKw(kw);
+    if (args.length !== 3) throw new TypeError('PQa requires P_0, Q_0 and D');
+    const [P0, Q0, D] = args.map(integerBigArg);
+    return sj.PQa(definedOr(P0, 'P_0'), definedOr(Q0, 'Q_0'), definedOr(D, 'D'));
+  },
   ldescent: (args, kw) => {
     noKw(kw);
     const result = sj.ldescent(asExpr(args[0]), asExpr(args[1]));
@@ -8660,6 +8666,7 @@ const DUNDER: Readonly<Record<string, (self: unknown, args: unknown[]) => unknow
       if (value === undefined) throw new RangeError('index out of range');
       return value;
     }
+    if (a instanceof sj.AlgIntPowers) return new JsList(a.get(intArg(i)));
     if (a instanceof sj.PuiseuxPoly) return a.getitem((i instanceof JsTuple || i instanceof JsList ? i.items : Array.isArray(i) ? i : [i]).map(asExpr));
     return callMethod(a, a instanceof sj.Transform ? ['at'] : ['getitem', 'get', 'at'], index)?.value ?? unsupportedOp('[]');
   },
@@ -9124,6 +9131,13 @@ function serializedReceiverAdapter(c: Case): Adapter | undefined {
         case '.__pow__': return new sj.QuotientRingElement(ring, new sj.DomainScalar(a, ring).pow(b).element);
         default: throw new Unsupported(`quotient ring operation ${c.fn}`);
       }
+    };
+  }
+  if (c.self?.t === 'PermutationGroup' && ['.generate_dimino', '.generate_schreier_sims'].includes(c.fn) && (c.kwargs?.['af'] !== undefined || c.args?.length === 1)) {
+    return function* (args, kw, group) {
+      const arrayForm = args[0] ?? kw['af'];
+      if (!(group instanceof sj.PermutationGroup) || typeof arrayForm !== 'boolean') throw new Unsupported(`PermutationGroup${c.fn} arguments`);
+      for (const permutation of c.fn === '.generate_dimino' ? group.generateDimino() : group.generateSchreierSims()) yield arrayForm ? permutation.arrayForm : permutation;
     };
   }
   if (c.self?.t === 'PermutationGroup' && c.fn === '.generate' && (c.kwargs?.['af'] !== undefined || c.args?.length === 2)) {
@@ -11134,6 +11148,8 @@ const SYMPY_ERRATA: Readonly<Record<string, string | readonly string[]>> = {
   // Expanding 2*x**(1/3)*(1 + (x + x**2)/8)**(1/3) gives
   // 23*x**(7/3)/288, which survives truncation at degree 3.
   'sympy.polys.tests.test_ring_series:assert rs_nth_root(8*x + x**2 + x**3, 3, x, 3) == x**QQ(4,3)/12 + 2*x**QQ(1,3)': '2*x**(1/3) + 1/12*x**(4/3) + 23/288*x**(7/3)',
+  // The same series has the term -689*x**(13/3)/248832 below degree 5.
+  'sympy.polys.puiseux:rs_nth_root(8*x + x**2 + x**3, 3, x, 5)': '2*x**(1/3) + 1/12*x**(4/3) + 23/288*x**(7/3) + -139/20736*x**(10/3) + -689/248832*x**(13/3)',
   // Substituting (x*y + x**2)/8 in the same binomial series gives
   // (5*y**3/20736 - y/144)*x**(10/3), retained below degree 4.
   'sympy.polys.tests.test_ring_series:assert r == -x**QQ(7,3)*y**2/288 + x**QQ(7,3)/12 + x**QQ(4,3)*y/12 + 2*x**QQ(1,3)': '2*x**(1/3) + 1/12*x**(4/3)*y + 1/12*x**(7/3) + -1/288*x**(7/3)*y**2 + -1/144*x**(10/3)*y + 5/20736*x**(10/3)*y**3',

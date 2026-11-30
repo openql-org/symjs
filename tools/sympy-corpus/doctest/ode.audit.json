@@ -28,7 +28,8 @@
   {
    "module": "sympy.solvers.ode.ode",
    "src": "min([eq1, eq2], key=lambda i: ode_sol_simplicity(i, f(x)))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.min"
   },
   {
    "module": "sympy.solvers.ode.ode",
@@ -38,42 +39,50 @@
   {
    "module": "sympy.solvers.deutils",
    "src": "_preprocess((f(x).diff(x)-4)**5, f(x))",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.deutils._preprocess"
   },
   {
    "module": "sympy.solvers.deutils",
    "src": "_preprocess(Derivative(f(x) + x, x))",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.deutils._preprocess"
   },
   {
    "module": "sympy.solvers.deutils",
    "src": "_preprocess(Derivative(g(x), y, z), f(y))",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.deutils._preprocess"
   },
   {
    "module": "sympy.solvers.deutils",
    "src": "_preprocess(Derivative(f(y), z), f(y))",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.deutils._preprocess"
   },
   {
    "module": "sympy.solvers.deutils",
    "src": "_preprocess(Derivative(g(x), y), f(x))",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.deutils._preprocess"
   },
   {
    "module": "sympy.solvers.deutils",
    "src": "_preprocess(Derivative(f(x), y), f(x), hint='')",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.deutils._preprocess"
   },
   {
    "module": "sympy.solvers.deutils",
    "src": "_preprocess(eq, f(x), hint=None)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.deutils._preprocess"
   },
   {
    "module": "sympy.solvers.deutils",
    "src": "_preprocess(eq, g(x))",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.deutils._preprocess"
   },
   {
    "module": "sympy.solvers.deutils",
@@ -118,22 +127,26 @@
   {
    "module": "sympy.solvers.ode.nonhomogeneous",
    "src": "_undetermined_coefficients_match(9*x*exp(x) + exp(-x), x)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.ode.nonhomogeneous._undetermined_coefficients_match"
   },
   {
    "module": "sympy.solvers.ode.nonhomogeneous",
    "src": "_undetermined_coefficients_match(log(x), x)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.ode.nonhomogeneous._undetermined_coefficients_match"
   },
   {
    "module": "sympy.solvers.ode.single",
    "src": "obj._linear_coeff_match(eq, f(x))",
-   "reason": "private-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.ode.single.LinearCoefficients._linear_coeff_match"
   },
   {
    "module": "sympy.solvers.ode.single",
    "src": "obj._linear_coeff_match(eq, f(x))",
-   "reason": "private-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.ode.single.LinearCoefficients._linear_coeff_match"
   },
   {
    "module": "sympy.solvers.ode.single",
@@ -148,34 +161,26 @@
   {
    "module": "sympy.solvers.ode.lie_group",
    "src": "_lie_group_remove(eq)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.ode.lie_group._lie_group_remove"
   },
   {
    "module": "sympy.solvers.ode.lie_group",
    "src": "_lie_group_remove(eq)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.ode.lie_group._lie_group_remove"
   },
   {
    "module": "sympy.solvers.ode.lie_group",
    "src": "_lie_group_remove(eq)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.ode.lie_group._lie_group_remove"
   },
   {
    "module": "sympy.solvers.ode.lie_group",
    "src": "_lie_group_remove(eq)",
-   "reason": "not-exported-api"
-  }
- ],
- "preservedReferences": [
-  {
-   "module": "sympy.solvers.ode.systems",
-   "src": "checkodesol(eqs, sol)",
-   "reason": "Preserve established anonymous Dummy names, simultaneous replacement-map order or the recorded external real sample."
-  },
-  {
-   "module": "sympy.solvers.ode.systems",
-   "src": "checkodesol(eqs, sol)",
-   "reason": "Preserve established anonymous Dummy names, simultaneous replacement-map order or the recorded external real sample."
+   "reason": "private-api",
+   "detail": "sympy.solvers.ode.lie_group._lie_group_remove"
   }
  ]
 }

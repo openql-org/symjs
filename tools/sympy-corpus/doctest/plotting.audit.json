@@ -83,22 +83,26 @@
   {
    "module": "sympy.plotting.utils",
    "src": "_check_arguments([cos(x), sin(x)], 2, 1)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.plotting.utils._check_arguments"
   },
   {
    "module": "sympy.plotting.utils",
    "src": "_check_arguments([cos(x), sin(x), \"test\"], 2, 1)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.plotting.utils._check_arguments"
   },
   {
    "module": "sympy.plotting.utils",
    "src": "_check_arguments([cos(x), sin(x), \"test\", {\"a\": 0, \"b\": 1}], 2, 1)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.plotting.utils._check_arguments"
   },
   {
    "module": "sympy.plotting.utils",
    "src": "_check_arguments([x, x**2], 1, 1)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.plotting.utils._check_arguments"
   },
   {
    "module": "sympy.plotting.utils",
@@ -115,6 +119,5 @@
    "src": "_unpack_args(*args)",
    "reason": "non-call-expression"
   }
- ],
- "preservedReferences": []
+ ]
 }
