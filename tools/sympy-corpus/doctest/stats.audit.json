@@ -3,57 +3,68 @@
   {
    "module": "sympy.stats.rv",
    "src": "isinstance(s, Symbol)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.isinstance"
   },
   {
    "module": "sympy.stats.rv",
    "src": "_symbol_converter(1)",
-   "reason": "reference-exception"
+   "reason": "private-api",
+   "detail": "sympy.stats.rv._symbol_converter"
   },
   {
    "module": "sympy.stats.rv",
    "src": "isinstance(r, Symbol)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.isinstance"
   },
   {
    "module": "sympy.stats.rv",
    "src": "_value_check(2 < 3, '')",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.stats.rv._value_check"
   },
   {
    "module": "sympy.stats.rv",
    "src": "_value_check(a < b, '')",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.stats.rv._value_check"
   },
   {
    "module": "sympy.stats.rv",
    "src": "_value_check(r < r - 1, 'condition is not true')",
-   "reason": "reference-exception"
+   "reason": "private-api",
+   "detail": "sympy.stats.rv._value_check"
   },
   {
    "module": "sympy.stats.rv",
    "src": "_value_check((a < 0, b < 0, c < 0), '')",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.stats.rv._value_check"
   },
   {
    "module": "sympy.stats.rv",
    "src": "_value_check((i < 0 for i in (a, b, c)), '')",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.stats.rv._value_check"
   },
   {
    "module": "sympy.stats.rv",
    "src": "all(_value_check(i < 0, '') for i in (a, b, c))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.all"
   },
   {
    "module": "sympy.stats.rv",
    "src": "_value_check(And(a < 0, b < 0, c < 0), '')",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.stats.rv._value_check"
   },
   {
    "module": "sympy.stats.rv",
    "src": "die_roll # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.stats.rv",
@@ -64,12 +75,14 @@
   {
    "module": "sympy.stats.rv",
    "src": "sample(N, size = (2,3)) # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.stats.rv",
    "src": "samp_list # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.stats.rv",
@@ -80,22 +93,26 @@
   {
    "module": "sympy.stats.rv",
    "src": "samp_list # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.stats.rv",
    "src": "list(iterator) # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.stats.rv",
    "src": "next(sample_stochastic_process(Y))  # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.stats.rv",
    "src": "next(sample_stochastic_process(Y)) # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.stats.stochastic_process_types",
@@ -106,7 +123,8 @@
   {
    "module": "sympy.stats.stochastic_process_types",
    "src": "get_timerv_swaps((X(t)**2 + X(d)**2), Contains(t, Interval.Lopen(0, 1))\n& Contains(d, Interval.Ropen(1, 4))) # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   }
  ]
 }

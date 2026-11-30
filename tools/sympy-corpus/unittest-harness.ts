@@ -174,6 +174,10 @@ export function assertionOutcome(c: TestCase, outcome: Outcome, observation?: Ca
       (c.expectedOperand.t === 'BooleanAtom' || c.expectedOperand.t === 'Js' && typeof c.expectedOperand['v'] === 'boolean')) {
     return equalsSerializedOperand(observation.value, c.expectedOperand) ? { status: 'pass' } : { status: 'fail', got: fmt(observation.value) };
   }
+  // a fact-logic term prints its arguments in the order of their Python hashes: compared by structure
+  if (c.op === '==' && c.expectedOperand?.t === 'FactLogic' && observation && 'value' in observation) {
+    return equalsSerializedOperand(observation.value, c.expectedOperand) ? { status: 'pass' } : { status: 'fail', got: fmt(observation.value) };
+  }
   if (c.op === '==' && c.expectedOperand && observation && 'value' in observation && observation.value instanceof Matrix) {
     const operand = c.expectedOperand;
     const rhs = operand.t === 'SympifiableMatrix'

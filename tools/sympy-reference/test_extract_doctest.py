@@ -784,12 +784,360 @@ class ExtractTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             extract.preserve_references([{**fresh, "fn": ".subs"}], [{**old, "fn": ".subs"}])
 
+    def test_builtin_projections_keep_the_projected_call(self):
+        corpus = self.extract_examples('''
+            >>> from sympy import primerange, satisfiable, divisors, factorint, SeqFormula
+            >>> from sympy.abc import A, B, n
+            >>> list(primerange(7, 19))
+            [7, 11, 13, 17]
+            >>> len(list(primerange(7, 19)))
+            4
+            >>> sorted(divisors(6, generator=True))
+            [1, 2, 3, 6]
+            >>> sorted(factorint(12).items())
+            [(2, 2), (3, 1)]
+            >>> models = satisfiable(A | B, all_models=True)
+            >>> len(next(models))
+            2
+            >>> models = satisfiable(A & B, all_models=True)
+            >>> next(models)
+            {A: True, B: True}
+            >>> next(models)
+            Traceback (most recent call last):
+            ...
+            StopIteration
+            >>> s = SeqFormula(n**2, (n, 0, 2))
+            >>> n + 1
+            n + 1
+            >>> list(s)
+            [0, 1, 4]
+            >>> list(i for i in primerange(7, 19))
+            [7, 11, 13, 17]
+        ''', 'sympy.ntheory.generate')
+        drawn, exhausted = [c for c in corpus['cases'] if c['src'] == 'next(models)']
+        cases = {c['src']: c for c in corpus['cases'] if c is not exhausted}
+        self.assertEqual((exhausted['fn'], exhausted['iteratorItem'], exhausted['raises']), ('satisfiable', 1, 'StopIteration'))
+        self.assertEqual((cases['list(primerange(7, 19))']['fn'], cases['list(primerange(7, 19))']['post']), ('primerange', 'list'))
+        self.assertEqual(cases['list(primerange(7, 19))']['expected'], '[7, 11, 13, 17]')
+        self.assertEqual(cases['len(list(primerange(7, 19)))']['post'], 'iterated-length')
+        self.assertEqual(cases['sorted(divisors(6, generator=True))']['post'], 'sorted')
+        self.assertEqual((cases['next(models)']['fn'], cases['next(models)']['iteratorItem']), ('satisfiable', 0))
+        self.assertNotIn('post', cases['next(models)'])
+        omitted = {o['src']: (o['reason'], o.get('detail')) for o in corpus['extraction']['omitted']}
+        self.assertEqual(omitted['sorted(factorint(12).items())'],
+                         ('not-exported-api', 'builtins.sorted: Python ordering of items other than integers or strings'))
+        self.assertEqual(omitted['len(next(models))'][0], 'not-exported-api')
+        self.assertEqual(omitted['list(s)'], ('not-exported-api', 'builtins.list: the operand is a saved object, not the result of a call'))
+        self.assertEqual(omitted['list(i for i in primerange(7, 19))'],
+                         ('not-exported-api', 'builtins.list: the operand is a Python expression, not the result of a call'))
+
+    def test_consecutive_next_examples_record_the_position_of_the_item(self):
+        corpus = self.extract_examples('''
+            >>> from sympy.ntheory.continued_fraction import continued_fraction_iterator
+            >>> from sympy import Rational
+            >>> it = continued_fraction_iterator(Rational(3, 8))
+            >>> next(it)
+            0
+            >>> next(it)
+            2
+            >>> list(it)
+            [1, 2]
+        ''', 'sympy.ntheory.continued_fraction')
+        self.assertEqual([(c['fn'], c['iteratorItem'], c['expected']) for c in corpus['cases']],
+                         [('continued_fraction_iterator', 0, '0'), ('continued_fraction_iterator', 1, '2')])
+        omitted, = corpus['extraction']['omitted']
+        self.assertEqual(omitted['detail'], 'builtins.list: the iterator was advanced before the call')
+
+    def test_callees_resolve_to_their_defining_module_or_get_a_detail(self):
+        corpus = self.extract_examples('''
+            >>> from sympy import poly, Function, lambdify, sin, pi
+            >>> from sympy.polys.dispersion import dispersion
+            >>> from sympy.functions.elementary.trigonometric import _pi_coeff
+            >>> from sympy.abc import x
+            >>> dispersion(poly(x*(x + 3), x))
+            3
+            >>> from sympy.core.random import seed
+            >>> seed(1)
+            >>> _pi_coeff(3*x*pi)
+            3*x
+            >>> type(sin(x))
+            sin
+            >>> def twice(e):
+            ...     return 2*e
+            >>> twice(x)
+            2*x
+            >>> _x = sin(x)
+            >>> _x.is_real
+            >>> _x.args
+            (x,)
+            >>> f = Function('f')
+            >>> f(x)
+            f(x)
+            >>> g = lambdify(x, x**2)
+            >>> g(3)
+            9
+            >>> g(4)
+            16
+            >>> print(x + x)
+            2*x
+            >>> print(x)
+            x
+        ''', 'sympy.polys.polytools')
+        cases = {c['src']: c for c in corpus['cases']}
+        self.assertEqual(cases['dispersion(poly(x*(x + 3), x))']['fn'], 'dispersion')
+        self.assertNotIn('seed', [c['fn'] for c in corpus['cases']])
+        self.assertEqual(cases['_x.args']['fn'], '.args')
+        self.assertEqual((cases['f(x)']['fn'], cases['f(x)']['self']), ('.__call__', extract.ser(sympy.Function('f'))))
+        for src, argument in (('g(3)', 3), ('g(4)', 4)):
+            self.assertEqual(cases[src]['fn'], 'lambdify')
+            self.assertEqual(cases[src]['resultOperations'], [{'fn': '.__call__', 'args': [extract.ser(argument)], 'kwargs': {}}])
+        self.assertEqual((cases['print(x + x)']['fn'], cases['print(x + x)']['text']), ('.__add__', True))
+        omitted = {o['src']: (o['reason'], o.get('detail')) for o in corpus['extraction']['omitted']}
+        self.assertEqual(omitted['_pi_coeff(3*x*pi)'], ('private-api', 'sympy.functions.elementary.trigonometric._pi_coeff'))
+        self.assertEqual(omitted['type(sin(x))'], ('not-exported-api', 'builtins.type'))
+        self.assertEqual(omitted['twice(x)'], ('not-exported-api', 'a Python function defined by the example'))
+        self.assertEqual(omitted['print(x)'], ('not-exported-api', 'builtins.print: the printed value is not the result of a call'))
+
     def test_documented_domain_linsolve_helpers_are_measured(self):
         names = extract.subpackage_public("sympy.polys.matrices.linsolve")
         for name in ("_linsolve", "_linear_eq_to_dict", "_lin_eq2dict", "sympy_dict_to_dm"):
             self.assertIn(name, names)
             self.assertIsNone(extract.public_api_reason(name, {}, names))
         self.assertNotIn("_linsolve", extract.subpackage_public("sympy.polys.matrices.sdm"))
+
+    def test_underscore_is_the_last_displayed_value_of_the_session(self):
+        corpus = self.extract_examples("""
+            >>> from sympy import factor, expand, symbols
+            >>> x = symbols('x')
+            >>> factor(x**2 - 1)
+            (x - 1)*(x + 1)
+            >>> expand(_)
+            x**2 - 1
+            >>> print(factor(_))
+            (x - 1)*(x + 1)
+            >>> expand(_ + 1)
+            x**2
+            >>> y = x + 2; y
+            x + 2
+            >>> expand(_**2)
+            x**2 + 4*x + 4
+        """)
+        cases = {c["src"]: c for c in corpus["cases"]}
+        # the argument is the value displayed before the example, not the example's own result
+        self.assertEqual(cases["expand(_)"]["args"], [extract.ser((sympy.Symbol("x") - 1) * (sympy.Symbol("x") + 1))])
+        # print() displays nothing: `_` is still the expanded polynomial
+        self.assertEqual(cases["expand(_ + 1)"]["args"], [extract.ser(sympy.Symbol("x")**2)])
+        # a statement that ends in an expression displays it
+        self.assertEqual(cases["expand(_**2)"]["expected"], "x**2 + 4*x + 4")
+        # the statement runs as setup and its last expression is the display
+        self.assertEqual((cases["y = x + 2; y"]["fn"], cases["y = x + 2; y"]["expected"]), (".__add__", "x + 2"))
+        self.assertEqual(corpus["extraction"]["omitted"], [])
+
+    def test_underscore_does_not_leak_between_docstrings_and_a_global_shadows_it(self):
+        corpus = self.extract_examples([">>> factor(4)\n4\n", ">>> factor(_)\n4\n",
+                                        ">>> _ = 5\n>>> factor(6)\n6\n>>> factor(_)\n5\n"])
+        self.assertEqual([(c["src"], c["expected"]) for c in corpus["cases"]],
+                         [("factor(4)", "4"), ("factor(6)", "6"), ("factor(_)", "5")])
+        self.assertEqual([(o["src"], o["reason"], o["detail"]) for o in corpus["extraction"]["omitted"]],
+                         [("factor(_)", "reference-exception",
+                           "the reference raises NameError where SymPy documents a result (name '_' is not defined)")])
+
+    def test_documented_tracebacks_are_raising_cases(self):
+        corpus = self.extract_examples("""
+            >>> from sympy import Poly, Rational, exquo, symbols, sqrt
+            >>> x = symbols('x')
+            >>> exquo(x**2 + 1, 2*x - 4)
+            Traceback (most recent call last):
+            ...
+            ExactQuotientFailed: 2*x - 4 does not divide x**2 + 1
+            >>> Poly(x**2 + 1, x).exquo(Poly(2*x - 4, x))
+            Traceback (most recent call last):
+            ...
+            sympy.polys.polyerrors.ExactQuotientFailed: 2*x - 4 does not divide x**2 + 1
+            >>> x + '1'
+            Traceback (most recent call last):
+            ...
+            TypeError: unsupported operand type(s) for +: 'Symbol' and 'str'
+            >>> Poly(1/x, x).degree()
+            Traceback (most recent call last):
+            ...
+            PolynomialError: 1/x contains an element of the set of generators.
+            >>> Poly(x, x).revert(Poly(1/x, x).degree())
+            Traceback (most recent call last):
+            ...
+            PolynomialError: 1/x contains an element of the set of generators.
+            >>> sqrt(x)
+            Traceback (most recent call last):
+            ...
+            TypeError: bad arguments
+            >>> exquo(x**2 + 1, 2*x - 4)
+            Traceback (most recent call last):
+            ...
+            ValueError: another error
+            >>> (x < 1) and (x < 2)
+            Traceback (most recent call last):
+            ...
+            TypeError: cannot determine truth value of Relational
+        """)
+        self.assertEqual([(c["src"], c["fn"], c["raises"], c["expected"]) for c in corpus["cases"]], [
+            ("exquo(x**2 + 1, 2*x - 4)", "exquo", "ExactQuotientFailed", "None"),
+            ("Poly(x**2 + 1, x).exquo(Poly(2*x - 4, x))", ".exquo", "ExactQuotientFailed", "None"),
+            ("x + '1'", ".__add__", "TypeError", "None"),
+            # the receiver raises by itself: that call is the raising one
+            ("Poly(1/x, x).degree()", "Poly", "PolynomialError", "None"),
+            ("Poly(x, x).revert(Poly(1/x, x).degree())", "Poly", "PolynomialError", "None"),
+        ])
+        self.assertEqual(corpus["cases"][1]["self"], extract.ser(sympy.Poly(sympy.Symbol("x")**2 + 1)))
+        self.assertEqual([(o["src"], o["reason"], o.get("detail")) for o in corpus["extraction"]["omitted"]], [
+            ("sqrt(x)", "reference-did-not-raise", "SymPy documents an exception and the reference returns a value"),
+            ("exquo(x**2 + 1, 2*x - 4)", "reference-exception",
+             "the reference raises ExactQuotientFailed where SymPy documents ValueError"),
+            ("(x < 1) and (x < 2)", "non-call-expression", "the documented exception comes from Python (an operator, a truth test or a name), not from a call"),
+        ])
+
+    def test_raising_examples_that_python_decides_are_not_cases(self):
+        corpus = self.extract_examples("""
+            >>> from sympy import sympify, symbols, Integer
+            >>> x = symbols('x')
+            >>> class Something: pass
+            >>> sympify(Something())
+            Traceback (most recent call last):
+            ...
+            SympifyError: SympifyError: <Something object>
+            >>> d = {x: 1}
+            >>> d[x + 1]
+            Traceback (most recent call last):
+            ...
+            KeyError: x + 1
+        """)
+        self.assertEqual(corpus["cases"], [])
+        self.assertEqual([(o["src"], o["reason"], o["detail"]) for o in corpus["extraction"]["omitted"]], [
+            ("sympify(Something())", "python-runtime-api", "an instance of the Python class Something that the docstring defines"),
+            ("d[x + 1]", "python-runtime-api", "the documented exception is raised by Python's dict, not by a SymPy operation"),
+        ])
+
+    def test_undocumented_exceptions_name_their_cause(self):
+        corpus = self.extract_examples("""
+            >>> from sympy import factor
+            >>> import module_that_is_not_installed as missing
+            >>> missing.value
+            3
+            >>> missing + 1
+            3
+            >>> factor()
+            3
+        """)
+        self.assertEqual(corpus["cases"], [])
+        self.assertEqual([(o["src"], o["detail"]) for o in corpus["extraction"]["omitted"]], [
+            ("missing.value", "an earlier statement of the docstring fails in the reference "
+                              "(ModuleNotFoundError: No module named 'module_that_is_not_installed')"),
+            ("missing + 1",
+             "an earlier statement of the docstring fails in the reference "
+             "(ModuleNotFoundError: No module named 'module_that_is_not_installed')"),
+            ("factor()", "the reference raises TypeError where SymPy documents a result "
+                         "(factor() missing 1 required positional argument: 'f')"),
+        ])
+
+    def test_results_that_are_not_expressions_are_compared_by_their_str(self):
+        def outcome(module, source):
+            corpus = self.extract_examples(source, module=module)
+            omitted = [(o["reason"], o.get("detail")) for o in corpus["extraction"]["omitted"] if o["reason"] != "statement-or-setup"]
+            return [c["expected"] for c in corpus["cases"]], omitted
+        self.assertEqual(outcome("sympy.core.expr", """
+            >>> from sympy import symbols, Interval, symarray
+            >>> x, y = symbols('x y')
+            >>> Interval(1, 2).kind
+            SetKind(NumberKind)
+            >>> (x*y).func
+            <class 'sympy.core.mul.Mul'>
+            >>> symarray('a', (2, 2))
+            [[a_0_0 a_0_1]
+             [a_1_0 a_1_1]]
+            >>> Interval(1, 2).kind.__class__
+            <class 'sympy.sets.sets.SetKind'>
+        """), (["SetKind(NumberKind)", "<class 'sympy.core.mul.Mul'>", "[[a_0_0, a_0_1], [a_1_0, a_1_1]]"],
+               [("non-call-expression", "private-attribute:__class__")]))
+        self.assertEqual(outcome("sympy.core.exprtools", """
+            >>> from sympy.core.exprtools import Factors
+            >>> from sympy.abc import x, y
+            >>> Factors(x**2*y)
+            Factors({x: 2, y: 1})
+            >>> Factors(x*y).gens
+            frozenset({x, y})
+        """)[1], [])
+        self.assertEqual(outcome("sympy.matrices.matrixbase", """
+            >>> from sympy import Matrix, ImmutableMatrix
+            >>> from sympy.matrices.matrixbase import classof
+            >>> classof(Matrix([1]), ImmutableMatrix([1]))
+            <class 'sympy.matrices.immutable.ImmutableDenseMatrix'>
+        """), ([], [("unsupported-result-type", "sympy.matrices.immutable.ImmutableDenseMatrix: the corpus serializes mutable "
+                     "and immutable matrices alike, and the result is the class of one of them")]))
+        self.assertEqual(outcome("sympy.simplify.hyperexpand", """
+            >>> from sympy import S
+            >>> from sympy.simplify.hyperexpand import devise_plan, Hyper_Function
+            >>> devise_plan(Hyper_Function((2,), ()), Hyper_Function((1,), ()), S('z'))
+            [<Increment upper 1.>]
+        """), ([], [("unstable-result-representation", "hyperexpand operators, displayed by their str (<Increment upper 1.>): "
+                     "symjs has no printed form of the operators")]))
+        self.assertEqual(extract.unverifiable_class_result({"fn": ".func"}, sympy.sets.sets.SetKind),
+                         "sympy.sets.sets.SetKind: a class that SymPy does not export")
+        self.assertEqual(extract.address_detail(object()), "the result prints with the memory address of an object")
+        self.assertFalse(extract.printed_result_type(object()))
+
+    def test_printed_str_and_repr_of_a_call_or_a_saved_result(self):
+        corpus = self.extract_examples("""
+            >>> import sympy
+            >>> from sympy import Interval, Symbol, Function
+            >>> from sympy.categories.diagram_drawing import ArrowStringDescription
+            >>> x = Symbol('x')
+            >>> print(repr(Interval(0, 1)))
+            Interval(0, 1)
+            >>> astr = ArrowStringDescription(unit="mm", curving=None, curving_amount=None, looping_start=None,
+            ...     looping_end=None, horizontal_direction="d", vertical_direction="r", label_position="_", label="f")
+            >>> print(str(astr))
+            \\ar[dr]_{f}
+            >>> astr.label = "g"
+            >>> print(str(astr))
+            \\ar[dr]_{g}
+            >>> print(sympy.srepr(Function('f')(x).func))
+            Function('f')
+            >>> print(repr(x))
+            x
+        """, module="sympy.categories.diagram_drawing")
+        self.assertEqual([(c["src"], c["fn"], c.get("post"), c["expected"], c.get("text")) for c in corpus["cases"]], [
+            ("print(repr(Interval(0, 1)))", "Interval", "repr", "Interval(0, 1)", None),
+            ("print(str(astr))", "ArrowStringDescription", "str", "\\ar[dr]_{f}", None),
+            ("print(sympy.srepr(Function('f')(x).func))", "srepr", None, "Function('f')", True),
+        ])
+        self.assertEqual(corpus["cases"][1]["kwargs"]["label"], {"t": "Str", "v": "f"})
+        self.assertEqual([(o["src"], o["reason"], o.get("detail")) for o in corpus["extraction"]["omitted"]
+                          if o["reason"] == "printing-expression"], [
+            ("print(str(astr))", "printing-expression", extract.DETACHED_OBJECT_DETAIL),
+            ("print(repr(x))", "printing-expression", extract.DETACHED_OBJECT_DETAIL),
+        ])
+        corpus = self.extract_examples("""
+            >>> from sympy.integrals.manualintegrate import integral_steps
+            >>> from sympy.abc import x
+            >>> print(repr(integral_steps(x, x)))
+            PowerRule(integrand=x, variable=x, base=x, exp=1)
+        """, module="sympy.integrals.manualintegrate")
+        self.assertEqual([(o["reason"], o.get("detail")) for o in corpus["extraction"]["omitted"]],
+                         [("printing-expression", extract.RULE_REPR_DETAIL)])
+
+    def test_examples_without_a_reference_say_why(self):
+        corpus = self.extract_examples("""
+            >>> from sympy import factor
+            >>> factor(4)  # doctest: +SKIP
+            4
+            >>> factor(4)
+            Integer(...)
+        """)
+        self.assertEqual([(o["reason"], o["detail"]) for o in corpus["extraction"]["omitted"]],
+                         [("upstream-skip", extract.SKIP_DETAIL), ("illustrative-output", extract.ELIDED_DETAIL)])
+        corpus = self.extract_examples(">>> from sympy import plot, Symbol\n>>> plot(Symbol('x'))\nPlot object\n",
+                                       module="sympy.plotting.plot")
+        self.assertEqual([(o["reason"], o["detail"]) for o in corpus["extraction"]["omitted"]],
+                         [("rendering-backend-construction", extract.RENDERING_DETAIL)])
 
 
 if __name__ == "__main__":

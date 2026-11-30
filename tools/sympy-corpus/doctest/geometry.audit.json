@@ -1,84 +1,46 @@
 {
  "omitted": [
   {
-   "module": "sympy.geometry.entity",
-   "src": "Line(a, b).arbitrary_point(t).subs(_)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.geometry.point",
-   "src": "Line(b, b.origin).is_perpendicular(Line(a, a.origin))",
-   "reason": "reference-exception"
-  },
-  {
    "module": "sympy.geometry.line",
    "src": "sum(i**2 for i in _)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.geometry.plane",
-   "src": "Ray(p.p1, _).arbitrary_point(r)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.geometry.plane",
-   "src": "_ in A",
-   "reason": "reference-exception"
+   "reason": "not-exported-api",
+   "detail": "builtins.sum"
   },
   {
    "module": "sympy.geometry.polygon",
    "src": "square._do_poly_distance(triangle)",
-   "reason": "private-api"
+   "reason": "private-api",
+   "detail": "sympy.geometry.polygon.Polygon._do_poly_distance"
   },
   {
    "module": "sympy.geometry.polygon",
    "src": "Polygon._is_clockwise(a, b, c)",
-   "reason": "private-api"
+   "reason": "private-api",
+   "detail": "sympy.geometry.polygon.Polygon._is_clockwise"
   },
   {
    "module": "sympy.geometry.polygon",
    "src": "Polygon._is_clockwise(a, c, b)",
-   "reason": "private-api"
-  },
-  {
-   "module": "sympy.geometry.polygon",
-   "src": "_ == square.length**2",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.geometry.polygon",
-   "src": "sqrt((_/2)**2 + s.apothem**2) == s.radius",
-   "reason": "reference-exception"
+   "reason": "private-api",
+   "detail": "sympy.geometry.polygon.Polygon._is_clockwise"
   },
   {
    "module": "sympy.geometry.ellipse",
    "src": "e1.random_point() # gives some random point",
-   "reason": "illustrative-output"
-  },
-  {
-   "module": "sympy.geometry.ellipse",
-   "src": "Ellipse(Point(3, 4), 1, 3).reflect(Line(Point(0, -4), Point(5, 0)))",
-   "reason": "reference-exception"
+   "reason": "illustrative-output",
+   "detail": "the documented output elides the value (a random result shown as Class(...))"
   },
   {
    "module": "sympy.geometry.util",
    "src": "closest_points(*_)",
-   "reason": "reference-exception"
+   "reason": "non-call-expression",
+   "detail": "a call unpacks a Python iterator into its arguments"
   },
   {
    "module": "sympy.geometry.util",
    "src": "farthest_points(*_)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.geometry.util",
-   "src": "_.name == 'x'",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.geometry.util",
-   "src": "find(x, Dummy('x'))",
-   "reason": "reference-exception"
+   "reason": "non-call-expression",
+   "detail": "a call unpacks a Python iterator into its arguments"
   }
  ]
 }

@@ -4,84 +4,43 @@
    "module": "sympy.functions.combinatorial.numbers",
    "src": "c = _AOP_product(n); dict(c)",
    "reason": "statement-or-setup",
-   "detail": "Python dict() of a value that Python statements build"
-  },
-  {
-   "module": "sympy.functions.combinatorial.numbers",
-   "src": "find_first_n_carmichaels(5)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.functions.combinatorial.numbers",
-   "src": "find_carmichael_numbers_in_range(0, 562)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.functions.combinatorial.numbers",
-   "src": "find_carmichael_numbers_in_range(0,1000)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.functions.combinatorial.numbers",
-   "src": "find_carmichael_numbers_in_range(0,2000)",
-   "reason": "not-exported-api"
+   "detail": "unbound-name: the name holds the result of a private function or method"
   },
   {
    "module": "sympy.functions.combinatorial.numbers",
    "src": "sorted(set([i**2 % 7 for i in range(7)]))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.functions.combinatorial.numbers",
-   "src": "[len(list(multiset_combinations('aaaabbbbcccc', i))) for i in range(5)]",
-   "reason": "non-call-expression",
-   "detail": "a part is omitted: not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.set"
   },
   {
    "module": "sympy.functions.combinatorial.numbers",
    "src": "sum(_)",
-   "reason": "reference-exception"
+   "reason": "not-exported-api",
+   "detail": "builtins.sum"
   },
   {
    "module": "sympy.functions.combinatorial.numbers",
    "src": "sum(nC(4, i) for i in range(5))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.sum"
   },
   {
    "module": "sympy.functions.combinatorial.numbers",
    "src": "set([''.join(i) for i in enum('abc')])",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.functions.combinatorial.numbers",
-   "src": "nP(3) == sum(_)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.functions.combinatorial.numbers",
-   "src": "[len(list(multiset_permutations('aaaabbbbcccc', i))) for i in range(5)]",
-   "reason": "non-call-expression",
-   "detail": "a part is omitted: not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.set: the operand is a Python expression, not the result of a call"
   },
   {
    "module": "sympy.functions.combinatorial.numbers",
    "src": "sum(_)",
-   "reason": "reference-exception"
+   "reason": "not-exported-api",
+   "detail": "builtins.sum"
   },
   {
    "module": "sympy.functions.combinatorial.numbers",
    "src": "nT('aabbc') == sum(_)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.functions.combinatorial.numbers",
-   "src": "nT('1'*5) == sum(_)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.functions.combinatorial.numbers",
-   "src": "nT(range(5)) == sum(_)",
-   "reason": "reference-exception"
+   "reason": "non-call-expression",
+   "detail": "the Python builtin sum() computes the displayed value"
   },
   {
    "module": "sympy.functions.combinatorial.numbers",
@@ -91,33 +50,33 @@
   },
   {
    "module": "sympy.functions.combinatorial.numbers",
-   "src": "sum(_) == bell(10)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.functions.combinatorial.numbers",
    "src": "sum(1 for p in parts if all(delta(i) >= d for i in p))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.sum"
   },
   {
    "module": "sympy.functions.special.error_functions",
    "src": "findroot(li, 2)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "mpmath.calculus.optimization.findroot"
   },
   {
    "module": "sympy.functions.special.hyper",
    "src": "_prep_tuple([1, 2, 3])",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.functions.special.hyper._prep_tuple"
   },
   {
    "module": "sympy.functions.special.hyper",
    "src": "_prep_tuple((4, 5))",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.functions.special.hyper._prep_tuple"
   },
   {
    "module": "sympy.functions.special.hyper",
    "src": "_prep_tuple((7, 8, 9))",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.functions.special.hyper._prep_tuple"
   }
  ]
 }

@@ -8,51 +8,6 @@
   },
   {
    "module": "sympy.crypto.crypto",
-   "src": "check_and_join('a phrase!'.upper().split(), 'ARE')",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.crypto.crypto",
-   "src": "decipher_affine(_, key)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.crypto.crypto",
-   "src": "decipher_bifid(_, key)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.crypto.crypto",
-   "src": "decipher_bifid(_, 'gold pug')",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.crypto.crypto",
-   "src": "decipher_bifid5(_, key)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.crypto.crypto",
-   "src": "decipher_bifid6(_, key)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.crypto.crypto",
-   "src": "decipher_hill(_, key)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.crypto.crypto",
-   "src": "decipher_hill(_, key)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.crypto.crypto",
-   "src": "decipher_hill(_, key)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.crypto.crypto",
    "src": "x == pow(g, a, p)",
    "reason": "non-call-expression",
    "detail": "the Python builtin pow() computes the displayed value"
@@ -66,33 +21,32 @@
   {
    "module": "sympy.crypto.crypto",
    "src": "round_trip(msg, key)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
   },
   {
    "module": "sympy.crypto.crypto",
    "src": "round_trip(msg.replace(\"J\", \"I\"), key)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
   },
   {
    "module": "sympy.crypto.crypto",
    "src": "encipher('NAVY')",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
   },
   {
    "module": "sympy.crypto.crypto",
    "src": "encipher(_)",
-   "reason": "reference-exception"
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
   },
   {
    "module": "sympy.crypto.crypto",
    "src": "auto_key = key + m[:n2 - n1]; auto_key",
    "reason": "non-call-expression",
    "detail": "unbound-name: the name holds a Python value"
-  },
-  {
-   "module": "sympy.crypto.crypto",
-   "src": "padded_key('RSA', 'ARTIST')",
-   "reason": "reference-exception"
   }
  ]
 }

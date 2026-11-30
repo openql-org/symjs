@@ -13,7 +13,7 @@ each of which the loop records like an example of its own:
 - `f(x), g(x)`: every element of the tuple
 - `a == b == c`, `p and q`: every comparison and every operand
 - `f(x) is None`: f(x), whose value the doctest names
-- `len(f(x))`, `list(f(x))`: f(x) with the projection applied to its result
+- `len(name)`, `list(name)`: the projection of the call that produced the name
 - `f(*args)`: the call with the items of the tuple or list
 - `f(x) == [1, 2]` between Python values: f(x), with the value SymPy returns
 - `with assuming(Q.real(x)): print(ask(...))`: the body under the same assumptions
@@ -35,8 +35,7 @@ import signal
 
 import sympy
 
-# Python builtins applied to a measured value: the case measures the inner expression and the replay
-# applies the same projection to its result.
+# Python builtins that the extractor's loop records as a projection of their operand.
 PROJECTIONS = {"len", "list", "tuple", "set", "sorted", "dict"}
 # A display expands to at most this many cases.
 MAX_PARTS = 1000
@@ -56,10 +55,11 @@ PYTHON_NAME = "unbound-name: the name holds a Python value"
 BUILT = "unbound-name: the name holds a value that Python statements build"
 IMPORTED = "unbound-name: the name is imported or injected into the namespace, not bound by a call of the doctest"
 ALIASED = "the iterator reuses the object it yields: the display shows the same Python object several times"
-PYTHON_ORDER = "sorted() orders the items by Python comparison of SymPy objects"
 PYTHON_METHOD = "a method of a Python value (str, list, dict, set) computes the displayed value"
 REFLECTED = "reflected operator dispatch: Python calls the reflected method of the right operand"
 STATEFUL_RECEIVER = "the receiver is an object whose state the corpus does not serialize (a coset table, a Diophantine solution set)"
+SAVED_OBJECT = "a Python builtin projects a saved SymPy object, not the result of a call"
+RAISING_OPERATOR = "the documented exception comes from Python (an operator, a truth test or a name), not from a call"
 NOT_AN_OPERATION = "a Python expression that is not a call, operator or attribute read"
 
 
@@ -74,6 +74,7 @@ class Part:
         self.source = example.source
         self.want = example.want
         self.options = example.options
+        self.exc_msg = example.exc_msg
         self.__dict__.update(attributes)
 
 
@@ -113,24 +114,10 @@ def is_python_value(value):
         isinstance(value, type) and (value.__module__ or "").startswith("sympy"))
 
 
-def sortable(value):
-    """Whether Python orders a value as the replay does: integers, strings and tuples or lists of them."""
-    if isinstance(value, (tuple, list)):
-        return all(sortable(v) for v in value)
-    return isinstance(value, (str, sympy.Integer)) or type(value) is int
-
-
-def projection_check(name):
-    """The check of a projected result: a detail when the display shows Python behaviour, else None."""
-    def check(result):
-        if name == "sorted":
-            return None if all(sortable(item) for item in result) else PYTHON_ORDER
-        if name in ("list", "tuple"):
-            mutable = [item for item in result if isinstance(item, (list, dict, set))]
-            if len({id(item) for item in mutable}) < len(mutable):
-                return ALIASED
-        return None
-    return check
+def aliasing_check(result):
+    """ALIASED when a list or tuple of an iterator's items holds the same mutable object several times."""
+    mutable = [item for item in result if isinstance(item, (list, dict, set))]
+    return ALIASED if len({id(item) for item in mutable}) < len(mutable) else None
 
 
 def target_names(target, path=()):
@@ -204,6 +191,21 @@ def shown_names(examples):
     return names
 
 
+def read_back(examples):
+    """The examples whose displayed value a later example reads as `_`."""
+    kept, last = set(), None
+    for example in examples:
+        try:
+            tree = ast.parse(example.source.strip(), mode="exec")
+        except SyntaxError:
+            continue
+        if last is not None and any(isinstance(n, ast.Name) and n.id == "_" for n in ast.walk(tree)):
+            kept.add(id(last))
+        if example.want.strip() and example.exc_msg is None:
+            last = example
+    return kept
+
+
 class Deriver:
     def __init__(self, extractor, cases, extraction):
         self.x = extractor
@@ -219,6 +221,7 @@ class Deriver:
         self.names = {}
         self.loop_names = set()
         self.shown = shown_names(test.examples)
+        whole = read_back(test.examples)
         derivable = not modname.startswith("sympy.plotting")
         for example in test.examples:
             source = example.source.strip()
@@ -233,16 +236,27 @@ class Deriver:
             except SyntaxError:
                 node = None
             wanted = (bool(example.want.strip()) and derivable and not example.options.get(self.x.doctest.SKIP)
-                      and not re.fullmatch(r"[\w.]+\(\.\.\.\)", example.want.strip()))
+                      and not re.fullmatch(r"[\w.]+\(\.\.\.\)", example.want.strip())
+                      and (node is None or example.exc_msg is None))
             if not wanted:
+                if node is not None and example.exc_msg is not None:
+                    example.detail = RAISING_OPERATOR
                 yield from self.setup(example, statements)
             elif node is None:
                 yield from self.transaction(example, "statement-or-setup", lambda: self.statement(example, statements))
             else:
                 pending = self.mutating(node) if isinstance(node, ast.Call) else None
-                yield from self.transaction(example, "non-call-expression", lambda: self.display(example, node))
+                derived = False
+                for part in self.transaction(example, "non-call-expression", lambda: self.display(example, node)):
+                    derived = derived or part is not example
+                    yield part
                 if pending is not None and getattr(example, "executed", False):
                     pending()
+                if derived and id(example) in whole:
+                    # a later example reads `_`: the value of the whole display, which was recorded part by part
+                    value, _ = self.guarded(lambda: [self.eval(node)])
+                    if value is not None:
+                        yield Part(example, redisplay=value[0])
 
     def detail(self, example):
         """The detail of a display the loop cannot record."""
@@ -298,13 +312,16 @@ class Deriver:
                 setups += getattr(part, "statement", None) is not None
                 if count - setups > MAX_PARTS:
                     raise Omit(TOO_MANY)
+                if count > 1 and part is not example:
+                    # the parts of one example read the same `_`
+                    part.continued = True
                 yield part
                 while self.fallback is not None:
                     plan, self.fallback = self.fallback, None
                     derived, recorded = True, count
                     for extra in self.run(example, plan):
                         count += 1
-                        extra.final = True
+                        extra.final = extra.continued = True
                         if count - setups > MAX_PARTS:
                             raise Omit(TOO_MANY)
                         yield extra
@@ -354,7 +371,7 @@ class Deriver:
 
     def statement(self, example, statements):
         """The parts of a statement that prints."""
-        if "Traceback (most recent call last)" in example.want:
+        if example.exc_msg is not None:
             raise Omit(NO_REFERENCE)
         simple = (ast.Assign, ast.AugAssign, ast.AnnAssign, ast.Expr, ast.Import, ast.ImportFrom, ast.Delete, ast.Pass)
         if len(statements) > 1 and isinstance(statements[-1], ast.Expr) and all(isinstance(s, simple) for s in statements):
@@ -564,7 +581,13 @@ class Deriver:
     def display(self, example, node):
         """The parts of a displayed expression; the example itself when the loop records it as it is."""
         plan = self.plan(node, top=True)
-        if isinstance(node, ast.Name):
+        if plan[0] == "name" and len(plan) == 4:
+            # len(name): the loop projects the bound call, or omits the projection of a saved object
+            record, _ = self.guarded(lambda: self.lookup(plan[1]))
+            if record is not None and self.projectable(plan[1], record):
+                example.bound = record
+            yield example
+        elif isinstance(node, ast.Name):
             record, example.detail = self.guarded(lambda: self.lookup(plan[1]))
             if record is not None:
                 example.bound = record
@@ -573,6 +596,13 @@ class Deriver:
             yield example
         else:
             yield from self.run(example, plan)
+
+    def projectable(self, name, record):
+        """Whether len(name), list(name) project the Python collection or iterator that a call returned."""
+        from collections.abc import Iterator
+        value = self.globs.get(name)
+        return (isinstance(value, (list, tuple, set, frozenset, dict, Iterator)) and type(value).__module__ in ("builtins", "itertools")
+                and not any(key in record for key in ("post", "mutatedArgument", "unsupportedArg")))
 
     def eval(self, node):
         return eval(compile(ast.fix_missing_locations(ast.Expression(node)), "<part>", "eval"), self.globs)
@@ -682,11 +712,11 @@ class Deriver:
                    and inner.func.id in ("list", "tuple") and self.is_builtin(inner.func.id)
                    and len(inner.args) == 1 and not inner.keywords):
                 inner = inner.args[0]
-            if isinstance(inner, ast.Call) and self.is_measured_call(inner):
-                return ("call", node, self.unstarred(inner) if has_unpacking(inner) else inner, {"post": name})
-            if isinstance(inner, ast.Attribute) and not inner.attr.startswith("_") and not top:
-                return ("call", node, inner, {"post": name})
-            if isinstance(inner, ast.Name) and not top:
+            if isinstance(inner, ast.Call) and self.is_measured_call(inner) and not has_unpacking(inner):
+                return ("call", node, None, {})
+            if isinstance(inner, ast.Attribute) and not inner.attr.startswith("_"):
+                return ("call", node, None, {})
+            if isinstance(inner, ast.Name) and node.args[0] is inner:
                 return ("name", inner.id, name, node)
             raise Omit(f"Python {name}() of a value that Python statements build")
         if builtin and name == "print":
@@ -694,6 +724,8 @@ class Deriver:
                 return ("call", node, None, {})
             raise Omit(PYTHON_STATEMENT)
         if builtin and name == "next":
+            if top:
+                return ("call", node, None, {})
             raise Omit(ITERATOR_STATE)
         if builtin and not top:
             raise Omit(f"the Python builtin {name}() computes the displayed value")
@@ -817,7 +849,13 @@ class Deriver:
         if kind == "call":
             plan = self.named(plan)
             measured = plan[2] if plan[2] is not None else plan[1]
-            checks = [projection_check(plan[3]["post"])] if "post" in plan[3] else []
+            checks = []
+            projected = self.x.builtin_projection(measured, self.globs) if plan[2] is None else None
+            if projected is not None:
+                # list(f(x)): the loop records the projection, the receiver of f is checked here
+                if projected[0] in ("list", "tuple"):
+                    checks.append(aliasing_check)
+                measured = projected[1]
             receiver = measured.func.value if isinstance(measured, ast.Call) and isinstance(measured.func, ast.Attribute) else (
                 measured.value if isinstance(measured, (ast.Attribute, ast.Subscript)) else None)
             if receiver is not None:
@@ -856,12 +894,12 @@ class Deriver:
                 # the loop also knows the name of the assignment just before
                 yield Part(example, tree=ast.fix_missing_locations(ast.Expression(name)), bound=record, detail=detail)
                 return
-            # len(name), list(name): the projection of the bound call's result
+            # len(name), list(name): the loop projects the result of the bound call
             if record is None:
                 raise Omit(detail)
-            if any(key in record for key in ("post", "mutatedArgument", "unsupportedArg")):
-                raise Omit(BUILT)
-            yield Part(example, tree=ast.fix_missing_locations(ast.Expression(plan[3])), measured=name, bound={**record, "post": plan[2]})
+            if not self.projectable(plan[1], record):
+                raise Omit(SAVED_OBJECT)
+            yield Part(example, tree=ast.fix_missing_locations(ast.Expression(plan[3])), bound=record)
         elif kind == "seq":
             for inner in plan[1]:
                 yield from self.run(example, inner)

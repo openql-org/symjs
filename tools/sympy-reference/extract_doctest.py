@@ -17,6 +17,7 @@ import os
 os.environ.setdefault("MPLBACKEND", "Agg")  # doctests that plot must not open windows
 
 import ast
+import builtins
 import contextlib
 import io
 import types
@@ -2252,6 +2253,154 @@ def is_python_numeric(node, globs):
 PY_NUMBER_FORMAT = re.compile(r"%(\.\d+)?[eEf]")
 
 
+RENDERING_DETAIL = "plot rendering is done by connector packages, outside the base package"
+SKIP_DETAIL = "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
+ELIDED_DETAIL = "the documented output elides the value (a random result shown as Class(...))"
+OPERAND_RAISES_DETAIL = "the documented exception is raised while an operand of the call is evaluated, not by the call"
+
+
+def run_statement(src, globs):
+    """Execute a statement example as the interactive session does; the value it displays last, or None."""
+    shown = []
+    hook = sys.displayhook
+    sys.displayhook = lambda value: shown.append(value) if value is not None else None
+    try:
+        exec(compile(src + "\n", "<doctest>", "single"), globs)
+    finally:
+        sys.displayhook = hook
+    return shown[-1] if shown else None
+
+
+def raising_operand(call, globs, error):
+    """The innermost call among the receiver and arguments of a raising call that raises the same
+    exception class by itself, or None when the call raises with its operands evaluated."""
+    found = None
+    node = call
+    while isinstance(node, ast.Call):
+        operands = [*node.args, *(k.value for k in node.keywords)]
+        if isinstance(node.func, ast.Attribute):
+            operands.insert(0, node.func.value)
+        for operand in operands:
+            if isinstance(operand, ast.Starred):
+                operand = operand.value
+            try:
+                eval(compile(ast.Expression(operand), "<operand>", "eval"), globs)
+            except error:
+                break
+            except Exception:
+                return None
+        else:
+            return found
+        if not (isinstance(operand, ast.Call) and isinstance(operand.func, (ast.Name, ast.Attribute))
+                and not any(isinstance(a, ast.Starred) for a in operand.args) and all(k.arg for k in operand.keywords)):
+            return None
+        found = node = operand
+    return found
+
+
+def python_raise_detail(record, call, globs):
+    """Why a raising call is Python's behaviour and not a SymPy operation, or None: the exception comes
+    from a Python builtin value (a missing dict key), or an operand is an instance of a class that the
+    docstring defines, whose Python methods decide the outcome."""
+    try:
+        values = [eval(compile(ast.Expression(n), "<operand>", "eval"), globs)
+                  for n in [*call.args, *(k.value for k in call.keywords)]]
+        if "selfSrc" in record:
+            receiver = eval(record["selfSrc"], globs)
+            if record.get("synthetic") and type(receiver).__module__ == "builtins":
+                return f"the documented exception is raised by Python's {type(receiver).__name__}, not by a SymPy operation"
+            values.insert(0, receiver)
+    except Exception:
+        return None
+    while values:
+        value = values.pop()
+        if isinstance(value, (list, tuple, set, frozenset)):
+            values.extend(value)
+        elif type(value) is dict:
+            values.extend([*value, *value.values()])
+        for base in type(value).__mro__:
+            if base.__module__ == "builtins" and globs.get(base.__name__) is base:
+                return f"an instance of the Python class {base.__name__} that the docstring defines"
+    return None
+
+
+def printed_result_type(result):
+    """Whether a result that is not a Basic is a value of the public API that its str() identifies:
+    kinds, classes, Factors, CNF literals and clauses, elliptic curves and their points, frozensets,
+    arrays of symbols, array iterators and mpmath numbers."""
+    from sympy.core.kind import Kind
+    from sympy.core.exprtools import Factors
+    from sympy.assumptions.cnf import AND, OR, Literal
+    from sympy.ntheory.elliptic_curve import EllipticCurve, EllipticCurvePoint
+    from sympy.tensor.array.arrayop import Flatten
+    if isinstance(result, type):
+        return (result.__module__ or "").startswith("sympy.")
+    if isinstance(result, (Kind, Factors, AND, OR, Literal, EllipticCurve, EllipticCurvePoint, Flatten, frozenset)):
+        return True
+    return type(result).__module__ in ("numpy", "mpmath.ctx_mp_python") and type(result).__name__ in ("ndarray", "mpf")
+
+
+def unverifiable_class_result(record, result):
+    """Why a result that is a class cannot be compared, or None."""
+    if not isinstance(result, type):
+        return None
+    name = f"{result.__module__}.{result.__qualname__}"
+    if record["fn"] == "classof":
+        return f"{name}: the corpus serializes mutable and immutable matrices alike, and the result is the class of one of them"
+    if getattr(sympy, result.__name__, None) is not result:
+        return f"{name}: a class that SymPy does not export"
+    return None
+
+
+PYTHON_MATH_DETAIL = "a function of Python's math or cmath module, not a SymPy operation"
+
+
+def printed_projection(node, globs):
+    """The operand and the projection of print(str(<operand>)) or print(repr(<operand>)), where the
+    operand is a direct call or a name; or None."""
+    if not (isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "print"
+            and len(node.args) == 1 and not node.keywords):
+        return None
+    inner = node.args[0]
+    if not (isinstance(inner, ast.Call) and isinstance(inner.func, ast.Name) and inner.func.id in ("str", "repr")
+            and inner.func.id not in globs and len(inner.args) == 1 and not inner.keywords):
+        return None
+    operand = inner.args[0]
+    if isinstance(operand, ast.Name) or (isinstance(operand, ast.Call) and isinstance(operand.func, (ast.Name, ast.Attribute))
+                                         and not any(isinstance(a, ast.Starred) for a in operand.args)):
+        return operand, inner.func.id
+    return None
+
+
+RULE_REPR_DETAIL = "the dataclass repr of a manualintegrate rule: symjs has no printed form of the rules"
+DETACHED_OBJECT_DETAIL = "the printed variable is not the unchanged result of the call just before it: other statements ran in between"
+DID_NOT_RAISE_DETAIL = "SymPy documents an exception and the reference returns a value"
+PRINTED_VALUE_DETAIL = "the printed value is not the text of one public call"
+
+
+def address_detail(result):
+    """The omission detail of a result whose str() shows object addresses."""
+    items = result if isinstance(result, (list, tuple)) else [result]
+    items = [i for item in items for i in (item if isinstance(item, (list, tuple)) else [item])]
+    if any(type(i).__module__ == "sympy.simplify.hyperexpand" and not isinstance(i, Basic) for i in items):
+        return "hyperexpand operators, displayed by their str (<Increment upper 1.>): symjs has no printed form of the operators"
+    return "the result prints with the memory address of an object"
+
+
+def documented_exception(ex, error):
+    """The class name a raises-case records for an example that raised, or None with the omission detail.
+
+    An example whose documented output is a traceback is an error case when the reference raises the
+    documented class (or a subclass of it); any other exception leaves the example without a reference."""
+    raised = type(error).__name__
+    if ex.exc_msg is None:
+        return None, f"the reference raises {raised} where SymPy documents a result ({' '.join(str(error).split())[:120]})"
+    documented = ex.exc_msg.split(":", 1)[0].strip().rsplit(".", 1)[-1]
+    if documented not in [base.__name__ for base in type(error).__mro__]:
+        return None, f"the reference raises {raised} where SymPy documents {documented}"
+    return documented, None
+
+
 def public_api_reason(fn, globs, extra_public):
     """The ordinary-call public API filter, also used for saved assignments."""
     value = globs.get(fn)
@@ -2267,6 +2416,200 @@ def public_api_reason(fn, globs, extra_public):
           or fn in globs and (getattr(globs[fn], "__module__", None) or "__").startswith("__")):
         return "not-exported-api"
     return None
+
+
+# Python builtins that project the result of a call (list(f(x)), len(g.m()), next(it)): the case keeps the
+# call and the projection
+PROJECTIONS = {"list", "tuple", "set", "dict", "len", "sorted", "next"}
+
+
+def is_builtin(name, globs):
+    """Whether the name is the Python builtin of that name in the doctest namespace."""
+    return hasattr(builtins, name) and globs.get(name, getattr(builtins, name)) is getattr(builtins, name)
+
+
+def builtin_projection(node, globs):
+    """(projection, operand node) of a builtin projection of one operand, or None."""
+    if not (isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in PROJECTIONS
+            and len(node.args) == 1 and not node.keywords and not isinstance(node.args[0], ast.Starred)
+            and is_builtin(node.func.id, globs)):
+        return None
+    kind, operand = node.func.id, node.args[0]
+    if kind == "len":
+        inner = builtin_projection(operand, globs)
+        if inner is not None and inner[0] in ("list", "tuple"):
+            return "iterated-length", inner[1]
+    return kind, operand
+
+
+def projection_name(projection):
+    return "builtins." + ("len" if projection[0] == "iterated-length" else projection[0])
+
+
+def private_receiver(source, globs):
+    """Whether the receiver expression starts at a private SymPy function or class (not at a saved object
+    whose variable name merely starts with an underscore)."""
+    match = re.match(r"_[A-Za-z]\w*", source)
+    if match is None:
+        return False
+    value = globs.get(match.group(0))
+    return isinstance(value, (type, types.FunctionType, types.MethodType)) or match.group(0) not in globs
+
+
+# public SymPy functions and methods that the paths opened by resolve_callee and the projections reach and
+# that symjs does not have or that take Python callables
+UNREPLAYED_CALLS = {
+    "rsolve_hypergeometric": "sympy.series.formal.rsolve_hypergeometric: symjs has no rsolve_hypergeometric",
+    "verify_numerically": "sympy.core.random.verify_numerically: symjs has no verify_numerically",
+    ".itermonoms": "sympy.polys.puiseux.PuiseuxPoly.itermonoms: symjs has no PuiseuxPoly.itermonoms",
+    ".iterterms": "sympy.polys.puiseux.PuiseuxPoly.iterterms: symjs has no PuiseuxPoly.iterterms",
+    "walk": "sympy.core.traversal.walk: symjs has no walk",
+    "greedy": "sympy.strategies.tree.greedy: a rule composed from Python callables",
+}
+
+
+def replay_gap(record, call, globs, result):
+    """Why a call that the corpus could record is not replayed through the public symjs API, or None."""
+    from sympy.solvers.diophantine.diophantine import DiophantineSolutionSet
+    from sympy.polys.matrices.ddm import DDM
+    if record["fn"] in UNREPLAYED_CALLS:
+        return UNREPLAYED_CALLS[record["fn"]]
+    callee = globs.get(call.func.id) if isinstance(call, ast.Call) and isinstance(call.func, ast.Name) else None
+    if "resultOperations" in record:
+        origin = callable_origin(callee)
+        if "unsupportedArg" in record:
+            return f"{origin}: an input the corpus does not serialize ({record['unsupportedArg']})"
+        if any(isinstance(v, types.FunctionType) and v.__globals__ is globs for v in callee.__globals__.values()):
+            return origin + ": implemented function requires its Python callback"
+        return None
+    try:
+        operands = [eval(compile(ast.Expression(a), "<a>", "eval"), globs) for a in call.args]
+    except Exception:
+        operands = []
+    if record["fn"] == "ordered" and (len(operands) > 1 or any(k.arg == "keys" for k in call.keywords)):
+        return "sympy.core.sorting.ordered: key functions are Python callables"
+    if record["fn"] == "func_name" and operands and isinstance(operands[0], sympy.ImmutableDenseMatrix):
+        return callable_origin(callee) + ": the corpus records an immutable matrix as a mutable one"
+    if record["fn"].startswith("ddm_i") and operands and isinstance(operands[0], DDM):
+        return f"sympy.polys.matrices.dense.{record['fn']}: symjs has no {record['fn']} of a DDM object (it takes the rows)"
+    if "selfSrc" in record:
+        try:
+            receiver = eval(record["selfSrc"], globs)
+        except Exception:
+            return None
+        if isinstance(receiver, DiophantineSolutionSet):
+            return ("sympy.solvers.diophantine.diophantine.DiophantineSolutionSet: the corpus records the solution set "
+                    "without its symbols and parameters")
+        if type(receiver) in (set, frozenset, list, tuple, str, int) and not record.get("synthetic"):
+            return f"builtins.{type(receiver).__name__}{record['fn']}: a method of a Python {type(receiver).__name__}"
+    if isinstance(result, (list, tuple)) and "DMP_Python(" in repr(result):
+        return "builtins.list: the items print as SymPy's internal DMP representation"
+    return None
+
+
+def projection_omission(kind, result, position):
+    """Why the projection of a call result is not replayed, or None."""
+    name = "len" if kind == "iterated-length" else kind
+    if kind == "next":
+        if position is None:
+            return "builtins.next: the position of the iterator is not known"
+        return None
+    if position != 0:
+        return f"builtins.{name}: the iterator was advanced before the call"
+    if kind == "sorted" and not (all(type(i) is str for i in result)
+                                 or all(isinstance(i, (int, sympy.Integer)) and not isinstance(i, bool) for i in result)):
+        return "builtins.sorted: Python ordering of items other than integers or strings"
+    return None
+
+
+def iterator_position(value, drawn):
+    """The number of items drawn from a saved iterator (0 for a collection), or None when it is not known."""
+    from collections.abc import Iterator
+    if not isinstance(value, Iterator):
+        return 0
+    if id(value) in drawn and drawn[id(value)][0] is value:
+        return drawn[id(value)][1]
+    if inspect.isgenerator(value) and inspect.getgeneratorstate(value) == inspect.GEN_CREATED:
+        return 0
+    return None
+
+
+def callable_origin(value):
+    """module.qualname of a function or class, or of the type of a callable object."""
+    if not isinstance(value, (type, types.FunctionType, types.BuiltinFunctionType, types.MethodType, functools.partial)):
+        value = type(value)
+    if isinstance(value, functools.partial):
+        value = value.func
+    module = getattr(value, "__module__", None) or "<dynamic>"
+    return f"{module}.{getattr(value, '__qualname__', None) or getattr(value, '__name__', None) or type(value).__qualname__}"
+
+
+module_public = functools.lru_cache(None)(subpackage_public)
+
+
+# the modules of the corpus, whichever of them a run selects
+CORPUS_MODULES = frozenset(MODULES)
+
+
+def in_scope_module(module):
+    return module in CORPUS_MODULES or any(module.startswith(m + ".") for m in CORPUS_MODULES)
+
+
+def resolve_callee(fn, globs):
+    """How a call by a name outside the top-level and module-level public names is recorded: {"fn": name} for
+    a public function of the in-scope module that defines it, {"call": True} for a callable SymPy object, or
+    the reason and detail of its omission."""
+    from sympy.core.function import UndefinedFunction
+    if fn == "print" and is_builtin(fn, globs):
+        return {"reason": "not-exported-api", "detail": "builtins.print: the printed value is not the result of a call"}
+    if fn not in globs or is_builtin(fn, globs):
+        return {"reason": "not-exported-api", "detail": f"builtins.{fn}"}
+    value = globs[fn]
+    module = getattr(value, "__module__", None) or ""
+    plain = isinstance(value, (type, types.FunctionType, types.BuiltinFunctionType, types.MethodType, functools.partial))
+    if isinstance(value, UndefinedFunction) or not plain and (type(value).__module__ or "").startswith("sympy."):
+        return {"call": True}
+    if isinstance(value, types.FunctionType) and value.__globals__ is globs:
+        return {"reason": "not-exported-api", "detail": "a Python function defined by the example"}
+    if isinstance(value, type) and module in ("builtins", "__main__", ""):
+        return {"reason": "not-exported-api", "detail": "a Python class defined by the example"}
+    origin = callable_origin(value)
+    name = getattr(value, "__name__", fn)
+    if isinstance(value, types.MethodType) and module.startswith("sympy.") and name.startswith("_"):
+        return {"reason": "private-api", "detail": origin}
+    if isinstance(value, types.FunctionType) and not module:
+        if name == "_lambdifygenerated":
+            return {"reason": "not-exported-api", "detail": "<dynamic>._lambdifygenerated: a returned function that is "
+                    "not the saved result of a public call"}
+        return {"reason": "not-exported-api", "detail": "a Python function defined by the example"}
+    if not module.startswith("sympy.") or not isinstance(value, (type, types.FunctionType)):
+        return {"reason": "not-exported-api", "detail": origin}
+    if "<locals>" in origin:
+        return {"reason": "not-exported-api", "detail": origin + ": a returned function that is not the saved result "
+                "of a public call"}
+    if name.startswith("_"):
+        return {"reason": "private-api", "detail": origin}
+    if not in_scope_module(module):
+        return {"reason": "not-exported-api", "detail": origin + ": outside the modules of the corpus"}
+    if name in PUBLIC or name in module_public(module):
+        return {"fn": name}
+    return {"reason": "not-exported-api", "detail": origin}
+
+
+def private_member_detail(record, globs):
+    """Class.member of a private method or attribute, or of a member of a private class."""
+    source = record.get("selfSrc", "")
+    leading = re.match(r"_[A-Za-z]\w*", source)
+    if leading is not None and isinstance(globs.get(leading.group(0)), (type, types.FunctionType, types.MethodType)):
+        return callable_origin(globs[leading.group(0)])
+    try:
+        receiver = eval(source, globs)
+    except Exception:
+        return record["fn"]
+    if isinstance(receiver, types.ModuleType):
+        return receiver.__name__ + record["fn"]
+    owner = receiver if isinstance(receiver, type) else type(receiver)
+    return f"{owner.__module__}.{owner.__qualname__}{record['fn']}"
 
 
 def expand_starred(call, globs):
@@ -2299,9 +2642,9 @@ def serialize_call(record, call, globs, assumed, pre_args=None, printed=False):
         receiver = eval(receiver_src, globs)
         if record.pop("synthetic", False) and not is_sympy_operand(
                 receiver, [eval(compile(ast.Expression(a), "<a>", "eval"), globs) for a in call.args]):
-            raise PythonRuntime() if is_python_numeric(call, globs) else NotSympy()
+            raise PythonRuntime(PYTHON_MATH_DETAIL) if is_python_numeric(call, globs) else NotSympy()
         if printed and isinstance(receiver, types.ModuleType):
-            raise PythonRuntime()
+            raise PythonRuntime("the printed value of a call through a Python module object")
         record["self"] = ser_arg(ast.parse(receiver_src, mode="eval").body, globs) if callable(receiver) else ser(receiver)
     record["args"] = pre_args if pre_args is not None else [ser_arg(a, globs) for a in call.args]
     record["kwargs"] = {k.arg: ser_arg(k.value, globs) for k in call.keywords}
@@ -2545,8 +2888,8 @@ def main(dst, baseline_path=None, refresh=False, only=()):
     def omit(reason, modname, ex, detail=None):
         extraction["reasons"][reason] = extraction["reasons"].get(reason, 0) + 1
         if ex.want.strip():
-            extraction["omitted"].append({"module": modname, "src": ex.source.strip(), "reason": reason,
-                                          **({"detail": detail} if detail else {})})
+            extraction["omitted"].append({"module": modname, "src": ex.source.strip(), "reason": reason}
+                                         | ({"detail": detail} if detail else {}))
     derive = Deriver(sys.modules[__name__], cases, extraction)
     def doctests():
         # The examples DocTestFinder misses run after every collected one: SymPy's doctests do not run
@@ -2572,9 +2915,23 @@ def main(dst, baseline_path=None, refresh=False, only=()):
             sympy.core.random.seed(0)
             globs = {}
             exec("from sympy import *", globs)
+            # the interactive session of a docstring: `_` is the last displayed value, found after the globals
+            session = globs["__builtins__"] = dict(vars(builtins))
+            displayed = None
+            failed_setup = None
             bindings = {}
+            # iterators that consecutive next(saved) examples drew from: id -> (iterator, items drawn)
+            drawn = {}
             for ex in derive.examples(test, modname, globs, extra_public):
+                if hasattr(ex, "redisplay"):
+                    # the value `_` reads after a display that was recorded part by part
+                    displayed = ex.redisplay
+                    continue
                 extraction["examined"] += 1
+                if displayed is not None and not getattr(ex, "continued", False):
+                    # the value the previous example displayed, once that example is serialized
+                    session["_"] = displayed
+                    displayed = None
                 src = ex.source.strip()
                 if getattr(ex, "omission", None):
                     bindings = {}
@@ -2585,20 +2942,20 @@ def main(dst, baseline_path=None, refresh=False, only=()):
                     continue
                 if modname.startswith("sympy.plotting") and re.search(r"\b(plot|plot3d|plot_parametric|plot_contour|plot_implicit|plot3d_parametric_line|plot3d_parametric_surface|PlotGrid)\s*\(", src):
                     bindings = {}
-                    omit("rendering-backend-construction: rendering is done by connector packages", modname, ex)
+                    omit("rendering-backend-construction", modname, ex, RENDERING_DETAIL)
                     continue
                 if modname.startswith("sympy.plotting") and ("Plot object containing:" in ex.want or "PlotGrid object containing:" in ex.want or re.search(r"\.(show|save)\(", src)):
                     bindings = {}
-                    omit("rendering-backend-object: rendering is done by connector packages", modname, ex)
+                    omit("rendering-backend-object", modname, ex, RENDERING_DETAIL)
                     continue
                 if ex.options.get(doctest.SKIP):
                     bindings = {}
-                    omit("upstream-skip", modname, ex)
+                    omit("upstream-skip", modname, ex, SKIP_DETAIL)
                     # SymPy does not run these either (random or illustrative output)
                     continue
                 if re.fullmatch(r"[\w.]+\(\.\.\.\)", ex.want.strip()):
                     bindings = {}
-                    omit("illustrative-output", modname, ex)
+                    omit("illustrative-output", modname, ex, ELIDED_DETAIL)
                     # only the class of the result is shown (random output elided with ELLIPSIS)
                     continue
                 # a setup statement or a measured expression that a display was split into
@@ -2619,14 +2976,21 @@ def main(dst, baseline_path=None, refresh=False, only=()):
                             # An unserializable setup still has to execute.
                             bindings = {}
                         signal.alarm(ALARM_SECONDS)
-                        exec(compile(statement or src, "<doctest>", "exec"), globs)
+                        displayed = run_statement(statement or src, globs)
                         ex.executed = True
-                    except (Exception, Timeout):
+                    except (Exception, Timeout) as err:
                         bindings = {}
+                        failed_setup = failed_setup or f"{type(err).__name__}: {' '.join(str(err).split(' (/')[0].split())}"[:120]
                     finally:
                         signal.alarm(0)
                     continue
                 call = tree.body
+                # print(repr(f(...))), print(str(G)): the call or the saved result, compared by that text
+                post = None
+                projected = printed_projection(call, globs) if TEXT_OUTPUT and ex.want.strip() else None
+                if projected and (isinstance(projected[0], ast.Call) or projected[0].id in bindings):
+                    call, post = projected
+                    tree = ast.Expression(call)
                 # print(G) of a name saved from a call: the printed text of the saved result
                 printed_name = (TEXT_OUTPUT and modname not in VALUE_EXAMPLE_MODULES and isinstance(call, ast.Call) and isinstance(call.func, ast.Name) and call.func.id == "print"
                                 and len(call.args) == 1 and not call.keywords and isinstance(call.args[0], ast.Name)
@@ -2634,6 +2998,12 @@ def main(dst, baseline_path=None, refresh=False, only=()):
                 if printed_name:
                     call = call.args[0]
                     tree = ast.Expression(call)
+                # list(f(x)), len(saved), next(saved): the projected call (the whole expression is evaluated)
+                projection = None if printed_name else builtin_projection(call, globs)
+                if projection is not None:
+                    call = projection[1]
+                if projection is None or projection[0] != "next" or not isinstance(call, ast.Name):
+                    drawn.clear()
                 bound = bindings.get(call.id) if isinstance(call, ast.Name) and ex.want.strip() else None
                 if modname in TUPLE_ASSIGNMENT_MODULES and isinstance(call, ast.Tuple) and ex.want.strip():
                     saved = [bindings.get(n.id) if isinstance(n, ast.Name) else None for n in call.elts]
@@ -2641,13 +3011,21 @@ def main(dst, baseline_path=None, refresh=False, only=()):
                         records = [{k: v for k, v in r.items() if k != "pick"} for r in saved]
                         if all(r == records[0] for r in records) and len(saved) == len(bindings):
                             bound = records[0]
-                if bound is None:
+                # f(2) of f = lambdify(x, x**2), rl(z + 3) of rl = rewriterule(...): the saved public call, then the call
+                # of the Python function it returned
+                producer = None
+                if (bound is None and isinstance(call, ast.Call) and isinstance(call.func, ast.Name)
+                        and "pick" not in bindings.get(call.func.id, {"pick": 0})
+                        and isinstance(globs.get(call.func.id), types.FunctionType)
+                        and not any(isinstance(a, ast.Starred) for a in call.args)):
+                    producer = bindings[call.func.id]
+                if bound is None and producer is None:
                     bindings = {}
-                    # a name bound earlier, or a projection of it (len(name)), with the record of its call
+                    # a name bound earlier, with the record of its call
                     bound = getattr(ex, "bound", None)
                 if getattr(ex, "measured", None) is not None:
                     call = ex.measured
-                if modname in VALUE_EXAMPLE_MODULES:
+                if modname in VALUE_EXAMPLE_MODULES and projection is None:
                     record = value_example(call, globs)
                     if record is not None:
                         record.update({"category": category, "module": modname, "src": src})
@@ -2655,9 +3033,17 @@ def main(dst, baseline_path=None, refresh=False, only=()):
                         continue
                 record = dict(bound) if bound is not None else None
                 # print(f(...)): the printed text of the inner call is the expected output
-                printed = (TEXT_OUTPUT and isinstance(call, ast.Call) and isinstance(call.func, ast.Name) and call.func.id == "print"
+                printed = (TEXT_OUTPUT and projection is None and isinstance(call, ast.Call) and isinstance(call.func, ast.Name) and call.func.id == "print"
                            and len(call.args) == 1 and not call.keywords and isinstance(call.args[0], ast.Call))
                 if printed:
+                    call = call.args[0]
+                    tree = ast.Expression(call)
+                # print(a * b), print(m.rank): the printed text of an operator, attribute or subscript expression
+                printed_value = (TEXT_OUTPUT and projection is None and bound is None and not printed
+                                 and isinstance(call, ast.Call) and isinstance(call.func, ast.Name)
+                                 and call.func.id == "print" and is_builtin("print", globs) and len(call.args) == 1
+                                 and not call.keywords and synthetic_call(call.args[0]) is not None)
+                if printed_value:
                     call = call.args[0]
                     tree = ast.Expression(call)
                 # '%.0e' % f(...): the call, its value formatted like Python (the whole expression is evaluated)
@@ -2668,8 +3054,16 @@ def main(dst, baseline_path=None, refresh=False, only=()):
                     py_format = call.left.value
                     call = call.right
                 printed = printed or bool(printed_name)
+                # sympy.srepr(...): a public function called through the module is that function
+                if (call is tree.body and isinstance(call, ast.Call) and isinstance(call.func, ast.Attribute)
+                        and isinstance(call.func.value, ast.Name) and globs.get(call.func.value.id) is sympy
+                        and call.func.attr in PUBLIC and globs.get(call.func.attr) is getattr(sympy, call.func.attr, None)):
+                    call = ast.fix_missing_locations(ast.Call(func=ast.Name(id=call.func.attr, ctx=ast.Load()),
+                                                              args=call.args, keywords=call.keywords))
+                    tree = ast.Expression(call)
                 # a computed callable applied to unpacked arguments (R.root_lambdas[0](*X)): the arguments one by one
-                if bound is None and isinstance(call, ast.Call) and not isinstance(call.func, (ast.Name, ast.Attribute)):
+                if (bound is None and projection is None and isinstance(call, ast.Call)
+                        and not isinstance(call.func, (ast.Name, ast.Attribute))):
                     call = expand_starred(call, globs)
                     tree = ast.Expression(call)
                 if isinstance(call, ast.Call) and not any(isinstance(a, ast.Starred) for a in call.args):
@@ -2683,8 +3077,13 @@ def main(dst, baseline_path=None, refresh=False, only=()):
                         name, receiver, arg_nodes = syn
                         record = {"fn": "." + name, "selfSrc": ast.unparse(receiver), "synthetic": True}
                         call = ast.Call(func=ast.Attribute(value=receiver, attr=name, ctx=ast.Load()), args=arg_nodes, keywords=[])
+                printed = printed or printed_value
+                position = 0
+                if projection is not None and isinstance(projection[1], ast.Name):
+                    position = iterator_position(globs.get(projection[1].id), drawn)
                 from sympy.assumptions import global_assumptions as _ga
                 assumed = list(_ga)
+                raises = None
                 # the in-place functions of sympy.polys.matrices.dense (ddm_iadd, ddm_idet, ...) mutate their
                 # arguments: these are serialized as they are before the call
                 pre_args = None
@@ -2699,20 +3098,53 @@ def main(dst, baseline_path=None, refresh=False, only=()):
                     with contextlib.redirect_stdout(_out):
                         result = eval(compile(tree, "<doctest>", "eval"), globs)
                     ex.executed = True
-                except (Exception, Timeout) as err:
+                except Timeout:
                     bindings = {}
-                    omit("reference-timeout" if isinstance(err, Timeout) else "reference-exception", modname, ex)
+                    omit("reference-timeout", modname, ex, f"the example does not finish in {ALARM_SECONDS} seconds")
                     continue
+                except Exception as err:
+                    bindings = {}
+                    raises, detail = documented_exception(ex, err)
+                    if raises is None:
+                        if isinstance(err, NameError) and failed_setup:
+                            detail = f"an earlier statement of the docstring fails in the reference ({failed_setup})"
+                        omit("reference-exception", modname, ex, detail)
+                        continue
+                    result = None
+                    inner = raising_operand(call, globs, type(err))
+                    if inner is not None:
+                        # the documented exception comes from an operand: that call is the one that raises
+                        call, record, printed = inner, None, False
+                        if isinstance(call.func, ast.Name):
+                            record = {"fn": call.func.id}
+                        elif isinstance(call.func, ast.Attribute):
+                            record = {"fn": "." + call.func.attr, "selfSrc": ast.unparse(call.func.value)}
                 finally:
                     signal.alarm(0)
-                # a projected result that shows Python behaviour (an iterator reusing its list, sorted() of objects)
-                problem = ex.check(result) if getattr(ex, "check", None) else None
+                if result is not None and not printed and post is None:
+                    displayed = result
+                if raises is None and ex.exc_msg is not None:
+                    omit("reference-did-not-raise", modname, ex, DID_NOT_RAISE_DETAIL)
+                    continue
+                if projection is not None and isinstance(projection[1], ast.Name):
+                    operand = globs.get(projection[1].id)
+                    drawn[id(operand)] = (operand, position + 1 if projection[0] == "next" and position is not None else None)
+                    if record is None:
+                        omit("not-exported-api", modname, ex, projection_name(projection)
+                             + ": the operand is a saved object, not the result of a call")
+                        continue
+                if projection is not None and record is None:
+                    omit("not-exported-api", modname, ex, projection_name(projection)
+                         + ": the operand is a Python expression, not the result of a call")
+                    continue
+                # a projected result that shows Python behaviour (an iterator reusing its list)
+                problem = ex.check(result) if raises is None and getattr(ex, "check", None) else None
                 if problem:
                     omit("non-call-expression", modname, ex, problem)
                     continue
                 # text output: a printed call, a printing function (pprint, print_tree, ...) or a call returning a str
                 text = None
-                if TEXT_OUTPUT and record is not None and record["fn"] not in ("str", "repr"):
+                if TEXT_OUTPUT and raises is None and post is None and record is not None and record["fn"] not in ("str", "repr"):
                     if py_format is not None:
                         text = result
                         record["pyFormat"] = py_format
@@ -2725,42 +3157,123 @@ def main(dst, baseline_path=None, refresh=False, only=()):
                     elif (type(result).__module__ or "").startswith("sympy.printing.") and not isinstance(result, Basic):
                         # a printing object (TableForm): the doctest shows its str
                         text = str(result)
-                if text is None and (record is None or printed or "print" in record["fn"] or record["fn"] in ("str", "srepr", "latex", "repr")):
-                    if record is None:
-                        omit("non-call-expression", modname, ex, derive.detail(ex))
-                    else:
-                        omit("printing-expression", modname, ex)
+                if text is None and (record is None or raises is None and (printed or "print" in record["fn"] or record["fn"] in ("str", "srepr", "latex", "repr"))):
+                    if record is not None:
+                        omit("printing-expression", modname, ex, DETACHED_OBJECT_DETAIL if projected else PRINTED_VALUE_DETAIL)
+                        continue
+                    omit("non-call-expression", modname, ex, derive.detail(ex))
                     continue
                 fn = record["fn"]
                 # only the public API: top-level sympy names and public methods
                 reason = public_api_reason(fn, globs, extra_public) if bound is None else None
-                if reason is None and re.match(r"_[A-Za-z]", record.get("selfSrc", "")):
-                    # a method of a private class (_TensorDataLazyEvaluator.parse_data)
+                detail = None
+                # the wording of an omission on the paths that only resolve_callee and the projections open
+                subject = projection_name(projection) if projection is not None else "builtins.print" if printed_value else None
+                if reason in ("not-exported-api", "private-api") and not fn.startswith("."):
+                    resolved = resolve_callee(fn, globs)
+                    if producer is not None and not resolved.get("call"):
+                        subject = callable_origin(globs[fn])
+                        if projection is not None and projection[0] == "next":
+                            reason, detail = "not-exported-api", subject + ": next() of the result of a returned function"
+                        else:
+                            try:
+                                step = {"fn": ".__call__", "args": [ser_arg(a, globs) for a in call.args],
+                                        "kwargs": {k.arg: ser_arg(k.value, globs) for k in call.keywords}}
+                                record = bound = {**producer, "resultOperations": [step]}
+                                reason = None
+                            except Exception as e:
+                                reason = "not-exported-api"
+                                detail = subject + ": an input the corpus does not serialize (" + (str(e) or type(e).__name__) + ")"
+                    elif "fn" in resolved:
+                        # a public function of another in-scope module (dispersion in the polytools examples)
+                        record["fn"] = resolved["fn"]
+                        subject = subject or callable_origin(globs[fn])
+                        reason = None
+                    elif resolved.get("call"):
+                        # a saved callable SymPy object (f = Function('f'); f(x))
+                        record = {"fn": ".__call__", "selfSrc": fn}
+                        subject = subject or callable_origin(globs[fn]) + ".__call__"
+                        reason = None
+                    else:
+                        reason, detail = resolved["reason"], resolved["detail"]
+                elif reason == "private-api":
+                    detail = private_member_detail(record, globs)
+                if reason is None and bound is None and private_receiver(record.get("selfSrc", ""), globs):
+                    # a method of a private class (_TensorDataLazyEvaluator.parse_data) or of a private call's result
                     reason = "private-api"
+                    detail = private_member_detail(record, globs)
+                if reason is None and subject is None and re.match(r"_[A-Za-z]", record.get("selfSrc", "")):
+                    subject = private_member_detail(record, globs)
+                if reason is None and projection is not None:
+                    detail = projection_omission(projection[0], result, position)
+                    if detail is not None:
+                        reason = "not-exported-api"
+                if reason is None and subject is not None:
+                    # a call that shows no output (seed(1)) is setup
+                    detail = replay_gap(record, call, globs, result) if ex.want.strip() else subject + ": no output"
+                    if detail is not None:
+                        reason = "not-exported-api"
+                if reason == "python-runtime-api":
+                    omit(reason, modname, ex, PYTHON_MATH_DETAIL)
+                    continue
                 if reason:
-                    omit(reason, modname, ex)
+                    omit(reason, modname, ex, detail)
+                    continue
+                if raises is not None and (detail := python_raise_detail(record, call, globs)):
+                    omit("python-runtime-api", modname, ex, detail)
                     continue
                 try:
                     if bound is None:
                         serialize_call(record, call, globs, assumed, pre_args, printed)
                     elif "unsupportedArg" in record:
                         skipped[record["unsupportedArg"]] = skipped.get(record["unsupportedArg"], 0) + 1
-                except PythonRuntime:
-                    omit("python-runtime-api", modname, ex)
-                    continue
-                except NotSympy:
-                    detail = derive.not_sympy(ex)
-                    if detail is not None:
-                        omit("non-call-expression", modname, ex, detail)
+                except (PythonRuntime, NotSympy) as e:
+                    if subject is not None:
+                        omit("not-exported-api", modname, ex, subject + ": the operand is a Python value, not a SymPy object")
+                    elif isinstance(e, PythonRuntime):
+                        omit("python-runtime-api", modname, ex, str(e))
+                    else:
+                        detail = derive.not_sympy(ex)
+                        if detail is not None:
+                            omit("non-call-expression", modname, ex, detail)
                     continue
                 except Unsupported as e:
+                    if subject is not None:
+                        omit("not-exported-api", modname, ex, f"{subject}: an input the corpus does not serialize ({e})")
+                        continue
                     # keep the case (it counts as a failure) so the rate is not inflated
                     skipped[str(e)] = skipped.get(str(e), 0) + 1
                     record.pop("selfSrc", None)
                     record["unsupportedArg"] = str(e)
-                except Exception:
-                    omit("serialization-error", modname, ex)
+                except Exception as error:
+                    if raises is not None:
+                        omit("reference-exception", modname, ex, OPERAND_RAISES_DETAIL)
+                    elif subject is not None:
+                        omit("not-exported-api", modname, ex,
+                             f"{subject}: an input the corpus does not serialize ({type(error).__name__})")
+                    else:
+                        omit("serialization-error", modname, ex, f"{type(error).__name__} while serializing the inputs of the call")
                     continue
+                if post is not None and raises is None:
+                    if type(result).__module__ == "sympy.integrals.manualintegrate":
+                        omit("printing-expression", modname, ex, RULE_REPR_DETAIL)
+                        continue
+                    record.update({"category": category, "module": modname, "src": src, "post": post,
+                                   "expected": (repr if post == "repr" else str)(result)})
+                    cases.append(record)
+                    continue
+                if raises is not None:
+                    # an example whose documented output is a traceback: the case is that the call raises
+                    # (next(it) of an exhausted iterator: drawing the item at that position raises)
+                    if projection is not None and projection[0] == "next":
+                        record["iteratorItem"] = position
+                    record.update({"category": category, "module": modname, "src": src, "expected": "None", "raises": raises})
+                    cases.append(record)
+                    continue
+                if projection is not None and projection[0] == "next":
+                    record["iteratorItem"] = position
+                elif projection is not None:
+                    record["post"] = projection[0]
                 from sympy.polys.monomials import Monomial as _Monomial
                 if text is not None:
                     # compared as text (whitespace-normalized where the doctest says NORMALIZE_WHITESPACE)
@@ -2788,13 +3301,26 @@ def main(dst, baseline_path=None, refresh=False, only=()):
                     # DomainMatrix/DDM/SDM, DMP, ANP, ground elements (MPQ(1,2)), holonomic functions and
                     # operators: compared by str()
                     expected = str(result)
+                elif printed_result_type(result):
+                    if detail := unverifiable_class_result(record, result):
+                        omit("unsupported-result-type", modname, ex, detail)
+                        continue
+                    # a NumPy array of symbols is compared as its nested list: symjs has no NumPy arrays
+                    expected = str(result.tolist() if type(result).__name__ == "ndarray" else result)
+                elif subject is not None:
+                    omit("not-exported-api", modname, ex,
+                         f"{subject}: the result is a {type(result).__name__}, which the corpus does not compare")
+                    continue
                 else:
-                    omit("unsupported-result-type", modname, ex)
+                    omit("unsupported-result-type", modname, ex, f"{type(result).__module__}.{type(result).__qualname__}")
                     continue
                 if re.search(r"<[^<>\n]*\bat 0x[0-9a-fA-F]+>", expected):
                     # Object identities are process-local, not mathematical
                     # reference values (for example hypergeometric operators).
-                    omit("unstable-result-representation", modname, ex)
+                    if subject is not None:
+                        omit("not-exported-api", modname, ex, subject + ": the result prints a Python object identity")
+                    else:
+                        omit("unstable-result-representation", modname, ex, address_detail(result))
                     continue
                 # Multiline str() output is still a result: matrices nested in
                 # lists/tuples and module homomorphisms must remain measurable.

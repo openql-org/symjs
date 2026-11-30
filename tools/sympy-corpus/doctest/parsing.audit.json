@@ -3,12 +3,14 @@
   {
    "module": "sympy.parsing.sympy_parser",
    "src": "type(_)",
-   "reason": "reference-exception"
+   "reason": "not-exported-api",
+   "detail": "builtins.type"
   },
   {
    "module": "sympy.parsing.sympy_parser",
    "src": "print(transformations)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.print: the printed value is not the result of a call"
   },
   {
    "module": "sympy.parsing.sympy_parser",
@@ -21,11 +23,6 @@
    "src": "T[:5] == standard_transformations",
    "reason": "non-call-expression",
    "detail": "Python operators, comparisons or attributes of Python values, not a SymPy operation"
-  },
-  {
-   "module": "sympy.parsing.sympy_parser",
-   "src": "parse_expr(\"2x\", transformations=T[:5])",
-   "reason": "reference-exception"
   }
  ]
 }

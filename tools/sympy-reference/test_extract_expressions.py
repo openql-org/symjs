@@ -107,7 +107,7 @@ class ExpressionTests(unittest.TestCase):
         """)
         self.assertEqual([(c["fn"], c.get("post"), c.get("iteratorItem"), c["expected"]) for c in cases], [
             ("primerange", "list", None, "[2, 3, 5, 7]"), ("primerange", "list", None, "[2, 3, 5, 7]"),
-            ("primerange", "len", None, "4"), ("divisors", "sorted", None, "[1, 2, 3, 6]"),
+            ("primerange", "iterated-length", None, "4"), ("divisors", "sorted", None, "[1, 2, 3, 6]"),
             ("primerange", None, 0, "2"), ("primerange", None, 1, "3"), ("primerange", None, 2, "5"),
             ("divisors", "len", None, "4")])
         self.assertEqual(cases[4]["args"], [extract.ser(2), extract.ser(6)])
@@ -305,10 +305,10 @@ class ExpressionTests(unittest.TestCase):
             [6, 6]
         """)
         self.assertEqual(corpus["cases"], [])
-        self.assertEqual([(r["reason"], r["detail"]) for r in corpus["extraction"]["omitted"]], [
-            ("non-call-expression", "a part is omitted: not-exported-api"),
-            ("statement-or-setup", "a part is omitted: not-exported-api")])
-        self.assertEqual(corpus["extraction"]["reasons"], {"statement-or-setup": 3, "non-call-expression": 1})
+        self.assertEqual([(r["src"].split(";")[0][:9], r["reason"], r["detail"]) for r in corpus["extraction"]["omitted"]], [
+            ("factorial", "not-exported-api", "a Python function defined by the example"),
+            ("a = facto", "not-exported-api", "a Python function defined by the example")])
+        self.assertEqual(corpus["extraction"]["reasons"], {"statement-or-setup": 2, "not-exported-api": 2})
 
     def test_python_behaviour_is_omitted_with_its_detail(self):
         details = {
@@ -323,7 +323,6 @@ class ExpressionTests(unittest.TestCase):
             ">>> isprime(3) in (True, False)\nTrue\n":
                 ("non-call-expression", "Python membership (in) of the result in a Python collection of alternatives"),
             ">>> [isprime(n) for n in range(1001)]\n[...]\n": ("non-call-expression", expressions.TOO_MANY),
-            ">>> sorted(factorint(12).items())\n[(2, 2), (3, 1)]\n": ("non-call-expression", expressions.PYTHON_METHOD),
             ">>> [sorted(factorint(n).items()) for n in (2, 3)]\n[[(2, 1)], [(3, 1)]]\n": ("non-call-expression", expressions.PYTHON_METHOD),
             ">>> x = Symbol('x') < 1 < 2\nTraceback (most recent call last):\n...\nTypeError: no\n":
                 ("statement-or-setup", expressions.NO_REFERENCE),

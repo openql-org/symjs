@@ -3,47 +3,20 @@
   {
    "module": "sympy.unify.core",
    "src": "next(unify(expr, pattern, {}))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.next: an input the corpus does not serialize (Compound)"
   },
   {
    "module": "sympy.unify.rewrite",
    "src": "sorted(rl(z + 3), key=default_sort_key)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.sorted"
   },
   {
    "module": "sympy.unify.rewrite",
    "src": "list(rl(z + 3))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.unify.rewrite",
-   "src": "list(rl(z + 3))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.unify.rewrite",
-   "src": "list(rl(w + z, Q.integer(z)))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.unify.usympy",
-   "src": "next(unify(Basic(S(1), S(2)), Basic(S(1), x), variables=[x]))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.unify.usympy",
-   "src": "next(unify(expr, pattern, {}, variables=(p, q)))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.unify.usympy",
-   "src": "next(unify(expr, pattern, {}, variables=[x, y]))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.unify.usympy",
-   "src": "next(unify(expr, pattern, {}, variables=[p]))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "sympy.unify.rewrite.rewriterule.<locals>.rewrite_rl: an input the corpus does not serialize (function)"
   }
  ]
 }

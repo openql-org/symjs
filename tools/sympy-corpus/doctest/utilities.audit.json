@@ -3,17 +3,20 @@
   {
    "module": "sympy.utilities.iterables",
    "src": "_partition('abcde', [1, 0, 1, 2, 0])",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.utilities.iterables._partition"
   },
   {
    "module": "sympy.utilities.iterables",
    "src": "_partition('abcde', [1, 0, 1, 2, 0], 3)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.utilities.iterables._partition"
   },
   {
    "module": "sympy.utilities.iterables",
    "src": "_partition('abcde', *output)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.utilities.iterables._partition"
   },
   {
    "module": "sympy.utilities.iterables",
@@ -42,13 +45,20 @@
   {
    "module": "sympy.utilities.iterables",
    "src": "all(has_dups(c) is False for c in (set(), Set(), dict(), Dict()))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.all"
   },
   {
    "module": "sympy.utilities.iterables",
    "src": "ibin(n, bits, str=True)[::-1]  # small bits left",
    "reason": "non-call-expression",
    "detail": "Python operators, comparisons or attributes of Python values, not a SymPy operation"
+  },
+  {
+   "module": "sympy.utilities.iterables",
+   "src": "sorted(iproduct([1,2], [3,4]))",
+   "reason": "not-exported-api",
+   "detail": "builtins.sorted: Python ordering of items other than integers or strings"
   },
   {
    "module": "sympy.utilities.iterables",
@@ -76,11 +86,6 @@
   },
   {
    "module": "sympy.utilities.iterables",
-   "src": "rotate_left(a, _)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.utilities.iterables",
    "src": "[''.join(i) for i in  multiset_combinations('baby', 3)]",
    "reason": "non-call-expression",
    "detail": "Python operators, comparisons or attributes of Python values, not a SymPy operation"
@@ -88,14 +93,14 @@
   {
    "module": "sympy.utilities.iterables",
    "src": "count(combinations, s1), count(multiset_combinations, s1)",
-   "reason": "non-call-expression",
-   "detail": "a part is omitted: not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
   },
   {
    "module": "sympy.utilities.iterables",
    "src": "count(combinations, s2), count(multiset_combinations, s2)",
-   "reason": "non-call-expression",
-   "detail": "a part is omitted: not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
   },
   {
    "module": "sympy.utilities.iterables",
@@ -124,8 +129,8 @@
   {
    "module": "sympy.utilities.iterables",
    "src": "[show('.o', i) for i in bracelets(4, 2)]",
-   "reason": "non-call-expression",
-   "detail": "a part is omitted: not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
   },
   {
    "module": "sympy.utilities.iterables",
@@ -136,32 +141,20 @@
   {
    "module": "sympy.utilities.iterables",
    "src": "for p in partitions(6, k=2):  # doctest: +SKIP\n    print(p)",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.utilities.iterables",
    "src": "for p in partitions(6, m=2):  # doctest: +SKIP\n    print(p)",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.utilities.iterables",
    "src": "all(i != j for i, j in zip(d, t))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.utilities.iterables",
-   "src": "_[False]",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.utilities.iterables",
-   "src": "sift(args, lambda x: x.is_rational, binary=True)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.utilities.iterables",
-   "src": "topological_sort((V, E + [(10, 7)]))",
-   "reason": "reference-exception"
+   "reason": "not-exported-api",
+   "detail": "builtins.all"
   },
   {
    "module": "sympy.utilities.iterables",
@@ -177,253 +170,213 @@
   },
   {
    "module": "sympy.utilities.lambdify",
-   "src": "sorted(namespace.keys())",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.utilities.lambdify",
    "src": "_too_large_for_docstring(expr, None)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.utilities.lambdify._too_large_for_docstring"
   },
   {
    "module": "sympy.utilities.lambdify",
    "src": "_too_large_for_docstring(expr, 100)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.utilities.lambdify._too_large_for_docstring"
   },
   {
    "module": "sympy.utilities.lambdify",
    "src": "_too_large_for_docstring(expr, 1)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.utilities.lambdify._too_large_for_docstring"
   },
   {
    "module": "sympy.utilities.lambdify",
    "src": "_too_large_for_docstring(expr, 0)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.utilities.lambdify._too_large_for_docstring"
   },
   {
    "module": "sympy.utilities.lambdify",
    "src": "_too_large_for_docstring(expr, -1)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.utilities.lambdify._too_large_for_docstring"
   },
   {
    "module": "sympy.utilities.lambdify",
    "src": "_too_large_for_docstring(expr, None)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.utilities.lambdify._too_large_for_docstring"
   },
   {
    "module": "sympy.utilities.lambdify",
    "src": "_too_large_for_docstring(expr, 100)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.utilities.lambdify._too_large_for_docstring"
   },
   {
    "module": "sympy.utilities.lambdify",
    "src": "_too_large_for_docstring(expr, 1)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.utilities.lambdify._too_large_for_docstring"
   },
   {
    "module": "sympy.utilities.lambdify",
    "src": "_too_large_for_docstring(expr, 0)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.utilities.lambdify._too_large_for_docstring"
   },
   {
    "module": "sympy.utilities.lambdify",
    "src": "_too_large_for_docstring(expr, -1)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.utilities.lambdify._too_large_for_docstring"
   },
   {
    "module": "sympy.utilities.lambdify",
    "src": "_too_large_for_docstring(expr, None)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.utilities.lambdify._too_large_for_docstring"
   },
   {
    "module": "sympy.utilities.lambdify",
    "src": "_too_large_for_docstring(expr, 100)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.utilities.lambdify._too_large_for_docstring"
   },
   {
    "module": "sympy.utilities.lambdify",
    "src": "_too_large_for_docstring(expr, 1)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.utilities.lambdify._too_large_for_docstring"
   },
   {
    "module": "sympy.utilities.lambdify",
    "src": "_too_large_for_docstring(expr, 0)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.utilities.lambdify._too_large_for_docstring"
   },
   {
    "module": "sympy.utilities.lambdify",
    "src": "_too_large_for_docstring(expr, -1)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.utilities.lambdify._too_large_for_docstring"
   },
   {
    "module": "sympy.utilities.lambdify",
    "src": "_too_large_for_docstring(expr, None)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.utilities.lambdify._too_large_for_docstring"
   },
   {
    "module": "sympy.utilities.lambdify",
    "src": "_too_large_for_docstring(expr, 100)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.utilities.lambdify._too_large_for_docstring"
   },
   {
    "module": "sympy.utilities.lambdify",
    "src": "_too_large_for_docstring(expr, 1)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.utilities.lambdify._too_large_for_docstring"
   },
   {
    "module": "sympy.utilities.lambdify",
    "src": "_too_large_for_docstring(expr, 0)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.utilities.lambdify._too_large_for_docstring"
   },
   {
    "module": "sympy.utilities.lambdify",
    "src": "_too_large_for_docstring(expr, -1)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.utilities.lambdify._too_large_for_docstring"
   },
   {
    "module": "sympy.utilities.lambdify",
    "src": "_too_large_for_docstring(expr, None)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.utilities.lambdify._too_large_for_docstring"
   },
   {
    "module": "sympy.utilities.lambdify",
    "src": "_too_large_for_docstring(expr, 1000)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.utilities.lambdify._too_large_for_docstring"
   },
   {
    "module": "sympy.utilities.lambdify",
    "src": "_too_large_for_docstring(expr, 100)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.utilities.lambdify._too_large_for_docstring"
   },
   {
    "module": "sympy.utilities.lambdify",
    "src": "_too_large_for_docstring(expr, 1)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.utilities.lambdify._too_large_for_docstring"
   },
   {
    "module": "sympy.utilities.lambdify",
    "src": "_too_large_for_docstring(expr, 0)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.utilities.lambdify._too_large_for_docstring"
   },
   {
    "module": "sympy.utilities.lambdify",
    "src": "_too_large_for_docstring(expr, -1)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.utilities.lambdify._too_large_for_docstring"
   },
   {
    "module": "sympy.utilities.lambdify",
    "src": "lam_f(4)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "<dynamic>._lambdifygenerated: implemented function requires its Python callback"
   },
   {
    "module": "sympy.utilities.lambdify",
    "src": "f(a)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.utilities.lambdify",
-   "src": "f(1)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.utilities.lambdify",
-   "src": "f(1)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.utilities.lambdify",
-   "src": "f(1, 1)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "<dynamic>._lambdifygenerated: a returned function that is not the saved result of a public call"
   },
   {
    "module": "sympy.utilities.lambdify",
    "src": "f((3, 4, 5))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.utilities.lambdify",
-   "src": "f(1, (2, 3))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.utilities.lambdify",
-   "src": "f(1)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.utilities.lambdify",
-   "src": "f(1)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.utilities.lambdify",
-   "src": "f(2)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.utilities.lambdify",
-   "src": "f(1,2,3)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.utilities.lambdify",
-   "src": "f(4)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.utilities.lambdify",
-   "src": "f(0, 5)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.utilities.lambdify",
-   "src": "row(1, 2)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.utilities.lambdify",
-   "src": "f(1)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.utilities.lambdify",
-   "src": "f(1, (2, 4))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.utilities.lambdify",
-   "src": "f(*flatten(vals))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "<dynamic>._lambdifygenerated: the result is a bool, which the corpus does not compare"
   },
   {
    "module": "sympy.utilities.lambdify",
    "src": "func(4)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "<dynamic>._lambdifygenerated: implemented function requires its Python callback"
   },
   {
    "module": "sympy.utilities.lambdify",
    "src": "print(result)",
-   "reason": "reference-exception"
+   "reason": "reference-exception",
+   "detail": "an earlier statement of the docstring fails in the reference (ModuleNotFoundError: No module named 'tensorflow')"
   },
   {
    "module": "sympy.utilities.lambdify",
    "src": "print(result.__class__)",
-   "reason": "reference-exception"
+   "reason": "reference-exception",
+   "detail": "an earlier statement of the docstring fails in the reference (ModuleNotFoundError: No module named 'tensorflow')"
   },
   {
    "module": "sympy.utilities.lambdify",
    "src": "result.numpy()",
-   "reason": "reference-exception"
+   "reason": "reference-exception",
+   "detail": "an earlier statement of the docstring fails in the reference (ModuleNotFoundError: No module named 'tensorflow')"
   },
   {
    "module": "sympy.utilities.lambdify",
    "src": "result.numpy()",
-   "reason": "reference-exception"
+   "reason": "reference-exception",
+   "detail": "an earlier statement of the docstring fails in the reference (ModuleNotFoundError: No module named 'tensorflow')"
   },
   {
    "module": "sympy.utilities.lambdify",
    "src": "result.numpy()",
-   "reason": "reference-exception"
+   "reason": "reference-exception",
+   "detail": "an earlier statement of the docstring fails in the reference (ModuleNotFoundError: No module named 'tensorflow')"
   },
   {
    "module": "sympy.utilities.lambdify",
@@ -434,7 +387,8 @@
   {
    "module": "sympy.utilities.lambdify",
    "src": "f(0)",
-   "reason": "reference-exception"
+   "reason": "not-exported-api",
+   "detail": "<dynamic>._lambdifygenerated: a returned function that is not the saved result of a public call"
   },
   {
    "module": "sympy.utilities.lambdify",
@@ -444,43 +398,45 @@
   },
   {
    "module": "sympy.utilities.lambdify",
-   "src": "f(0)",
-   "reason": "not-exported-api"
+   "src": "sin_cos(1) # doctest: +SKIP",
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.utilities.lambdify",
    "src": "sin_cos(1) # doctest: +SKIP",
-   "reason": "upstream-skip"
-  },
-  {
-   "module": "sympy.utilities.lambdify",
-   "src": "sin_cos(1) # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.utilities.lambdify",
    "src": "sin_cos(1)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
   },
   {
    "module": "sympy.utilities.lambdify",
    "src": "sin_cos(1)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
   },
   {
    "module": "sympy.utilities.lambdify",
    "src": "print(inspect.getsource(f))",
-   "reason": "python-runtime-api"
+   "reason": "python-runtime-api",
+   "detail": "the printed value of a call through a Python module object"
   },
   {
    "module": "sympy.utilities.lambdify",
    "src": "f.__globals__['sin']",
-   "reason": "unsupported-result-type"
+   "reason": "unsupported-result-type",
+   "detail": "numpy.ufunc"
   },
   {
    "module": "sympy.utilities.lambdify",
    "src": "f.__globals__['cos']",
-   "reason": "unsupported-result-type"
+   "reason": "unsupported-result-type",
+   "detail": "numpy.ufunc"
   },
   {
    "module": "sympy.utilities.lambdify",
@@ -491,37 +447,38 @@
   {
    "module": "sympy.utilities.lambdify",
    "src": "f(1)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "<dynamic>._lambdifygenerated: an input the corpus does not serialize (function)"
   },
   {
    "module": "sympy.utilities.lambdify",
    "src": "f(a)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "<dynamic>._lambdifygenerated: a returned function that is not the saved result of a public call"
   },
   {
    "module": "sympy.utilities.lambdify",
    "src": "f(x + 1)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "<dynamic>._lambdifygenerated: a returned function that is not the saved result of a public call"
   },
   {
    "module": "sympy.utilities.lambdify",
    "src": "g(a)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.utilities.lambdify",
-   "src": "g(x + 1)",
-   "reason": "reference-exception"
+   "reason": "not-exported-api",
+   "detail": "<dynamic>._lambdifygenerated: an input the corpus does not serialize (ndarray)"
   },
   {
    "module": "sympy.utilities.misc",
    "src": "f('food')",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "sympy.utilities.misc._replace.<locals>.<lambda>: a returned function that is not the saved result of a public call"
   },
   {
    "module": "sympy.utilities.misc",
    "src": "f('food')",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "sympy.utilities.misc._replace.<locals>.<lambda>: a returned function that is not the saved result of a public call"
   },
   {
    "module": "sympy.utilities.misc",
@@ -537,19 +494,9 @@
   },
   {
    "module": "sympy.utilities.misc",
-   "src": "as_int(big)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.utilities.misc",
    "src": "int(one) == 1",
    "reason": "non-call-expression",
    "detail": "the Python builtin int() computes the displayed value"
-  },
-  {
-   "module": "sympy.utilities.misc",
-   "src": "as_int(one)",
-   "reason": "reference-exception"
   },
   {
    "module": "sympy.utilities.misc",
@@ -572,22 +519,26 @@
   {
    "module": "sympy.utilities.enumerative",
    "src": "list(list_visitor(state, 'ab') for state in states)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.list: the operand is a Python expression, not the result of a call"
   },
   {
    "module": "sympy.utilities.enumerative",
    "src": "list(list_visitor(state, 'ab') for state in states)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.list: the operand is a Python expression, not the result of a call"
   },
   {
    "module": "sympy.utilities.enumerative",
    "src": "list(list_visitor(state, 'ab') for state in states)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.list: the operand is a Python expression, not the result of a call"
   },
   {
    "module": "sympy.utilities.enumerative",
    "src": "list(list_visitor(state, 'ab') for state in states)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.list: the operand is a Python expression, not the result of a call"
   },
   {
    "module": "sympy.utilities.enumerative",
@@ -604,32 +555,38 @@
   {
    "module": "sympy.utilities.enumerative",
    "src": "list(factoring_visitor(state, primes) for state in states)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.list: the operand is a Python expression, not the result of a call"
   },
   {
    "module": "sympy.utilities.enumerative",
    "src": "list(list_visitor(state, components) for state in states)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.list: the operand is a Python expression, not the result of a call"
   },
   {
    "module": "sympy.utilities.decorator",
    "src": "simplify_this(x*(x + 1) - x**2) # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.utilities.decorator",
    "src": "hasattr(A, 'x')",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.hasattr"
   },
   {
    "module": "sympy.utilities.decorator",
    "src": "hasattr(B, 'x')",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.hasattr"
   },
   {
    "module": "sympy.utilities.decorator",
    "src": "__all__ # noqa: F821",
-   "reason": "reference-exception"
+   "reason": "non-call-expression",
+   "detail": "the documented exception comes from Python (an operator, a truth test or a name), not from a call"
   },
   {
    "module": "sympy.utilities.decorator",
@@ -640,12 +597,14 @@
   {
    "module": "sympy.utilities.memoization",
    "src": "factorial(4)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
   },
   {
    "module": "sympy.utilities.memoization",
    "src": "factorial(3) # use cache values",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
   }
  ]
 }

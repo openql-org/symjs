@@ -1,0 +1,61 @@
+{
+  "sympy": "1.14.0",
+  "rules": [
+    {
+      "group": "No SymPy reference",
+      "reason": "^(upstream-skip|illustrative-output|reference-timeout|reference-did-not-raise)$",
+      "detail": "",
+      "why": "SymPy 1.14 gives no usable expected value: the example is marked # doctest: +SKIP and never runs, its written output elides a random value, it does not finish, its docstring fails as written and is not collected by SymPy's doctest run, or it raises or returns against what its docstring documents (the detail says which)"
+    },
+    {
+      "group": "No SymPy reference",
+      "reason": "^reference-exception$",
+      "detail": "^an earlier statement of the docstring fails in the reference \\(ImportError: cannot import name ",
+      "why": "SymPy 1.14 gives no usable expected value: the example is marked # doctest: +SKIP and never runs, its written output elides a random value, it does not finish, its docstring fails as written and is not collected by SymPy's doctest run, or it raises or returns against what its docstring documents (the detail says which)"
+    },
+    {
+      "group": "No SymPy reference",
+      "reason": "^reference-exception$",
+      "detail": "^the reference raises \\w+ where SymPy documents (?!a result)",
+      "why": "SymPy 1.14 gives no usable expected value: the example is marked # doctest: +SKIP and never runs, its written output elides a random value, it does not finish, its docstring fails as written and is not collected by SymPy's doctest run, or it raises or returns against what its docstring documents (the detail says which)"
+    },
+    {
+      "group": "Optional Python libraries",
+      "reason": "^reference-exception$",
+      "detail": "DFM requires GROUND_TYPES=flint|No module named '(tensorflow|jax|cupy|numexpr|torch|pymc|aesara|pytensor|symengine|gmpy2|pycosat|z3)'",
+      "why": "The example runs only with python-flint ground types or with TensorFlow; the reference uses Python ground types, and symjs has neither library"
+    },
+    {
+      "group": "Outside the base package",
+      "reason": "^(rendering-backend-construction|rendering-backend-object|external-TeX-rendering)$",
+      "detail": "",
+      "why": "Plot rendering backends and external TeX rendering are done by connector packages, outside the base package"
+    },
+    {
+      "group": "Python builtins and protocols",
+      "reason": "^python-runtime-api$",
+      "detail": "",
+      "why": "The example calls Python's math module or Python introspection, its outcome is decided by a Python class the docstring defines or by a Python builtin container, or its result is a Python object with no public name to compare (a NumPy function, a class SymPy does not export)"
+    },
+    {
+      "group": "Python builtins and protocols",
+      "reason": "^unsupported-result-type$",
+      "detail": "^numpy\\.ufunc$|^builtins\\.|: a class that SymPy does not export$",
+      "why": "The example calls Python's math module or Python introspection, its outcome is decided by a Python class the docstring defines or by a Python builtin container, or its result is a Python object with no public name to compare (a NumPy function, a class SymPy does not export)"
+    },
+    {
+      "group": "Printed forms that symjs lacks",
+      "reason": "^unstable-result-representation$",
+      "detail": "symjs has no printed form of the operators$",
+      "why": "SymPy shows the hyperexpand operators of a plan by their str (<Increment upper 1.>); the symjs operator objects have no printed form",
+      "status": "api gap"
+    },
+    {
+      "group": "Printed forms that symjs lacks",
+      "reason": "^printing-expression$",
+      "detail": "symjs has no printed form of the rules$",
+      "why": "SymPy prints a manualintegrate rule by its dataclass repr; the symjs rule objects have no printed form",
+      "status": "api gap"
+    }
+  ]
+}

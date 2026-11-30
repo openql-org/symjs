@@ -3,209 +3,56 @@
   {
    "module": "sympy.polys.numberfields.subfield",
    "src": "print(field_isomorphism(3, sqrt(2)))  # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.polys.numberfields.subfield",
    "src": "print(field_isomorphism( I*sqrt(3), I*sqrt(3)/2))  # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.polys.numberfields.subfield",
    "src": "print([S(r) for r in reps[0]])",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.print: the printed value is not the result of a call"
   },
   {
    "module": "sympy.polys.numberfields.subfield",
    "src": "print([S(r) for r in reps[1]])",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.print: the printed value is not the result of a call"
   },
   {
    "module": "sympy.polys.numberfields.subfield",
    "src": "print(type(a))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.type"
   },
   {
    "module": "sympy.polys.numberfields.subfield",
    "src": "print(a)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.polytools",
-   "src": "expand(sum(q*g for q, g in zip(Q, G)) + r)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.polys.polytools",
-   "src": "_ == f",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.polys.polytools",
-   "src": "f(2)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.polytools",
-   "src": "f(2, 5)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.polytools",
-   "src": "f(2, 5, 7)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.polytools",
-   "src": "sorted(dispersionset(fp))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.polytools",
-   "src": "dispersion(fp)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.polytools",
-   "src": "sorted(dispersionset(fp, gp))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.polytools",
-   "src": "dispersion(fp, gp)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.polytools",
-   "src": "sorted(dispersionset(gp, fp))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.polytools",
-   "src": "dispersion(gp, fp)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.polytools",
-   "src": "sorted(dispersionset(fp, gp))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.polytools",
-   "src": "sorted(dispersionset(gp, fp))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.polytools",
-   "src": "sorted(dispersionset(fp))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.polytools",
-   "src": "sorted(dispersionset(fp))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.polytools",
-   "src": "dispersion(fp)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.polytools",
-   "src": "sorted(dispersionset(fp, gp))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.polytools",
-   "src": "dispersion(fp, gp)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.polytools",
-   "src": "sorted(dispersionset(gp, fp))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.polytools",
-   "src": "dispersion(gp, fp)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.polytools",
-   "src": "sorted(dispersionset(fp, gp))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.polytools",
-   "src": "sorted(dispersionset(gp, fp))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.polytools",
-   "src": "sorted(dispersionset(fp))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.polytools",
-   "src": "f(2, 5)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.polytools",
-   "src": "Poly(x**2 + 1, x).exquo(Poly(2*x - 4, x))",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.polys.polytools",
-   "src": "Poly(2*x + 3).exquo_ground(2)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.polys.polytools",
-   "src": "Poly(x**2 - 1, x).invert(Poly(x - 1, x))",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.polys.polytools",
-   "src": "_.nth(1, 1)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.polys.polytools",
-   "src": "Poly(x**2 + 1, x).pexquo(Poly(2*x - 4, x))",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.polys.polytools",
-   "src": "Poly(x**2 - 2, x).revert(2)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.polys.polytools",
-   "src": "Poly(1/x, x).revert(1)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.polys.polytools",
-   "src": "f.root(3)",
-   "reason": "reference-exception"
+   "reason": "not-exported-api",
+   "detail": "builtins.print: the printed value is not the result of a call"
   },
   {
    "module": "sympy.polys.polytools",
    "src": "print(indices)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.print: the printed value is not the result of a call"
   },
   {
    "module": "sympy.polys.polytools",
    "src": "f",
    "reason": "non-call-expression",
-   "detail": "unbound-name: the name holds a Python value"
+   "detail": "unbound-name: the name holds a value that Python statements build"
   },
   {
    "module": "sympy.polys.polytools",
    "src": "g",
    "reason": "non-call-expression",
-   "detail": "unbound-name: the name holds a Python value"
+   "detail": "unbound-name: the name holds a value that Python statements build"
   },
   {
    "module": "sympy.polys.polytools",
@@ -218,106 +65,66 @@
    "src": "factors = _torational_factor_list(p, x); factors",
    "reason": "non-call-expression",
    "detail": "unbound-name: the name holds the result of a private function or method"
-  },
-  {
-   "module": "sympy.polys.polytools",
-   "src": "all_roots(p)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.polys.polytools",
-   "src": "together(_)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.polys.polytools",
-   "src": "exquo(x**2 + 1, 2*x - 4)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.polys.polytools",
-   "src": "invert(x**2 - 1, x - 1)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.polys.polytools",
-   "src": "pexquo(x**2 + 1, 2*x - 4)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.polys.polytools",
-   "src": "real_roots(p)",
-   "reason": "reference-exception"
   },
   {
    "module": "sympy.polys.polyroots",
    "src": "_integer_basis(p)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.polys.polyroots._integer_basis"
   },
   {
    "module": "sympy.polys.polyroots",
    "src": "_inv_totient_estimate(192)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.polys.polyroots._inv_totient_estimate"
   },
   {
    "module": "sympy.polys.polyroots",
    "src": "_inv_totient_estimate(400)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.polys.polyroots._inv_totient_estimate"
   },
   {
    "module": "sympy.polys.polyroots",
    "src": "_roots_quartic_euler(p, q, r, S(0))[0]",
-   "reason": "private-api"
+   "reason": "private-api",
+   "detail": "sympy.polys.polyroots._roots_quartic_euler"
   },
   {
    "module": "sympy.polys.polyroots",
    "src": "sorted(str(tmp.evalf(n=2)) for tmp in r)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.orthopolys",
-   "src": "fn(1, z)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.orthopolys",
-   "src": "fn(2, z)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.orthopolys",
-   "src": "fn(3, z)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.orthopolys",
-   "src": "fn(4, z)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.sorted: the operand is a Python expression, not the result of a call"
   },
   {
    "module": "sympy.polys.numberfields.minpoly",
    "src": "_minimal_polynomial_sq(q, 3, x)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.polys.numberfields.minpoly._minimal_polynomial_sq"
   },
   {
    "module": "sympy.polys.numberfields.minpoly",
    "src": "_minpoly_op_algebraic_element(Mul, p1, p2, x, QQ)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.polys.numberfields.minpoly._minpoly_op_algebraic_element"
   },
   {
    "module": "sympy.polys.numberfields.minpoly",
    "src": "_minpoly_op_algebraic_element(Add, q1, q2, x, QQ.frac_field(y))",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.polys.numberfields.minpoly._minpoly_op_algebraic_element"
   },
   {
    "module": "sympy.polys.numberfields.minpoly",
    "src": "_minpoly_pow(p, 2, x, QQ)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.polys.numberfields.minpoly._minpoly_pow"
   },
   {
    "module": "sympy.polys.numberfields.minpoly",
    "src": "_minpoly_pow(y, Rational(1, 3), x, QQ.frac_field(y))",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.polys.numberfields.minpoly._minpoly_pow"
   },
   {
    "module": "sympy.polys.numberfields.minpoly",
@@ -358,37 +165,44 @@
   {
    "module": "sympy.polys.appellseqs",
    "src": "psum(4, -6, 27)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
   },
   {
    "module": "sympy.polys.constructor",
    "src": "type(elements[0])  # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.polys.constructor",
    "src": "type(expressions[0])",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.type"
   },
   {
    "module": "sympy.polys.constructor",
    "src": "construct_domain([sqrt(2)], extension=True)  # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.polys.modulargcd",
    "src": "_LC(f)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.polys.modulargcd._LC"
   },
   {
    "module": "sympy.polys.modulargcd",
    "src": "_LC(f)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.polys.modulargcd._LC"
   },
   {
    "module": "sympy.polys.modulargcd",
    "src": "_LC(f)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.polys.modulargcd._LC"
   },
   {
    "module": "sympy.polys.modulargcd",
@@ -411,134 +225,134 @@
   {
    "module": "sympy.polys.modulargcd",
    "src": "_deg(f)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.polys.modulargcd._deg"
   },
   {
    "module": "sympy.polys.modulargcd",
    "src": "_deg(f)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.polys.modulargcd._deg"
   },
   {
    "module": "sympy.polys.modulargcd",
    "src": "_deg(f)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.polys.modulargcd._deg"
   },
   {
    "module": "sympy.polys.modulargcd",
    "src": "_func_field_modgcd_m(f, g, minpoly)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.polys.modulargcd._func_field_modgcd_m"
   },
   {
    "module": "sympy.polys.modulargcd",
    "src": "_func_field_modgcd_m(f, g, minpoly)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.polys.modulargcd._func_field_modgcd_m"
   },
   {
    "module": "sympy.polys.modulargcd",
    "src": "_primitive(f, p)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.polys.modulargcd._primitive"
   },
   {
    "module": "sympy.polys.modulargcd",
    "src": "_primitive(f, p)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.polys.modulargcd._primitive"
   },
   {
    "module": "sympy.polys.monomials",
    "src": "sorted(itermonomials([x, y], 2), key=monomial_key('grlex', [y, x]))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.sorted"
   },
   {
    "module": "sympy.polys.monomials",
    "src": "sorted(itermonomials([x, y], 3), key=monomial_key('grlex', [y, x]))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.sorted"
   },
   {
    "module": "sympy.polys.monomials",
    "src": "sorted(itermonomials([x, y], 2, 1), key=monomial_key('grlex', [y, x]))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.sorted"
   },
   {
    "module": "sympy.polys.monomials",
    "src": "sorted(itermonomials([x, y], [2, 4], [1, 2]), reverse=True, key=monomial_key('lex', [x, y]))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.sorted"
   },
   {
    "module": "sympy.polys.monomials",
    "src": "sorted(M, key=monomial_key('grlex', [y, x]))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.sorted"
   },
   {
    "module": "sympy.polys.monomials",
    "src": "len(M)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.len: the operand is a saved object, not the result of a call"
   },
   {
    "module": "sympy.polys.orderings",
    "src": "P((2, 1, 1, 0, 0)) > P((1, 10, 0, 2, 0))",
-   "reason": "non-call-expression",
-   "detail": "a part is omitted: not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "sympy.polys.orderings.ProductOrder.__call__: an input the corpus does not serialize (ProductOrder)"
   },
   {
    "module": "sympy.polys.orderings",
    "src": "P((2, 1, 1, 0, 0)) < P((2, 1, 0, 2, 0))",
-   "reason": "non-call-expression",
-   "detail": "a part is omitted: not-exported-api"
-  },
-  {
-   "module": "sympy.polys.polyoptions",
-   "src": "allowed_flags({'domain': ZZ, 'frac': True}, [])",
-   "reason": "reference-exception"
+   "reason": "not-exported-api",
+   "detail": "sympy.polys.orderings.ProductOrder.__call__: an input the corpus does not serialize (ProductOrder)"
   },
   {
    "module": "sympy.polys.puiseux",
    "src": "isinstance(_, Expr)",
-   "reason": "reference-exception"
+   "reason": "not-exported-api",
+   "detail": "builtins.isinstance"
   },
   {
    "module": "sympy.polys.puiseux",
-   "src": "rs_exp(x, x, 5)",
-   "reason": "not-exported-api"
+   "src": "list(p.itermonoms())",
+   "reason": "not-exported-api",
+   "detail": "sympy.polys.puiseux.PuiseuxPoly.itermonoms: symjs has no PuiseuxPoly.itermonoms"
   },
   {
    "module": "sympy.polys.puiseux",
-   "src": "rs_nth_root(8*x + x**2 + x**3, 3, x, 5)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.puiseux",
-   "src": "R(3)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.puiseux",
-   "src": "R({(QQ(1,2),): QQ(3)})",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.puiseux",
-   "src": "QQ.of_type(_)",
-   "reason": "reference-exception"
+   "src": "list(p.iterterms())",
+   "reason": "not-exported-api",
+   "detail": "sympy.polys.puiseux.PuiseuxPoly.iterterms: symjs has no PuiseuxPoly.iterterms"
   },
   {
    "module": "sympy.polys.puiseux",
    "src": "isinstance(_, PuiseuxPoly)",
-   "reason": "reference-exception"
+   "reason": "not-exported-api",
+   "detail": "builtins.isinstance"
   },
   {
    "module": "sympy.polys.ring_series",
    "src": "_has_constant_term(p, x)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.polys.ring_series._has_constant_term"
   },
   {
    "module": "sympy.polys.ring_series",
    "src": "_invert_monoms(p)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.polys.ring_series._invert_monoms"
   },
   {
    "module": "sympy.polys.ring_series",
    "src": "_series_inversion1(p, x, 4)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.polys.ring_series._series_inversion1"
   },
   {
    "module": "sympy.polys.rings",
@@ -608,43 +422,27 @@
   },
   {
    "module": "sympy.polys.rings",
-   "src": "f.exquo(g) # shows the difference between pexquo and exquo",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.polys.rings",
-   "src": "f.pexquo(h)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.polys.rings",
-   "src": "_.factor_list()",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.polys.rings",
-   "src": "_.factor_list()",
-   "reason": "reference-exception"
+   "src": "type(_)",
+   "reason": "not-exported-api",
+   "detail": "builtins.type"
   },
   {
    "module": "sympy.polys.rings",
    "src": "type(_)",
-   "reason": "reference-exception"
+   "reason": "not-exported-api",
+   "detail": "builtins.type"
   },
   {
    "module": "sympy.polys.rings",
    "src": "type(_)",
-   "reason": "reference-exception"
+   "reason": "not-exported-api",
+   "detail": "builtins.type"
   },
   {
    "module": "sympy.polys.rings",
    "src": "type(_)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.polys.rings",
-   "src": "type(_)",
-   "reason": "reference-exception"
+   "reason": "not-exported-api",
+   "detail": "builtins.type"
   },
   {
    "module": "sympy.polys.rootoftools",
@@ -661,82 +459,56 @@
   {
    "module": "sympy.polys.rootoftools",
    "src": "r._get_interval() # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.polys.rootoftools",
    "src": "r._get_interval()",
-   "reason": "private-api"
+   "reason": "private-api",
+   "detail": "sympy.polys.rootoftools.ComplexRootOf._get_interval"
   },
   {
    "module": "sympy.polys.rootoftools",
    "src": "r._get_interval()",
-   "reason": "private-api"
-  },
-  {
-   "module": "sympy.polys.rootoftools",
-   "src": "CRootOf(exp(x) - 1, 0)  # would correspond to x == 0",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.polys.rootoftools",
-   "src": "P[y + 1]",
-   "reason": "reference-exception"
+   "reason": "private-api",
+   "detail": "sympy.polys.rootoftools.ComplexRootOf._get_interval"
   },
   {
    "module": "sympy.polys.solvers",
    "src": "_solve_lin_sys(eqs, eqs_rhs, R)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.polys.solvers._solve_lin_sys"
   },
   {
    "module": "sympy.polys.solvers",
    "src": "_solve_lin_sys_component(eqs, eqs_rhs, R)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.polys.solvers._solve_lin_sys_component"
   },
   {
    "module": "sympy.polys.solvers",
    "src": "type(eqs_ring[0])",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.densearith",
-   "src": "R.dmp_exquo(f, h)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.polys.densearith",
-   "src": "R.dmp_pexquo(f, h)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.polys.densearith",
-   "src": "R.dup_exquo(x**2 + 1, 2*x - 4)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.polys.densearith",
-   "src": "R.dup_pexquo(x**2 + 1, 2*x - 4)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.polys.densebasic",
-   "src": "dmp_validate([[1], 1])",
-   "reason": "reference-exception"
+   "reason": "not-exported-api",
+   "detail": "builtins.type"
   },
   {
    "module": "sympy.polys.densebasic",
    "src": "dup_random(3, -10, 10, ZZ) #doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.polys.galoistools",
    "src": "_csolve_prime_las_vegas([1, 4, 3], 7) # x^2 + 4x + 3 = 0 (mod 7)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.polys.galoistools._csolve_prime_las_vegas"
   },
   {
    "module": "sympy.polys.galoistools",
    "src": "_csolve_prime_las_vegas([5, 7, 1, 9], 11) # 5x^3 + 7x^2 + x + 9 = 0 (mod 11)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.polys.galoistools._csolve_prime_las_vegas"
   },
   {
    "module": "sympy.polys.galoistools",
@@ -764,38 +536,39 @@
   },
   {
    "module": "sympy.polys.galoistools",
-   "src": "gf_exquo(ZZ.map([1, 0, 1, 1]), ZZ.map([1, 1, 0]), 2, ZZ)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.polys.galoistools",
    "src": "gf_irreducible(10, 5, ZZ) #doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.polys.galoistools",
    "src": "gf_random(10, 5, ZZ) #doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.polys.domains.domain",
    "src": "isinstance(p.domain, Domain)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.isinstance"
   },
   {
    "module": "sympy.polys.domains.domain",
    "src": "ZZ.dtype  # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.polys.domains.domain",
    "src": "type(ZZ(2))  # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.polys.domains.domain",
    "src": "type(QQ(1, 2))  # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.polys.domains.domain",
@@ -818,127 +591,134 @@
   {
    "module": "sympy.polys.domains.domain",
    "src": "type(K)             # class of the domain",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.type"
   },
   {
    "module": "sympy.polys.domains.domain",
    "src": "K.dtype             # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.polys.domains.domain",
    "src": "type(p_expr)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.type"
   },
   {
    "module": "sympy.polys.domains.domain",
    "src": "isinstance(p_expr, Expr)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.isinstance"
   },
   {
    "module": "sympy.polys.domains.domain",
    "src": "type(p_domain)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.type"
   },
   {
    "module": "sympy.polys.domains.domain",
    "src": "type(ez)  # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.polys.domains.domain",
    "src": "type(eq)  # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.polys.domains.domain",
    "src": "a               # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.polys.domains.domain",
    "src": "b               # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.polys.domains.domain",
    "src": "divmod(a, b)    # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.polys.domains.domain",
    "src": "QQ.div(a, b)    # doctest: +SKIP",
-   "reason": "upstream-skip"
-  },
-  {
-   "module": "sympy.polys.domains.domain",
-   "src": "ZZ.exquo(ZZ(5), ZZ(2))",
-   "reason": "reference-exception"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.polys.domains.domain",
    "src": "ZZ(4) / ZZ(2) # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.polys.domains.domain",
    "src": "ZZ(5) / ZZ(2) # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.polys.domains.domain",
    "src": "ZZ(4) / ZZ(2) # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.polys.domains.domain",
    "src": "isinstance(q_domain, Expr)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.isinstance"
   },
   {
    "module": "sympy.polys.domains.domain",
    "src": "isinstance(q_expr, Expr)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.isinstance"
   },
   {
    "module": "sympy.polys.domains.algebraicfield",
    "src": "xk  # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.polys.domains.algebraicfield",
    "src": "xk * yk  # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.polys.domains.algebraicfield",
    "src": "K.mod  # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.polys.domains.algebraicfield",
    "src": "print(B0[1])  # doctest: +SKIP",
-   "reason": "upstream-skip"
-  },
-  {
-   "module": "sympy.polys.domains.algebraicfield",
-   "src": "print(B1[1])",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.domains.algebraicfield",
-   "src": "print(B2[1])",
-   "reason": "not-exported-api"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.polys.domains.algebraicfield",
    "src": "print(type(B1[1]))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.type"
   },
   {
    "module": "sympy.polys.domains.algebraicfield",
    "src": "print(type(B2[1]))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.type"
   },
   {
    "module": "sympy.polys.domains.finitefield",
@@ -961,107 +741,110 @@
   {
    "module": "sympy.polys.domains.gaussiandomains",
    "src": "type(z)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.domains.gaussiandomains",
-   "src": "ZZ_I.exquo(z3, z4)",
-   "reason": "reference-exception"
+   "reason": "not-exported-api",
+   "detail": "builtins.type"
   },
   {
    "module": "sympy.polys.domains.gaussiandomains",
    "src": "type(z)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.type"
   },
   {
    "module": "sympy.polys.domains.old_polynomialring",
    "src": "R._vector_to_sdm([f, g], ilex)",
-   "reason": "private-api"
+   "reason": "private-api",
+   "detail": "sympy.polys.domains.old_polynomialring.GeneralizedPolynomialRing._vector_to_sdm"
   },
   {
    "module": "sympy.polys.domains.old_polynomialring",
    "src": "R._vector_to_sdm([f, g], lex)",
-   "reason": "private-api"
+   "reason": "private-api",
+   "detail": "sympy.polys.domains.old_polynomialring.GlobalPolynomialRing._vector_to_sdm"
   },
   {
    "module": "sympy.polys.domains.old_polynomialring",
    "src": "type(F)  # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.polys.domains.old_polynomialring",
    "src": "test(R1)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
   },
   {
    "module": "sympy.polys.domains.old_polynomialring",
    "src": "test(R2)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
   },
   {
    "module": "sympy.polys.domains.old_polynomialring",
    "src": "test(R3)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
   },
   {
    "module": "sympy.polys.domains.old_polynomialring",
    "src": "test(R4)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
   },
   {
    "module": "sympy.polys.domains.old_polynomialring",
    "src": "R._sdm_to_vector(L, 2)",
-   "reason": "private-api"
-  },
-  {
-   "module": "sympy.polys.matrices.domainmatrix",
-   "src": "B.nullspace(divide_last=True)",
-   "reason": "reference-exception"
+   "reason": "private-api",
+   "detail": "sympy.polys.domains.old_polynomialring.GeneralizedPolynomialRing._sdm_to_vector"
   },
   {
    "module": "sympy.polys.matrices.domainmatrix",
    "src": "type(ddm)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.type"
   },
   {
    "module": "sympy.polys.matrices.domainmatrix",
    "src": "dfm",
-   "reason": "reference-exception"
+   "reason": "reference-exception",
+   "detail": "an earlier statement of the docstring fails in the reference (NotImplementedError: DFM requires GROUND_TYPES=flint.)"
   },
   {
    "module": "sympy.polys.matrices.domainmatrix",
    "src": "type(dfm)",
-   "reason": "reference-exception"
+   "reason": "reference-exception",
+   "detail": "an earlier statement of the docstring fails in the reference (NotImplementedError: DFM requires GROUND_TYPES=flint.)"
   },
   {
    "module": "sympy.polys.matrices.domainmatrix",
    "src": "type(dfm)  # Depends on the ground domain and ground types",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.type"
   },
   {
    "module": "sympy.polys.matrices.domainmatrix",
    "src": "type(sdm)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.type"
   },
   {
    "module": "sympy.polys.matrices.domainmatrix",
    "src": "_collect_factors([([1, 2], 2), ([1, 4], 3), ([1, 2], 5)])",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.polys.matrices.domainmatrix._collect_factors"
   },
   {
    "module": "sympy.polys.matrices.ddm",
    "src": "type(A)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.type"
   },
   {
    "module": "sympy.polys.matrices.ddm",
    "src": "ddm_idet(A, QQ)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.matrices.ddm",
-   "src": "ddm_idet([[0, 1], [-1, 0]], QQ)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "sympy.polys.matrices.dense.ddm_idet: symjs has no ddm_idet of a DDM object (it takes the rows)"
   },
   {
    "module": "sympy.polys.matrices.ddm",
@@ -1072,32 +855,38 @@
   {
    "module": "sympy.polys.matrices.ddm",
    "src": "A.to_dfm()",
-   "reason": "reference-exception"
+   "reason": "reference-exception",
+   "detail": "the reference raises NotImplementedError where SymPy documents a result (DFM requires GROUND_TYPES=flint.)"
   },
   {
    "module": "sympy.polys.matrices.ddm",
    "src": "type(A.to_dfm())",
-   "reason": "reference-exception"
+   "reason": "reference-exception",
+   "detail": "the reference raises NotImplementedError where SymPy documents a result (DFM requires GROUND_TYPES=flint.)"
   },
   {
    "module": "sympy.polys.matrices.ddm",
    "src": "type(A.to_dfm_or_ddm())",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.type"
   },
   {
    "module": "sympy.polys.matrices.ddm",
    "src": "type(A.to_sdm())",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.type"
   },
   {
    "module": "sympy.polys.matrices.sdm",
    "src": "A.to_dfm()",
-   "reason": "reference-exception"
+   "reason": "reference-exception",
+   "detail": "the reference raises NotImplementedError where SymPy documents a result (DFM requires GROUND_TYPES=flint.)"
   },
   {
    "module": "sympy.polys.matrices.sdm",
    "src": "type(A.to_dfm_or_ddm())  # depends on the ground types",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.type"
   },
   {
    "module": "sympy.polys.matrices.dense",
@@ -1118,169 +907,130 @@
    "detail": "Python operators, comparisons or attributes of Python values, not a SymPy operation"
   },
   {
-   "module": "sympy.polys.agca.homomorphisms",
-   "src": "h([1, 0])",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.agca.homomorphisms",
-   "src": "h([0, 1])",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.agca.homomorphisms",
-   "src": "h([1, 1])",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.agca.homomorphisms",
-   "src": "homomorphism(S/[(0, x)], T, [0, [x**2, 0]])",
-   "reason": "reference-exception"
-  },
-  {
    "module": "sympy.polys.agca.ideals",
    "src": "list(QQ.old_poly_ring(x, y).ideal(x, y, x**2 + y).gens)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.list: the items print as SymPy's internal DMP representation"
   },
   {
    "module": "sympy.polys.agca.ideals",
    "src": "I.in_terms_of_generators(1)  # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.polys.agca.modules",
    "src": "M.in_terms_of_generators([x, x**2])  # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.polys.numberfields.basis",
    "src": "print(rad)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.numberfields.exceptions",
-   "src": "B.represent(a2)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.polys.numberfields.modules",
-   "src": "print((B(0) * C(0)).module == A)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.print: the printed value is not the result of a call"
   },
   {
    "module": "sympy.polys.numberfields.modules",
    "src": "print(A._mult_tab is None)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.print: the printed value is not the result of a call"
   },
   {
    "module": "sympy.polys.numberfields.modules",
    "src": "print(A._mult_tab is None)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.print: the printed value is not the result of a call"
   },
   {
    "module": "sympy.polys.numberfields.modules",
    "src": "tau.matrix().transpose()  # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.polys.numberfields.modules",
    "src": "E.represent(tau).transpose()  # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.polys.numberfields.modules",
    "src": "phi.matrix().transpose()  # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.polys.numberfields.modules",
    "src": "print(e)  # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.polys.numberfields.modules",
    "src": "print(f)  # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.polys.numberfields.modules",
    "src": "print(a)  # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.polys.numberfields.modules",
    "src": "print(A.mult_tab())  # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.polys.numberfields.modules",
    "src": "print(b.transpose())  # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.polys.numberfields.modules",
    "src": "print(B)  # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.polys.numberfields.modules",
    "src": "print(B)  # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.polys.numberfields.modules",
    "src": "print(phi.matrix())  # doctest: +SKIP",
-   "reason": "upstream-skip"
-  },
-  {
-   "module": "sympy.polys.numberfields.modules",
-   "src": "print(B.QQ_matrix == C.QQ_matrix)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.numberfields.primes",
-   "src": "print(P0**6 == 7*P0.ZK)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.numberfields.primes",
-   "src": "print(P0 + 7*P0.ZK == P0.as_submodule())",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.numberfields.utilities",
-   "src": "print(zeta_pow[0])",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.numberfields.utilities",
-   "src": "print(zeta_pow[1])",
-   "reason": "not-exported-api"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.polys.numberfields.utilities",
    "src": "print(zeta_pow[4])  # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.polys.numberfields.utilities",
    "src": "print(zeta_pow[24])  # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.polys.numberfields.utilities",
    "src": "print(C)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.print: the printed value is not the result of a call"
   },
   {
    "module": "sympy.polys.numberfields.utilities",
    "src": "print(isolate(sqrt(2)))  # doctest: +SKIP",
-   "reason": "upstream-skip"
-  },
-  {
-   "module": "sympy.polys.euclidtools",
-   "src": "R.dup_invert(f, h)",
-   "reason": "reference-exception"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.polys.rootisolation",

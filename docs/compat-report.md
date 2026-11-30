@@ -55,34 +55,69 @@ Fails: translated, the result differs. Todo: not translated yet.
 | categories | 92.41% | 92.41% | 341 | 0 | 0 | 28 | 0 |
 | codegen | 97.18% | 91.55% | 65 | 4 | 0 | 2 | 0 |
 | combinatorics | 91.24% | 91.24% | 2635 | 0 | 0 | 253 | 0 |
-| concrete | 95.18% | 89.72% | 986 | 60 | 37 | 16 | 0 |
-| core | 91.90% | 90.54% | 12025 | 181 | 56 | 1020 | 0 |
+| concrete | 96.63% | 91.17% | 1002 | 60 | 21 | 16 | 0 |
+| core | 91.97% | 90.61% | 12035 | 180 | 47 | 1020 | 0 |
 | crypto | 99.70% | 99.70% | 2674 | 0 | 0 | 8 | 0 |
 | diffgeom | 91.93% | 89.24% | 199 | 6 | 0 | 18 | 0 |
 | discrete | 99.24% | 98.85% | 259 | 1 | 0 | 2 | 0 |
-| functions | 96.37% | 84.44% | 12283 | 1736 | 133 | 395 | 0 |
+| functions | 96.98% | 93.00% | 13529 | 579 | 38 | 395 | 6 |
 | geometry | 93.86% | 93.38% | 1383 | 7 | 4 | 87 | 0 |
 | holonomic | 95.26% | 95.26% | 181 | 0 | 0 | 9 | 0 |
-| integrals | 85.93% | 81.36% | 1920 | 108 | 88 | 244 | 0 |
+| integrals | 87.33% | 83.69% | 1975 | 86 | 55 | 244 | 0 |
 | liealgebras | 94.74% | 93.68% | 89 | 1 | 0 | 5 | 0 |
-| logic | 97.41% | 97.41% | 3837 | 0 | 2 | 100 | 0 |
-| matrices | 92.06% | 91.61% | 5339 | 26 | 33 | 430 | 0 |
+| logic | 97.46% | 97.46% | 3839 | 0 | 0 | 100 | 0 |
+| matrices | 92.38% | 91.94% | 5358 | 26 | 14 | 430 | 0 |
 | ntheory | 99.20% | 99.20% | 20162 | 0 | 1 | 162 | 0 |
-| parsing | 94.97% | 94.27% | 1069 | 8 | 10 | 47 | 0 |
-| plotting | 48.97% | 48.78% | 499 | 2 | 29 | 493 | 0 |
-| polys | 91.04% | 90.43% | 13688 | 92 | 13 | 1344 | 0 |
-| printing | 96.36% | 96.34% | 3948 | 1 | 10 | 139 | 0 |
-| series | 94.46% | 93.31% | 1854 | 23 | 24 | 86 | 0 |
+| parsing | 95.50% | 94.80% | 1075 | 8 | 4 | 47 | 0 |
+| plotting | 49.07% | 48.88% | 500 | 2 | 28 | 493 | 0 |
+| polys | 91.07% | 90.46% | 13693 | 92 | 8 | 1344 | 0 |
+| printing | 96.41% | 96.39% | 3950 | 1 | 8 | 139 | 0 |
+| series | 94.51% | 93.36% | 1855 | 23 | 21 | 86 | 2 |
 | sets | 97.10% | 96.93% | 2209 | 4 | 3 | 63 | 0 |
-| simplify | 95.71% | 94.78% | 3559 | 35 | 72 | 89 | 0 |
-| solvers | 86.73% | 85.11% | 4939 | 94 | 165 | 605 | 0 |
-| stats | 97.77% | 96.52% | 2162 | 28 | 3 | 47 | 0 |
+| simplify | 97.12% | 96.19% | 3612 | 35 | 19 | 89 | 0 |
+| solvers | 87.39% | 85.97% | 4989 | 82 | 126 | 605 | 1 |
+| stats | 97.77% | 96.56% | 2163 | 27 | 3 | 47 | 0 |
 | strategies | 100.00% | 100.00% | 10 | 0 | 0 | 0 | 0 |
-| tensor | 89.08% | 89.00% | 2258 | 2 | 16 | 261 | 0 |
+| tensor | 89.32% | 89.24% | 2264 | 2 | 10 | 261 | 0 |
 | unify | 94.23% | 94.23% | 49 | 0 | 1 | 2 | 0 |
-| utilities | 79.58% | 77.99% | 737 | 15 | 69 | 124 | 0 |
-| vector | 82.10% | 82.10% | 633 | 0 | 4 | 134 | 0 |
-| **all** | **93.83%** | **91.70%** | 104885 | 2437 | 796 | 6258 | 0 |
+| utilities | 79.47% | 77.99% | 737 | 14 | 69 | 124 | 1 |
+| vector | 82.23% | 82.23% | 634 | 0 | 3 | 134 | 0 |
+| **all** | **94.08%** | **92.99%** | 106359 | 1243 | 506 | 6258 | 10 |
+
+## Doctest extraction by example
+
+An example is one `>>>` statement of a SymPy docstring (26316 in the extracted modules). Extracted: the example is a case. The other examples with an output are omitted, each with a reason. To extract: no decision covers the omission yet. Waiting for a symjs API: SymPy's public API has the operation or printed form the example uses and symjs does not yet. Out of scope: the example is about Python's runtime, SymPy's internals or an optional library, which no public symjs call can establish, or SymPy gives no usable expected value for it (the groups below). Without output: setup statements, which only run.
+
+| Examples | Count |
+| --- | ---: |
+| in the docstrings | 26316 |
+| extracted | 10009 |
+| to extract | 1774 |
+| waiting for a symjs API | 16 |
+| out of scope | 134 |
+| without output | 14383 |
+
+| Omission reason | To extract | Waiting for a symjs API | Out of scope |
+| --- | ---: | ---: | ---: |
+| not-exported-api | 893 | 0 | 0 |
+| non-call-expression | 636 | 0 | 0 |
+| statement-or-setup | 181 | 0 | 0 |
+| private-api | 60 | 0 | 0 |
+| printing-expression | 2 | 3 | 0 |
+| unsupported-result-type | 2 | 0 | 4 |
+| unstable-result-representation | 0 | 13 | 0 |
+| upstream-skip | 0 | 0 | 93 |
+| reference-exception | 0 | 0 | 16 |
+| rendering-backend-construction | 0 | 0 | 16 |
+| python-runtime-api | 0 | 0 | 4 |
+| illustrative-output | 0 | 0 | 1 |
+
+| Out-of-scope group | Examples | Why |
+| --- | ---: | --- |
+| No SymPy reference | 100 | SymPy 1.14 gives no usable expected value: the example is marked # doctest: +SKIP and never runs, its written output elides a random value, it does not finish, its docstring fails as written and is not collected by SymPy's doctest run, or it raises or returns against what its docstring documents (the detail says which) |
+| Outside the base package | 16 | Plot rendering backends and external TeX rendering are done by connector packages, outside the base package |
+| Optional Python libraries | 10 | The example runs only with python-flint ground types or with TensorFlow; the reference uses Python ground types, and symjs has neither library |
+| Python builtins and protocols | 8 | The example calls Python's math module or Python introspection, its outcome is decided by a Python class the docstring defines or by a Python builtin container, or its result is a Python object with no public name to compare (a NumPy function, a class SymPy does not export) |
 
 ## Unit-test extraction by source site
 
@@ -279,3 +314,16 @@ A site is a line of SymPy's test source with assertions (65828 assertions on 637
 | Poly as a Matrix element | 1 | Replacing Poly by an expression removes the regression under test |
 | Refine hook mock | 1 | A truthy expression alone does not verify that the mock method ran |
 | Unimplemented Shor gate | 1 | Upstream marks the gate unimplemented |
+
+## Stale cases
+
+- packages/symjs/tests/utilities.corpus.test.ts > sympy/utilities/tests/test_wester.py > test_R19:2010
+- packages/symjs/tests/series/fourier.corpus.test.ts > sympy/series/tests/test_fourier.py > test_FourierSeries__add__sub:136
+- packages/symjs/tests/series/fourier.corpus.test.ts > sympy/series/tests/test_fourier.py > test_FourierSeries__add__sub:138
+- packages/symjs/tests/solvers/solveset.corpus.test.ts > sympy/solvers/tests/test_solveset.py > test_issue_5132_1:2243
+- packages/symjs/tests/functions/special/errorfunctions.corpus.test.ts > sympy/functions/special/tests/test_error_functions.py > test_ei:427
+- packages/symjs/tests/functions/special/errorfunctions.corpus.test.ts > sympy/functions/special/tests/test_error_functions.py > test_expint:480
+- packages/symjs/tests/functions/special/errorfunctions.corpus.test.ts > sympy/functions/special/tests/test_error_functions.py > test_expint:483
+- packages/symjs/tests/functions/special/errorfunctions.corpus.test.ts > sympy/functions/special/tests/test_error_functions.py > test_expint:485
+- packages/symjs/tests/functions/special/zetafunctions.corpus.test.ts > sympy/functions/special/tests/test_zeta_functions.py > test_lerchphi_expansion:215
+- packages/symjs/tests/functions/special/zetafunctions.corpus.test.ts > sympy/functions/special/tests/test_zeta_functions.py > test_lerchphi_expansion:225
