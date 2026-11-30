@@ -10986,6 +10986,9 @@ return { status: 'error', reason: e instanceof Error ? e.message : String(e) };
  * printed value symjs gives (keyed by the doctest source).
  */
 const SYMPY_ERRATA: Readonly<Record<string, string | readonly string[]>> = {
+  // x' = x*y*sin(t), y' = y**2*sin(t): y = 1/(cos(t) - c) and x = K/(cos(t) - c). With SymPy's x = -exp(C1)/(C2*exp(C1) - cos(t)) and
+  // y = -1/(C1 - cos(t)) the residual x' - x*y*sin(t) is (C1 - C2*exp(C1))*exp(C1)*sin(t)/((C1 - cos(t))*(C2*exp(C1) - cos(t))**2), not zero.
+  "sympy.solvers.ode.ode:dsolve(eq)": "[Eq(x(t), exp(C1)/(C2 + cos(t))), Eq(y(t), 1/(C2 + cos(t)))]",
   // Abs(I) = 1, but neither tuple with y = 1 has x = I. The graph y = Abs(x) includes it.
   "sympy.solvers.tests.test_solveset:assert nonlinsolve([Abs(x) - y], x, y) == soln": "{(x, Abs(x))}",
   // At q = 0 all five residuals vanish for ax = lx and mx = nx = 0, with bx, cx, gx, jx and lx arbitrary.

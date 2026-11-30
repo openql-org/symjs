@@ -18,7 +18,6 @@ import { Expr } from '../../packages/symjs/src';
 import { withPermCyclic } from '../../packages/symjs/src/printing/str';
 import type { Case } from './harness';
 import { fmt, JsDict, JsList, JsSet, JsTuple } from './harness';
-import { DifferentialExtension } from '../../packages/symjs/src/integrals/risch';
 import { partition as unifyPartition } from '../../packages/symjs/src/unify/core';
 import * as sympyChecks from '../../packages/symjs/tests/sympy-checks';
 
@@ -359,8 +358,8 @@ export const PORTS: Record<string, (() => unknown) | readonly (() => unknown)[]>
   'sympy.core.expr:MyScalar().diff(MyScalar())': () => sj.diff(new MyScalar(), new MyScalar()),
 
   // DE = DifferentialExtension(log(x) + exp(x), x, handle_first='exp')
-  "sympy.integrals.risch:DE.indices('log')": () => new JsList(new DifferentialExtension(sj.add(sj.log(x), sj.exp(x)), x, { handleFirst: 'exp' }).indices('log').map((i) => sj.Rational.of(i))),
-  "sympy.integrals.risch:DE.indices('exp')": () => new JsList(new DifferentialExtension(sj.add(sj.log(x), sj.exp(x)), x, { handleFirst: 'exp' }).indices('exp').map((i) => sj.Rational.of(i))),
+  "sympy.integrals.risch:DE.indices('log')": () => new sj.DifferentialExtension(sj.add(sj.log(x), sj.exp(x)), x, { handleFirst: 'exp' }).indices('log'),
+  "sympy.integrals.risch:DE.indices('exp')": () => new sj.DifferentialExtension(sj.add(sj.log(x), sj.exp(x)), x, { handleFirst: 'exp' }).indices('exp'),
 
   // the parameter objects of hyperexpand (SymPy-internal classes, ported as experimental ones)
   'sympy.simplify.hyperexpand:Hyper_Function(ap, bq).build_invariants()': () => {
