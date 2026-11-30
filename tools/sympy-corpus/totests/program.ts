@@ -180,13 +180,18 @@ export class Program {
       const x = k !== undefined ? this.options.typeName?.([...v.values()]) : undefined;
       // the class names in a type (Expr[][] | Sym) are imported
       const type = (t: string): string => t.replace(/[A-Za-z_$][\w$]*/g, (name) => (['number', 'bigint', 'string', 'boolean'].includes(name) ? name : this.ref('index', name)));
-      const types = k !== undefined && x !== undefined ? `<${type(k)}, ${type(x)}>` : '';
+      // a map from classes to functions (the joins of a strategy tree): the classes have no common instance type
+      const callable = (a: unknown): boolean => typeof a === 'function' || (a instanceof Snap && (a.node.k === 'ref' || a.node.k === 'get'));
+      const callables = v.size > 1 && [...v.keys()].some((a) => typeof a === 'function') && [...v].every(([a, b]) => callable(a) && callable(b));
+      const types = k !== undefined && x !== undefined ? `<${type(k)}, ${type(x)}>` : callables ? '<abstract new (...args: never[]) => unknown, (...args: never[]) => unknown>' : '';
       return `new Map${types}(${v.size ? `[${[...v].map(([a, b]) => `[${this.expr(a)}, ${this.expr(b)}]`).join(', ')}]` : ''})`;
     }
     if (v instanceof Set) return `new Set(${v.size ? `[${[...v].map((a) => this.expr(a)).join(', ')}]` : ''})`;
     if (typeof v === 'function') {
       const info = callbackInfo(v);
       if (info !== undefined) return this.callback(info);
+      // the JavaScript array class (a container type of a strategy tree)
+      if (v === Array) return 'Array';
       throw new Unprintable('a function that did not come from the library');
     }
     if (isPlain(v)) {

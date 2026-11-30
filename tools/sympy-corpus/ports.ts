@@ -311,10 +311,7 @@ export const PORTS: Record<string, (() => unknown) | readonly (() => unknown)[]>
   'sympy.strategies.tree:treeapply(tree, {list: mul, tuple: add})': () =>
     sj.tree.treeapply(
       [new sj.tree.TreeTuple(3, 2), new sj.tree.TreeTuple(4, 1)],
-      new Map<sj.tree.TreeContainer, sj.tree.TreeFunction>([
-        [Array, sympyChecks.productOfArgs],
-        [sj.tree.TreeTuple, sympyChecks.sumOfArgs],
-      ]),
+      new Map<sj.tree.TreeContainer, sj.tree.TreeFunction>([[Array, sympyChecks.productOfArgs], [sj.tree.TreeTuple, sympyChecks.sumOfArgs]]),
     ),
   // key = lambda x: x.as_coeff_Mul()[1]; count = lambda x: x.as_coeff_Mul()[0]
   // combine = lambda cnt, arg: cnt * arg; rl = glom(key, count, combine)
