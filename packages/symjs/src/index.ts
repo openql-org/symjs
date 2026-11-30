@@ -30,6 +30,9 @@ export * from './unify';
 export * from './discrete';
 export * from './holonomic';
 export * from './algebras';
+// names that the manual integration rules of './calculus' share with other modules keep their root meaning
+export type { Rule } from './strategies';
+export type { RewriteRule } from './unify';
 export * from './geometry';
 export * from './vector';
 export * from './stats';

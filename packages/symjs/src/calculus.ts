@@ -31,7 +31,13 @@ export type { ParametricCurve } from './integrals/transform';
 export * from './integrals/transforms/index';
 export { asPoly1t, fracIn, gcdexDiophantine } from './integrals/risch';
 export { DifferentialExtension, NonElementaryIntegral, integerPowers, rischIntegrate } from './integrals/risch';
-export { manualintegrate, manualSubs, findSubstitutions } from './integrals/manualintegrate';
+export { manualintegrate, manualSubs, findSubstitutions, integralSteps } from './integrals/manualintegrate';
+export {
+  AddRule, AlternativeRule, ArcsinRule, ArcsinhRule, ArctanRule, AtomicRule, CompleteSquareRule, ConstantRule, ConstantTimesRule, CosRule, CoshRule,
+  Csc2Rule, CscCotRule, CyclicPartsRule, DerivativeRule, DiracDeltaRule, DontKnowRule, ExpRule, HeavisideRule, NestedPowRule, OrthogonalPolyRule,
+  PartsRule, PiecewiseRule, PowerRule, ReciprocalRule, ReciprocalSqrtQuadraticRule, RewriteRule, Rule, Sec2Rule, SecTanRule, SinRule, SinhRule,
+  SpecialFunctionRule, SqrtQuadraticDenomRule, SqrtQuadraticRule, TrigSubstitutionRule, URule,
+} from './integrals/manualintegrate';
 export { singularityintegrate } from './integrals/singularityfunctions';
 // the helpers of SymPy's integrators (rationaltools, trigonometry, deltafunctions, meijerint, heurisch)
 export { ratintRatpart, logToAtan } from './integrals/rationaltools';

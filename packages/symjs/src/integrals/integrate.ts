@@ -1393,11 +1393,8 @@ function otherMethods(f: Expr, x: Sym): Expr | undefined {
       const result = meijerintIndefinite(f, x);
       if (result !== undefined) return isNonZero(x) === true ? expandFull(result) : result;
     }
-    const manual = manualintegrate(f, x);
-    if (!some(manual, (e) => e instanceof Integral)) return manual;
-    const heuristic = elementaryRules(f, x);
-    if (!some(heuristic, (e) => e instanceof Integral)) return heuristic;
-    return undefined;
+    const result = manualOrElementary(f, x);
+    return some(result, (e) => e instanceof Integral) ? undefined : result;
   } finally {
     activeMethods.delete(key);
   }
@@ -1448,10 +1445,19 @@ function risch(f: Expr, x: Sym): Expr | undefined {
   return add(result, some(rest, e => e instanceof Integral) ? new Integral([i.integrand, x]) : rest);
 }
 
-/** The manual rules, then the heuristic rules when the manual ones leave an integral. */
+/** The heuristic rules, then the manual rules of SymPy when the heuristic ones leave an integral. */
 function manualOrElementary(f: Expr, x: Sym): Expr {
-  const manual = manualintegrate(f, x);
-  return some(manual, (e) => e instanceof Integral) ? elementaryRules(f, x) : manual;
+  const heuristic = elementaryRules(f, x);
+  if (!some(heuristic, (e) => e instanceof Integral)) return heuristic;
+  // trigonometric functions of several arguments make the manual rules expand multiple angles
+  // in every alternative (SymPy reaches them only after the other integrators)
+  const trigArgs = new Set<string>();
+  mapBottomUp(f, (e) => {
+    if (e instanceof Fn && ['sin', 'cos', 'tan', 'cot', 'sec', 'csc'].includes(e.name)) trigArgs.add(at(e.args, 0).key);
+    return e;
+  });
+  if (trigArgs.size > 1) return heuristic;
+  return manualintegrate(f, x);
 }
 
 rischHooks.integrate = (f, x) => new Integrator(x).integrate(f) ?? new Integral([f, x]);
@@ -1752,6 +1758,13 @@ function integrateSymbolic(ex: Expr, x: Sym, limits: readonly [ExprLike, ExprLik
   const a = sympify(limits[0]);
   const b = sympify(limits[1]);
   if (F === undefined) return unevaluatedAsGiven(definiteWithoutAntiderivative(f, x, a, b, opts));
+  // SymPy tries the Meijer G-function integrator first for an infinite limit; an antiderivative in
+  // terms of exponential, trigonometric or incomplete gamma integrals defers to it
+  const special = ['Ei', 'li', 'Si', 'Ci', 'Shi', 'Chi', 'expint', 'uppergamma'];
+  if ([a, b].some((v) => v === S.Infinity || v === S.NegativeInfinity) && some(F, (e) => e instanceof Fn && special.includes(e.name)) && !some(f, (e) => e instanceof Piecewise)) {
+    const m = meijerintDefinite(f, x, a, b);
+    if (m && !some(m[0], (e) => e instanceof Integral)) return opts.conds === 'none' ? m[0] : piecewise([m[0], m[1]], [new Integral([f, x, a, b]), true]);
+  }
   // Use one-sided limits at each numerical interior singularity.
   if (a.key === b.key) return S.Zero;
   const points = singularPoints(f, x, a, b);
