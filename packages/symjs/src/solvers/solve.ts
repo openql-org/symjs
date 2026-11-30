@@ -19,9 +19,9 @@ import type { Truth } from '../core/truth';
 import { NoMatch, type NoMatchResult } from '../core/truth';
 import { at, cast, defined, first, getOrThrow } from '../core/guard';
 import { evalf } from '../numeric/evalf';
-import { evalMp, fromMpc } from '../numeric/mpeval';
-import { cmp as compareMpf, fromNumber } from '../numeric/mpf';
-import { cabs } from '../numeric/mpfun';
+import { evalMp, fromMpc, type Mpc } from '../numeric/mpeval';
+import { cmp as compareMpf, fromNumber, toNumber } from '../numeric/mpf';
+import { cabs, cadd, cdiv, csub } from '../numeric/mpfun';
 import { integerLog, rationalFromString } from '../core/numberutils';
 import { diff } from '../calculus/diff';
 import { Concrete } from '../core/concrete';
@@ -2280,6 +2280,16 @@ export function solveUndeterminedCoeffs(e: ExprLike, coeffs: readonly Expr[], ..
   return nonlinsolve(eqs, coeffs);
 }
 
+/** Options of {@link nsolve}. */
+export interface NsolveOptions {
+  /** The number of significant digits of the result (15 when omitted). */
+  prec?: number;
+  /** Newton iteration or bisection instead of the secant method of a scalar equation. */
+  solver?: 'newton' | 'bisect';
+  /** Whether the residual of the root found by the secant method is checked against the tolerance (the default). */
+  verify?: boolean;
+}
+
 const isBracket = (v: ExprLike | readonly [ExprLike, ExprLike]): v is readonly [ExprLike, ExprLike] => Array.isArray(v);
 
 /**
@@ -2288,7 +2298,7 @@ const isBracket = (v: ExprLike | readonly [ExprLike, ExprLike]): v is readonly [
  * @param e - The equation or equations to solve numerically.
  * @param x - The unknown or ordered unknowns.
  * @param x0 - The starting approximation or bracketing endpoints.
- * @param opts - `prec` sets working precision, `solver` selects Newton iteration or bisection.
+ * @param opts - See {@link NsolveOptions}.
  * @returns The numerical root, or a column of root coordinates for a system.
  * @see SymPy `sympy.solvers.solvers.nsolve`
  * @example
@@ -2299,31 +2309,31 @@ const isBracket = (v: ExprLike | readonly [ExprLike, ExprLike]): v is readonly [
  * nsolve(ex`x**2 - 4`, x, 3); // => 2.00000000000000
  * ```
  */
-export function nsolve(e: readonly ExprLike[], x: readonly Sym[], x0: readonly ExprLike[], opts?: { prec?: number; solver?: 'newton' | 'bisect' }): Matrix;
+export function nsolve(e: readonly ExprLike[], x: readonly Sym[], x0: readonly ExprLike[], opts?: NsolveOptions): Matrix;
 /**
  * Finds a numerical zero of an equation or system near the supplied starting point.
  *
  * @param e - The equation or equations to solve numerically.
  * @param x - The unknown or ordered unknowns.
  * @param x0 - The starting approximation or bracketing endpoints.
- * @param opts - `prec` sets working precision, `solver` selects Newton iteration or bisection.
+ * @param opts - See {@link NsolveOptions}.
  * @returns The numerical root, or a column of root coordinates for a system.
  * @see SymPy `sympy.solvers.solvers.nsolve`
  */
-export function nsolve(e: ExprLike, x: Sym, x0: ExprLike | readonly [ExprLike, ExprLike], opts?: { prec?: number; solver?: 'newton' | 'bisect' }): Expr;
+export function nsolve(e: ExprLike, x: Sym, x0: ExprLike | readonly [ExprLike, ExprLike], opts?: NsolveOptions): Expr;
 /**
  * Finds a numerical zero of an equation or system near the supplied starting point.
  *
  * @param e - The equation or equations to solve numerically.
  * @param x - The unknown or ordered unknowns.
  * @param x0 - The starting approximation or bracketing endpoints.
- * @param opts - `prec` sets working precision, `solver` selects Newton iteration or bisection.
+ * @param opts - See {@link NsolveOptions}.
  * @returns The numerical root, or a column of root coordinates for a system.
  * @throws TypeError when the options are not an object.
  * @throws RangeError when the system is not square or the initial values do not match the variables.
  * @see SymPy `sympy.solvers.solvers.nsolve`
  */
-export function nsolve(e: ExprLike | readonly ExprLike[], x: Sym | readonly Sym[], x0: ExprLike | readonly ExprLike[], opts: { prec?: number; solver?: 'newton' | 'bisect' } = {}): Expr | Matrix {
+export function nsolve(e: ExprLike | readonly ExprLike[], x: Sym | readonly Sym[], x0: ExprLike | readonly ExprLike[], opts: NsolveOptions = {}): Expr | Matrix {
   const isOptions = (v: unknown): boolean => typeof v === 'object' && v !== null && !(v instanceof Expr);
   if (!isOptions(opts)) throw new TypeError('nsolve: options must be an object');
   const list = (v: ExprLike | readonly ExprLike[]): v is readonly ExprLike[] => Array.isArray(v);
@@ -2350,6 +2360,7 @@ export function nsolve(e: ExprLike | readonly ExprLike[], x: Sym | readonly Sym[
   // a bracket is narrowed by bisection in double precision, then refined like a starting point
   const original = asEquation(e);
   const equation = impl.doit?.(original) ?? original;
+  if (!isBracket(initial) && opts.solver === undefined) return findrootSecant(equation, x, sympify(initial), opts.prec ?? 15, opts.verify !== false);
   const r = isBracket(initial) ? nsolveBisect(equation, x, initial) : nsolveDouble(equation, x, initial);
   // refine with Newton steps in arbitrary precision so that the result is the
   // correctly rounded root (SymPy's mpmath findroot; nsolve(..., prec=n))
@@ -2371,6 +2382,47 @@ export function nsolve(e: ExprLike | readonly ExprLike[], x: Sym | readonly Sym[
     last = cur;
   }
   return impl.evalf(z, dps);
+}
+
+/**
+ * A zero of f near x0 by the secant method started from x0 and x0 + 1/4 (mpmath findroot with its
+ * default solver, which SymPy's nsolve calls): 20 guard bits, at most 30 steps, and the residual
+ * checked against the tolerance unless `verify` is off.
+ */
+function findrootSecant(f: Expr, x: Sym, start: Expr, dps: number, verify: boolean): Expr {
+  const prec = Math.max(1, Math.round((dps + 1) * 3.3219280948873626));
+  const bits = prec + 20;
+  const tol = 2 ** (11 - bits);
+  const value = (z: Mpc): Mpc => {
+    try {
+      return evalMp(f, bits, (s) => (s === x ? z : undefined));
+    } catch (error) {
+      if (!(error instanceof TypeError)) throw error;
+      // a function without a fixed-precision evaluation is evaluated as an expression
+      return evalMp(impl.evalf(xreplace(f, [[x, fromMpc(z, bits)]]), Math.ceil(bits / 3.3219280948873626)), bits);
+    }
+  };
+  const norm = (z: Mpc): number => toNumber(cabs(z, bits));
+  let x0 = evalMp(start, bits);
+  let x1 = cadd(x0, [fromNumber(0.25), fromNumber(0)], bits);
+  let f0 = value(x0);
+  let steps = 0;
+  while (steps < 30) {
+    const f1 = value(x1);
+    const l = csub(x1, x0, bits);
+    if (norm(l) === 0) break;
+    const slope = cdiv(csub(f1, f0, bits), l, bits);
+    if (norm(slope) === 0) break;
+    [x0, x1] = [x1, csub(x1, cdiv(f1, slope, bits), bits)];
+    f0 = f1;
+    steps++;
+    if (norm(l) < tol * Math.max(1, norm(x1))) break;
+  }
+  if (steps === 0) throw new RangeError('Could not find root using the given solver.\nTry another starting point or tweak arguments.');
+  const residual = norm(value(x1)) ** 2;
+  // a residual that is not a number fails the comparison, as in mpmath
+  if (verify && residual > tol) throw new RangeError(`Could not find root within given tolerance. (${residual} > ${tol})\nTry another starting point or tweak arguments.`);
+  return fromMpc(x1, prec);
 }
 
 /** A real root in [a, b] by bisection (SymPy nsolve(f, (a, b), solver='bisect')). */

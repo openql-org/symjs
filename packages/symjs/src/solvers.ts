@@ -54,7 +54,7 @@ export {
   invQuick,
   solveLinearSystemLU,
 } from './solvers/solve';
-export type { SolveOptions } from './solvers/solve';
+export type { NsolveOptions, SolveOptions } from './solvers/solve';
 export { nonlinsolve, substitution, domainCheck, linearCoeffs, solvesetReal, solvesetComplex, solveDecomposition, solvify, invertComplex, invertReal } from './solvers/solveset';
 export { dsolveSystem, matrixExp as odeMatrixExp, canonicalOdes, linodesolveType, checkodesol, checksysodesol, subFuncDoit } from './solvers/odesystem';
 export {
