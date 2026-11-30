@@ -882,6 +882,8 @@ export function asLeadingTerm(ex: ExprLike, x: Sym, opts: { cdir?: ExprLike; log
     if (evaluated.key !== e.key) return asLeadingTerm(evaluated, x, opts);
   }
   if (some(e, isSingularity)) e = singularityLocalForm(e, x, sympify(opts.cdir ?? 0).equals(-1));
+  // an order term is its own leading term (SymPy Order._eval_as_leading_term)
+  if (e instanceof Order) return e;
   // an infinite term dominates (SymPy (oo + x).as_leading_term(x) == oo)
   if (e instanceof Add && e.args.some((a) => a instanceof Special && a.name !== 'nan')) return add(...e.args.filter((a) => a instanceof Special));
   if (e instanceof DefinedFunctionCall) {

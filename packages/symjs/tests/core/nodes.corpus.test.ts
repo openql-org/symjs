@@ -5771,7 +5771,7 @@ describe("sympy/series/tests/test_order.py", () => {
     const x = new Sym('x');
     expect(sympyMatches(pySet(extractLeadingOrder(new Add([new Pow(x, rational(2)), new Mul([rational(2), x]), new Mul([pi, x])]), x)), '{(pi*x, O(x)), (2*x, O(x))}', 'tt')).toBe(true);
   });
-  it.fails("test_order_leadterm:251", () => {
+  it("test_order_leadterm:251", () => {
     const x = new Sym('x');
     expect(sympyStr(asLeadingTerm(O(new Pow(x, rational(2)), x, rational(0)), x, { cdir: rational(1) }))).toBe('O(x**2)');
   });
