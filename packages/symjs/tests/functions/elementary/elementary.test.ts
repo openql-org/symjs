@@ -9,7 +9,7 @@
 
 import { describe, expect, it } from 'vitest';
 import * as sj from '../../../src';
-import { abs, AccumBounds, add, adjoint, arg, conjugate, cos, cosh, exp, Float, fn, hyper, I, mul, parse, pi, pow, rational, re, S, sin, Sym, symbol, transpose } from '../../../src';
+import { abs, AccumBounds, add, adjoint, arg, conjugate, cos, cosh, exp, Float, fn, hyper, I, mul, parse, pi, pow, rational, re, S, sin, sstr, Sym, symbol, toComplex, transpose } from '../../../src';
 import { evaluators, forEachEntry } from '../../../src/functions/elementary/elementary';
 
 const x = new Sym('x');
@@ -957,4 +957,28 @@ it('preserves an unknown argument and evaluates a negative Bessel value', () => 
   const f = sj.SymFunction('f')(x);
   expect(String(arg(f))).toBe('arg(f(x))');
   expect(arg(parse('besselj(0, 3)'))).toBe(pi);
+});
+
+describe('exact values for the denominators of SymPy _table2', () => {
+  it.each([
+    ['cos(pi/24)', 'sqrt(1/2 - sqrt(2)/4)/2 + sqrt(3)*sqrt(sqrt(2)/4 + 1/2)/2'],
+    ['sin(pi/24)', '-sqrt(3)*sqrt(1/2 - sqrt(2)/4)/2 + sqrt(sqrt(2)/4 + 1/2)/2'],
+    ['tan(pi/24)', '-(sqrt(2)/4 + sqrt(6)/4)/(-sqrt(2)/4 + sqrt(6)/4) + 1/(-sqrt(2)/4 + sqrt(6)/4)'],
+    ['tan(pi/15)', '(-sqrt(1 - 2*sqrt(5)/5) + sqrt(3)/3)/(sqrt(3)*sqrt(1 - 2*sqrt(5)/5)/3 + 1)'],
+    ['tan(pi/16)', '-sqrt(sqrt(2)/4 + 1/2)/sqrt(1/2 - sqrt(2)/4) + 1/sqrt(1/2 - sqrt(2)/4)'],
+    ['sin(pi/40)', '(1/4 - sqrt(5)/4)*sqrt(sqrt(2)/4 + 1/2) + sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(5)/8 + 5/8)'],
+    ['tan(3*pi/20)', '-sqrt(5/8 - sqrt(5)/8)/(1/4 + sqrt(5)/4) + 1/(1/4 + sqrt(5)/4)'],
+    ['tan(pi/7)', 'tan(pi/7)'],
+    ['tan(pi/32)', 'tan(pi/32)'],
+  ])('%s', (s, want) => expect(sstr(parse(s))).toBe(want));
+  it('agrees numerically for pi/120', () => {
+    expect(toComplex(parse('cos(7*pi/120)')).re).toBeCloseTo(Math.cos(7 * Math.PI / 120), 12);
+  });
+});
+
+describe('arg of nested arg (SymPy arg.eval)', () => {
+  it('is nan for an extended real innermost argument', () => {
+    const r = new Sym('r', { extendedReal: true });
+    expect(sstr(fn('arg', [fn('arg', [r], { evaluate: false })]))).toBe('nan');
+  });
 });

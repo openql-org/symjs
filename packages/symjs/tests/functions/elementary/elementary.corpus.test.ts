@@ -11313,7 +11313,7 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
   it.fails("test_tan_rewrite_slow:618", () => {
     expect(sympyStr(rewrite(fn('cos', [new Mul([rational(1, 34), pi])], { evaluate: true }).mul(fn('tan', [new Mul([rational(1, 34), pi])], { evaluate: false })).sub(fn('sin', [new Mul([rational(1, 34), pi])], { evaluate: false })), 'pow', { pattern: [], deep: true, hints: {} }))).toBe('0');
   });
-  it.fails("test_tan_rewrite_slow:619", () => {
+  it("test_tan_rewrite_slow:619", () => {
     expect(sympyStr(rewrite(fn('cos', [new Mul([rational(1, 17), pi])], { evaluate: true }).mul(fn('tan', [new Mul([rational(1, 17), pi])], { evaluate: false })).sub(fn('sin', [new Mul([rational(1, 17), pi])], { evaluate: false })), 'pow', { pattern: [], deep: true, hints: {} }))).toBe('0');
   });
   it("test_tan_rewrite_slow:620", () => {
