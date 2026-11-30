@@ -79,9 +79,9 @@ export function dsolveSystem(eqsIn: readonly ExprLike[], funcsIn?: readonly Unde
   const variables = [...new Map(eqsIn.flatMap((e) => [...sympify(e).freeSymbols()]).map((s) => [s.key, s])).values()];
   // the constants are numbered on the solution with the terms of each exponential collected, as in SymPy's P*exp(J*t)*C
   const collected = (e: Expr): Expr => {
-    if (!(e instanceof Rel)) return e;
-    const gens = subexprs(e.rhs, (v) => v instanceof Pow && v.base.equals(S.E));
-    return gens.length ? Eq(e.lhs, collect(e.rhs, gens)) : e;
+    const eq = cast(e, Rel, 'solution');
+    const gens = subexprs(eq.rhs, (v) => v instanceof Pow && v.base.equals(S.E));
+    return gens.length ? Eq(eq.lhs, collect(eq.rhs, gens)) : e;
   };
   const raw = dsolveSystemAll(eqsIn, funcsIn, options);
   const sols = raw.map((family) => outsideLinearSolver.has(family) ? family : [...constantRenumber(new TupleNode(linodesolveForm.has(family) ? family : family.map(collected)), variables).args]);
@@ -144,15 +144,9 @@ export function simpsol(sol: readonly Expr[], wrt1: readonly Expr[], wrt2: reado
     const expanded = mapBottomUp(e, (node) => node instanceof Mul && node.args.some((a) => a instanceof Add && hasAny(a, w1)) ? expandMulHint(node, false) : node);
     const dc = new Map<string, [Expr, Expr]>();
     for (const term of expanded instanceof Add ? expanded.args : [expanded]) {
-      let [c, dep] = asIndependent(term, [...w1], { asAdd: false });
-      dep = simpdep(dep);
-      if (!dep.equals(S.One)) {
-        const dep2 = factorTerms(dep);
-        if (!hasAny(dep2, w1)) {
-          c = mul(c, dep2);
-          dep = S.One;
-        }
-      }
+      const [c, independentPart] = asIndependent(term, [...w1], { asAdd: false });
+      // factor_terms of the whole right-hand side has already cancelled a dependence that factor_terms removes
+      const dep = simpdep(independentPart);
       const entry = dc.get(dep.key);
       dc.set(dep.key, entry === undefined ? [dep, c] : [dep, add(entry[1], c)]);
     }
@@ -329,13 +323,14 @@ function matrixExpJordanForm(A: Matrix, t: Sym): [Matrix, Matrix] {
       }
     }
   }
+  // the block and its first row for each row of exp(J*t)
+  const rowBlocks = blocks.flatMap((block, k) => {
+    const offset = blocks.slice(0, k).reduce((sum, b) => sum + b.rows, 0);
+    return Array.from({ length: block.rows }, () => [block, offset] as const);
+  });
   const expJ = Matrix.fromFunction(n, n, (i, j) => {
-    let offset = 0;
-    for (const block of blocks) {
-      if (i >= offset && i < offset + block.rows) return j >= offset && j < offset + block.rows ? block.get(i - offset, j - offset) : S.Zero;
-      offset += block.rows;
-    }
-    return S.Zero;
+    const [block, offset] = at(rowBlocks, i);
+    return j >= offset && j < offset + block.rows ? block.get(i - offset, j - offset) : S.Zero;
   });
   return [Matrix.fromFunction(n, n, (i, j) => at(vectors, j).get(i, 0)), expJ];
 }
@@ -423,7 +418,7 @@ function dsolveSystemAll(eqsIn: readonly ExprLike[], funcsIn: readonly UndefFn[]
       }
     }
     const reduced = [...eqs.map((e) => xreplace(e, jets)), ...links];
-    return dsolveSystemAll(reduced, states, options).map((family) => outsideLinearSolver.has(family) ? unsimplified(family.slice(0, n)) : family.slice(0, n));
+    return dsolveSystemAll(reduced, states, options).map((family) => family.slice(0, n));
   }
   // replace derivatives and functions by symbols, then read the coefficients
   const ds = funcs.map((_, i) => new Dummy(`d${i}`));
@@ -497,18 +492,9 @@ function dsolveSystemAll(eqsIn: readonly ExprLike[], funcsIn: readonly UndefFn[]
   }
   const forced = b.data.some((e) => !isZero(e));
   if (A.data.every((e) => e.freeSymbols().size === 0)) {
-    let solVector: Expr[] | undefined;
-    try {
-      solVector = linodesolveConstant(A, t, forced ? b : undefined);
-    } catch {
-      solVector = undefined;
-    }
+    const solVector = linodesolveConstant(A, t, forced ? b : undefined);
     // the forcing terms are integrated when the solution is simplified: keep the other solvers when an integral stays
-    if (solVector !== undefined && forced && solVector.some((e) => some(doit(e), (x) => x instanceof Integral))) solVector = undefined;
-    if (solVector !== undefined) {
-      const vector = solVector;
-      return [linodesolveRaw(funcs.map((f, i) => Eq(f, at(vector, i))))];
-    }
+    if (!forced || !solVector.some((e) => some(doit(e), (x) => x instanceof Integral))) return [linodesolveRaw(funcs.map((f, i) => Eq(f, at(solVector, i))))];
   }
   const fundamental = fundamentalSolutions(A, t);
   const Phi = fundamental.reduce((acc, c) => acc.hstack(c));

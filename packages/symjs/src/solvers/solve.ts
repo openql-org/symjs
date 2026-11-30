@@ -2438,10 +2438,10 @@ export function invertEquation(eqIn: ExprLike, symbols: readonly Sym[] = [], opt
             rhs = mul(-1, bi, pow(ai, -1));
           }
         }
-      } else if (ai.equals(mul(-1, bi)) && ad instanceof Fn && bd instanceof Fn && ad.name === bd.name) {
-        if (ad.args.length === 1 && bd.args.length === 1) lhs = add(first(ad.args), mul(-1, first(bd.args)));
-        else if (ad.args.length === bd.args.length) throw new NotImplementedError('equal function with more than 1 argument');
-        else throw new RangeError('function with different numbers of args');
+      } else if (ai.equals(mul(-1, bi)) && ad instanceof Fn && bd instanceof Fn && ad.name === bd.name && ad.name !== 'Min' && ad.name !== 'Max') {
+        // a Function (Min and Max are not) has the same number of arguments in both terms
+        if (ad.args.length !== 1) throw new NotImplementedError('equal function with more than 1 argument');
+        lhs = add(first(ad.args), mul(-1, first(bd.args)));
       }
     } else if (lhs instanceof Mul && lhs.args.some(ispow)) lhs = powsimp(powdenest(lhs));
     if (lhs instanceof Pow && isExpNode(lhs)) {

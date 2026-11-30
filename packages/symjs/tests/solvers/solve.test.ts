@@ -1167,3 +1167,42 @@ describe('SymPy _tsolve and unrad forms', () => {
     expect(show(solve(parse('x**x - 2'), x))).toBe('[exp(LambertW(log(2)))]');
   });
 });
+
+// expected values from SymPy 1.14 sympy.solvers.solvers._invert
+describe('invertEquation as SymPy _invert', () => {
+  const [x] = symbols('x');
+  const inv = (s: string): string => String(invertEquation(parse(s), [x]));
+  it('combines two terms of powers and inverts functions', () => {
+    expect(inv('2**x - 2**(2*x)')).toBe('1,(1/2)**x');
+    expect(inv('2**x - 3**x')).toBe('1,(2/3)**x');
+    expect(inv('x**2 - 2*x')).toBe('0,x**2 - 2*x');
+    expect(inv('x*2**x')).toBe('0,2**x*x');
+    expect(inv('log(x) - 2')).toBe('exp(2),x');
+    expect(inv('tan(x) - 1')).toBe('pi/4,x');
+    expect(inv('asin(x) - y')).toBe('sin(y),x');
+    expect(inv('erf(x) - y')).toBe('erfinv(y),x');
+    expect(inv('exp(x) - 2')).toBe('log(2),x');
+    expect(inv('x**(-2) - y')).toBe('1/y,x**2');
+    expect(inv('atan2(x, y) - 1')).toBe('tan(1/2),x/(y + sqrt(x**2 + y**2))');
+  });
+  it('strips a function applied on both sides', () => {
+    expect(inv('sin(x) - sin(1)')).toBe('1,x');
+    expect(inv('sin(x) - sin(y)')).toBe('y,x');
+    expect(inv('sin(x) - sin(x**2)')).toBe('0,-x**2 + x');
+    // Max is not a Function in SymPy
+    expect(inv('Max(x, 1) - Max(x, 2, y)')).toBe('0,Max(1, x) - Max(2, x, y)');
+    expect(() => inv('besselj(1, x) - besselj(1, 2)')).toThrow(NotImplementedError);
+    expect(() => inv('besselj(1, x) - besselj(2, x)')).toThrow(NotImplementedError);
+    expect(() => inv('Max(x, 1) - Max(y, z, 3)')).toThrow(RangeError);
+  });
+});
+
+it('invertEquation applies the inverse of each function SymPy can invert', () => {
+  const [x] = symbols('x');
+  const inverses: Record<string, string> = {
+    log: 'exp(y)', tan: 'atan(y)', cot: 'acot(y)', tanh: 'atanh(y)', coth: 'acoth(y)', sinh: 'asinh(y)', asin: 'sin(y)', acos: 'cos(y)',
+    atan: 'tan(y)', acot: 'cot(y)', asec: 'sec(y)', acsc: 'csc(y)', asinh: 'sinh(y)', acosh: 'cosh(y)', atanh: 'tanh(y)', acoth: 'coth(y)',
+    asech: 'sech(y)', acsch: 'csch(y)', erf: 'erfinv(y)', erfc: 'erfcinv(y)', erfinv: 'erf(y)', erfcinv: 'erfc(y)',
+  };
+  for (const [name, inverse] of Object.entries(inverses)) expect(String(invertEquation(parse(`${name}(x) - y`), [x])), name).toBe(`${inverse},x`);
+});

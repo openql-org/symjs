@@ -2682,8 +2682,7 @@ export function containsQ(s: SetExpr, x: Expr): boolean | undefined {
     // SymPy Integers._contains is other.is_integer; Naturals and Naturals0 also ask for the sign
     if (isIntegerQ(x) !== true) return undefined;
     if (s === Integers) return true;
-    const sign = s === Naturals ? isPositive(x) : isNonNegative(x);
-    return sign === undefined ? undefined : sign;
+    return s === Naturals ? isPositive(x) : isNonNegative(x);
   }
   if (s instanceof Range) {
     const v = rangeContains(s, x);

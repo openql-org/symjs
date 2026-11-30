@@ -730,7 +730,7 @@ describe("sympy/solvers/ode/tests/test_ode.py", () => {
     const x = new Sym('x', { real: true });
     expect(() => dsolve(new Add([new Mul([x, derivative(new AppliedUndef('f', [x]), [[x, 1]])]), new AppliedUndef('f', [x])]), undefined, { hint: 'notarealhint' })).toThrow(RangeError);
   });
-  it.fails("test_dsolve_options:160", () => {
+  it("test_dsolve_options:160", () => {
     const x = new Sym('x', { real: true });
     expect(() => dsolve(new Add([new Mul([x, derivative(new AppliedUndef('f', [x]), [[x, 1]])]), new AppliedUndef('f', [x])]), undefined, { hint: 'Liouville' })).toThrow(RangeError);
   });

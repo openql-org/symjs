@@ -173,7 +173,6 @@ const applyInverse = (name: FnName | 'exp', n: Expr): Expr => name === 'exp' ? p
 /** SymPy `_invert`: the inversion of f(x) = y in a domain. */
 function invertIn(fIn: ExprLike, yIn: ExprLike, x: Sym, domain: SetExpr): [Expr, SetExpr] {
   const f = sympify(fIn), y = sympify(yIn);
-  if (!(x instanceof Sym)) throw new RangeError('x must be a symbol');
   if (![...f.freeSymbols()].some((s) => s.equals(x))) throw new RangeError("Inverse of constant function doesn't exist");
   if ([...y.freeSymbols()].some((s) => s.equals(x))) throw new RangeError('y should be independent of x ');
   const [x1, s] = isSubset(domain, Reals) === true ? invertRealSet(f, FiniteSet.of(y), x) : invertComplexSet(f, FiniteSet.of(y), x);
@@ -188,10 +187,7 @@ function invertRealSet(f: Expr, gYs: SetExpr, symbol: Sym): [Expr, SetExpr] {
   if (f instanceof Pow && exponentialOf(f)) return invertRealSet(f.exp, imageSet(n, log(n), gYs), symbol);
   if (f instanceof Fn) {
     const inverse = isTrigHypName(f.name) ? undefined : FUNCTION_INVERSES[f.name];
-    if (inverse !== undefined) {
-      if (f.args.length > 1) throw new RangeError('Only functions with one argument are supported.');
-      return invertRealSet(at(f.args, 0), imageSet(n, applyInverse(inverse, n), gYs), symbol);
-    }
+    if (inverse !== undefined && f.args.length === 1) return invertRealSet(at(f.args, 0), imageSet(n, applyInverse(inverse, n), gYs), symbol);
     if (f.name === 'abs') return invertAbs(at(f.args, 0), gYs, symbol);
   }
   if (f instanceof Add) {
@@ -206,16 +202,11 @@ function invertRealSet(f: Expr, gYs: SetExpr, symbol: Sym): [Expr, SetExpr] {
     const { base, exp: expo } = f;
     if (!expo.has(symbol)) {
       if (expo instanceof Rational) {
-        const [num, den] = [expo.p, expo.q];
-        const root = (): Expr => realRoot(n, expo);
-        if (den % 2n === 0n && (num % 2n + 2n) % 2n === 1n) {
-          return invertRealSet(base, imageSet(n, root(), intersection(gYs, Interval.of(0, S.Infinity))), symbol);
-        }
-        if (den % 2n === 1n) {
-          const res = imageSet(n, root(), gYs);
-          if (num % 2n === 0n) return invertRealSet(base, union(res, imageSet(n, mul(-1, n), res)), symbol);
-          return invertRealSet(base, res, symbol);
-        }
+        // the exponent is in lowest terms: an even denominator has an odd numerator
+        if (expo.q % 2n === 0n) return invertRealSet(base, imageSet(n, realRoot(n, expo), intersection(gYs, Interval.of(0, S.Infinity))), symbol);
+        const res = imageSet(n, realRoot(n, expo), gYs);
+        if (expo.p % 2n === 0n) return invertRealSet(base, union(res, imageSet(n, mul(-1, n), res)), symbol);
+        return invertRealSet(base, res, symbol);
       } else if (isIrrational(expo) === true) {
         return invertRealSet(base, imageSet(n, realRoot(n, expo), intersection(gYs, Interval.of(0, S.Infinity))), symbol);
       }
@@ -365,15 +356,12 @@ function invertComplexSet(f: Expr, gYs: SetExpr, symbol: Sym): [Expr, SetExpr] {
       return invertComplexSet(h, imageSet(n, div(n, g), gYs), symbol);
     }
   }
-  if (f instanceof Pow && !exponentialOf(f) && f.exp instanceof Rational && gYs instanceof FiniteSet && gYs.args.length === 1 && at(gYs.args, 0).equals(S.Zero) && f.exp.isPositive) {
+  if (f instanceof Pow && f.exp instanceof Rational && gYs instanceof FiniteSet && gYs.args.length === 1 && at(gYs.args, 0).equals(S.Zero) && f.exp.isPositive) {
     return invertComplexSet(f.base, gYs, symbol);
   }
   if (f instanceof Fn && !isTrigHypName(f.name)) {
     const inverse = FUNCTION_INVERSES[f.name];
-    if (inverse !== undefined) {
-      if (f.args.length > 1) throw new RangeError('Only functions with one argument are supported.');
-      return invertComplexSet(at(f.args, 0), imageSet(n, applyInverse(inverse, n), gYs), symbol);
-    }
+    if (inverse !== undefined && f.args.length === 1) return invertComplexSet(at(f.args, 0), imageSet(n, applyInverse(inverse, n), gYs), symbol);
   }
   if (f instanceof Pow && exponentialOf(f)) {
     if (gYs instanceof ImageSet) {

@@ -224,8 +224,12 @@ function dsolveSingle(eqIn: ExprLike, fx: Expr, opts: DsolveOptions): Expr | Exp
   const series = opts.hint === '2nd_power_series_ordinary' && (opts.n !== undefined || opts.x0 !== undefined)
     ? { point: sympify(opts.x0 ?? 0), value: S.Zero, terms: opts.n ?? 6 } : undefined;
   const viaHints = dsolveRaw(eq, fx, opts.hint, opts.xi !== undefined && opts.eta !== undefined ? { xi: opts.xi, eta: opts.eta } : undefined, series);
-  // SymPy raises NotImplementedError when no hint matches
-  if (!viaHints.length) throw new NotImplementedError('dsolve: unsupported equation');
+  if (!viaHints.length) {
+    // SymPy raises ValueError for a requested hint that does not match the equation, NotImplementedError otherwise
+    const hint = opts.hint;
+    if (hint !== undefined && !['default', 'best'].includes(hint) && !classifyOdeHints(eq, fx).includes(hint)) throw new RangeError(`ODE ${eq.toString()} does not match hint ${hint}`);
+    throw new NotImplementedError('dsolve: unsupported equation');
+  }
   const ics = opts.ics;
   if (!ics?.length) return viaHints.length === 1 ? first(viaHints) : viaHints;
   for (const [condition, v] of ics) initialCondition(fx, x, condition, v);

@@ -1024,14 +1024,14 @@ function solveModular(f: Expr, symbol: Sym, domain: SetExpr): SetExpr {
   const n = new Dummy('n', { integer: true });
   const [fX, gN] = invertModular(modterm, rhs, n, symbol);
   if (fX.equals(modterm) && gN.equals(rhs)) return unsolved;
-  if (!(gN instanceof SetExpr)) return unsolved;
-  if (fX.equals(symbol)) return domain === Integers ? gN : intersection(domain, gN);
-  if (gN instanceof ImageSet) {
-    const solutions = solveset(add(fX, mul(-1, gN.expr)), symbol, Integers);
-    const lambdaOf = (e: Expr): LambdaNode => new LambdaNode([gN.variable, e]);
+  const values = cast(gN, SetExpr, 'modular solutions');
+  if (fX.equals(symbol)) return domain === Integers ? values : intersection(domain, values);
+  if (values instanceof ImageSet) {
+    const solutions = solveset(add(fX, mul(-1, values.expr)), symbol, Integers);
+    const lambdaOf = (e: Expr): LambdaNode => new LambdaNode([values.variable, e]);
     const solSet = solutions instanceof FiniteSet
-      ? union(...solutions.args.map((sol) => ImageSet.of(lambdaOf(sol), ...gN.baseSets)))
-      : ImageSet.of(lambdaOf(solutions), ...gN.baseSets);
+      ? union(...solutions.args.map((sol) => ImageSet.of(lambdaOf(sol), ...values.baseSets)))
+      : ImageSet.of(lambdaOf(solutions), ...values.baseSets);
     return intersection(domain, solSet);
   }
   return unsolved;
