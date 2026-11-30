@@ -16,7 +16,8 @@
  * records the cases that do not type-check (type-errors.json, narrowed.json) and the cases whose
  * generated test disagrees with the replay (unreproduced.json) or does not finish (hangs.json); the next
  * round writes those as `it.todo`. Without UPDATE_CORPUS_TESTS the run only prints the tally: `ONLY=<module substring>`
- * selects cases and `SHOW=<n>` prints the first n tests of the first selected file.
+ * selects cases and `SHOW=<n>` prints the first n tests of the first selected file; `TODOS=<path>` writes the cases that are not passing tests and `PROBE=1` writes the selected cases as `<path>.probe.test.ts` files
+ * (`PROBE=<path>` also writes their line ranges, and `CORPUS_LISTS=<path>` reads the records from one file).
  */
 
 import { createHash } from 'node:crypto';
@@ -213,15 +214,17 @@ it('converts the corpora', async () => {
 
   const gaps = JSON.parse(readFileSync(`${ROOT}tools/sympy-corpus/unittest-known-gaps.json`, 'utf8')) as { timeouts: string[] };
   const timeouts = new Set(gaps.timeouts);
-  const typeErrors = new Set<string>(existsSync(TYPE_ERRORS) && !process.env['CORPUS_RECHECK_TYPES'] ? JSON.parse(readFileSync(TYPE_ERRORS, 'utf8')) as string[] : []);
-  const unreproduced = new Set<string>(existsSync(UNREPRODUCED) && !process.env['CORPUS_RECHECK_TYPES'] ? JSON.parse(readFileSync(UNREPRODUCED, 'utf8')) as string[] : []);
+  // CORPUS_LISTS names one file with the records of an inspection (PROBE) instead of the generator's
+  const lists = process.env['CORPUS_LISTS'] ? JSON.parse(readFileSync(process.env['CORPUS_LISTS'], 'utf8')) as { typeErrors?: string[]; unreproduced?: string[]; narrowed?: string[]; rejected?: string[]; numbers?: string[] } : undefined;
+  const typeErrors = new Set<string>(lists ? lists.typeErrors ?? [] : existsSync(TYPE_ERRORS) && !process.env['CORPUS_RECHECK_TYPES'] ? JSON.parse(readFileSync(TYPE_ERRORS, 'utf8')) as string[] : []);
+  const unreproduced = new Set<string>(lists ? lists.unreproduced ?? [] : existsSync(UNREPRODUCED) && !process.env['CORPUS_RECHECK_TYPES'] ? JSON.parse(readFileSync(UNREPRODUCED, 'utf8')) as string[] : []);
   // source lines whose replay did not finish (generate.ts stops a shard stuck on one case and lists its line)
   const hangs = new Set<string>(existsSync(HANGS) ? JSON.parse(readFileSync(HANGS, 'utf8')) as string[] : []);
   // cases whose values are checked against their runtime classes: those that do not type-check otherwise;
   // rejected: the cases expecting an error whose call the public types reject as well (marked @ts-expect-error:
   // a wrong-typed argument that the test passes on purpose)
   // numbers: the cases whose integers are written as number literals (the API takes Python ints as numbers)
-  const narrowing = (existsSync(NARROWED) && !process.env['CORPUS_RECHECK_TYPES'] ? JSON.parse(readFileSync(NARROWED, 'utf8')) : {}) as { narrowed?: string[]; rejected?: string[]; numbers?: string[] };
+  const narrowing = (lists ?? (existsSync(NARROWED) && !process.env['CORPUS_RECHECK_TYPES'] ? JSON.parse(readFileSync(NARROWED, 'utf8')) : {})) as { narrowed?: string[]; rejected?: string[]; numbers?: string[] };
   const narrowed = new Set<string>(narrowing.narrowed ?? []);
   const rejected = new Set<string>(narrowing.rejected ?? []);
   const numbered = new Set<string>(narrowing.numbers ?? []);
@@ -478,6 +481,23 @@ it('converts the corpora', async () => {
     return p.finish([...p.lines, `for (const v0 of integerInputs(${inputs.start}, ${P.quote(inputs.bits)})) expect(${call}).toBe(${expected});`]);
   };
 
+  /** A recorded call in brief (TRACE_TODOS). */
+  const describe = (n: TraceNode, depth = 0): string => {
+    const arg = (a: unknown): string => (a instanceof tr.Snap ? (depth > 2 ? '..' : describe(a.node, depth + 1)) : typeof a === 'function' ? 'fn' : typeof a === 'bigint' ? `${a}n` : typeof a === 'object' && a !== null ? (Array.isArray(a) ? `[${a.map(arg).join(',')}]` : `{${Object.keys(a).join(',')}}`) : String(a));
+    switch (n.k) {
+      case 'ref': return n.name;
+      case 'call': return `${describe(n.fn, depth)}(${n.args.map(arg).join(', ')})`;
+      case 'new': return `new ${describe(n.cls, depth)}(${n.args.map(arg).join(', ')})`;
+      case 'get': return `${depth > 2 ? '..' : describe(n.obj, depth + 1)}.${String(n.name)}`;
+      case 'method': return `${depth > 2 ? '..' : describe(n.obj, depth + 1)}.${String(n.name)}(${n.args.map(arg).join(', ')})`;
+      default: return `param${n.index}`;
+    }
+  };
+  const describeValue = (v: unknown): string => {
+    const u = tr.unwrap(v);
+    if (typeof u !== 'object' || u === null) return typeof u === 'function' ? 'function' : `${typeof u} ${String(u)}`;
+    return `${(u as object).constructor?.name ?? 'object'} ${tr.quiet(() => { try { return helpers.sympyStr(u).slice(0, 80); } catch { return '?'; } })}`;
+  };
   const out = new Map<string, Generated[]>();
   const tally = new Map<string, number>();
   const count = (k: string): void => { tally.set(k, (tally.get(k) ?? 0) + 1); };
@@ -500,6 +520,7 @@ it('converts the corpora', async () => {
     const base = { id, group, name, src: c.src, expected: c.expected, imports: new Map<string, Set<string>>(), helpers: new Set<string>(), body: [] as string[] };
     const todo = (reason: string): void => {
       count(`todo: ${reason.replace(/\d+/g, 'N').slice(0, 70)}`);
+      if (process.env['TRACE_TODOS']) console.log(`--- ${reason}\n${JSON.stringify(c).slice(0, 500)}\n${tr.results.slice(-Number(process.env["TRACE_TODOS"])).map((r) => `  ${describe(r.node)} -> ${describeValue(r.value)}`).join('\n')}`);
       list.push({ ...base, kind: 'todo', reason });
     };
     if (c.pyFormat !== undefined) return todo('printed with a Python number format');
@@ -889,6 +910,11 @@ it('converts the corpora', async () => {
   }
   console.log([...tally].sort((a, b) => b[1] - a[1]).map(([k, n]) => `${n}\t${k}`).join('\n'));
 
+  if (process.env['TODOS']) {
+    // the cases that are not passing tests, with their reasons (for inspection)
+    const rows = [...out].flatMap(([file, cases]) => cases.filter((c) => c.kind !== 'pass').map((c) => ({ file, kind: c.kind, reason: c.reason, group: c.group, src: c.src, expected: c.expected, id: c.id })));
+    writeFileSync(process.env['TODOS'], JSON.stringify(rows, null, 1));
+  }
   if (process.env['UPDATE_CORPUS_TESTS']) {
     // this shard's files; generate.ts type-checks all of them and records the cases with a type error
     const ranges: [string, [number, number, string][]][] = [];
@@ -900,6 +926,15 @@ it('converts the corpora', async () => {
     }
     const raisingCases = [...converted].filter(([, v]) => v.raises).map(([id]) => id);
     writeFileSync(process.env['CORPUS_PART'] ?? `${ROOT}node_modules/.corpus-part.json`, JSON.stringify({ ranges, raisingCases }));
+  } else if (process.env['PROBE']) {
+    // the files of the selected cases beside the generated ones, to type-check and run them (for inspection)
+    const ranges: [string, [number, number, string][]][] = [];
+    for (const [file, cases] of out) {
+      const { text, lines } = render(file, cases);
+      writeFileSync(`${TESTS}${file}.probe.test.ts`, text);
+      ranges.push([`${TESTS}${file}.probe.test.ts`, lines]);
+    }
+    if (process.env['PROBE'] !== '1') writeFileSync(process.env['PROBE'], JSON.stringify({ ranges, raisingCases: [...converted].filter(([, v]) => v.raises).map(([id]) => id) }));
   } else if (process.env['SHOW']) {
     const [file, cases] = [...out][0] ?? [];
     if (file !== undefined && cases !== undefined) console.log(render(file, cases.slice(0, Number(process.env['SHOW']))).text);

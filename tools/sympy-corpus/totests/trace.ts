@@ -242,18 +242,14 @@ function traceCallback(f: (...a: unknown[]) => unknown): (...a: unknown[]) => un
     depth = 0;
     const created: Node[] = [];
     log = created;
-    // an argument (and an item of it) is a parameter only inside the callback: afterwards it has its earlier provenance again
+    // an argument, an item of it or an object read from it is a parameter only inside the callback: afterwards every
+    // object has its earlier provenance again
     const earlier: [object, Node | undefined][] = [];
     const savedJournal = journal;
     journal = earlier;
-    let wrapped: unknown[];
-    try {
-      wrapped = args.map((a, i) => wrapOut(a, { k: 'param', fn: info, index: i }));
-    } finally {
-      journal = savedJournal;
-    }
     const start = results.length;
     try {
+      const wrapped = args.map((a, i) => wrapOut(a, { k: 'param', fn: info, index: i }));
       const result = f.apply(this, wrapped);
       for (let i = start; i < results.length; i++) madeInCallback.add((results[i] as { node: Node }).node);
       // the last library result inside the callback, when the callback returned it
@@ -267,6 +263,7 @@ function traceCallback(f: (...a: unknown[]) => unknown): (...a: unknown[]) => un
     } finally {
       depth = savedDepth;
       log = savedLog;
+      journal = savedJournal;
       for (const [o, n] of earlier.reverse()) {
         if (n === undefined) nodeOf.delete(o);
         else nodeOf.set(o, n);
