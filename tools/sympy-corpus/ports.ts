@@ -58,22 +58,12 @@ sj.converter.set(MyList2, (l: MyList2) => sj.Matrix.of([...l].map((v) => [v])));
 
 // ---- sympy.simplify.simplify -------------------------------------------------------------
 
-/**
- * def my_measure(expr):
- *     count = count_ops(expr, visual=True).subs(POW, 10)
- *     count = count.replace(Symbol, type(S.One))
- */
-function myMeasure(e: Expr): Expr {
-  const count = sj.subs(sj.countOps(e, { visual: true }), [[new sj.Sym('POW'), 10]]);
-  return sj.replace(count, (u) => u instanceof sj.Sym, () => sj.S.One) as Expr;
-}
-
 /** A port, or one port per occurrence of a doctest source that occurs after different setup lines. */
 /** The simplify docstring example with a custom measure that penalizes powers. */
 function simplifyWithMeasure(): unknown {
   const [a, b] = sym('a b', { positive: true });
   const g = sj.add(sj.log(a!), sj.log(b!), sj.mul(sj.log(a!), sj.log(sj.pow(b!, -1))));
-  return sj.simplify(g, { measure: myMeasure });
+  return sj.simplify(g, { measure: sympyChecks.myMeasure });
 }
 
 // ---- sympy.tensor.tensor: dict updates and commutation groups ------------------------
@@ -501,7 +491,7 @@ export const PORTS: Record<string, (() => unknown) | readonly (() => unknown)[]>
 
   // ---- sympy.simplify.fu: a measure given as a lambda ----
   'sympy.simplify.fu:fu(sin(x)/cos(x), measure=lambda x: -x.count_ops()) # maximize op count': () =>
-    sj.fu(sj.mul(sj.sin(x), sj.pow(sj.cos(x), -1)), { measure: (e: Expr) => -sj.countOps(e) }),
+    sj.fu(sj.mul(sj.sin(x), sj.pow(sj.cos(x), -1)), { measure: sympyChecks.negatedCountOps }),
 
   // ---- sympy.sets: Range and DisjointUnion objects (the extractor does not serialize them) ----
   'sympy.sets.fancysets:Range(0, 10, 2).intersect(Interval(3, 7))': () => sj.Intersection(sj.Range.of(0, 10, 2), sj.Interval.of(3, 7)),

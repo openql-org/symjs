@@ -6645,6 +6645,8 @@ export const ADAPTERS: Record<string, Adapter> = {
     // a Python function argument is no node of the tree
     const patterns = args.filter((a) => !(a instanceof JsFunc));
     if (!args.length && self instanceof Expr) return self.has();
+    // a SymPy function that is no class (sqrt) is the public function of the same name
+    if (args.length === 1 && args[0] instanceof JsFunc && args[0].name === 'sqrt' && self instanceof Expr) return self.has(sj.sqrt);
     if (!patterns.length) return false;
     // the library's own has() when the patterns are expressions
     const exprs = patterns.every((a) => a instanceof Expr) ? patterns as Expr[] : undefined;

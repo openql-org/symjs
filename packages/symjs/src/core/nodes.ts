@@ -660,6 +660,9 @@ function headOf(e: Expr): Head {
   return head;
 }
 
+/** A pattern of `Expr.has`: an expression; a string or a function is no expression (a `SymFunction` class selects its applications). */
+export type HasPattern = Expr | string | ((...args: never[]) => unknown);
+
 /** An item of fromiter's argument: an expression, or a number sympified. */
 function fromiterItem(v: unknown): Expr {
   if (v instanceof Expr) return v;
@@ -1166,6 +1169,9 @@ export abstract class Expr {
   /**
    * Checks for any of the operands as a subexpression, subsum, or subproduct.
    *
+   * A function class made by `SymFunction` selects its applications. Any other function (`sqrt`, which
+   * builds a power) is no expression and does not occur, like a string.
+   *
    * @param sub - The expression to look for.
    * @param more - Further expressions to look for.
    * @returns Whether one of them occurs; false when no expression is given.
@@ -1179,12 +1185,18 @@ export abstract class Expr {
    * ex`sin(x) + y + 1`.has(ex`z`); // => False
    * ex`sin(x) + y + 1`.has(ex`z`, ex`y`); // => True
    * ex`x`.has(); // => False
+   * ex`sqrt(x)`.has(sqrt); // => False
    * ```
    */
-  has(sub?: Expr | string, ...more: (Expr | string)[]): boolean {
+  has(sub?: HasPattern, ...more: HasPattern[]): boolean {
     if (sub === undefined) return false;
     if (more.length) return this.has(sub) || more.some((p) => this.has(p));
     if (typeof sub === 'string') return false;
+    if (typeof sub === 'function') {
+      const name: unknown = Reflect.get(sub, 'functionName');
+      const applies = (e: Expr): boolean => (e instanceof UndefFn && e.name === name) || e.args.some(applies);
+      return typeof name === 'string' && applies(this);
+    }
     if (this.key === sub.key) return true;
     if (this.constructor === sub.constructor && (this instanceof Add || this instanceof Mul)) {
       const commutative = new Set(this.args.filter((a) => a.isCommutative).map((a) => a.key));

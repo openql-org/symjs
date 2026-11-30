@@ -828,6 +828,20 @@ export function negated(x: sj.Expr): sj.Expr {
   return sj.mul(-1, x);
 }
 
+/** The fu doctest's measure `lambda x: -x.count_ops()`. */
+export function negatedCountOps(e: sj.Expr): number {
+  return -sj.countOps(e);
+}
+
+/**
+ * The simplify doctest's `my_measure`: `count_ops(expr, visual=True).subs(POW, 10)` with every other operation
+ * replaced by 1 (`count.replace(Symbol, type(S.One))`).
+ */
+export function myMeasure(expr: sj.Expr): sj.Expr {
+  const count = sj.subs(sj.countOps(expr, { visual: true }), [[new sj.Sym('POW'), 10]]);
+  return sj.xreplace(count, sj.atoms(count, sj.Sym).map((s) => [s, sj.S.One] as const));
+}
+
 /** The sqrt doctest's query `lambda i: i.is_Pow and abs(i.exp) is S.Half`. */
 export function isPowOfHalf(e: sj.Expr): boolean {
   return sj.isInstance(e, 'Pow') && e instanceof sj.Pow && sj.abs(e.exp).equals(sj.S.Half);

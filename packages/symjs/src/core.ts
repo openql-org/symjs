@@ -129,6 +129,7 @@ export type { DefinedFunction, FunctionDefinition } from './core/defun';
 export type {
   ExprKind,
   ExprLike,
+  HasPattern,
   ComplexValue,
   NumericValues,
   EvalfOptions,
