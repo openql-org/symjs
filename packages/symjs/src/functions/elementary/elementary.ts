@@ -305,8 +305,8 @@ const evalTanh: Evaluator = (x) => {
 
 /** Does e contain a function call (an angle that did not evaluate to a multiple of pi)? */
 const hasFn = (e: Expr): boolean => e instanceof Fn || e.args.some(hasFn);
-/** A polar number (exp_polar, polar_lift) among the subexpressions: its Abs and arg do not reduce it. */
-const hasPolar = (e: Expr): boolean => (e instanceof Fn && (e.name === 'exp_polar' || e.name === 'polar_lift')) || e.args.some(hasPolar);
+/** A polar number (exp_polar) among the subexpressions: its Abs and arg do not reduce the sum. */
+const hasPolar = (e: Expr): boolean => (e instanceof Fn && e.name === 'exp_polar') || e.args.some(hasPolar);
 
 const evalLog: Evaluator = (x, ...more) => {
   // log(x, base) written as a call with two arguments (parsed SymPy source)
