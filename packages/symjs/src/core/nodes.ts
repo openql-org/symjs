@@ -412,8 +412,11 @@ export interface Impl {
   orderContains?: (order: Order, expr: Expr) => boolean | 'unknown';
   subsFunction?(expr: Expr, name: string, replacement: (...args: Expr[]) => Expr, arities?: readonly number[]): Expr;
   rebuildOrder?: (args: readonly Expr[]) => Expr;
-  /** The value of a sum or product with finite integer limits, for evalf (registered by calculus/doit); undefined when it is not a number. */
-  evalConcrete?(c: Expr): Expr | undefined;
+  /**
+   * The value of a sum or product with finite integer limits, for evalf (registered by calculus/doit); undefined when it
+   * is not a number. With a precision in bits, an infinite sum without a closed form is summed numerically.
+   */
+  evalConcrete?(c: Expr, prec?: number): Expr | undefined;
   /** Lambert W function (registered by functions/special). */
   lambertW?(x: Expr, k?: number): Expr;
   /** Pattern matching (registered by core/match). */

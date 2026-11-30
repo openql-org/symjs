@@ -969,7 +969,9 @@ export class Permutation extends ExtensionExpr implements Iterable<number> {
         return this.#af.map((j) => seq[j]);
       }
       const k = asInt(x);
-      if (k < 0 || k >= this.size) throw new TypeError(`${k} should be an integer between 0 and ${this.size - 1}`);
+      if (k < 0 || k > this.size) throw new TypeError(`${k} should be an integer between 0 and ${this.size - 1}`);
+      // SymPy indexes the array form with the size itself: IndexError
+      if (k === this.size) throw new RangeError('list index out of range');
       return this.#af[k];
     }
     return this.mul(new Permutation(new Cycle(...i.map((v) => asInt(v))), { size: this.size }));

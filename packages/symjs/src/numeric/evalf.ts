@@ -529,7 +529,7 @@ export function evalfPrec(e: Expr, prec: number, values?: NumericValues, chop?: 
     }
     // SymPy Sum._eval_evalf and Product._eval_evalf: a sum with finite limits is evaluated term by term
     if (x instanceof Concrete) {
-      const v = impl.evalConcrete?.(x);
+      const v = impl.evalConcrete?.(x, prec);
       if (v !== undefined) return go(v);
     }
     if (x instanceof Integral && x.args.length === 4 && x.freeSymbols().size === 0) {

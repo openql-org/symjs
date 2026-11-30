@@ -39,7 +39,7 @@ import { countComplexRoots, isolateComplexRootsSqf, isolateRealRoots, isolateRea
 import { UPoly, polyCoefficients, polyHooks, preprocessRootCoefficients, roots as rootsOf } from './poly';
 import { CoercionFailed, EX, QQ, ZZ, groundRational } from './domains';
 import type { Domain } from './domains';
-import { ComputationFailed, GeneratorsError, GeneratorsNeeded, MultivariatePolynomialError, OptionError, UnificationFailed } from './polyerrors';
+import { ComputationFailed, GeneratorsError, GeneratorsNeeded, MultivariatePolynomialError, NotReversible, OptionError, UnificationFailed } from './polyerrors';
 import { gfDiv, gfFactor, gfFactorSqf, gfGcd, gfLcm, gfGcdex, gfQuoGround, gfSqfList, gfSqfPart } from './galoistools';
 import { isprime } from '../ntheory/primetest';
 import { fact } from '../core/exprfacts';
@@ -2758,10 +2758,13 @@ export class Poly {
    *
    * @param n - Exponent or degree.
    * @returns The truncated multiplicative inverse.
+   * @throws NotReversible when the constant term is not a unit of the coefficient ring.
    * @see SymPy `sympy.polys.polytools.Poly.revert`
    */
   revert(n: number): Poly {
     const x = this.univariate();
+    const tc = this.TC();
+    if (!this.getDomain().isField && !tc.equals(S.One) && !tc.equals(S.NegOne)) throw new NotReversible('only units are reversible in a ring');
     if(this.finiteModulus !== undefined){
       let g=this.like(1).quoGround(this.TC());
       for(let precision=2;precision<2*n;precision*=2){
