@@ -251,6 +251,15 @@ it('converts the corpora', async () => {
       return hv.map((x) => toPublic(x, kinds));
     }
     if (hv instanceof H.JsDict) return new Map(hv.entries.map(([k, x]) => [toPublic(k, kinds), toPublic(x, kinds)]));
+    // a set of frozensets that the library gives as an array of arrays (the clauses of a CNF): the kinds 's' and 'f'
+    if (hv instanceof H.JsSet && hv.items.length > 0 && hv.items.every((x) => x instanceof H.JsFrozenSet)) {
+      kinds.push('s');
+      return hv.items.map((x) => toPublic(x, kinds));
+    }
+    if (hv instanceof H.JsFrozenSet) {
+      kinds.push('f');
+      return hv.items.map((x) => toPublic(x, kinds));
+    }
     if (hv instanceof H.JsSet) return new Set(hv.items.map((x) => toPublic(x, kinds)));
     return hv;
   };

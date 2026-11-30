@@ -1501,7 +1501,7 @@ function decide(prop: Expr, d: Decider): Tri {
   if (prop instanceof AppliedPredicate) {
     // a method registered for the classes of a relation's sides (SymPy's dispatched _eval_is_eq, _eval_is_ge) decides first
     if (prop.args.length === 2) {
-      const decided = dispatchRegistered(prop.function ?? Q[prop.predicate], prop.args, d.assumptions);
+      const decided = dispatchRegistered(prop.function, prop.args, d.assumptions);
       if (decided !== undefined) return decided;
     }
     const rel = relationFact(prop, true);

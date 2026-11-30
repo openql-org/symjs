@@ -524,3 +524,10 @@ it('distinguishes string patterns and handles explicit derivative hints', () => 
   expect(x.has('x')).toBe(false);
   expect(new sj.Derivative([x, x]).doit({ deep: true }).equals(1)).toBe(true);
 });
+
+it('compares an expression with a value that is not an expression as unequal', () => {
+  // SymPy: Integer(1) == '1' is False (Basic.__eq__ does not parse strings)
+  expect(Rational.of(1).equals('1')).toBe(false);
+  expect(new sj.Sym('x').equals(null)).toBe(false);
+  expect(Rational.of(1).equals(1n)).toBe(true);
+});

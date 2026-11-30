@@ -6,7 +6,7 @@
  * SymPy's doctests and unit tests (`*.corpus.test.ts`).
  *
  * Expressions print with symjs's `str`. A JS array stands for a Python list or tuple: `brackets`
- * gives the kind of each array in preorder (`l` list, `t` tuple; arrays beyond it are lists). A
+ * gives the kind of each array in preorder (`l` list, `t` tuple, `s` set, `f` frozenset; arrays beyond it are lists). A
  * `Map` is a dict, a `Set` a set, `true`/`false` print as `True`/`False`, and the absent results
  * (`'unknown'`, `NoMatch`, `Unsolved`, `null`) as `None`.
  */
@@ -86,9 +86,11 @@ function format(v: unknown, kinds: Kinds): string {
   if (v === 'unknown' || v === null || v === undefined || sj.isNoMatch(v) || sj.isUnsolved(v)) return 'None';
   if (v instanceof Error) return v.message;
   if (Array.isArray(v)) {
-    const isList = kinds.take() === 'l';
+    const kind = kinds.take();
     const items = v.map((x: unknown) => item(x, kinds));
-    if (isList) return `[${items.join(', ')}]`;
+    if (kind === 'l') return `[${items.join(', ')}]`;
+    if (kind === 's') return items.length ? `{${items.join(', ')}}` : 'set()';
+    if (kind === 'f') return items.length ? `frozenset({${items.join(', ')}})` : 'frozenset()';
     return items.length === 1 ? `(${items[0]},)` : `(${items.join(', ')})`;
   }
   if (v instanceof Map) return `{${[...v].map(([k, x]) => `${item(k, kinds)}: ${item(x, kinds)}`).join(', ')}}`;

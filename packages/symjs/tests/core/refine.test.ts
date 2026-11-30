@@ -1046,3 +1046,31 @@ describe('runtime predicate registration', () => {
     }
   });
 });
+
+describe('methods registered for the classes of a relation', () => {
+  class Wrapped extends sj.ExtensionExpr {
+    constructor(arg: sj.ExprLike) {
+      super('Wrapped', [sj.sympify(arg)]);
+    }
+    withArgs(args: readonly sj.Expr[]): sj.Expr {
+      return new Wrapped(defined(args[0]));
+    }
+    get value(): sj.Expr {
+      return defined(this.args[0]);
+    }
+  }
+  // SymPy: @dispatch(MyExpr, MyExpr) def _eval_is_ge(a, b): return is_ge(a.value, b.value)
+  Q.ge.register([Wrapped, Wrapped], (a, b, assumptions) => sj.isGe(a.value, b.value, assumptions));
+
+  it('decide isGe and the relations defined by it', () => {
+    expect(sj.isGe(new Wrapped(2), new Wrapped(1))).toBe(true);
+    expect(sj.isLe(new Wrapped(1), new Wrapped(2))).toBe(true);
+    expect(sj.isLt(new Wrapped(2), new Wrapped(1))).toBe(false);
+    expect(ask(sj.Ge(new Wrapped(2), new Wrapped(1)))).toBe(true);
+  });
+  it('leave an undecided relation to the built-in rules', () => {
+    expect(sj.isGe(new Wrapped(x), new Wrapped(y))).toBe('unknown');
+    expect(sj.isGe(new Wrapped(x), new Wrapped(x))).toBe(true);
+    expect(sj.isGe(new Wrapped(1), x)).toBe('unknown');
+  });
+});
