@@ -6683,12 +6683,14 @@ export const ADAPTERS: Record<string, Adapter> = {
       return new JsTuple([matrix, new JsDict([...changes])]);
     }
     if (self instanceof Matrix) return self.replace(q, value, { exact: kw['exact'] === undefined ? undefined : Boolean(kw['exact']), apply: applyFn });
-    const r = sj.replace(asExpr(self), q, value, {
-      exact: kw['exact'] === undefined ? undefined : Boolean(kw['exact']),
-      map: Boolean(kw['map']),
-      simultaneous: kw['simultaneous'] !== false,
-      apply: applyFn,
-    });
+    // the options the doctest gives; a function class as the replacement needs its constructor
+    const options = {
+      ...(kw['exact'] === undefined ? {} : { exact: Boolean(kw['exact']) }),
+      ...(kw['map'] ? { map: true } : {}),
+      ...(kw['simultaneous'] === false ? { simultaneous: false } : {}),
+      ...(typeof value === 'object' && !(value instanceof Expr) && 'fn' in value ? { apply: applyFn } : {}),
+    };
+    const r = Object.keys(options).length ? sj.replace(asExpr(self), q, value, options) : sj.replace(asExpr(self), q, value);
     if (Array.isArray(r)) return new JsTuple([r[0], new JsDict([...r[1]])]);
     return r;
   },
@@ -6892,6 +6894,7 @@ export const ADAPTERS: Record<string, Adapter> = {
     if (args.some((a) => a instanceof FnClass || a instanceof TypeRef || a instanceof UFnClass)) {
       return new JsSet(sj.find(asExpr(self), pred));
     }
+    if (!args.length) return new JsSet(sj.atoms(self instanceof JsTuple ? expressionContainer(self) : asExpr(self)));
     return new JsSet(sj.atoms(self instanceof JsTuple ? expressionContainer(self) : asExpr(self), pred));
   },
   '.as_ordered_terms': (args, kw, self) => {
