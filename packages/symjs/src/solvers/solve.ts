@@ -2397,7 +2397,7 @@ function findrootSecant(f: Expr, x: Sym, start: Expr, dps: number, verify: boole
   const tol = 2 ** (11 - bits);
   const value = (z: Mpc): Mpc => {
     try {
-      return evalMp(f, bits, (s) => (s === x ? z : undefined));
+      return evalMp(f, bits, (s) => (s.key === x.key ? z : undefined));
     } catch (error) {
       if (!(error instanceof TypeError)) throw error;
       // a function without a fixed-precision evaluation is evaluated as an expression

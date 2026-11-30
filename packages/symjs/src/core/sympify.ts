@@ -124,11 +124,12 @@ function sympifyAny(x: unknown, strict = false): unknown {
       // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- converter entries are keyed by class, and x is an instance of that class (found on its prototype chain)
       if (conv) return conv(x as never);
     }
-    if (strict) throw new SympifyError(`Cannot convert ${String(x)} to an expression`, x);
     const item = (v: unknown): unknown => (v instanceof Expr || typeof v === 'number' || typeof v === 'bigint' || (v !== null && typeof v === 'object') ? sympifyAny(v) : v);
-    if (Array.isArray(x)) return x.map(item);
-    if (x instanceof Map) return new Map([...x].map(([k, v]) => [item(k), item(v)]));
-    if (x instanceof Set) return new Set([...x].map(item));
+    if (!strict) {
+      if (Array.isArray(x)) return x.map(item);
+      if (x instanceof Map) return new Map([...x].map(([k, v]) => [item(k), item(v)]));
+      if (x instanceof Set) return new Set([...x].map(item));
+    }
   }
   throw new SympifyError(`Cannot convert ${String(x)} to an expression`, x);
 }

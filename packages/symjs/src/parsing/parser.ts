@@ -564,7 +564,7 @@ class Parser {
   /** Whether the token at an index is an arithmetic operator. */
   private arithmeticAt(index: number): boolean {
     const t = this.tokens[index];
-    return t !== undefined && t.t === 'op' && ['+', '-', '*', '/', '**'].includes(t.v);
+    return t?.t === 'op' && ['+', '-', '*', '/', '**'].includes(t.v);
   }
   private peek(): Token {
     // the end token stops every rule, so the parser never reads past it
