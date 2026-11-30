@@ -8,6 +8,7 @@
 import { describe, expect, it } from 'vitest';
 import { ShapeError } from '../../src/core/errors';
 import { MutableDenseMatrix } from '../../src/matrices/mutable';
+import { Lambda, add, mul, symbols } from '../../src';
 
 const s = (e: unknown): string => String(e);
 
@@ -16,6 +17,12 @@ describe('matrices', () => {
     const m = MutableDenseMatrix.fromFunction(2, 2, (i, j) => i + j);
     expect(m instanceof MutableDenseMatrix).toBe(true);
     expect(String(m)).toBe('Matrix([[0, 1], [1, 2]])');
+  });
+  it('MutableDenseMatrix.fromFunction with a Lambda', () => {
+    const [i, j] = symbols('i j');
+    const m = MutableDenseMatrix.fromFunction(2, 2, Lambda([i, j], add(mul(2, i), j)));
+    expect(m instanceof MutableDenseMatrix).toBe(true);
+    expect(String(m)).toBe('Matrix([[0, 1], [2, 3]])');
   });
 });
 

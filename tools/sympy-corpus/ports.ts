@@ -293,7 +293,8 @@ export const PORTS: Record<string, (() => unknown) | readonly (() => unknown)[]>
     sj.replace(sj.parseMathematica('F[7,5,3]'), { fn: 'F' }, (...args: Expr[]) => sj.mul(sj.Max(...args), sj.Min(...args))),
   // ---- sympy.matrices.sparsetools: s = lambda d: (1 + d)**2, a function of the position on the diagonal
   'sympy.matrices.sparsetools:banded(5, {0: s, 2: s, -2: 2})': () => {
-    const s = (d: number) => sj.pow(sj.add(1, d), 2);
+    const d = new sj.Sym('d');
+    const s = sj.Lambda(d, sj.pow(sj.add(1, d), 2));
     return sj.banded(5, new Map<number, sj.BandedValue>([[0, s], [2, s], [-2, 2]]));
   },
   // ---- sympy.printing.printer: custom LaTeX of a node (SymPy's _latex(self, printer)); the subcomponents printed with

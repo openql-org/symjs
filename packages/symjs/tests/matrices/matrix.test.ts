@@ -7,7 +7,7 @@
 // values are SymPy 1.14 results.
 
 import { describe, expect, it, vi } from 'vitest';
-import { type Expr, type ExprLike, fn, type FnName, I, Matrix, mul, MutableMatrix, NonInvertibleMatrixError, NonSquareMatrixError, parse, pi, Rational, ShapeError, sqrt, symbols } from '../../src';
+import { add, type Expr, type ExprLike, fn, type FnName, I, Lambda, Matrix, mul, pow, MutableMatrix, NonInvertibleMatrixError, NonSquareMatrixError, parse, pi, Rational, ShapeError, sqrt, symbols } from '../../src';
 import { inspect } from 'node:util';
 import { sympifyMethod } from '../../src/core/sympify';
 
@@ -432,6 +432,12 @@ describe('matrix corpus gaps', () => {
     expect(Matrix.zeros(2).isIdentity).toBe(false);
     expect(Matrix.of([[1, x], [0, 1]]).isIdentity).toBe(false);
     expect(Matrix.of([[parse('1.0')]]).isIdentity).toBe(false);
+  });
+
+  it('fromFunction takes a Lambda of the row and column index', () => {
+    const [i, j] = symbols('i j');
+    expect(s(Matrix.fromFunction(2, 2, Lambda([i, j], mul(i, pow(add(j, 1), -1)))))).toBe('Matrix([[0, 0], [1, 1/2]])');
+    expect(s(Matrix.fromFunction(2, 3, Lambda([i, j], add(mul(3, i), j))))).toBe('Matrix([[0, 1, 2], [3, 4, 5]])');
   });
 
   it('rejects invalid dimensions and nonintegral indices', () => {

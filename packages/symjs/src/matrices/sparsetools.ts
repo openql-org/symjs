@@ -9,6 +9,7 @@
 import { at } from '../core/guard';
 import { Expr, Float, Rational, type ExprLike } from '../core/nodes';
 import { sympify } from '../core/sympify';
+import { LambdaNode } from '../core/lambda';
 import { asInt, type IntLike } from '../ntheory/intutil';
 import { Matrix, type MatrixPosition } from './matrix';
 import { MutableSparseMatrix } from './sparse';
@@ -18,7 +19,7 @@ import { MutableSparseMatrix } from './sparse';
  * function of the position on the diagonal, a list of entries (a nested
  * list is a block), or a matrix repeated as blocks along it.
  */
-export type BandedValue = ExprLike | Matrix | ((i: number) => ExprLike) | readonly BandedEntry[];
+export type BandedValue = ExprLike | Matrix | ((i: number) => ExprLike) | LambdaNode | readonly BandedEntry[];
 /** An entry of a list diagonal: a scalar, or a block (a matrix or nested lists). */
 export type BandedEntry = ExprLike | Matrix | readonly ExprLike[] | readonly (readonly ExprLike[])[];
 /** The diagonals of `banded`, by offset (positive above the main diagonal). */
@@ -133,6 +134,9 @@ export function banded(...args: BandedArgs): MutableSparseMatrix {
       if (rest) throw new RangeError('sequence does not fit an integral number of times in the matrix');
       const step = Math.min(v.rows, v.cols);
       for (let i = 0; i < times; i++, r += step, c += step) putBlock(r, c, v);
+    } else if (v instanceof LambdaNode) {
+      put(r, c, undefined);
+      undone.push([d, (i) => v.call(i)]);
     } else if (typeof v === 'function') {
       put(r, c, undefined);
       undone.push([d, v]);

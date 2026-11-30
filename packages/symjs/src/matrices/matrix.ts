@@ -18,6 +18,7 @@ import type { Truth } from '../core/truth';
 import { toTruth, truthAnd } from '../core/truth';
 import { isIntegerQ, isNonNegative, isPositive, isZero } from '../core/assumptions';
 import { sympifyMethod } from '../core/sympify';
+import { LambdaNode } from '../core/lambda';
 import { conjugate, fn } from '../functions/elementary/elementary';
 import { evalf, lambdify, toComplex } from '../numeric/evalf';
 import { asInt } from '../ntheory/intutil';
@@ -95,6 +96,19 @@ const range = (a: number, b: number): number[] => Array.from({ length: Math.max(
 export function classof(a: { readonly classPriority: number }, b: { readonly classPriority: number }): Function {
   if (typeof a.classPriority !== 'number' || typeof b.classPriority !== 'number') throw new TypeError('Incompatible matrix classes');
   return a.classPriority > b.classPriority ? a.constructor : b.constructor;
+}
+
+
+/** The entries of a matrix as a function of the row and column index: a JavaScript function or a `Lambda` of two variables. */
+export type MatrixEntryFunction = ((i: number, j: number) => ExprLike) | LambdaNode;
+
+/**
+ * The JavaScript function of an entry function.
+ * @param f - A JavaScript function or a `Lambda` of the row and column index.
+ * @returns The function that gives the entry at a row and column index.
+ */
+export function entryFunction(f: MatrixEntryFunction): (i: number, j: number) => ExprLike {
+  return f instanceof LambdaNode ? (i, j) => f.call(i, j) : f;
 }
 
 /**
@@ -237,14 +251,24 @@ export class Matrix {
    * Build from a generator f(i, j).
    * @param rows - The number of rows.
    * @param cols - The number of columns.
-   * @param f - The function to apply to the entries.
+   * @param f - The function of the row and column index that gives each entry: a JavaScript function or a `Lambda` of two variables.
    * @returns The resulting matrix.
    * @throws RangeError when a dimension is negative or nonintegral.
+   * @see SymPy `sympy.matrices.dense.Matrix` (the form `Matrix(rows, cols, function)`)
+   * @example
+   * ```ts
+   * import { Lambda, Matrix, div, symbols } from '@symjs/symjs';
+   *
+   * const [i, j] = symbols('i j');
+   * Matrix.fromFunction(2, 2, (r, c) => 2 * r + c); // => Matrix([[0, 1], [2, 3]])
+   * Matrix.fromFunction(2, 2, Lambda([i, j], div(i, j.add(1)))); // => Matrix([[0, 0], [1, 1/2]])
+   * ```
    */
-  static fromFunction(rows: number, cols: number, f: (i: number, j: number) => ExprLike): Matrix {
+  static fromFunction(rows: number, cols: number, f: MatrixEntryFunction): Matrix {
     if (!Number.isSafeInteger(rows) || !Number.isSafeInteger(cols) || rows < 0 || cols < 0) throw new RangeError('Matrix dimensions must be nonnegative integers');
     const data: Expr[] = [];
-    for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++) data.push(sympify(f(i, j)));
+    const entry = entryFunction(f);
+    for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++) data.push(sympify(entry(i, j)));
     return new Matrix(rows, cols, data);
   }
 

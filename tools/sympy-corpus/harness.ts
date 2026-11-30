@@ -2741,6 +2741,9 @@ const exprMethod =
     if (args.length !== 0) throw new Unsupported('arity');
     return f(asExpr(self));
   };
+/** An argument of a sparse matrix constructor: a Python lambda of the indices is a Lambda. */
+const sparseArgument = (a: unknown): unknown => (a instanceof JsLambda ? lambdaAsNode(a) : toJs(a, true));
+
 const matrixMethod =
   (f: (m: Matrix, args: unknown[]) => unknown): Adapter =>
   (args, kw, self) => {
@@ -2748,17 +2751,6 @@ const matrixMethod =
     if (!(self instanceof Matrix)) throw new Unsupported('expected a Matrix');
     return f(self, args);
   };
-
-/** Python str() of a list of roots with multiplicity -> SymPy dict {root: multiplicity}. */
-function rootsDict(rs: Expr[]): JsDict {
-  const m = new Map<string, [Expr, number]>();
-  for (const r of rs) {
-    const e = m.get(r.key);
-    if (e) e[1]++;
-    else m.set(r.key, [r, 1]);
-  }
-  return new JsDict([...m.values()].map(([r, k]) => [r, k] as const));
-}
 
 function diffArgs(e: Expr, rest: unknown[], evaluate = true): Expr {
   // a count that is not a number goes with its variable as a pair: diff(f, x, n) takes n as another variable
@@ -6105,7 +6097,7 @@ export const ADAPTERS: Record<string, Adapter> = {
     if (a === undefined) return Matrix.zeros(0, 0);
     if (a instanceof sj.Rational && args[1] instanceof sj.Rational && args[2] instanceof JsLambda) {
       const f = args[2];
-      return Matrix.fromFunction(Number(a.p), Number(args[1].p), (i, j) => f.call(sj.Rational.of(i), sj.Rational.of(j)));
+      return Matrix.fromFunction(Number(a.p), Number(args[1].p), lambdaAsNode(f) as sj.Lambda);
     }
     if (a instanceof sj.Rational && args[1] instanceof sj.Rational && args[2] instanceof JsTuple) {
       const r = Number(a.p);
@@ -6116,10 +6108,16 @@ export const ADAPTERS: Record<string, Adapter> = {
     throw new Unsupported('Matrix constructor');
   },
   // SymPy's sparse constructor forms: (rows, cols, dict | list | lambda), (None, data), a ragged list of rows
-  SparseMatrix: (args, kw) => (noKw(kw), new sj.SparseMatrix(...(args.map((a) => toJs(a, true)) as sj.SparseMatrixArgs))),
-  MutableSparseMatrix: (args, kw) => (noKw(kw), new sj.MutableSparseMatrix(...(args.map((a) => toJs(a, true)) as sj.SparseMatrixArgs))),
-  ImmutableSparseMatrix: (args, kw) => (noKw(kw), new sj.ImmutableSparseMatrix(...(args.map((a) => toJs(a, true)) as sj.SparseMatrixArgs))),
+  SparseMatrix: (args, kw) => (noKw(kw), new sj.SparseMatrix(...(args.map(sparseArgument) as sj.SparseMatrixArgs))),
+  MutableSparseMatrix: (args, kw) => (noKw(kw), new sj.MutableSparseMatrix(...(args.map(sparseArgument) as sj.SparseMatrixArgs))),
+  ImmutableSparseMatrix: (args, kw) => (noKw(kw), new sj.ImmutableSparseMatrix(...(args.map(sparseArgument) as sj.SparseMatrixArgs))),
   jordan_cell: (args, kw) => (noKw(kw), sj.jordanBlock(intArg(args[1]), asExpr(args[0]))),
+  // a diagonal given by a Python lambda of the position is a Lambda
+  banded: (args, kw) => {
+    const diagonals = (a: unknown): unknown => a instanceof JsDict ? new Map(a.entries.map(([k, v]) => [toJs(k, true), v instanceof JsLambda ? lambdaAsNode(v) : toJs(v, true)])) : toJs(a, true);
+    const options = Object.fromEntries(Object.entries(kw).map(([k, v]) => [k, toJs(v, true)]));
+    return sj.banded(...([...args.map(diagonals), ...(Object.keys(options).length ? [options] : [])] as sj.BandedArgs));
+  },
   matrix_multiply_elementwise: (args, kw) => (noKw(kw), sj.multiplyElementwise(args[0] as Matrix, args[1] as Matrix)),
   '.diag': (args, kw, self) => {
     if (!(self instanceof TypeRef)) throw new Unsupported('diag on instance');
@@ -6142,8 +6140,7 @@ export const ADAPTERS: Record<string, Adapter> = {
     const r = intArg(args[0]);
     const c = intArg(args[1]);
     const d = args[2] as JsDict;
-    const m = new Map(d.entries.map(([k, v]) => [(k as JsTuple).items.map(intArg).join(','), asExpr(v)] as const));
-    return Matrix.fromFunction(r, c, (i, j) => m.get(`${i},${j}`) ?? 0);
+    return Matrix.fromDok(r, c, new Map(d.entries.map(([k, v]) => [(k as JsTuple).items.map(intArg) as [number, number], asExpr(v)] as const)));
   }, kw),
   '.copy': matrixMethod((m) => m),
   '.row_list': (_args, kw, self) => {
@@ -6182,32 +6179,12 @@ export const ADAPTERS: Record<string, Adapter> = {
     const lam = new Sym(name);
     return sj.Poly.from(m.charpoly(lam), [lam], { pure: true });
   }),
-  '.todok': matrixMethod((m) => {
-    const out: (readonly [unknown, unknown])[] = [];
-    const [r, c] = m.shape;
-    for (let i = 0; i < r; i++) for (let j = 0; j < c; j++) {
-      const v = m.get(i, j);
-      if (!(v instanceof sj.Rational && v.isZero)) out.push([new JsTuple([i, j]), v]);
-    }
-    return new JsDict(out);
-  }),
-  '.todod': matrixMethod((m) => {
-    const out: (readonly [unknown, unknown])[] = [];
-    const [r, c] = m.shape;
-    for (let i = 0; i < r; i++) {
-      const row: (readonly [unknown, unknown])[] = [];
-      for (let j = 0; j < c; j++) {
-        const v = m.get(i, j);
-        if (!(v instanceof sj.Rational && v.isZero)) row.push([j, v]);
-      }
-      if (row.length) out.push([i, new JsDict(row)]);
-    }
-    return new JsDict(out);
-  }),
+  '.todok': matrixMethod((m) => fromJs(m.todok())),
+  '.todod': matrixMethod((m) => fromJs(m.todod())),
   '.connected_components': matrixMethod((m) => new JsList(sj.connectedComponents(m).map((c) => new JsList(c)))),
   '.strongly_connected_components': matrixMethod((m) => new JsList(sj.stronglyConnectedComponents(m).map((c) => new JsList(c)))),
   '.condition_number': matrixMethod((m) => sj.conditionNumber(m)),
-  '.left_eigenvects': matrixMethod((m) => new JsList(sj.eigenvects(m.transpose()).map(([v, k, vs]) => new JsTuple([v, k, new JsList(vs.map((x) => x.transpose()))])))),
+  '.left_eigenvects': matrixMethod((m) => new JsList(sj.leftEigenvects(m).map(([v, k, vs]) => new JsTuple([v, k, new JsList(vs)])))),
   eye: (args, kw) => (noKw(kw), Matrix.eye(Number((args[0] as sj.Rational).p))),
   ones: (args, kw) => {
     noKw(kw);
@@ -7548,8 +7525,9 @@ export const ADAPTERS: Record<string, Adapter> = {
   '.adjugate': matrixMethod((m) => m.adjugate()),
   '.trace': matrixMethod((m) => m.trace()),
   '.eigenvals': (args, kw, self) => {
-    const vals = (self as Matrix).eigenvals(true, (kw['error_when_incomplete'] ?? args[0]) !== false);
-    return (kw['multiple'] ?? args[1]) === true ? new JsList(vals) : rootsDict(vals);
+    const errorWhenIncomplete = (kw['error_when_incomplete'] ?? args[0]) !== false;
+    if ((kw['multiple'] ?? args[1]) === true) return new JsList((self as Matrix).eigenvals(true, errorWhenIncomplete));
+    return fromJs((self as Matrix).eigenvals({ errorWhenIncomplete }));
   },
   '.is_symmetric': (_args, kw, self) => {
     if (!(self instanceof Matrix)) throw new Unsupported('expected a Matrix');

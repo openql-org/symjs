@@ -5,7 +5,7 @@
 // Expected values are the str() forms printed by SymPy 1.14.
 
 import { describe, expect, it } from 'vitest';
-import { Float, ImmutableDenseMatrix, ImmutableMatrix, ImmutableSparseMatrix, Matrix, MutableDenseMatrix, MutableSparseMatrix, SparseMatrix, str, symbols } from '../../src';
+import { add, Float, ImmutableDenseMatrix, Lambda, mul, ImmutableMatrix, ImmutableSparseMatrix, Matrix, MutableDenseMatrix, MutableSparseMatrix, SparseMatrix, str, symbols } from '../../src';
 import type { MatrixPosition } from '../../src';
 
 const [x] = symbols('x');
@@ -19,6 +19,12 @@ describe('SparseMatrix', () => {
     expect(String(m)).toBe('Matrix([[0, 1], [2, 3]])');
     m.set(0, 0, 5);
     expect(String(m)).toBe('Matrix([[5, 1], [2, 3]])');
+  });
+
+  it('takes the entries from a Lambda of the row and column index', () => {
+    const [i, j] = symbols('i j');
+    expect(String(new SparseMatrix(2, 2, Lambda([i, j], add(mul(2, i), j))))).toBe('Matrix([[0, 1], [2, 3]])');
+    expect(() => new SparseMatrix(null, null, Lambda([i, j], add(i, j)))).toThrow(RangeError);
   });
 
   it('accepts the constructor forms of SymPy', () => {

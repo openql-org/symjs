@@ -15,14 +15,15 @@ import { Float, Rational } from '../core/nodes';
 import { sympify } from '../core/ops';
 import { at } from '../core/guard';
 import { ImmutableMatrixNode } from './expressions/matexpr';
-import { Matrix, type MatrixPosition } from './matrix';
+import { LambdaNode } from '../core/lambda';
+import { Matrix, entryFunction, type MatrixEntryFunction, type MatrixPosition } from './matrix';
 import { MutableDenseMatrix } from './mutable';
 
 export type { MatrixPosition } from './matrix';
 /** A value of the dictionary form: an entry, a matrix (expanded as a block) or a list of entries or rows (likewise). */
 export type SparseValue = ExprLike | Matrix | readonly (ExprLike | readonly ExprLike[])[];
-/** The entries of a sparse matrix: a generator f(i, j), a map position -> value, a flat list or a list of rows. */
-export type SparseData = ((i: number, j: number) => ExprLike) | ReadonlyMap<MatrixPosition, SparseValue> | readonly (ExprLike | readonly ExprLike[])[];
+/** The entries of a sparse matrix: a generator f(i, j) (a JavaScript function or a `Lambda` of two variables), a map position -> value, a flat list or a list of rows. */
+export type SparseData = MatrixEntryFunction | ReadonlyMap<MatrixPosition, SparseValue> | readonly (ExprLike | readonly ExprLike[])[];
 /**
  * The constructor forms of SymPy's sparse matrices: `()`, `(matrix)`,
  * `(rows)` (a possibly ragged list of rows, or a list of entries of a
@@ -74,12 +75,13 @@ function handleCreationInputs(args: SparseMatrixArgs): { rows: number; cols: num
   const data = args.length === 2 ? args[1] : args[2];
   const dims = args.length === 3 && args[0] !== null ? { r: args[0], c: args[1] } : undefined;
   const smat: Smat = new Map();
-  if (typeof data === 'function') {
+  if (typeof data === 'function' || data instanceof LambdaNode) {
     if (dims === undefined) throw new RangeError('null and null must be integers for this specification.');
     const { r, c } = dims;
+    const entry = entryFunction(data);
     for (let i = 0; i < r; i++) {
       for (let j = 0; j < c; j++) {
-        const value = sympify(data(i, j));
+        const value = sympify(entry(i, j));
         if (!isZeroEntry(value)) smat.set(`${i},${j}`, { i, j, v: value });
       }
     }
