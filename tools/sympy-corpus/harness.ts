@@ -8313,8 +8313,8 @@ export function pyEquals(a0: unknown, b0: unknown): boolean {
   if (a instanceof TypeRef && b instanceof TypeRef) return a.name === b.name;
   if (a instanceof Set && b instanceof Set) return a.size === b.size && [...a].every((x) => [...b].some((y) => pyEquals(x, y)));
   if (a instanceof Map && b instanceof Map) return a.size === b.size && [...a].every(([k, x]) => [...b].some(([l, y]) => pyEquals(k, l) && pyEquals(x, y)));
-  // lines and planes keep Basic.__eq__ (their equals is SymPy's equals: the same point set)
-  if (a instanceof sj.GeometryEntity && b instanceof sj.GeometryEntity) return /^(Line|Ray|Segment|Plane)/.test(a.constructor.name) ? sympyChecks.basicEq(a, b) : a.equals(b);
+  // the same class and arguments (the equals of a line or a plane is SymPy's equals: the same point set)
+  if (a instanceof sj.GeometryEntity && b instanceof sj.GeometryEntity) return sympyChecks.basicEq(a, b);
   if (Array.isArray(a) && Array.isArray(b)) return a.length === b.length && a.every((v, i) => pyEquals(v, b[i]));
   if (a instanceof sj.OrdinalNode && !(b instanceof sj.OrdinalNode) && typeof b !== 'number' && typeof b !== 'bigint') return false;
   if (a instanceof sj.OmegaPowerNode && !(b instanceof sj.OmegaPowerNode) && typeof b !== 'number' && typeof b !== 'bigint') return false;

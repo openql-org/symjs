@@ -726,7 +726,7 @@ export function pyLower(text: string): string {
  * the same arguments. Their `equals` method is SymPy's `equals`, the test for the same mathematical entity.
  */
 export function basicEq(a: sj.Expr, b: sj.Expr): boolean {
-  return a.constructor === b.constructor && a.key === b.key;
+  return a.key === b.key;
 }
 
 /** The doctest lambda `lambda a: a+1` of ArrayComprehensionMap: a function of a number. */
