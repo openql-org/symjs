@@ -126,6 +126,20 @@ export function at(items: readonly unknown[], index: number): unknown {
   return v;
 }
 
+/**
+ * The integers of a bitmap: start + i for each bit i that is set (bit i is bit i % 8 of byte i / 8 of the
+ * base64 text). A generated test loops over the integers that SymPy's test loops over.
+ */
+export function integerInputs(start: number, bits: string): number[] {
+  const bytes = atob(bits);
+  const out: number[] = [];
+  for (let byte = 0; byte < bytes.length; byte++) {
+    const mask = bytes.charCodeAt(byte);
+    for (let bit = 0; bit < 8; bit++) if (mask & (1 << bit)) out.push(start + 8 * byte + bit);
+  }
+  return out;
+}
+
 /** Python's AttributeError on reading an attribute: the property is absent, or reading it throws. */
 export function attributeAbsent(v: unknown, name: string): boolean {
   try {

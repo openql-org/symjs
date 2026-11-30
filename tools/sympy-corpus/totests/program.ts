@@ -102,6 +102,11 @@ export class Program {
     return false;
   }
 
+  /** A node that the printed values use itself. */
+  used(n: Node): boolean {
+    return (this.uses.get(n) ?? 0) > 0;
+  }
+
   /** A call made for its effect on an object the program uses (a mutating method returning nothing). */
   effect(n: Node): void {
     if (n.k !== 'method') return;
@@ -316,7 +321,23 @@ export class Program {
     if (plain.length === 1) decls.unshift(`const ${plain[0]} = new ${this.ref('index', 'Sym')}(${quote(plain[0]!)});`);
     else if (plain.length > 1) decls.unshift(`const [${plain.join(', ')}] = ${this.ref('index', 'symbols')}(${quote(plain.join(' '))});`);
     const fill = (line: string): string => line.replace(/\u0001\d+\u0001/g, (t) => named.get(t) ?? t);
+    this.finished = statements;
     return [...decls, ...statements.map(fill)];
+  }
+
+  /** A call printed with its argument at `index` replaced by code (a loop variable). */
+  callWith(n: Node, index: number, code: string): string {
+    if (n.k !== 'call' && n.k !== 'method') throw new Unprintable('a loop over a value that is not a call');
+    return this.nodeText({ ...n, args: n.args.map((a, i) => (i === index ? new Code(code) : a)) });
+  }
+
+  /** The statements that finish was given last. */
+  private finished: string[] | undefined;
+
+  /** The test with more statements after those that finish was given last (the symbols they use declared too). */
+  extend(statements: string[]): string[] {
+    if (this.finished === undefined) throw new Unprintable('a test that is not finished');
+    return this.finish([...this.finished, ...statements]);
   }
 
   private callee(n: Node): string {
@@ -392,8 +413,11 @@ function provenanceOf(v: unknown): Node | undefined {
   return isObjectLike(v) ? provenance(v) : undefined;
 }
 
+/** An object literal, or a dictionary without a prototype (written as an object literal). */
 function isPlain(v: unknown): v is Record<string, unknown> {
-  return typeof v === 'object' && v !== null && Object.getPrototypeOf(v) === Object.prototype;
+  if (typeof v !== 'object' || v === null) return false;
+  const proto: unknown = Object.getPrototypeOf(v);
+  return proto === Object.prototype || proto === null;
 }
 
 function member(objIn: string, name: string | symbol): string {
