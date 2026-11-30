@@ -222,5 +222,6 @@ export const containsQ = (s: _SetExpr_, x: _Expr_): Truth => _toTruth_(_contains
 export function isSubset(a: _SetExpr_, b: _SetExpr_): Truth {
   return _toTruth_(_isSubset_(a, b));
 }
+export { isDisjoint, isProperSubset, isProperSuperset } from './sets/sets';
 export { nargs } from './sets/sets';
 export { SetExpression, SetExpressionNode } from './sets/setexpr';

@@ -62,11 +62,29 @@ export function unwrap<T>(v: T): T {
   return v;
 }
 
-const madeInCallback = new WeakSet<Node>();
+const madeInCallback = new WeakMap<Node, CallbackInfo>();
 
 /** The library call was made by a callback the replay passed in (the printed callback makes it again). */
 export function inCallback(n: Node): boolean {
   return madeInCallback.has(n);
+}
+
+/** The library calls of each run of a callback, in order. */
+const runsOf = new WeakMap<CallbackInfo, Node[][]>();
+
+/**
+ * For a library call made by a callback that the library ran more than once: the calls at the same place in every
+ * run (each run may give a value of another class), or `null` when the runs made different numbers of calls.
+ * Undefined for any other node.
+ */
+export function callbackRuns(n: Node): Node[] | null | undefined {
+  const info = madeInCallback.get(n);
+  const runs = info === undefined ? undefined : runsOf.get(info);
+  if (runs === undefined || runs.length < 2) return undefined;
+  const place = runs.find((run) => run.includes(n))?.indexOf(n) ?? -1;
+  const [first] = runs;
+  if (place < 0 || first === undefined || runs.some((run) => run.length !== first.length)) return null;
+  return runs.map((run) => run[place] as Node);
 }
 
 export function callbackInfo(f: Function): CallbackInfo | undefined {
@@ -156,6 +174,9 @@ const arrayHandler: ProxyHandler<unknown[]> = {
   get(target, prop) {
     const v: unknown = Reflect.get(target, prop);
     if (depth > 0 || typeof prop !== 'string' || !/^\d+$/.test(prop)) return v;
+    // an item of a frozen array is the value itself (a proxy may not return another)
+    const own = Reflect.getOwnPropertyDescriptor(target, prop);
+    if (own !== undefined && !own.configurable && own.writable === false) return v;
     const self = nodeOf.get(target);
     // a primitive item (the flag of a (group, flag) pair) read from a library result is a result too
     if (!isObjectLike(v) && v !== undefined && self !== undefined) results.push({ node: { k: 'get', obj: self, name: prop }, value: v });
@@ -263,7 +284,9 @@ function traceCallback(f: (...a: unknown[]) => unknown): (...a: unknown[]) => un
       // is the earlier parameter
       const wrapped = args.map((a, i) => [a, i] as const).reverse().map(([a, i]) => wrapOut(a, { k: 'param', fn: info, index: i })).reverse();
       const result = f.apply(this, wrapped);
-      for (let i = start; i < results.length; i++) madeInCallback.add((results[i] as { node: Node }).node);
+      for (let i = start; i < results.length; i++) madeInCallback.set((results[i] as { node: Node }).node, info);
+      const run = results.slice(start).map((r) => r.node);
+      runsOf.set(info, [...(runsOf.get(info) ?? []), run]);
       // the last library result inside the callback, when the callback returned it
       const last = results.length > start ? results[results.length - 1] : undefined;
       const from = !isObjectLike(result) && last !== undefined && last.value === result ? last.node : undefined;
@@ -450,8 +473,8 @@ const handler: ProxyHandler<object> = {
     const known = nodeOf.get(v);
     if (known?.k === 'ref') return wrapOut(v, known);
     const n: Node = { k: 'get', obj: self, name: prop };
-    // an array attribute (shape, coeffs) is a result as a whole: the harness copies it item by item
-    if (Array.isArray(v)) results.push({ node: n, value: v });
+    // a container attribute (shape, coeffs, a density's dict) is a result as a whole: the harness copies it item by item
+    if (Array.isArray(v) || v instanceof Map || v instanceof Set) results.push({ node: n, value: v });
     // the item of an iterator step is a result too: the test reads it from the step, not from where it was made
     if (prop === 'value' && typeof Reflect.get(target, 'done') === 'boolean') results.push({ node: n, value: v });
     return wrapOut(v, n);

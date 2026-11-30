@@ -45,6 +45,9 @@ describe('set methods', () => {
   it('call the set operations with the set first', () => {
     expect(s(Interval.of(0, 1).union(FiniteSet.of(3)))).toBe('Union({3}, Interval(0, 1))');
     expect(s(Interval.of(0, 1).isSubset(Interval.of(0, 2)))).toBe('True');
+    expect(Interval.of(0, 2).isDisjoint(Interval.of(3, 4))).toBe(true);
+    expect(Interval.of(0, 1).isProperSubset(Interval.of(0, 2))).toBe(true);
+    expect(Interval.of(0, 2).isProperSuperset(Interval.of(0, 1))).toBe(true);
     // SymPy Set.complement(universe) is universe - self
     expect(s(Interval.of(0, 1).complement(Interval.of(0, 2)))).toBe('Interval.Lopen(1, 2)');
   });

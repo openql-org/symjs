@@ -12,6 +12,7 @@
 
 import * as sj from '../src';
 import * as plotting from '../src/plotting';
+import { pyStr } from './sympy-str';
 
 /** Substitution pairs, as SymPy's `subs({a: v, ...})`. */
 export type Pairs = readonly (readonly [sj.Expr, sj.Expr])[];
@@ -1101,3 +1102,67 @@ export function denseRelations(rows: readonly (readonly sj.Expr[])[], symbols: r
   return rows.map((row) => row.map((e) => new sj.DMPJs(dense(R.fromExpr(e).toDense()), K)));
 }
 
+
+/** A Python float: it prints as Python's `repr` (`-2.0`, `0.5`), where a JavaScript number prints `-2`. */
+export class PyFloat {
+  constructor(readonly value: number) {}
+  toString(): string {
+    return Number.isInteger(this.value) ? this.value.toFixed(1) : String(this.value);
+  }
+}
+
+/** A dict whose values are Python floats (dpll2 `SATSolver.lit_scores`). */
+export function pyFloatValues<K>(scores: ReadonlyMap<K, number>): Map<K, PyFloat> {
+  return new Map([...scores].map(([key, value]) => [key, new PyFloat(value)]));
+}
+
+/** A list of pairs whose first items are Python floats (dpll2 `SATSolver.lit_heap`). */
+export function pyFloatFirsts<T>(pairs: readonly (readonly [number, T])[]): [PyFloat, T][] {
+  return pairs.map(([value, item]) => [new PyFloat(value), item]);
+}
+
+/** Python's `sep.join(str(x) for x in items)`; `brackets` gives the kinds of the items' arrays (`t`: tuple, `l`: list). */
+export function joinStr(items: Iterable<unknown>, brackets = '', sep = ''): string {
+  return [...items].map((x) => pyStr(x, brackets)).join(sep);
+}
+
+/** Python's `text.replace(old, new)`: every occurrence. */
+export function pyReplace(text: string, old: string, replacement: string): string {
+  return text.split(old).join(replacement);
+}
+
+/** Python's `text.lower()` (a sort key of a doctest: `key=lambda x: x.lower()`). */
+export function pyLower(text: string): string {
+  return text.toLowerCase();
+}
+
+/**
+ * Python's `a == b` of two SymPy objects whose class keeps `Basic.__eq__` (a line, a plane): the same class and
+ * the same arguments. Their `equals` method is SymPy's `equals`, the test for the same mathematical entity.
+ */
+export function basicEq(a: sj.Expr, b: sj.Expr): boolean {
+  return a.key === b.key;
+}
+
+/** The doctest lambda `lambda a: a+1` of ArrayComprehensionMap: a function of a number. */
+export function addOneInt(a: number): number {
+  return a + 1;
+}
+
+/**
+ * The doctest class of `sympy.tensor.functions.shape`: `class NewExpr(Expr)` with
+ * `@shape.register(NewExpr)` returning the shape of its first argument.
+ */
+export class NewExpr extends sj.ExtensionExpr {
+  constructor(arg: sj.Expr) {
+    super('NewExpr', [arg]);
+  }
+  withArgs(args: readonly sj.Expr[]): sj.Expr {
+    const [arg] = args;
+    if (arg === undefined) throw new RangeError('NewExpr takes one argument');
+    return new NewExpr(arg);
+  }
+  get shape(): sj.Dimension[] {
+    return sj.shape(this.args[0]);
+  }
+}

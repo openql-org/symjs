@@ -731,7 +731,7 @@ function constructDiffgeom(name: string, args: unknown[], kwargs: Record<string,
 
 export function diffgeomAdapter(c: Case): Adapter | undefined {
   if (c.category !== 'diffgeom' && c.fn !== 'Manifold') return undefined;
-  if (!c.fn.startsWith('.') && camel(c.fn) in diffgeomNamespace) return (args, kw) => constructDiffgeom(c.fn, args, kw);
+  if (!c.fn.startsWith('.') && diffgeomNamespace[camel(c.fn)] !== undefined) return (args, kw) => constructDiffgeom(c.fn, args, kw);
   if ((c.fn.startsWith('.__') && c.fn !== '.__call__') || c.fn.startsWith('.is_')) return undefined;
   if (c.fn === '.rcall' || c.fn === '.__call__')
     return (args, _kw, self) => {
@@ -1666,9 +1666,8 @@ export function deserialize(tree: Tree): unknown {
       queue: tree['queue'] as number[], unsatisfied: Boolean(tree['unsatisfied']),
     });
     case 'SATLevel': {
-      const level = new sj.Level(Number(tree['decision']), Boolean(tree['flipped']));
-      for (const lit of tree['settings'] as number[]) level.varSettings.add(lit);
-      return level;
+      const settings = tree['settings'] as number[];
+      return settings.length ? new sj.Level(Number(tree['decision']), Boolean(tree['flipped']), settings) : new sj.Level(Number(tree['decision']), Boolean(tree['flipped']));
     }
     case 'GrayCode': return new sj.GrayCode(Number(tree['n']), { start: String(tree['current']) });
     case 'PartComponent': {
@@ -2235,6 +2234,9 @@ export function deserialize(tree: Tree): unknown {
       const limits = (tree['limits'] as Tree[]).map((l) => (deserialize(l) as JsTuple).items as [Expr, Expr, Expr]);
       if (tree.t === 'ArrayComprehension') return sj.ArrayComprehension(deserialize(tree['function'] as Tree) as Expr, ...limits);
       const lam = deserialize(tree['function'] as Tree) as JsLambda;
+      // `lambda a: a+1` is a function of the counter's number: the test passes the same function (sympy-checks)
+      const [v] = lam.vars;
+      if (lam.vars.length === 1 && v !== undefined && lam.body.equals(sj.add(1, v))) return sj.ArrayComprehensionMap(sympyChecks.addOneInt, ...limits);
       return sj.ArrayComprehensionMap(lam.vars.length === 0 ? () => lam.body : (x: number) => lam.call(sj.sympify(x)), ...limits);
     }
     case 'IntegerPartition': return new sj.IntegerPartition(tree['parts'] as number[]);
@@ -4672,9 +4674,9 @@ export const ADAPTERS: Record<string, Adapter> = {
   '.is_left_unbounded': (_args, kw, self) => (noKw(kw), (asSet(self) as sj.Interval).isLeftUnbounded),
   '.is_right_unbounded': (_args, kw, self) => (noKw(kw), (asSet(self) as sj.Interval).isRightUnbounded),
   '.is_superset': (args, kw, self) => (noKw(kw), none(sj.isSubset(asSet(args[0]), asSet(self)))),
-  '.is_proper_subset': (args, kw, self) => (noKw(kw), asSet(self).key === asSet(args[0]).key ? false : none(sj.isSubset(asSet(self), asSet(args[0])))),
-  '.is_proper_superset': (args, kw, self) => (noKw(kw), asSet(self).key === asSet(args[0]).key ? false : none(sj.isSubset(asSet(args[0]), asSet(self)))),
-  '.is_disjoint': (args, kw, self) => (noKw(kw), sj.Intersection(asSet(self), asSet(args[0])) === sj.EmptySet),
+  '.is_proper_subset': (args, kw, self) => (noKw(kw), none(sj.isProperSubset(asSet(self), asSet(args[0])))),
+  '.is_proper_superset': (args, kw, self) => (noKw(kw), none(sj.isProperSuperset(asSet(self), asSet(args[0])))),
+  '.is_disjoint': (args, kw, self) => (noKw(kw), sj.isDisjoint(asSet(self), asSet(args[0]))),
   // A.complement(U) is Complement(U, A)
   '.complement': (args, kw, self) => (noKw(kw), sj.complement(asSet(args[0]), asSet(self))),
   ImageSet: (args, kw) => {
@@ -8018,12 +8020,16 @@ const ffValues = (l: unknown): [bigint[], bigint] => {
   const xs = (l as JsList).items as JsFFElement[];
   return [xs.map((x) => x.v), xs[0]?.mod ?? 2n];
 };
+// convert_indexed_to_array(expr, first_indices=None): the free indices are the second argument
+ADAPTERS['convert_indexed_to_array'] = (args, kw) => {
+  for (const k of Object.keys(kw)) if (k !== 'first_indices') throw new Unsupported(`kwargs ${k}`);
+  const first = args[1] ?? kw['first_indices'];
+  return first === undefined || first === null ? sj.convertIndexedToArray(asExpr(args[0])) : sj.convertIndexedToArray(asExpr(args[0]), asExprList(first));
+};
 ADAPTERS['lfsr_sequence'] = (args, kw) => {
   noKw(kw);
-  const [key, mod] = ffValues(args[0]);
-  const [fill] = ffValues(args[1]);
-  const sym = ((args[0] as JsList).items[0] as JsFFElement).symmetric;
-  return new JsList(sj.lfsrSequence(key, fill, Number((args[2] as sj.Rational).p), { modulus: mod }).map((v) => new JsFFElement(v, mod, sym)));
+  const elements = (l: unknown): sj.ModularInteger[] => ((l as JsList).items as JsFFElement[]).map((x) => sj.GF(x.mod, x.symmetric).new(x.v));
+  return new JsList(sj.lfsrSequence(elements(args[0]), elements(args[1]), Number((args[2] as sj.Rational).p)));
 };
 ADAPTERS['lfsr_autocorrelation'] = (args, kw) => (noKw(kw), sj.lfsrAutocorrelation(ffValues(args[0])[0], Number((args[1] as sj.Rational).p), Number((args[2] as sj.Rational).p)));
 ADAPTERS['lfsr_connection_polynomial'] = (args, kw) => {
@@ -8124,7 +8130,7 @@ ADAPTERS['.draw'] = (args, kw, self) => {
   if (typeof kw['diagram_format'] === 'string') options.diagramFormat = kw['diagram_format'];
   return self.draw(args[0] as sj.Diagram, args[1] as categories.DiagramGrid, options);
 };
-for (const name of ['pretty', 'pprint'] as const) ADAPTERS[name] = (args, kw) => args[0] instanceof categories.DiagramGrid ? args[0].toPretty() + (name === 'pprint' ? '\n' : '') : sj[name](prettyArg(args[0]) as sj.Printable, printOptions(kw));
+for (const name of ['pretty', 'pprint'] as const) ADAPTERS[name] = (args, kw) => args[0] instanceof categories.DiagramGrid ? args[0].toPretty() : sj[name](prettyArg(args[0]) as sj.Printable, printOptions(kw));
 // a Python tuple of expressions prints as a SymPy Tuple (SymPy _print_tuple)
 ADAPTERS['latex'] = (args, kw) => {
   const a = args[0];
@@ -8450,7 +8456,8 @@ export function pyEquals(a0: unknown, b0: unknown): boolean {
   if (a instanceof TypeRef && b instanceof TypeRef) return a.name === b.name;
   if (a instanceof Set && b instanceof Set) return a.size === b.size && [...a].every((x) => [...b].some((y) => pyEquals(x, y)));
   if (a instanceof Map && b instanceof Map) return a.size === b.size && [...a].every(([k, x]) => [...b].some(([l, y]) => pyEquals(k, l) && pyEquals(x, y)));
-  if (a instanceof sj.GeometryEntity && b instanceof sj.GeometryEntity) return a.key === b.key;
+  // the same class and arguments (the equals of a line or a plane is SymPy's equals: the same point set)
+  if (a instanceof sj.GeometryEntity && b instanceof sj.GeometryEntity) return sympyChecks.basicEq(a, b);
   if (Array.isArray(a) && Array.isArray(b)) return a.length === b.length && a.every((v, i) => pyEquals(v, b[i]));
   if (a instanceof sj.OrdinalNode && !(b instanceof sj.OrdinalNode) && typeof b !== 'number' && typeof b !== 'bigint') return false;
   if (a instanceof sj.OmegaPowerNode && !(b instanceof sj.OmegaPowerNode) && typeof b !== 'number' && typeof b !== 'bigint') return false;
@@ -8975,6 +8982,12 @@ function fromJs(v: unknown): unknown {
 
 /** A dict key: arrays are Python tuples. */
 const keyFromJs = (k: unknown): unknown => (Array.isArray(k) ? new JsTuple(k.map(keyFromJs)) : fromJs(k));
+
+/** The public export of a class (the constructor of an instance), so that its static methods are called on the export. */
+function exportedClass(cls: Function): Function {
+  const exported: unknown = Reflect.get(sj, cls.name);
+  return typeof exported === 'function' && exported.prototype === cls.prototype ? exported : cls;
+}
 
 /** The parameter names of a JS function (from its source). */
 function paramNames(f: (...a: unknown[]) => unknown): string[] {
@@ -10315,6 +10328,9 @@ function autoAdapter(c: Case): Adapter | undefined {
         return self.withArgs(args.map((a) => typeof a === 'boolean' ? (a ? S.true : S.false) : expressionContainer(a)));
       if ((self instanceof sj.IndexedBase || self instanceof sj.Indexed) && c.fn.startsWith('.is_')) {
         const assumption = c.fn.slice(4);
+        // the assumption property itself, when it decides
+        const direct: unknown = Reflect.get(self, name);
+        if (typeof direct === 'boolean') return direct;
         if (self.assumptions0.has(assumption)) return self.assumptions0.get(assumption);
       }
       if (name === 'arguments' && self instanceof sj.AppliedPredicate) return new JsTuple(self.arguments);
@@ -10413,8 +10429,8 @@ function autoAdapter(c: Case): Adapter | undefined {
         const rep = dense(new sj.PolyRing(self.gens, K).fromExpr(self.asExpr()).toDense(), K);
         return { toString: () => `DMP_Python(${fmt(rep)}, ${K.toString()})` };
       }
-      if (self instanceof sj.SATSolver && name === 'litHeap') return new JsList(self.litHeap.map(([score, lit]) => new JsTuple([new JsFloat(score), lit])));
-      if (self instanceof sj.SATSolver && name === 'litScores') return new JsDict([...self.litScores].map(([lit, score]) => [lit, new JsFloat(score)]));
+      if (self instanceof sj.SATSolver && name === 'litHeap') return new JsList(sympyChecks.pyFloatFirsts(self.litHeap).map((pair) => new JsTuple(pair)));
+      if (self instanceof sj.SATSolver && name === 'litScores') return fromJs(sympyChecks.pyFloatValues(self.litScores));
       if (self instanceof sj.CNF && name === 'clauses') return new JsSet(self.clauses.map((clause) => new JsFrozenSet(clause)));
       let thisArg: unknown = self;
       // an instance method called on the class with the instance first (Quaternion.arc_coplanar(q1, q2))
@@ -10425,7 +10441,7 @@ function autoAdapter(c: Case): Adapter | undefined {
       }
       // a classmethod called on an instance (p.unrank_lex(...))
       if (m === undefined && typeof self === 'object') {
-        thisArg = (self as object).constructor;
+        thisArg = exportedClass((self as object).constructor);
         m = (thisArg as Record<string, unknown>)[name];
       }
       // a classmethod ported as a function (MatrixExpr.from_index_summation -> fromIndexSummation)

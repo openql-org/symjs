@@ -420,6 +420,22 @@ export class IntegerPartition {
   }
 
   /**
+   * Tests whether another object is the same partition of the same integer.
+   * @param other - The value to compare against.
+   * @returns `true` when the other value is an integer partition with the same parts.
+   * @see SymPy `sympy.core.basic.Basic.__eq__`
+   * @example
+   * ```ts
+   * import { IntegerPartition } from '@symjs/symjs';
+   * new IntegerPartition([3, 1]).equals(new IntegerPartition([1, 3])); // => true
+   * new IntegerPartition([3, 1]).equals(new IntegerPartition([4])); // => false
+   * ```
+   */
+  equals(other: unknown): boolean {
+    return other instanceof IntegerPartition && cmpNumberLists(this.partition, other.partition) === 0;
+  }
+
+  /**
    * The parts from smallest to largest compare lexicographically less.
    * @param other - The value to combine with or compare against.
    * @returns The result of the comparison.

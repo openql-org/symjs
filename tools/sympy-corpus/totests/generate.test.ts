@@ -182,6 +182,14 @@ it('converts the corpora', async () => {
     const v = tr.valueAt.get(n);
     if (Array.isArray(v)) return '[]';
     if (v instanceof Map) return 'Map';
+    // the printed callback is its first run: a later run may give a value of another class
+    const runs = tr.callbackRuns(n);
+    if (runs !== undefined) {
+      const classes = new Set((runs ?? []).map((m) => { const x = tr.valueAt.get(m); return x === undefined ? undefined : exportedClasses.get(Object.getPrototypeOf(x) as object); }));
+      const [only] = classes;
+      if (classes.size === 1 && only !== undefined) return only;
+      return v instanceof sj.Expr ? 'Expr' : undefined;
+    }
     return v === undefined ? undefined : exportedClasses.get(Object.getPrototypeOf(v) as object);
   };
   /**
@@ -323,12 +331,14 @@ it('converts the corpora', async () => {
       const items = [...lib];
       return [...pv].every((x, i) => sameItems(items[i], x));
     }
-    // an undecided truth value ('unknown') or an absent item (NoMatch, Unsolved) of a library container is None in the public result
-    return tr.unwrap(lib) === tr.unwrap(pv) || (pv === null && (lib === 'unknown' || tr.quiet(() => sj.isNoMatch(lib) || sj.isUnsolved(lib))));
+    // an absent item of a library container (NoMatch, Unsolved, 'unknown') is None in the harness's copy
+    return tr.unwrap(lib) === tr.unwrap(pv) || (pv === null && absent(lib));
   };
   /** The result as library values: objects and primitives are traced back to the call that returned them last. */
   /** The Python function of the case being converted. */
   let caseFn = '';
+  /** The index that the case reads from the call's result (`check, T = f(...)`). */
+  let casePick: number | undefined;
   /** A library container with the same items as a non-empty public container: a call's result, or a container inside one. */
   const wholeOf = (pv: unknown[] | Map<unknown, unknown> | Set<unknown>): unknown => {
     const size = pv instanceof Map || pv instanceof Set ? pv.size : pv.length;
@@ -401,6 +411,16 @@ it('converts the corpora', async () => {
     if (typeof pv === 'boolean' && caseFn === '.__ne__') {
       const last = [...tr.results].reverse().find((r) => !isAbsenceTest(r.node));
       if (last?.node.k === 'method' && (last.node.name === 'equals' || last.node.name === 'eq') && last.value === !pv) return new P.Negated(new P.ResultOf(last.node));
+    }
+    // a primitive item that the case picks from an array the library returned: the item read from the call's result
+    if (!objectLike && casePick !== undefined) {
+      const index = casePick;
+      const whole = [...tr.results].reverse().find((r) => !isAbsenceTest(r.node) && Array.isArray(tr.unwrap(r.value)) && (tr.unwrap(r.value) as unknown[])[index] === pv);
+      if (whole !== undefined) {
+        const item: TraceNode = { k: 'get', obj: whole.node, name: String(index) };
+        valueOf.set(item, pv);
+        return new P.ResultOf(item);
+      }
     }
     throw new P.Unprintable(objectLike ? 'a result object that did not come from the library' : 'a primitive result that no library call returned');
   };
@@ -539,6 +559,7 @@ it('converts the corpora', async () => {
     const id = caseId(c);
     converted.set(id, { again: () => convert(c, group, name, unit), raises: c.raises !== undefined });
     caseFn = c.fn;
+    casePick = typeof c.pick === 'number' ? c.pick : undefined;
     if (progress !== undefined) writeFileSync(progress, `${group} ${name} ${id}\n`);
     const list = out.get(file) ?? [];
     out.set(file, list);
@@ -821,7 +842,9 @@ it('converts the corpora', async () => {
             // print() of a three-valued result that SymPy gives as None: the library's 'unknown'
             check = { call: (e) => e, actual: () => value, expected: 'unknown' };
           } else if (typeof value === 'string') {
-            check = { call: (e) => `text(${e}${ws ? ', true' : ''})`, actual: () => helpers.text(value, ws), expected: helpers.text(c.expected, ws) };
+            // a result typed as a union with string (a root or a message) is narrowed to the string it is
+            const narrow = narrowed.has(id);
+            check = { call: (e) => `text(${narrow ? `String(${e})` : e}${ws ? ', true' : ''})`, actual: () => helpers.text(value, ws), expected: helpers.text(c.expected, ws) };
           } else {
             // print(obj) of a result that is not text: Python's str() of the result
             const k = kinds.join('').replace(/l+$/, '');
