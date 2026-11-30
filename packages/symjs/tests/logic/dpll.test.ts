@@ -6,7 +6,7 @@
 
 import { describe, expect, it } from 'vitest';
 import '../../src';
-import { SATSolver } from '../../src/logic/dpll';
+import { Level, SATSolver } from '../../src/logic/dpll';
 
 // Coverage of logic/*.ts. Expected values are the str() of SymPy 1.14.
 
@@ -44,4 +44,11 @@ it('restores independent SAT checkpoints and resumes model enumeration', () => {
   expect([...SATSolver.fromState(new SATSolver([[]], 1).toState()).findModels()]).toEqual([]);
   expect(() => SATSolver.fromState({ ...state, levels: [] })).toThrow(RangeError);
   expect(() => SATSolver.fromState({ ...state, variables: 9 })).toThrow(RangeError);
+});
+
+it('a Level holds its decision, its flip state and the literals set at it', () => {
+  const level = new Level(3);
+  expect([level.decision, level.flipped, level.varSettings.size]).toEqual([3, false, 0]);
+  const restored = new Level(0, true, [1, 2]);
+  expect([restored.decision, restored.flipped, [...restored.varSettings]]).toEqual([0, true, [1, 2]]);
 });

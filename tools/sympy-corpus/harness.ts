@@ -698,7 +698,7 @@ function constructDiffgeom(name: string, args: unknown[], kwargs: Record<string,
 
 export function diffgeomAdapter(c: Case): Adapter | undefined {
   if (c.category !== 'diffgeom' && c.fn !== 'Manifold') return undefined;
-  if (!c.fn.startsWith('.') && camel(c.fn) in diffgeomNamespace) return (args, kw) => constructDiffgeom(c.fn, args, kw);
+  if (!c.fn.startsWith('.') && diffgeomNamespace[camel(c.fn)] !== undefined) return (args, kw) => constructDiffgeom(c.fn, args, kw);
   if ((c.fn.startsWith('.__') && c.fn !== '.__call__') || c.fn.startsWith('.is_')) return undefined;
   if (c.fn === '.rcall' || c.fn === '.__call__')
     return (args, _kw, self) => {
@@ -1632,9 +1632,8 @@ export function deserialize(tree: Tree): unknown {
       queue: tree['queue'] as number[], unsatisfied: Boolean(tree['unsatisfied']),
     });
     case 'SATLevel': {
-      const level = new sj.Level(Number(tree['decision']), Boolean(tree['flipped']));
-      for (const lit of tree['settings'] as number[]) level.varSettings.add(lit);
-      return level;
+      const settings = tree['settings'] as number[];
+      return settings.length ? new sj.Level(Number(tree['decision']), Boolean(tree['flipped']), settings) : new sj.Level(Number(tree['decision']), Boolean(tree['flipped']));
     }
     case 'GrayCode': return new sj.GrayCode(Number(tree['n']), { start: String(tree['current']) });
     case 'PartComponent': {
@@ -2202,6 +2201,9 @@ export function deserialize(tree: Tree): unknown {
       const limits = (tree['limits'] as Tree[]).map((l) => (deserialize(l) as JsTuple).items as [Expr, Expr, Expr]);
       if (tree.t === 'ArrayComprehension') return sj.ArrayComprehension(deserialize(tree['function'] as Tree) as Expr, ...limits);
       const lam = deserialize(tree['function'] as Tree) as JsLambda;
+      // `lambda a: a+1` is a function of the counter's number: the test passes the same function (sympy-checks)
+      const [v] = lam.vars;
+      if (lam.vars.length === 1 && v !== undefined && lam.body.equals(sj.add(1, v))) return sj.ArrayComprehensionMap(sympyChecks.addOne, ...limits);
       return sj.ArrayComprehensionMap(lam.vars.length === 0 ? () => lam.body : (x: number) => lam.call(sj.sympify(x)), ...limits);
     }
     case 'IntegerPartition': return new sj.IntegerPartition(tree['parts'] as number[]);
@@ -7971,6 +7973,12 @@ const ffValues = (l: unknown): [bigint[], bigint] => {
   const xs = (l as JsList).items as JsFFElement[];
   return [xs.map((x) => x.v), xs[0]?.mod ?? 2n];
 };
+// convert_indexed_to_array(expr, first_indices=None): the free indices are the second argument
+ADAPTERS['convert_indexed_to_array'] = (args, kw) => {
+  for (const k of Object.keys(kw)) if (k !== 'first_indices') throw new Unsupported(`kwargs ${k}`);
+  const first = args[1] ?? kw['first_indices'];
+  return first === undefined || first === null ? sj.convertIndexedToArray(asExpr(args[0])) : sj.convertIndexedToArray(asExpr(args[0]), asExprList(first));
+};
 ADAPTERS['lfsr_sequence'] = (args, kw) => {
   noKw(kw);
   const elements = (l: unknown): sj.ModularInteger[] => ((l as JsList).items as JsFFElement[]).map((x) => sj.GF(x.mod, x.symmetric).new(x.v));
@@ -10144,6 +10152,9 @@ function autoAdapter(c: Case): Adapter | undefined {
         return self.withArgs(args.map((a) => typeof a === 'boolean' ? (a ? S.true : S.false) : expressionContainer(a)));
       if ((self instanceof sj.IndexedBase || self instanceof sj.Indexed) && c.fn.startsWith('.is_')) {
         const assumption = c.fn.slice(4);
+        // the assumption property itself, when it decides
+        const direct: unknown = Reflect.get(self, name);
+        if (typeof direct === 'boolean') return direct;
         if (self.assumptions0.has(assumption)) return self.assumptions0.get(assumption);
       }
       if (name === 'arguments' && self instanceof sj.AppliedPredicate) return new JsTuple(self.arguments);

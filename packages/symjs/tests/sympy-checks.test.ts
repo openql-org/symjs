@@ -4,10 +4,10 @@
 /** The helper functions of SymPy's test modules that the generated corpus tests call (tests/sympy-checks.ts). */
 
 import { describe, expect, it } from 'vitest';
-import { Add, Compound, Line3D, Point3D, DM, Dummy, Float, I, ImageSet, Integers, MathMLContentPrinter, Mul, Poly, QQ, TensorIndexType, TensorManager, TensorSymmetry, Variable, ZZ, add, cos, exp, fn, lambdify, log, mul, pi, pow, rational, sin, sqrt, symbols } from '../src';
+import { Add, Compound, ImmutableMatrix, Line3D, Matrix, Point3D, shape, DM, Dummy, Float, I, ImageSet, Integers, MathMLContentPrinter, Mul, Poly, QQ, TensorIndexType, TensorManager, TensorSymmetry, Variable, ZZ, add, cos, exp, fn, lambdify, log, mul, pi, pow, rational, sin, sqrt, symbols } from '../src';
 import { LineOver1DRangeSeries } from '../src/plotting';
 import {
-  agreeAt, allClose, basicEq, allRootsInvariant, commutingTensorHead, complexClose, diopSimplify, dumeq, iterdicteq, normalTransformationOk, pellTransformationOk, testUnify, unradCheck, hyperexpandNumerically, hyperexpandsWithoutHyper, isInstanceOf, mathmlDom, mathmlSameXml,
+  NewExpr, addOne, agreeAt, allClose, basicEq, allRootsInvariant, commutingTensorHead, complexClose, diopSimplify, dumeq, iterdicteq, normalTransformationOk, pellTransformationOk, testUnify, unradCheck, hyperexpandNumerically, hyperexpandsWithoutHyper, isInstanceOf, mathmlDom, mathmlSameXml,
   meijergExpandNumerically, meijergExpandsWithoutMeijerg, numpySample, joinStr, pyFloatFirsts, pyFloatValues, pyHas, pyLower, pyReplace, rrefPivots, sameTree, sampleChecks,
 } from './sympy-checks';
 
@@ -20,6 +20,7 @@ describe('sympy-checks', () => {
     expect(joinStr([1, 2], '', '-')).toBe('1-2');
     expect(pyReplace('aXbXc', 'X', 'YY')).toBe('aYYbYYc');
     expect(pyLower('SymPy')).toBe('sympy');
+    expect(addOne(2)).toBe(3);
   });
 
   it('compares objects by class and arguments', () => {
@@ -28,6 +29,13 @@ describe('sympy-checks', () => {
     expect(Line3D(p, q).equals(Line3D(q, p))).toBe(true);
     expect(basicEq(Line3D(p, q), Line3D(p, q))).toBe(true);
     expect(basicEq(p, x)).toBe(false);
+  });
+
+  it('gives a user class the shape of its argument', () => {
+    const e = new NewExpr(ImmutableMatrix(Matrix.of([[1], [2]])));
+    expect(shape(e).map(String)).toEqual(['2', '1']);
+    expect(shape(e.withArgs(e.args)).map(String)).toEqual(['2', '1']);
+    expect(() => e.withArgs([])).toThrow(RangeError);
   });
 
   it('prints Python floats', () => {

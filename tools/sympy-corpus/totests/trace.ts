@@ -69,9 +69,22 @@ export function inCallback(n: Node): boolean {
   return madeInCallback.has(n);
 }
 
-/** The library call was made by a callback that the library ran more than once (each run may give a value of another class). */
-export function inRepeatedCallback(n: Node): boolean {
-  return (madeInCallback.get(n)?.bodies.length ?? 0) > 1;
+/** The library calls of each run of a callback, in order. */
+const runsOf = new WeakMap<CallbackInfo, Node[][]>();
+
+/**
+ * For a library call made by a callback that the library ran more than once: the calls at the same place in every
+ * run (each run may give a value of another class), or `null` when the runs made different numbers of calls.
+ * Undefined for any other node.
+ */
+export function callbackRuns(n: Node): Node[] | null | undefined {
+  const info = madeInCallback.get(n);
+  const runs = info === undefined ? undefined : runsOf.get(info);
+  if (runs === undefined || runs.length < 2) return undefined;
+  const place = runs.find((run) => run.includes(n))?.indexOf(n) ?? -1;
+  const [first] = runs;
+  if (place < 0 || first === undefined || runs.some((run) => run.length !== first.length)) return null;
+  return runs.map((run) => run[place] as Node);
 }
 
 export function callbackInfo(f: Function): CallbackInfo | undefined {
@@ -161,6 +174,9 @@ const arrayHandler: ProxyHandler<unknown[]> = {
   get(target, prop) {
     const v: unknown = Reflect.get(target, prop);
     if (depth > 0 || typeof prop !== 'string' || !/^\d+$/.test(prop) || !isObjectLike(v) || targetOf.has(v)) return v;
+    // an item of a frozen array is the value itself (a proxy may not return another)
+    const own = Reflect.getOwnPropertyDescriptor(target, prop);
+    if (own !== undefined && !own.configurable && own.writable === false) return v;
     const self = nodeOf.get(target);
     if (self === undefined) return v;
     const known = nodeOf.get(v);
@@ -261,6 +277,8 @@ function traceCallback(f: (...a: unknown[]) => unknown): (...a: unknown[]) => un
       const wrapped = args.map((a, i) => [a, i] as const).reverse().map(([a, i]) => wrapOut(a, { k: 'param', fn: info, index: i })).reverse();
       const result = f.apply(this, wrapped);
       for (let i = start; i < results.length; i++) madeInCallback.set((results[i] as { node: Node }).node, info);
+      const run = results.slice(start).map((r) => r.node);
+      runsOf.set(info, [...(runsOf.get(info) ?? []), run]);
       // the last library result inside the callback, when the callback returned it
       const last = results.length > start ? results[results.length - 1] : undefined;
       const from = !isObjectLike(result) && last !== undefined && last.value === result ? last.node : undefined;

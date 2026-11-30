@@ -728,3 +728,26 @@ export function pyLower(text: string): string {
 export function basicEq(a: sj.Expr, b: sj.Expr): boolean {
   return a.constructor === b.constructor && a.key === b.key;
 }
+
+/** The doctest lambda `lambda a: a+1` of ArrayComprehensionMap: a function of a number. */
+export function addOne(a: number): number {
+  return a + 1;
+}
+
+/**
+ * The doctest class of `sympy.tensor.functions.shape`: `class NewExpr(Expr)` with
+ * `@shape.register(NewExpr)` returning the shape of its first argument.
+ */
+export class NewExpr extends sj.ExtensionExpr {
+  constructor(arg: sj.Expr) {
+    super('NewExpr', [arg]);
+  }
+  withArgs(args: readonly sj.Expr[]): sj.Expr {
+    const [arg] = args;
+    if (arg === undefined) throw new RangeError('NewExpr takes one argument');
+    return new NewExpr(arg);
+  }
+  get shape(): sj.Dimension[] {
+    return sj.shape(this.args[0]);
+  }
+}

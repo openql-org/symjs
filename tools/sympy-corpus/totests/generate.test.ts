@@ -172,8 +172,14 @@ it('converts the corpora', async () => {
     const v = tr.valueAt.get(n);
     if (Array.isArray(v)) return '[]';
     if (v instanceof Map) return 'Map';
-    // the printed callback is its first run: a later run may give an expression of another class
-    if (v instanceof sj.Expr && tr.inRepeatedCallback(n)) return 'Expr';
+    // the printed callback is its first run: a later run may give a value of another class
+    const runs = tr.callbackRuns(n);
+    if (runs !== undefined) {
+      const classes = new Set((runs ?? []).map((m) => { const x = tr.valueAt.get(m); return x === undefined ? undefined : exportedClasses.get(Object.getPrototypeOf(x) as object); }));
+      const [only] = classes;
+      if (classes.size === 1 && only !== undefined) return only;
+      return v instanceof sj.Expr ? 'Expr' : undefined;
+    }
     return v === undefined ? undefined : exportedClasses.get(Object.getPrototypeOf(v) as object);
   };
   /**
@@ -813,7 +819,9 @@ it('converts the corpora', async () => {
             // print() of a three-valued result that SymPy gives as None: the library's 'unknown'
             check = { call: (e) => e, actual: () => value, expected: 'unknown' };
           } else if (typeof value === 'string') {
-            check = { call: (e) => `text(${e}${ws ? ', true' : ''})`, actual: () => helpers.text(value, ws), expected: helpers.text(c.expected, ws) };
+            // a result typed as a union with string (a root or a message) is narrowed to the string it is
+            const narrow = narrowed.has(id);
+            check = { call: (e) => `text(${narrow ? `String(${e})` : e}${ws ? ', true' : ''})`, actual: () => helpers.text(value, ws), expected: helpers.text(c.expected, ws) };
           } else {
             // print(obj) of a result that is not text: Python's str() of the result
             const k = kinds.join('').replace(/l+$/, '');

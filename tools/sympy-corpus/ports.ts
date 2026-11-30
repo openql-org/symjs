@@ -642,20 +642,18 @@ PORTS['sympy.crypto.crypto:round_trip(msg.replace("J", j), key).replace(j, "J")'
 PORTS["sympy.combinatorics.permutations:print(''.join(str(c) for c in t))"] = () =>
   sympyChecks.joinStr(new sj.Permutation([[1, 2, 3], [0, 4, 5, 6, 7]]).transpositions(), 't');
 
+// ---- sympy.tensor.index_methods: d = get_contraction_structure(x[i]*(A[i, j]*x[j] + y[i])); the nested structure under the expression
+PORTS['sympy.tensor.index_methods:d[x[i]*(A[i, j]*x[j] + y[i])]'] = () => {
+  const [xb, yb, Ab] = ['x', 'y', 'A'].map((name) => new sj.IndexedBase(new sj.Sym(name), {})) as [sj.IndexedBase, sj.IndexedBase, sj.IndexedBase];
+  const [i, j] = [sj.Idx(new sj.Sym('i', { integer: true })), sj.Idx(new sj.Sym('j', { integer: true }))];
+  const expr = sj.mul(xb.at(i), sj.add(sj.mul(Ab.at(i, j), xb.at(j)), yb.at(i)));
+  // the key is the expression itself: d.get(expr) in a test (the replay holds a recording wrapper of it)
+  for (const [key, nested] of sj.getContractionStructure(expr)) if (key instanceof Expr && key.equals(expr)) return nested;
+  return undefined;
+};
+
 // ---- sympy.tensor.functions: class NewExpr(Expr) with shape registered as the shape of its first argument
-class NewExpr extends sj.ExtensionExpr {
-  constructor(arg: Expr) {
-    super('NewExpr', [arg]);
-  }
-  withArgs(args: readonly Expr[]): Expr {
-    return new NewExpr(args[0]!);
-  }
-  /** @shape.register(NewExpr): the shape of expr.args[0] */
-  get shape(): sj.Dimension[] {
-    return sj.shape(this.args[0]);
-  }
-}
-PORTS['sympy.tensor.functions:shape(NewExpr(M))'] = () => sj.shape(new NewExpr(sj.ImmutableMatrix(sj.Matrix.of([[1], [2]]))));
+PORTS['sympy.tensor.functions:shape(NewExpr(M))'] = () => sj.shape(new sympyChecks.NewExpr(sj.ImmutableMatrix(sj.Matrix.of([[1], [2]]))));
 
 // ---- sympy.polys.orderings: O = build_product_order(...) is called as a function
 PORTS['sympy.polys.orderings:O((1, 2, 3, 4))'] = () => {
