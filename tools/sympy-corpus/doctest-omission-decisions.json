@@ -44,20 +44,6 @@
       "why": "The example calls Python's math module or Python introspection, its outcome is decided by a Python class the docstring defines or by a Python builtin container, or its result is a Python object with no public name to compare (a NumPy function, a class SymPy does not export)"
     },
     {
-      "group": "Printed forms that symjs lacks",
-      "reason": "^unstable-result-representation$",
-      "detail": "symjs has no printed form of the operators$",
-      "why": "SymPy shows the hyperexpand operators of a plan by their str (<Increment upper 1.>); the symjs operator objects have no printed form",
-      "status": "api gap"
-    },
-    {
-      "group": "Printed forms that symjs lacks",
-      "reason": "^printing-expression$",
-      "detail": "symjs has no printed form of the rules$",
-      "why": "SymPy prints a manualintegrate rule by its dataclass repr; the symjs rule objects have no printed form",
-      "status": "api gap"
-    },
-    {
       "group": "SymPy internals the port does not have",
       "reason": "^private-api$",
       "detail": "",
@@ -76,10 +62,16 @@
       "why": "The example calls Python's math module or Python introspection, its outcome is decided by a Python class the docstring defines or by a Python builtin container, or its result is a Python object with no public name to compare (a NumPy function, a class SymPy does not export)"
     },
     {
+      "group": "Python builtins and protocols",
+      "reason": "^(non-call-expression|statement-or-setup)$",
+      "detail": "^unbound-name: the name holds the result of (builtins\\.|a Python (function|class) defined by the example$)",
+      "why": "The displayed name holds an instance of a Python class that the docstring defines, or the result of a Python function or builtin; its printed form is that Python code's behaviour"
+    },
+    {
       "group": "Python callables",
       "reason": "^not-exported-api$",
-      "detail": "a returned function that is not the saved result|does not serialize \\(function\\)|a rule composed from Python callables|key functions are Python callables|requires its Python callback",
-      "why": "The example passes or returns a Python function (a key function, a strategy rule composed from Python callables, the callback of an implemented function); its outcome is that function's Python behaviour"
+      "detail": "a returned function that is not the saved result|does not serialize \\(function\\)|a rule composed from Python callables|key functions are Python callables|requires its Python callback|select exponents with Python callables$",
+      "why": "The example passes or returns a Python function (a key function, a strategy rule composed from Python callables, the callback of an implemented function, the lambdas that select the exponents of a product order); its outcome is that function's Python behaviour"
     },
     {
       "group": "Foreign library values",

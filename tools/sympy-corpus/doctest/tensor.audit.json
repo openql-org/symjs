@@ -2,12 +2,6 @@
  "omitted": [
   {
    "module": "sympy.tensor.tensor",
-   "src": "t",
-   "reason": "non-call-expression",
-   "detail": "unbound-name: the name holds the result of a function that SymPy does not export"
-  },
-  {
-   "module": "sympy.tensor.tensor",
    "src": "type(W(p))",
    "reason": "not-exported-api",
    "detail": "builtins.type"
@@ -146,12 +140,6 @@
   },
   {
    "module": "sympy.tensor.array.expressions.array_expressions",
-   "src": "cg",
-   "reason": "non-call-expression",
-   "detail": "unbound-name: the name holds the result of a function that SymPy does not export"
-  },
-  {
-   "module": "sympy.tensor.array.expressions.array_expressions",
    "src": "cg._get_contraction_links()",
    "reason": "private-api",
    "detail": "sympy.tensor.array.expressions.array_expressions.ArrayContraction._get_contraction_links"
@@ -167,12 +155,6 @@
    "src": "cg._get_index_shifts(cg)",
    "reason": "private-api",
    "detail": "sympy.tensor.array.expressions.array_expressions.ArrayContraction._get_index_shifts"
-  },
-  {
-   "module": "sympy.tensor.array.expressions.array_expressions",
-   "src": "cg",
-   "reason": "non-call-expression",
-   "detail": "unbound-name: the name holds the result of a function that SymPy does not export"
   }
  ]
 }

@@ -216,8 +216,9 @@ export {
   ordered,
   countOps,
   count,
+  walk,
 } from './core/match';
-export type { Query, Replacement } from './core/match';
+export type { Query, Replacement, WalkTarget } from './core/match';
 export {
   fn,
   sin,
@@ -548,6 +549,7 @@ export {
   modInverse,
   limitDenominator,
   mpfNorm,
+  fastlog,
 } from './core/numberutils';
 export {
   nfloat,

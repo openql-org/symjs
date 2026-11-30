@@ -207,3 +207,13 @@ it('canonicalizes naively and certifies graphs (SymPy combinatorics.testutil)', 
   expect(graphCertificate(first)).toEqual([0, 2, 4, 6, 1, 8, 10, 12, 3, 14, 16, 18, 5, 9, 15, 7, 11, 17, 13, 19, 20, 21]);
   expect(graphCertificate(second)).toEqual(graphCertificate(first));
 });
+
+it('finds a minimal BSGS or reports that the incremental base is not minimal (SymPy get_minimal_bsgs)', async () => {
+  const { getMinimalBsgs, isNoMatch, Permutation } = await import('../../src');
+  const show = (r: ReturnType<typeof getMinimalBsgs>) => isNoMatch(r) ? 'None' : JSON.stringify([r[0], r[1].map((p) => p.arrayForm)]);
+  expect(show(getMinimalBsgs([2, 0], [new Permutation([1, 0, 2, 3, 5, 4]), new Permutation([2, 3, 0, 1, 4, 5])])))
+    .toBe('[[0,2],[[1,0,2,3,5,4],[2,3,0,1,4,5],[0,1,3,2,5,4]]]');
+  expect(show(getMinimalBsgs([0], [[1, 0, 2, 3]]))).toBe('[[0],[[1,0,2,3]]]');
+  expect(show(getMinimalBsgs([], [[0, 2, 1, 3], [0, 1, 3, 2]]))).toBe('[[1,2],[[0,2,1,3],[0,1,3,2]]]');
+  expect(show(getMinimalBsgs([], [[0, 1, 3, 2, 5, 4], [0, 2, 1, 3, 4, 5]]))).toBe('None');
+});

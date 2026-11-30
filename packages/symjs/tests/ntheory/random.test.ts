@@ -89,3 +89,31 @@ it('reuses the shared generator for seeded and unseeded integer draws', async ()
     rng.setState(snapshot);
   }
 });
+
+it('uniform scales a float of [0, 1) to the range (Python random.uniform)', async () => {
+  const { Random } = await import('../../src/ntheory/random'); // the class behind rng
+  const r = new Random(42);
+  expect(r.uniform(2, 3)).toBe(2 + 0.6394267984578837);
+  expect(r.uniform(-1, 1)).toBe(-1 + 2 * 0.025010755222666936);
+});
+
+describe('randomComplexNumber and verifyNumerically (sympy.core.random)', () => {
+  it('draws the real and the imaginary part from the shared generator', async () => {
+    const sj = await import('../../src');
+    sj.seed(42);
+    expect(String(sj.randomComplexNumber())).toBe('2.63942679845788 - 0.949978489554666*I');
+    sj.seed(42);
+    expect(String(sj.randomComplexNumber(2, -1, 3, 1, { rational: true, tolerance: 0.01 }))).toBe('161/61 - 19*I/20');
+    expect(String(sj.randomComplexNumber(0, 0, 1, 1, { rational: true }))).toBe('275029318369119/1000000000000000 + 223210738148823*I/1000000000000000');
+  });
+  it('compares two expressions at random values of the variables', async () => {
+    const sj = await import('../../src');
+    const [x, y] = sj.symbols('x y');
+    sj.seed(1);
+    expect(sj.verifyNumerically(sj.ex`sin(x)**2 + cos(x)**2`, 1, x)).toBe(true);
+    expect(sj.verifyNumerically(sj.ex`sin(x)`, sj.ex`cos(x)`)).toBe(false);
+    expect(sj.verifyNumerically(sj.ex`x*y`, sj.ex`y*x`)).toBe(true);
+    expect(sj.verifyNumerically(sj.ex`x + y`, sj.ex`x + y + 1/1000`, [x, y])).toBe(false);
+    expect(sj.verifyNumerically(sj.ex`x + y`, sj.ex`x + y + 1/1000`, [x, y], 1e-2)).toBe(true);
+  });
+});

@@ -430,13 +430,40 @@ export function isFunctionOf(e: Expr, name: string): boolean {
   return (e instanceof Fn && e.name === n) || (e instanceof UndefFn && e.name === name);
 }
 
+/** A class of nodes for {@link walk}: a function name, a node class name or a predicate. */
+export type WalkTarget = { fn: string } | { type: string } | ((e: Expr) => boolean);
+
+/**
+ * Iterate through the nodes that belong to the target classes, each before its arguments;
+ * the arguments of a node outside the classes are not traversed.
+ *
+ * @param eIn - The root of the traversal.
+ * @param target - The classes of the nodes that are yielded and descended into.
+ * @returns The traversed nodes in preorder.
+ * @see SymPy `sympy.core.traversal.walk`
+ * @example
+ * ```ts
+ * import { ex, walk } from '@symjs/symjs';
+ *
+ * [...walk(ex`Min(x, Max(y, Min(1, z)))`, { fn: 'Min' })]; // => [Min(x, Max(y, Min(1, z)))]
+ * [...walk(ex`Min(x, Max(y, Min(1, z)))`, { fn: 'Min' }, { fn: 'Max' })]; // => [Min(x, Max(y, Min(1, z))), Max(y, Min(1, z)), Min(1, z)]
+ * ```
+ */
+export function* walk(eIn: ExprLike, ...target: WalkTarget[]): Generator<Expr> {
+  const e = sympify(eIn);
+  const selected = target.some((t) => (typeof t === 'function' ? t(e) : 'fn' in t ? isFunctionOf(e, t.fn) : isInstance(e, t.type)));
+  if (!selected) return;
+  yield e;
+  for (const a of e.args) yield* walk(a, ...target);
+}
+
 function fnArgs(e: Expr): Expr[] {
   return e instanceof Pow && isExpPow(e) ? [e.exp] : [...e.args];
 }
 
-function walk(e: Expr, f: (e: Expr) => Expr, simultaneous: boolean): Expr {
+function replaceBottomUp(e: Expr, f: (e: Expr) => Expr, simultaneous: boolean): Expr {
   if (!e.args.length) return f(e);
-  const args = e.args.map((a) => walk(a, f, simultaneous));
+  const args = e.args.map((a) => replaceBottomUp(a, f, simultaneous));
   const changed = args.map((a, i) => a.key !== at(e.args, i).key);
   if (!changed.some(Boolean)) return f(e);
   const node = e instanceof Order && impl.rebuildOrder ? impl.rebuildOrder(args) : rebuild(e, args);
@@ -518,7 +545,7 @@ export function replace(
     rule = (e) => (test(e) ? v(e) : undefined);
   }
   const mapping = new ExprMap<Expr>();
-  const rv = walk(expr, (e) => {
+  const rv = replaceBottomUp(expr, (e) => {
     const nv = rule(e);
     if (nv !== undefined && nv.key !== e.key) {
       if (opts.map) mapping.set(e, nv);

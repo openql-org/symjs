@@ -744,6 +744,23 @@ export class PolyElement {
   }
 
   /**
+   * Returns a copy of the polynomial that in-place operations on the original do not change.
+   *
+   * @returns A distinct element with the same terms.
+   * @see SymPy `sympy.polys.rings.PolyElement.copy`
+   * @example
+   * ```ts
+   * import { ZZ, ring } from '@symjs/symjs';
+   *
+   * const [, x, y] = ring('x, y', ZZ);
+   * x.add(y).pow(2).copy(); // => x**2 + 2*x*y + y**2
+   * ```
+   */
+  copy(): PolyElement {
+    return new PolyElement(this.ring, this.map.values());
+  }
+
+  /**
    * Rewrites the polynomial in a ring with compatible or reordered generators.
    *
    * @param newRing - Target polynomial ring.

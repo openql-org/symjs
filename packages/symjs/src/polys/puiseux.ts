@@ -398,6 +398,34 @@ export class PuiseuxPoly {
    */
   monoms(): PuiseuxMonom[] { return this.terms().map(([m]) => m); }
   /**
+   * Iterates over the monomials of the Puiseux polynomial.
+   *
+   * @returns The exponent vectors, in the order of the terms.
+   * @see SymPy `sympy.polys.puiseux.PuiseuxPoly.itermonoms`
+   * @example
+   * ```ts
+   * import { QQ, puiseuxRing } from '@symjs/symjs';
+   *
+   * const [, x, y] = puiseuxRing('x, y', QQ);
+   * [...x.pow(2).mul(5).add(y.pow(3).mul(7)).itermonoms()]; // => [[2, 0], [0, 3]]
+   * ```
+   */
+  *itermonoms(): Generator<PuiseuxMonom> { for (const [m] of this.data.values()) yield [...m]; }
+  /**
+   * Iterates over the terms of the Puiseux polynomial.
+   *
+   * @returns The exponent-vector and coefficient pairs, in the order of the terms.
+   * @see SymPy `sympy.polys.puiseux.PuiseuxPoly.iterterms`
+   * @example
+   * ```ts
+   * import { QQ, puiseuxRing } from '@symjs/symjs';
+   *
+   * const [, x, y] = puiseuxRing('x, y', QQ);
+   * [...x.pow(2).mul(5).add(y.pow(3).mul(7)).iterterms()]; // => [[[2, 0], 5], [[0, 3], 7]]
+   * ```
+   */
+  *iterterms(): Generator<[PuiseuxMonom, Expr]> { for (const [m, c] of this.data.values()) yield [[...m], c]; }
+  /**
    * Indexes Puiseux coefficients by their rational exponent vectors.
    *
    * @returns The term map.

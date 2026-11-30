@@ -156,3 +156,12 @@ it('indexes only stored monomials while coefficient lookup extends by zero', () 
   expect(() => p.getitem([2, 0])).toThrow(RangeError);
   expect(String(p.get([2, 0]))).toBe('0');
 });
+
+it('iterates over monomials and terms in term order (SymPy PuiseuxPoly.itermonoms, iterterms)', () => {
+  const p = x.pow(2).mul(5).add(y.pow(3).mul(7));
+  expect([...p.itermonoms()].map((m) => m.map(String))).toEqual([['2', '0'], ['0', '3']]);
+  expect([...p.iterterms()].map(([m, c]) => [m.map(String), String(c)])).toEqual([[['2', '0'], '5'], [['0', '3'], '7']]);
+  const q = x.pow(Rational.of(1, 2)).add(y.pow(-1));
+  expect([...q.itermonoms()].map((m) => m.map(String))).toEqual([['1/2', '0'], ['0', '-1']]);
+  expect([...R.zero.iterterms()]).toEqual([]);
+});

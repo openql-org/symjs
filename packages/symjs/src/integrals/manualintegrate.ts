@@ -71,6 +71,24 @@ function fieldKey(v: RuleField): string {
   return `[${v.map((u: RuleField) => fieldKey(u)).join(',')}]`;
 }
 
+/** The text of a rule field in the printed form of a rule: a list of fields in brackets (Python repr). */
+function fieldText(v: RuleField): string {
+  if (v instanceof Rule || v instanceof Expr) return v.toString();
+  return `[${v.map((u: RuleField) => fieldText(u)).join(', ')}]`;
+}
+
+/** The SymPy rule classes of the orthogonal polynomial families other than assoc_laguerre. */
+const ORTHOGONAL_RULE_NAMES: ReadonlyMap<string, string> = new Map([
+  ['jacobi', 'JacobiRule'], ['gegenbauer', 'GegenbauerRule'], ['chebyshevt', 'ChebyshevTRule'], ['chebyshevu', 'ChebyshevURule'],
+  ['legendre', 'LegendreRule'], ['hermite', 'HermiteRule'], ['laguerre', 'LaguerreRule'],
+]);
+
+/** The field names of the SymPy special-function rules whose fields are not a, b. */
+const SPECIAL_FIELD_NAMES: ReadonlyMap<string, readonly string[]> = new Map([
+  ['ErfRule', ['a', 'b', 'c']], ['FresnelCRule', ['a', 'b', 'c']], ['FresnelSRule', ['a', 'b', 'c']],
+  ['UpperGammaRule', ['a', 'e']], ['EllipticFRule', ['a', 'd']], ['EllipticERule', ['a', 'd']],
+]);
+
 /**
  * A step of a manual integration (SymPy Rule): the integrand, the variable and how the
  * antiderivative is found.
@@ -102,6 +120,45 @@ export abstract class Rule {
   /** The fields after the integrand and the variable, in SymPy's order. */
   protected fields(): RuleField[] {
     return [];
+  }
+  /** The SymPy name of the rule class. */
+  protected ruleName(): string {
+    return this.constructor.name;
+  }
+  /** The SymPy names of the fields after the integrand and the variable, in SymPy's order. */
+  protected fieldNames(): readonly string[] {
+    return [];
+  }
+  /** The printed values of the integrand and the variable. */
+  protected integralTexts(): readonly [string, string] {
+    return [this.integrand.toString(), this.variable.toString()];
+  }
+  /** The printed values of the fields named by `fieldNames`. */
+  protected fieldTexts(): readonly string[] {
+    return this.fields().map(fieldText);
+  }
+  /**
+   * Formats the rule as SymPy prints it: the class name and the fields `name=value` in SymPy's
+   * order, with expressions in SymPy's string form, lists in brackets and nested rules in the
+   * same form.
+   *
+   * @returns The text of the rule.
+   * @see SymPy `sympy.integrals.manualintegrate.Rule` (the dataclass `__repr__`)
+   * @example
+   * ```ts
+   * import { ex, integralSteps, symbols } from '@symjs/symjs';
+   *
+   * const [x] = symbols('x');
+   * integralSteps(ex`sin(x)`, x).toString(); // => 'SinRule(integrand=sin(x), variable=x)'
+   * integralSteps(ex`3*x**2`, x).toString();
+   * // => 'ConstantTimesRule(integrand=3*x**2, variable=x, constant=3, other=x**2, substep=PowerRule(integrand=x**2, variable=x, base=x, exp=2))'
+   * ```
+   */
+  toString(): string {
+    const names = this.fieldNames();
+    const fields = this.fieldTexts().map((text, i) => `, ${at(names, i)}=${text}`);
+    const [integrand, variable] = this.integralTexts();
+    return `${this.ruleName()}(integrand=${integrand}, variable=${variable}${fields.join('')})`;
   }
   /**
    * The structural key: equal rules have equal keys.
@@ -182,6 +239,9 @@ export class ConstantTimesRule extends Rule {
   protected override fields(): RuleField[] {
     return [this.constant, this.other, this.substep];
   }
+  protected override fieldNames(): readonly string[] {
+    return ['constant', 'other', 'substep'];
+  }
 }
 
 /**
@@ -211,6 +271,9 @@ export class PowerRule extends AtomicRule {
   }
   protected override fields(): RuleField[] {
     return [this.base, this.exp];
+  }
+  protected override fieldNames(): readonly string[] {
+    return ['base', 'exp'];
   }
 }
 
@@ -242,6 +305,9 @@ export class NestedPowRule extends AtomicRule {
   }
   protected override fields(): RuleField[] {
     return [this.base, this.exp];
+  }
+  protected override fieldNames(): readonly string[] {
+    return ['base', 'exp'];
   }
 }
 
@@ -279,6 +345,9 @@ export class AddRule extends Rule {
   }
   protected override fields(): RuleField[] {
     return [this.substeps];
+  }
+  protected override fieldNames(): readonly string[] {
+    return ['substeps'];
   }
 }
 
@@ -325,6 +394,9 @@ export class URule extends Rule {
   protected override fields(): RuleField[] {
     return [this.uVar, this.uFunc, this.substep];
   }
+  protected override fieldNames(): readonly string[] {
+    return ['u_var', 'u_func', 'substep'];
+  }
 }
 
 /**
@@ -365,6 +437,16 @@ export class PartsRule extends Rule {
   }
   protected override fields(): RuleField[] {
     return [this.u, this.dv, this.vStep, ...(this.secondStep ? [this.secondStep] : [])];
+  }
+  protected override fieldNames(): readonly string[] {
+    return ['u', 'dv', 'v_step', 'second_step'];
+  }
+  /** SymPy gives a step of a cyclic integration (a rule without second step) no integrand and no variable: None. */
+  protected override integralTexts(): readonly [string, string] {
+    return this.secondStep === undefined ? ['None', 'None'] : super.integralTexts();
+  }
+  protected override fieldTexts(): readonly string[] {
+    return [this.u.toString(), this.dv.toString(), this.vStep.toString(), this.secondStep?.toString() ?? 'None'];
   }
 }
 
@@ -409,6 +491,9 @@ export class CyclicPartsRule extends Rule {
   }
   protected override fields(): RuleField[] {
     return [this.partsRules, this.coefficient];
+  }
+  protected override fieldNames(): readonly string[] {
+    return ['parts_rules', 'coefficient'];
   }
 }
 
@@ -539,6 +624,9 @@ export class ExpRule extends AtomicRule {
   protected override fields(): RuleField[] {
     return [this.base, this.exp];
   }
+  protected override fieldNames(): readonly string[] {
+    return ['base', 'exp'];
+  }
 }
 
 /**
@@ -568,6 +656,9 @@ export class ReciprocalRule extends AtomicRule {
   protected override fields(): RuleField[] {
     return [this.base];
   }
+  protected override fieldNames(): readonly string[] {
+    return ['base'];
+  }
 }
 
 /** A rule with the coefficients a, b, c of a quadratic a + b*x + c*x**2 (or of a similar form). */
@@ -586,6 +677,9 @@ abstract class QuadraticRule extends AtomicRule {
   }
   protected override fields(): RuleField[] {
     return [this.a, this.b, this.c];
+  }
+  protected override fieldNames(): readonly string[] {
+    return ['a', 'b', 'c'];
   }
 }
 
@@ -651,6 +745,9 @@ export class SqrtQuadraticDenomRule extends AtomicRule {
   protected override fields(): RuleField[] {
     return [this.a, this.b, this.c, this.coeffs];
   }
+  protected override fieldNames(): readonly string[] {
+    return ['a', 'b', 'c', 'coeffs'];
+  }
 }
 
 /**
@@ -703,6 +800,9 @@ export class AlternativeRule extends Rule {
   }
   protected override fields(): RuleField[] {
     return [this.alternatives];
+  }
+  protected override fieldNames(): readonly string[] {
+    return ['alternatives'];
   }
 }
 
@@ -791,6 +891,9 @@ export class RewriteRule extends Rule {
   protected override fields(): RuleField[] {
     return [this.rewritten, this.substep];
   }
+  protected override fieldNames(): readonly string[] {
+    return ['rewritten', 'substep'];
+  }
 }
 
 /**
@@ -835,6 +938,12 @@ export class PiecewiseRule extends Rule {
   protected override fields(): RuleField[] {
     return [this.subfunctions];
   }
+  protected override fieldNames(): readonly string[] {
+    return ['subfunctions'];
+  }
+  protected override fieldTexts(): readonly string[] {
+    return [`[${this.subfunctions.map(([step, cond]) => `(${step.toString()}, ${cond.toString()})`).join(', ')}]`];
+  }
 }
 
 /**
@@ -875,6 +984,9 @@ export class HeavisideRule extends Rule {
   protected override fields(): RuleField[] {
     return [this.harg, this.ibnd, this.substep];
   }
+  protected override fieldNames(): readonly string[] {
+    return ['harg', 'ibnd', 'substep'];
+  }
 }
 
 /**
@@ -907,6 +1019,9 @@ export class DiracDeltaRule extends AtomicRule {
   }
   protected override fields(): RuleField[] {
     return [this.n, this.a, this.b];
+  }
+  protected override fieldNames(): readonly string[] {
+    return ['n', 'a', 'b'];
   }
 }
 
@@ -977,6 +1092,9 @@ export class TrigSubstitutionRule extends Rule {
   }
   protected override fields(): RuleField[] {
     return [this.theta, this.func, this.rewritten, this.substep, this.restriction];
+  }
+  protected override fieldNames(): readonly string[] {
+    return ['theta', 'func', 'rewritten', 'substep', 'restriction'];
   }
 }
 
@@ -1054,6 +1172,15 @@ export class OrthogonalPolyRule extends AtomicRule {
   protected override fields(): RuleField[] {
     return [fn(this.name, [...this.params, this.variable]), ...this.params];
   }
+  protected override ruleName(): string {
+    return ORTHOGONAL_RULE_NAMES.get(this.name) ?? 'AssocLaguerreRule';
+  }
+  protected override fieldNames(): readonly string[] {
+    return ['n', 'a', 'b'];
+  }
+  protected override fieldTexts(): readonly string[] {
+    return this.params.map(fieldText);
+  }
 }
 
 /**
@@ -1117,6 +1244,12 @@ export class SpecialFunctionRule extends AtomicRule {
   }
   protected override fields(): RuleField[] {
     return [...this.params];
+  }
+  protected override ruleName(): string {
+    return this.name;
+  }
+  protected override fieldNames(): readonly string[] {
+    return SPECIAL_FIELD_NAMES.get(this.name) ?? ['a', 'b'];
   }
 }
 

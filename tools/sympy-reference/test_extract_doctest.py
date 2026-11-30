@@ -3,6 +3,7 @@
 """Extraction contracts checked against the pinned SymPy reference itself."""
 
 import ast
+import base64
 import doctest
 import copy
 import importlib
@@ -1065,20 +1066,38 @@ class ExtractTests(unittest.TestCase):
             >>> Factors(x*y).gens
             frozenset({x, y})
         """)[1], [])
-        self.assertEqual(outcome("sympy.matrices.matrixbase", """
+        # the class of a matrix argument decides the result of classof and func_name: the trees record it
+        corpus = self.extract_examples("""
             >>> from sympy import Matrix, ImmutableMatrix
             >>> from sympy.matrices.matrixbase import classof
+            >>> from sympy.utilities.misc import func_name
             >>> classof(Matrix([1]), ImmutableMatrix([1]))
             <class 'sympy.matrices.immutable.ImmutableDenseMatrix'>
-        """), ([], [("unsupported-result-type", "sympy.matrices.immutable.ImmutableDenseMatrix: the corpus serializes mutable "
-                     "and immutable matrices alike, and the result is the class of one of them")]))
+            >>> func_name(Matrix.diag(1, cls=ImmutableMatrix))
+            'ImmutableDenseMatrix'
+        """, module="sympy.matrices.matrixbase")
+        self.assertEqual([(c["fn"], c["expected"], [a.get("matrixClass") for a in c["args"]]) for c in corpus["cases"]], [
+            ("classof", "<class 'sympy.matrices.immutable.ImmutableDenseMatrix'>", ["MutableDenseMatrix", "ImmutableDenseMatrix"]),
+            ("func_name", "ImmutableDenseMatrix", ["ImmutableDenseMatrix"]),
+        ])
+        # an undefined function displays its name
+        self.assertEqual(outcome("sympy.core.function", """
+            >>> from sympy import Function
+            >>> f = Function('f')
+            >>> f
+            f
+        """), (["f"], []))
+        # hyperexpand operators are displayed by their str inside the list of a plan
         self.assertEqual(outcome("sympy.simplify.hyperexpand", """
             >>> from sympy import S
-            >>> from sympy.simplify.hyperexpand import devise_plan, Hyper_Function
+            >>> from sympy.simplify.hyperexpand import devise_plan, Hyper_Function, reduce_order
             >>> devise_plan(Hyper_Function((2,), ()), Hyper_Function((1,), ()), S('z'))
             [<Increment upper 1.>]
-        """), ([], [("unstable-result-representation", "hyperexpand operators, displayed by their str (<Increment upper 1.>): "
-                     "symjs has no printed form of the operators")]))
+            >>> reduce_order(Hyper_Function((1,), (1,)))
+            (Hyper_Function((), ()), [<Reduce order by cancelling upper 1 with lower 1.>])
+        """), (["[<Increment upper 1.>]", "(Hyper_Function((), ()), [<Reduce order by cancelling upper 1 with lower 1.>])"], []))
+        self.assertIsNone(extract.operator_display([1, (2,)]))
+        self.assertIsNone(extract.operator_display([object()]))
         self.assertEqual(extract.unverifiable_class_result({"fn": ".func"}, sympy.sets.sets.SetKind),
                          "sympy.sets.sets.SetKind: a class that SymPy does not export")
         self.assertEqual(extract.address_detail(object()), "the result prints with the memory address of an object")
@@ -1107,12 +1126,16 @@ class ExtractTests(unittest.TestCase):
         self.assertEqual([(c["src"], c["fn"], c.get("post"), c["expected"], c.get("text")) for c in corpus["cases"]], [
             ("print(repr(Interval(0, 1)))", "Interval", "repr", "Interval(0, 1)", None),
             ("print(str(astr))", "ArrowStringDescription", "str", "\\ar[dr]_{f}", None),
+            ("print(str(astr))", "ArrowStringDescription", "str", "\\ar[dr]_{g}", None),
             ("print(sympy.srepr(Function('f')(x).func))", "srepr", None, "Function('f')", True),
         ])
         self.assertEqual(corpus["cases"][1]["kwargs"]["label"], {"t": "Str", "v": "f"})
+        # an attribute assigned after the call is an in-place step of the record
+        self.assertEqual(corpus["cases"][2]["resultOperations"], [
+            {"fn": ".__setattr__", "args": [{"t": "Str", "v": "label"}, {"t": "Str", "v": "g"}], "kwargs": {}, "inPlace": True}])
+        self.assertNotIn("resultOperations", corpus["cases"][1])
         self.assertEqual([(o["src"], o["reason"], o.get("detail")) for o in corpus["extraction"]["omitted"]
                           if o["reason"] == "printing-expression"], [
-            ("print(str(astr))", "printing-expression", extract.DETACHED_OBJECT_DETAIL),
             ("print(repr(x))", "printing-expression", extract.DETACHED_OBJECT_DETAIL),
         ])
         corpus = self.extract_examples("""
@@ -1121,8 +1144,112 @@ class ExtractTests(unittest.TestCase):
             >>> print(repr(integral_steps(x, x)))
             PowerRule(integrand=x, variable=x, base=x, exp=1)
         """, module="sympy.integrals.manualintegrate")
-        self.assertEqual([(o["reason"], o.get("detail")) for o in corpus["extraction"]["omitted"]],
-                         [("printing-expression", extract.RULE_REPR_DETAIL)])
+        self.assertEqual([(c["fn"], c["post"], c["expected"]) for c in corpus["cases"]],
+                         [("integral_steps", "repr", "PowerRule(integrand=x, variable=x, base=x, exp=1)")])
+        self.assertEqual([o for o in corpus["extraction"]["omitted"] if o["reason"] != "statement-or-setup"], [])
+
+    def test_integer_sweeps_are_recorded_as_bitmaps(self):
+        corpus = self.extract_examples("""
+            >>> from sympy.ntheory.primetest import is_euler_pseudoprime, isprime
+            >>> for n in range(1, 1200):
+            ...     if is_euler_pseudoprime(n, 2) and not isprime(n):
+            ...         print(n)
+            341
+            561
+            1105
+            >>> for n in range(1, 1200):
+            ...     if is_euler_pseudoprime(n, 2) and not isprime(n):
+            ...         print(n)
+            341
+        """, module="sympy.ntheory.primetest")
+        rows = [(c["fn"], c["expected"], c["integerInputs"]["position"], c["args"][0]["p"]) for c in corpus["cases"]]
+        self.assertEqual(rows, [("is_euler_pseudoprime", "False", 0, "1"), ("is_euler_pseudoprime", "True", 0, "2"),
+                                ("isprime", "False", 0, "341"), ("isprime", "True", 0, "2")])
+
+        def integers(case):
+            bits = base64.b64decode(case["integerInputs"]["bits"])
+            return [case["integerInputs"]["start"] + 8 * i + b for i, byte in enumerate(bits) for b in range(8) if byte >> b & 1]
+        true, composite, prime = (integers(corpus["cases"][i]) for i in (1, 2, 3))
+        self.assertEqual(composite, [341, 561, 1105])
+        self.assertEqual(sorted(composite + prime), true)
+        self.assertEqual(len(integers(corpus["cases"][0])) + len(true), 1199)
+        # a display that differs from what the loop prints is not a reference
+        self.assertEqual([(o["reason"], o.get("detail")) for o in corpus["extraction"]["omitted"] if o["src"].startswith("for")],
+                         [("statement-or-setup", "Python control flow or statements compute the printed value")])
+
+    def test_names_bound_by_callable_objects_projections_and_python_classes(self):
+        corpus = self.extract_examples("""
+            >>> from sympy import GF, symbols
+            >>> from sympy.logic.boolalg import truth_table
+            >>> x, y = symbols('x y')
+            >>> K = GF(5)
+            >>> a = K(3)
+            >>> a
+            3 mod 5
+            >>> values = truth_table(x >> y, [y, x], input=False)
+            >>> values = list(values)
+            >>> values
+            [True, False, True, True]
+            >>> class Mine:
+            ...     def __init__(self, v): self.v = v
+            ...     def __repr__(self): return "Mine"
+            >>> m = Mine(1)
+            >>> m
+            Mine
+        """, module="sympy.polys.domains.finitefield")
+        self.assertEqual([(c["src"], c["fn"], c.get("post"), c["expected"]) for c in corpus["cases"]], [
+            ("a", ".__call__", None, "3 mod 5"), ("values", "truth_table", "list", "[True, False, True, True]")])
+        self.assertEqual([(o["src"], o["reason"], o.get("detail")) for o in corpus["extraction"]["omitted"] if o["src"] == "m"], [
+            ("m", "non-call-expression", "unbound-name: the name holds the result of a Python class defined by the example")])
+
+    def test_stateful_receivers_are_the_call_and_the_operations_that_built_them(self):
+        corpus = self.extract_examples("""
+            >>> from sympy.solvers.diophantine.diophantine import DiophantineSolutionSet
+            >>> from sympy.abc import x, y, t, u
+            >>> s1 = DiophantineSolutionSet([x, y], [t, u])
+            >>> s1.add((t, u))
+            >>> s2 = DiophantineSolutionSet([x, y], [t, u])
+            >>> s2.add((3, 4))
+            >>> s1.update(*s2)
+            >>> s1
+            {(3, 4), (t, u)}
+            >>> list(s1.dict_iterator())
+            [{x: 3, y: 4}, {x: t, y: u}]
+            >>> s1(1)
+            {(1, u), (3, 4)}
+        """, module="sympy.solvers.diophantine.diophantine")
+        cases = [c for c in corpus["cases"] if c["fn"] == "DiophantineSolutionSet"]
+        self.assertEqual([(c["src"], [step["fn"] for step in c["resultOperations"]], c.get("post")) for c in cases], [
+            ("s1", [".add", ".update"], None),
+            ("list(s1.dict_iterator())", [".add", ".update", ".dict_iterator"], "list"),
+            ("s1(1)", [".add", ".update", ".__call__"], None)])
+        self.assertEqual(cases[0]["resultOperations"][1]["args"],
+                         [{"t": "Tuple", "items": [{"t": "Rational", "p": "3", "q": "1"}, {"t": "Rational", "p": "4", "q": "1"}]}])
+        self.assertEqual(cases[1]["expected"], "[{x: 3, y: 4}, {x: t, y: u}]")
+        corpus = self.extract_examples("""
+            >>> from sympy.combinatorics import free_group
+            >>> from sympy.combinatorics.fp_groups import FpGroup, low_index_subgroups
+            >>> F, x, y = free_group("x, y")
+            >>> f = FpGroup(F, [x**2, y**3, (x*y)**4])
+            >>> L = low_index_subgroups(f, 2)
+            >>> for coset_table in L:
+            ...     print(coset_table.table)
+            [[0, 0, 0, 0]]
+            [[1, 1, 0, 0], [0, 0, 1, 1]]
+        """, module="sympy.combinatorics.fp_groups")
+        self.assertEqual([(c["fn"], c["resultOperations"], c["expected"]) for c in corpus["cases"] if "resultOperations" in c], [
+            ("low_index_subgroups", [{"fn": ".table", "pick": 0, "args": [], "kwargs": {}}], "[[0, 0, 0, 0]]"),
+            ("low_index_subgroups", [{"fn": ".table", "pick": 1, "args": [], "kwargs": {}}], "[[1, 1, 0, 0], [0, 0, 1, 1]]")])
+
+    def test_product_order_of_python_callables_is_omitted(self):
+        corpus = self.extract_examples("""
+            >>> from sympy.polys.orderings import lex, grlex, ProductOrder
+            >>> P = ProductOrder((lex, lambda m: m[:2]), (grlex, lambda m: m[2:]))
+            >>> P((2, 1, 1, 0, 0)) > P((1, 10, 0, 2, 0))
+            True
+        """, module="sympy.polys.orderings")
+        self.assertEqual([(o["reason"], o.get("detail")) for o in corpus["extraction"]["omitted"] if o["src"].startswith("P(")],
+                         [("not-exported-api", extract.PRODUCT_ORDER_DETAIL)])
 
     def test_examples_without_a_reference_say_why(self):
         corpus = self.extract_examples("""

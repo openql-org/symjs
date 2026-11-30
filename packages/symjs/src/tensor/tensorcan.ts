@@ -15,6 +15,7 @@
 import { at, defined, last } from '../core/guard';
 import { Permutation } from '../combinatorics/permutations';
 import type { Expr } from '../core/nodes';
+import { NoMatch, type NoMatchResult } from '../core/truth';
 
 /** A permutation in array form. */
 export type Af = number[];
@@ -484,6 +485,28 @@ export function bsgsDirectProductAf(base1: readonly number[], gens1: readonly Af
 export function bsgsDirectProduct(base1: readonly number[], gens1: readonly PermLike[], base2: readonly number[], gens2: readonly PermLike[], signed = true): [number[], Permutation[]] {
   const [base, gens] = bsgsDirectProductAf(base1, gens1.map(afOf), base2, gens2.map(afOf), signed);
   return [base, toPerms(gens)];
+}
+
+/**
+ * Computes a minimal base and strong generating set of the group of a BSGS.
+ *
+ * @param _base - Base of the group; the result is computed from the generators alone.
+ * @param gens - Strong generators of the group.
+ * @returns The base and strong generators found by the incremental Schreier–Sims algorithm, or `NoMatch`
+ *   when that base is not the lexicographically smallest one.
+ * @see SymPy `sympy.combinatorics.tensor_can.get_minimal_bsgs`
+ * @remarks SymPy prints the pair as `([0, 2], [(0 1)(4 5), (5)(0 2)(1 3), (2 3)(4 5)])`.
+ * @example
+ * ```ts
+ * import { getMinimalBsgs, Permutation } from '@symjs/symjs';
+ *
+ * getMinimalBsgs([2, 0], [new Permutation([1, 0, 2, 3, 5, 4]), new Permutation([2, 3, 0, 1, 4, 5])]); // => [[0, 2], [(0 1)(4 5), (5)(0 2)(1 3), (2 3)(4 5)]]
+ * ```
+ */
+export function getMinimalBsgs(_base: readonly number[], gens: readonly PermLike[]): [number[], Permutation[]] | NoMatchResult {
+  const [minimal, strong] = schreierSimsIncremental(gens.map(afOf));
+  if (!isMinimalBsgs(minimal, strong)) return NoMatch;
+  return [minimal, toPerms(strong)];
 }
 
 /**

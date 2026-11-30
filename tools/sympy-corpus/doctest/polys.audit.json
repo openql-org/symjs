@@ -304,31 +304,19 @@
    "module": "sympy.polys.orderings",
    "src": "P((2, 1, 1, 0, 0)) > P((1, 10, 0, 2, 0))",
    "reason": "not-exported-api",
-   "detail": "sympy.polys.orderings.ProductOrder.__call__: an input the corpus does not serialize (ProductOrder)"
+   "detail": "sympy.polys.orderings.ProductOrder: a product order whose components select exponents with Python callables"
   },
   {
    "module": "sympy.polys.orderings",
    "src": "P((2, 1, 1, 0, 0)) < P((2, 1, 0, 2, 0))",
    "reason": "not-exported-api",
-   "detail": "sympy.polys.orderings.ProductOrder.__call__: an input the corpus does not serialize (ProductOrder)"
+   "detail": "sympy.polys.orderings.ProductOrder: a product order whose components select exponents with Python callables"
   },
   {
    "module": "sympy.polys.puiseux",
    "src": "isinstance(_, Expr)",
    "reason": "not-exported-api",
    "detail": "builtins.isinstance"
-  },
-  {
-   "module": "sympy.polys.puiseux",
-   "src": "list(p.itermonoms())",
-   "reason": "not-exported-api",
-   "detail": "sympy.polys.puiseux.PuiseuxPoly.itermonoms: symjs has no PuiseuxPoly.itermonoms"
-  },
-  {
-   "module": "sympy.polys.puiseux",
-   "src": "list(p.iterterms())",
-   "reason": "not-exported-api",
-   "detail": "sympy.polys.puiseux.PuiseuxPoly.iterterms: symjs has no PuiseuxPoly.iterterms"
   },
   {
    "module": "sympy.polys.puiseux",
@@ -721,24 +709,6 @@
    "detail": "builtins.type"
   },
   {
-   "module": "sympy.polys.domains.finitefield",
-   "src": "x",
-   "reason": "non-call-expression",
-   "detail": "unbound-name: the name holds the result of a function that SymPy does not export"
-  },
-  {
-   "module": "sympy.polys.domains.finitefield",
-   "src": "y",
-   "reason": "non-call-expression",
-   "detail": "unbound-name: the name holds the result of a function that SymPy does not export"
-  },
-  {
-   "module": "sympy.polys.domains.finitefield",
-   "src": "z",
-   "reason": "non-call-expression",
-   "detail": "unbound-name: the name holds the result of a function that SymPy does not export"
-  },
-  {
    "module": "sympy.polys.domains.gaussiandomains",
    "src": "type(z)",
    "reason": "not-exported-api",
@@ -842,12 +812,6 @@
   },
   {
    "module": "sympy.polys.matrices.ddm",
-   "src": "ddm_idet(A, QQ)",
-   "reason": "not-exported-api",
-   "detail": "sympy.polys.matrices.dense.ddm_idet: symjs has no ddm_idet of a DDM object (it takes the rows)"
-  },
-  {
-   "module": "sympy.polys.matrices.ddm",
    "src": "A",
    "reason": "non-call-expression",
    "detail": "changed-value: Python statements changed the value in place after the call that produced it"
@@ -887,12 +851,6 @@
    "src": "type(A.to_dfm_or_ddm())  # depends on the ground types",
    "reason": "not-exported-api",
    "detail": "builtins.type"
-  },
-  {
-   "module": "sympy.polys.matrices.dense",
-   "src": "M",
-   "reason": "non-call-expression",
-   "detail": "unbound-name: the name holds the result of a function that SymPy does not export"
   },
   {
    "module": "sympy.polys.matrices.dense",

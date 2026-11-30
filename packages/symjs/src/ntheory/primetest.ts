@@ -150,29 +150,79 @@ function isStrongPrp(n: bigint, a: bigint): boolean {
   return false;
 }
 
-function isStrongSelfridgePrp(n: bigint): boolean {
+/** The first D of 5, -7, 9, -11, ... with Jacobi symbol (D/n) = -1 (Selfridge's method A), or 0 when n is seen to be composite. */
+function selfridgeD(n: bigint): bigint {
   // SymPy gives up at d = 10**6, never reached: a square n stops at D = 13
   // and a non-square has (D/n) = -1 for some small D
   for (let d = 5n; ; d += 2n) {
     const D = d & 2n ? -d : d;
     const j = jacobi(D, n);
-    if (j === -1) {
-      const s = bitScan1(n + 1n);
-      const lucas = lucasSequence(n, 1n, (1n - D) / 4n, (n + 1n) >> BigInt(s));
-      const U = lucas[0];
-      let V = lucas[1];
-      let Qk = lucas[2];
-      if (U === 0n || V === 0n) return true;
-      for (let i = 0; i < s - 1; i++) {
-        V = (((V * V - 2n * Qk) % n) + n) % n;
-        if (V === 0n) return true;
-        Qk = powmod(Qk, 2n, n);
-      }
-      return false;
-    }
-    if (j === 0 && D % n !== 0n) return false;
-    if (D === 13n && isSquare(n)) return false;
+    if (j === -1) return D;
+    if (j === 0 && D % n !== 0n) return 0n;
+    if (D === 13n && isSquare(n)) return 0n;
   }
+}
+
+function isSelfridgePrp(n: bigint): boolean {
+  const D = selfridgeD(n);
+  return D !== 0n && lucasSequence(n, 1n, (1n - D) / 4n, n + 1n)[0] === 0n;
+}
+
+function isStrongSelfridgePrp(n: bigint): boolean {
+  const D = selfridgeD(n);
+  if (D === 0n) return false;
+  const s = bitScan1(n + 1n);
+  const lucas = lucasSequence(n, 1n, (1n - D) / 4n, (n + 1n) >> BigInt(s));
+  const U = lucas[0];
+  let V = lucas[1];
+  let Qk = lucas[2];
+  if (U === 0n || V === 0n) return true;
+  for (let i = 0; i < s - 1; i++) {
+    V = (((V * V - 2n * Qk) % n) + n) % n;
+    if (V === 0n) return true;
+    Qk = powmod(Qk, 2n, n);
+  }
+  return false;
+}
+
+/**
+ * Applies the standard Lucas probable-prime test with Selfridge's parameters.
+ *
+ * @param nIn - Candidate integer.
+ * @returns Whether the candidate is a Lucas probable prime.
+ * @see SymPy `sympy.ntheory.primetest.is_lucas_prp`
+ * @example
+ * ```ts
+ * import { isLucasPrp } from '@symjs/symjs';
+ *
+ * isLucasPrp(323); // => true
+ * ```
+ */
+export function isLucasPrp(nIn: IntLike): boolean {
+  const n = asInt(nIn);
+  if (n < 2n) return false;
+  if (n % 2n === 0n) return n === 2n;
+  return isSelfridgePrp(n);
+}
+
+/**
+ * Applies the strong Lucas probable-prime test with Selfridge's parameters.
+ *
+ * @param nIn - Candidate integer.
+ * @returns Whether the candidate is a strong Lucas probable prime.
+ * @see SymPy `sympy.ntheory.primetest.is_strong_lucas_prp`
+ * @example
+ * ```ts
+ * import { isStrongLucasPrp } from '@symjs/symjs';
+ *
+ * isStrongLucasPrp(5459); // => true
+ * ```
+ */
+export function isStrongLucasPrp(nIn: IntLike): boolean {
+  const n = asInt(nIn);
+  if (n < 2n) return false;
+  if (n % 2n === 0n) return n === 2n;
+  return isStrongSelfridgePrp(n);
 }
 
 /** The strong Baillie-PSW probable prime test (gmpy is_strong_bpsw_prp). */

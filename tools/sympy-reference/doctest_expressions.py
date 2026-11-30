@@ -27,6 +27,7 @@ cannot be recorded, the cases of the other parts are withdrawn.
 """
 
 import ast
+import base64
 import builtins
 import contextlib
 import io
@@ -76,6 +77,13 @@ class Part:
         self.options = example.options
         self.exc_msg = example.exc_msg
         self.__dict__.update(attributes)
+
+
+class Value:
+    """An argument of an in-place step given by its value instead of by an expression."""
+
+    def __init__(self, value):
+        self.value = value
 
 
 class Binding:
@@ -170,7 +178,7 @@ def display_names(node):
         elif isinstance(part, ast.UnaryOp):
             visit(part.operand)
         elif isinstance(part, ast.Call) and isinstance(part.func, ast.Name) and len(part.args) == 1:
-            if part.func.id in PROJECTIONS or part.func.id == "print":
+            if part.func.id in PROJECTIONS or part.func.id in ("print", "str", "repr"):
                 visit(part.args[0])
     visit(node)
     return names
@@ -188,7 +196,25 @@ def shown_names(examples):
             continue
         if statements and isinstance(statements[-1], ast.Expr):
             names |= display_names(statements[-1].value)
+        if len(statements) == 1 and item_member(statements[0]) is not None:
+            names.add(statements[0].iter.id)
     return names
+
+
+def item_member(statement):
+    """The member of for item in name: print(item.member) or print(item.method(...)), or None."""
+    if not (isinstance(statement, ast.For) and not statement.orelse and isinstance(statement.iter, ast.Name)
+            and isinstance(statement.target, ast.Name) and len(statement.body) == 1 and isinstance(statement.body[0], ast.Expr)):
+        return None
+    shown = printed_argument(statement.body[0].value)
+    member = shown.func if isinstance(shown, ast.Call) else shown
+    if shown is statement.body[0].value or not (isinstance(member, ast.Attribute) and isinstance(member.value, ast.Name)
+                                               and member.value.id == statement.target.id and not member.attr.startswith("_")):
+        return None
+    if isinstance(shown, ast.Call) and (has_unpacking(shown) or any(
+            isinstance(n, ast.Name) and n.id == statement.target.id for a in [*shown.args, *shown.keywords] for n in ast.walk(a))):
+        return None
+    return shown
 
 
 def read_back(examples):
@@ -393,6 +419,11 @@ class Deriver:
                 # for p in f(n): print(p) shows the items as the iterator yields them
                 yield from self.run(example, ("loop", statement.target, statement.iter, [], ("drawn", self.iterated(statement.iter)), True))
                 return
+            member = item_member(statement)
+            record = self.item_record(statement.iter, member) if member is not None else None
+            if record is not None:
+                yield from self.run(example, ("loop", statement.target, statement.iter, [], ("member", member, record), True))
+                return
             if not same:
                 yield from self.run(example, ("loop", statement.target, statement.iter, [], self.shown_plan(body), True))
                 return
@@ -403,11 +434,75 @@ class Deriver:
             shown = printed_argument(statement.body[0].body[0].value)
             if shown is not statement.body[0].body[0].value and isinstance(shown, ast.Name) and shown.id == statement.target.id:
                 test = statement.body[0].test
+                swept = self.sweep(example, statement.target, statement.iter, test)
+                if swept is not None:
+                    yield from swept
+                    return
                 condition = self.plan(test)
                 if condition[0] in ("call", "seq"):
                     yield from self.run(example, ("loop", statement.target, statement.iter, [(test, condition)], ("skip",), True))
                     return
         raise Omit(PYTHON_STATEMENT)
+
+    def sweep(self, example, target, iterable, test):
+        """for n in range(...): if f(n, 2) and not g(n): print(n), over more integers than a display has parts:
+        each predicate with the integers it returned True for and those it returned False for, as bitmaps. None
+        when the loop is not of this form."""
+        source, _ = self.guarded(lambda: [self.eval(iterable)])
+        if source is None or not isinstance(source[0], range):
+            return None
+        values = source[0]
+        operands = test.values if isinstance(test, ast.BoolOp) and isinstance(test.op, ast.And) else [test]
+        if len(values) * len(operands) <= MAX_PARTS or values[0] < 0 or values[-1] < 0 or max(values[0], values[-1]) >= 2**53:
+            return None
+        predicates = []
+        for operand in operands:
+            negated = isinstance(operand, ast.UnaryOp) and isinstance(operand.op, ast.Not)
+            call = operand.operand if negated else operand
+            if not (isinstance(call, ast.Call) and isinstance(call.func, ast.Name) and not call.keywords):
+                return None
+            positions = [i for i, a in enumerate(call.args) if isinstance(a, ast.Name) and a.id == target.id]
+            if len(positions) != 1 or not all(isinstance(a, ast.Constant) for i, a in enumerate(call.args) if i != positions[0]):
+                return None
+            predicates.append((call, negated, positions[0]))
+        bitmaps, selected = {}, []
+        codes = [compile(ast.fix_missing_locations(ast.Expression(call)), "<sweep>", "eval") for call, _, _ in predicates]
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                for value in values:
+                    self.globs[target.id] = value
+                    for index, (_, negated, _) in enumerate(predicates):
+                        result = eval(codes[index], self.globs)
+                        if type(result) is not bool:
+                            raise Omit(PYTHON_STATEMENT)
+                        block, offset = divmod(value, 65536)
+                        bits = bitmaps.setdefault((index, result, block), bytearray())
+                        byte, bit = divmod(offset, 8)
+                        if byte >= len(bits):
+                            bits.extend(bytes(byte + 1 - len(bits)))
+                        bits[byte] |= 1 << bit
+                        if result is negated:
+                            break
+                    else:
+                        selected.append(value)
+        except Omit:
+            raise
+        except Exception:
+            raise Omit(NO_REFERENCE)
+        if [str(v) for v in selected] != example.want.split():
+            raise Omit(PYTHON_STATEMENT)
+        return self.swept(example, predicates, bitmaps)
+
+    def swept(self, example, predicates, bitmaps):
+        """The parts of a sweep: each predicate at the lowest integer of a bitmap, with the bitmap."""
+        for (index, _, block), bits in sorted(bitmaps.items(), key=lambda item: item[0]):
+            call, _, position = predicates[index]
+            start = block * 65536
+            lowest = next(i * 8 + (v & -v).bit_length() - 1 for i, v in enumerate(bits) if v)
+            args = [ast.Constant(start + lowest) if i == position else a for i, a in enumerate(call.args)]
+            tree = ast.fix_missing_locations(ast.Expression(ast.Call(call.func, args, [])))
+            yield Part(example, tree=tree, fields={"integerInputs": {
+                "start": start, "bits": base64.b64encode(bytes(bits)).decode("ascii"), "position": position}})
 
     def iterated(self, source):
         """The measured expression whose items a loop draws: a call, an attribute or a bound name."""
@@ -454,6 +549,8 @@ class Deriver:
             target, value = statement.targets[0], statement.value
             if isinstance(target, ast.Subscript) and isinstance(target.value, ast.Name):
                 return self.in_place(target.value.id, ".__setitem__", [self.key(target.slice), value], [])
+            if isinstance(target, ast.Attribute) and isinstance(target.value, ast.Name) and not target.attr.startswith("_"):
+                return self.in_place(target.value.id, ".__setattr__", [ast.Constant(target.attr), value], [])
             targets = target_names(target)
             if targets is None or not set(targets) & self.shown:
                 return self.mutating(value) if isinstance(value, ast.Call) else None
@@ -488,7 +585,8 @@ class Deriver:
             call = statement.value
             if isinstance(call.func, ast.Attribute) and isinstance(call.func.value, ast.Name):
                 if has_unpacking(call):
-                    return None
+                    args = self.set_items(call)
+                    return None if args is None else self.in_place(call.func.value.id, "." + call.func.attr, args, [])
                 return self.in_place(call.func.value.id, "." + call.func.attr, call.args, call.keywords)
             return self.mutating(call)
         return None
@@ -525,7 +623,7 @@ class Deriver:
         binding = self.names.get(name)
         if not isinstance(binding, Binding) or self.globs.get(name, MISSING) is not binding.value:
             return None
-        if fn[1:].startswith("_") and fn != ".__setitem__":
+        if fn[1:].startswith("_") and fn not in (".__setitem__", ".__setattr__"):
             return None
         from sympy.polys.matrices import DomainMatrix
         from sympy.polys.matrices.ddm import DDM
@@ -534,7 +632,7 @@ class Deriver:
 
         def step():
             self.x.DUMMY_IDS.clear()
-            return {"fn": fn, "args": [self.serialized(a) for a in args],
+            return {"fn": fn, "args": [self.x.ser(a.value) if isinstance(a, Value) else self.serialized(a) for a in args],
                     "kwargs": {k.arg: self.serialized(k.value) for k in keywords}, "inPlace": True}
         operation, _ = self.guarded(step)
         before = binding.text
@@ -551,6 +649,62 @@ class Deriver:
             binding.record = {**binding.record, "resultOperations": [*binding.record.get("resultOperations", []), operation]}
             binding.text = after
         return record
+
+    def set_items(self, call):
+        """The arguments of s.update(*other) where the unpacked names hold sets: their items, whose order the
+        call does not depend on; None for any other unpacking."""
+        args = []
+        for argument in call.args:
+            if not isinstance(argument, ast.Starred):
+                args.append(argument)
+                continue
+            value = self.safe_value(argument.value)
+            if not isinstance(value, (set, frozenset)) or call.func.attr != "update":
+                return None
+            args.extend(Value(item) for item in sorted(value, key=str))
+        return None if call.keywords else args
+
+    def record_of(self, name):
+        """The record of the call and the in-place operations that produced the value of a name, or None."""
+        if name not in self.names:
+            return None
+        return self.guarded(lambda: self.lookup(name))[0]
+
+    def stateful(self, record, call):
+        """s(2, 3), s.dict_iterator() of a name that holds a Diophantine solution set: the call that built the
+        set, the in-place operations applied to it, then this method. None when the name is not such a set or
+        its state is not recorded."""
+        from sympy.solvers.diophantine.diophantine import DiophantineSolutionSet
+        source = record.get("selfSrc", "")
+        if not source.isidentifier() or not isinstance(self.globs.get(source), DiophantineSolutionSet) or has_unpacking(call):
+            return None
+        bound = self.record_of(source)
+        if bound is None or any(key in bound for key in ("pick", "post", "mutatedArgument", "unsupportedArg", "iteratorItem")):
+            return None
+
+        def step():
+            self.x.DUMMY_IDS.clear()
+            return {"fn": record["fn"], "args": [self.serialized(a) for a in call.args],
+                    "kwargs": {k.arg: self.serialized(k.value) for k in call.keywords}}
+        operation, _ = self.guarded(step)
+        if operation is None:
+            return None
+        return {**bound, "resultOperations": [*bound.get("resultOperations", []), operation]}
+
+    def item_record(self, iterable, member):
+        """for item in name: print(item.table), where the name holds a list of coset tables that a recorded
+        call returned: the record of that call, to which each part adds the member of one item. None when the
+        loop is not of this form."""
+        from sympy.combinatorics.coset_table import CosetTable
+        if member is None:
+            return None
+        value = self.globs.get(iterable.id)
+        if not isinstance(value, (list, tuple)) or not value or not all(isinstance(item, CosetTable) for item in value):
+            return None
+        bound = self.record_of(iterable.id)
+        if bound is None or any(key in bound for key in ("pick", "post", "resultOperations", "mutatedArgument", "unsupportedArg", "iteratorItem")):
+            return None
+        return bound
 
     def mutating(self, call):
         """ddm_iadd(a, b) writes into an argument: a name passed to it reads the argument back."""
@@ -945,6 +1099,7 @@ class Deriver:
         assign = compile(ast.fix_missing_locations(ast.Module(
             [ast.Assign([target], ast.Name("__item__", ast.Load()))], [])), "<loop>", "exec")
         count = 0
+        position = -1
         try:
             while True:
                 # the items are drawn one by one: an iterator may reuse the object it yields
@@ -954,6 +1109,7 @@ class Deriver:
                 if drawn[0] is MISSING:
                     break
                 globs["__item__"] = drawn[0]
+                position += 1
                 exec(assign, globs)
                 for name in names:
                     self.names.pop(name, None)
@@ -965,6 +1121,17 @@ class Deriver:
                 if selected and inner[0] == "drawn":
                     yield from self.run(example, ("drawn", inner[1], names[0], count, bound))
                     count += 1
+                elif selected and inner[0] == "member":
+                    # item.member of the item at this position of the list that the recorded call returned
+                    member, record = inner[1], inner[2]
+                    call = member if isinstance(member, ast.Call) else None
+                    self.x.DUMMY_IDS.clear()
+                    step = {"fn": "." + (call.func if call else member).attr, "pick": position,
+                            "args": [self.serialized(a) for a in call.args] if call else [],
+                            "kwargs": {k.arg: self.serialized(k.value) for k in call.keywords} if call else {}}
+                    count += 1
+                    yield Part(example, tree=ast.fix_missing_locations(ast.Expression(member)),
+                               bound={**record, "resultOperations": [step]})
                 elif selected and inner[0] != "skip":
                     count += 1
                     yield from self.run(example, inner)
@@ -994,6 +1161,15 @@ class Deriver:
         elif (isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in PROJECTIONS and self.is_builtin(node.func.id)
               and len(node.args) == 1 and not node.keywords and isinstance(node.args[0], ast.Call) and self.is_measured_call(node.args[0])):
             post, node = node.func.id, node.args[0]
+        elif (isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in PROJECTIONS and self.is_builtin(node.func.id)
+              and len(node.args) == 1 and not node.keywords and isinstance(node.args[0], ast.Name) and node.args[0].id in self.names):
+            # values = list(values): the projection of the call that produced the name
+            record = self.lookup(node.args[0].id)
+            if not self.projectable(node.args[0].id, record) or "pick" in record or "resultOperations" in record:
+                raise Omit(SAVED_OBJECT)
+            if x.iterator_position(globs[node.args[0].id], {}) != 0:
+                raise Omit(ITERATOR_STATE)
+            return {**record, "post": node.func.id}
         if isinstance(node, ast.Call) and has_unpacking(node):
             node = self.unstarred(node)
         if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
@@ -1015,6 +1191,17 @@ class Deriver:
             reason = "private-api"
         if reason == "private-api" or (reason and record["fn"].lstrip(".").startswith("_")):
             raise Omit("unbound-name: the name holds the result of a private function or method")
+        if reason == "not-exported-api" and not record["fn"].startswith("."):
+            # a public function of another in-scope module, or a saved callable SymPy object (K = GF(5); K(3))
+            resolved = x.resolve_callee(record["fn"], globs)
+            if "fn" in resolved:
+                record["fn"], reason = resolved["fn"], None
+            elif resolved.get("call"):
+                record, reason = {"fn": ".__call__", "selfSrc": record["fn"]}, None
+            elif resolved["reason"] == "private-api":
+                raise Omit("unbound-name: the name holds the result of a private function or method")
+            else:
+                raise Omit("unbound-name: the name holds the result of " + resolved["detail"])
         if reason == "not-exported-api":
             raise Omit("unbound-name: the name holds the result of a function that SymPy does not export")
         if reason:

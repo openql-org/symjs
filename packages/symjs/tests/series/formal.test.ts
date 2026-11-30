@@ -243,3 +243,64 @@ it('handles substitutions, printing and limits at infinite expansion points', ()
   expect(String(sj.fps(sj.exp(x), x, sj.S.NegativeInfinity).truncate(2))).toBe('O(x**(-2), (x, oo))');
   expect(sj.fps(x.pow(-2), x, sj.oo)).toBeInstanceOf(sj.FormalPowerSeries);
 });
+
+describe('rsolveHypergeometric', () => {
+  const k = V('k');
+  const rh = (f: string, p: string, q: string, m: number | string) => sj.rsolveHypergeometric(P(f), x, P(p), P(q), k, typeof m === 'string' ? P(m) : m);
+  // rsolve_hypergeometric(f, x, P, Q, k, m) of SymPy 1.14, printed with str
+  it.each<[string, string, string, number, string]>([
+    ['exp(x)', '-1', 'k+1', 1, '[Piecewise((1/factorial(k), Eq(Mod(k, 1), 0)), (0, True)), 1, 1]'],
+    ['log(1+x)', 'k**2', 'k*(k+1)', 1, '[Piecewise(((-1)**(k - 1)*factorial(k - 1)/RisingFactorial(2, k - 1), Eq(Mod(k, 1), 0)), (0, True)), x, 2]'],
+    ['sin(x)', '1', '(k+1)*(k+2)', 2, '[Piecewise(((-1/4)**(k/2 - 1/2)/(RisingFactorial(3/2, k/2 - 1/2)*factorial(k/2 - 1/2)), Eq(Mod(k, 2), 1)), (0, True)), x, 2]'],
+    ['cos(x)', '1', '(k+1)*(k+2)', 2, '[Piecewise(((-1/4)**(k/2)/(RisingFactorial(1/2, k/2)*factorial(k/2)), Eq(Mod(k, 2), 0)), (0, True)), 1, 1]'],
+    ['exp(x**2)', '-2', 'k+2', 2, '[Piecewise((1/factorial(k/2), Eq(Mod(k, 2), 0)), (0, True)), 1, 1]'],
+    ['exp(x**3)', '-3', 'k+3', 3, '[Piecewise((1/factorial(k/3), Eq(Mod(k, 3), 0)), (0, True)), 1, 1]'],
+    ['asin(x)', '-k**2', '(k+1)*(k+2)', 2, '[Piecewise((RisingFactorial(1/2, k/2 - 1/2)**2/(RisingFactorial(3/2, k/2 - 1/2)*factorial(k/2 - 1/2)), Eq(Mod(k, 2), 1)), (0, True)), x, 2]'],
+    ['asinh(x)', 'k**2', '(k+1)*(k+2)', 2, '[Piecewise(((-1)**(k/2 - 1/2)*RisingFactorial(1/2, k/2 - 1/2)**2/(RisingFactorial(3/2, k/2 - 1/2)*factorial(k/2 - 1/2)), Eq(Mod(k, 2), 1)), (0, True)), x, 2]'],
+    ['sqrt(1+x)', '2*k-1', '2*k+2', 1, '[Piecewise(((-1)**k*RisingFactorial(-1/2, k)/factorial(k), Eq(Mod(k, 1), 0)), (0, True)), 1, 1]'],
+    ['x**2*exp(x)', '-1', 'k-1', 1, '[Piecewise((1/factorial(k - 2), Eq(Mod(k, 1), 0)), (0, True)), x**2, 3]'],
+    ['exp(x)', '0', 'k+1', 1, '[Piecewise((0**k/factorial(k), Eq(Mod(k, 1), 0)), (0, True)), 1, 1]'],
+    ['exp(x)', '-k**2-1', 'k+1', 1, '[Piecewise((RisingFactorial(-I, k)*RisingFactorial(I, k)/factorial(k), Eq(Mod(k, 1), 0)), (0, True)), 1, 1]'],
+    // a factor of Q without roots in radicals contributes nothing
+    ['exp(x)', '-1', '(k+1)*(k**5-k+1)', 1, '[Piecewise((1/factorial(k), Eq(Mod(k, 1), 0)), (0, True)), 1, 1]'],
+    // two residue classes modulo the step
+    ['log(1+x)', 'k**2', 'k*(k+1)', 2, '[Piecewise(((-1)**(k/2 - 1/2)*RisingFactorial(1/2, k/2 - 1/2)/factorial(k/2 - 1/2), Eq(Mod(k, 2), 1)), (-(-1)**(k/2 - 1)*factorial(k/2 - 1)/(2*RisingFactorial(3/2, k/2 - 1)), Eq(Mod(k, 2), 0)), (0, True)), -x**2/2 + x, 3]'],
+    // negative powers of x move to the independent terms
+    ['exp(x)/x', '-1', 'k+2', 1, '[Piecewise((1/factorial(k + 1), Eq(Mod(k, 1), 0)), (0, True)), 1/x, 0]'],
+    ['exp(x)/x**3', '-1', 'k+4', 1, '[Piecewise((1/factorial(k + 3), Eq(Mod(k, 1), 0)), (0, True)), 1/(2*x) + x**(-2) + x**(-3), 0]'],
+    ['sin(x)/x**2', '1', '(k+3)*(k+4)', 2, '[Piecewise(((-1/4)**(k/2 + 1/2)/(RisingFactorial(3/2, k/2 + 1/2)*factorial(k/2 + 1/2)), Eq(Mod(k, 2), 1)), (0, True)), 1/x, 0]'],
+    // rational roots: the series in x**(1/2)
+    ['cos(sqrt(x))', '1', '(2*k+1)*(2*k+2)', 1, '[Piecewise(((-1/4)**k/(RisingFactorial(1/2, k)*factorial(k)), Eq(Mod(k, 1), 0)), (0, True)), 1, 1]'],
+    ['cos(sqrt(x))+sin(sqrt(x))', '1', '(2*k+1)*(2*k+2)', 1, '[Piecewise(((-1/4)**k*sqrt(x)/(RisingFactorial(3/2, k)*factorial(k)) + (-1/4)**k/(RisingFactorial(1/2, k)*factorial(k)), Eq(Mod(k, 1), 0)), (0, True)), sqrt(x) + 1, 1]'],
+    ['sqrt(x)*exp(x)', '-2', '2*k+1', 1, '[Piecewise((sqrt(x)/factorial(k), Eq(Mod(k, 1), 0)), (0, True)), sqrt(x), 1]'],
+    ['exp(x)/sqrt(x)', '-2', '2*k+3', 1, '[Piecewise((sqrt(x)/factorial(k + 1), Eq(Mod(k, 1), 0)), (0, True)), 1/sqrt(x), 0]'],
+    ['exp(x)/x**(3/2)', '-2', '2*k+5', 1, '[Piecewise((sqrt(x)/factorial(k + 2), Eq(Mod(k, 1), 0)), (0, True)), 1/sqrt(x) + x**(-3/2), 0]'],
+    // an infinite coefficient: the derivative is solved and integrated back
+    ['log(x)', 'k**2', 'k*(k+1)', 1, '[0, log(x), 1]'],
+    ['x*log(x)', '-1', 'k+1', 2, '[0, log(x), 1]'],
+    ['log(x)+exp(x)', '-1', 'k+1', 1, '[Piecewise((1/(k*factorial(k - 1)), Eq(Mod(k, 1), 0)), (0, True)), x + log(x) + 1, 2]'],
+    // no formula
+    ['atan(x)', 'k', 'k+2', 2, '[0, 0, 0]'],
+    ['sin(sqrt(x))', '1', '(2*k+2)*(2*k+3)', 1, '[0, 0, 0]'],
+    ['log(1+x)/x', 'k+1', 'k+2', 1, '[0, 0, 0]'],
+    ['0', '-1', 'k+1', 1, '[0, 0, 0]'],
+    ['exp(x)', '-1', 'k+1', 0, '[0, 0, 0]'],
+    ['exp(x)', '-1', 'k+1', -3, '[0, 0, 0]'],
+  ])('rh(%s, x, %s, %s, k, %s)', (f, p, q, m, expected) => {
+    expect(show(rh(f, p, q, m))).toBe(expected);
+  });
+  it('returns NoMatch where SymPy returns None', () => {
+    expect(rh('1/(1-x)', '-1', '1', 1)).toBe(sj.NoMatch);
+    expect(rh('exp(1/x)', '-1', 'k+1', 1)).toBe(sj.NoMatch);
+    expect(rh('exp(x)', '-1', 'k+1/2', 1)).toBe(sj.NoMatch);
+    // the recurrence of the derivative has no solution (SymPy fails to unpack None)
+    expect(rh('x*log(x)', '-1', '1', 1)).toBe(sj.NoMatch);
+  });
+  it('rejects roots of Q and steps without an integer range of initial terms', () => {
+    // SymPy: TypeError ('Add' object cannot be interpreted as an integer)
+    expect(() => rh('exp(x)', '-1', 'k**2-2', 1)).toThrow(TypeError);
+    expect(() => rh('exp(x)', '-1', 'k+1', '1/2')).toThrow(TypeError);
+    // SymPy: ValueError (The argument '-I' is not comparable.)
+    expect(() => rh('exp(x)', '-1', 'k**2+1', 1)).toThrow("The argument '-I' is not comparable.");
+  });
+});

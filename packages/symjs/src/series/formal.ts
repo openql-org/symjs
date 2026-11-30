@@ -7,9 +7,9 @@
  */
 
 import type { Expr, ExprLike } from '../core/nodes';
-import { Add, Derivative, Dummy, Fn, Mul, Order, Pow, Rational, S, Special, Sym, UndefFn } from '../core/nodes';
+import { Add, Derivative, Dummy, Fn, Limit, Mul, Order, Pow, Rational, S, Special, Sym, UndefFn } from '../core/nodes';
 import { add, couldExtractMinusSign, exp, mul, pow, sub, sympify } from '../core/ops';
-import { asIndependent, asNumerDenom, isMeromorphic, isPolynomial, isRationalFunction } from '../core/methods';
+import { asCoeffAdd, asIndependent, asNumerDenom, coeff, isMeromorphic, isPolynomial, isRationalFunction } from '../core/methods';
 import { NotImplementedError } from '../core/errors';
 import { at, cast, expectType, first, getOrThrow } from '../core/guard';
 import type { UndefinedFunction } from '../core/undef';
@@ -23,13 +23,16 @@ import { powsimp } from '../simplify/powsimp';
 import { integrate } from '../integrals/integrate';
 import { polyCoefficients } from '../polys/poly';
 import { str } from '../printing/str';
-import { O, series, asLeadingTerm } from './series';
+import { O, series, asLeadingTerm, leadterm } from './series';
 import { lseries, seriesTerms } from './lseries';
 
 import { Matrix } from '../matrices/matrix';
 import { nullspace } from '../matrices/linalg';
 import { Poly } from '../polys/sympoly';
-import { rootsDict } from '../polys/poly';
+import { rootsDict, rootsInRadicals } from '../polys/poly';
+import { rf } from '../functions/combinatorial/factorials';
+import { fact } from '../core/exprfacts';
+import { lcm } from '../core/numbers';
 import { SymFunction } from '../core/undef';
 import { NoMatch, isNoMatch } from '../core/truth';
 import type { NoMatchResult } from '../core/truth';
@@ -807,4 +810,153 @@ export function hyperAlgorithm(f: ExprLike, x: Sym, k: Sym, order = 4): HyperSer
     if (!isNoMatch(solution)) return solution;
   }
   return NoMatch;
+}
+
+/** Coefficient formulas paired with the indices `m*k + i` they hold for. */
+type HyperTerms = [Expr, Expr][];
+
+/** A value that has to be a rational number. */
+function rationalValue(value: Expr): Rational {
+  if (!(value instanceof Rational)) throw new TypeError(`rsolveHypergeometric: ${str(value)} is not a rational number`);
+  return value;
+}
+
+/** The stop of a Python `range`, which has to be an integer. */
+function rangeStop(stop: Expr): number {
+  const value = rationalValue(stop);
+  if (!value.isInteger) throw new TypeError(`rsolveHypergeometric: ${str(stop)} cannot be interpreted as an integer`);
+  return Number(value.p);
+}
+
+/** The Taylor coefficient of x**i of f at 0, taken as a limit. */
+const taylorCoefficient = (f: Expr, x: Sym, i: number): Expr => mul(limit(diff(f, x, i), x, 0), pow(fn('factorial', [sympify(i)]), -1));
+
+/** The constant part of an index `m*k + i` and the part that carries k. */
+function splitIndex(index: Expr): [Expr, Expr] {
+  const [constant, rest] = asCoeffAdd(index);
+  return [constant, add(...rest)];
+}
+
+/** Transformation a: x**(-shift)*f(x) has the recurrence with k replaced by k + shift. */
+function transformationA(f: Expr, x: Sym, P: Expr, Q: Expr, k: Sym, shift: ExprLike): [Expr, Expr, Expr] {
+  return [mul(f, pow(x, mul(-1, shift))), subs(P, [[k, add(k, shift)]]), subs(Q, [[k, add(k, shift)]])];
+}
+
+/** The formula of each residue class of the index modulo m (SymPy _compute_formula). */
+function computeFormula(f: Expr, x: Sym, P: Expr, Q: Expr, k: Sym, m: Expr, kMax: number, count: number): HyperTerms {
+  const sol: HyperTerms = [];
+  for (let i = Math.max(kMax + 1, 0); i < count; i++) {
+    const r = taylorCoefficient(f, x, i);
+    if (isZeroExpr(r)) continue;
+    const kterm = add(mul(m, k), i);
+    const p = subs(P, [[k, kterm]]);
+    const q = subs(Q, [[k, kterm]]);
+    const c1 = leadterm(subs(p, [[k, pow(k, -1)]]), k)[0];
+    const c2 = leadterm(subs(q, [[k, pow(k, -1)]]), k)[0];
+    const rising = (e: Expr): Expr => mul(...[...rootsInRadicals(e, k)].map(([root, multiplicity]) => pow(rf(mul(-1, root), k), multiplicity)));
+    sol.push([mul(r, pow(mul(-1, c1, pow(c2, -1)), k), rising(p), pow(rising(q), -1)), kterm]);
+  }
+  return sol;
+}
+
+/**
+ * The formulas with their indices, the independent terms and the maximum power of x among the
+ * independent terms, -oo when there are none (SymPy _rsolve_hypergeometric).
+ */
+function rsolveHypergeometricTerms(fIn: Expr, x: Sym, PIn: Expr, QIn: Expr, k: Sym, mIn: Expr): [HyperTerms, Expr, Expr] | NoMatchResult {
+  // transformation c: f(x**scale) has the recurrence in k/scale with step m*scale
+  const rationalRoots = [...rootsInRadicals(PIn, k).keys(), ...rootsInRadicals(QIn, k).keys()].filter((r) => r instanceof Rational);
+  const scale = Rational.of(rationalRoots.reduce((a, r) => lcm(a, r.q), 1n));
+  let f = subs(fIn, [[x, pow(x, scale)]]);
+  let P = subs(PIn, [[k, mul(k, pow(scale, -1))]]);
+  let Q = subs(QIn, [[k, mul(k, pow(scale, -1))]]);
+  const m = mul(mIn, scale);
+
+  // transformation a
+  const qRoots = [...rootsInRadicals(Q, k).keys()];
+  const shift = add(qRoots.length ? fn('Min', qRoots) : S.Zero, m);
+  [f, P, Q] = transformationA(f, x, P, Q, k, shift);
+
+  const l = limit(mul(x, f), x, 0);
+  if (!(l instanceof Limit) && !isZeroExpr(l)) return NoMatch;
+
+  const shifted = [...rootsInRadicals(Q, k).keys()];
+  const kMaxExpr = shifted.length ? fn('Max', shifted) : S.Zero;
+  const count = rangeStop(add(kMaxExpr, m, 1));
+  const kMax = rangeStop(kMaxExpr);
+
+  let ind: Expr = S.Zero;
+  let mp: Expr = S.NegativeInfinity;
+  for (let i = 0; i < count; i++) {
+    const r = taylorCoefficient(f, x, i);
+    if (fact(r, 'finite') === false) {
+      // the derivative of x**(-i)*f is solved and integrated back
+      const oldF = f;
+      [f, P, Q] = transformationA(f, x, P, Q, k, i);
+      const inner = rsolveHypergeometricTerms(diff(f, x), x, mul(subs(P, [[k, add(k, 1)]]), add(k, m, 1)), mul(subs(Q, [[k, add(k, 1)]]), add(k, 1)), k, m);
+      if (isNoMatch(inner)) return NoMatch;
+      const sol = inner[0].map(([res, cond]): [Expr, Expr] =>
+        [mul(res, pow(mul(add(cond, 1), coeff(splitIndex(cond)[1], k)), -1)), add(cond, 1, i)]);
+      const integral = integrate(inner[1], x);
+      return [sol, add(integral, limit(sub(oldF, integral), x, 0)), add(inner[2], 1)];
+    }
+    if (isZeroExpr(r)) continue;
+    ind = add(ind, mul(r, pow(x, add(i, shift))));
+    // the powers increase with i, so the last one is the maximum
+    mp = rationalValue(mul(add(i, shift), pow(scale, -1)));
+  }
+  ind = subs(ind, [[x, pow(x, pow(scale, -1))]]);
+  const sol = computeFormula(f, x, P, Q, k, m, kMax, count);
+  return [sol.map(([res, cond]): [Expr, Expr] => [res, mul(add(cond, shift), pow(scale, -1))]), ind, mp];
+}
+
+/**
+ * Solve a recurrence of hypergeometric type, `Q(k)*a(k + m) - P(k)*a(k) = 0`, for the series
+ * coefficients of a function.
+ *
+ * @param f - Function whose series coefficients satisfy the recurrence.
+ * @param x - Variable of the expansion.
+ * @param P - Coefficient of `a(k)`, a polynomial in k.
+ * @param Q - Coefficient of `a(k + m)`, a polynomial in k.
+ * @param k - Coefficient index.
+ * @param m - Step of the recurrence.
+ * @returns The coefficient formula, the independent terms and the starting index, or `NoMatch`.
+ * @throws TypeError when the roots of Q and the step do not give an integer range of initial terms.
+ * @see SymPy `sympy.series.formal.rsolve_hypergeometric`
+ * @example
+ * ```ts
+ * import { ex, exp, rsolveHypergeometric, symbols } from '@symjs/symjs';
+ *
+ * const [x, k] = symbols('x k');
+ * rsolveHypergeometric(exp(x), x, -1, ex`k + 1`, k, 1); // => [Piecewise((1/factorial(k), Eq(Mod(k, 1), 0)), (0, True)), 1, 1]
+ * ```
+ */
+export function rsolveHypergeometric(f: ExprLike, x: Sym, P: ExprLike, Q: ExprLike, k: Sym, m: ExprLike): HyperSeriesResult | NoMatchResult {
+  const result = rsolveHypergeometricTerms(sympify(f), x, sympify(P), sympify(Q), k, sympify(m));
+  if (isNoMatch(result)) return NoMatch;
+  const [terms, independent, mp] = result;
+
+  // formulas with the same condition are added together
+  const grouped = new Map<string, [Expr, Expr]>();
+  for (const [formula, index] of terms) {
+    const [constant, mk] = splitIndex(index);
+    const c = coeff(mk, k);
+    let j = constant;
+    let res = formula;
+    if (fact(j, 'integer') === false) {
+      res = mul(res, pow(x, fn('frac', [j])));
+      j = fn('floor', [j]);
+    }
+    res = subs(res, [[k, mul(sub(k, j), pow(c, -1))]]);
+    const cond = Eq(Mod(k, c), Mod(j, c));
+    grouped.set(cond.key, [add(grouped.get(cond.key)?.[0] ?? S.Zero, res), cond]);
+  }
+  const sol = piecewise(...grouped.values(), [S.Zero, true]);
+
+  let ind = independent;
+  // the first index past the independent terms: mp + 1 for an integer mp, ceiling(mp) otherwise
+  let s = mp instanceof Rational ? rangeStop(fn('floor', [mp])) + 1 : 0;
+  // the terms in negative powers of x are kept with the independent terms
+  for (; s < 0; s++) ind = add(ind, subs(mul(sol, pow(x, k)), [[k, s]]));
+  return [sol, ind, s];
 }

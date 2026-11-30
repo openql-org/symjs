@@ -740,3 +740,14 @@ it('combines an element of the coefficient ring with the polynomials over it (Sy
   expect(String(u.mul(x2))).toBe('u*x');
   expect(String(x2.mul(u))).toBe('u*x');
 });
+
+it('copies an element so that in-place operations on the original leave the copy unchanged', async () => {
+  const { PolyRing, ZZ, symbol, parseExpr } = await import('../../src');
+  const p = new PolyRing([symbol('x'), symbol('y')], ZZ).fromExpr(parseExpr('(x + y)**2'));
+  const copy = p.copy();
+  expect(copy).not.toBe(p);
+  expect(copy.equals(p)).toBe(true);
+  p.imulNum(3);
+  expect(String(p)).toBe('3*x**2 + 6*x*y + 3*y**2');
+  expect(String(copy)).toBe('x**2 + 2*x*y + y**2');
+});

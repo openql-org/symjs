@@ -2090,6 +2090,33 @@ const simplifyBack = (e: Expr): Expr => {
 };
 
 /**
+ * Replace the non-symbol unknowns of a system with generic dummy symbols.
+ *
+ * @param eqs - The equations.
+ * @param symbols - The unknowns, of which those that are not symbols are replaced.
+ * @returns The equations and unknowns with dummies `_X0`, `_X1`, ... numbered in canonical order of the unknowns,
+ *   and the map from each dummy to the expression it stands for.
+ * @see SymPy `sympy.solvers.solvers.recast_to_symbols`
+ * @example
+ * ```ts
+ * import { SymFunction, recastToSymbols, symbols } from '@symjs/symjs';
+ *
+ * const [x, y] = symbols('x y');
+ * const fx = SymFunction('f')(x);
+ * recastToSymbols([fx.add(1), x, y], [fx, y]); // => [[_X0 + 1, x, y], [_X0, y], Map { _X0 => f(x) }]
+ * ```
+ */
+export function recastToSymbols(eqs: readonly ExprLike[], symbols: readonly ExprLike[]): [Expr[], Expr[], Map<Expr, Expr>] {
+  const orig = symbols.map(sympify);
+  const swap = new ExprMap<Expr>();
+  for (const s of ordered(orig)) {
+    if (!(s instanceof Sym) && !swap.has(s)) swap.set(s, new Dummy(`X${swap.size}`));
+  }
+  const pairs = [...swap.entries()];
+  return [eqs.map((e) => subs(sympify(e), pairs)), orig.map((s) => swap.get(s) ?? s), new Map(pairs.map(([k, v]) => [v, k]))];
+}
+
+/**
  * Isolates one symbol in an equation linear in that symbol. When isolation fails, the pair describes the remaining numerator and denominator or a constant case.
  *
  * @remarks SymPy returns `(x, 0)`.

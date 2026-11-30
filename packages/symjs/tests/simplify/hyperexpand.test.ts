@@ -464,6 +464,127 @@ it('rejects parameter shifts through a cancelling lower parameter', () => {
   expect(() => sj.devisePlan(origin, new sj.Hyper_Function([1], [2]), z)).toThrow(/Non-suitable/);
 });
 
+describe('Operator.toString (SymPy __str__ of the hyperexpand operators)', () => {
+  const z = new Sym('z');
+  const [a, b] = [parse('a'), parse('b')];
+  const op = sj.Operator;
+  const H = (ap: readonly (number | string)[], bq: readonly (number | string)[]) => new sj.Hyper_Function(ap.map((e) => parse(String(e))), bq.map((e) => parse(String(e))));
+  const G = (an: readonly (number | string)[], ap: readonly (number | string)[], bm: readonly (number | string)[], bq: readonly (number | string)[]) =>
+    new sj.G_Function(an.map((e) => parse(String(e))), ap.map((e) => parse(String(e))), bm.map((e) => parse(String(e))), bq.map((e) => parse(String(e))));
+  it('prints the plans of devise_plan', () => {
+    // [str(o) for o in devise_plan(Hyper_Function(...), Hyper_Function(...), z)]
+    expect(sj.devisePlan(H([2], []), H([1], []), z).map(String)).toEqual(['<Increment upper 1.>']);
+    expect(sj.devisePlan(H([], [2]), H([], [1]), z).map(String)).toEqual(['<Increment lower index #0 of [], [1].>']);
+    expect(sj.devisePlan(H([1, '1/2'], []), H([2, '3/2'], []), z).map(String)).toEqual([
+      '<Decrement upper index #0 of [3/2, 1], [].>', '<Decrement upper index #0 of [2, 3/2], [].>',
+    ]);
+    expect(sj.devisePlan(H([1, 3], []), H([2, 2], []), z).map(String)).toEqual(['<Increment upper 2.>', '<Decrement upper index #0 of [2, 2], [].>']);
+    expect(sj.devisePlan(H([1, -1], [2]), H([3, -2], [4]), z).map(String)).toEqual([
+      '<Decrement lower 3.>', '<Decrement lower 4.>', '<Decrement upper index #1 of [-1, 2], [4].>',
+      '<Decrement upper index #1 of [-1, 3], [4].>', '<Increment upper -2.>',
+    ]);
+  });
+  it('prints the plans of devise_plan_meijer over the parameters bm', () => {
+    // [str(o) for o in devise_plan_meijer(G_Function([], [], [2, 0], []), G_Function([], [], [0, 1], []), z)]
+    expect(sj.devisePlanMeijer(G([], [], [2, 0], []), G([], [], [0, 1], []), z).map(String)).toEqual([
+      '<Increment upper b=0.>', '<Decrement upper b index #0 of [], [], [1, 0], [].>', '<Decrement upper b index #0 of [], [], [2, 0], [].>',
+    ]);
+  });
+  it('prints the operators of reduce_order and reduce_order_meijer', () => {
+    expect(sj.reduceOrder(H([1], [1]))[1].map(String)).toEqual(['<Reduce order by cancelling upper 1 with lower 1.>']);
+    expect(sj.reduceOrder(H([2, 4], [3, 3]))[1].map(String)).toEqual(['<Reduce order by cancelling upper 4 with lower 3.>']);
+    // [str(o) for o in reduce_order_meijer(G_Function(...))[1]]: the upper pairs print the sums 1 + (1 - a - 1) as given
+    for (const [g, expected] of [
+      [G([1], [], [], [1]), ['<Reduce order by cancelling upper -1 + 1 with lower -1 + 1.>']],
+      [G([0], [], [], [2]), ['<Reduce order by cancelling upper 0 + 1 with lower -2 + 1.>']],
+      [G([], [1], [3], []), ['<Reduce order by cancelling upper 3 with lower 1.>']],
+      [G([], ['a'], ['a + 2'], []), ['<Reduce order by cancelling upper a + 2 with lower a.>']],
+      [G(['a'], [], [], ['a + 1']), ['<Reduce order by cancelling upper 1 - a with lower (-a - 1) + 1.>']],
+      [G(['1/2'], [], [], ['5/2']), ['<Reduce order by cancelling upper -1/2 + 1 with lower -5/2 + 1.>']],
+      [G(['a - 1'], [], [], ['a + 1']), ['<Reduce order by cancelling upper (1 - a) + 1 with lower (-a - 1) + 1.>']],
+      [G(['-a'], [], [], ['1 - a']), ['<Reduce order by cancelling upper a + 1 with lower (a - 1) + 1.>']],
+      [G(['a*z'], ['1/2'], ['3/2'], ['a*z + 2']), [
+        '<Reduce order by cancelling upper -a*z + 1 with lower (-a*z - 2) + 1.>', '<Reduce order by cancelling upper 3/2 with lower 1/2.>',
+      ]],
+    ] as const) expect(sj.reduceOrderMeijer(g)[1].map(String)).toEqual(expected);
+  });
+  it('prints the operators of the hypergeometric constructors', () => {
+    // str(ShiftA(a)), str(ShiftB(b)), str(UnShiftA([a, 2], [b], 0, z)), str(UnShiftB([a, 2], [b, Rational(1, 3)], 1, z)), str(ReduceOrder(a + 2, a))
+    expect(String(op.shiftA(a))).toBe('<Increment upper a.>');
+    expect(String(op.shiftA(Rational.of(1n, 2n)))).toBe('<Increment upper 1/2.>');
+    expect(String(op.shiftB(b))).toBe('<Decrement lower b.>');
+    expect(String(op.shiftB(3))).toBe('<Decrement lower 3.>');
+    expect(String(op.unShiftA([a, 2], [b], 0, z))).toBe('<Decrement upper index #0 of [a, 2], [b].>');
+    expect(String(op.unShiftB([a, 2], [b, Rational.of(1n, 3n)], 1, z))).toBe('<Increment lower index #1 of [a, 2], [b, 1/3].>');
+    expect(String(op.reduceOrder(4, 3))).toBe('<Reduce order by cancelling upper 4 with lower 3.>');
+    expect(String(op.reduceOrder(parse('a + 2'), a))).toBe('<Reduce order by cancelling upper a + 2 with lower a.>');
+    // the shifts print the parameter read back from the polynomial coefficient, which is expanded
+    const sq = parse('(a + 1)**2');
+    expect([op.shiftA(sq), op.shiftB(sq)].map(String)).toEqual(['<Increment upper a**2 + 2*a + 1.>', '<Decrement lower a**2 + 2*a + 1.>']);
+  });
+  it('constructs and prints the Meijer G shifts', () => {
+    // MeijerShiftA(a) to MeijerShiftD(a): str and _poly.all_coeffs() (here the constant coefficient first)
+    const shifts = [op.meijerShiftA(a), op.meijerShiftB(a), op.meijerShiftC(a), op.meijerShiftD(a)];
+    expect(shifts.map(String)).toEqual(['<Increment upper b=a.>', '<Decrement upper a=a.>', '<Increment lower b=a.>', '<Decrement lower a=a.>']);
+    expect(shifts.map((o) => o.poly.map(String))).toEqual([['a', '-1'], ['1 - a', '1'], ['-a', '1'], ['a - 1', '-1']]);
+    const sq = parse('(a + 1)**2');
+    expect([op.meijerShiftA(sq), op.meijerShiftB(sq), op.meijerShiftC(sq), op.meijerShiftD(sq)].map(String)).toEqual([
+      '<Increment upper b=a**2 + 2*a + 1.>', '<Decrement upper a=a**2 + 2*a + 1.>',
+      '<Increment lower b=a**2 + 2*a + 1.>', '<Decrement lower a=a**2 + 2*a + 1.>',
+    ]);
+  });
+  it('constructs and prints the Meijer G inverse shifts', () => {
+    // MeijerUnShiftA([1], [2], [3], [4], 0, z) to MeijerUnShiftD: str and _poly.all_coeffs()
+    const simple = [
+      op.meijerUnShiftA([1], [2], [3], [4], 0, z), op.meijerUnShiftB([1], [2], [3], [4], 0, z),
+      op.meijerUnShiftC([1], [2], [3], [4], 0, z), op.meijerUnShiftD([1], [2], [3], [4], 0, z),
+    ];
+    expect(simple.map(String)).toEqual([
+      '<Decrement upper b index #0 of [1], [2], [3], [4].>', '<Increment upper a index #0 of [1], [2], [3], [4].>',
+      '<Decrement lower b index #0 of [1], [2], [3], [4].>', '<Increment lower a index #0 of [1], [2], [3], [4].>',
+    ]);
+    expect(simple.map((o) => o.poly.map(String))).toEqual([
+      ['1/2 + 2/z', '1/2 - 1/(2*z)'], ['1 - z/6', 'z/6 - 1/6'], ['-1/3 - 1/(2*z)', '-1/6 + 1/(6*z)'], ['-5/2', '1/2 - z/2'],
+    ]);
+    // [factor(c) for c in MeijerUnShiftA([a, 1], [2, b], [3, 5], [4], 1, z)._poly.all_coeffs()], and the other kinds
+    const general = [
+      op.meijerUnShiftA([a, 1], [2, b], [3, 5], [4], 1, z), op.meijerUnShiftB([a, 1], [2, b], [3, 5], [4], 1, z),
+      op.meijerUnShiftC([a, 1], [2, b], [3, 5], [4, 7], 1, z), op.meijerUnShiftD([a, 1], [2, b], [3, 5], [4], 1, z),
+    ];
+    expect(general.map(String)).toEqual([
+      '<Decrement upper b index #1 of [a, 1], [2, b], [3, 5], [4].>', '<Increment upper a index #1 of [a, 1], [2, b], [3, 5], [4].>',
+      '<Decrement lower b index #1 of [a, 1], [2, b], [3, 5], [4, 7].>', '<Increment lower a index #1 of [a, 1], [2, b], [3, 5], [4].>',
+    ]);
+    expect(general.map((o) => o.poly.map((c) => String(sj.factor(c))))).toEqual([
+      [
+        '(a*b*z - 5*a*z - 5*b*z + 25*z - 4)/(4*z*(a - 5)*(b - 5))', '(a*b*z - 4*a*z - 4*b*z + 19*z + 7)/(12*z*(a - 5)*(b - 5))',
+        '-(a*z + b*z - 5*z + 1)/(12*z*(a - 5)*(b - 5))', '1/(12*(a - 5)*(b - 5))',
+      ],
+      ['(a*b*z - a*z - b*z + z + 36)/24', '-(a*b*z - z + 11)/24', '(a*z + b*z - z + 1)/24', '-z/24'],
+      [
+        '-(a*b*z - 7*a*z - 7*b*z + 49*z + 12)/(6*z*(a - 7)*(b - 7))', '-(a*b*z - 6*a*z - 6*b*z + 41*z - 47)/(30*z*(a - 7)*(b - 7))',
+        '(a*z + b*z - 7*z - 12)/(30*z*(a - 7)*(b - 7))', '-(z - 1)/(30*z*(a - 7)*(b - 7))',
+      ],
+      [
+        '(b**2 - 12*b + 47)/((b - 5)*(b - 4)*(b - 3))', '-(a*z - b - z + 12)/((b - 5)*(b - 4)*(b - 3))',
+        '(a*z + 1)/((b - 5)*(b - 4)*(b - 3))', '-z/((b - 5)*(b - 4)*(b - 3))',
+      ],
+    ]);
+  });
+  it('rejects a Meijer G inverse shift onto a cancelling parameter', () => {
+    // SymPy raises ValueError('Cannot decrement upper b index (cancels)') and its three counterparts
+    expect(() => op.meijerUnShiftA([4], [], [4], [], 0, z)).toThrow(new RangeError('Cannot decrement upper b index (cancels)'));
+    expect(() => op.meijerUnShiftB([4], [], [4], [], 0, z)).toThrow(new RangeError('Cannot increment upper a index (cancels)'));
+    expect(() => op.meijerUnShiftC([4], [], [], [4], 0, z)).toThrow(new RangeError('Cannot decrement lower b index (cancels)'));
+    expect(() => op.meijerUnShiftD([], [4], [4], [], 0, z)).toThrow(new RangeError('Cannot increment lower a index (cancels)'));
+  });
+  it('prints an operator built from a polynomial by its coefficients', () => {
+    expect(String(new op())).toBe('Operator([0])');
+    expect(String(new op(3))).toBe('Operator([3])');
+    expect(String(new op(parse('x**2 + z*x + y'), parse('x')))).toBe('Operator([y, z, 1])');
+  });
+});
+
 it('denests a product of polar powers', () => {
   expect(String(powdenestPolar(parse('(p*q*x)**a')))).toBe('p**a*q**a*x**a');
 });

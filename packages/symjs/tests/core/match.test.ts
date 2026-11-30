@@ -495,3 +495,17 @@ it('counts Basic heads structurally and relations by their short names', () => {
   expect(sj.countOps(sj.genericExpr(sum))).toBe(2);
   expect(String(sj.countOpsVisual(sj.And(sj.Eq(sum, 0), c)))).toBe('2*ADD + AND + EQ');
 });
+
+describe('walk (SymPy sympy.core.traversal.walk)', () => {
+  const e = sj.ex`Min(x, Max(y, Min(1, z)))`;
+  it('yields the nodes of the target classes and does not descend into the others', () => {
+    expect([...sj.walk(e, { fn: 'Min' })].map(String)).toEqual(['Min(x, Max(y, Min(1, z)))']);
+    expect([...sj.walk(e, { fn: 'Min' }, { fn: 'Max' })].map(String)).toEqual(['Min(x, Max(y, Min(1, z)))', 'Max(y, Min(1, z))', 'Min(1, z)']);
+    expect([...sj.walk(e, { fn: 'Max' })]).toEqual([]);
+    expect([...sj.walk(e)]).toEqual([]);
+  });
+  it('takes node class names and predicates', () => {
+    expect([...sj.walk(sj.ex`x*(y + 2) + 3`, { type: 'Add' }, { type: 'Mul' })].map(String)).toEqual(['x*(y + 2) + 3', 'x*(y + 2)', 'y + 2']);
+    expect([...sj.walk(sj.ex`x*(y + 2) + 3`, (n) => n.args.length > 0)].map(String)).toEqual(['x*(y + 2) + 3', 'x*(y + 2)', 'y + 2']);
+  });
+});

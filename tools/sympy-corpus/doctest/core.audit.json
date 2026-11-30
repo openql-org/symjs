@@ -284,12 +284,6 @@
   },
   {
    "module": "sympy.core.function",
-   "src": "f",
-   "reason": "unsupported-result-type",
-   "detail": "sympy.core.function.UndefinedFunction"
-  },
-  {
-   "module": "sympy.core.function",
    "src": "loggamma(1/x)._eval_nseries(x,0,None)",
    "reason": "private-api",
    "detail": "sympy.functions.special.gamma_functions.loggamma._eval_nseries"
@@ -364,7 +358,7 @@
    "module": "sympy.core.function",
    "src": "a",
    "reason": "non-call-expression",
-   "detail": "unbound-name: the name holds the result of a function that SymPy does not export"
+   "detail": "unbound-name: the name holds the result of a Python class defined by the example"
   },
   {
    "module": "sympy.core.function",
@@ -847,18 +841,6 @@
    "detail": "Python control flow or statements compute the printed value"
   },
   {
-   "module": "sympy.core.traversal",
-   "src": "list(walk(Min(x, Max(y, Min(1, z))), Min))",
-   "reason": "not-exported-api",
-   "detail": "sympy.core.traversal.walk: symjs has no walk"
-  },
-  {
-   "module": "sympy.core.traversal",
-   "src": "list(walk(Min(x, Max(y, Min(1, z))), Min, Max))",
-   "reason": "not-exported-api",
-   "detail": "sympy.core.traversal.walk: symjs has no walk"
-  },
-  {
    "module": "sympy.core.sorting",
    "src": "sorted(a, key=default_sort_key)",
    "reason": "not-exported-api",
@@ -1025,12 +1007,6 @@
    "src": "rr(3), rr(3)",
    "reason": "not-exported-api",
    "detail": "sympy.core.random._randrange.<locals>.give: a returned function that is not the saved result of a public call"
-  },
-  {
-   "module": "sympy.core.random",
-   "src": "tn(sin(x)**2 + cos(x)**2, 1, x)",
-   "reason": "not-exported-api",
-   "detail": "sympy.core.random.verify_numerically: symjs has no verify_numerically"
   },
   {
    "module": "sympy.core.singleton",

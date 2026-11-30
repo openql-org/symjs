@@ -187,18 +187,6 @@
    "detail": "sympy.series.formal.FormalPowerSeriesProduct._eval_terms"
   },
   {
-   "module": "sympy.series.formal",
-   "src": "rh(exp(x), x, -S.One, (k + 1), k, 1)",
-   "reason": "not-exported-api",
-   "detail": "sympy.series.formal.rsolve_hypergeometric: symjs has no rsolve_hypergeometric"
-  },
-  {
-   "module": "sympy.series.formal",
-   "src": "rh(ln(1 + x), x, k**2, k*(k + 1), k, 1)",
-   "reason": "not-exported-api",
-   "detail": "sympy.series.formal.rsolve_hypergeometric: symjs has no rsolve_hypergeometric"
-  },
-  {
    "module": "sympy.series.fourier",
    "src": "pari(x**2, (x, -2, 2))",
    "reason": "private-api",
@@ -317,24 +305,6 @@
    "src": "print(x_list)",
    "reason": "not-exported-api",
    "detail": "builtins.print: the printed value is not the result of a call"
-  },
-  {
-   "module": "sympy.integrals.manualintegrate",
-   "src": "print(repr(integral_steps(exp(x) / (1 + exp(2 * x)), x)))     # doctest: +NORMALIZE_WHITESPACE",
-   "reason": "printing-expression",
-   "detail": "the dataclass repr of a manualintegrate rule: symjs has no printed form of the rules"
-  },
-  {
-   "module": "sympy.integrals.manualintegrate",
-   "src": "print(repr(integral_steps(sin(x), x)))     # doctest: +NORMALIZE_WHITESPACE",
-   "reason": "printing-expression",
-   "detail": "the dataclass repr of a manualintegrate rule: symjs has no printed form of the rules"
-  },
-  {
-   "module": "sympy.integrals.manualintegrate",
-   "src": "print(repr(integral_steps((x**2 + 3)**2, x)))     # doctest: +NORMALIZE_WHITESPACE",
-   "reason": "printing-expression",
-   "detail": "the dataclass repr of a manualintegrate rule: symjs has no printed form of the rules"
   },
   {
    "module": "sympy.integrals.meijerint",

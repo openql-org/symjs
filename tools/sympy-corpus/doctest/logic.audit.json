@@ -98,12 +98,6 @@
   },
   {
    "module": "sympy.logic.boolalg",
-   "src": "values",
-   "reason": "non-call-expression",
-   "detail": "unbound-name: the name holds the result of a function that SymPy does not export"
-  },
-  {
-   "module": "sympy.logic.boolalg",
    "src": "for i, value in enumerate(values):\n    print('{0} -> {1}'.format(list(zip(\n    vars, ibin(i, len(vars)))), value))",
    "reason": "statement-or-setup",
    "detail": "Python operators, comparisons or attributes of Python values, not a SymPy operation"

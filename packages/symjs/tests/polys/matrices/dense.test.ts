@@ -50,6 +50,9 @@ describe('dense', () => {
     expect(s(ddmIdet([[0, 1], [1, 0]], ZZ))).toBe('-1');
     expect(s(ddmIdet([[0, 1], [0, 2]], ZZ))).toBe('0');
     expect(s(ddmIdet([], ZZ))).toBe('1');
+    const A = new DDM([[0, 1], [-1, 0]], [2, 2], ZZ);
+    expect(s(ddmIdet(A, QQ))).toBe('1');
+    expect(String(A)).toBe('[[-1, 0], [0, -1]]');
     expect(s(ddmIdet([[1, 2, 3], [4, 5, 6], [7, 8, 9]], ZZ))).toBe('0');
     const inv: ExprLike[][] = [];
     ddmIinv(inv, m(), QQ);

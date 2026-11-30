@@ -343,12 +343,6 @@
    "detail": "sympy.combinatorics.fp_groups._simplify_relators"
   },
   {
-   "module": "sympy.combinatorics.fp_groups",
-   "src": "for coset_table in L:\n    print(coset_table.table)",
-   "reason": "statement-or-setup",
-   "detail": "the receiver is an object whose state the corpus does not serialize (a coset table, a Diophantine solution set)"
-  },
-  {
    "module": "sympy.combinatorics.group_numbers",
    "src": "_holder_formula({2}) # n = 2",
    "reason": "private-api",

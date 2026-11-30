@@ -7854,6 +7854,8 @@ Object.assign(ADAPTERS, {
     return null;
   },
   '.table': (args, kw, self) => {
+    // the rows of a coset table: an attribute, not Matrix.table
+    if (self instanceof sj.CosetTable) return (noKw(kw), new JsList(self.table.map((row) => new JsList([...row].map((entry) => entry ?? null)))));
     for (const k of Object.keys(kw)) if (!['rowstart', 'rowend', 'rowsep', 'colsep', 'align'].includes(k)) throw new Unsupported(`kwargs ${k}`);
     const printer = args[0];
     if (!(printer instanceof sj.StrPrinter)) throw new Unsupported('table printer');
@@ -7899,6 +7901,15 @@ Object.assign(ADAPTERS, {
     return new JsTuple([new JsList(ps), new JsDict([['gens', new JsTuple(o.gens)], ['domain', new UFnClass(o.domain)], ['polys', false]])]);
   },
   gff: (args, kw) => (noKw(kw), sj.gff(asExpr(args[0]))),
+  walk: (args, kw) => {
+    noKw(kw);
+    const targets = args.slice(1).map((target): sj.WalkTarget => {
+      const query = toQuery(target);
+      if (query instanceof Expr) throw new Unsupported('walk target');
+      return query;
+    });
+    return sj.walk(asExpr(args[0]), ...targets);
+  },
   carmichael: (args, kw) => (noKw(kw), sj.carmichael.isCarmichael(asExpr(args[0]))),
 } satisfies Record<string, Adapter>);
 
@@ -8950,6 +8961,13 @@ function inPlaceOperation(v: unknown, fn: string, apply: (receiver: unknown) => 
     const index = (k: unknown): number | sj.Slice => (k instanceof sj.Slice ? k : intArg(k));
     const keys = key instanceof JsTuple ? key.items.map(index) : [index(key)];
     v.set(...keys, asExpr(args[1]));
+    return v;
+  }
+  if (fn === '.__setattr__' && typeof v === 'object' && v !== null) {
+    // an assignment to a public attribute of the object (astr.label_displacement = ">")
+    const name = typeof args[0] === 'string' ? camel(args[0]) : undefined;
+    if (name === undefined || !(name in v) || typeof Reflect.get(v, name) === 'function') throw new Unsupported(`attribute assignment ${String(args[0])}`);
+    if (!Reflect.set(v, name, toJs(args[1], false))) throw new Unsupported(`read-only attribute ${name}`);
     return v;
   }
   const method: unknown = fn !== '.__setitem__' && typeof v === 'object' && v !== null ? Reflect.get(v, camel(fn.slice(1))) : undefined;
@@ -11064,7 +11082,7 @@ return { status: 'error', reason: e instanceof Error ? e.message : String(e) };
       if (step.pick !== undefined) v = pickResult(v, step.pick);
       if (step.post !== undefined) v = projectResult(v, step.post, step.brackets, step.textOperands);
       const itemAssignment: Adapter = () => null;
-      const operation = step.inPlace && step.fn === '.__setitem__' ? itemAssignment : ADAPTERS[step.fn] ?? autoAdapter({ ...c, ...step, self: undefined });
+      const operation = step.inPlace && (step.fn === '.__setitem__' || step.fn === '.__setattr__') ? itemAssignment : ADAPTERS[step.fn] ?? autoAdapter({ ...c, ...step, self: undefined });
       if (!operation) throw new Unsupported(`no adapter for result method ${step.fn}`);
       const args = (step.args ?? []).map(deserialize);
       const options = Object.fromEntries(Object.entries(step.kwargs ?? {}).map(([key, tree]) => [key, deserialize(tree)]));

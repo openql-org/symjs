@@ -80,42 +80,6 @@
   },
   {
    "module": "sympy.ntheory.primetest",
-   "src": "for n in range(1, 1000):\n    if is_euler_jacobi_pseudoprime(n, 2) and not isprime(n):\n        print(n)",
-   "reason": "statement-or-setup",
-   "detail": "the display expands to more than 1000 cases"
-  },
-  {
-   "module": "sympy.ntheory.primetest",
-   "src": "for n in range(1, 1000):\n    if is_euler_pseudoprime(n, 2) and not isprime(n):\n        print(n)",
-   "reason": "statement-or-setup",
-   "detail": "the display expands to more than 1000 cases"
-  },
-  {
-   "module": "sympy.ntheory.primetest",
-   "src": "for i in range(20000):\n    if is_extra_strong_lucas_prp(i) and not isprime(i):\n       print(i)",
-   "reason": "statement-or-setup",
-   "detail": "the display expands to more than 1000 cases"
-  },
-  {
-   "module": "sympy.ntheory.primetest",
-   "src": "for n in range(1, 1000):\n    if is_fermat_pseudoprime(n, 2) and not isprime(n):\n        print(n)",
-   "reason": "statement-or-setup",
-   "detail": "the display expands to more than 1000 cases"
-  },
-  {
-   "module": "sympy.ntheory.primetest",
-   "src": "for i in range(10000):\n    if is_lucas_prp(i) and not isprime(i):\n        print(i)",
-   "reason": "statement-or-setup",
-   "detail": "the display expands to more than 1000 cases"
-  },
-  {
-   "module": "sympy.ntheory.primetest",
-   "src": "for i in range(20000):\n    if is_strong_lucas_prp(i) and not isprime(i):\n       print(i)",
-   "reason": "statement-or-setup",
-   "detail": "the display expands to more than 1000 cases"
-  },
-  {
-   "module": "sympy.ntheory.primetest",
    "src": "int(1e3) == 1e3 == 10**3",
    "reason": "non-call-expression",
    "detail": "a part is omitted: non-call-expression: the Python builtin int() computes the displayed value"

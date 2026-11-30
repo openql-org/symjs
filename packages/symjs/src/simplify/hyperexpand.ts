@@ -130,6 +130,12 @@ function pcompose(p: XPoly, q: XPoly): XPoly {
 interface OpPoly {
   poly: XPoly;
 }
+/** An operator that carries the text SymPy's `__str__` prints for it. */
+interface NamedOp extends OpPoly {
+  text: () => string;
+}
+/** A Python list of expressions as `str` prints it. */
+const listText = (xs: readonly Expr[]): string => `[${xs.map(String).join(', ')}]`;
 type Vec = Expr[];
 
 /** Apply an operator to obj, where op applies D. */
@@ -164,18 +170,18 @@ const derivativeOperator =
   (C: Vec): Vec =>
     C.map((c, j) => simp(add(mul(z, diff(c, z)), ...C.map((ci, i) => mul(ci, at(at(M, i), j))))));
 
-const shiftA = (ai: Expr): OpPoly => {
+const shiftA = (ai: Expr): NamedOp => {
   if (ai.key === S.Zero.key) throw new RangeError('Cannot increment zero upper index');
-  return { poly: lin(1, pow(ai, -1)) };
+  return { poly: lin(1, pow(ai, -1)), text: () => `<Increment upper ${String(expand(ai))}.>` };
 };
-const shiftB = (bi: Expr): OpPoly => {
+const shiftB = (bi: Expr): NamedOp => {
   if (bi.key === S.One.key) throw new RangeError('Cannot decrement unit lower index');
-  return { poly: lin(1, pow(sub(bi, 1), -1)) };
+  return { poly: lin(1, pow(sub(bi, 1), -1)), text: () => `<Decrement lower ${String(expand(bi))}.>` };
 };
 const multOperator = (p: Expr): OpPoly => ({ poly: [p] });
 
 /** Decrement an upper index (SymPy UnShiftA). */
-function unShiftA(ap0: readonly Expr[], bq: readonly Expr[], i: number, z: Expr): OpPoly {
+function unShiftA(ap0: readonly Expr[], bq: readonly Expr[], i: number, z: Expr): NamedOp {
   const ap = [...ap0];
   const ai = sub(at(ap.splice(i, 1), 0), 1);
   if (ai.key === S.Zero.key) throw new RangeError('Cannot decrement unit upper index');
@@ -184,10 +190,13 @@ function unShiftA(ap0: readonly Expr[], bq: readonly Expr[], i: number, z: Expr)
   const n = pprod([D, ...bq.map((b) => padd(D, [sub(b, 1)]))]);
   const b0 = neg(first(n));
   if (b0.key === S.Zero.key) throw new RangeError('Upper index cancels with lower');
-  return { poly: pscale(padd(pcompose(n.slice(1), lin(1, pow(ai, -1))), pscale(m, S.NegOne)), pow(b0, -1)) };
+  return {
+    poly: pscale(padd(pcompose(n.slice(1), lin(1, pow(ai, -1))), pscale(m, S.NegOne)), pow(b0, -1)),
+    text: () => `<Decrement upper index #${i} of ${listText(ap0)}, ${listText(bq)}.>`,
+  };
 }
 /** Increment a lower index (SymPy UnShiftB). */
-function unShiftB(ap: readonly Expr[], bq0: readonly Expr[], i: number, z: Expr): OpPoly {
+function unShiftB(ap: readonly Expr[], bq0: readonly Expr[], i: number, z: Expr): NamedOp {
   const bq = [...bq0];
   const bi = add(at(bq.splice(i, 1), 0), 1);
   if (bi.key === S.Zero.key) throw new RangeError('Cannot increment -1 lower index');
@@ -196,41 +205,79 @@ function unShiftB(ap: readonly Expr[], bq0: readonly Expr[], i: number, z: Expr)
   const n = pprod([[z], ...ap.map((a) => padd(D, [a]))]);
   const b0 = first(n);
   if (b0.key === S.Zero.key) throw new RangeError('Lower index cancels with upper');
-  return { poly: pscale(padd(m, pscale(pcompose(n.slice(1), lin(1, pow(sub(bi, 1), -1))), S.NegOne)), pow(b0, -1)) };
+  return {
+    poly: pscale(padd(m, pscale(pcompose(n.slice(1), lin(1, pow(sub(bi, 1), -1))), S.NegOne)), pow(b0, -1)),
+    text: () => `<Increment lower index #${i} of ${listText(ap)}, ${listText(bq0)}.>`,
+  };
 }
-/** (m - n(sub))/n(0), the common form of the Meijer G un-shift operators. */
-const meijerUnshift = (m: XPoly, n: XPoly, s: XPoly): OpPoly => ({ poly: pscale(padd(m, pscale(pcompose(n.slice(1), s), S.NegOne)), pow(first(n), -1)) });
 type GParams = [Expr[], Expr[], Expr[], Expr[]];
-/** Decrement an upper b index (SymPy MeijerUnShiftA; the G-functions of the Meijer formulas have no ap and bq). */
-function meijerUnShiftA([an, , bm0]: GParams, i: number, z: Expr): OpPoly {
-  const bm = [...bm0];
-  const bi = sub(at(bm.splice(i, 1), 0), 1);
-  const m = pprod(bm.map((b) => lin(b, -1)));
-  const D = lin(bi, -1);
-  const n = pprod([[z], ...an.map((a) => padd(D, [sub(1, a)]))]);
-  return meijerUnshift(m, n, lin(bi, -1));
+/** The shifts of one Meijer G parameter by a first-order operator (SymPy MeijerShiftA to MeijerShiftD). */
+const meijerShifts = {
+  A: (bi: Expr): NamedOp => ({ poly: lin(bi, -1), text: () => `<Increment upper b=${String(expand(bi))}.>` }),
+  B: (ai: Expr): NamedOp => ({ poly: lin(sub(1, ai), 1), text: () => `<Decrement upper a=${String(expand(ai))}.>` }),
+  C: (bi: Expr): NamedOp => ({ poly: lin(neg(bi), 1), text: () => `<Increment lower b=${String(expand(bi))}.>` }),
+  D: (ai: Expr): NamedOp => ({ poly: lin(sub(ai, 1), -1), text: () => `<Decrement lower a=${String(expand(ai))}.>` }),
+};
+type MeijerKind = keyof typeof meijerShifts;
+/**
+ * The inverse shifts of SymPy MeijerUnShiftA to MeijerUnShiftD: the row of the shifted parameter,
+ * whether it is a b parameter, the sign of the generator in the shift operator, and the printed name.
+ */
+const meijerUnShifts: Record<MeijerKind, { row: 0 | 1 | 2 | 3; isB: boolean; sign: 1 | -1; name: string }> = {
+  A: { row: 2, isB: true, sign: -1, name: 'Decrement upper b' },
+  B: { row: 0, isB: false, sign: 1, name: 'Increment upper a' },
+  C: { row: 3, isB: true, sign: 1, name: 'Decrement lower b' },
+  D: { row: 1, isB: false, sign: -1, name: 'Increment lower a' },
+};
+/** The inverse shift of parameter i of its row, (m - n(sub))/n(0) (SymPy MeijerUnShiftA to MeijerUnShiftD). */
+function meijerUnShift(kind: MeijerKind, params: GParams, i: number, z: Expr): NamedOp {
+  const { row, isB, sign, name } = meijerUnShifts[kind];
+  const rows = params.map((l) => [...l]);
+  const popped = at(at(rows, row).splice(i, 1), 0);
+  const [an, ap, bm, bq] = [at(rows, 0), at(rows, 1), at(rows, 2), at(rows, 3)];
+  const base = isB ? sub(popped, 1) : popped;
+  const D = lin(base, sign);
+  const minusD = pscale(D, S.NegOne);
+  const aFactors = (u: XPoly, v: XPoly): XPoly => pprod([[z], ...an.map((a) => padd(u, [sub(1, a)])), ...ap.map((a) => padd(v, [sub(a, 1)]))]);
+  const bFactors = (u: XPoly, v: XPoly): XPoly => pprod([...bm.map((b) => padd(u, [b])), ...bq.map((b) => padd(v, [neg(b)]))]);
+  const x = lin(0, 1);
+  const minusX = lin(0, -1);
+  const m = isB ? bFactors(minusX, x) : aFactors(x, minusX);
+  const n = isB ? aFactors(D, minusD) : bFactors(minusD, D);
+  const b0 = first(n);
+  if (b0.key === S.Zero.key) throw new RangeError(`Cannot ${name.toLowerCase()} index (cancels)`);
+  return {
+    poly: pscale(padd(m, pscale(pcompose(n.slice(1), lin(mul(-sign, base), sign)), S.NegOne)), pow(b0, -1)),
+    text: () => `<${name} index #${i} of ${params.map(listText).join(', ')}.>`,
+  };
 }
 
 /** Cancel an upper index ai with a lower index bj (SymPy ReduceOrder), or undefined. */
-function reduceOrderOp(ai: Expr, bj: Expr): OpPoly | undefined {
+function reduceOrderOp(ai: Expr, bj: Expr): NamedOp | undefined {
   const n = expand(sub(ai, bj));
   if (!isInt(n) || n.isNegative) return undefined;
   if (isInt(bj) && !bj.isPositive) return undefined;
   const ps = Array.from({ length: Number(n.p) }, (_, k) => lin(1, pow(add(bj, k), -1)));
-  return { poly: pprod(ps) };
+  return { poly: pprod(ps), text: () => reduceOrderText(ai, bj) };
 }
+const reduceOrderText = (a: Expr, b: Expr): string => `<Reduce order by cancelling upper ${String(a)} with lower ${String(b)}.>`;
+/** The sum 1 + (e - 1) as given (SymPy Add(1, e - 1, evaluate=False)). */
+const onePlus = (e: Expr): Expr => new Add([S.One, sub(e, 1)]);
 /** Cancel b + sign*s and a + sign*s of a G-function (SymPy ReduceOrder._meijer). */
-function reduceOrderMeijerOp(b: Expr, a: Expr, sign: 1 | -1): OpPoly | undefined {
+function reduceOrderMeijerOp(b: Expr, a: Expr, sign: 1 | -1): NamedOp | undefined {
   const n = expand(sub(b, a));
   if (!isInt(n) || n.isNegative) return undefined;
-  return { poly: pprod(Array.from({ length: Number(n.p) }, (_, k) => lin(add(a, k), sign))) };
+  return {
+    poly: pprod(Array.from({ length: Number(n.p) }, (_, k) => lin(add(a, k), sign))),
+    text: () => (sign === -1 ? reduceOrderText(b, a) : reduceOrderText(onePlus(b), onePlus(a))),
+  };
 }
 
-function reduceOrderLists(ap0: readonly Expr[], bq0: readonly Expr[], gen: (a: Expr, b: Expr) => OpPoly | undefined, reverse: boolean): [Expr[], Expr[], OpPoly[]] {
+function reduceOrderLists(ap0: readonly Expr[], bq0: readonly Expr[], gen: (a: Expr, b: Expr) => NamedOp | undefined, reverse: boolean): [Expr[], Expr[], NamedOp[]] {
   const ap = sorted(ap0, reverse);
   const bq = sorted(bq0, reverse);
   const nap: Expr[] = [];
-  const ops: OpPoly[] = [];
+  const ops: NamedOp[] = [];
   for (const a of ap) {
     const i = bq.findIndex((b) => gen(a, b) !== undefined);
     if (i < 0) nap.push(a);
@@ -903,7 +950,7 @@ function lookupMeijer(func: GFunc): MeijerFormula | undefined {
 // ---- plans -------------------------------------------------------------------------------
 
 /** Shift and un-shift operators taking origin to target (SymPy devise_plan). */
-function devisePlanInternal(target: HyperFunc, origin: HyperFunc, z: Expr): OpPoly[] {
+function devisePlanInternal(target: HyperFunc, origin: HyperFunc, z: Expr): NamedOp[] {
   const ab = buckets(target.ap);
   const bb = buckets(target.bq);
   const A = defined2(ab);
@@ -913,9 +960,9 @@ function devisePlanInternal(target: HyperFunc, origin: HyperFunc, z: Expr): OpPo
   const reachable = (a: Map<string, Expr[]>, b: Map<string, Expr[]>): boolean =>
     a.size === b.size && [...a].every(([k, items]) => items.length === b.get(k)?.length);
   if (!reachable(A, NA) || !reachable(B, NB)) throw new RangeError('Target parameters not reachable from origin');
-  const ops: OpPoly[] = [];
-  const doShifts = (fro: Expr[], to: readonly Expr[], inc: (p: Expr[], i: number) => OpPoly, dec: (p: Expr[], i: number) => OpPoly): OpPoly[] => {
-    const out: OpPoly[] = [];
+  const ops: NamedOp[] = [];
+  const doShifts = (fro: Expr[], to: readonly Expr[], inc: (p: Expr[], i: number) => NamedOp, dec: (p: Expr[], i: number) => NamedOp): NamedOp[] => {
+    const out: NamedOp[] = [];
     for (const [i, t] of to.entries()) {
       const up = asRational(expand(sub(t, at(fro, i)))).isPositive;
       while (expand(sub(t, at(fro, i))).key !== S.Zero.key) {
@@ -972,15 +1019,15 @@ const defined2 = (b: Map<string, { mod: Expr; items: Expr[] }>): Map<string, Exp
  * Meijer G formulas of the table differ from the functions they match only in
  * the parameters bm, so only those are shifted.
  */
-function devisePlanMeijerInternal(fro: GFunc, to: GFunc, z: Expr): OpPoly[] {
+function devisePlanMeijerInternal(fro: GFunc, to: GFunc, z: Expr): NamedOp[] {
   const f: GParams = [[...fro.an], [...fro.ap], [...fro.bm], [...fro.bq]];
   const fbm = f[2];
-  const ops: OpPoly[] = [];
-  const step = (): OpPoly | undefined => {
+  const ops: NamedOp[] = [];
+  const step = (): NamedOp | undefined => {
     // a decrease first (MeijerUnShiftA, unless the parameter meets an upper one), then an increase (MeijerShiftA)
     for (const [idx, b] of fbm.entries()) {
       if (asRational(expand(sub(at(to.bm, idx), b))).isNegative && [...f[0], ...f[1]].every((x) => x.key !== b.key)) {
-        const op = meijerUnShiftA(f, idx, z);
+        const op = meijerUnShift('A', [f[0].slice(), f[1].slice(), fbm.slice(), f[3].slice()], idx, z);
         fbm[idx] = sub(b, 1);
         return op;
       }
@@ -988,7 +1035,7 @@ function devisePlanMeijerInternal(fro: GFunc, to: GFunc, z: Expr): OpPoly[] {
     for (const [idx, b] of fbm.entries()) {
       if (asRational(expand(sub(at(to.bm, idx), b))).isPositive) {
         fbm[idx] = add(b, 1);
-        return { poly: lin(b, -1) };
+        return meijerShifts.A(b);
       }
     }
     return undefined;
@@ -1173,7 +1220,7 @@ function hyperexpandFunc(func0: HyperFunc, zIn: Expr, ops0: readonly OpPoly[] = 
   };
   const [rfunc, rops] = reduceOrderHyper(func0);
   let func = rfunc;
-  const ops = [...rops];
+  const ops: OpPoly[] = [...rops];
   const poly = tryPolynomial(func, z0);
   if (poly !== undefined) {
     let p = first(applyOperators([poly], ops, zDeriv(z0)));
@@ -1292,11 +1339,11 @@ function tryLerchphi(func: HyperFunc): FormulaData | undefined {
   return { func, z, symbols: [], B, C, M };
 }
 
-function reduceOrderHyper(func: HyperFunc): [HyperFunc, OpPoly[]] {
+function reduceOrderHyper(func: HyperFunc): [HyperFunc, NamedOp[]] {
   const [nap, nbq, ops] = reduceOrderLists(func.ap, func.bq, reduceOrderOp, false);
   return [hyperFunc(nap, nbq), ops];
 }
-function reduceOrderG(func: GFunc): [GFunc, OpPoly[]] {
+function reduceOrderG(func: GFunc): [GFunc, NamedOp[]] {
   const [nan, nbq, ops1] = reduceOrderLists(func.an, func.bq, (a, b) => reduceOrderMeijerOp(sub(1, a), sub(1, b), 1), true);
   const [nbm, nap, ops2] = reduceOrderLists(func.bm, func.ap, (b, a) => reduceOrderMeijerOp(b, a, -1), false);
   return [gFunc(nan, nap, nbm, nbq), [...ops1, ...ops2]];
@@ -1543,6 +1590,170 @@ export class Operator {
     const op = reduceOrderOp(sympify(a), sympify(b));
     return op ? publicOperator(op) : NoMatch;
   }
+  /**
+   * Constructs the operator that raises a parameter of the first lower group `bm` by one.
+   *
+   * @param b - The parameter to shift.
+   * @returns The operator `b - D`.
+   * @see SymPy `sympy.simplify.hyperexpand.MeijerShiftA`
+   * @example
+   * ```ts
+   * import { Operator } from '@symjs/symjs';
+   *
+   * String(Operator.meijerShiftA(2)); // => '<Increment upper b=2.>'
+   * ```
+   */
+  static meijerShiftA(b: ExprLike): Operator { return publicOperator(meijerShifts.A(sympify(b))); }
+  /**
+   * Constructs the operator that lowers a parameter of the first upper group `an` by one.
+   *
+   * @param a - The parameter to shift.
+   * @returns The operator `1 - a + D`.
+   * @see SymPy `sympy.simplify.hyperexpand.MeijerShiftB`
+   * @example
+   * ```ts
+   * import { Operator } from '@symjs/symjs';
+   *
+   * String(Operator.meijerShiftB(2)); // => '<Decrement upper a=2.>'
+   * ```
+   */
+  static meijerShiftB(a: ExprLike): Operator { return publicOperator(meijerShifts.B(sympify(a))); }
+  /**
+   * Constructs the operator that raises a parameter of the second lower group `bq` by one.
+   *
+   * @param b - The parameter to shift.
+   * @returns The operator `-b + D`.
+   * @see SymPy `sympy.simplify.hyperexpand.MeijerShiftC`
+   * @example
+   * ```ts
+   * import { Operator } from '@symjs/symjs';
+   *
+   * String(Operator.meijerShiftC(2)); // => '<Increment lower b=2.>'
+   * ```
+   */
+  static meijerShiftC(b: ExprLike): Operator { return publicOperator(meijerShifts.C(sympify(b))); }
+  /**
+   * Constructs the operator that lowers a parameter of the second upper group `ap` by one.
+   *
+   * @param a - The parameter to shift.
+   * @returns The operator `a - 1 - D`.
+   * @see SymPy `sympy.simplify.hyperexpand.MeijerShiftD`
+   * @example
+   * ```ts
+   * import { Operator } from '@symjs/symjs';
+   *
+   * String(Operator.meijerShiftD(2)); // => '<Decrement lower a=2.>'
+   * ```
+   */
+  static meijerShiftD(a: ExprLike): Operator { return publicOperator(meijerShifts.D(sympify(a))); }
+  /**
+   * Constructs the inverse shift that lowers parameter `i` of the first lower group `bm` by one.
+   *
+   * @param an - The first group of upper Meijer G parameters.
+   * @param ap - The second group of upper Meijer G parameters.
+   * @param bm - The first group of lower Meijer G parameters.
+   * @param bq - The second group of lower Meijer G parameters.
+   * @param i - The zero-based index into `bm`.
+   * @param z - The argument of the function.
+   * @returns The inverse-shift operator.
+   * @throws RangeError when the constant coefficient of the shifted polynomial vanishes.
+   * @see SymPy `sympy.simplify.hyperexpand.MeijerUnShiftA`
+   * @example
+   * ```ts
+   * import { Operator, ex } from '@symjs/symjs';
+   *
+   * String(Operator.meijerUnShiftA([1], [2], [3], [4], 0, ex`z`)); // => '<Decrement upper b index #0 of [1], [2], [3], [4].>'
+   * ```
+   */
+  static meijerUnShiftA(an: readonly ExprLike[], ap: readonly ExprLike[], bm: readonly ExprLike[], bq: readonly ExprLike[], i: number, z: Expr): Operator {
+    return publicOperator(meijerUnShift('A', [an.map(sympify), ap.map(sympify), bm.map(sympify), bq.map(sympify)], i, z));
+  }
+  /**
+   * Constructs the inverse shift that raises parameter `i` of the first upper group `an` by one.
+   *
+   * @param an - The first group of upper Meijer G parameters.
+   * @param ap - The second group of upper Meijer G parameters.
+   * @param bm - The first group of lower Meijer G parameters.
+   * @param bq - The second group of lower Meijer G parameters.
+   * @param i - The zero-based index into `an`.
+   * @param z - The argument of the function.
+   * @returns The inverse-shift operator.
+   * @throws RangeError when the constant coefficient of the shifted polynomial vanishes.
+   * @see SymPy `sympy.simplify.hyperexpand.MeijerUnShiftB`
+   * @example
+   * ```ts
+   * import { Operator, ex } from '@symjs/symjs';
+   *
+   * String(Operator.meijerUnShiftB([1], [2], [3], [4], 0, ex`z`)); // => '<Increment upper a index #0 of [1], [2], [3], [4].>'
+   * ```
+   */
+  static meijerUnShiftB(an: readonly ExprLike[], ap: readonly ExprLike[], bm: readonly ExprLike[], bq: readonly ExprLike[], i: number, z: Expr): Operator {
+    return publicOperator(meijerUnShift('B', [an.map(sympify), ap.map(sympify), bm.map(sympify), bq.map(sympify)], i, z));
+  }
+  /**
+   * Constructs the inverse shift that lowers parameter `i` of the second lower group `bq` by one.
+   *
+   * @param an - The first group of upper Meijer G parameters.
+   * @param ap - The second group of upper Meijer G parameters.
+   * @param bm - The first group of lower Meijer G parameters.
+   * @param bq - The second group of lower Meijer G parameters.
+   * @param i - The zero-based index into `bq`.
+   * @param z - The argument of the function.
+   * @returns The inverse-shift operator.
+   * @throws RangeError when the constant coefficient of the shifted polynomial vanishes.
+   * @see SymPy `sympy.simplify.hyperexpand.MeijerUnShiftC`
+   * @example
+   * ```ts
+   * import { Operator, ex } from '@symjs/symjs';
+   *
+   * String(Operator.meijerUnShiftC([1], [2], [3], [4], 0, ex`z`)); // => '<Decrement lower b index #0 of [1], [2], [3], [4].>'
+   * ```
+   */
+  static meijerUnShiftC(an: readonly ExprLike[], ap: readonly ExprLike[], bm: readonly ExprLike[], bq: readonly ExprLike[], i: number, z: Expr): Operator {
+    return publicOperator(meijerUnShift('C', [an.map(sympify), ap.map(sympify), bm.map(sympify), bq.map(sympify)], i, z));
+  }
+  /**
+   * Constructs the inverse shift that raises parameter `i` of the second upper group `ap` by one.
+   *
+   * @param an - The first group of upper Meijer G parameters.
+   * @param ap - The second group of upper Meijer G parameters.
+   * @param bm - The first group of lower Meijer G parameters.
+   * @param bq - The second group of lower Meijer G parameters.
+   * @param i - The zero-based index into `ap`.
+   * @param z - The argument of the function.
+   * @returns The inverse-shift operator.
+   * @throws RangeError when the constant coefficient of the shifted polynomial vanishes.
+   * @see SymPy `sympy.simplify.hyperexpand.MeijerUnShiftD`
+   * @example
+   * ```ts
+   * import { Operator, ex } from '@symjs/symjs';
+   *
+   * String(Operator.meijerUnShiftD([1], [2], [3], [4], 0, ex`z`)); // => '<Increment lower a index #0 of [1], [2], [3], [4].>'
+   * ```
+   */
+  static meijerUnShiftD(an: readonly ExprLike[], ap: readonly ExprLike[], bm: readonly ExprLike[], bq: readonly ExprLike[], i: number, z: Expr): Operator {
+    return publicOperator(meijerUnShift('D', [an.map(sympify), ap.map(sympify), bm.map(sympify), bq.map(sympify)], i, z));
+  }
+
+  /**
+   * Formats the operator as SymPy's `str` does: the operators of the shift, inverse-shift and
+   * order-reduction constructors and of `devisePlan`, `devisePlanMeijer`, `reduceOrder` and
+   * `reduceOrderMeijer` print their description, such as `<Increment upper 1.>`. An operator built
+   * from a polynomial prints `Operator([c0, c1, ...])` with its coefficients, the constant one first.
+   *
+   * @returns The formatted string.
+   * @see SymPy `sympy.simplify.hyperexpand.Operator`
+   * @example
+   * ```ts
+   * import { Hyper_Function, Operator, devisePlan, ex } from '@symjs/symjs';
+   *
+   * devisePlan(new Hyper_Function([2], []), new Hyper_Function([1], []), ex`z`).map(String); // => ['<Increment upper 1.>']
+   * String(new Operator(ex`x**2 + y`, ex`x`)); // => 'Operator([y, 0, 1])'
+   * ```
+   */
+  toString(): string {
+    return operatorText.get(this)?.() ?? `Operator([${this.poly.map(String).join(', ')}])`;
+  }
 
   /**
    * Applies the operator to the object using the supplied action of its generator.
@@ -1711,9 +1922,13 @@ export class G_Function {
 const parameterTuple = (xs: readonly Expr[]): string => `(${xs.map(String).join(', ')}${xs.length === 1 ? ',' : ''})`;
 const hyperParameters = (f: Hyper_Function): HyperFunc => ({ ap: [...f.ap], bq: [...f.bq] });
 const gParameters = (f: G_Function): GFunc => ({ an: [...f.an], ap: [...f.ap], bm: [...f.bm], bq: [...f.bq] });
-const publicOperator = (op: OpPoly): Operator => {
+/** The text of the operators built by the shift, inverse-shift and order-reduction constructors. */
+const operatorText = new WeakMap<Operator, () => string>();
+const publicOperator = (op: NamedOp): Operator => {
   const D = new Dummy('D');
-  return new Operator(add(...op.poly.map((c, i) => mul(c, pow(D, i)))), D);
+  const res = new Operator(add(...op.poly.map((c, i) => mul(c, pow(D, i)))), D);
+  operatorText.set(res, op.text);
+  return res;
 };
 
 /**

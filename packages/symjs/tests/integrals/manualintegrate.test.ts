@@ -500,3 +500,72 @@ it('skips substitution candidates without a derivative and passes other errors o
   expect(sstr(sj.integrate(new Opaque(x), x))).toBe('Integral(Opaque(x), x)');
   expect(() => sj.integrate(new Broken(x), x)).toThrow(RangeError);
 });
+
+describe('the printed form of the rules (SymPy dataclass repr)', () => {
+  // repr(integral_steps(f, x)) of SymPy 1.14
+  it.each([
+    ['sin(x)', 'SinRule(integrand=sin(x), variable=x)'],
+    ['3*x**2', 'ConstantTimesRule(integrand=3*x**2, variable=x, constant=3, other=x**2, substep=PowerRule(integrand=x**2, variable=x, base=x, exp=2))'],
+    ['exp(x)/(1 + exp(2*x))', 'URule(integrand=exp(x)/(exp(2*x) + 1), variable=x, u_var=_u, u_func=exp(x), substep=ArctanRule(integrand=1/(_u**2 + 1), variable=_u, a=1, b=1, c=1))'],
+    ['x**2*exp(x)', 'PartsRule(integrand=x**2*exp(x), variable=x, u=x**2, dv=exp(x), v_step=ExpRule(integrand=exp(x), variable=x, base=E, exp=x), second_step=PartsRule(integrand=2*x*exp(x), variable=x, u=2*x, dv=exp(x), v_step=ExpRule(integrand=exp(x), variable=x, base=E, exp=x), second_step=ConstantTimesRule(integrand=2*exp(x), variable=x, constant=2, other=exp(x), substep=ExpRule(integrand=exp(x), variable=x, base=E, exp=x))))'],
+    ['exp(x)*sin(x)', 'CyclicPartsRule(integrand=exp(x)*sin(x), variable=x, parts_rules=[PartsRule(integrand=None, variable=None, u=sin(x), dv=exp(x), v_step=ExpRule(integrand=exp(x), variable=x, base=E, exp=x), second_step=None), PartsRule(integrand=None, variable=None, u=cos(x), dv=exp(x), v_step=ExpRule(integrand=exp(x), variable=x, base=E, exp=x), second_step=None)], coefficient=-1)'],
+    ['a**x', 'PiecewiseRule(integrand=a**x, variable=x, subfunctions=[(ExpRule(integrand=a**x, variable=x, base=a, exp=x), Ne(log(a), 0)), (ConstantRule(integrand=1, variable=x), True)])'],
+    ['x**2/sqrt(x**2 + a*x + b)', 'SqrtQuadraticDenomRule(integrand=x**2/sqrt(a*x + b + x**2), variable=x, a=b, b=a, c=1, coeffs=[1, 0, 0])'],
+    ['Heaviside(x)*exp(x**3)', 'HeavisideRule(integrand=exp(x**3)*Heaviside(x), variable=x, harg=x, ibnd=0, substep=DontKnowRule(integrand=exp(x**3), variable=x))'],
+    ['DiracDelta(2*x+1)', 'DiracDeltaRule(integrand=DiracDelta(2*x + 1), variable=x, n=0, a=1, b=2)'],
+    ['jacobi(n, a, b, x)', 'JacobiRule(integrand=jacobi(n, a, b, x), variable=x, n=n, a=a, b=b)'],
+    ['assoc_laguerre(n, a, x)', 'AssocLaguerreRule(integrand=assoc_laguerre(n, a, x), variable=x, n=n, a=a)'],
+    ['gegenbauer(n, a, x)', 'GegenbauerRule(integrand=gegenbauer(n, a, x), variable=x, n=n, a=a)'],
+    ['exp(-x**2+x+1)', 'ErfRule(integrand=exp(-x**2 + x + 1), variable=x, a=-1, b=1, c=1)'],
+    ['sqrt(x)*exp(2*x)', 'UpperGammaRule(integrand=sqrt(x)*exp(2*x), variable=x, a=2, e=1/2)'],
+    ['sqrt(4 - 3*sin(x)**2)', 'EllipticERule(integrand=sqrt(4 - 3*sin(x)**2), variable=x, a=4, d=3)'],
+    ['Derivative(f(x, y), x, y)', 'DerivativeRule(integrand=Derivative(f(x, y), x, y), variable=x)'],
+    ['((2*x+1)**3)**(1/3)', 'NestedPowRule(integrand=((2*x + 1)**3)**(1/3), variable=x, base=x + 1/2, exp=1)'],
+    ['1/sqrt(x**2+x+1)', 'CompleteSquareRule(integrand=1/sqrt(x**2 + x + 1), variable=x, rewritten=1/sqrt((x + 1/2)**2 + 3/4), substep=URule(integrand=1/sqrt((x + 1/2)**2 + 3/4), variable=x, u_var=_u, u_func=2*sqrt(3)*(x + 1/2)/3, substep=ArcsinhRule(integrand=1/sqrt(_u**2 + 1), variable=_u)))'],
+    ['exp(2*x+1)/x', 'EiRule(integrand=exp(2*x + 1)/x, variable=x, a=2, b=1)'],
+    ['1/(x**2+4)**(3/2)', 'AlternativeRule(integrand=(x**2 + 4)**(-3/2), variable=x, alternatives=[RewriteRule(integrand=(x**2 + 4)**(-3/2), variable=x, rewritten=1/(x**2*sqrt(x**2 + 4) + 4*sqrt(x**2 + 4)), substep=TrigSubstitutionRule(integrand=1/(x**2*sqrt(x**2 + 4) + 4*sqrt(x**2 + 4)), variable=x, theta=_theta, func=2*tan(_theta), rewritten=cos(_theta)/4, substep=ConstantTimesRule(integrand=cos(_theta)/4, variable=_theta, constant=1/4, other=cos(_theta), substep=CosRule(integrand=cos(_theta), variable=_theta)), restriction=True)), RewriteRule(integrand=(x**2 + 4)**(-3/2), variable=x, rewritten=1/(x**2*sqrt(x**2 + 4) + 4*sqrt(x**2 + 4)), substep=TrigSubstitutionRule(integrand=1/(x**2*sqrt(x**2 + 4) + 4*sqrt(x**2 + 4)), variable=x, theta=_theta, func=2*tan(_theta), rewritten=cos(_theta)/4, substep=ConstantTimesRule(integrand=cos(_theta)/4, variable=_theta, constant=1/4, other=cos(_theta), substep=CosRule(integrand=cos(_theta), variable=_theta)), restriction=True))])'],
+    ['x + sin(x)', 'AddRule(integrand=x + sin(x), variable=x, substeps=[PowerRule(integrand=x, variable=x, base=x, exp=1), SinRule(integrand=sin(x), variable=x)])'],
+    ['sinh(x)', 'SinhRule(integrand=sinh(x), variable=x)'],
+    ['cosh(x)', 'CoshRule(integrand=cosh(x), variable=x)'],
+    ['sec(x)**2', 'Sec2Rule(integrand=sec(x)**2, variable=x)'],
+    ['csc(x)**2', 'Csc2Rule(integrand=csc(x)**2, variable=x)'],
+    ['sec(x)*tan(x)', 'SecTanRule(integrand=tan(x)*sec(x), variable=x)'],
+    ['csc(x)*cot(x)', 'CscCotRule(integrand=cot(x)*csc(x), variable=x)'],
+    ['1/x', 'ReciprocalRule(integrand=1/x, variable=x, base=x)'],
+    ['1/sqrt(1 - x**2)', 'ArcsinRule(integrand=1/sqrt(1 - x**2), variable=x)'],
+    ['hermite(n, x)', 'HermiteRule(integrand=hermite(n, x), variable=x, n=n)'],
+    ['cos(2*x+1)/x', 'CiRule(integrand=cos(2*x + 1)/x, variable=x, a=2, b=1)'],
+    ['sin(2*x+1)/x', 'SiRule(integrand=sin(2*x + 1)/x, variable=x, a=2, b=1)'],
+    ['1/log(2*x+1)', 'LiRule(integrand=1/log(2*x + 1), variable=x, a=2, b=1)'],
+    ['legendre(n, x)', 'LegendreRule(integrand=legendre(n, x), variable=x, n=n)'],
+    ['laguerre(n, x)', 'LaguerreRule(integrand=laguerre(n, x), variable=x, n=n)'],
+    ['cosh(2*x+1)/x', 'ChiRule(integrand=cosh(2*x + 1)/x, variable=x, a=2, b=1)'],
+    ['sinh(2*x+1)/x', 'ShiRule(integrand=sinh(2*x + 1)/x, variable=x, a=2, b=1)'],
+    ['chebyshevt(n, x)', 'ChebyshevTRule(integrand=chebyshevt(n, x), variable=x, n=n)'],
+    ['chebyshevu(n, x)', 'ChebyshevURule(integrand=chebyshevu(n, x), variable=x, n=n)'],
+    ['sin(x**2)', 'FresnelSRule(integrand=sin(x**2), variable=x, a=1, b=0, c=0)'],
+    ['polylog(2, 3*x)/x', 'PolylogRule(integrand=polylog(2, 3*x)/x, variable=x, a=3, b=2)'],
+    ['cos(2*x**2+x+1)', 'FresnelCRule(integrand=cos(2*x**2 + x + 1), variable=x, a=2, b=1, c=1)'],
+    ['1/sqrt(4 - 3*sin(x)**2)', 'EllipticFRule(integrand=1/sqrt(4 - 3*sin(x)**2), variable=x, a=4, d=3)'],
+    ['sqrt(x**2+4)', 'SqrtQuadraticRule(integrand=sqrt(x**2 + 4), variable=x, a=4, b=0, c=1)'],
+    ['1/sqrt(x**2-4)', 'ReciprocalSqrtQuadraticRule(integrand=1/sqrt(x**2 - 4), variable=x, a=-4, b=0, c=1)'],
+  ])('%s', (f, want) => expect(sj.integralSteps(parse(f), x).toString()).toBe(want));
+
+  it('prints the steps of a sum in the order they are stored', () => {
+    const [x2, x4] = [sj.pow(x, 2), sj.pow(x, 4)];
+    const sum = parse('x**4 + 6*x**2 + 9');
+    const steps = new sj.AddRule(sum, x, [
+      new sj.PowerRule(x4, x, x, sj.Rational.of(4)),
+      new sj.ConstantTimesRule(sj.mul(6, x2), x, sj.Rational.of(6), x2, new sj.PowerRule(x2, x, x, sj.Rational.of(2))),
+      new sj.ConstantRule(sj.Rational.of(9), x),
+    ]);
+    expect(String(new sj.RewriteRule(parse('(x**2 + 3)**2'), x, sum, steps))).toBe('RewriteRule(integrand=(x**2 + 3)**2, variable=x, rewritten=x**4 + 6*x**2 + 9, substep=AddRule(integrand=x**4 + 6*x**2 + 9, variable=x, substeps=[PowerRule(integrand=x**4, variable=x, base=x, exp=4), ConstantTimesRule(integrand=6*x**2, variable=x, constant=6, other=x**2, substep=PowerRule(integrand=x**2, variable=x, base=x, exp=2)), ConstantRule(integrand=9, variable=x)]))');
+  });
+
+  it('prints the restriction of a trigonometric substitution', () => {
+    const step = sj.integralSteps(parse('1/(x**2*sqrt(x**2-9))'), x);
+    if (!(step instanceof sj.TrigSubstitutionRule)) throw new TypeError('expected a trigonometric substitution');
+    const restricted = new sj.TrigSubstitutionRule(step.integrand, x, step.theta, step.func, step.rewritten, step.substep, parse('(x > -3) & (x < 3)'));
+    expect(restricted.toString()).toBe('TrigSubstitutionRule(integrand=1/(x**2*sqrt(x**2 - 9)), variable=x, theta=_theta, func=3*sec(_theta), rewritten=cos(_theta)/9, substep=ConstantTimesRule(integrand=cos(_theta)/9, variable=_theta, constant=1/9, other=cos(_theta), substep=CosRule(integrand=cos(_theta), variable=_theta)), restriction=(x > -3) & (x < 3))');
+  });
+});

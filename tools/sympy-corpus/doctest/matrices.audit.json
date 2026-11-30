@@ -26,12 +26,6 @@
   },
   {
    "module": "sympy.matrices.matrixbase",
-   "src": "func_name(Matrix.diag(1, cls=ImmutableMatrix))",
-   "reason": "not-exported-api",
-   "detail": "sympy.utilities.misc.func_name: the corpus records an immutable matrix as a mutable one"
-  },
-  {
-   "module": "sympy.matrices.matrixbase",
    "src": "bool(m.is_symmetric(simplify=False))",
    "reason": "not-exported-api",
    "detail": "builtins.bool"
@@ -41,12 +35,6 @@
    "src": "print('[%s]' % M.table(printer, rowsep=',\\n'))",
    "reason": "not-exported-api",
    "detail": "builtins.print: the printed value is not the result of a call"
-  },
-  {
-   "module": "sympy.matrices.matrixbase",
-   "src": "classof(M, IM)",
-   "reason": "unsupported-result-type",
-   "detail": "sympy.matrices.immutable.ImmutableDenseMatrix: the corpus serializes mutable and immutable matrices alike, and the result is the class of one of them"
   },
   {
    "module": "sympy.matrices.dense",
@@ -125,18 +113,6 @@
    "src": "bool(m.is_symmetric(simplify=False))",
    "reason": "not-exported-api",
    "detail": "builtins.bool"
-  },
-  {
-   "module": "sympy.matrices.common",
-   "src": "func_name(Matrix.diag(1, cls=ImmutableMatrix))",
-   "reason": "not-exported-api",
-   "detail": "sympy.utilities.misc.func_name: the corpus records an immutable matrix as a mutable one"
-  },
-  {
-   "module": "sympy.matrices.common",
-   "src": "classof(M, IM)",
-   "reason": "unsupported-result-type",
-   "detail": "sympy.matrices.immutable.ImmutableDenseMatrix: the corpus serializes mutable and immutable matrices alike, and the result is the class of one of them"
   },
   {
    "module": "sympy.matrices.kind",

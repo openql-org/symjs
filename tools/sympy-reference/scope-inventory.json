@@ -12523,12 +12523,11 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 64,
+     "caseCount": 66,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 2,
       "private-api": 4
      },
      "unaccountedExamples": 0,
@@ -12936,13 +12935,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 6,
+     "caseCount": 7,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "not-exported-api": 4,
-      "reference-exception": 1
+      "private-api": 4
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -13262,15 +13260,13 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 16,
+     "caseCount": 18,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
       "non-call-expression": 4,
       "not-exported-api": 2,
-      "reference-exception": 1,
-      "statement-or-setup": 1,
       "unsupported-result-type": 1
      },
      "unaccountedExamples": 0,
@@ -13322,7 +13318,7 @@
   {
    "module": "sympy.assumptions.cnf",
    "sha256": "99fb611572fc261a67ed5823d487c6e5a705cdf060695d36c73b50ecaa682e68",
-   "status": "partial",
+   "status": "complete",
    "note": "CNF/EncodedCNF encoding used by satisfiable",
    "sources": [
     "assumptions/cnf.ts",
@@ -13337,14 +13333,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 1,
+     "pass": true,
+     "caseCount": 7,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "unsupported-result-type": 6
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -19972,14 +19966,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 5,
+     "pass": true,
+     "caseCount": 6,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "reference-exception": 1
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -20690,14 +20682,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 6,
+     "pass": true,
+     "caseCount": 12,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "reference-exception": 6
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -20946,13 +20936,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 5,
+     "caseCount": 7,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "not-exported-api": 2,
-      "private-api": 2
+      "not-exported-api": 2
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -21298,13 +21287,13 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 18,
+     "caseCount": 26,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 4,
-      "not-exported-api": 6
+      "not-exported-api": 1,
+      "private-api": 5
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -22049,15 +22038,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 20,
+     "pass": true,
+     "caseCount": 31,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "non-call-expression": 3,
-      "printing-expression": 5
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -23093,13 +23079,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 15,
+     "caseCount": 20,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "not-exported-api": 5,
-      "statement-or-setup": 1
+      "private-api": 4
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -23200,14 +23185,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 69,
+     "caseCount": 73,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 2,
-      "not-exported-api": 3,
-      "reference-exception": 3
+      "not-exported-api": 4
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -23393,14 +23376,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 0,
+     "pass": true,
+     "caseCount": 4,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "not-exported-api": 4
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -23423,7 +23404,7 @@
     }
    },
    "selectedForExtraction": true,
-   "hasCorpusCases": false,
+   "hasCorpusCases": true,
    "documentedExamples": 4,
    "declaredPublicNames": [
     "alternating",
@@ -23550,12 +23531,11 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 18,
+     "caseCount": 26,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "not-exported-api": 8,
       "statement-or-setup": 1
      },
      "unaccountedExamples": 0,
@@ -23673,7 +23653,7 @@
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "not-exported-api": 2
+      "private-api": 2
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -23709,7 +23689,7 @@
   {
    "module": "sympy.combinatorics.homomorphisms",
    "sha256": "742a663ccdd5d91791b980dd5c37dd313537a6def3923281918485e97d8c7c4f",
-   "status": "partial",
+   "status": "complete",
    "sources": [
     "combinatorics/homomorphisms.ts"
    ],
@@ -23722,14 +23702,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 2,
+     "pass": true,
+     "caseCount": 3,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "not-exported-api": 1
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -23790,14 +23768,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 8,
+     "caseCount": 21,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 1,
-      "not-exported-api": 4,
-      "reference-exception": 1
+      "not-exported-api": 2
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -24009,15 +23985,13 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 45,
+     "caseCount": 55,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 4,
-      "not-exported-api": 1,
-      "reference-exception": 2,
-      "statement-or-setup": 1
+      "non-call-expression": 1,
+      "not-exported-api": 1
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -24092,15 +24066,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 11,
+     "pass": true,
+     "caseCount": 18,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "non-call-expression": 3,
-      "not-exported-api": 1
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -24222,15 +24193,14 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 116,
+     "caseCount": 160,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 10,
-      "not-exported-api": 19,
-      "reference-exception": 1,
-      "statement-or-setup": 3
+      "non-call-expression": 2,
+      "not-exported-api": 2,
+      "private-api": 8
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -24410,15 +24380,15 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 155,
+     "caseCount": 253,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 37,
-      "not-exported-api": 26,
-      "reference-exception": 13,
-      "statement-or-setup": 9
+      "non-call-expression": 8,
+      "not-exported-api": 5,
+      "private-api": 9,
+      "statement-or-setup": 1
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -24560,14 +24530,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 44,
+     "caseCount": 54,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 3,
-      "not-exported-api": 2,
-      "reference-exception": 1
+      "not-exported-api": 2
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -24645,14 +24613,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 25,
+     "pass": true,
+     "caseCount": 27,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "non-call-expression": 1
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -24890,7 +24856,7 @@
   {
    "module": "sympy.combinatorics.subsets",
    "sha256": "a31b84c6e1b2167bee9e49a4b65faf05888b6e237ae80d90d8ccb3c167f2e3a0",
-   "status": "partial",
+   "status": "complete",
    "sources": [
     "combinatorics/subsets.ts"
    ],
@@ -24903,14 +24869,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 38,
+     "pass": true,
+     "caseCount": 40,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "not-exported-api": 2
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -24973,7 +24937,6 @@
     "publicApi": {
      "pass": false,
      "missingNames": [
-      "get_minimal_bsgs",
       "get_transversals",
       "transversal2coset"
      ],
@@ -24983,13 +24946,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 16,
+     "caseCount": 17,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 3,
-      "not-exported-api": 1
+      "private-api": 3
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -25072,7 +25034,8 @@
      "disallowedExclusions": {},
      "disallowedOmissions": {
       "non-call-expression": 1,
-      "not-exported-api": 9
+      "not-exported-api": 1,
+      "private-api": 8
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -25249,7 +25212,7 @@
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "not-exported-api": 2
+      "private-api": 2
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -25656,7 +25619,7 @@
   {
    "module": "sympy.concrete.gosper",
    "sha256": "25415b9ce59296cf17a34663d7df179b869da2913eac02635efe8cdaaf71eeeb",
-   "status": "partial",
+   "status": "complete",
    "sources": [
     "concrete/gosper.ts"
    ],
@@ -25669,14 +25632,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 4,
+     "pass": true,
+     "caseCount": 6,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "reference-exception": 2
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -25710,7 +25671,7 @@
   {
    "module": "sympy.concrete.guess",
    "sha256": "e847a3761360aa330aee55535e6b3cfbfc469a6a48defb6588b5bbf8bd9e6833",
-   "status": "partial",
+   "status": "complete",
    "sources": [
     "concrete/guess.ts"
    ],
@@ -25723,15 +25684,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 9,
+     "pass": true,
+     "caseCount": 23,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "non-call-expression": 1,
-      "not-exported-api": 5
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -27314,7 +27272,8 @@
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "not-exported-api": 2
+      "not-exported-api": 1,
+      "private-api": 1
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -27435,13 +27394,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 23,
+     "caseCount": 24,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 3,
-      "statement-or-setup": 1
+      "non-call-expression": 3
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -27659,18 +27617,14 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 137,
+     "caseCount": 146,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 8,
-      "not-exported-api": 6,
-      "private-api": 3,
-      "reference-exception": 2,
-      "serialization-error": 1,
-      "statement-or-setup": 1,
-      "unsupported-result-type": 1
+      "non-call-expression": 2,
+      "not-exported-api": 4,
+      "private-api": 7
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -27846,15 +27800,13 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 7,
+     "caseCount": 11,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 1,
       "not-exported-api": 1,
-      "statement-or-setup": 1,
-      "unsupported-result-type": 3
+      "statement-or-setup": 1
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -28042,7 +27994,6 @@
       "evalf_sum",
       "evalf_symbol",
       "evalf_trig",
-      "fastlog",
       "finalize_complex",
       "get_abs",
       "get_complex_part",
@@ -28055,15 +28006,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 15,
+     "pass": true,
+     "caseCount": 20,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "non-call-expression": 2,
-      "reference-exception": 1
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -28229,16 +28177,14 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 216,
+     "caseCount": 241,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 11,
-      "not-exported-api": 4,
-      "private-api": 1,
-      "reference-exception": 4,
-      "statement-or-setup": 3
+      "non-call-expression": 3,
+      "not-exported-api": 1,
+      "private-api": 4
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -28405,14 +28351,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 36,
+     "caseCount": 52,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "not-exported-api": 10,
-      "reference-exception": 3,
-      "unsupported-result-type": 13
+      "private-api": 10
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -28912,15 +28856,14 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 129,
+     "caseCount": 158,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 18,
-      "not-exported-api": 20,
-      "private-api": 1,
-      "reference-exception": 8
+      "non-call-expression": 8,
+      "not-exported-api": 6,
+      "private-api": 9
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -29041,14 +28984,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 28,
+     "caseCount": 35,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 2,
-      "not-exported-api": 1,
-      "reference-exception": 3
+      "non-call-expression": 1
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -29109,13 +29050,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 0,
+     "caseCount": 9,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "reference-exception": 6,
-      "unsupported-result-type": 9
+      "reference-exception": 6
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -29139,7 +29079,7 @@
     }
    },
    "selectedForExtraction": true,
-   "hasCorpusCases": false,
+   "hasCorpusCases": true,
    "documentedExamples": 15,
    "declaredPublicNames": [
     "Kind",
@@ -29169,8 +29109,6 @@
       "AndOr_Base.flatten",
       "AndOr_Base.fromstring",
       "AndOr_Base.op_2class",
-      "Logic",
-      "Logic.fromstring",
       "Logic.op_2class",
       "Not.arg",
       "Not.fromstring",
@@ -29187,9 +29125,6 @@
       "AndOr_Base.__eq__",
       "AndOr_Base.__lt__",
       "AndOr_Base.__ne__",
-      "Logic.__eq__",
-      "Logic.__lt__",
-      "Logic.__ne__",
       "Not.__eq__",
       "Not.__lt__",
       "Not.__ne__",
@@ -29202,13 +29137,13 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 9,
+     "caseCount": 11,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 2,
-      "not-exported-api": 4
+      "non-call-expression": 1,
+      "private-api": 4
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -29219,11 +29154,11 @@
      "testModule": "sympy.core.tests.test_logic",
      "testFile": "sympy/core/tests/test_logic.py",
      "inCorpus": true,
-     "caseCount": 37,
+     "caseCount": 104,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
-      "not-exported-api": 68,
+      "not-exported-api": 1,
       "stateful-iterator-input": 2
      },
      "incompleteTests": {}
@@ -29261,7 +29196,7 @@
   {
    "module": "sympy.core.mod",
    "sha256": "5c37e9b61dabe0059cd38a0baad0d6c05b9844bcc8d25d0c84b33019232ef7d8",
-   "status": "partial",
+   "status": "complete",
    "sources": [
     "functions/mod.ts"
    ],
@@ -29299,14 +29234,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 4,
+     "pass": true,
+     "caseCount": 5,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "reference-exception": 1
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -29386,13 +29319,14 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 24,
+     "caseCount": 26,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "not-exported-api": 6,
-      "reference-exception": 3
+      "non-call-expression": 1,
+      "not-exported-api": 1,
+      "private-api": 5
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -31124,7 +31058,7 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 121,
+     "caseCount": 132,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {
@@ -31134,10 +31068,8 @@
       "sympy.core.numbers: all_close(x, 1.0*x + 1e-10)": "test utility"
      },
      "disallowedOmissions": {
-      "non-call-expression": 11,
-      "not-exported-api": 10,
-      "reference-exception": 4,
-      "statement-or-setup": 1
+      "non-call-expression": 6,
+      "not-exported-api": 9
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -31523,15 +31455,14 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 7,
+     "caseCount": 8,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 5,
+      "non-call-expression": 4,
       "not-exported-api": 2,
-      "private-api": 3,
-      "statement-or-setup": 1
+      "private-api": 4
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -31592,13 +31523,13 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 6,
+     "caseCount": 9,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "not-exported-api": 3,
-      "statement-or-setup": 4
+      "not-exported-api": 1,
+      "statement-or-setup": 3
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -31669,14 +31600,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 11,
+     "caseCount": 16,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 1,
-      "reference-exception": 1,
-      "statement-or-setup": 2
+      "non-call-expression": 1
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -31732,23 +31661,19 @@
    ],
    "completeness": {
     "publicApi": {
-     "pass": false,
-     "missingNames": [
-      "random_complex_number",
-      "verify_numerically"
-     ],
+     "pass": true,
+     "missingNames": [],
      "pythonSpecificNames": [],
      "internalNames": [],
      "unresolvedBases": []
     },
     "doctests": {
      "pass": false,
-     "caseCount": 0,
+     "caseCount": 2,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 2,
       "not-exported-api": 2
      },
      "unaccountedExamples": 0,
@@ -31777,7 +31702,7 @@
     }
    },
    "selectedForExtraction": true,
-   "hasCorpusCases": false,
+   "hasCorpusCases": true,
    "documentedExamples": 8,
    "declaredPublicNames": [
     "random_complex_number",
@@ -32278,15 +32203,14 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 111,
+     "caseCount": 150,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 17,
+      "non-call-expression": 21,
       "not-exported-api": 4,
-      "reference-exception": 23,
-      "statement-or-setup": 12
+      "statement-or-setup": 4
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -32444,12 +32368,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 1,
+     "caseCount": 2,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 5
+      "non-call-expression": 4
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -32505,14 +32429,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 9,
+     "caseCount": 11,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "not-exported-api": 9,
-      "reference-exception": 1,
-      "statement-or-setup": 1
+      "not-exported-api": 9
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -32663,15 +32585,14 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 51,
+     "caseCount": 60,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 7,
-      "not-exported-api": 3,
-      "private-api": 4,
-      "reference-exception": 3
+      "non-call-expression": 3,
+      "not-exported-api": 1,
+      "private-api": 7
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -32743,16 +32664,14 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 33,
+     "caseCount": 40,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {
       "sympy.core.sympify: print(sympify(None))": "null input"
      },
      "disallowedOmissions": {
-      "non-call-expression": 1,
-      "not-exported-api": 1,
-      "reference-exception": 6
+      "not-exported-api": 1
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -32815,8 +32734,7 @@
      "missingNames": [
       "iterargs",
       "iterfreeargs",
-      "preorder_traversal.skip",
-      "walk"
+      "preorder_traversal.skip"
      ],
      "pythonSpecificNames": [],
      "internalNames": [],
@@ -32824,12 +32742,11 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 2,
+     "caseCount": 8,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "not-exported-api": 6,
       "statement-or-setup": 1
      },
      "unaccountedExamples": 0,
@@ -32995,15 +32912,13 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 80,
+     "caseCount": 113,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 12,
-      "not-exported-api": 3,
-      "reference-exception": 11,
-      "statement-or-setup": 10
+      "non-call-expression": 4,
+      "not-exported-api": 4
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -33814,13 +33729,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 98,
+     "caseCount": 103,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 5,
-      "reference-exception": 1
+      "unsupported-result-type": 1
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -34159,7 +34073,7 @@
   {
    "module": "sympy.discrete.transforms",
    "sha256": "95ffa7e8837cf35b827d3500c4f36375469282e8916d85b4a26b91f7abca3651",
-   "status": "partial",
+   "status": "complete",
    "sources": [
     "discrete/transforms.ts"
    ],
@@ -34172,14 +34086,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 22,
+     "pass": true,
+     "caseCount": 44,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "reference-exception": 22
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -38789,15 +38701,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 31,
+     "pass": true,
+     "caseCount": 82,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "non-call-expression": 1,
-      "statement-or-setup": 3
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -39475,14 +39384,13 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 100,
+     "caseCount": 342,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 32,
-      "not-exported-api": 8,
-      "reference-exception": 7,
+      "non-call-expression": 2,
+      "not-exported-api": 6,
       "statement-or-setup": 1
      },
      "unaccountedExamples": 0,
@@ -39959,13 +39867,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 61,
+     "caseCount": 62,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "not-exported-api": 3,
-      "reference-exception": 1
+      "not-exported-api": 3
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -40854,7 +40761,7 @@
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "not-exported-api": 2
+      "private-api": 2
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -41428,16 +41335,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 43,
+     "pass": true,
+     "caseCount": 58,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "non-call-expression": 4,
-      "not-exported-api": 1,
-      "reference-exception": 3
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -41632,15 +41535,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 13,
+     "caseCount": 20,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 2,
-      "not-exported-api": 1,
-      "reference-exception": 3,
-      "statement-or-setup": 2
+      "private-api": 1
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -42294,7 +42194,7 @@
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "not-exported-api": 11
+      "private-api": 11
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -45793,13 +45693,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 34,
+     "caseCount": 35,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "not-exported-api": 3,
-      "statement-or-setup": 1
+      "private-api": 3
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -46491,14 +46390,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 80,
+     "pass": true,
+     "caseCount": 91,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "non-call-expression": 1
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -48170,14 +48067,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 21,
+     "pass": true,
+     "caseCount": 22,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "statement-or-setup": 1
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -48344,16 +48239,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 72,
+     "pass": true,
+     "caseCount": 86,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "non-call-expression": 3,
-      "reference-exception": 1,
-      "statement-or-setup": 4
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -48520,15 +48411,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 12,
+     "pass": true,
+     "caseCount": 16,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "non-call-expression": 3,
-      "reference-exception": 1
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -49538,13 +49426,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 175,
+     "caseCount": 182,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "reference-exception": 1,
-      "statement-or-setup": 7
+      "not-exported-api": 1
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -49791,14 +49678,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 40,
+     "pass": true,
+     "caseCount": 42,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "reference-exception": 2
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -49852,7 +49737,7 @@
   {
    "module": "sympy.geometry.point",
    "sha256": "bd0078d15d5fbe16737b70ff0f9e0794c492f205de30859eaddda1068ce63c50",
-   "status": "partial",
+   "status": "complete",
    "sources": [
     "geometry/point.ts"
    ],
@@ -49918,15 +49803,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 69,
+     "pass": true,
+     "caseCount": 73,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "non-call-expression": 1,
-      "reference-exception": 1
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -50185,13 +50067,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 105,
+     "caseCount": 107,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "private-api": 3,
-      "reference-exception": 2
+      "private-api": 3
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -50308,13 +50189,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 21,
+     "caseCount": 27,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 3,
-      "reference-exception": 4
+      "non-call-expression": 2
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -51161,14 +51041,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 45,
+     "pass": true,
+     "caseCount": 47,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "reference-exception": 2
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -51350,13 +51228,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 9,
+     "caseCount": 10,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 1,
-      "not-exported-api": 9
+      "private-api": 9
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -51409,29 +51286,19 @@
     "publicApi": {
      "pass": false,
      "missingNames": [
-      "AddRule",
-      "AddRule.contains_dont_know",
       "AddRule.integrand",
       "AddRule.substeps",
       "AddRule.variable",
-      "AlternativeRule",
       "AlternativeRule.alternatives",
-      "AlternativeRule.contains_dont_know",
       "AlternativeRule.integrand",
       "AlternativeRule.variable",
-      "ArcsinRule",
-      "ArcsinRule.contains_dont_know",
       "ArcsinRule.integrand",
       "ArcsinRule.variable",
-      "ArcsinhRule",
-      "ArcsinhRule.contains_dont_know",
       "ArcsinhRule.integrand",
       "ArcsinhRule.variable",
-      "ArctanRule",
       "ArctanRule.a",
       "ArctanRule.b",
       "ArctanRule.c",
-      "ArctanRule.contains_dont_know",
       "ArctanRule.integrand",
       "ArctanRule.variable",
       "AssocLaguerreRule",
@@ -51440,8 +51307,6 @@
       "AssocLaguerreRule.integrand",
       "AssocLaguerreRule.n",
       "AssocLaguerreRule.variable",
-      "AtomicRule",
-      "AtomicRule.contains_dont_know",
       "AtomicRule.integrand",
       "AtomicRule.variable",
       "ChebyshevTRule",
@@ -51466,58 +51331,36 @@
       "CiRule.contains_dont_know",
       "CiRule.integrand",
       "CiRule.variable",
-      "CompleteSquareRule",
-      "CompleteSquareRule.contains_dont_know",
       "CompleteSquareRule.integrand",
       "CompleteSquareRule.rewritten",
       "CompleteSquareRule.substep",
       "CompleteSquareRule.variable",
-      "ConstantRule",
-      "ConstantRule.contains_dont_know",
       "ConstantRule.integrand",
       "ConstantRule.variable",
-      "ConstantTimesRule",
       "ConstantTimesRule.constant",
-      "ConstantTimesRule.contains_dont_know",
       "ConstantTimesRule.integrand",
       "ConstantTimesRule.other",
       "ConstantTimesRule.substep",
       "ConstantTimesRule.variable",
-      "CosRule",
-      "CosRule.contains_dont_know",
       "CosRule.integrand",
       "CosRule.variable",
-      "CoshRule",
-      "CoshRule.contains_dont_know",
       "CoshRule.integrand",
       "CoshRule.variable",
-      "Csc2Rule",
-      "Csc2Rule.contains_dont_know",
       "Csc2Rule.integrand",
       "Csc2Rule.variable",
-      "CscCotRule",
-      "CscCotRule.contains_dont_know",
       "CscCotRule.integrand",
       "CscCotRule.variable",
-      "CyclicPartsRule",
       "CyclicPartsRule.coefficient",
-      "CyclicPartsRule.contains_dont_know",
       "CyclicPartsRule.integrand",
       "CyclicPartsRule.parts_rules",
       "CyclicPartsRule.variable",
-      "DerivativeRule",
-      "DerivativeRule.contains_dont_know",
       "DerivativeRule.integrand",
       "DerivativeRule.variable",
-      "DiracDeltaRule",
       "DiracDeltaRule.a",
       "DiracDeltaRule.b",
-      "DiracDeltaRule.contains_dont_know",
       "DiracDeltaRule.integrand",
       "DiracDeltaRule.n",
       "DiracDeltaRule.variable",
-      "DontKnowRule",
-      "DontKnowRule.contains_dont_know",
       "DontKnowRule.integrand",
       "DontKnowRule.variable",
       "EiRule",
@@ -51545,9 +51388,7 @@
       "ErfRule.contains_dont_know",
       "ErfRule.integrand",
       "ErfRule.variable",
-      "ExpRule",
       "ExpRule.base",
-      "ExpRule.contains_dont_know",
       "ExpRule.exp",
       "ExpRule.integrand",
       "ExpRule.variable",
@@ -51571,8 +51412,6 @@
       "GegenbauerRule.integrand",
       "GegenbauerRule.n",
       "GegenbauerRule.variable",
-      "HeavisideRule",
-      "HeavisideRule.contains_dont_know",
       "HeavisideRule.harg",
       "HeavisideRule.ibnd",
       "HeavisideRule.integrand",
@@ -51619,27 +51458,19 @@
       "LiRule.contains_dont_know",
       "LiRule.integrand",
       "LiRule.variable",
-      "NestedPowRule",
       "NestedPowRule.base",
-      "NestedPowRule.contains_dont_know",
       "NestedPowRule.exp",
       "NestedPowRule.integrand",
       "NestedPowRule.variable",
-      "OrthogonalPolyRule",
-      "OrthogonalPolyRule.contains_dont_know",
       "OrthogonalPolyRule.integrand",
       "OrthogonalPolyRule.n",
       "OrthogonalPolyRule.variable",
-      "PartsRule",
-      "PartsRule.contains_dont_know",
       "PartsRule.dv",
       "PartsRule.integrand",
       "PartsRule.second_step",
       "PartsRule.u",
       "PartsRule.v_step",
       "PartsRule.variable",
-      "PiecewiseRule",
-      "PiecewiseRule.contains_dont_know",
       "PiecewiseRule.integrand",
       "PiecewiseRule.subfunctions",
       "PiecewiseRule.variable",
@@ -51649,40 +51480,27 @@
       "PolylogRule.contains_dont_know",
       "PolylogRule.integrand",
       "PolylogRule.variable",
-      "PowerRule",
       "PowerRule.base",
-      "PowerRule.contains_dont_know",
       "PowerRule.exp",
       "PowerRule.integrand",
       "PowerRule.variable",
-      "ReciprocalRule",
       "ReciprocalRule.base",
-      "ReciprocalRule.contains_dont_know",
       "ReciprocalRule.integrand",
       "ReciprocalRule.variable",
-      "ReciprocalSqrtQuadraticRule",
       "ReciprocalSqrtQuadraticRule.a",
       "ReciprocalSqrtQuadraticRule.b",
       "ReciprocalSqrtQuadraticRule.c",
-      "ReciprocalSqrtQuadraticRule.contains_dont_know",
       "ReciprocalSqrtQuadraticRule.integrand",
       "ReciprocalSqrtQuadraticRule.variable",
-      "RewriteRule",
-      "RewriteRule.contains_dont_know",
       "RewriteRule.integrand",
       "RewriteRule.rewritten",
       "RewriteRule.substep",
       "RewriteRule.variable",
-      "Rule",
       "Rule.contains_dont_know",
       "Rule.integrand",
       "Rule.variable",
-      "Sec2Rule",
-      "Sec2Rule.contains_dont_know",
       "Sec2Rule.integrand",
       "Sec2Rule.variable",
-      "SecTanRule",
-      "SecTanRule.contains_dont_know",
       "SecTanRule.integrand",
       "SecTanRule.variable",
       "ShiRule",
@@ -51697,35 +51515,25 @@
       "SiRule.contains_dont_know",
       "SiRule.integrand",
       "SiRule.variable",
-      "SinRule",
-      "SinRule.contains_dont_know",
       "SinRule.integrand",
       "SinRule.variable",
-      "SinhRule",
-      "SinhRule.contains_dont_know",
       "SinhRule.integrand",
       "SinhRule.variable",
-      "SqrtQuadraticDenomRule",
       "SqrtQuadraticDenomRule.a",
       "SqrtQuadraticDenomRule.b",
       "SqrtQuadraticDenomRule.c",
       "SqrtQuadraticDenomRule.coeffs",
-      "SqrtQuadraticDenomRule.contains_dont_know",
       "SqrtQuadraticDenomRule.integrand",
       "SqrtQuadraticDenomRule.variable",
-      "SqrtQuadraticRule",
       "SqrtQuadraticRule.a",
       "SqrtQuadraticRule.b",
       "SqrtQuadraticRule.c",
-      "SqrtQuadraticRule.contains_dont_know",
       "SqrtQuadraticRule.integrand",
       "SqrtQuadraticRule.variable",
       "TrigRule",
       "TrigRule.contains_dont_know",
       "TrigRule.integrand",
       "TrigRule.variable",
-      "TrigSubstitutionRule",
-      "TrigSubstitutionRule.contains_dont_know",
       "TrigSubstitutionRule.func",
       "TrigSubstitutionRule.integrand",
       "TrigSubstitutionRule.restriction",
@@ -51733,8 +51541,6 @@
       "TrigSubstitutionRule.substep",
       "TrigSubstitutionRule.theta",
       "TrigSubstitutionRule.variable",
-      "URule",
-      "URule.contains_dont_know",
       "URule.integrand",
       "URule.substep",
       "URule.u_func",
@@ -51757,7 +51563,6 @@
       "heaviside_pattern",
       "heaviside_rule",
       "hyperbolic_rule",
-      "integral_steps",
       "inverse_trig_rule",
       "make_wilds",
       "manual_diff",
@@ -51790,37 +51595,19 @@
      ],
      "pythonSpecificNames": [],
      "internalNames": [
-      "AddRule.eval",
-      "AlternativeRule.eval",
-      "ArcsinRule.eval",
-      "ArcsinhRule.eval",
-      "ArctanRule.eval",
       "AssocLaguerreRule.eval",
       "AtomicRule.eval",
       "ChebyshevTRule.eval",
       "ChebyshevURule.eval",
       "ChiRule.eval",
       "CiRule.eval",
-      "CompleteSquareRule.eval",
-      "ConstantRule.eval",
-      "ConstantTimesRule.eval",
-      "CosRule.eval",
-      "CoshRule.eval",
-      "Csc2Rule.eval",
-      "CscCotRule.eval",
-      "CyclicPartsRule.eval",
-      "DerivativeRule.eval",
-      "DiracDeltaRule.eval",
-      "DontKnowRule.eval",
       "EiRule.eval",
       "EllipticERule.eval",
       "EllipticFRule.eval",
       "ErfRule.eval",
-      "ExpRule.eval",
       "FresnelCRule.eval",
       "FresnelSRule.eval",
       "GegenbauerRule.eval",
-      "HeavisideRule.eval",
       "HermiteRule.eval",
       "HyperbolicRule.eval",
       "IRule.eval",
@@ -51828,40 +51615,22 @@
       "LaguerreRule.eval",
       "LegendreRule.eval",
       "LiRule.eval",
-      "NestedPowRule.eval",
-      "OrthogonalPolyRule.eval",
-      "PartsRule.eval",
-      "PiecewiseRule.eval",
       "PolylogRule.eval",
-      "PowerRule.eval",
-      "ReciprocalRule.eval",
-      "ReciprocalSqrtQuadraticRule.eval",
-      "RewriteRule.eval",
       "Rule.eval",
-      "Sec2Rule.eval",
-      "SecTanRule.eval",
       "ShiRule.eval",
       "SiRule.eval",
-      "SinRule.eval",
-      "SinhRule.eval",
-      "SqrtQuadraticDenomRule.eval",
-      "SqrtQuadraticRule.eval",
       "TrigRule.eval",
-      "TrigSubstitutionRule.eval",
-      "URule.eval",
       "UpperGammaRule.eval"
      ],
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 12,
+     "pass": true,
+     "caseCount": 15,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "printing-expression": 3
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -52078,12 +51847,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 8,
+     "caseCount": 9,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "not-exported-api": 16
+      "private-api": 15
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -52932,7 +52701,7 @@
      "disallowedExclusions": {},
      "disallowedOmissions": {
       "non-call-expression": 1,
-      "not-exported-api": 16
+      "private-api": 16
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -54801,14 +54570,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 4,
+     "pass": true,
+     "caseCount": 5,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "unsupported-result-type": 1
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -55295,14 +55062,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 26,
+     "caseCount": 32,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 2,
-      "not-exported-api": 7,
-      "private-api": 6
+      "private-api": 13
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -55378,8 +55143,7 @@
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "not-exported-api": 3,
-      "reference-exception": 1
+      "private-api": 4
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -56232,16 +55996,14 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 131,
+     "caseCount": 144,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 8,
-      "not-exported-api": 5,
-      "reference-exception": 8,
-      "statement-or-setup": 2,
-      "unsupported-result-type": 4
+      "non-call-expression": 7,
+      "private-api": 5,
+      "statement-or-setup": 2
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -56396,12 +56158,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 34,
+     "caseCount": 37,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "not-exported-api": 5
+      "not-exported-api": 2
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -57982,16 +57744,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 146,
+     "caseCount": 163,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 1,
-      "not-exported-api": 2,
-      "reference-exception": 11,
-      "statement-or-setup": 2,
-      "unsupported-result-type": 1
+      "not-exported-api": 1
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -58132,14 +57890,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 65,
+     "pass": true,
+     "caseCount": 69,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "non-call-expression": 4
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -58318,15 +58074,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 37,
+     "pass": true,
+     "caseCount": 44,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "non-call-expression": 2,
-      "unsupported-result-type": 4
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -59611,13 +59364,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 20,
+     "caseCount": 22,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 1,
-      "reference-exception": 2
+      "non-call-expression": 1
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -59824,14 +59576,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 10,
+     "pass": true,
+     "caseCount": 11,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "statement-or-setup": 1
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -59872,7 +59622,7 @@
   {
    "module": "sympy.matrices.expressions.diagonal",
    "sha256": "5c75a84fe26fe50c0956c18d6dfc479cd1b6b3280fcb509e47fb7acebf285283",
-   "status": "partial",
+   "status": "complete",
    "sources": [
     "matrices/expressions/diagonal.ts"
    ],
@@ -59956,14 +59706,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 10,
+     "pass": true,
+     "caseCount": 14,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "non-call-expression": 3
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -60903,12 +60651,11 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 13,
+     "caseCount": 15,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 2,
       "not-exported-api": 1
      },
      "unaccountedExamples": 0,
@@ -60991,14 +60738,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 5,
+     "pass": true,
+     "caseCount": 6,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "statement-or-setup": 1
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -61444,13 +61189,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 5,
+     "caseCount": 6,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "not-exported-api": 1,
-      "statement-or-setup": 1
+      "not-exported-api": 1
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -62175,15 +61919,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 4,
+     "pass": true,
+     "caseCount": 7,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "non-call-expression": 1,
-      "statement-or-setup": 1
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -62634,12 +62375,11 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 7,
+     "caseCount": 8,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "reference-exception": 1,
       "statement-or-setup": 2
      },
      "unaccountedExamples": 0,
@@ -62687,7 +62427,7 @@
   {
    "module": "sympy.matrices.inverse",
    "sha256": "6958c39ff4a36547e2fa374cff5b89eaeea5548b6ebdb9dbdc2a696b21d0f86b",
-   "status": "partial",
+   "status": "complete",
    "sources": [
     "matrices/linalg.ts"
    ],
@@ -62700,15 +62440,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 5,
+     "pass": true,
+     "caseCount": 12,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "non-call-expression": 2,
-      "reference-exception": 1
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -63440,14 +63177,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 107,
+     "pass": true,
+     "caseCount": 108,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "non-call-expression": 1
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -63609,17 +63344,13 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 399,
+     "caseCount": 438,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 9,
-      "not-exported-api": 6,
-      "private-api": 4,
-      "reference-exception": 14,
-      "statement-or-setup": 6,
-      "unsupported-result-type": 1
+      "not-exported-api": 2,
+      "private-api": 4
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -64221,15 +63952,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 25,
+     "pass": true,
+     "caseCount": 44,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "non-call-expression": 9,
-      "statement-or-setup": 9
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -64297,15 +64025,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 18,
+     "pass": true,
+     "caseCount": 21,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "reference-exception": 1,
-      "statement-or-setup": 2
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -64494,16 +64219,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 27,
+     "pass": true,
+     "caseCount": 34,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "non-call-expression": 1,
-      "reference-exception": 4,
-      "statement-or-setup": 2
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -64568,13 +64289,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 6,
+     "caseCount": 9,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "not-exported-api": 2,
-      "reference-exception": 3
+      "private-api": 2
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -64607,7 +64327,7 @@
   {
    "module": "sympy.matrices.subspaces",
    "sha256": "b8ba38aa73f4c6f15c168e6185fea0ee91d21e245b710d404c32b0181c56ec21",
-   "status": "partial",
+   "status": "complete",
    "sources": [
     "matrices/linalg.ts"
    ],
@@ -64620,14 +64340,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 6,
+     "pass": true,
+     "caseCount": 7,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "non-call-expression": 1
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -65000,12 +64718,11 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 11,
+     "caseCount": 15,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "not-exported-api": 4,
       "statement-or-setup": 3
      },
      "unaccountedExamples": 0,
@@ -65059,15 +64776,13 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 7,
+     "caseCount": 9,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
       "non-call-expression": 3,
-      "not-exported-api": 1,
-      "reference-exception": 1,
-      "statement-or-setup": 1
+      "not-exported-api": 1
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -65238,13 +64953,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 6,
+     "caseCount": 12,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "not-exported-api": 1,
-      "unsupported-result-type": 6
+      "not-exported-api": 1
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -65310,15 +65024,14 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 108,
+     "caseCount": 129,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 5,
-      "not-exported-api": 11,
-      "reference-exception": 3,
-      "statement-or-setup": 5
+      "not-exported-api": 4,
+      "private-api": 2,
+      "statement-or-setup": 3
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -65412,13 +65125,14 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 24,
+     "caseCount": 45,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 7,
-      "not-exported-api": 15
+      "non-call-expression": 4,
+      "not-exported-api": 5,
+      "private-api": 1
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -65485,13 +65199,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 11,
+     "caseCount": 15,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 6,
-      "statement-or-setup": 1
+      "non-call-expression": 4
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -65542,13 +65255,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 3,
+     "caseCount": 4,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 1,
-      "not-exported-api": 1
+      "non-call-expression": 1
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -65640,25 +65352,21 @@
    ],
    "completeness": {
     "publicApi": {
-     "pass": false,
-     "missingNames": [
-      "is_lucas_prp",
-      "is_strong_lucas_prp"
-     ],
+     "pass": true,
+     "missingNames": [],
      "pythonSpecificNames": [],
      "internalNames": [],
      "unresolvedBases": []
     },
     "doctests": {
      "pass": false,
-     "caseCount": 13,
+     "caseCount": 37,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
       "non-call-expression": 3,
-      "not-exported-api": 4,
-      "statement-or-setup": 6
+      "private-api": 4
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -65783,13 +65491,14 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 30,
+     "caseCount": 46,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 4,
-      "not-exported-api": 16
+      "non-call-expression": 1,
+      "not-exported-api": 2,
+      "private-api": 13
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -67228,14 +66937,13 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 16,
+     "caseCount": 19,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 3,
-      "not-exported-api": 1,
-      "reference-exception": 2
+      "non-call-expression": 2,
+      "not-exported-api": 2
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -72097,7 +71805,7 @@
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "rendering-backend-construction: rendering is done by connector packages": 13
+      "rendering-backend-construction": 13
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -72218,7 +71926,7 @@
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "rendering-backend-construction: rendering is done by connector packages": 3
+      "rendering-backend-construction": 3
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -72965,7 +72673,7 @@
      "disallowedExclusions": {},
      "disallowedOmissions": {
       "non-call-expression": 3,
-      "not-exported-api": 4
+      "private-api": 4
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -76164,14 +75872,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 5,
+     "pass": true,
+     "caseCount": 7,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "statement-or-setup": 2
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -76303,15 +76009,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 27,
+     "pass": true,
+     "caseCount": 31,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "not-exported-api": 3,
-      "reference-exception": 1
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -76767,12 +76470,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 6,
+     "caseCount": 68,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 7,
+      "non-call-expression": 1,
       "not-exported-api": 1
      },
      "unaccountedExamples": 0,
@@ -76873,7 +76576,6 @@
       "IPolys.dup_refine_real_root",
       "IPolys.dup_root_lower_bound",
       "IPolys.dup_root_upper_bound",
-      "IPolys.dup_sqf_norm",
       "IPolys.dup_step_refine_real_root",
       "IPolys.dup_trial_division",
       "IPolys.dup_zz_diophantine",
@@ -77348,7 +77050,7 @@
   {
    "module": "sympy.polys.densearith",
    "sha256": "eb007a0c958a341d1103b4dd83b8cc81120446365db40a77d8e421210eb0995e",
-   "status": "partial",
+   "status": "complete",
    "sources": [
     "polys/densearith.ts"
    ],
@@ -77361,14 +77063,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 75,
+     "pass": true,
+     "caseCount": 79,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "reference-exception": 4
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -77476,15 +77176,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 83,
+     "pass": true,
+     "caseCount": 86,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "non-call-expression": 2,
-      "reference-exception": 1
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -77671,7 +77368,7 @@
   {
    "module": "sympy.polys.dispersion",
    "sha256": "b3a188627180e94f638463fb6174104bc1b76f21b8fa43dbaf9e4147aa7e8b3e",
-   "status": "partial",
+   "status": "complete",
    "note": "Univariate dispersion sets via factor pairs and exact shifts; inherits the supported coefficient domains of Poly.factorList.",
    "sources": [
     "polys/dispersion.ts"
@@ -77685,14 +77382,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 6,
+     "pass": true,
+     "caseCount": 18,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "not-exported-api": 12
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -78804,12 +78499,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 44,
+     "caseCount": 46,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "not-exported-api": 4
+      "not-exported-api": 2
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -79483,14 +79178,13 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 40,
+     "caseCount": 45,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 7,
-      "not-exported-api": 7,
-      "reference-exception": 1
+      "non-call-expression": 3,
+      "not-exported-api": 7
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -79619,14 +79313,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 1,
+     "pass": true,
+     "caseCount": 2,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "non-call-expression": 1
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -80231,14 +79923,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 16,
+     "pass": true,
+     "caseCount": 19,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "non-call-expression": 3
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -80660,14 +80350,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 49,
+     "caseCount": 54,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 4,
-      "not-exported-api": 2,
-      "reference-exception": 1
+      "not-exported-api": 2
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -81260,14 +80948,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 0,
+     "pass": true,
+     "caseCount": 1,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "serialization-error": 1
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -81290,7 +80976,7 @@
     }
    },
    "selectedForExtraction": true,
-   "hasCorpusCases": false,
+   "hasCorpusCases": true,
    "documentedExamples": 1,
    "declaredPublicNames": [
     "FractionField",
@@ -82883,15 +82569,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 41,
+     "pass": true,
+     "caseCount": 53,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "non-call-expression": 11,
-      "reference-exception": 1
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -83264,15 +82947,13 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 83,
+     "caseCount": 92,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 7,
-      "not-exported-api": 2,
-      "reference-exception": 1,
-      "statement-or-setup": 1
+      "non-call-expression": 4,
+      "private-api": 2
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -83454,7 +83135,7 @@
   {
    "module": "sympy.polys.heuristicgcd",
    "sha256": "ac3de29ed80a0ad000307decaa582a6c92f55d2abd4237de1bf318cf008e7a4d",
-   "status": "partial",
+   "status": "complete",
    "sources": [
     "polys/mpoly.ts"
    ],
@@ -83467,14 +83148,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 0,
+     "pass": true,
+     "caseCount": 5,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "non-call-expression": 3
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -83497,7 +83176,7 @@
     }
    },
    "selectedForExtraction": true,
-   "hasCorpusCases": false,
+   "hasCorpusCases": true,
    "documentedExamples": 3,
    "declaredPublicNames": [
     "heugcd"
@@ -83675,13 +83354,13 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 19,
+     "caseCount": 31,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 9,
-      "not-exported-api": 7,
+      "non-call-expression": 1,
+      "not-exported-api": 3,
       "reference-exception": 2
      },
      "unaccountedExamples": 0,
@@ -83800,12 +83479,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 13,
+     "caseCount": 28,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 17
+      "non-call-expression": 2
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -83885,14 +83564,14 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 174,
+     "caseCount": 186,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 6,
-      "not-exported-api": 6,
-      "reference-exception": 3
+      "not-exported-api": 3,
+      "private-api": 1,
+      "reference-exception": 2
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -84447,13 +84126,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 55,
+     "caseCount": 62,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 5,
-      "not-exported-api": 3,
+      "not-exported-api": 1,
       "reference-exception": 1
      },
      "unaccountedExamples": 0,
@@ -84580,13 +84258,13 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 15,
+     "caseCount": 33,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 21,
-      "not-exported-api": 10
+      "non-call-expression": 3,
+      "private-api": 10
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -84647,13 +84325,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 12,
+     "caseCount": 14,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 1,
-      "not-exported-api": 7
+      "not-exported-api": 6
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -84896,7 +84573,7 @@
   {
    "module": "sympy.polys.numberfields.exceptions",
    "sha256": "9076fe681e1e0731b74ac22962d2f9c0b1310d26fc9483a936ad2d93782e1480",
-   "status": "partial",
+   "status": "complete",
    "sources": [
     "polys/numberfields/exceptions.ts"
    ],
@@ -84909,14 +84586,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 1,
+     "pass": true,
+     "caseCount": 2,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "reference-exception": 1
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -85086,8 +84761,8 @@
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "not-exported-api": 5,
-      "statement-or-setup": 3
+      "non-call-expression": 3,
+      "private-api": 5
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -85173,12 +84848,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 18,
+     "caseCount": 20,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "not-exported-api": 4
+      "not-exported-api": 2
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -85329,14 +85004,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 5,
+     "pass": true,
+     "caseCount": 7,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "not-exported-api": 2
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -85507,12 +85180,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 6,
+     "caseCount": 8,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "not-exported-api": 3
+      "not-exported-api": 1
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -85604,12 +85277,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 1,
+     "caseCount": 3,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 3
+      "not-exported-api": 2
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -85688,14 +85361,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 0,
+     "pass": true,
+     "caseCount": 4,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "not-exported-api": 4
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -85718,7 +85389,7 @@
     }
    },
    "selectedForExtraction": true,
-   "hasCorpusCases": false,
+   "hasCorpusCases": true,
    "documentedExamples": 4,
    "declaredPublicNames": [
     "chebyshevt_poly",
@@ -86796,7 +86467,7 @@
   {
    "module": "sympy.polys.polyfuncs",
    "sha256": "3846697587874000c1258a8cc3c240c8de2cc3e8ec27a973547ea6f820a82bc8",
-   "status": "partial",
+   "status": "complete",
    "sources": [
     "polys/polyfuncs.ts"
    ],
@@ -86809,14 +86480,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 17,
+     "pass": true,
+     "caseCount": 20,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "non-call-expression": 1
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -87228,14 +86897,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 4,
+     "pass": true,
+     "caseCount": 5,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "reference-exception": 1
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -87421,8 +87088,8 @@
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "not-exported-api": 4,
-      "private-api": 1
+      "not-exported-api": 1,
+      "private-api": 4
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -87877,15 +87544,13 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 361,
+     "caseCount": 427,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 10,
-      "not-exported-api": 25,
-      "reference-exception": 16,
-      "statement-or-setup": 3
+      "non-call-expression": 4,
+      "not-exported-api": 1
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -88239,8 +87904,6 @@
     "publicApi": {
      "pass": false,
      "missingNames": [
-      "PuiseuxPoly.itermonoms",
-      "PuiseuxPoly.iterterms",
       "PuiseuxPoly.ring"
      ],
      "pythonSpecificNames": [],
@@ -88249,14 +87912,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 21,
+     "caseCount": 32,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 4,
-      "not-exported-api": 6,
-      "reference-exception": 3
+      "not-exported-api": 2
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -88388,13 +88049,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 51,
+     "caseCount": 52,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "not-exported-api": 3,
-      "statement-or-setup": 1
+      "private-api": 3
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -88474,7 +88134,6 @@
      "missingNames": [
       "PolyElement.almosteq",
       "PolyElement.as_expr_dict",
-      "PolyElement.copy",
       "PolyElement.itercoeffs",
       "PolyElement.itermonoms",
       "PolyElement.iterterms",
@@ -88529,7 +88188,6 @@
       "PolyRing.dup_refine_real_root",
       "PolyRing.dup_root_lower_bound",
       "PolyRing.dup_root_upper_bound",
-      "PolyRing.dup_sqf_norm",
       "PolyRing.dup_step_refine_real_root",
       "PolyRing.dup_trial_division",
       "PolyRing.dup_zz_diophantine",
@@ -88619,13 +88277,13 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 45,
+     "caseCount": 62,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 24,
-      "reference-exception": 8
+      "non-call-expression": 11,
+      "not-exported-api": 4
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -88862,13 +88520,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 13,
+     "caseCount": 32,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 7,
-      "statement-or-setup": 3
+      "non-call-expression": 3
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -89064,15 +88721,13 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 18,
+     "caseCount": 21,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 1,
-      "private-api": 2,
-      "reference-exception": 2,
-      "statement-or-setup": 2
+      "non-call-expression": 2,
+      "private-api": 2
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -89272,13 +88927,13 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 5,
+     "caseCount": 6,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 1,
-      "not-exported-api": 3
+      "not-exported-api": 1,
+      "private-api": 2
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -89419,14 +89074,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 32,
+     "pass": true,
+     "caseCount": 33,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "non-call-expression": 1
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -89882,14 +89535,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 12,
+     "pass": true,
+     "caseCount": 14,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "statement-or-setup": 1
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -90461,7 +90112,6 @@
       "center_pad",
       "greek_unicode",
       "hobj",
-      "is_combining",
       "line_width",
       "pretty_atom",
       "pretty_symbol",
@@ -91468,12 +91118,11 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 0,
+     "caseCount": 2,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 2,
       "statement-or-setup": 2
      },
      "unaccountedExamples": 0,
@@ -91498,7 +91147,7 @@
     }
    },
    "selectedForExtraction": true,
-   "hasCorpusCases": false,
+   "hasCorpusCases": true,
    "documentedExamples": 4,
    "declaredPublicNames": [
     "approximants"
@@ -91891,8 +91540,7 @@
       "FormalPowerSeriesProduct.x0",
       "FormalPowerSeriesProduct.xk",
       "FormalPowerSeriesProduct.zero_coeff",
-      "compute_fps",
-      "rsolve_hypergeometric"
+      "compute_fps"
      ],
      "pythonSpecificNames": [
       "Coeff.__floordiv__",
@@ -92089,12 +91737,11 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 20,
+     "caseCount": 25,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "not-exported-api": 5,
       "private-api": 5
      },
      "unaccountedExamples": 0,
@@ -92333,7 +91980,7 @@
       "sympy.series.fourier: p.show()": "plotting"
      },
      "disallowedOmissions": {
-      "not-exported-api": 3
+      "private-api": 3
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -92633,14 +92280,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 5,
+     "pass": true,
+     "caseCount": 7,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "not-exported-api": 2
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -93117,12 +92762,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 41,
+     "caseCount": 47,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 7,
+      "non-call-expression": 1,
       "not-exported-api": 2,
       "private-api": 4,
       "statement-or-setup": 1
@@ -93228,14 +92873,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 2,
+     "pass": true,
+     "caseCount": 3,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "reference-exception": 1
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -94210,15 +93853,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 10,
+     "pass": true,
+     "caseCount": 12,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "reference-exception": 1,
-      "statement-or-setup": 1
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -95127,14 +94767,13 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 56,
+     "caseCount": 60,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 3,
+      "non-call-expression": 2,
       "not-exported-api": 10,
-      "reference-exception": 3,
       "statement-or-setup": 1
      },
      "unaccountedExamples": 0,
@@ -96826,15 +96465,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 94,
+     "caseCount": 110,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 3,
-      "not-exported-api": 5,
-      "reference-exception": 2,
-      "unsupported-result-type": 9
+      "non-call-expression": 3
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -97193,14 +96829,13 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 6,
+     "caseCount": 8,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "not-exported-api": 10,
-      "reference-exception": 1,
-      "statement-or-setup": 2
+      "not-exported-api": 11,
+      "statement-or-setup": 1
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -97374,13 +97009,13 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 98,
+     "caseCount": 103,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "not-exported-api": 7,
-      "reference-exception": 5,
+      "not-exported-api": 1,
+      "private-api": 6,
       "statement-or-setup": 1
      },
      "unaccountedExamples": 0,
@@ -97713,7 +97348,7 @@
     },
     "doctests": {
      "pass": true,
-     "caseCount": 16,
+     "caseCount": 29,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
@@ -97820,7 +97455,7 @@
   {
    "module": "sympy.simplify.powsimp",
    "sha256": "682917db3c603a6d52f6859cdbad0aaf3852c1c270f29dc910c67ebe49946a93",
-   "status": "partial",
+   "status": "complete",
    "sources": [
     "simplify/powsimp.ts"
    ],
@@ -97833,14 +97468,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 25,
+     "pass": true,
+     "caseCount": 27,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "reference-exception": 2
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -97891,13 +97524,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 59,
+     "caseCount": 60,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "not-exported-api": 1,
-      "statement-or-setup": 1
+      "private-api": 1
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -98015,15 +97647,14 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 58,
+     "caseCount": 68,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 5,
-      "not-exported-api": 5,
-      "reference-exception": 4,
-      "statement-or-setup": 1
+      "non-call-expression": 1,
+      "not-exported-api": 2,
+      "private-api": 3
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -98093,13 +97724,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 9,
+     "caseCount": 10,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "not-exported-api": 5,
-      "reference-exception": 1
+      "private-api": 5
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -98353,15 +97983,13 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 1,
+     "caseCount": 3,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 1,
-      "not-exported-api": 9,
-      "reference-exception": 2,
-      "statement-or-setup": 1
+      "not-exported-api": 1,
+      "private-api": 10
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -98464,7 +98092,7 @@
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "not-exported-api": 8,
+      "private-api": 8,
       "statement-or-setup": 1
      },
      "unaccountedExamples": 0,
@@ -98582,14 +98210,14 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 85,
+     "caseCount": 113,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 8,
-      "not-exported-api": 22,
-      "reference-exception": 4
+      "non-call-expression": 3,
+      "not-exported-api": 1,
+      "private-api": 2
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -98725,13 +98353,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 21,
+     "caseCount": 22,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 1,
-      "not-exported-api": 10
+      "private-api": 10
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -98926,7 +98553,7 @@
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "not-exported-api": 4
+      "private-api": 4
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -98993,7 +98620,7 @@
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "not-exported-api": 2
+      "private-api": 2
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -99053,12 +98680,11 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 26,
+     "caseCount": 32,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 5,
       "not-exported-api": 1
      },
      "unaccountedExamples": 0,
@@ -99450,12 +99076,11 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 58,
+     "caseCount": 60,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 2,
       "private-api": 2
      },
      "unaccountedExamples": 0,
@@ -99602,13 +99227,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 17,
+     "caseCount": 23,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 4,
-      "reference-exception": 3
+      "non-call-expression": 1
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -99734,14 +99358,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 23,
+     "pass": true,
+     "caseCount": 25,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "reference-exception": 2
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -99850,15 +99472,13 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 12,
+     "caseCount": 22,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 8,
-      "not-exported-api": 18,
-      "reference-exception": 5,
-      "statement-or-setup": 3
+      "non-call-expression": 6,
+      "private-api": 19
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -99906,8 +99526,7 @@
     "publicApi": {
      "pass": false,
      "missingNames": [
-      "minsolve_linear_system",
-      "recast_to_symbols"
+      "minsolve_linear_system"
      ],
      "pythonSpecificNames": [],
      "internalNames": [],
@@ -99915,15 +99534,14 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 107,
+     "caseCount": 130,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 5,
-      "not-exported-api": 3,
-      "reference-exception": 4,
-      "statement-or-setup": 2
+      "non-call-expression": 1,
+      "not-exported-api": 1,
+      "private-api": 1
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -99994,14 +99612,13 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 55,
+     "caseCount": 67,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 6,
-      "not-exported-api": 44,
-      "reference-exception": 7
+      "non-call-expression": 3,
+      "private-api": 43
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -104979,14 +104596,14 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 32,
+     "caseCount": 40,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 4,
-      "not-exported-api": 8,
-      "reference-exception": 2
+      "non-call-expression": 2,
+      "not-exported-api": 3,
+      "private-api": 7
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -105624,12 +105241,11 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 77,
+     "caseCount": 79,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 1,
       "statement-or-setup": 1
      },
      "unaccountedExamples": 0,
@@ -106466,12 +106082,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 3,
+     "caseCount": 4,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "not-exported-api": 7
+      "not-exported-api": 6
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -107070,12 +106686,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 32,
+     "caseCount": 34,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "not-exported-api": 3
+      "not-exported-api": 1
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -107178,14 +106794,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 17,
+     "pass": true,
+     "caseCount": 18,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "not-exported-api": 1
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -107326,15 +106940,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 26,
+     "pass": true,
+     "caseCount": 28,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "non-call-expression": 1,
-      "unsupported-result-type": 1
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -107412,14 +107023,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 10,
+     "pass": true,
+     "caseCount": 13,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "non-call-expression": 3
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -108044,13 +107653,11 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 17,
+     "caseCount": 20,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 2,
-      "not-exported-api": 1,
       "private-api": 3
      },
      "unaccountedExamples": 0,
@@ -108845,14 +108452,13 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 18,
+     "caseCount": 22,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 2,
-      "not-exported-api": 3,
-      "unsupported-result-type": 2
+      "non-call-expression": 1,
+      "not-exported-api": 2
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -108944,14 +108550,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 8,
+     "pass": true,
+     "caseCount": 9,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "non-call-expression": 1
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -108991,7 +108595,7 @@
   {
    "module": "sympy.tensor.functions",
    "sha256": "14d6763341c655a01227fd4090fbb5bc5e4d1cd2e605728bb23d10e7028c5fdd",
-   "status": "partial",
+   "status": "complete",
    "sources": [
     "tensor/functions.ts"
    ],
@@ -109027,14 +108631,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 5,
+     "pass": true,
+     "caseCount": 7,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "reference-exception": 2
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -109089,7 +108691,8 @@
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "not-exported-api": 11
+      "not-exported-api": 3,
+      "private-api": 8
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -109213,16 +108816,14 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 40,
+     "caseCount": 57,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {
       "sympy.tensor.indexed: ccode(A[i, j, k])": "C code printer"
      },
      "disallowedOmissions": {
-      "non-call-expression": 5,
-      "not-exported-api": 2,
-      "statement-or-setup": 6
+      "not-exported-api": 2
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -109682,15 +109283,13 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 50,
+     "caseCount": 61,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 2,
-      "not-exported-api": 8,
-      "private-api": 4,
-      "statement-or-setup": 2
+      "not-exported-api": 1,
+      "private-api": 4
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -110237,13 +109836,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 2,
+     "caseCount": 16,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "not-exported-api": 1,
-      "statement-or-setup": 2
+      "not-exported-api": 1
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -110304,12 +109902,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 0,
+     "caseCount": 2,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "not-exported-api": 4
+      "not-exported-api": 2
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -110335,7 +109933,7 @@
     }
    },
    "selectedForExtraction": true,
-   "hasCorpusCases": false,
+   "hasCorpusCases": true,
    "documentedExamples": 4,
    "declaredPublicNames": [
     "rewriterule"
@@ -110364,14 +109962,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 0,
+     "pass": true,
+     "caseCount": 5,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "not-exported-api": 5
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -110394,7 +109990,7 @@
     }
    },
    "selectedForExtraction": true,
-   "hasCorpusCases": false,
+   "hasCorpusCases": true,
    "documentedExamples": 5,
    "declaredPublicNames": [
     "construct",
@@ -110705,9 +110301,8 @@
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 1,
-      "not-exported-api": 2,
-      "reference-exception": 1
+      "non-call-expression": 2,
+      "not-exported-api": 2
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -110871,15 +110466,15 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 73,
+     "caseCount": 157,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 23,
-      "not-exported-api": 38,
-      "reference-exception": 4,
-      "statement-or-setup": 12
+      "non-call-expression": 14,
+      "not-exported-api": 6,
+      "private-api": 3,
+      "statement-or-setup": 3
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -110997,18 +110592,19 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 4,
+     "caseCount": 21,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {
       "sympy.utilities.lambdify: tf.compat.v1.enable_eager_execution()": "TensorFlow"
      },
      "disallowedOmissions": {
-      "non-call-expression": 3,
-      "not-exported-api": 53,
-      "reference-exception": 2,
+      "non-call-expression": 1,
+      "not-exported-api": 11,
+      "private-api": 26,
+      "reference-exception": 5,
       "statement-or-setup": 2,
-      "unsupported-result-type": 5
+      "unsupported-result-type": 2
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -111019,15 +110615,15 @@
      "testModule": "sympy.utilities.tests.test_lambdify",
      "testFile": "sympy/utilities/tests/test_lambdify.py",
      "inCorpus": true,
-     "caseCount": 144,
+     "caseCount": 239,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
-      "Python test class sympy.utilities.tests.test_lambdify.test_lambdify_Derivative_custom_printer.<locals>.MyPrinter requires Python method execution": 1,
+      "Python test class sympy.utilities.tests.test_lambdify.test_lambdify_Derivative_custom_printer.<locals>.MyPrinter requires Python method execution": 2,
       "non-call-expression": 42,
-      "not-exported-api": 97,
-      "unserializable-input": 29,
-      "unsupported-assertion": 5,
+      "not-exported-api": 24,
+      "unserializable-input": 35,
+      "unsupported-assertion": 1,
       "unsupported-raises": 1
      },
      "incompleteTests": {
@@ -111183,14 +110779,13 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 17,
+     "caseCount": 19,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
       "non-call-expression": 6,
-      "not-exported-api": 2,
-      "reference-exception": 2
+      "not-exported-api": 2
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -112257,14 +111852,13 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 34,
+     "caseCount": 39,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 3,
-      "not-exported-api": 6,
-      "reference-exception": 2
+      "non-call-expression": 1,
+      "not-exported-api": 6
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -112806,7 +112400,7 @@
   {
    "module": "sympy.vector.integrals",
    "sha256": "c7c0ebbca5cfce7134e4982767b2372162d6aef165f52120846685987ac1684e",
-   "status": "partial",
+   "status": "complete",
    "sources": [
     "vector/integrals.ts"
    ],
@@ -112839,14 +112433,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 11,
+     "pass": true,
+     "caseCount": 12,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "reference-exception": 1
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -112896,14 +112488,12 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 0,
+     "pass": true,
+     "caseCount": 4,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
-     "disallowedOmissions": {
-      "unsupported-result-type": 4
-     },
+     "disallowedOmissions": {},
      "unaccountedExamples": 0,
      "notSelected": false
     },
@@ -112926,7 +112516,7 @@
     }
    },
    "selectedForExtraction": true,
-   "hasCorpusCases": false,
+   "hasCorpusCases": true,
    "documentedExamples": 4,
    "declaredPublicNames": [
     "VectorKind",

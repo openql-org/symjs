@@ -10,6 +10,13 @@
  */
 
 import { at } from '../core/guard';
+import type { ExprLike } from '../core/nodes';
+import { Expr, S } from '../core/nodes';
+import { add, mul, sympify } from '../core/ops';
+import { subs } from '../core/traverse';
+import { evalf } from '../numeric/evalf';
+import { float } from '../numeric/floatctor';
+import { comp, nsimplify } from '../numeric/nfloat';
 import { bitLength } from './intutil';
 
 const N = 624;
@@ -187,6 +194,17 @@ export class Random {
     return (a * 67108864 + b) * (1 / 9007199254740992);
   }
 
+  /**
+   * A float between the bounds: `a + (b - a) * random()`.
+   *
+   * @param a - One end of the range.
+   * @param b - The other end of the range.
+   * @returns A uniform sample of the range.
+   */
+  uniform(a: number, b: number): number {
+    return a + (b - a) * this.random();
+  }
+
   #gaussNext: number | undefined;
 
   /**
@@ -272,4 +290,57 @@ export type RandInt = (a: bigint, b: bigint) => bigint;
 export function randintFrom(s?: bigint | number): RandInt {
   if (s !== undefined) rng.seed(s);
   return (a, b) => rng.randint(a, b);
+}
+
+/**
+ * A random complex number with real part between `a` and `c` and imaginary part between `b` and `d`,
+ * drawn from the shared generator {@link rng}.
+ *
+ * @param a - Lower bound of the real part.
+ * @param b - Lower bound of the imaginary part.
+ * @param c - Upper bound of the real part.
+ * @param d - Upper bound of the imaginary part.
+ * @param opts - `rational` gives rational approximations of the parts, within `tolerance` when it is given.
+ * @returns The complex number.
+ * @see SymPy `sympy.core.random.random_complex_number`
+ * @example
+ * ```ts
+ * import { randomComplexNumber, seed } from '@symjs/symjs';
+ *
+ * seed(42);
+ * randomComplexNumber(); // => 2.63942679845788 - 0.949978489554666*I
+ * ```
+ */
+export function randomComplexNumber(a = 2, b = -1, c = 3, d = 1, opts: { rational?: boolean; tolerance?: number } = {}): Expr {
+  const A = rng.uniform(a, c), B = rng.uniform(b, d);
+  if (opts.rational !== true) return add(float(A), mul(S.I, float(B)));
+  const exact = (v: number): Expr => nsimplify(v, { rational: true, ...(opts.tolerance === undefined ? {} : { tolerance: opts.tolerance }) });
+  return add(exact(A), mul(S.I, exact(B)));
+}
+
+/**
+ * Test numerically that two expressions agree at a random complex value of each variable.
+ *
+ * @param f - The first expression.
+ * @param g - The second expression.
+ * @param z - The variable or variables given random values; by default every free symbol of both expressions.
+ * @param tol - The accepted relative error.
+ * @param a - Lower bound of the real part of the random values.
+ * @param b - Lower bound of the imaginary part.
+ * @param c - Upper bound of the real part.
+ * @param d - Upper bound of the imaginary part.
+ * @returns Whether the numerical values agree within the tolerance.
+ * @see SymPy `sympy.core.random.verify_numerically`
+ * @example
+ * ```ts
+ * import { ex, symbol, verifyNumerically } from '@symjs/symjs';
+ *
+ * verifyNumerically(ex`sin(x)**2 + cos(x)**2`, 1, symbol('x')); // => true
+ * ```
+ */
+export function verifyNumerically(f: ExprLike, g: ExprLike, z?: Expr | readonly Expr[], tol = 1e-6, a = 2, b = -1, c = 3, d = 1): boolean {
+  const [fe, ge] = [sympify(f), sympify(g)];
+  const symbols = z === undefined ? [...new Map([...fe.freeSymbols(), ...ge.freeSymbols()].map((s) => [s.key, s])).values()] : z instanceof Expr ? [z] : z;
+  const reps = symbols.map((s): [Expr, Expr] => [s, randomComplexNumber(a, b, c, d)]);
+  return comp(evalf(subs(fe, reps)), evalf(subs(ge, reps)), tol);
 }

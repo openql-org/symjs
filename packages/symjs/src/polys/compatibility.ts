@@ -1954,6 +1954,17 @@ export abstract class IPolys<P extends CompatElement<P>> {
     return this.dmpSqfP(f);
   }
   /**
+   * Translates the univariate polynomial until its norm over the ground field is square-free.
+   *
+   * @param f - Polynomial to operate on.
+   * @returns The shift, translated polynomial, and norm.
+   * @see SymPy `sympy.polys.compatibility.IPolys.dup_sqf_norm`
+   */
+  dupSqfNorm(f: P): [number, P, P] {
+    const [shift, g, r] = this.dmpSqfNorm(f);
+    return [at(shift, 0), g, r];
+  }
+  /**
    * Translates the polynomial until its norm over the ground field is square-free.
    *
    * @param f - Polynomial to operate on.

@@ -783,6 +783,10 @@ it('computes algebraic-field gcds and square-free norms', () => {
   expect(shift).toEqual([2]);
   expect(shifted.degree()).toBe(2);
   expect(norm.degree()).toBe(4);
+  const [s1, g1, r1] = A.dupSqfNorm(u.pow(2).sub(2));
+  expect(s1).toBe(2);
+  expect(g1.equals(shifted)).toBe(true);
+  expect(String(r1)).toBe(String(norm));
 });
 
 it('prints finite-field ground elements with their modular representation', () => {

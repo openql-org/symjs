@@ -2333,6 +2333,9 @@ def printed_result_type(result):
     from sympy.assumptions.cnf import AND, OR, Literal
     from sympy.ntheory.elliptic_curve import EllipticCurve, EllipticCurvePoint
     from sympy.tensor.array.arrayop import Flatten
+    from sympy.core.function import UndefinedFunction
+    if isinstance(result, UndefinedFunction):
+        return True
     if isinstance(result, type):
         return (result.__module__ or "").startswith("sympy.")
     if isinstance(result, (Kind, Factors, AND, OR, Literal, EllipticCurve, EllipticCurvePoint, Flatten, frozenset)):
@@ -2342,11 +2345,12 @@ def printed_result_type(result):
 
 def unverifiable_class_result(record, result):
     """Why a result that is a class cannot be compared, or None."""
-    if not isinstance(result, type):
+    from sympy.core.function import UndefinedFunction
+    if not isinstance(result, type) or isinstance(result, UndefinedFunction):
         return None
     name = f"{result.__module__}.{result.__qualname__}"
     if record["fn"] == "classof":
-        return f"{name}: the corpus serializes mutable and immutable matrices alike, and the result is the class of one of them"
+        return None
     if getattr(sympy, result.__name__, None) is not result:
         return f"{name}: a class that SymPy does not export"
     return None
@@ -2372,18 +2376,32 @@ def printed_projection(node, globs):
     return None
 
 
-RULE_REPR_DETAIL = "the dataclass repr of a manualintegrate rule: symjs has no printed form of the rules"
 DETACHED_OBJECT_DETAIL = "the printed variable is not the unchanged result of the call just before it: other statements ran in between"
 DID_NOT_RAISE_DETAIL = "SymPy documents an exception and the reference returns a value"
 PRINTED_VALUE_DETAIL = "the printed value is not the text of one public call"
 
 
+def operator_display(result):
+    """The display of a result that holds hyperexpand operators, which SymPy's doctests show by their str
+    (<Increment upper 1.>) inside lists and tuples; None for any other result."""
+    from sympy.simplify.hyperexpand import Operator
+    found = []
+
+    def show(value):
+        if isinstance(value, Operator):
+            found.append(value)
+            return str(value)
+        if type(value) is list:
+            return "[" + ", ".join(show(item) for item in value) + "]"
+        if type(value) is tuple:
+            return "(" + ", ".join(show(item) for item in value) + ("," if len(value) == 1 else "") + ")"
+        return repr(value)
+    text = show(result)
+    return text if found and " object at 0x" not in text else None
+
+
 def address_detail(result):
     """The omission detail of a result whose str() shows object addresses."""
-    items = result if isinstance(result, (list, tuple)) else [result]
-    items = [i for item in items for i in (item if isinstance(item, (list, tuple)) else [item])]
-    if any(type(i).__module__ == "sympy.simplify.hyperexpand" and not isinstance(i, Basic) for i in items):
-        return "hyperexpand operators, displayed by their str (<Increment upper 1.>): symjs has no printed form of the operators"
     return "the result prints with the memory address of an object"
 
 
@@ -2459,11 +2477,6 @@ def private_receiver(source, globs):
 # public SymPy functions and methods that the paths opened by resolve_callee and the projections reach and
 # that symjs does not have or that take Python callables
 UNREPLAYED_CALLS = {
-    "rsolve_hypergeometric": "sympy.series.formal.rsolve_hypergeometric: symjs has no rsolve_hypergeometric",
-    "verify_numerically": "sympy.core.random.verify_numerically: symjs has no verify_numerically",
-    ".itermonoms": "sympy.polys.puiseux.PuiseuxPoly.itermonoms: symjs has no PuiseuxPoly.itermonoms",
-    ".iterterms": "sympy.polys.puiseux.PuiseuxPoly.iterterms: symjs has no PuiseuxPoly.iterterms",
-    "walk": "sympy.core.traversal.walk: symjs has no walk",
     "greedy": "sympy.strategies.tree.greedy: a rule composed from Python callables",
 }
 
@@ -2471,7 +2484,6 @@ UNREPLAYED_CALLS = {
 def replay_gap(record, call, globs, result):
     """Why a call that the corpus could record is not replayed through the public symjs API, or None."""
     from sympy.solvers.diophantine.diophantine import DiophantineSolutionSet
-    from sympy.polys.matrices.ddm import DDM
     if record["fn"] in UNREPLAYED_CALLS:
         return UNREPLAYED_CALLS[record["fn"]]
     callee = globs.get(call.func.id) if isinstance(call, ast.Call) and isinstance(call.func, ast.Name) else None
@@ -2488,10 +2500,6 @@ def replay_gap(record, call, globs, result):
         operands = []
     if record["fn"] == "ordered" and (len(operands) > 1 or any(k.arg == "keys" for k in call.keywords)):
         return "sympy.core.sorting.ordered: key functions are Python callables"
-    if record["fn"] == "func_name" and operands and isinstance(operands[0], sympy.ImmutableDenseMatrix):
-        return callable_origin(callee) + ": the corpus records an immutable matrix as a mutable one"
-    if record["fn"].startswith("ddm_i") and operands and isinstance(operands[0], DDM):
-        return f"sympy.polys.matrices.dense.{record['fn']}: symjs has no {record['fn']} of a DDM object (it takes the rows)"
     if "selfSrc" in record:
         try:
             receiver = eval(record["selfSrc"], globs)
@@ -2505,6 +2513,16 @@ def replay_gap(record, call, globs, result):
     if isinstance(result, (list, tuple)) and "DMP_Python(" in repr(result):
         return "builtins.list: the items print as SymPy's internal DMP representation"
     return None
+
+
+PRODUCT_ORDER_DETAIL = "sympy.polys.orderings.ProductOrder: a product order whose components select exponents with Python callables"
+
+
+def unserialized_detail(subject, error):
+    """The omission detail of a call with an input that the corpus does not serialize."""
+    if str(error) == "ProductOrder" and subject.endswith("ProductOrder.__call__"):
+        return PRODUCT_ORDER_DETAIL
+    return f"{subject}: an input the corpus does not serialize ({str(error) or type(error).__name__})"
 
 
 def projection_omission(kind, result, position):
@@ -2629,6 +2647,10 @@ def expand_starred(call, globs):
     return ast.fix_missing_locations(ast.Call(func=call.func, args=args, keywords=call.keywords))
 
 
+# functions whose result is, or names, the class of a matrix argument
+MATRIX_CLASS_FUNCTIONS = {"classof", "func_name"}
+
+
 def serialize_call(record, call, globs, assumed, pre_args=None, printed=False):
     """Freeze a call's receiver, arguments and assumptions at the current state."""
     DUMMY_IDS.clear()
@@ -2648,6 +2670,11 @@ def serialize_call(record, call, globs, assumed, pre_args=None, printed=False):
         record["self"] = ser_arg(ast.parse(receiver_src, mode="eval").body, globs) if callable(receiver) else ser(receiver)
     record["args"] = pre_args if pre_args is not None else [ser_arg(a, globs) for a in call.args]
     record["kwargs"] = {k.arg: ser_arg(k.value, globs) for k in call.keywords}
+    if name in MATRIX_CLASS_FUNCTIONS and pre_args is None:
+        # the result depends on the class of a matrix argument, which the matrix tree does not record otherwise
+        for node, tree in zip(call.args, record["args"]):
+            if tree.get("t") == "Matrix":
+                tree["matrixClass"] = type(eval(compile(ast.Expression(node), "<a>", "eval"), globs)).__name__
     if assumed:
         record["assume"] = [ser(a) for a in assumed]
 
@@ -2988,7 +3015,13 @@ def main(dst, baseline_path=None, refresh=False, only=()):
                 # print(repr(f(...))), print(str(G)): the call or the saved result, compared by that text
                 post = None
                 projected = printed_projection(call, globs) if TEXT_OUTPUT and ex.want.strip() else None
-                if projected and (isinstance(projected[0], ast.Call) or projected[0].id in bindings):
+                # print(str(name)) after in-place operations on the name: the call that produced it, then the operations
+                detached = None
+                if projected and isinstance(projected[0], ast.Name) and projected[0].id not in bindings:
+                    detached = derive.record_of(projected[0].id)
+                    if detached is not None and not detached.get("resultOperations"):
+                        detached = None
+                if projected and (isinstance(projected[0], ast.Call) or projected[0].id in bindings or detached is not None):
                     call, post = projected
                     tree = ast.Expression(call)
                 # print(G) of a name saved from a call: the printed text of the saved result
@@ -3005,6 +3038,8 @@ def main(dst, baseline_path=None, refresh=False, only=()):
                 if projection is None or projection[0] != "next" or not isinstance(call, ast.Name):
                     drawn.clear()
                 bound = bindings.get(call.id) if isinstance(call, ast.Name) and ex.want.strip() else None
+                if detached is not None:
+                    bound = detached
                 if modname in TUPLE_ASSIGNMENT_MODULES and isinstance(call, ast.Tuple) and ex.want.strip():
                     saved = [bindings.get(n.id) if isinstance(n, ast.Name) else None for n in call.elts]
                     if saved and all(r is not None and r.get("pick") == i for i, r in enumerate(saved)):
@@ -3183,7 +3218,7 @@ def main(dst, baseline_path=None, refresh=False, only=()):
                                 reason = None
                             except Exception as e:
                                 reason = "not-exported-api"
-                                detail = subject + ": an input the corpus does not serialize (" + (str(e) or type(e).__name__) + ")"
+                                detail = unserialized_detail(subject, e)
                     elif "fn" in resolved:
                         # a public function of another in-scope module (dispersion in the polytools examples)
                         record["fn"] = resolved["fn"]
@@ -3210,7 +3245,11 @@ def main(dst, baseline_path=None, refresh=False, only=()):
                         reason = "not-exported-api"
                 if reason is None and subject is not None:
                     # a call that shows no output (seed(1)) is setup
-                    detail = replay_gap(record, call, globs, result) if ex.want.strip() else subject + ": no output"
+                    stateful = derive.stateful(record, call) if ex.want.strip() and raises is None else None
+                    if stateful is not None:
+                        record = bound = stateful
+                    else:
+                        detail = replay_gap(record, call, globs, result) if ex.want.strip() else subject + ": no output"
                     if detail is not None:
                         reason = "not-exported-api"
                 if reason == "python-runtime-api":
@@ -3239,7 +3278,7 @@ def main(dst, baseline_path=None, refresh=False, only=()):
                     continue
                 except Unsupported as e:
                     if subject is not None:
-                        omit("not-exported-api", modname, ex, f"{subject}: an input the corpus does not serialize ({e})")
+                        omit("not-exported-api", modname, ex, unserialized_detail(subject, e))
                         continue
                     # keep the case (it counts as a failure) so the rate is not inflated
                     skipped[str(e)] = skipped.get(str(e), 0) + 1
@@ -3255,9 +3294,6 @@ def main(dst, baseline_path=None, refresh=False, only=()):
                         omit("serialization-error", modname, ex, f"{type(error).__name__} while serializing the inputs of the call")
                     continue
                 if post is not None and raises is None:
-                    if type(result).__module__ == "sympy.integrals.manualintegrate":
-                        omit("printing-expression", modname, ex, RULE_REPR_DETAIL)
-                        continue
                     record.update({"category": category, "module": modname, "src": src, "post": post,
                                    "expected": (repr if post == "repr" else str)(result)})
                     cases.append(record)
@@ -3314,6 +3350,8 @@ def main(dst, baseline_path=None, refresh=False, only=()):
                 else:
                     omit("unsupported-result-type", modname, ex, f"{type(result).__module__}.{type(result).__qualname__}")
                     continue
+                if re.search(r"<[^<>\n]*\bat 0x[0-9a-fA-F]+>", expected) and (operator_display(result) or "").split() == ex.want.split():
+                    expected = operator_display(result)
                 if re.search(r"<[^<>\n]*\bat 0x[0-9a-fA-F]+>", expected):
                     # Object identities are process-local, not mathematical
                     # reference values (for example hypergeometric operators).

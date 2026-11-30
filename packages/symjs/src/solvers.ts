@@ -45,6 +45,7 @@ export {
   unrad,
   checksol,
   solveLinear,
+  recastToSymbols,
   solveUndeterminedCoeffs,
   nsolve,
   detPerm,

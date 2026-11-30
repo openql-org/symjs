@@ -237,3 +237,12 @@ it('normalizes mpf tuples and keeps the special zero-mantissa encodings', () => 
   expect(sj.mpfNorm([0, 15n, 0n, 4], 3)).toEqual([0, 1n, 4n, 1]);
   expect(sj.mpfNorm([1, 9n, 0n, 4], 3)).toEqual([1, 1n, 3n, 1]);
 });
+
+it('fastlog adds the exponent and the mantissa width of an mpf tuple', () => {
+  expect(sj.fastlog([0, 5n, 1n, 3])).toBe(4);
+  expect(sj.fastlog([1, 1n, -3n, 1])).toBe(-2);
+  expect(sj.fastlog([0, 0n, 0n, 0])).toBe(-Infinity);
+  expect(sj.fastlog([0, 0n, 5n, 0])).toBe(5);
+  expect(sj.fastlog([1, 0n, 0n, 0])).toBe(0);
+  expect(sj.fastlog([0, 0n, 0n, 2])).toBe(2);
+});

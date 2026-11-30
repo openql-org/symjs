@@ -33,6 +33,27 @@ export function mpfNorm(tuple: MpfTuple, precision: number): MpfTuple {
   return [sign, magnitude, rounded.exp, bitLength(magnitude)];
 }
 
+/**
+ * Approximate log2 of the absolute value of an mpf tuple as exponent plus mantissa width.
+ *
+ * @remarks
+ * The value is ceil(log2(|x|)) for a normalized tuple, and one more than log2(|x|) for an exact power of two.
+ * @param tuple - The binary floating-point tuple (sign, mantissa, exponent, mantissa bit count).
+ * @returns The exponent plus the bit count, or negative infinity for the zero tuple.
+ * @see SymPy `sympy.core.evalf.fastlog`
+ * @example
+ * ```ts
+ * import { fastlog } from '@symjs/symjs';
+ *
+ * fastlog([0, 5n, 1n, 3]); // => 4
+ * ```
+ */
+export function fastlog(tuple: MpfTuple): number {
+  const [sign, mantissa, exponent, bits] = tuple;
+  if (sign === 0 && mantissa === 0n && exponent === 0n && bits === 0) return -Infinity;
+  return Number(exponent) + bits;
+}
+
 /** Exact rational value of a double (SymPy Rational(0.2) = 3602879701896397/18014398509481984). */
 export function rationalFromFloat(v: number | Float): Rational {
   if (v instanceof Float) return Rational.of(...toRational(v.mpf));

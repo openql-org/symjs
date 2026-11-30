@@ -316,7 +316,7 @@ export function ddmIrrefDen(aIn: ExprLike[][], K: Domain): [Expr, number[]] {
 /**
  * Computes the determinant in place with fraction-free Bareiss elimination.
  *
- * @param aIn - Square matrix used as elimination workspace.
+ * @param aIn - Square matrix used as elimination workspace: rows of elements or a `DDM`, whose rows are overwritten.
  * @param K - Coefficient domain.
  * @returns The determinant of the original matrix.
  * @see SymPy `sympy.polys.matrices.dense.ddm_idet`
@@ -327,8 +327,8 @@ export function ddmIrrefDen(aIn: ExprLike[][], K: Domain): [Expr, number[]] {
  * ddmIdet([[1, 2, 3], [4, 5, 6], [7, 8, 9]], ZZ); // => 0
  * ```
  */
-export function ddmIdet(aIn: ExprLike[][], K: Domain): Expr {
-  const a = rowsOf(aIn, K);
+export function ddmIdet(aIn: ExprLike[][] | DDM, K: Domain): Expr {
+  const a = rowsOf('data' in aIn ? aIn.data : aIn, K);
   const m = a.length;
   if (!m) return K.one;
   const n = at(a, 0).length;

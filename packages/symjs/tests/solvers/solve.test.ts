@@ -1206,3 +1206,15 @@ it('invertEquation applies the inverse of each function SymPy can invert', () =>
   };
   for (const [name, inverse] of Object.entries(inverses)) expect(String(invertEquation(parse(`${name}(x) - y`), [x])), name).toBe(`${inverse},x`);
 });
+
+it('recasts non-symbol unknowns to dummies and gives the restoring map (SymPy recast_to_symbols)', async () => {
+  const sj = await import('../../src');
+  const [x, y] = sj.symbols('x y');
+  const f = sj.SymFunction('f'), g = sj.SymFunction('g');
+  const show = ([e, s, d]: ReturnType<typeof sj.recastToSymbols>) => [e.map(String), s.map(String), [...d].map(([k, v]) => `${String(k)}: ${String(v)}`)];
+  expect(show(sj.recastToSymbols([f(x).add(1), x, y], [f(x), y]))).toEqual([['_X0 + 1', 'x', 'y'], ['_X0', 'y'], ['_X0: f(x)']]);
+  const dfx = sj.diff(f(x), x);
+  const [e, s, d] = sj.recastToSymbols([g(x).add(dfx), 3, sj.sin(y)], [g(x), dfx, g(x), x, sj.sin(y)]);
+  expect(show([e, s, d])).toEqual([['_X0 + _X2', '3', '_X1'], ['_X0', '_X2', '_X0', 'x', '_X1'], ['_X0: g(x)', '_X1: sin(y)', '_X2: Derivative(f(x), x)']]);
+  expect(e.map((i) => String(sj.xreplace(i, d)))).toEqual(['g(x) + Derivative(f(x), x)', '3', 'sin(y)']);
+});

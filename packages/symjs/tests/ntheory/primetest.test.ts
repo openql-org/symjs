@@ -242,3 +242,11 @@ describe('Fermat, Euler and extra strong Lucas probable prime tests (SymPy 1.14 
     for (const n of [0, 1, 4, 9, 15, 16, 169]) expect(isExtraStrongLucasPrp(n)).toBe(false);
   });
 });
+
+it('lists the Lucas and strong Lucas pseudoprimes that SymPy documents (is_lucas_prp, is_strong_lucas_prp)', async () => {
+  const { isLucasPrp, isStrongLucasPrp, isprime } = await import('../../src');
+  const composites = (test: (n: number) => boolean, limit: number) => Array.from({ length: limit }, (_, i) => i).filter((i) => test(i) && !isprime(i));
+  expect(composites(isLucasPrp, 10000)).toEqual([323, 377, 1159, 1829, 3827, 5459, 5777, 9071, 9179]);
+  expect(composites(isStrongLucasPrp, 20000)).toEqual([5459, 5777, 10877, 16109, 18971]);
+  expect([-3, 0, 1, 2, 4, 9, 25].map((n) => [isLucasPrp(n), isStrongLucasPrp(n)])).toEqual([[false, false], [false, false], [false, false], [true, true], [false, false], [false, false], [false, false]]);
+});
