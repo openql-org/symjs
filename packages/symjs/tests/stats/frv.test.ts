@@ -131,7 +131,7 @@ describe('a symbolic number of sides (SymPy test_dice)', () => {
   it('cdf, characteristic and moment generating functions are sums', () => {
     const c = call(cdf(D), k);
     // SymPy: Sum(Piecewise((1/n, (ki >= 1) & (ki <= n)), (0, True)), (ki, 1, k))
-    expect(str(c)).toBe('Sum(Piecewise((Piecewise((1/n, Contains(_ki, Integers) & (_ki >= 1) & (_ki <= n)), (0, True)), (_ki >= 1) & (_ki <= n)), (0, True)), (_ki, 1, k))');
+    expect(str(c)).toBe('Sum(Piecewise((Piecewise((1/n, (_ki >= 1) & (_ki <= n)), (0, True)), (_ki >= 1) & (_ki <= n)), (0, True)), (_ki, 1, k))');
     expect(str(doit(c.subs([[n, 6], [k, 2]])))).toBe('1/3');
     const cf = call(characteristicFunction(D), t);
     expect(str(doit(cf.subs(n, 3)))).toBe('exp(3*I*t)/3 + exp(2*I*t)/3 + exp(I*t)/3');
@@ -139,13 +139,12 @@ describe('a symbolic number of sides (SymPy test_dice)', () => {
     expect(str(doit(mgf.subs(n, 3)))).toBe('exp(3*t)/3 + exp(2*t)/3 + exp(t)/3');
   });
   it('the density of a condition, quantile and probability', () => {
-    // SymPy: Piecewise((Piecewise((1/n, (m >= 1) & (m <= n)), (0, True)), (m >= 1) & (m <= n) & (m > 2)), (0, True)), where the
-    // Dummy k is an integer, so Contains(k, Integers) is True
-    expect(str(call(density(Gt(D, 2)), new Sym('m')))).toBe('Piecewise((Piecewise((1/n, Contains(m, Integers) & (m >= 1) & (m <= n)), (0, True)), (m >= 1) & (m <= n) & (m > 2)), (0, True))');
+    // SymPy: Piecewise((Piecewise((1/n, (m >= 1) & (m <= n)), (0, True)), (m >= 1) & (m <= n) & (m > 2)), (0, True))
+    expect(str(call(density(Gt(D, 2)), new Sym('m')))).toBe('Piecewise((Piecewise((1/n, (m >= 1) & (m <= n)), (0, True)), (m >= 1) & (m <= n) & (m > 2)), (0, True))');
     expect(() => quantile(D)).toThrow('Computing quantile for random variables with symbolic dimension');
     expect(() => P(Gt(D, 2))).toThrow('Currently, probability queries are not supported');
     // SymPy: Sum(Piecewise((_k/n, (_k <= n) & (_k > 2)), (0, True)), (_k, 1, n)) (its Sum folds the Piecewise)
-    expect(str(expectation(Gt(D, 2)))).toBe('Sum(Piecewise((_k*Piecewise((1/n, Contains(_k, Integers) & (_k >= 1) & (_k <= n)), (0, True)), _k > 2), (0, True)), (_k, 1, n))');
+    expect(str(expectation(Gt(D, 2)))).toBe('Sum(Piecewise((_k*Piecewise((1/n, (_k >= 1) & (_k <= n)), (0, True)), _k > 2), (0, True)), (_k, 1, n))');
   });
 });
 
