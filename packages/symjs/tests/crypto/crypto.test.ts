@@ -100,6 +100,12 @@ describe('linear feedback shift registers', () => {
     const s = C.lfsrSequence([1, 0, 0, 1], [1, 0, 0, 1], 20);
     expect(s.slice(0, 10)).toEqual([1n, 0n, 0n, 1n, 0n, 0n, 0n, 1n, 1n, 1n]);
     expect(C.lfsrSequence([1, 2], [1, 2], 8, { modulus: 3 })).toEqual([1n, 2n, 2n, 0n, 2n, 1n, 1n, 0n]);
+    // finite field elements give elements of the key's field
+    const F = sj.GF(2);
+    const bits = (v: number[]): sj.ModularInteger[] => v.map((b) => F.new(b));
+    const seq = C.lfsrSequence(bits([1, 0, 0, 1]), bits([1, 1, 0, 1]), 10);
+    expect(seq.every((e) => e instanceof sj.ModularInteger && e.field === F)).toBe(true);
+    expect(seq.map((e) => e.val)).toEqual([1n, 1n, 0n, 1n, 0n, 1n, 1n, 0n, 0n, 1n]);
     expect(sj.str(C.lfsrAutocorrelation(s, 15, 7))).toBe('-1/15');
     expect(sj.str(C.lfsrAutocorrelation(s, 15, 0))).toBe('1');
     expect(sj.str(C.lfsrConnectionPolynomial(s))).toBe('x**4 + x + 1');

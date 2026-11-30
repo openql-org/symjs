@@ -12,6 +12,7 @@
 
 import * as sj from '../src';
 import * as plotting from '../src/plotting';
+import { pyStr } from './sympy-str';
 
 /** Substitution pairs, as SymPy's `subs({a: v, ...})`. */
 export type Pairs = readonly (readonly [sj.Expr, sj.Expr])[];
@@ -703,4 +704,27 @@ export function pyFloatValues<K>(scores: ReadonlyMap<K, number>): Map<K, PyFloat
 /** A list of pairs whose first items are Python floats (dpll2 `SATSolver.lit_heap`). */
 export function pyFloatFirsts<T>(pairs: readonly (readonly [number, T])[]): [PyFloat, T][] {
   return pairs.map(([value, item]) => [new PyFloat(value), item]);
+}
+
+/** Python's `sep.join(str(x) for x in items)`; `brackets` gives the kinds of the items' arrays (`t`: tuple, `l`: list). */
+export function joinStr(items: Iterable<unknown>, brackets = '', sep = ''): string {
+  return [...items].map((x) => pyStr(x, brackets)).join(sep);
+}
+
+/** Python's `text.replace(old, new)`: every occurrence. */
+export function pyReplace(text: string, old: string, replacement: string): string {
+  return text.split(old).join(replacement);
+}
+
+/** Python's `text.lower()` (a sort key of a doctest: `key=lambda x: x.lower()`). */
+export function pyLower(text: string): string {
+  return text.toLowerCase();
+}
+
+/**
+ * Python's `a == b` of two SymPy objects whose class keeps `Basic.__eq__` (a line, a plane): the same class and
+ * the same arguments. Their `equals` method is SymPy's `equals`, the test for the same mathematical entity.
+ */
+export function basicEq(a: sj.Expr, b: sj.Expr): boolean {
+  return a.constructor === b.constructor && a.key === b.key;
 }

@@ -172,6 +172,8 @@ it('converts the corpora', async () => {
     const v = tr.valueAt.get(n);
     if (Array.isArray(v)) return '[]';
     if (v instanceof Map) return 'Map';
+    // the printed callback is its first run: a later run may give an expression of another class
+    if (v instanceof sj.Expr && tr.inRepeatedCallback(n)) return 'Expr';
     return v === undefined ? undefined : exportedClasses.get(Object.getPrototypeOf(v) as object);
   };
   /**
@@ -302,11 +304,14 @@ it('converts the corpora', async () => {
       const items = [...lib];
       return [...pv].every((x, i) => sameItems(items[i], x));
     }
-    return tr.unwrap(lib) === tr.unwrap(pv);
+    // an absent item of a library container (NoMatch, 'unknown') is None in the harness's copy
+    return tr.unwrap(lib) === tr.unwrap(pv) || (pv === null && absent(lib));
   };
   /** The result as library values: objects and primitives are traced back to the call that returned them last. */
   /** The Python function of the case being converted. */
   let caseFn = '';
+  /** The index that the case reads from the call's result (`check, T = f(...)`). */
+  let casePick: number | undefined;
   /** A library container with the same items as a non-empty public container: a call's result, or a container inside one. */
   const wholeOf = (pv: unknown[] | Map<unknown, unknown> | Set<unknown>): unknown => {
     const size = pv instanceof Map || pv instanceof Set ? pv.size : pv.length;
@@ -379,6 +384,16 @@ it('converts the corpora', async () => {
     if (typeof pv === 'boolean' && caseFn === '.__ne__') {
       const last = [...tr.results].reverse().find((r) => !isAbsenceTest(r.node));
       if (last?.node.k === 'method' && (last.node.name === 'equals' || last.node.name === 'eq') && last.value === !pv) return new P.Negated(new P.ResultOf(last.node));
+    }
+    // a primitive item that the case picks from an array the library returned: the item read from the call's result
+    if (!objectLike && casePick !== undefined) {
+      const index = casePick;
+      const whole = [...tr.results].reverse().find((r) => !isAbsenceTest(r.node) && Array.isArray(tr.unwrap(r.value)) && (tr.unwrap(r.value) as unknown[])[index] === pv);
+      if (whole !== undefined) {
+        const item: TraceNode = { k: 'get', obj: whole.node, name: String(index) };
+        valueOf.set(item, pv);
+        return new P.ResultOf(item);
+      }
     }
     throw new P.Unprintable(objectLike ? 'a result object that did not come from the library' : 'a primitive result that no library call returned');
   };
@@ -517,6 +532,7 @@ it('converts the corpora', async () => {
     const id = caseId(c);
     converted.set(id, { again: () => convert(c, group, name, unit), raises: c.raises !== undefined });
     caseFn = c.fn;
+    casePick = typeof c.pick === 'number' ? c.pick : undefined;
     if (progress !== undefined) writeFileSync(progress, `${group} ${name} ${id}\n`);
     const list = out.get(file) ?? [];
     out.set(file, list);

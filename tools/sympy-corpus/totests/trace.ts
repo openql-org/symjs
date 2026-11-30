@@ -62,11 +62,16 @@ export function unwrap<T>(v: T): T {
   return v;
 }
 
-const madeInCallback = new WeakSet<Node>();
+const madeInCallback = new WeakMap<Node, CallbackInfo>();
 
 /** The library call was made by a callback the replay passed in (the printed callback makes it again). */
 export function inCallback(n: Node): boolean {
   return madeInCallback.has(n);
+}
+
+/** The library call was made by a callback that the library ran more than once (each run may give a value of another class). */
+export function inRepeatedCallback(n: Node): boolean {
+  return (madeInCallback.get(n)?.bodies.length ?? 0) > 1;
 }
 
 export function callbackInfo(f: Function): CallbackInfo | undefined {
@@ -255,7 +260,7 @@ function traceCallback(f: (...a: unknown[]) => unknown): (...a: unknown[]) => un
       // is the earlier parameter
       const wrapped = args.map((a, i) => [a, i] as const).reverse().map(([a, i]) => wrapOut(a, { k: 'param', fn: info, index: i })).reverse();
       const result = f.apply(this, wrapped);
-      for (let i = start; i < results.length; i++) madeInCallback.add((results[i] as { node: Node }).node);
+      for (let i = start; i < results.length; i++) madeInCallback.set((results[i] as { node: Node }).node, info);
       // the last library result inside the callback, when the callback returned it
       const last = results.length > start ? results[results.length - 1] : undefined;
       const from = !isObjectLike(result) && last !== undefined && last.value === result ? last.node : undefined;

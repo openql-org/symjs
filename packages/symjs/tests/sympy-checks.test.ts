@@ -4,17 +4,32 @@
 /** The helper functions of SymPy's test modules that the generated corpus tests call (tests/sympy-checks.ts). */
 
 import { describe, expect, it } from 'vitest';
-import { Add, Compound, DM, Dummy, Float, I, ImageSet, Integers, MathMLContentPrinter, Mul, Poly, QQ, TensorIndexType, TensorManager, TensorSymmetry, Variable, ZZ, add, cos, exp, fn, lambdify, log, mul, pi, pow, rational, sin, sqrt, symbols } from '../src';
+import { Add, Compound, Line3D, Point3D, DM, Dummy, Float, I, ImageSet, Integers, MathMLContentPrinter, Mul, Poly, QQ, TensorIndexType, TensorManager, TensorSymmetry, Variable, ZZ, add, cos, exp, fn, lambdify, log, mul, pi, pow, rational, sin, sqrt, symbols } from '../src';
 import { LineOver1DRangeSeries } from '../src/plotting';
 import {
-  agreeAt, allClose, allRootsInvariant, commutingTensorHead, complexClose, diopSimplify, dumeq, iterdicteq, normalTransformationOk, pellTransformationOk, testUnify, unradCheck, hyperexpandNumerically, hyperexpandsWithoutHyper, isInstanceOf, mathmlDom, mathmlSameXml,
-  meijergExpandNumerically, meijergExpandsWithoutMeijerg, numpySample, pyFloatFirsts, pyFloatValues, pyHas, rrefPivots, sameTree, sampleChecks,
+  agreeAt, allClose, basicEq, allRootsInvariant, commutingTensorHead, complexClose, diopSimplify, dumeq, iterdicteq, normalTransformationOk, pellTransformationOk, testUnify, unradCheck, hyperexpandNumerically, hyperexpandsWithoutHyper, isInstanceOf, mathmlDom, mathmlSameXml,
+  meijergExpandNumerically, meijergExpandsWithoutMeijerg, numpySample, joinStr, pyFloatFirsts, pyFloatValues, pyHas, pyLower, pyReplace, rrefPivots, sameTree, sampleChecks,
 } from './sympy-checks';
 
 const [x, y, z] = symbols('x y z');
 const point = add(rational(1, 3), mul(rational(1, 5), I));
 
 describe('sympy-checks', () => {
+  it('joins, replaces and lowers text like Python', () => {
+    expect(joinStr([[0, 7], [1, 2]], 't')).toBe('(0, 7)(1, 2)');
+    expect(joinStr([1, 2], '', '-')).toBe('1-2');
+    expect(pyReplace('aXbXc', 'X', 'YY')).toBe('aYYbYYc');
+    expect(pyLower('SymPy')).toBe('sympy');
+  });
+
+  it('compares objects by class and arguments', () => {
+    const p = Point3D(0, 0, 0), q = Point3D(1, 1, 1);
+    expect(basicEq(Line3D(p, q), Line3D(q, p))).toBe(false);
+    expect(Line3D(p, q).equals(Line3D(q, p))).toBe(true);
+    expect(basicEq(Line3D(p, q), Line3D(p, q))).toBe(true);
+    expect(basicEq(p, x)).toBe(false);
+  });
+
   it('prints Python floats', () => {
     expect([...pyFloatValues(new Map([[1, -2], [2, 0.5]]))].map(([k, v]) => `${k}: ${String(v)}`)).toEqual(['1: -2.0', '2: 0.5']);
     expect(pyFloatFirsts([[0, 'a'], [-1.25, 'b']]).map(([v, item]) => `${String(v)} ${item}`)).toEqual(['0.0 a', '-1.25 b']);

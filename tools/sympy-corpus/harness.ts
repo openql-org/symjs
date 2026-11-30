@@ -7973,10 +7973,8 @@ const ffValues = (l: unknown): [bigint[], bigint] => {
 };
 ADAPTERS['lfsr_sequence'] = (args, kw) => {
   noKw(kw);
-  const [key, mod] = ffValues(args[0]);
-  const [fill] = ffValues(args[1]);
-  const sym = ((args[0] as JsList).items[0] as JsFFElement).symmetric;
-  return new JsList(sj.lfsrSequence(key, fill, Number((args[2] as sj.Rational).p), { modulus: mod }).map((v) => new JsFFElement(v, mod, sym)));
+  const elements = (l: unknown): sj.ModularInteger[] => ((l as JsList).items as JsFFElement[]).map((x) => sj.GF(x.mod, x.symmetric).new(x.v));
+  return new JsList(sj.lfsrSequence(elements(args[0]), elements(args[1]), Number((args[2] as sj.Rational).p)));
 };
 ADAPTERS['lfsr_autocorrelation'] = (args, kw) => (noKw(kw), sj.lfsrAutocorrelation(ffValues(args[0])[0], Number((args[1] as sj.Rational).p), Number((args[2] as sj.Rational).p)));
 ADAPTERS['lfsr_connection_polynomial'] = (args, kw) => {
@@ -8074,7 +8072,7 @@ ADAPTERS['.draw'] = (args, kw, self) => {
   if (typeof kw['diagram_format'] === 'string') options.diagramFormat = kw['diagram_format'];
   return self.draw(args[0] as sj.Diagram, args[1] as categories.DiagramGrid, options);
 };
-for (const name of ['pretty', 'pprint'] as const) ADAPTERS[name] = (args, kw) => args[0] instanceof categories.DiagramGrid ? args[0].toPretty() + (name === 'pprint' ? '\n' : '') : sj[name](prettyArg(args[0]) as sj.Printable, printOptions(kw));
+for (const name of ['pretty', 'pprint'] as const) ADAPTERS[name] = (args, kw) => args[0] instanceof categories.DiagramGrid ? args[0].toPretty() : sj[name](prettyArg(args[0]) as sj.Printable, printOptions(kw));
 // a Python tuple of expressions prints as a SymPy Tuple (SymPy _print_tuple)
 ADAPTERS['latex'] = (args, kw) => {
   const a = args[0];
@@ -8307,7 +8305,8 @@ export function pyEquals(a0: unknown, b0: unknown): boolean {
   if (a instanceof TypeRef && b instanceof TypeRef) return a.name === b.name;
   if (a instanceof Set && b instanceof Set) return a.size === b.size && [...a].every((x) => [...b].some((y) => pyEquals(x, y)));
   if (a instanceof Map && b instanceof Map) return a.size === b.size && [...a].every(([k, x]) => [...b].some(([l, y]) => pyEquals(k, l) && pyEquals(x, y)));
-  if (a instanceof sj.GeometryEntity && b instanceof sj.GeometryEntity) return a.key === b.key;
+  // lines and planes keep Basic.__eq__ (their equals is SymPy's equals: the same point set)
+  if (a instanceof sj.GeometryEntity && b instanceof sj.GeometryEntity) return /^(Line|Ray|Segment|Plane)/.test(a.constructor.name) ? sympyChecks.basicEq(a, b) : a.equals(b);
   if (Array.isArray(a) && Array.isArray(b)) return a.length === b.length && a.every((v, i) => pyEquals(v, b[i]));
   if (a instanceof sj.OrdinalNode && !(b instanceof sj.OrdinalNode) && typeof b !== 'number' && typeof b !== 'bigint') return false;
   if (a instanceof sj.OmegaPowerNode && !(b instanceof sj.OmegaPowerNode) && typeof b !== 'number' && typeof b !== 'bigint') return false;
@@ -8811,6 +8810,12 @@ function fromJs(v: unknown): unknown {
 
 /** A dict key: arrays are Python tuples. */
 const keyFromJs = (k: unknown): unknown => (Array.isArray(k) ? new JsTuple(k.map(keyFromJs)) : fromJs(k));
+
+/** The public export of a class (the constructor of an instance), so that its static methods are called on the export. */
+function exportedClass(cls: Function): Function {
+  const exported: unknown = Reflect.get(sj, cls.name);
+  return typeof exported === 'function' && exported.prototype === cls.prototype ? exported : cls;
+}
 
 /** The parameter names of a JS function (from its source). */
 function paramNames(f: (...a: unknown[]) => unknown): string[] {
@@ -10249,7 +10254,7 @@ function autoAdapter(c: Case): Adapter | undefined {
       }
       // a classmethod called on an instance (p.unrank_lex(...))
       if (m === undefined && typeof self === 'object') {
-        thisArg = (self as object).constructor;
+        thisArg = exportedClass((self as object).constructor);
         m = (thisArg as Record<string, unknown>)[name];
       }
       // a classmethod ported as a function (MatrixExpr.from_index_summation -> fromIndexSummation)
