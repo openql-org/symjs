@@ -56,6 +56,43 @@
       "detail": "symjs has no printed form of the rules$",
       "why": "SymPy prints a manualintegrate rule by its dataclass repr; the symjs rule objects have no printed form",
       "status": "api gap"
+    },
+    {
+      "group": "SymPy internals the port does not have",
+      "reason": "^private-api$",
+      "detail": "",
+      "why": "The example documents a private helper of SymPy (a name with a leading underscore, or a method of a private class); the port has no counterpart with the same contract, so no public symjs call can establish it"
+    },
+    {
+      "group": "SymPy internals the port does not have",
+      "reason": "^not-exported-api$",
+      "detail": "does not serialize \\((ClassFactRegistry|Compound)\\)|SymPy's internal DMP representation",
+      "why": "The example documents a private helper of SymPy (a name with a leading underscore, or a method of a private class); the port has no counterpart with the same contract, so no public symjs call can establish it"
+    },
+    {
+      "group": "Python builtins and protocols",
+      "reason": "^not-exported-api$",
+      "detail": "^builtins\\.|^a Python (function|class) defined by the example$",
+      "why": "The example calls Python's math module or Python introspection, its outcome is decided by a Python class the docstring defines or by a Python builtin container, or its result is a Python object with no public name to compare (a NumPy function, a class SymPy does not export)"
+    },
+    {
+      "group": "Python callables",
+      "reason": "^not-exported-api$",
+      "detail": "a returned function that is not the saved result|does not serialize \\(function\\)|a rule composed from Python callables|key functions are Python callables|requires its Python callback",
+      "why": "The example passes or returns a Python function (a key function, a strategy rule composed from Python callables, the callback of an implemented function); its outcome is that function's Python behaviour"
+    },
+    {
+      "group": "Foreign library values",
+      "reason": "^not-exported-api$",
+      "detail": "\\(ndarray\\)|the result is a (bool|mpf|ndarray), which the corpus does not compare|^mpmath\\.",
+      "why": "The example's input or result is a value of NumPy, mpmath or Python itself, not a SymPy object"
+    },
+    {
+      "group": "symjs API gaps",
+      "reason": "^not-exported-api$",
+      "detail": "symjs has no ",
+      "why": "SymPy's public API has the operation and symjs does not yet",
+      "status": "api gap"
     }
   ]
 }
