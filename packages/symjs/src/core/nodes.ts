@@ -742,7 +742,8 @@ export abstract class Expr {
    * Structural equality: the same expression in canonical form. It does not
    * test mathematical equality (`(x + 1)**2` and `x**2 + 2*x + 1` differ).
    *
-   * @param other - The value to compare with; numbers are sympified.
+   * @param other - The value to compare with; numbers are sympified, and a value that is neither an
+   * expression nor a number (a string, `null`) equals no expression.
    * @returns Whether the two expressions are the same.
    * @see SymPy `sympy.core.basic.Basic.__eq__`
    * @example
@@ -752,9 +753,11 @@ export abstract class Expr {
    * ex`x + 1`.equals(ex`1 + x`); // => True
    * Rational.of(1, 2).equals(0.5); // => False
    * ex`(x + 1)**2`.equals(ex`x**2 + 2*x + 1`); // => False
+   * Rational.of(1).equals('1'); // => False
    * ```
    */
-  equals(other: ExprLike): boolean {
+  equals(other: unknown): boolean {
+    if (!(other instanceof Expr) && typeof other !== 'number' && typeof other !== 'bigint') return false;
     const o = impl.sympify(other);
     return this === o || this.key === o.key;
   }

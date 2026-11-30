@@ -13,6 +13,7 @@
 
 import { readCases } from './corpus';
 import * as sj from '../../packages/symjs/src';
+import * as checks from '../../packages/symjs/tests/sympy-checks';
 import { parseLatex } from '../../packages/symjs/src/parsing';
 import { Expr } from '../../packages/symjs/src';
 import { withPermCyclic } from '../../packages/symjs/src/printing/str';
@@ -109,29 +110,8 @@ const myB = () => new MyClass(1, 2, 3, 4, 5);
 
 // ---- sympy.core.sympify ---------------------------------------------------------------------
 
-/** mpmath bitcount: the number of bits of |n|. */
-const bitcount = (n: Expr): number => ((n as sj.Rational).p < 0n ? -(n as sj.Rational).p : (n as sj.Rational).p).toString(2).length;
 /** ns = {}; exec('from sympy.core.evalf import bitcount', ns) */
-const ns: Record<string, sj.ExprLike | ((...args: Expr[]) => sj.ExprLike)> = { bitcount };
-
-/** class MyList1: __iter__ yields 1, 2; _sympy_ returns Matrix(self) */
-class MyList1 {
-  *[Symbol.iterator](): Generator<number> {
-    yield 1;
-    yield 2;
-  }
-  [sj.sympifyMethod](): sj.Matrix {
-    return sj.Matrix.of([...this].map((v) => [v]));
-  }
-}
-/** class MyList2 with converter[MyList2] = lambda x: Matrix(x) */
-class MyList2 {
-  *[Symbol.iterator](): Generator<number> {
-    yield 1;
-    yield 2;
-  }
-}
-sj.converter.set(MyList2, (l: MyList2) => sj.Matrix.of([...l].map((v) => [v])));
+const ns: Record<string, sj.ExprLike | ((...args: Expr[]) => sj.ExprLike)> = { bitcount: checks.bitcount };
 
 // ---- sympy.simplify.simplify -------------------------------------------------------------
 
@@ -175,25 +155,6 @@ function commSetup() {
 
 // ---- sympy.printing.printer: ModOp and the three wrong ways of printing its arguments
 const [px, pm] = sym('x m') as [sj.Sym, sj.Sym];
-/** class ModOp(Mod): def _latex(self, printer): a, b = [<print>(i) for i in self.args]; ... */
-class ModOpNode extends sj.ExtensionExpr {
-  constructor(
-    readonly how: 'ok' | 'doprint' | 'str' | 'fresh',
-    args: readonly Expr[],
-  ) {
-    super({ ok: 'ModOp', doprint: 'ModOpModeWrong', str: 'ModOpNestedWrong', fresh: 'ModOpSettingsWrong' }[how], args);
-  }
-  withArgs(args: readonly Expr[]): Expr {
-    return new ModOpNode(this.how, args);
-  }
-  override printLatex(print: (e: Expr) => string): string {
-    // printer._print(i), printer.doprint(i) (the outer mode applied again), str(i), LatexPrinter()._print(i)
-    const each = { ok: print, doprint: (e: Expr) => sj.latex(e, { mode: 'inline' }), str: (e: Expr) => sj.str(e), fresh: (e: Expr) => sj.latex(e, {}) }[this.how];
-    const [a, b] = this.args.map(each);
-    return `\\operatorname{Mod}{\\left(${a}, ${b}\\right)}`;
-  }
-}
-const modOp = (how: ModOpNode['how'], a: sj.ExprLike, b: sj.ExprLike): Expr => new ModOpNode(how, [sj.sympify(a), sj.sympify(b)]);
 
 /** The local R subclasses in the upstream printer tests implement the active printer's hook. */
 class PrinterHookFixture extends sj.ExtensionExpr {
@@ -250,19 +211,8 @@ export function withPrintingContext<T>(c: Case, run: () => T): T {
   return arrayForm ? withPermCyclic(false, run) : run();
 }
 
-// ---- sympy.utilities.memoization: the doctest's memoized factorial after factorial(4) and factorial(3)
-function memoFactorial(): sj.RecurrenceMemo<number> {
-  const factorial = sj.recurrenceMemo([1])((n, prev) => n * prev[prev.length - 1]!);
-  factorial(4);
-  factorial(3);
-  return factorial;
-}
-
 // ---- sympy.assumptions.relation.binrel: class MyRel(BinaryRelation): name = "R"; is_reflexive = False; Q.R = MyRel()
 // with @Q.R.register(Number, Number) def _(n1, n2, assumptions): return ask(Q.zero(n1 - n2 - 1), assumptions)
-const myRel = (): sj.Predicate =>
-  sj.Q['R'] ?? sj.BinaryRelation('R', (n1, n2, assumptions) => (sj.isNum(n1) && sj.isNum(n2) ? sj.ask(sj.Q.zero(sj.sub(sj.sub(n1, n2), 1)), assumptions) : 'unknown'), { isReflexive: false });
-
 export const PORTS: Record<string, (() => unknown) | readonly (() => unknown)[]> = {
   'sympy.parsing.latex:expr.evalf(4, subs=dict(a=5, b=2))': () =>
     parseLatex(String.raw`\frac {1 + \sqrt {\a}} {\b}`).evalf(4, { subs: new Map([['a', 5], ['b', 2]]) }),
@@ -272,22 +222,42 @@ export const PORTS: Record<string, (() => unknown) | readonly (() => unknown)[]>
     // SymPy Integral.evalf evaluates the integral; symjs exposes that step as doit.
     return sj.doit(sj.subs(integral, [[sj.symbol('alpha'), 2]])).evalf(15);
   },
-  'sympy.assumptions.relation.binrel:Q.R(2, 1)': () => myRel()(2, 1),
-  'sympy.assumptions.relation.binrel:ask(Q.R(2, 1))': () => sj.ask(myRel()(2, 1)),
-  'sympy.assumptions.relation.binrel:ask(Q.R(1, 2))': () => sj.ask(myRel()(1, 2)),
-  'sympy.assumptions.relation.binrel:ask(Q.R(x, x))': () => sj.ask(myRel()(x, x)),
+  'sympy.assumptions.relation.binrel:Q.R(2, 1)': () => checks.R(2, 1),
+  'sympy.assumptions.relation.binrel:ask(Q.R(2, 1))': () => sj.ask(checks.R(2, 1)),
+  'sympy.assumptions.relation.binrel:ask(Q.R(1, 2))': () => sj.ask(checks.R(1, 2)),
+  'sympy.assumptions.relation.binrel:ask(Q.R(x, x))': () => sj.ask(checks.R(x, x)),
   // ---- sympy.assumptions.wrapper: class MyAbs(Function) whose eval uses AssumptionsWrapper(x, assumptions) and
   // whose _eval_refine calls eval with the assumptions; refine re-evaluates with the assumed facts
-  'sympy.assumptions.wrapper:MyAbs(x).refine(Q.positive(x))': () => {
-    const MyAbs = sj.defineFunction('MyAbs', {
-      nargs: 1,
-      eval: (a) => (sj.isNonNegative(a) === true ? a : sj.isNegative(a) === true ? sj.neg(a) : undefined),
-    });
-    return sj.refine(MyAbs(x), sj.Q.positive(x));
-  },
-  // ---- sympy.core.rules: add1_odd = Transform(lambda x: x + 1, lambda x: x%2 == 1), Python lambdas over ints
-  'sympy.core.rules:add1_odd.get(2, 0)': () => new sj.Transform((k: number) => sj.add(k, 1), (k: number) => k % 2 === 1).get(2, 0),
-  'sympy.core.rules:add1_odd.get(3, 0)': () => new sj.Transform((k: number) => sj.add(k, 1), (k: number) => k % 2 === 1).get(3, 0),
+  'sympy.assumptions.wrapper:MyAbs(x).refine(Q.positive(x))': () => sj.refine(checks.MyAbs(sj.symbol('x', { even: true })), sj.Q.positive(sj.symbol('x', { even: true }))),
+  // ---- sympy.core.rules: add1 = Transform(lambda x: x + 1); add1_odd = Transform(lambda x: x + 1, lambda x: x%2 == 1)
+  'sympy.core.rules:add1[1]': () => new sj.Transform(checks.addOne).at(1),
+  'sympy.core.rules:add1[x]': () => new sj.Transform(checks.addOne).at(x),
+  'sympy.core.rules:2 in add1_odd': () => new sj.Transform(checks.addOne, checks.isOdd).has(2),
+  'sympy.core.rules:add1_odd.get(2, 0)': () => new sj.Transform(checks.addOne, checks.isOdd).get(2, 0),
+  'sympy.core.rules:3 in add1_odd': () => new sj.Transform(checks.addOne, checks.isOdd).has(3),
+  'sympy.core.rules:add1_odd[3]': () => new sj.Transform(checks.addOne, checks.isOdd).at(3),
+  'sympy.core.rules:add1_odd.get(3, 0)': () => new sj.Transform(checks.addOne, checks.isOdd).get(3, 0),
+  // ---- sympy.core.relational: MyBasic and MyExpr with their dispatched _eval_is_eq and _eval_is_ge; a = MyBasic(1), b = MyBasic(1)
+  'sympy.core.relational:is_eq(a, b)': () => sj.isEq(new checks.MyBasic(1), new checks.MyBasic(1)),
+  'sympy.core.relational:is_neq(a, b)': () => sj.isNeq(new checks.MyBasic(1), new checks.MyBasic(1)),
+  // a = MyExpr(1), b = MyExpr(2)
+  'sympy.core.relational:is_ge(b, a)': () => sj.isGe(new checks.MyExpr(2), new checks.MyExpr(1)),
+  'sympy.core.relational:is_le(a, b)': () => sj.isLe(new checks.MyExpr(1), new checks.MyExpr(2)),
+  // ---- sympy.core.logic: syms = [Dummy(commutative=False), Dummy()]
+  'sympy.core.logic:fuzzy_and(s.is_commutative for s in syms)': () => sj.fuzzyAnd([new sj.Dummy('', { commutative: false }), new sj.Dummy('')].map((d) => d.isCommutative)),
+  // ---- sympy.utilities.iterables: Python builtins and lambdas as callbacks
+  'sympy.utilities.iterables:sift(range(5), lambda x: x % 2)': () => sj.sift([0, 1, 2, 3, 4], checks.modTwo),
+  'sympy.utilities.iterables:sift(range(4), lambda x: x % 2, binary=True)': () => new JsTuple(sj.sift([0, 1, 2, 3], checks.modTwo, { binary: true }).map((part) => new JsList(part))),
+  'sympy.utilities.iterables:sift(Tuple(1, pi), lambda x: x.is_rational, binary=True)': () => new JsTuple(sj.sift([sj.S.One, sj.pi], checks.isRationalKey, { binary: true }).map((part) => new JsList(part))),
+  'sympy.utilities.iterables:topological_sort((V, E), key=lambda v: -v)': () =>
+    new JsList(sj.topologicalSort([[2, 3, 5, 7, 8, 9, 10, 11], [[7, 11], [7, 8], [5, 11], [3, 8], [3, 10], [11, 2], [11, 9], [11, 10], [8, 9]]], checks.negative)),
+  "sympy.utilities.iterables:is_sequence('abc', include=str)": () => sj.isSequence('abc', String),
+  'sympy.utilities.iterables:is_sequence(generator)': () => sj.isSequence(checks.charGenerator('abc')),
+  'sympy.utilities.iterables:is_sequence(generator, include=(str, GeneratorType))': () => sj.isSequence(checks.charGenerator('abc'), [String, sj.GeneratorType]),
+  'sympy.utilities.iterables:iterable({}, exclude=str)': () => sj.iterable(new Map(), String),
+  'sympy.utilities.iterables:iterable("no", exclude=str)': () => sj.iterable('no', String),
+  "sympy.utilities.iterables:minlex(('bb', 'aaa', 'c', 'a'), key=len)": () => new JsTuple(sj.minlex(['bb', 'aaa', 'c', 'a'], { key: checks.len })),
+  'sympy.utilities.iterables:runs([0, 1, 2, 2, 1, 4, 3, 2, 2], op=ge)': () => new JsList(sj.runs([0, 1, 2, 2, 1, 4, 3, 2, 2], checks.ge).map((run) => new JsList(run))),
   // e = parse_mathematica("F[7,5,3]")
   'sympy.parsing.mathematica:e.replace(Function("F"), lambda *x: Max(*x)*Min(*x))': () =>
     sj.replace(sj.parseMathematica('F[7,5,3]'), { fn: 'F' }, (...args: Expr[]) => sj.mul(sj.Max(...args), sj.Min(...args))),
@@ -298,13 +268,13 @@ export const PORTS: Record<string, (() => unknown) | readonly (() => unknown)[]>
   },
   // ---- sympy.printing.printer: custom LaTeX of a node (SymPy's _latex(self, printer)); the subcomponents printed with
   // the printer (ok), anew with the settings (doprint: the mode applied again), as str, or with a fresh printer (settings lost)
-  'sympy.printing.printer:print_latex(ModOp(x, m))': () => sj.printLatex(modOp('ok', px, pm)),
-  "sympy.printing.printer:print_latex(ModOp(x, m), mode='inline')  # ok": () => sj.printLatex(modOp('ok', px, pm), { mode: 'inline' }),
-  "sympy.printing.printer:print_latex(ModOpModeWrong(x, m), mode='inline')  # bad": () => sj.printLatex(modOp('doprint', px, pm), { mode: 'inline' }),
-  'sympy.printing.printer:print_latex(ModOp(ModOp(x, m), Integer(7)))  # ok': () => sj.printLatex(modOp('ok', modOp('ok', px, pm), 7)),
-  'sympy.printing.printer:print_latex(ModOpNestedWrong(ModOpNestedWrong(x, m), Integer(7)))  # bad': () => sj.printLatex(modOp('str', modOp('str', px, pm), 7)),
-  'sympy.printing.printer:print_latex(ModOp(Float(1) * x, m), full_prec=True)  # ok': () => sj.printLatex(modOp('ok', sj.mul(new sj.Float(1), px), pm), { fullPrec: true }),
-  'sympy.printing.printer:print_latex(ModOpSettingsWrong(Float(1) * x, m), full_prec=True)  # bad': () => sj.printLatex(modOp('fresh', sj.mul(new sj.Float(1), px), pm), { fullPrec: true }),
+  'sympy.printing.printer:print_latex(ModOp(x, m))': () => sj.printLatex(new checks.ModOp(px, pm)),
+  "sympy.printing.printer:print_latex(ModOp(x, m), mode='inline')  # ok": () => sj.printLatex(new checks.ModOp(px, pm), { mode: 'inline' }),
+  "sympy.printing.printer:print_latex(ModOpModeWrong(x, m), mode='inline')  # bad": () => sj.printLatex(new checks.ModOpModeWrong(px, pm), { mode: 'inline' }),
+  'sympy.printing.printer:print_latex(ModOp(ModOp(x, m), Integer(7)))  # ok': () => sj.printLatex(new checks.ModOp(new checks.ModOp(px, pm), 7)),
+  'sympy.printing.printer:print_latex(ModOpNestedWrong(ModOpNestedWrong(x, m), Integer(7)))  # bad': () => sj.printLatex(new checks.ModOpNestedWrong(new checks.ModOpNestedWrong(px, pm), 7)),
+  'sympy.printing.printer:print_latex(ModOp(Float(1) * x, m), full_prec=True)  # ok': () => sj.printLatex(new checks.ModOp(sj.mul(new sj.Float(1), px), pm), { fullPrec: true }),
+  'sympy.printing.printer:print_latex(ModOpSettingsWrong(Float(1) * x, m), full_prec=True)  # bad': () => sj.printLatex(new checks.ModOpSettingsWrong(sj.mul(new sj.Float(1), px), pm), { fullPrec: true }),
   // ---- sympy.printing.tableform: a TableForm object (t = TableForm([[5, 7], [4, 2], [10, 3]]), headings='automatic' for as_matrix)
   'sympy.printing.tableform:print(t.as_latex())': () => new sj.TableForm([[5, 7], [4, 2], [10, 3]]).asLatex(),
   'sympy.printing.tableform:t.as_matrix()': () => new sj.TableForm([[5, 7], [4, 2], [10, 3]], { headings: 'automatic' }).asMatrix(),
@@ -312,10 +282,10 @@ export const PORTS: Record<string, (() => unknown) | readonly (() => unknown)[]>
   "sympy.printing.tableform:TableForm([[Symbol('.'*(j if not i%2 else 1)) for i in range(3)]\n           for j in range(4)], alignments='rcl')": () =>
     new sj.TableForm([0, 1, 2, 3].map((j) => [0, 1, 2].map((i) => new sj.Sym('.'.repeat(i % 2 ? 1 : j) || ' '))), { alignments: 'rcl' }),
   // ---- sympy.utilities.memoization: @recurrence_memo([1]) def factorial(n, prev): return n * prev[-1]; factorial(4); factorial(3)
-  'sympy.utilities.memoization:factorial.cache_length() # cache length can be obtained': () => memoFactorial().cacheLength(),
-  'sympy.utilities.memoization:factorial.fetch_item(slice(2, 4))': () => memoFactorial().fetchItem(2, 4),
+  'sympy.utilities.memoization:factorial.cache_length() # cache length can be obtained': () => checks.memoizedFactorial().cacheLength(),
+  'sympy.utilities.memoization:factorial.fetch_item(slice(2, 4))': () => checks.memoizedFactorial().fetchItem(2, 4),
   // ---- sympy.utilities.iterables: capture(lambda: pprint(2/x)) prints through the print function capture hands over
-  'sympy.utilities.iterables:capture(lambda: pprint(2/x))': () => sj.capture((print) => print(sj.pretty(sj.mul(2, sj.pow(x, -1))))),
+  'sympy.utilities.iterables:capture(lambda: pprint(2/x))': () => sj.capture((print) => print(sj.pretty(sj.mul(2, sj.pow(x, -1)), { useUnicode: false }))),
   // ---- sympy.tensor.tensor: Python dict updates (they return None) and the commutation groups of TensorManager
   // F = TensorHead('F', [Lorentz, Lorentz], TensorSymmetry.fully_symmetric(-2)) with the field-strength components
   'sympy.tensor.tensor:repl.update({F(-i0, -i1): [\n[0, Ex/c, Ey/c, Ez/c],\n[-Ex/c, 0, -Bz, By],\n[-Ey/c, Bz, 0, -Bx],\n[-Ez/c, -By, Bx, 0]]})': () => {
@@ -468,8 +438,8 @@ export const PORTS: Record<string, (() => unknown) | readonly (() => unknown)[]>
     return undefined;
   },
   'sympy.core.sympify:sympify("O + 1", locals=ns)': () => sj.parse('O + 1', { locals: { ...ns, O: new sj.Sym('O') } }),
-  'sympy.core.sympify:sympify(MyList1())': () => sj.sympify(new MyList1()),
-  'sympy.core.sympify:sympify(MyList2())': () => sj.sympify(new MyList2() as never),
+  'sympy.core.sympify:sympify(MyList1())': () => sj.sympify(new checks.MyList1()),
+  'sympy.core.sympify:sympify(MyList2())': () => sj.sympify(new checks.MyList2()),
 
   'sympy.functions.elementary.miscellaneous:(x + 1/sqrt(x)).find(lambda i: i.is_Pow and abs(i.exp) is S.Half)': () =>
     new JsSet(sj.find(sj.add(x, sj.pow(sj.sqrt(x), -1)), (e) => e instanceof sj.Pow && sj.abs(e.exp).key === half.key)),
@@ -495,15 +465,7 @@ export const PORTS: Record<string, (() => unknown) | readonly (() => unknown)[]>
   // Q.P = Predicate("P")
   'sympy.assumptions.assume:Q.P(1)': () => sj.Predicate('P')(1),
   // class MyOp(Basic): pass
-  'sympy.utilities.iterables:flatten([MyOp(S(1), MyOp(S(2), S(3)))], cls=MyOp)': () => {
-    class MyOp extends sj.BasicNode {
-      constructor(args: readonly Expr[]) {
-        super(args, 'MyOp');
-      }
-    }
-    const one = sj.Rational.of(1n);
-    return sj.flatten([new MyOp([one, new MyOp([sj.Rational.of(2n), sj.Rational.of(3n)])])], { cls: MyOp });
-  },
+  'sympy.utilities.iterables:flatten([MyOp(S(1), MyOp(S(2), S(3)))], cls=MyOp)': () => sj.flatten([new checks.MyOp(1, new checks.MyOp(2, 3))], { cls: checks.MyOp }),
   // sift(..., lambda x: x.as_base_exp()[0]); the dict is a defaultdict(list)
   'sympy.utilities.iterables:sift([sqrt(x), exp(x), (y**x)**2],\n     lambda x: x.as_base_exp()[0])': () =>
     sj.sift([sj.sqrt(x), sj.exp(x), sj.pow(sj.pow(y, x), 2)], (e: Expr) => sj.asBaseExp(e)[0]),

@@ -187,6 +187,207 @@ export function allClose(a: sj.Expr, b: sj.Expr, rtol = 1e-5, atol = 1e-8): bool
     && a.args.every((arg, i) => recur(arg, at(b.args, i)));
 }
 
+// ---- Python builtins and lambdas that SymPy's doctests pass as callbacks
+
+/** Python `len` of a string or a list. */
+export function len(x: string | readonly unknown[]): number {
+  return x.length;
+}
+
+/** Python `operator.ge` of two numbers. */
+export function ge(a: number, b: number): boolean {
+  return a >= b;
+}
+
+/** `lambda x: x % 2` of a Python int. */
+export function modTwo(x: number): number {
+  return ((x % 2) + 2) % 2;
+}
+
+/** `lambda v: -v` of a Python int. */
+export function negative(v: number): number {
+  return -v;
+}
+
+/** `lambda x: x.is_rational` as a binary key: an expression whose rationality is unknown is not selected. */
+export function isRationalKey(x: sj.Expr): boolean {
+  return sj.isRational(x) === true;
+}
+
+/** `lambda x: x + 1` (sympy.core.rules: `add1 = Transform(lambda x: x + 1)`). */
+export function addOne(x: sj.ExprLike): sj.Expr {
+  return sj.add(x, 1);
+}
+
+/** `lambda x: x % 2 == 1` (sympy.core.rules: the filter of `add1_odd`). */
+export function isOdd(x: sj.ExprLike): boolean {
+  return sj.Mod(x, 2).equals(1);
+}
+
+/** `(c for c in s)`: a generator of the characters of a string. */
+export function* charGenerator(s: string): Generator<string, void, undefined> {
+  yield* s;
+}
+
+/** mpmath `bitcount` (sympy.core.sympify: `exec('from sympy.core.evalf import bitcount', ns)`): the number of bits of |n|. */
+export function bitcount(n: sj.Expr): number {
+  if (!(n instanceof sj.Rational) || n.q !== 1n) throw new TypeError('bitcount requires an integer');
+  return (n.p < 0n ? -n.p : n.p).toString(2).length;
+}
+
+/**
+ * Python's `'%.Ne' % x`, `'%.NE' % x` and `'%.Nf' % x` of a number (the exponent has at least two digits).
+ */
+export function pyNumberFormat(format: string, v: sj.Expr): string {
+  const m = /^%(?:\.(\d+))?([eEf])$/.exec(format);
+  if (!m || !v.isNumber) throw new TypeError(`Python format ${format} of ${sj.str(v)}`);
+  const digits = Number(m[1] ?? '6');
+  const x = v.toNumber();
+  if (m[2] === 'f') return x.toFixed(digits);
+  const s = x.toExponential(digits).replace(/e([+-])(\d)$/, (_m, sign: string, d: string) => `e${sign}0${d}`);
+  return m[2] === 'E' ? s.toUpperCase() : s;
+}
+
+// ---- classes and functions that SymPy's doctests define
+
+/** sympy.core.sympify: `class MyList1` whose `__iter__` yields 1, 2 and whose `_sympy_` returns `Matrix(self)`. */
+export class MyList1 {
+  *[Symbol.iterator](): Generator<number, void, undefined> {
+    yield 1;
+    yield 2;
+  }
+  [sj.sympifyMethod](): sj.Matrix {
+    return sj.Matrix.of([...this].map((v) => [v]));
+  }
+}
+
+/** sympy.core.sympify: `class MyList2` (iterating 1, 2) with `converter[MyList2] = lambda x: Matrix(x)`. */
+export class MyList2 {
+  *[Symbol.iterator](): Generator<number, void, undefined> {
+    yield 1;
+    yield 2;
+  }
+}
+sj.converter.set(MyList2, (l: MyList2) => sj.Matrix.of([...l].map((v) => [v])));
+
+/**
+ * sympy.core.relational: `class MyBasic(Basic)` with `value = args[0]` and
+ * `@dispatch(MyBasic, MyBasic) def _eval_is_eq(a, b): return is_eq(a.value, b.value)`.
+ */
+export class MyBasic extends sj.ExtensionExpr {
+  constructor(arg: sj.ExprLike) {
+    super('MyBasic', [sj.sympify(arg)]);
+  }
+  withArgs(args: readonly sj.Expr[]): sj.Expr {
+    return new MyBasic(at(args, 0));
+  }
+  get value(): sj.Expr {
+    return at(this.args, 0);
+  }
+}
+sj.Q.eq.register([MyBasic, MyBasic], (a, b, assumptions) => sj.isEq(a.value, b.value, assumptions));
+
+/**
+ * sympy.core.relational: `class MyExpr(Expr)` with `value = args[0]` and
+ * `@dispatch(MyExpr, MyExpr) def _eval_is_ge(a, b): return is_ge(a.value, b.value)`.
+ */
+export class MyExpr extends sj.ExtensionExpr {
+  constructor(arg: sj.ExprLike) {
+    super('MyExpr', [sj.sympify(arg)]);
+  }
+  withArgs(args: readonly sj.Expr[]): sj.Expr {
+    return new MyExpr(at(args, 0));
+  }
+  get value(): sj.Expr {
+    return at(this.args, 0);
+  }
+}
+sj.Q.ge.register([MyExpr, MyExpr], (a, b, assumptions) => sj.isGe(a.value, b.value, assumptions));
+
+/** sympy.utilities.iterables: `class MyOp(Basic): pass`. */
+export class MyOp extends sj.BasicNode {
+  constructor(...args: sj.ExprLike[]) {
+    super(args.map((a) => sj.sympify(a)), 'MyOp');
+  }
+}
+
+/**
+ * sympy.printing.printer: `class ModOp(Mod)` whose `_latex(self, printer)` prints its arguments with
+ * `printer._print`, the printer that prints the whole expression.
+ */
+export class ModOp extends sj.ExtensionExpr {
+  constructor(a: sj.ExprLike, b: sj.ExprLike, name = 'ModOp') {
+    super(name, [sj.sympify(a), sj.sympify(b)]);
+  }
+  withArgs(args: readonly sj.Expr[]): sj.Expr {
+    return Reflect.construct(this.constructor, args);
+  }
+  /** The LaTeX of an argument: `printer._print(arg)`. */
+  protected latexOf(arg: sj.Expr, print: (e: sj.Expr) => string): string {
+    return print(arg);
+  }
+  override printLatex(print: (e: sj.Expr) => string): string {
+    const [a, b] = this.args.map((arg) => this.latexOf(arg, print));
+    return `\\operatorname{Mod}{\\left(${a}, ${b}\\right)}`;
+  }
+}
+
+/** sympy.printing.printer: `ModOpModeWrong`, whose `_latex` calls `printer.doprint(arg)` (the mode is applied again). */
+export class ModOpModeWrong extends ModOp {
+  constructor(a: sj.ExprLike, b: sj.ExprLike) {
+    super(a, b, 'ModOpModeWrong');
+  }
+  protected override latexOf(arg: sj.Expr): string {
+    return sj.latex(arg, { mode: 'inline' });
+  }
+}
+
+/** sympy.printing.printer: `ModOpNestedWrong`, whose `_latex` calls `str(arg)`. */
+export class ModOpNestedWrong extends ModOp {
+  constructor(a: sj.ExprLike, b: sj.ExprLike) {
+    super(a, b, 'ModOpNestedWrong');
+  }
+  protected override latexOf(arg: sj.Expr): string {
+    return sj.str(arg);
+  }
+}
+
+/** sympy.printing.printer: `ModOpSettingsWrong`, whose `_latex` calls `LatexPrinter()._print(arg)` (the settings are lost). */
+export class ModOpSettingsWrong extends ModOp {
+  constructor(a: sj.ExprLike, b: sj.ExprLike) {
+    super(a, b, 'ModOpSettingsWrong');
+  }
+  protected override latexOf(arg: sj.Expr): string {
+    return sj.latex(arg, {});
+  }
+}
+
+/**
+ * sympy.assumptions.wrapper: `class MyAbs(Function)` whose `eval` asks `AssumptionsWrapper(x, assumptions)` and whose
+ * `_eval_refine` evaluates again with the assumptions.
+ */
+export const MyAbs = sj.defineFunction('MyAbs', {
+  nargs: 1,
+  eval: (a) => (sj.isNonNegative(a) === true ? a : sj.isNegative(a) === true ? sj.neg(a) : undefined),
+});
+
+/**
+ * sympy.assumptions.relation.binrel: `class MyRel(BinaryRelation)` with `name = "R"`, `is_reflexive = False`, `Q.R = MyRel()`
+ * and `@Q.R.register(Number, Number) def _(n1, n2, assumptions): return ask(Q.zero(n1 - n2 - 1), assumptions)`.
+ */
+export const R: sj.Predicate = sj.BinaryRelation('R', (n1, n2, assumptions) => (sj.isNum(n1) && sj.isNum(n2) ? sj.ask(sj.Q.zero(sj.sub(sj.sub(n1, n2), 1)), assumptions) : 'unknown'), { isReflexive: false });
+
+/**
+ * sympy.utilities.memoization: `@recurrence_memo([1]) def factorial(n, prev): return n * prev[-1]` after the
+ * doctest's calls `factorial(4)` and `factorial(3)`.
+ */
+export function memoizedFactorial(): sj.RecurrenceMemo<number> {
+  const factorial = sj.recurrenceMemo([1])((n, prev) => n * at(prev, prev.length - 1));
+  factorial(4);
+  factorial(3);
+  return factorial;
+}
+
 /** An operand of `dumeq`: an expression, a polynomial, or a tuple or list of operands. */
 export type DumeqOperand = sj.Expr | sj.Poly | readonly DumeqOperand[];
 

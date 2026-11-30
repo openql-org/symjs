@@ -65,10 +65,10 @@ export const converter = new Map<Function, (x: never) => unknown>();
  * Converts a value to an expression: numbers (integers exactly, other numbers
  * as `Float`), bigints and Booleans; objects that define `[sympifyMethod]` or
  * are registered in `converter`; arrays, `Set`s and `Map`s element by element.
- * Strings are not parsed: use `parse` or the `ex` template.
+ * Strings are not parsed: use `parse` or the `ex` template. `null` (SymPy's `None`) is returned as it is.
  *
  * @param x - The value.
- * @returns The expression, or the container of expressions.
+ * @returns The expression, the container of expressions, or `null` for `null`.
  * @throws SympifyError when the value cannot be converted.
  * @see SymPy `sympy.core.sympify.sympify`
  * @example
@@ -78,6 +78,7 @@ export const converter = new Map<Function, (x: never) => unknown>();
  * isInteger(sympify(2)); // => True
  * sympify(2.5); // => 2.50000000000000
  * sympify([1, 2n]); // => [1, 2]
+ * sympify(null); // => null
  * ```
  */
 export function sympify(x: Sympifiable): unknown;
@@ -85,8 +86,16 @@ export function sympify<K, V>(x: ReadonlyMap<K, V>): Map<unknown, unknown>;
 export function sympify<T>(x: ReadonlySet<T>): Set<unknown>;
 export function sympify(x: readonly unknown[]): unknown[];
 export function sympify(x: ExprLike): Expr;
+/**
+ * Converts an instance of a class registered in `converter`; `null` is returned as it is.
+ *
+ * @param x - The object, or `null`.
+ * @returns What the registered conversion returns, or `null`.
+ * @throws SympifyError when no conversion is registered for the object's class.
+ */
+export function sympify(x: object | null): unknown;
 export function sympify(x: unknown): unknown {
-  return sympifyAny(x);
+  return x === null ? null : sympifyAny(x);
 }
 
 function sympifyAny(x: unknown): unknown {

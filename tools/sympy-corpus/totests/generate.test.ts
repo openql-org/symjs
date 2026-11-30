@@ -121,6 +121,16 @@ function testFile(c: CorpusCase): string | undefined {
 
 /** A test should run in under 2 seconds; the recorded replay is slower than the generated test. */
 const SLOW_SECONDS = 4;
+/** Doctest lines (module:source) that are Python statements without a symjs counterpart, with the reason. */
+const PYTHON_ONLY: Readonly<Record<string, string>> = {
+  'sympy.core.sympify:ns.update(dict(O=Symbol("O")))  # method 3': 'a Python dict method (dict.update returns None), not a SymPy call',
+  'sympy.utilities.iterables:a.sort()': 'a Python list method (list.sort returns None), not a SymPy call',
+  'sympy.core.parameters:thread.start()': 'a Python thread (threading.Thread.start): JavaScript runs the test in one thread',
+  'sympy.core.parameters:thread.join()': 'a Python thread (threading.Thread.join): JavaScript runs the test in one thread',
+  'sympy.utilities.lambdify:tf.compat.v1.enable_eager_execution()': 'a call of the TensorFlow Python package, not a SymPy call',
+  'sympy.printing.latex:print(latex(int))': "the LaTeX of a Python class object (<class 'int'>): JavaScript has no Python classes",
+  'sympy.core.operations:add.register_handlerclass((Add, NewAdd), NewAdd)': 'the registration of a Python handler class in the dispatcher of Add (AssocOpDispatcher), which returns None',
+};
 /** A serialized case larger than this (a huge matrix or expression) is not written as a test. */
 const MAX_CASE_CHARS = 200_000;
 /** A test checks at most this many library results that the replay tested on its way to the result. */
@@ -526,7 +536,8 @@ it('converts the corpora', async () => {
       if (process.env['TRACE_TODOS']) console.log(`--- ${reason}\n${JSON.stringify(c).slice(0, 500)}\n${tr.results.slice(-Number(process.env["TRACE_TODOS"])).map((r) => `  ${describe(r.node)} -> ${describeValue(r.value)}`).join('\n')}`);
       list.push({ ...base, kind: 'todo', reason });
     };
-    if (c.pyFormat !== undefined) return todo('printed with a Python number format');
+    const pythonOnly = unit ? undefined : PYTHON_ONLY[`${c.module}:${c.src}`];
+    if (pythonOnly !== undefined) return todo(pythonOnly);
     if (c.kwargs && '_random_prec' in c.kwargs) return todo('an upstream private random fixture');
     if (unit && c.fn === '.random') return todo("a draw from Python's seeded random generator");
     if (unit && timeouts.has(T.testCaseKey(c as never))) return todo('the replay exceeds its deadline');

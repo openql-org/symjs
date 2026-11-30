@@ -212,8 +212,13 @@ function snap(v: unknown): unknown {
   return v;
 }
 
+/** JavaScript's global constructors passed as type arguments (isSequence(x, String)): values, not callbacks. */
+export const globalConstructors: ReadonlySet<unknown> = new Set([String, Number, Boolean, BigInt, Array, Map, Set, Object]);
+
 /** Arguments the replay passes into the library are unwrapped; callbacks are recorded. */
 function unwrapIn(v: unknown): unknown {
+  // a class (a signature of predicate.register, a key of converter) is a value, not a callback
+  if (typeof v === 'function' && (globalConstructors.has(v) || (!targetOf.has(v) && isClass(v)))) return v;
   if (typeof v === 'function' && !targetOf.has(v)) return traceCallback(v as (...a: unknown[]) => unknown);
   if (Array.isArray(v)) {
     const t = targetOf.get(v);

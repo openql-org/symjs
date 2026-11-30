@@ -7925,15 +7925,16 @@ export interface Case {
 
 /** Python's '%.Ne' and '%.Nf' formats of a number (the exponent has at least two digits). */
 export function pyNumberFormat(format: string, v: unknown): string {
-  const m = /^%(?:\.(\d+))?([eEf])$/.exec(format);
-  if (!m || !(v instanceof Expr) || !v.isNumber) throw new Unsupported(`Python format ${format} of ${fmt(v)}`);
-  const digits = Number(m[1] ?? '6');
-  const x = v.toNumber();
-  if (m[2] === 'f') return x.toFixed(digits);
-  const s = x.toExponential(digits).replace(/e([+-])(\d)$/, (_m, sign: string, d: string) => `e${sign}0${d}`);
-  return m[2] === 'E' ? s.toUpperCase() : s;
+  if (!(v instanceof Expr) || !v.isNumber) throw new Unsupported(`Python format ${format} of ${fmt(v)}`);
+  return sympyChecks.pyNumberFormat(format, v);
 }
 
+// SymPy all_close(expr1, expr2, rtol, atol) of sympy.core.numbers
+ADAPTERS['all_close'] = (args, kw) => {
+  for (const k of Object.keys(kw)) if (!['rtol', 'atol'].includes(k)) throw new Unsupported(`kwargs ${k}`);
+  const tolerance = (v: unknown): number | undefined => (v === undefined ? undefined : asExpr(v).toNumber());
+  return sympyChecks.allClose(asExpr(args[0]), asExpr(args[1]), tolerance(args[2] ?? kw['rtol']), tolerance(args[3] ?? kw['atol']));
+};
 ADAPTERS['MutablePolyDenseMatrix'] = (args, kw) => new sj.PolyMatrix(...(polyMatrixArgs(args, kw) as sj.PolyMatrixArgument[]));
 ADAPTERS['ZeroArray'] = (args, kw) => (noKw(kw), new sj.ZeroArray(...args.map(asExpr)).doit());
 ADAPTERS['OneArray'] = (args, kw) => (noKw(kw), new sj.OneArray(...args.map(asExpr)).doit());
@@ -8313,6 +8314,8 @@ export function pyEquals(a0: unknown, b0: unknown): boolean {
   if (a instanceof sj.OmegaPowerNode && !(b instanceof sj.OmegaPowerNode) && typeof b !== 'number' && typeof b !== 'bigint') return false;
   if (a instanceof sj.Poly) return (b instanceof sj.Poly || isScalar(b)) && a.eq(b);
   if (a instanceof Expr && b instanceof Expr) return a.equals(b);
+  // an expression and a string: Basic.__eq__ does not parse the string
+  if (a instanceof Expr && typeof b === 'string') return a.equals(b);
   if (a instanceof Expr && !isScalar(b)) return false;
   const r = callMethod(a, ['equals', 'eq'], [b]);
   if (r !== undefined) return r.value === true || (r.value instanceof Expr && String(r.value) === 'True');

@@ -5,7 +5,7 @@
  * @file Prints recorded public-API calls (trace.ts) as TypeScript statements.
  */
 
-import { callbackInfo, provenance, Snap, type CallbackInfo, type Node } from './trace';
+import { callbackInfo, globalConstructors, provenance, results, Snap, type CallbackInfo, type Node } from './trace';
 
 export class Unprintable extends Error {}
 
@@ -185,6 +185,7 @@ export class Program {
     }
     if (v instanceof Set) return `new Set(${v.size ? `[${[...v].map((a) => this.expr(a)).join(', ')}]` : ''})`;
     if (typeof v === 'function') {
+      if (globalConstructors.has(v)) return v.name;
       const info = callbackInfo(v);
       if (info !== undefined) return this.callback(info);
       throw new Unprintable('a function that did not come from the library');
@@ -420,9 +421,23 @@ export class Program {
     this.indent += '  ';
     const sub = new Set<unknown>();
     this.count(body.result, sub);
+    // a call of a function parameter that returns nothing is made for its effect (the print function of capture)
+    const effects = body.created.filter((n) => n.k === 'call' && n.fn.k === 'param' && n.fn.fn === info && results.some((r) => r.node === n && r.value === undefined));
+    for (const n of effects) {
+      if (n.k !== 'call') continue;
+      // a text argument is the library call of the callback that returned it (print(pretty(e)))
+      const made = (a: unknown): unknown => {
+        const from = typeof a === 'string' ? results.find((r) => r.value === a && body?.created.includes(r.node)) : undefined;
+        return from === undefined ? a : new ResultOf(from.node);
+      };
+      const call: Node = { ...n, args: n.args.map(made) };
+      call.args.forEach((a) => this.count(a, sub));
+      this.lines.push(`${this.indent}${this.nodeText(call)};`);
+    }
     const result = this.expr(body.result);
     const inner = this.lines.splice(savedLines);
     this.indent = saved;
+    if (effects.length && body.result === undefined) return `(${names.join(', ')}) => {\n${inner.join('\n')}\n${saved}}`;
     // a parameter the body does not read is marked unused
     const text = [result, ...inner].join('\n');
     const params = names.map((n) => (new RegExp(`\\b${n}\\b`).test(text) ? n : `_${n}`)).join(', ');
