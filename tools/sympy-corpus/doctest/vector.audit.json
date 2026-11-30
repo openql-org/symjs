@@ -26,16 +26,6 @@
   },
   {
    "module": "sympy.vector.basisdependent",
-   "src": "a",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.vector.basisdependent",
-   "src": "count_ops(simplify(root, ratio=oo)) > count_ops(root)",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.vector.basisdependent",
    "src": "my_measure(g)",
    "reason": "not-exported-api",
    "detail": "a Python function defined by the example"
@@ -49,22 +39,26 @@
   {
    "module": "sympy.vector.basisdependent",
    "src": "15./8 > 1.7 # 1.7 is the default ratio",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "Python operators, comparisons or attributes of Python values, not a SymPy operation"
   },
   {
    "module": "sympy.vector.vector",
    "src": "v1._projections",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "private-attribute:_projections"
   },
   {
    "module": "sympy.vector.vector",
    "src": "v2._projections",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "private-attribute:_projections"
   },
   {
    "module": "sympy.vector.vector",
    "src": "v3._projections",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "private-attribute:_projections"
   }
  ]
 }

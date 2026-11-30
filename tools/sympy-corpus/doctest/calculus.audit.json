@@ -3,7 +3,8 @@
   {
    "module": "sympy.integrals.transforms",
    "src": "LaplaceTransform._name",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "private-attribute:_name"
   },
   {
    "module": "sympy.integrals.transforms",
@@ -156,11 +157,6 @@
    "detail": "sympy.integrals.laplace._simplifyconds"
   },
   {
-   "module": "sympy.integrals.laplace",
-   "src": "Xs",
-   "reason": "non-call-expression"
-  },
-  {
    "module": "sympy.series.formal",
    "src": "fcomp._eval_terms(6)",
    "reason": "private-api",
@@ -223,17 +219,14 @@
   {
    "module": "sympy.series.sequences",
    "src": "EmptySequence",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.series.sequences",
-   "src": "fib[:6] # supports slicing",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "unbound-name: the name is imported or injected into the namespace, not bound by a call of the doctest"
   },
   {
    "module": "sympy.series.sequences",
    "src": "for x in zip(range(10), fib): # supports iteration\n    print(x)",
-   "reason": "statement-or-setup"
+   "reason": "statement-or-setup",
+   "detail": "Python control flow or statements compute the printed value"
   },
   {
    "module": "sympy.series.sequences",
@@ -261,40 +254,15 @@
   },
   {
    "module": "sympy.series.sequences",
-   "src": "s[:]",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.series.sequences",
    "src": "list(s)",
    "reason": "not-exported-api",
    "detail": "builtins.list: the operand is a saved object, not the result of a call"
   },
   {
    "module": "sympy.series.sequences",
-   "src": "SeqFormula(n**2, (-oo, 0))[0:6]",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.series.sequences",
-   "src": "s[:]",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.series.sequences",
    "src": "list(s)",
    "reason": "not-exported-api",
    "detail": "builtins.list: the operand is a saved object, not the result of a call"
-  },
-  {
-   "module": "sympy.series.sequences",
-   "src": "SeqPer((1, 2, 3), (-oo, 0))[0:6]",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.series.sequences",
-   "src": "SeqPer((k, k**2, k**3), (k, 0, oo))[0:6]",
-   "reason": "non-call-expression"
   },
   {
    "module": "sympy.concrete.delta",
@@ -346,29 +314,9 @@
   },
   {
    "module": "sympy.calculus.finite_diff",
-   "src": "res",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.calculus.finite_diff",
-   "src": "res[3:]  # higher order approximations",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.calculus.finite_diff",
-   "src": "foo",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.calculus.finite_diff",
    "src": "print(x_list)",
    "reason": "not-exported-api",
    "detail": "builtins.print: the printed value is not the result of a call"
-  },
-  {
-   "module": "sympy.calculus.finite_diff",
-   "src": "[simplify(c) for c in  mycoeffs] #doctest: +NORMALIZE_WHITESPACE",
-   "reason": "non-call-expression"
   },
   {
    "module": "sympy.integrals.manualintegrate",
@@ -491,11 +439,6 @@
    "detail": "builtins.type"
   },
   {
-   "module": "sympy.concrete.guess",
-   "src": "[r[0].subs(i0,n).doit() for n in range(1,10)]",
-   "reason": "non-call-expression"
-  },
-  {
    "module": "sympy.series.acceleration",
    "src": "print(round(e.subs(n, 100).evalf(), 10))",
    "reason": "not-exported-api",
@@ -551,23 +494,15 @@
   },
   {
    "module": "sympy.series.approximants",
-   "src": "[e for e in approximants(g)]",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.series.approximants",
-   "src": "[e for e in approximants(h)]",
-   "reason": "non-call-expression"
+   "src": "for k in range(3): print(next(y))",
+   "reason": "statement-or-setup",
+   "detail": "next() draws from a Python iterator whose position earlier statements set"
   },
   {
    "module": "sympy.series.approximants",
    "src": "for k in range(3): print(next(y))",
-   "reason": "statement-or-setup"
-  },
-  {
-   "module": "sympy.series.approximants",
-   "src": "for k in range(3): print(next(y))",
-   "reason": "statement-or-setup"
+   "reason": "statement-or-setup",
+   "detail": "next() draws from a Python iterator whose position earlier statements set"
   }
  ]
 }

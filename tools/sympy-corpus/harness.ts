@@ -8887,13 +8887,20 @@ function matrixPositions(key: unknown, n: number): number[] | undefined {
   return [position];
 }
 
+function copyMatrixIn(m: sj.MutableDenseMatrix, row: number, col: number, block: Matrix): void {
+  if (row + block.rows > m.rows || col + block.cols > m.cols) throw new sj.ShapeError('the assigned matrix does not fit');
+  for (let i = 0; i < block.rows; i++) for (let j = 0; j < block.cols; j++) m.set(row + i, col + j, block.get(i, j));
+}
+
 /** M[key] = value of a mutable matrix through its public element setter. */
 function setMatrixItem(m: sj.MutableDenseMatrix, key: unknown, value: unknown): void {
   if (!(key instanceof JsTuple) || key.items.length !== 2) {
     const flat = intArg(key);
     const index = flat < 0 ? flat + m.rows * m.cols : flat;
     if (index < 0 || index >= m.rows * m.cols) throw new RangeError('matrix index out of range');
-    m.set(Math.floor(index / m.cols), index % m.cols, asExpr(value));
+    // M[n] = B copies the matrix B in with its first entry at the flat position n
+    if (value instanceof Matrix) copyMatrixIn(m, Math.floor(index / m.cols), index % m.cols, value);
+    else m.set(Math.floor(index / m.cols), index % m.cols, asExpr(value));
     return;
   }
   const rows = matrixPositions(key.items[0], m.rows)!;
@@ -8903,6 +8910,11 @@ function setMatrixItem(m: sj.MutableDenseMatrix, key: unknown, value: unknown): 
   if (block === undefined) {
     if (rows.length !== 1 || cols.length !== 1) throw new Unsupported('scalar assigned to a matrix slice');
     m.set(rows[0]!, cols[0]!, asExpr(value));
+    return;
+  }
+  if (!(key.items[0] instanceof sj.Slice) && !(key.items[1] instanceof sj.Slice)) {
+    // M[i, j] = B copies the matrix B in with its first entry at (i, j)
+    copyMatrixIn(m, rows[0]!, cols[0]!, block);
     return;
   }
   if (block.rows !== rows.length || block.cols !== cols.length) throw new sj.ShapeError('the assigned matrix does not match the slice');
@@ -8938,6 +8950,12 @@ function inPlaceOperation(v: unknown, fn: string, apply: (receiver: unknown) => 
     const index = (k: unknown): number | sj.Slice => (k instanceof sj.Slice ? k : intArg(k));
     const keys = key instanceof JsTuple ? key.items.map(index) : [index(key)];
     v.set(...keys, asExpr(args[1]));
+    return v;
+  }
+  const method: unknown = fn !== '.__setitem__' && typeof v === 'object' && v !== null ? Reflect.get(v, camel(fn.slice(1))) : undefined;
+  if (typeof method === 'function') {
+    // a method that changes its object and returns nothing (s.add(...), s.update(...))
+    method.apply(v, args.map((a) => toJs(a, false)));
     return v;
   }
   throw new Unsupported(`in-place ${fn} of ${typeof v === 'object' && v !== null ? v.constructor.name : typeof v}`);
@@ -10488,6 +10506,11 @@ function autoAdapter(c: Case): Adapter | undefined {
   }
   const f = publicApi[camelIn(c.fn, c.category)] ?? publicApi[c.fn];
   if (f instanceof sj.Domain) return (args) => fromJs(f.new(...args.map(conv)));
+  // a monomial order called with a monomial: its sort key
+  if (f instanceof sj.LexOrder || f instanceof sj.InverseOrder) return ([monomial], kw) => {
+    noKw(kw);
+    return keyTree(f.key((monomial instanceof JsTuple || monomial instanceof JsList ? monomial.items : []).map(intArg)));
+  };
   if (typeof f !== 'function') return undefined;
   const isClass = /^class[\s{]/.test(Function.prototype.toString.call(f));
   return (args, kw) => {
@@ -10682,6 +10705,23 @@ function resultItems(value: unknown, post: string): readonly unknown[] {
   throw new TypeError(`${post}: call result is not iterable`);
 }
 
+/** Python's order of integers, strings and of tuples or lists of them (item by item, then by length). */
+function comparePython(a: unknown, b: unknown): number {
+  const sequence = (v: unknown): readonly unknown[] | undefined => v instanceof JsTuple || v instanceof JsList ? v.items : Array.isArray(v) ? v : undefined;
+  const x = sequence(a), y = sequence(b);
+  if (x !== undefined && y !== undefined) {
+    for (let i = 0; i < Math.min(x.length, y.length); i++) {
+      const order = comparePython(x[i], y[i]);
+      if (order !== 0) return order;
+    }
+    return x.length - y.length;
+  }
+  if (typeof a === 'string' && typeof b === 'string') return a < b ? -1 : a > b ? 1 : 0;
+  if (x !== undefined || y !== undefined || typeof a === 'string' || typeof b === 'string') throw new Unsupported('sorted: items of different kinds');
+  const p = integerBigArg(a), q = integerBigArg(b);
+  return p < q ? -1 : p > q ? 1 : 0;
+}
+
 /** Apply the Python builtin of an assertion (len, list, tuple, element-wise str) to a call result. */
 /**
  * The result with its JS arrays (and the JsLists converted from them) as the Python lists and tuples
@@ -10790,11 +10830,7 @@ function projectResult(value: unknown, post: NonNullable<Case['post']>, brackets
     return resultItems(value, post).length;
   }
   const items = resultItems(value, post);
-  if (post === 'sorted' && items.every(i => typeof i === 'string')) return new JsList([...items].sort());
-  if (post === 'sorted') return new JsList([...items].sort((a, b) => {
-    const x = integerBigArg(a), y = integerBigArg(b);
-    return x < y ? -1 : x > y ? 1 : 0;
-  }));
+  if (post === 'sorted') return new JsList(items.map(fromJs).sort(comparePython));
   if (post === 'set') {
     const unique: unknown[] = [];
     for (const item of items) if (!unique.some(other => pyEquals(item, other))) unique.push(item);

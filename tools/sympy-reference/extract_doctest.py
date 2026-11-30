@@ -36,6 +36,7 @@ from itertools import groupby
 from contextvars import ContextVar
 from pathlib import Path
 from corpus_shards import read_doctest_cases, write_shards
+from doctest_expressions import Deriver
 from collections import Counter, defaultdict
 
 import sympy
@@ -707,14 +708,22 @@ def is_sympy_operand(receiver, args):
     from sympy.core.singleton import SingletonRegistry
     if isinstance(receiver, (types.ModuleType, SingletonRegistry)):
         return False
-    def sympy_value(v):
-        if isinstance(v, (list, tuple, set, frozenset)):
-            return any(sympy_value(i) for i in v)
-        if isinstance(v, dict):
-            return any(sympy_value(k) or sympy_value(i) for k, i in v.items())
+    def sympy_object(v):
         mod = type(v).__module__ or ""
-        return mod.startswith(("sympy.", "mpmath.")) or (isinstance(v, type) and (v.__module__ or "").startswith("sympy."))
-    return sympy_value(receiver) or any(sympy_value(a) for a in args)
+        return (isinstance(v, Basic) or mod.startswith(("sympy.", "mpmath."))
+                or (isinstance(v, type) and (v.__module__ or "").startswith("sympy.")))
+    def sympy_value(v, objects):
+        # a SymPy object that is a dict (Cycle, a polynomial ring element) counts as an object, not as its items
+        if objects and sympy_object(v):
+            return True
+        if isinstance(v, (list, tuple, set, frozenset)):
+            return any(sympy_value(i, objects) for i in v)
+        if isinstance(v, dict):
+            return any(sympy_value(k, objects) or sympy_value(i, objects) for k, i in v.items())
+        return sympy_object(v)
+    # a Python number or string does not dispatch to such an object on its right (4 - p is p.__rsub__(4))
+    scalar = type(receiver) in (int, float, complex, bool, str)
+    return sympy_value(receiver, True) or any(sympy_value(a, not scalar) for a in args)
 
 
 def _same_series(diff):
@@ -2189,7 +2198,12 @@ def synthetic_call(node):
     attribute read or subscript expression, or None."""
     if isinstance(node, ast.Attribute) and not node.attr.startswith("_"):
         return node.attr, node.value, []
-    if isinstance(node, ast.Subscript) and not isinstance(node.slice, ast.Slice):
+    if isinstance(node, ast.Subscript) and isinstance(node.slice, ast.Slice):
+        # s[:6]: the slice as slice(None, 6, None)
+        position = {"lineno": node.lineno, "col_offset": node.col_offset}
+        bounds = [b if b is not None else ast.Constant(None, **position) for b in (node.slice.lower, node.slice.upper, node.slice.step)]
+        return "__getitem__", node.value, [ast.copy_location(ast.Call(ast.Name("slice", ast.Load(), **position), bounds, [], **position), node)]
+    if isinstance(node, ast.Subscript):
         return "__getitem__", node.value, [node.slice]
     if isinstance(node, ast.BinOp) and type(node.op) in _SYN_BINOPS:
         if isinstance(node.left, ast.Constant) and isinstance(node.left.value, str):
@@ -2876,6 +2890,7 @@ def main(dst, baseline_path=None, refresh=False, only=()):
         if ex.want.strip():
             extraction["omitted"].append({"module": modname, "src": ex.source.strip(), "reason": reason}
                                          | ({"detail": detail} if detail else {}))
+    derive = Deriver(sys.modules[__name__], cases, extraction)
     def doctests():
         # The examples DocTestFinder misses run after every collected one: SymPy's doctests do not run
         # them, and some change global state (AssocOpDispatcher registers an Add handler).
@@ -2907,13 +2922,21 @@ def main(dst, baseline_path=None, refresh=False, only=()):
             bindings = {}
             # iterators that consecutive next(saved) examples drew from: id -> (iterator, items drawn)
             drawn = {}
-            for ex in test.examples:
+            for ex in derive.examples(test, modname, globs, extra_public):
+                if hasattr(ex, "redisplay"):
+                    # the value `_` reads after a display that was recorded part by part
+                    displayed = ex.redisplay
+                    continue
                 extraction["examined"] += 1
-                if displayed is not None:
+                if displayed is not None and not getattr(ex, "continued", False):
                     # the value the previous example displayed, once that example is serialized
                     session["_"] = displayed
                     displayed = None
                 src = ex.source.strip()
+                if getattr(ex, "omission", None):
+                    bindings = {}
+                    omit(*ex.omission[:1], modname, ex, ex.omission[1])
+                    continue
                 if modname == "sympy.categories.diagram_drawing" and test.name.endswith("preview_diagram"):
                     omit("external-TeX-rendering", modname, ex)
                     continue
@@ -2935,21 +2958,26 @@ def main(dst, baseline_path=None, refresh=False, only=()):
                     omit("illustrative-output", modname, ex, ELIDED_DETAIL)
                     # only the class of the result is shown (random output elided with ELLIPSIS)
                     continue
+                # a setup statement or a measured expression that a display was split into
+                statement = getattr(ex, "statement", None)
                 try:
-                    tree = ast.parse(src, mode="eval")
+                    if statement is not None:
+                        raise SyntaxError
+                    tree = getattr(ex, "tree", None) or ast.parse(src, mode="eval")
                 except SyntaxError:
                     bindings = {}
-                    omit("statement-or-setup", modname, ex)
+                    omit("statement-or-setup", modname, ex, getattr(ex, "detail", None))
                     # statements (assignments, imports): just execute
                     try:
                         signal.alarm(ALARM_SECONDS)
                         try:
-                            bindings = assignment_bindings(src, globs, extra_public)
+                            bindings = assignment_bindings(statement or src, globs, extra_public)
                         except Exception:
                             # An unserializable setup still has to execute.
                             bindings = {}
                         signal.alarm(ALARM_SECONDS)
-                        displayed = run_statement(src, globs)
+                        displayed = run_statement(statement or src, globs)
+                        ex.executed = True
                     except (Exception, Timeout) as err:
                         bindings = {}
                         failed_setup = failed_setup or f"{type(err).__name__}: {' '.join(str(err).split(' (/')[0].split())}"[:120]
@@ -2993,6 +3021,10 @@ def main(dst, baseline_path=None, refresh=False, only=()):
                     producer = bindings[call.func.id]
                 if bound is None and producer is None:
                     bindings = {}
+                    # a name bound earlier, with the record of its call
+                    bound = getattr(ex, "bound", None)
+                if getattr(ex, "measured", None) is not None:
+                    call = ex.measured
                 if modname in VALUE_EXAMPLE_MODULES and projection is None:
                     record = value_example(call, globs)
                     if record is not None:
@@ -3065,6 +3097,7 @@ def main(dst, baseline_path=None, refresh=False, only=()):
                     _out = io.StringIO()
                     with contextlib.redirect_stdout(_out):
                         result = eval(compile(tree, "<doctest>", "eval"), globs)
+                    ex.executed = True
                 except Timeout:
                     bindings = {}
                     omit("reference-timeout", modname, ex, f"the example does not finish in {ALARM_SECONDS} seconds")
@@ -3104,6 +3137,11 @@ def main(dst, baseline_path=None, refresh=False, only=()):
                     omit("not-exported-api", modname, ex, projection_name(projection)
                          + ": the operand is a Python expression, not the result of a call")
                     continue
+                # a projected result that shows Python behaviour (an iterator reusing its list)
+                problem = ex.check(result) if raises is None and getattr(ex, "check", None) else None
+                if problem:
+                    omit("non-call-expression", modname, ex, problem)
+                    continue
                 # text output: a printed call, a printing function (pprint, print_tree, ...) or a call returning a str
                 text = None
                 if TEXT_OUTPUT and raises is None and post is None and record is not None and record["fn"] not in ("str", "repr"):
@@ -3123,7 +3161,7 @@ def main(dst, baseline_path=None, refresh=False, only=()):
                     if record is not None:
                         omit("printing-expression", modname, ex, DETACHED_OBJECT_DETAIL if projected else PRINTED_VALUE_DETAIL)
                         continue
-                    omit("non-call-expression" if record is None else "printing-expression", modname, ex)
+                    omit("non-call-expression", modname, ex, derive.detail(ex))
                     continue
                 fn = record["fn"]
                 # only the public API: top-level sympy names and public methods
@@ -3195,7 +3233,9 @@ def main(dst, baseline_path=None, refresh=False, only=()):
                     elif isinstance(e, PythonRuntime):
                         omit("python-runtime-api", modname, ex, str(e))
                     else:
-                        omit("non-call-expression", modname, ex)
+                        detail = derive.not_sympy(ex)
+                        if detail is not None:
+                            omit("non-call-expression", modname, ex, detail)
                     continue
                 except Unsupported as e:
                     if subject is not None:
@@ -3224,6 +3264,9 @@ def main(dst, baseline_path=None, refresh=False, only=()):
                     continue
                 if raises is not None:
                     # an example whose documented output is a traceback: the case is that the call raises
+                    # (next(it) of an exhausted iterator: drawing the item at that position raises)
+                    if projection is not None and projection[0] == "next":
+                        record["iteratorItem"] = position
                     record.update({"category": category, "module": modname, "src": src, "expected": "None", "raises": raises})
                     cases.append(record)
                     continue
@@ -3237,7 +3280,8 @@ def main(dst, baseline_path=None, refresh=False, only=()):
                     record["text"] = True
                     if ex.options.get(doctest.NORMALIZE_WHITESPACE):
                         record["ws"] = True
-                    record.update({"category": category, "module": modname, "src": src, "expected": text.rstrip("\n")})
+                    record.update({"category": category, "module": modname, "src": src, "expected": text.rstrip("\n"),
+                                   **getattr(ex, "fields", {})})
                     cases.append(record)
                     continue
                 if isinstance(result, (MatrixBase, NDimArray)):
@@ -3280,7 +3324,8 @@ def main(dst, baseline_path=None, refresh=False, only=()):
                     continue
                 # Multiline str() output is still a result: matrices nested in
                 # lists/tuples and module homomorphisms must remain measurable.
-                record.update({"category": category, "module": modname, "src": src, "expected": expected})
+                record.update({"category": category, "module": modname, "src": src, "expected": expected,
+                               **getattr(ex, "fields", {})})
                 cases.append(record)
     if baseline_path is not None:
         directory = Path(baseline_path)

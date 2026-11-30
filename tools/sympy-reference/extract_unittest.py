@@ -5111,6 +5111,13 @@ def execute_source(source, module, category, filename, timeout=extract.ALARM_SEC
         sympy.Dummy._base_dummy_index = 10**15
         sympy.Dummy._count = int.from_bytes(hashlib.sha256(module.encode()).digest()[:6], "big")
         builtins.__import__ = without_optional
+        # lambdify keeps the namespace of a backend it has imported once: an earlier lambdify in this process
+        # must not make a hidden backend available
+        lambdify_module = sys.modules["sympy.utilities.lambdify"]
+        for backend, (loaded_names, default_names, *_) in lambdify_module.MODULES.items():
+            if backend in optional:
+                loaded_names.clear()
+                loaded_names.update(default_names)
         warnings.warn = warning_at_test
         random.Random = SeededRandom
         random.seed(0)

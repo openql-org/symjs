@@ -25,11 +25,6 @@
    "detail": "sympy.printing.str.StrPrinter._print_Pow"
   },
   {
-   "module": "sympy.printing.dot",
-   "src": "for e in dotedges(x+2):\n    print(e)",
-   "reason": "statement-or-setup"
-  },
-  {
    "module": "sympy.printing.pretty.stringpict",
    "src": "print(stringPict(\"x+3\").below(\n      stringPict.LINE, '3')[0]) #doctest: +NORMALIZE_WHITESPACE",
    "reason": "not-exported-api",

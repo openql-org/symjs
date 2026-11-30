@@ -123,17 +123,20 @@
   {
    "module": "sympy.plotting.utils",
    "src": "_unpack_args(*args)",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "a Python expression that is not a call, operator or attribute read"
   },
   {
    "module": "sympy.plotting.utils",
    "src": "_unpack_args(*args)",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "a Python expression that is not a call, operator or attribute read"
   },
   {
    "module": "sympy.plotting.utils",
    "src": "_unpack_args(*args)",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "a Python expression that is not a call, operator or attribute read"
   }
  ]
 }

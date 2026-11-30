@@ -471,7 +471,7 @@ class ExtractTests(unittest.TestCase):
             global_assumptions.clear()
             global_assumptions.update(before)
 
-    def test_any_intervening_non_display_invalidates_the_assignment(self):
+    def test_a_name_keeps_its_call_until_statements_rebind_it(self):
         intervening = [
             "a = 3", "x = 10", "a.append(3)", "del x", "import math",
             "factor(4)\n4", "other\n7", "pass", "raise ValueError()",
@@ -485,9 +485,17 @@ class ExtractTests(unittest.TestCase):
                     ">>> a, other = [1], 7\n>>> x, w = symbols('x w')\n>>> x\nx\n"
                     f">>> {statement}\n>>> w\nw\n")
                 self.assertIn("x", [c["src"] for c in corpus["cases"]])
+                case = next(c for c in corpus["cases"] if c["src"] == "w")
+                self.assertEqual((case["fn"], case["pick"], case["args"]), ("symbols", 1, [extract.ser("x w")]))
+        for statement in ["w = 7", "w = [w]"]:
+            with self.subTest(statement=statement):
+                corpus = self.extract_examples(
+                    ">>> x, w = symbols('x w')\n>>> x\nx\n"
+                    f">>> {statement}\n>>> w\nw\n")
                 self.assertNotIn("w", [c["src"] for c in corpus["cases"]])
-                self.assertIn({"module": "sympy.core.expr", "src": "w", "reason": "non-call-expression"},
-                              corpus["extraction"]["omitted"])
+                record = next(r for r in corpus["extraction"]["omitted"] if r["src"] == "w")
+                self.assertEqual(record["reason"], "non-call-expression")
+                self.assertTrue(record["detail"].startswith("unbound-name: "))
 
     def test_assignments_do_not_leak_between_doctests_or_without_output(self):
         corpus = self.extract_examples([">>> x = factor(2)\n>>> x\n", ">>> x\nx\n"])
@@ -495,7 +503,7 @@ class ExtractTests(unittest.TestCase):
 
     def test_assignment_capture_rejects_unsupported_targets_and_nonpublic_calls(self):
         assignments = [
-            "x = factor(*[2])", "x = factor(2, **{})", "x = int(2)",
+            "x = factor(2, **{})", "x = int(2)",
             "x = Symbol('x')._hashable_content()", "x = 1 + 2",
             "x = y = factor(2)", "x, *tail = symbols('x y')",
             "(x, (y, z)) = (Symbol('x'), symbols('y z'))",
@@ -806,7 +814,9 @@ class ExtractTests(unittest.TestCase):
             >>> list(i for i in primerange(7, 19))
             [7, 11, 13, 17]
         ''', 'sympy.ntheory.generate')
-        cases = {c['src']: c for c in corpus['cases']}
+        drawn, exhausted = [c for c in corpus['cases'] if c['src'] == 'next(models)']
+        cases = {c['src']: c for c in corpus['cases'] if c is not exhausted}
+        self.assertEqual((exhausted['fn'], exhausted['iteratorItem'], exhausted['raises']), ('satisfiable', 1, 'StopIteration'))
         self.assertEqual((cases['list(primerange(7, 19))']['fn'], cases['list(primerange(7, 19))']['post']), ('primerange', 'list'))
         self.assertEqual(cases['list(primerange(7, 19))']['expected'], '[7, 11, 13, 17]')
         self.assertEqual(cases['len(list(primerange(7, 19)))']['post'], 'iterated-length')
@@ -919,7 +929,9 @@ class ExtractTests(unittest.TestCase):
         self.assertEqual(cases["expand(_ + 1)"]["args"], [extract.ser(sympy.Symbol("x")**2)])
         # a statement that ends in an expression displays it
         self.assertEqual(cases["expand(_**2)"]["expected"], "x**2 + 4*x + 4")
-        self.assertEqual([o["reason"] for o in corpus["extraction"]["omitted"]], ["statement-or-setup"])
+        # the statement runs as setup and its last expression is the display
+        self.assertEqual((cases["y = x + 2; y"]["fn"], cases["y = x + 2; y"]["expected"]), (".__add__", "x + 2"))
+        self.assertEqual(corpus["extraction"]["omitted"], [])
 
     def test_underscore_does_not_leak_between_docstrings_and_a_global_shadows_it(self):
         corpus = self.extract_examples([">>> factor(4)\n4\n", ">>> factor(_)\n4\n",
@@ -980,7 +992,7 @@ class ExtractTests(unittest.TestCase):
             ("sqrt(x)", "reference-did-not-raise", "SymPy documents an exception and the reference returns a value"),
             ("exquo(x**2 + 1, 2*x - 4)", "reference-exception",
              "the reference raises ExactQuotientFailed where SymPy documents ValueError"),
-            ("(x < 1) and (x < 2)", "non-call-expression", None),
+            ("(x < 1) and (x < 2)", "non-call-expression", "the documented exception comes from Python (an operator, a truth test or a name), not from a call"),
         ])
 
     def test_raising_examples_that_python_decides_are_not_cases(self):
@@ -1044,7 +1056,7 @@ class ExtractTests(unittest.TestCase):
             >>> Interval(1, 2).kind.__class__
             <class 'sympy.sets.sets.SetKind'>
         """), (["SetKind(NumberKind)", "<class 'sympy.core.mul.Mul'>", "[[a_0_0, a_0_1], [a_1_0, a_1_1]]"],
-               [("non-call-expression", None)]))
+               [("non-call-expression", "private-attribute:__class__")]))
         self.assertEqual(outcome("sympy.core.exprtools", """
             >>> from sympy.core.exprtools import Factors
             >>> from sympy.abc import x, y
