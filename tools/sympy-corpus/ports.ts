@@ -305,12 +305,15 @@ export const PORTS: Record<string, (() => unknown) | readonly (() => unknown)[]>
     ),
   // key = lambda x: x.as_coeff_Mul()[1]; count = lambda x: x.as_coeff_Mul()[0]
   // combine = lambda cnt, arg: cnt * arg; rl = glom(key, count, combine)
-  'sympy.strategies.rl:rl(Add(x, -x, 3*x, 2, 3, evaluate=False))': () =>
-    sj.glom(
+  'sympy.strategies.rl:rl(Add(x, -x, 3*x, 2, 3, evaluate=False))': () => {
+    // a symbol of the case's own (the module's x is also a result of other cases)
+    const s = new sj.Sym('x');
+    return sj.glom(
       (v) => sj.splitCoeff(v)[1],
       (v) => sj.splitCoeff(v)[0],
       (cnt, arg) => sj.mul(cnt, arg),
-    )(new sj.Add([x, sj.mul(-1, x), sj.mul(3, x), sj.Rational.of(2), sj.Rational.of(3)])),
+    )(new sj.Add([s, sj.mul(-1, s), sj.mul(3, s), sj.Rational.of(2), sj.Rational.of(3)]));
+  },
   // from sympy.unify.core import partition (an internal helper of the unification algorithm)
   'sympy.unify.core:partition((10, 20, 30, 40), [[0, 1, 2], [3]])': () =>
     new JsTuple(unifyPartition([10, 20, 30, 40].map((i) => sj.Rational.of(i)), [[0, 1, 2], [3]]).map((p) => new JsTuple(p))),
