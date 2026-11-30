@@ -3,17 +3,18 @@
   {
    "module": "sympy.logic.boolalg",
    "src": "_ is False, _ is false",
-   "reason": "reference-exception"
+   "reason": "non-call-expression"
   },
   {
    "module": "sympy.logic.boolalg",
    "src": "_ is true",
-   "reason": "reference-exception"
+   "reason": "non-call-expression"
   },
   {
    "module": "sympy.logic.boolalg",
    "src": "~false, ~False  # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.logic.boolalg",
@@ -23,27 +24,23 @@
   {
    "module": "sympy.logic.boolalg",
    "src": "_ is True, _ is true",
-   "reason": "reference-exception"
+   "reason": "non-call-expression"
   },
   {
    "module": "sympy.logic.boolalg",
    "src": "_ is true",
-   "reason": "reference-exception"
+   "reason": "non-call-expression"
   },
   {
    "module": "sympy.logic.boolalg",
    "src": "~true, ~True  # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.logic.boolalg",
    "src": "true >> true, True >> True",
    "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.logic.boolalg",
-   "src": "ITE(True, [], ())",
-   "reason": "reference-exception"
   },
   {
    "module": "sympy.logic.boolalg",
@@ -53,7 +50,8 @@
   {
    "module": "sympy.logic.boolalg",
    "src": "~True  # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.logic.boolalg",
@@ -82,7 +80,7 @@
   {
    "module": "sympy.logic.boolalg",
    "src": "dict(finger(And(Or(x, And(a, x)), y)))",
-   "reason": "reference-exception"
+   "reason": "not-exported-api"
   },
   {
    "module": "sympy.logic.boolalg",
@@ -98,36 +96,6 @@
    "module": "sympy.logic.boolalg",
    "src": "as_Boolean(1) is true",
    "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.logic.boolalg",
-   "src": "as_Boolean(2)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.logic.boolalg",
-   "src": "as_Boolean(nan)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.logic.boolalg",
-   "src": "conjuncts(A & B)",
-   "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.logic.boolalg",
-   "src": "conjuncts(A | B)",
-   "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.logic.boolalg",
-   "src": "disjuncts(A | B)",
-   "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.logic.boolalg",
-   "src": "disjuncts(A & B)",
-   "reason": "unsupported-result-type"
   },
   {
    "module": "sympy.logic.boolalg",
@@ -252,17 +220,19 @@
   {
    "module": "sympy.logic.algorithms.lra_theory",
    "src": "LRASolver._pivot(_, 1, 0)",
-   "reason": "reference-exception"
+   "reason": "private-api"
   },
   {
    "module": "sympy.logic.algorithms.lra_theory",
    "src": "lra #doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.logic.algorithms.lra_theory",
    "src": "conflicts #doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.logic.algorithms.lra_theory",

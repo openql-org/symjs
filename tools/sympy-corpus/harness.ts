@@ -261,6 +261,38 @@ const HEAD_CLASSES = new Map<unknown, string>([
   [sj.Le, 'core.relational.LessThan'], [sj.Gt, 'core.relational.StrictGreaterThan'], [sj.Ge, 'core.relational.GreaterThan'],
 ]);
 
+/** A disjunction of unapplied predicates (`Q.negative | Q.zero`). */
+class PredicateDisjunction {
+  constructor(readonly predicates: readonly sj.Predicate[]) {}
+}
+
+/** The kind that SymPy prints as `name`: a named kind (NumberKind) or a kind of element kinds (SetKind(NumberKind)). */
+function kindNamed(name: string): sj.Kind {
+  const call = /^(\w+)\((.*)\)$/.exec(name);
+  const value = (sj as unknown as Record<string, unknown>)[call?.[1] ?? name];
+  if (call === null) {
+    if (!(value instanceof sj.Kind)) throw new Unsupported(`kind ${name}`);
+    return value;
+  }
+  const elements: string[] = [];
+  let depth = 0;
+  let start = 0;
+  const inner = call[2] ?? '';
+  for (let i = 0; i <= inner.length; i++) {
+    const ch = inner[i];
+    if (ch === '(') depth++;
+    else if (ch === ')') depth--;
+    else if ((ch === ',' && depth === 0) || ch === undefined) {
+      if (inner.slice(start, i).trim()) elements.push(inner.slice(start, i).trim());
+      start = i + 1;
+    }
+  }
+  const kind = call[1] === 'TupleKind' ? new sj.TupleKind(...elements.map(kindNamed))
+    : typeof value === 'function' ? (value as (...kinds: sj.Kind[]) => unknown)(...elements.map(kindNamed)) : undefined;
+  if (!(kind instanceof sj.Kind)) throw new Unsupported(`kind ${name}`);
+  return kind;
+}
+
 /** A SymPy class object such as `Mul` or `Symbol`. */
 export class TypeRef {
   constructor(readonly name: string) {}
@@ -1659,11 +1691,7 @@ export function deserialize(tree: Tree): unknown {
       return part;
     }
     case 'Predicate': return sj.Q[String(tree['name'])] ?? sj.Predicate(String(tree['name']));
-    case 'Kind': {
-      const kind = (sj as unknown as Record<string, unknown>)[String(tree['name'])];
-      if (!(kind instanceof sj.Kind)) throw new Unsupported(`kind ${String(tree['name'])}`);
-      return kind;
-    }
+    case 'Kind': return kindNamed(String(tree['name']));
     case 'GlobalParameters':
       if (tree['evaluate'] !== sj.globalParameters.evaluate) throw new Unsupported('non-default global parameters');
       return sj.globalParameters;
@@ -2153,7 +2181,10 @@ export function deserialize(tree: Tree): unknown {
     case 'JsSet':
       return new JsSet((tree['items'] as Tree[]).map(deserialize));
     case 'BoolOp': {
-      const xs = (tree['args'] as Tree[]).map((x) => deserialize(x) as Expr);
+      const operands = tree['args'] as Tree[];
+      // Q.negative | Q.zero: the primitive predicates of a composite one (the values of to_NNF's composite map)
+      if (tree['op'] === 'Or' && operands.every((x) => x.t === 'Predicate')) return new PredicateDisjunction(operands.map((x) => deserialize(x) as sj.Predicate));
+      const xs = operands.map((x) => deserialize(x) as Expr);
       return tree['op'] === 'And' ? sj.and(...xs) : tree['op'] === 'Not' ? sj.not(xs[0]!) : sj.or(...xs);
     }
     case 'AssumptionsContext': {
@@ -7838,7 +7869,9 @@ Object.assign(ADAPTERS, {
   },
   symarray: (args, kw) => {
     const shape = args[1] instanceof JsTuple ? args[1].items.map(intArg) : intArg(args[1]);
-    return sj.symarray(String(args[0]), shape, kw as sj.Assumptions);
+    // NumPy's object array, as its nested list (tolist())
+    const nested = (v: unknown): unknown => Array.isArray(v) ? new JsList(v.map(nested)) : v;
+    return nested(sj.symarray(String(args[0]), shape, kw as sj.Assumptions));
   },
   matrix2numpy: matrixMethod((m) => sj.matrix2numpy(m)),
   list2numpy: (args, kw) => (noKw(kw), sj.list2numpy((args[0] as JsList).items)),
@@ -8080,9 +8113,12 @@ ADAPTERS['list_visitor'] = (args, kw) => {
 };
 ADAPTERS['DiagramGrid'] = (args, kw) => (noKw(kw), new categories.DiagramGrid(args[0] as sj.Diagram));
 ADAPTERS['ArrowStringDescription'] = (args, kw) => {
-  noKw(kw);
-  const [unit, curving, amount, loopStart, loopEnd, horizontal, vertical, position, label] = args;
-  return new categories.ArrowStringDescription(String(unit), String(curving), amount === null ? sj.NoMatch : intArg(amount), String(loopStart), String(loopEnd), String(horizontal), String(vertical), String(position), String(label));
+  const names = ['unit', 'curving', 'curving_amount', 'looping_start', 'looping_end', 'horizontal_direction', 'vertical_direction', 'label_position', 'label'];
+  for (const k of Object.keys(kw)) if (!names.includes(k)) throw new Unsupported(`kwargs ${k}`);
+  const [unit, curving, amount, loopStart, loopEnd, horizontal, vertical, position, label] = names.map((name, i) => args[i] ?? kw[name]);
+  // SymPy's None for an absent direction or label is the empty string in symjs
+  const text = (v: unknown): string => v === null || v === undefined ? '' : String(v);
+  return new categories.ArrowStringDescription(text(unit), text(curving), amount === null || amount === undefined ? sj.NoMatch : intArg(amount), text(loopStart), text(loopEnd), text(horizontal), text(vertical), text(position), text(label));
 };
 ADAPTERS['.draw'] = (args, kw, self) => {
   if (!(self instanceof categories.XypicDiagramDrawer)) return unsupportedOp('draw');
@@ -8176,6 +8212,17 @@ ADAPTERS['.negated'] = (_args, kw, self) => {
   return sj.negated(e);
 };
 ADAPTERS['.is_Atom'] = (_args, kw, self) => (noKw(kw), asExpr(self).isAtom);
+ADAPTERS['to_NNF'] = (args, kw) => {
+  noKw(kw);
+  const [expr, composite] = args as [Parameters<typeof sj.toNNF>[0], unknown];
+  if (composite === undefined) return sj.toNNF(expr);
+  // SymPy maps a composite predicate to the disjunction of its primitives; symjs to the list of them
+  if (!(composite instanceof JsDict)) throw new Unsupported('composite map');
+  return sj.toNNF(expr, new Map(composite.entries.map(([key, value]) => {
+    if (typeof key !== 'function' || !(value instanceof PredicateDisjunction)) throw new Unsupported('composite map');
+    return [key as sj.Predicate, value.predicates] as const;
+  })));
+};
 ADAPTERS['is_literal'] = (args, kw) => (noKw(kw), sj.isLiteral(asExpr(args[0])));
 ADAPTERS['pl_true'] = (args, kw) => {
   for (const key of Object.keys(kw)) if (key !== 'deep' && key !== 'model') throw new Unsupported(`kwargs ${key}`);
@@ -10803,8 +10850,8 @@ return { status: 'error', reason: e instanceof Error ? e.message : String(e) };
   }
   if (c.unsupportedArg) return { status: 'unsupported', reason: `argument type ${c.unsupportedArg}` };
   // a sympy.stats name that symjs exports under another name (stats E is the expectation, not the constant)
-  // a doctest's Matrix is mutable: simplify() works in place and returns None
-  const inPlaceSimplify: Adapter | undefined = c.fn === '.simplify' && c.self?.t === 'Matrix' && !c.module.includes('.tests.')
+  // a doctest's dense Matrix is mutable: simplify() works in place and returns None (a sparse one returns the result)
+  const inPlaceSimplify: Adapter | undefined = c.fn === '.simplify' && c.self?.t === 'Matrix' && c.expected === 'None' && !c.module.includes('.tests.')
     ? (_args, kw, self) => { noKw(kw); if (self instanceof Matrix) self.simplify(); return null; } : undefined;
   const solverInvert = c.fn === 'invert' && c.module === 'sympy.solvers.solvers' ? invertEquationAdapter : undefined;
   // repr(Cycle(...)) compared with a string: the constructed cycle in its repr form
@@ -10994,6 +11041,8 @@ return { status: 'error', reason: e instanceof Error ? e.message : String(e) };
       }
     }
     if (c.pick !== undefined) v = pickResult(v, c.pick);
+    // a JavaScript Set is both Python's set and its frozenset: the reference names which one it printed
+    if (c.expected.startsWith('frozenset(') && (v instanceof JsSet || v instanceof Set)) v = new JsFrozenSet(v instanceof JsSet ? v.items : [...v]);
     if (c.fieldResult) {
       const [field, expected] = c.fieldResult.map(deserialize);
       if (!(field instanceof JsDomain && field.domain instanceof sj.FiniteField)) throw new Unsupported('finite field');

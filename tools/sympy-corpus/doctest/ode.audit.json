@@ -28,61 +28,53 @@
   {
    "module": "sympy.solvers.ode.ode",
    "src": "min([eq1, eq2], key=lambda i: ode_sol_simplicity(i, f(x)))",
-   "reason": "not-exported-api",
-   "detail": "builtins.min"
+   "reason": "not-exported-api"
   },
   {
    "module": "sympy.solvers.ode.ode",
    "src": "pprint(odesimp(eq, f(x), 1, {C1},\nhint='1st_homogeneous_coeff_subs_indep_div_dep'\n)) #doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.solvers.deutils",
    "src": "_preprocess((f(x).diff(x)-4)**5, f(x))",
-   "reason": "private-api",
-   "detail": "sympy.solvers.deutils._preprocess"
+   "reason": "not-exported-api"
   },
   {
    "module": "sympy.solvers.deutils",
    "src": "_preprocess(Derivative(f(x) + x, x))",
-   "reason": "private-api",
-   "detail": "sympy.solvers.deutils._preprocess"
+   "reason": "not-exported-api"
   },
   {
    "module": "sympy.solvers.deutils",
    "src": "_preprocess(Derivative(g(x), y, z), f(y))",
-   "reason": "private-api",
-   "detail": "sympy.solvers.deutils._preprocess"
+   "reason": "not-exported-api"
   },
   {
    "module": "sympy.solvers.deutils",
    "src": "_preprocess(Derivative(f(y), z), f(y))",
-   "reason": "private-api",
-   "detail": "sympy.solvers.deutils._preprocess"
+   "reason": "not-exported-api"
   },
   {
    "module": "sympy.solvers.deutils",
    "src": "_preprocess(Derivative(g(x), y), f(x))",
-   "reason": "private-api",
-   "detail": "sympy.solvers.deutils._preprocess"
+   "reason": "not-exported-api"
   },
   {
    "module": "sympy.solvers.deutils",
    "src": "_preprocess(Derivative(f(x), y), f(x), hint='')",
-   "reason": "private-api",
-   "detail": "sympy.solvers.deutils._preprocess"
+   "reason": "not-exported-api"
   },
   {
    "module": "sympy.solvers.deutils",
    "src": "_preprocess(eq, f(x), hint=None)",
-   "reason": "private-api",
-   "detail": "sympy.solvers.deutils._preprocess"
+   "reason": "not-exported-api"
   },
   {
    "module": "sympy.solvers.deutils",
    "src": "_preprocess(eq, g(x))",
-   "reason": "private-api",
-   "detail": "sympy.solvers.deutils._preprocess"
+   "reason": "not-exported-api"
   },
   {
    "module": "sympy.solvers.deutils",
@@ -110,43 +102,24 @@
    "reason": "non-call-expression"
   },
   {
-   "module": "sympy.solvers.ode.systems",
-   "src": "linear_ode_to_matrix(eqs, funcs, t, 1)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.solvers.ode.systems",
-   "src": "linear_ode_to_matrix(eqs, funcs, t, 1)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.solvers.ode.systems",
-   "src": "linodesolve_type(A_non_commutative, t)",
-   "reason": "reference-exception"
-  },
-  {
    "module": "sympy.solvers.ode.nonhomogeneous",
    "src": "_undetermined_coefficients_match(9*x*exp(x) + exp(-x), x)",
-   "reason": "private-api",
-   "detail": "sympy.solvers.ode.nonhomogeneous._undetermined_coefficients_match"
+   "reason": "not-exported-api"
   },
   {
    "module": "sympy.solvers.ode.nonhomogeneous",
    "src": "_undetermined_coefficients_match(log(x), x)",
-   "reason": "private-api",
-   "detail": "sympy.solvers.ode.nonhomogeneous._undetermined_coefficients_match"
+   "reason": "not-exported-api"
   },
   {
    "module": "sympy.solvers.ode.single",
    "src": "obj._linear_coeff_match(eq, f(x))",
-   "reason": "private-api",
-   "detail": "sympy.solvers.ode.single.LinearCoefficients._linear_coeff_match"
+   "reason": "private-api"
   },
   {
    "module": "sympy.solvers.ode.single",
    "src": "obj._linear_coeff_match(eq, f(x))",
-   "reason": "private-api",
-   "detail": "sympy.solvers.ode.single.LinearCoefficients._linear_coeff_match"
+   "reason": "private-api"
   },
   {
    "module": "sympy.solvers.ode.single",
@@ -161,26 +134,22 @@
   {
    "module": "sympy.solvers.ode.lie_group",
    "src": "_lie_group_remove(eq)",
-   "reason": "private-api",
-   "detail": "sympy.solvers.ode.lie_group._lie_group_remove"
+   "reason": "not-exported-api"
   },
   {
    "module": "sympy.solvers.ode.lie_group",
    "src": "_lie_group_remove(eq)",
-   "reason": "private-api",
-   "detail": "sympy.solvers.ode.lie_group._lie_group_remove"
+   "reason": "not-exported-api"
   },
   {
    "module": "sympy.solvers.ode.lie_group",
    "src": "_lie_group_remove(eq)",
-   "reason": "private-api",
-   "detail": "sympy.solvers.ode.lie_group._lie_group_remove"
+   "reason": "not-exported-api"
   },
   {
    "module": "sympy.solvers.ode.lie_group",
    "src": "_lie_group_remove(eq)",
-   "reason": "private-api",
-   "detail": "sympy.solvers.ode.lie_group._lie_group_remove"
+   "reason": "not-exported-api"
   }
  ]
 }

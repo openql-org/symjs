@@ -1,21 +1,6 @@
 {
  "omitted": [
   {
-   "module": "sympy.integrals.integrals",
-   "src": "Integral(cos(x**2 - 1), (x, 0, 1)).transform(x**2 - 1, u)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.integrals.integrals",
-   "src": "integrate(x*y)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.series.series",
-   "src": "series(f, x, 2, oo, \"+\")",
-   "reason": "reference-exception"
-  },
-  {
    "module": "sympy.integrals.transforms",
    "src": "LaplaceTransform._name",
    "reason": "non-call-expression"
@@ -312,16 +297,6 @@
    "reason": "non-call-expression"
   },
   {
-   "module": "sympy.concrete.gosper",
-   "src": "_.subs(n, 2) == sum(f.subs(k, i) for i in [0, 1, 2])",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.concrete.gosper",
-   "src": "_.subs(n, 5) == sum(f.subs(k, i) for i in [3, 4, 5])",
-   "reason": "reference-exception"
-  },
-  {
    "module": "sympy.concrete.delta",
    "src": "_extract_delta(4*x*y*KroneckerDelta(i, j), i)",
    "reason": "private-api",
@@ -366,7 +341,8 @@
   {
    "module": "sympy.calculus.finite_diff",
    "src": "apply_finite_diff(2, xlist, map(cube, xlist), 2) - 12 # doctest: +SKIP",
-   "reason": "upstream-skip"
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
   },
   {
    "module": "sympy.calculus.finite_diff",
@@ -397,17 +373,20 @@
   {
    "module": "sympy.integrals.manualintegrate",
    "src": "print(repr(integral_steps(exp(x) / (1 + exp(2 * x)), x)))     # doctest: +NORMALIZE_WHITESPACE",
-   "reason": "printing-expression"
+   "reason": "printing-expression",
+   "detail": "the dataclass repr of a manualintegrate rule: symjs has no printed form of the rules"
   },
   {
    "module": "sympy.integrals.manualintegrate",
    "src": "print(repr(integral_steps(sin(x), x)))     # doctest: +NORMALIZE_WHITESPACE",
-   "reason": "printing-expression"
+   "reason": "printing-expression",
+   "detail": "the dataclass repr of a manualintegrate rule: symjs has no printed form of the rules"
   },
   {
    "module": "sympy.integrals.manualintegrate",
    "src": "print(repr(integral_steps((x**2 + 3)**2, x)))     # doctest: +NORMALIZE_WHITESPACE",
-   "reason": "printing-expression"
+   "reason": "printing-expression",
+   "detail": "the dataclass repr of a manualintegrate rule: symjs has no printed form of the rules"
   },
   {
    "module": "sympy.integrals.meijerint",

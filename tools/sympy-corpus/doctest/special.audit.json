@@ -119,7 +119,7 @@
   {
    "module": "sympy.functions.combinatorial.numbers",
    "src": "sum(_)",
-   "reason": "reference-exception"
+   "reason": "not-exported-api"
   },
   {
    "module": "sympy.functions.combinatorial.numbers",
@@ -145,18 +145,13 @@
   },
   {
    "module": "sympy.functions.combinatorial.numbers",
-   "src": "nP(3) == sum(_)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.functions.combinatorial.numbers",
    "src": "[len(list(multiset_permutations('aaaabbbbcccc', i))) for i in range(5)]",
    "reason": "non-call-expression"
   },
   {
    "module": "sympy.functions.combinatorial.numbers",
    "src": "sum(_)",
-   "reason": "reference-exception"
+   "reason": "not-exported-api"
   },
   {
    "module": "sympy.functions.combinatorial.numbers",
@@ -166,7 +161,7 @@
   {
    "module": "sympy.functions.combinatorial.numbers",
    "src": "nT('aabbc') == sum(_)",
-   "reason": "reference-exception"
+   "reason": "non-call-expression"
   },
   {
    "module": "sympy.functions.combinatorial.numbers",
@@ -180,18 +175,8 @@
   },
   {
    "module": "sympy.functions.combinatorial.numbers",
-   "src": "nT('1'*5) == sum(_)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.functions.combinatorial.numbers",
    "src": "[nT(range(5), i) for i in range(1, 6)]",
    "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.functions.combinatorial.numbers",
-   "src": "nT(range(5)) == sum(_)",
-   "reason": "reference-exception"
   },
   {
    "module": "sympy.functions.combinatorial.numbers",
@@ -227,11 +212,6 @@
    "module": "sympy.functions.combinatorial.numbers",
    "src": "[stirling(10, i) for i in range(12)]",
    "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.functions.combinatorial.numbers",
-   "src": "sum(_) == bell(10)",
-   "reason": "reference-exception"
   },
   {
    "module": "sympy.functions.combinatorial.numbers",

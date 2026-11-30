@@ -2,11 +2,6 @@
  "omitted": [
   {
    "module": "sympy.geometry.entity",
-   "src": "Line(a, b).arbitrary_point(t).subs(_)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.geometry.entity",
    "src": "t # vertex on x axis",
    "reason": "non-call-expression"
   },
@@ -26,11 +21,6 @@
    "reason": "non-call-expression"
   },
   {
-   "module": "sympy.geometry.point",
-   "src": "Line(b, b.origin).is_perpendicular(Line(a, a.origin))",
-   "reason": "reference-exception"
-  },
-  {
    "module": "sympy.geometry.line",
    "src": "eq = l1.equation(x, y, z); eq",
    "reason": "statement-or-setup"
@@ -48,7 +38,7 @@
   {
    "module": "sympy.geometry.line",
    "src": "sum(i**2 for i in _)",
-   "reason": "reference-exception"
+   "reason": "not-exported-api"
   },
   {
    "module": "sympy.geometry.line",
@@ -71,16 +61,6 @@
    "reason": "statement-or-setup"
   },
   {
-   "module": "sympy.geometry.plane",
-   "src": "Ray(p.p1, _).arbitrary_point(r)",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.geometry.plane",
-   "src": "_ in A",
-   "reason": "reference-exception"
-  },
-  {
    "module": "sympy.geometry.polygon",
    "src": "square._do_poly_distance(triangle)",
    "reason": "private-api",
@@ -97,16 +77,6 @@
    "src": "Polygon._is_clockwise(a, c, b)",
    "reason": "private-api",
    "detail": "sympy.geometry.polygon.Polygon._is_clockwise"
-  },
-  {
-   "module": "sympy.geometry.polygon",
-   "src": "_ == square.length**2",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.geometry.polygon",
-   "src": "sqrt((_/2)**2 + s.apothem**2) == s.radius",
-   "reason": "reference-exception"
   },
   {
    "module": "sympy.geometry.ellipse",
@@ -136,7 +106,8 @@
   {
    "module": "sympy.geometry.ellipse",
    "src": "e1.random_point() # gives some random point",
-   "reason": "illustrative-output"
+   "reason": "illustrative-output",
+   "detail": "the documented output elides the value (a random result shown as Class(...))"
   },
   {
    "module": "sympy.geometry.ellipse",
@@ -147,11 +118,6 @@
    "module": "sympy.geometry.ellipse",
    "src": "arb = e1.arbitrary_point(t); arb",
    "reason": "statement-or-setup"
-  },
-  {
-   "module": "sympy.geometry.ellipse",
-   "src": "Ellipse(Point(3, 4), 1, 3).reflect(Line(Point(0, -4), Point(5, 0)))",
-   "reason": "reference-exception"
   },
   {
    "module": "sympy.geometry.curve",
@@ -166,7 +132,7 @@
   {
    "module": "sympy.geometry.util",
    "src": "closest_points(*_)",
-   "reason": "reference-exception"
+   "reason": "non-call-expression"
   },
   {
    "module": "sympy.geometry.util",
@@ -181,17 +147,12 @@
   {
    "module": "sympy.geometry.util",
    "src": "farthest_points(*_)",
-   "reason": "reference-exception"
+   "reason": "non-call-expression"
   },
   {
    "module": "sympy.geometry.util",
    "src": "_.name == 'x'",
-   "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.geometry.util",
-   "src": "find(x, Dummy('x'))",
-   "reason": "reference-exception"
+   "reason": "non-call-expression"
   }
  ]
 }
