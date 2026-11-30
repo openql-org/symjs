@@ -33,22 +33,26 @@
   {
    "module": "sympy.assumptions.assume",
    "src": "global_assumptions",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "unbound-name: the name is imported or injected into the namespace, not bound by a call of the doctest"
   },
   {
    "module": "sympy.assumptions.assume",
    "src": "global_assumptions",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "unbound-name: the name is imported or injected into the namespace, not bound by a call of the doctest"
   },
   {
    "module": "sympy.assumptions.assume",
    "src": "global_assumptions",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "unbound-name: the name is imported or injected into the namespace, not bound by a call of the doctest"
   },
   {
    "module": "sympy.assumptions.assume",
    "src": "global_assumptions",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "unbound-name: the name is imported or injected into the namespace, not bound by a call of the doctest"
   },
   {
    "module": "sympy.assumptions.assume",
@@ -64,11 +68,6 @@
    "module": "sympy.assumptions.assume",
    "src": "Q.P.func",
    "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.assumptions.assume",
-   "src": "with assuming(Q.integer(x), Q.integer(y)):\n    print(ask(Q.integer(x + y)))",
-   "reason": "statement-or-setup"
   },
   {
    "module": "sympy.assumptions.cnf",
@@ -175,6 +174,5 @@
    "src": "MyAbs(Symbol('y', negative=True))",
    "reason": "not-exported-api"
   }
- ],
- "preservedReferences": []
+ ]
 }

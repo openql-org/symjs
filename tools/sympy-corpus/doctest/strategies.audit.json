@@ -55,6 +55,5 @@
    "src": "fn(1)  # highest value comes from the inc",
    "reason": "not-exported-api"
   }
- ],
- "preservedReferences": []
+ ]
 }

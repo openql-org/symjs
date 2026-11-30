@@ -18,7 +18,8 @@
   {
    "module": "sympy.logic.boolalg",
    "src": "false >> false, False >> False",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "Python operators, comparisons or attributes of Python values, not a SymPy operation"
   },
   {
    "module": "sympy.logic.boolalg",
@@ -38,7 +39,8 @@
   {
    "module": "sympy.logic.boolalg",
    "src": "true >> true, True >> True",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "Python operators, comparisons or attributes of Python values, not a SymPy operation"
   },
   {
    "module": "sympy.logic.boolalg",
@@ -48,7 +50,8 @@
   {
    "module": "sympy.logic.boolalg",
    "src": "True >> False",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "Python operators, comparisons or attributes of Python values, not a SymPy operation"
   },
   {
    "module": "sympy.logic.boolalg",
@@ -82,21 +85,6 @@
   },
   {
    "module": "sympy.logic.boolalg",
-   "src": "polynomial",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.logic.boolalg",
-   "src": "as_Boolean(0) is false",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.logic.boolalg",
-   "src": "as_Boolean(1) is true",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.logic.boolalg",
    "src": "as_Boolean(2)",
    "reason": "reference-exception"
   },
@@ -127,13 +115,9 @@
   },
   {
    "module": "sympy.logic.boolalg",
-   "src": "to_int_repr([x | y, y], [x, y]) == [{1, 2}, {2}]",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.logic.boolalg",
    "src": "for t in table:\n    print('{0} -> {1}'.format(*t))",
-   "reason": "statement-or-setup"
+   "reason": "statement-or-setup",
+   "detail": "Python operators, comparisons or attributes of Python values, not a SymPy operation"
   },
   {
    "module": "sympy.logic.boolalg",
@@ -143,12 +127,14 @@
   {
    "module": "sympy.logic.boolalg",
    "src": "values",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "unbound-name: the name holds the result of a function that SymPy does not export"
   },
   {
    "module": "sympy.logic.boolalg",
    "src": "for i, value in enumerate(values):\n    print('{0} -> {1}'.format(list(zip(\n    vars, ibin(i, len(vars)))), value))",
-   "reason": "statement-or-setup"
+   "reason": "statement-or-setup",
+   "detail": "Python operators, comparisons or attributes of Python values, not a SymPy operation"
   },
   {
    "module": "sympy.logic.inference",
@@ -198,12 +184,12 @@
   {
    "module": "sympy.logic.algorithms.dpll2",
    "src": "list(l._find_model())",
-   "reason": "not-exported-api"
+   "reason": "private-api"
   },
   {
    "module": "sympy.logic.algorithms.dpll2",
    "src": "list(l._find_model())",
-   "reason": "not-exported-api"
+   "reason": "private-api"
   },
   {
    "module": "sympy.logic.algorithms.dpll2",
@@ -234,16 +220,6 @@
    "module": "sympy.logic.algorithms.dpll2",
    "src": "next(l._find_model())",
    "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.logic.algorithms.dpll2",
-   "src": "level.decision, level.var_settings, level.flipped",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.logic.algorithms.dpll2",
-   "src": "level.decision, level.var_settings, level.flipped",
-   "reason": "non-call-expression"
   },
   {
    "module": "sympy.logic.algorithms.dpll2",
@@ -280,6 +256,5 @@
    "src": "_sep_const_terms(2*x + 3*y + 2)",
    "reason": "not-exported-api"
   }
- ],
- "preservedReferences": []
+ ]
 }

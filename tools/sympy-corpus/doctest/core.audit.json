@@ -57,28 +57,14 @@
   },
   {
    "module": "sympy.core.power",
-   "src": "p.base, p.exp",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.core.power",
    "src": "powsimp(Mul(*_))",
    "reason": "reference-exception"
   },
   {
-   "module": "sympy.core.power",
-   "src": "s = expand_power_base(eq); s.is_Mul, s",
-   "reason": "statement-or-setup"
-  },
-  {
-   "module": "sympy.core.power",
-   "src": "s = expand_power_base(_[1]); s.is_Mul, s",
-   "reason": "statement-or-setup"
-  },
-  {
    "module": "sympy.core.expr",
    "src": "e._diff_wrt",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "private-attribute:_diff_wrt"
   },
   {
    "module": "sympy.core.expr",
@@ -107,11 +93,6 @@
   },
   {
    "module": "sympy.core.expr",
-   "src": "p = Poly(2*E + x*E); p",
-   "reason": "statement-or-setup"
-  },
-  {
-   "module": "sympy.core.expr",
    "src": "_[a]",
    "reason": "reference-exception"
   },
@@ -119,26 +100,6 @@
    "module": "sympy.core.expr",
    "src": "e.aseries(x, bound=3) # doctest: +SKIP",
    "reason": "upstream-skip"
-  },
-  {
-   "module": "sympy.core.expr",
-   "src": "eq",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.core.expr",
-   "src": "[eq.coeff(x, i) for i in reversed(range(4))]",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.core.expr",
-   "src": "[eq.coeff(x, i) for i in reversed(range(4))]",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.core.expr",
-   "src": "{i.could_extract_minus_sign() for i in (e, -e)}",
-   "reason": "non-call-expression"
   },
   {
    "module": "sympy.core.expr",
@@ -157,43 +118,14 @@
   },
   {
    "module": "sympy.core.expr",
-   "src": "eq.subs({x: pi, a: 2}) == eq.subs({x: pi, a: 3}) == 0",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.core.expr",
    "src": "((one - 1)**(x + 1)).is_constant() in (True, False) # could be 0 or 1",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.core.expr",
-   "src": "f(1).is_number",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.core.expr",
-   "src": "pi.is_number, pi.is_Number",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.core.expr",
-   "src": "cos(1).is_number and cos(1).is_comparable",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "Python membership (in) of the result in a Python collection of alternatives"
   },
   {
    "module": "sympy.core.expr",
    "src": "e.nseries(x, 0, 6)",
    "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.core.expr",
-   "src": "a = (6*x + 2); a.primitive()",
-   "reason": "statement-or-setup"
-  },
-  {
-   "module": "sympy.core.expr",
-   "src": "b = (x/2 + 3); b.primitive()",
-   "reason": "statement-or-setup"
   },
   {
    "module": "sympy.core.expr",
@@ -203,7 +135,8 @@
   {
    "module": "sympy.core.expr",
    "src": "[next(term) for i in range(2)]",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "next() draws from a Python iterator whose position earlier statements set"
   },
   {
    "module": "sympy.core.expr",
@@ -223,7 +156,8 @@
   {
    "module": "sympy.core.basic",
    "src": "cot(x)._args    # do not use this, use cot(x).args instead",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "private-attribute:_args"
   },
   {
    "module": "sympy.core.basic",
@@ -238,7 +172,7 @@
   {
    "module": "sympy.core.basic",
    "src": "Add._eval_subs(z*(x + y) + 3, x + y, 1) is None",
-   "reason": "non-call-expression"
+   "reason": "private-api"
   },
   {
    "module": "sympy.core.basic",
@@ -247,48 +181,14 @@
   },
   {
    "module": "sympy.core.basic",
-   "src": "Derivative(x, (y, n)).free_symbols",
-   "reason": "serialization-error"
-  },
-  {
-   "module": "sympy.core.basic",
    "src": "a.func",
    "reason": "unsupported-result-type"
   },
   {
    "module": "sympy.core.basic",
-   "src": "a.func(*a.args)",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.core.basic",
-   "src": "i = Interval.Lopen(0, 5); i",
-   "reason": "statement-or-setup"
-  },
-  {
-   "module": "sympy.core.basic",
-   "src": "expr.has_free(*(x, f(x)))",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.core.basic",
    "src": "dif.n(2)._prec",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.core.basic",
-   "src": "Basic(a + x, x).matches(Basic(a + b, c)) is None",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.core.basic",
-   "src": "e.replace(*q, exact=False)",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.core.basic",
-   "src": "e.replace(*q, exact=True)",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "private-attribute:_prec"
   },
   {
    "module": "sympy.core.basic",
@@ -347,13 +247,9 @@
   },
   {
    "module": "sympy.core.function",
-   "src": "f(x).args",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.core.function",
    "src": "f(x)._diff_wrt",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "private-attribute:_diff_wrt"
   },
   {
    "module": "sympy.core.function",
@@ -368,22 +264,26 @@
   {
    "module": "sympy.core.function",
    "src": "Derivative(f(x), x)._diff_wrt",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "private-attribute:_diff_wrt"
   },
   {
    "module": "sympy.core.function",
    "src": "Derivative(cos(x), x)._diff_wrt",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "private-attribute:_diff_wrt"
   },
   {
    "module": "sympy.core.function",
    "src": "Derivative(x + 1, x)._diff_wrt",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "private-attribute:_diff_wrt"
   },
   {
    "module": "sympy.core.function",
    "src": "Derivative(f(f(x)), x)._diff_wrt",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "private-attribute:_diff_wrt"
   },
   {
    "module": "sympy.core.function",
@@ -408,7 +308,7 @@
   {
    "module": "sympy.core.function",
    "src": "f",
-   "reason": "non-call-expression"
+   "reason": "unsupported-result-type"
   },
   {
    "module": "sympy.core.function",
@@ -417,28 +317,8 @@
   },
   {
    "module": "sympy.core.function",
-   "src": "g",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.core.function",
-   "src": "f_real(x).is_real",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.core.function",
-   "src": "f_real_inherit(x).is_real",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.core.function",
    "src": "loggamma(1/x)._eval_nseries(x,0,None)",
    "reason": "private-api"
-  },
-  {
-   "module": "sympy.core.function",
-   "src": "f(1).nargs",
-   "reason": "non-call-expression"
   },
   {
    "module": "sympy.core.function",
@@ -463,32 +343,18 @@
   {
    "module": "sympy.core.function",
    "src": "f(*p)",
-   "reason": "non-call-expression"
+   "reason": "not-exported-api"
   },
   {
    "module": "sympy.core.function",
    "src": "_.subs(f, sin).doit() == sin(x).diff(x).subs(x, 0) == cos(0)",
-   "reason": "reference-exception"
+   "reason": "non-call-expression",
+   "detail": "a part is omitted: reference-exception"
   },
   {
    "module": "sympy.core.function",
    "src": "_.doit()",
    "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.core.function",
-   "src": "s.has(x), s.has(y)",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.core.function",
-   "src": "ss.has(x), ss.has(y)",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.core.function",
-   "src": "s, ss",
-   "reason": "non-call-expression"
   },
   {
    "module": "sympy.core.function",
@@ -523,7 +389,8 @@
   {
    "module": "sympy.core.function",
    "src": "arity(lambda *x: sum(x)) is None",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "unserializable-input: function"
   },
   {
    "module": "sympy.core.function",
@@ -553,7 +420,8 @@
   {
    "module": "sympy.core.function",
    "src": "a",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "unbound-name: the name holds the result of a function that SymPy does not export"
   },
   {
    "module": "sympy.core.function",
@@ -573,7 +441,8 @@
   {
    "module": "sympy.core.function",
    "src": "type(nfloat((1, 2))) is tuple",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "Python identity (is) of two objects"
   },
   {
    "module": "sympy.core.numbers",
@@ -593,7 +462,8 @@
   {
    "module": "sympy.core.numbers",
    "src": "E is exp(1)",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "Python identity (is) of two objects"
   },
   {
    "module": "sympy.core.numbers",
@@ -623,7 +493,8 @@
   {
    "module": "sympy.core.numbers",
    "src": "(-1)**n*c*2**p",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "Python operators, comparisons or attributes of Python values, not a SymPy operation"
   },
   {
    "module": "sympy.core.numbers",
@@ -637,28 +508,15 @@
   },
   {
    "module": "sympy.core.numbers",
-   "src": "Rational(1, 2) is S.Half",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.core.numbers",
    "src": "nan is S.NaN",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.core.numbers",
-   "src": "Integer(-1) is S.NegativeOne",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.core.numbers",
-   "src": "Integer(1) is S.One",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "Python identity (is) of two objects"
   },
   {
    "module": "sympy.core.numbers",
    "src": "S.Pi",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "an attribute of the singleton registry S names a constant: no operation to verify"
   },
   {
    "module": "sympy.core.numbers",
@@ -668,27 +526,8 @@
   {
    "module": "sympy.core.numbers",
    "src": "r.p/r.q",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.core.numbers",
-   "src": "Integer(0) is S.Zero",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.core.numbers",
-   "src": "expr1",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.core.numbers",
-   "src": "expr2",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.core.numbers",
-   "src": "pi4 = pi.n(4); pi4",
-   "reason": "statement-or-setup"
+   "reason": "non-call-expression",
+   "detail": "Python operators, comparisons or attributes of Python values, not a SymPy operation"
   },
   {
    "module": "sympy.core.numbers",
@@ -723,7 +562,8 @@
   {
    "module": "sympy.core.symbol",
    "src": "x._diff_wrt",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "private-attribute:_diff_wrt"
   },
   {
    "module": "sympy.core.symbol",
@@ -772,38 +612,20 @@
   },
   {
    "module": "sympy.core.symbol",
-   "src": "disambiguate(*tup)",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.core.symbol",
-   "src": "disambiguate(*eqs)",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.core.symbol",
-   "src": "x.is_real and y.is_real and z.is_real",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.core.symbol",
    "src": "type(_[0])",
    "reason": "reference-exception"
   },
   {
    "module": "sympy.core.symbol",
    "src": "x # noqa: F821",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "unbound-name: the name is imported or injected into the namespace, not bound by a call of the doctest"
   },
   {
    "module": "sympy.core.symbol",
    "src": "abc # noqa: F821",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.core.symbol",
-   "src": "x.is_real and y.is_real # noqa: F821",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "unbound-name: the name is imported or injected into the namespace, not bound by a call of the doctest"
   },
   {
    "module": "sympy.core.relational",
@@ -818,7 +640,8 @@
   {
    "module": "sympy.core.relational",
    "src": "Eq(True, 1), True == 1",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "Python operators, comparisons or attributes of Python values, not a SymPy operation"
   },
   {
    "module": "sympy.core.relational",
@@ -838,12 +661,14 @@
   {
    "module": "sympy.core.relational",
    "src": "'%s >= %s is the same as %s <= %s' % (e.gts, e.lts, e.lts, e.gts)",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "Python string formatting of several values"
   },
   {
    "module": "sympy.core.relational",
    "src": "for f in [Ge, Gt, Le, Lt]:  # convenience wrappers\n    print(f(x, 2))",
-   "reason": "statement-or-setup"
+   "reason": "statement-or-setup",
+   "detail": "a part is omitted: not-exported-api"
   },
   {
    "module": "sympy.core.relational",
@@ -852,18 +677,15 @@
   },
   {
    "module": "sympy.core.relational",
-   "src": "e = x < 1; e",
-   "reason": "statement-or-setup"
-  },
-  {
-   "module": "sympy.core.relational",
    "src": "e == x < 1  # expecting True, too",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "a Python chained comparison"
   },
   {
    "module": "sympy.core.relational",
    "src": "e != x < 1  # expecting False",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "a Python chained comparison"
   },
   {
    "module": "sympy.core.relational",
@@ -873,32 +695,25 @@
   {
    "module": "sympy.core.relational",
    "src": "e = x < y < z",
-   "reason": "statement-or-setup"
+   "reason": "statement-or-setup",
+   "detail": "SymPy 1.14 gives no usable expected value: the example raises"
   },
   {
    "module": "sympy.core.relational",
    "src": "type( e )",
    "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.core.relational",
-   "src": "e",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.core.relational",
-   "src": "(x < y) and (y < z)",
-   "reason": "reference-exception"
   },
   {
    "module": "sympy.core.relational",
    "src": "'%s >= %s is the same as %s <= %s' % (e.gts, e.lts, e.lts, e.gts)",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "Python string formatting of several values"
   },
   {
    "module": "sympy.core.relational",
    "src": "for f in [Ge, Gt, Le, Lt]:  # convenience wrappers\n    print(f(x, 2))",
-   "reason": "statement-or-setup"
+   "reason": "statement-or-setup",
+   "detail": "a part is omitted: not-exported-api"
   },
   {
    "module": "sympy.core.relational",
@@ -907,18 +722,15 @@
   },
   {
    "module": "sympy.core.relational",
-   "src": "e = x < 1; e",
-   "reason": "statement-or-setup"
-  },
-  {
-   "module": "sympy.core.relational",
    "src": "e == x < 1  # expecting True, too",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "a Python chained comparison"
   },
   {
    "module": "sympy.core.relational",
    "src": "e != x < 1  # expecting False",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "a Python chained comparison"
   },
   {
    "module": "sympy.core.relational",
@@ -928,22 +740,13 @@
   {
    "module": "sympy.core.relational",
    "src": "e = x < y < z",
-   "reason": "statement-or-setup"
+   "reason": "statement-or-setup",
+   "detail": "SymPy 1.14 gives no usable expected value: the example raises"
   },
   {
    "module": "sympy.core.relational",
    "src": "type( e )",
    "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.core.relational",
-   "src": "e",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.core.relational",
-   "src": "(x < y) and (y < z)",
-   "reason": "reference-exception"
   },
   {
    "module": "sympy.core.relational",
@@ -993,12 +796,14 @@
   {
    "module": "sympy.core.relational",
    "src": "'%s >= %s is the same as %s <= %s' % (e.gts, e.lts, e.lts, e.gts)",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "Python string formatting of several values"
   },
   {
    "module": "sympy.core.relational",
    "src": "for f in [Ge, Gt, Le, Lt]:  # convenience wrappers\n    print(f(x, 2))",
-   "reason": "statement-or-setup"
+   "reason": "statement-or-setup",
+   "detail": "a part is omitted: not-exported-api"
   },
   {
    "module": "sympy.core.relational",
@@ -1007,18 +812,15 @@
   },
   {
    "module": "sympy.core.relational",
-   "src": "e = x < 1; e",
-   "reason": "statement-or-setup"
-  },
-  {
-   "module": "sympy.core.relational",
    "src": "e == x < 1  # expecting True, too",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "a Python chained comparison"
   },
   {
    "module": "sympy.core.relational",
    "src": "e != x < 1  # expecting False",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "a Python chained comparison"
   },
   {
    "module": "sympy.core.relational",
@@ -1028,32 +830,25 @@
   {
    "module": "sympy.core.relational",
    "src": "e = x < y < z",
-   "reason": "statement-or-setup"
+   "reason": "statement-or-setup",
+   "detail": "SymPy 1.14 gives no usable expected value: the example raises"
   },
   {
    "module": "sympy.core.relational",
    "src": "type( e )",
    "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.core.relational",
-   "src": "e",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.core.relational",
-   "src": "(x < y) and (y < z)",
-   "reason": "reference-exception"
   },
   {
    "module": "sympy.core.relational",
    "src": "'%s >= %s is the same as %s <= %s' % (e.gts, e.lts, e.lts, e.gts)",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "Python string formatting of several values"
   },
   {
    "module": "sympy.core.relational",
    "src": "for f in [Ge, Gt, Le, Lt]:  # convenience wrappers\n    print(f(x, 2))",
-   "reason": "statement-or-setup"
+   "reason": "statement-or-setup",
+   "detail": "a part is omitted: not-exported-api"
   },
   {
    "module": "sympy.core.relational",
@@ -1062,18 +857,15 @@
   },
   {
    "module": "sympy.core.relational",
-   "src": "e = x < 1; e",
-   "reason": "statement-or-setup"
-  },
-  {
-   "module": "sympy.core.relational",
    "src": "e == x < 1  # expecting True, too",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "a Python chained comparison"
   },
   {
    "module": "sympy.core.relational",
    "src": "e != x < 1  # expecting False",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "a Python chained comparison"
   },
   {
    "module": "sympy.core.relational",
@@ -1083,37 +875,18 @@
   {
    "module": "sympy.core.relational",
    "src": "e = x < y < z",
-   "reason": "statement-or-setup"
+   "reason": "statement-or-setup",
+   "detail": "SymPy 1.14 gives no usable expected value: the example raises"
   },
   {
    "module": "sympy.core.relational",
    "src": "type( e )",
    "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.core.relational",
-   "src": "e",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.core.relational",
-   "src": "(x < y) and (y < z)",
-   "reason": "reference-exception"
   },
   {
    "module": "sympy.core.evalf",
    "src": "N(_, 4)",
    "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.core.evalf",
-   "src": "n, (log(n)/log(2)).evalf(2), fastlog((s, m, e, bc))",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.core.evalf",
-   "src": "z, p",
-   "reason": "non-call-expression"
   },
   {
    "module": "sympy.core.exprtools",
@@ -1257,11 +1030,6 @@
   },
   {
    "module": "sympy.core.sympify",
-   "src": "2*(x + y), -(x + 1)",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.core.sympify",
    "src": "sympify(\"x***2\")",
    "reason": "reference-exception"
   },
@@ -1287,13 +1055,9 @@
   },
   {
    "module": "sympy.core.intfunc",
-   "src": "x, y, g",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.core.intfunc",
    "src": "x*100 + y*2004",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "Python operators, comparisons or attributes of Python values, not a SymPy operation"
   },
   {
    "module": "sympy.core.intfunc",
@@ -1323,12 +1087,8 @@
   {
    "module": "sympy.core.containers",
    "src": "for key in D:\n   if key == 1:\n       print('%s %s' % (key, D[key]))",
-   "reason": "statement-or-setup"
-  },
-  {
-   "module": "sympy.core.containers",
-   "src": "Tuple(a, b, c)[1:]",
-   "reason": "non-call-expression"
+   "reason": "statement-or-setup",
+   "detail": "Python control flow or statements compute the printed value"
   },
   {
    "module": "sympy.core.containers",
@@ -1352,23 +1112,8 @@
   },
   {
    "module": "sympy.core.traversal",
-   "src": "list(iterargs(Integral(f(x), (f(x), 1))))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.core.traversal",
-   "src": "list(iterfreeargs(Integral(f(x), (f(x), 1))))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.core.traversal",
    "src": "list(postorder_traversal(w + (x + y)*z)) # doctest: +SKIP",
    "reason": "upstream-skip"
-  },
-  {
-   "module": "sympy.core.traversal",
-   "src": "list(postorder_traversal(w + (x + y)*z, keys=True))",
-   "reason": "not-exported-api"
   },
   {
    "module": "sympy.core.traversal",
@@ -1377,33 +1122,14 @@
   },
   {
    "module": "sympy.core.traversal",
-   "src": "list(preorder_traversal((x + y)*z, keys=True))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.core.traversal",
    "src": "for i in pt:\n    print(i)\n    if i == x + y*z:\n            pt.skip()",
-   "reason": "statement-or-setup"
-  },
-  {
-   "module": "sympy.core.traversal",
-   "src": "list(walk(Min(x, Max(y, Min(1, z))), Min))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.core.traversal",
-   "src": "list(walk(Min(x, Max(y, Min(1, z))), Min, Max))",
-   "reason": "not-exported-api"
+   "reason": "statement-or-setup",
+   "detail": "Python control flow or statements compute the printed value"
   },
   {
    "module": "sympy.core.sorting",
    "src": "sorted(a, key=default_sort_key)",
    "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.core.sorting",
-   "src": "a.sort(key=default_sort_key); a[0]",
-   "reason": "statement-or-setup"
   },
   {
    "module": "sympy.core.sorting",
@@ -1432,18 +1158,9 @@
   },
   {
    "module": "sympy.core.sorting",
-   "src": "list(ordered([y + 2, x + 2, x**2 + y + 3],\n   count_ops, default=False, warn=False))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.core.sorting",
-   "src": "list(ordered([y + 2, x + 2, x**2 + y + 3]))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.core.sorting",
    "src": "list(ordered(seq, keys, default=False, warn=False))",
-   "reason": "not-exported-api"
+   "reason": "non-call-expression",
+   "detail": "unserializable-input: function"
   },
   {
    "module": "sympy.core.sorting",
@@ -1467,28 +1184,26 @@
   },
   {
    "module": "sympy.core.operations",
-   "src": "Mul(*e.args[1:])",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.core.operations",
    "src": "e._new_rawargs(*e.args[1:])  # the same as above, but faster",
-   "reason": "non-call-expression"
+   "reason": "private-api"
   },
   {
    "module": "sympy.core.operations",
    "src": "m = (x*y)._new_rawargs(S.One, x); m",
-   "reason": "statement-or-setup"
+   "reason": "non-call-expression",
+   "detail": "unbound-name: the name holds the result of a private function or method"
   },
   {
    "module": "sympy.core.operations",
    "src": "my_join(2, 3) == my_join(3, 2)",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "unserializable-input: my_join"
   },
   {
    "module": "sympy.core.operations",
    "src": "my_join(2, my_join(3, 4)) == my_join(2, 3, 4)",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "unserializable-input: my_join"
   },
   {
    "module": "sympy.core.operations",
@@ -1503,12 +1218,14 @@
   {
    "module": "sympy.core.parameters",
    "src": "with _exp_is_pow(True): print(type(exp(x)))",
-   "reason": "statement-or-setup"
+   "reason": "statement-or-setup",
+   "detail": "a private context manager sets the global state"
   },
   {
    "module": "sympy.core.parameters",
    "src": "with _exp_is_pow(False): print(type(exp(x)))",
-   "reason": "statement-or-setup"
+   "reason": "statement-or-setup",
+   "detail": "a private context manager sets the global state"
   },
   {
    "module": "sympy.core.parameters",
@@ -1523,17 +1240,13 @@
   {
    "module": "sympy.core.parameters",
    "src": "with distribute(False):\n    print(2*(x + 1))",
-   "reason": "statement-or-setup"
+   "reason": "statement-or-setup",
+   "detail": "a context manager that the replay does not have sets the global state"
   },
   {
    "module": "sympy.core.parameters",
    "src": "print(x + x)",
    "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.core.parameters",
-   "src": "with evaluate(False):\n    print(x + x)",
-   "reason": "statement-or-setup"
   },
   {
    "module": "sympy.core.random",
@@ -1548,7 +1261,8 @@
   {
    "module": "sympy.core.random",
    "src": "ri(1, 3), ri(1, 3)",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "a part is omitted: not-exported-api"
   },
   {
    "module": "sympy.core.random",
@@ -1563,7 +1277,8 @@
   {
    "module": "sympy.core.random",
    "src": "rr(3), rr(3)",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "a part is omitted: not-exported-api"
   },
   {
    "module": "sympy.core.random",
@@ -1578,47 +1293,44 @@
   {
    "module": "sympy.core.singleton",
    "src": "Basic() is Basic()",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "Python identity (is) of two objects"
   },
   {
    "module": "sympy.core.singleton",
    "src": "MySingleton() is MySingleton()",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "Python identity (is) of two objects"
   },
   {
    "module": "sympy.core.singleton",
    "src": "S.MySingleton is MySingleton()",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.core.singleton",
-   "src": "a is S.Zero",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "Python identity (is) of two objects"
   },
   {
    "module": "sympy.core.singleton",
    "src": "x is S.Zero",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.core.assumptions",
-   "src": "x = Symbol('x', real=True); x",
-   "reason": "statement-or-setup"
+   "reason": "non-call-expression",
+   "detail": "Python identity (is) of two objects"
   },
   {
    "module": "sympy.core.assumptions",
    "src": "eq._assumptions",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "private-attribute:_assumptions"
   },
   {
    "module": "sympy.core.assumptions",
    "src": "eq._assumptions",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "private-attribute:_assumptions"
   },
   {
    "module": "sympy.core.assumptions",
    "src": "Symbol('x', prime=True, even=True)._assumptions_orig",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "private-attribute:_assumptions_orig"
   },
   {
    "module": "sympy.core.kind",
@@ -1687,18 +1399,15 @@
   },
   {
    "module": "sympy.core.logic",
-   "src": "fuzzy_bool(x), fuzzy_bool(None)",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.core.logic",
    "src": "bool(x), bool(None)",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "the Python builtin bool() computes the displayed value"
   },
   {
    "module": "sympy.core.operations",
    "src": "add(a, b) == NewAdd(a, b)",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "unserializable-input: NewExpr"
   },
   {
    "module": "sympy.core.kind",
@@ -1730,6 +1439,5 @@
    "src": "Mul._kind_dispatcher(MatrixKind(NumberKind), MatrixKind(UndefinedKind))",
    "reason": "reference-exception"
   }
- ],
- "preservedReferences": []
+ ]
 }

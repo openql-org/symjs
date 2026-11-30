@@ -97,28 +97,8 @@
   },
   {
    "module": "sympy.functions.elementary.miscellaneous",
-   "src": "[rootof(x**2 - 1, i) for i in range(2)]",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.functions.elementary.miscellaneous",
-   "src": "[rootof(x**3 - 1,i) for i in range(3)]",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.functions.elementary.miscellaneous",
-   "src": "[rootof(x**4 - 1,i) for i in range(4)]",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.functions.elementary.miscellaneous",
    "src": "real_root(_)",
    "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.functions.elementary.miscellaneous",
-   "src": "[rootof(x**2-3,i) for i in (0,1)]",
-   "reason": "non-call-expression"
   },
   {
    "module": "sympy.functions.elementary.miscellaneous",
@@ -127,28 +107,8 @@
   },
   {
    "module": "sympy.functions.elementary.piecewise",
-   "src": "cond = (x < y).subs(x, Piecewise((2, x < 0), (3, True))); cond",
-   "reason": "statement-or-setup"
-  },
-  {
-   "module": "sympy.functions.elementary.piecewise",
-   "src": "folded_cond = piecewise_fold(cond); folded_cond",
-   "reason": "statement-or-setup"
-  },
-  {
-   "module": "sympy.functions.elementary.piecewise",
    "src": "piecewise_fold(_)",
    "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.functions.elementary.piecewise",
-   "src": "Piecewise(*args, evaluate=False)",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.functions.elementary.piecewise",
-   "src": "Piecewise(*args)",
-   "reason": "non-call-expression"
   },
   {
    "module": "sympy.functions.elementary.piecewise",
@@ -178,14 +138,8 @@
   {
    "module": "sympy.functions.elementary._trigonometric_special",
    "src": "out",
-   "reason": "non-call-expression"
-  }
- ],
- "preservedReferences": [
-  {
-   "module": "sympy.functions.elementary.complexes",
-   "src": "arg(arg(arg(real)))",
-   "reason": "Preserve established anonymous Dummy names, simultaneous replacement-map order or the recorded external real sample."
+   "reason": "non-call-expression",
+   "detail": "reassigned-name: Python statements rebound the name after the call that produced its value"
   }
  ]
 }

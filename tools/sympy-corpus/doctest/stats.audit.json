@@ -58,12 +58,8 @@
   {
    "module": "sympy.stats.rv",
    "src": "samp > 0",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.stats.rv",
-   "src": "[sam in N.pspace.domain.set for sam in samp_list]",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "Python operators, comparisons or attributes of Python values, not a SymPy operation"
   },
   {
    "module": "sympy.stats.rv",
@@ -78,17 +74,13 @@
   {
    "module": "sympy.stats.rv",
    "src": "[sam in G.pspace.domain.set for sam in samp_list]",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "unserializable-input: int64"
   },
   {
    "module": "sympy.stats.rv",
    "src": "samp_list # doctest: +SKIP",
    "reason": "upstream-skip"
-  },
-  {
-   "module": "sympy.stats.rv",
-   "src": "[tuple(sam) in MN.pspace.domain.set for sam in samp_list]",
-   "reason": "non-call-expression"
   },
   {
    "module": "sympy.stats.rv",
@@ -108,24 +100,13 @@
   {
    "module": "sympy.stats.stochastic_process_types",
    "src": "for states, is_recurrent, period in classes:\n    states, is_recurrent, period",
-   "reason": "statement-or-setup"
-  },
-  {
-   "module": "sympy.stats.stochastic_process_types",
-   "src": "N.lamda, M.lamda",
-   "reason": "non-call-expression"
+   "reason": "statement-or-setup",
+   "detail": "Python operators, comparisons or attributes of Python values, not a SymPy operation"
   },
   {
    "module": "sympy.stats.stochastic_process_types",
    "src": "get_timerv_swaps((X(t)**2 + X(d)**2), Contains(t, Interval.Lopen(0, 1))\n& Contains(d, Interval.Ropen(1, 4))) # doctest: +SKIP",
    "reason": "upstream-skip"
-  }
- ],
- "preservedReferences": [
-  {
-   "module": "sympy.stats.rv",
-   "src": "samp in N.pspace.domain.set",
-   "reason": "Preserve established anonymous Dummy names, simultaneous replacement-map order or the recorded external real sample."
   }
  ]
 }

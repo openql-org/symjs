@@ -2,16 +2,6 @@
  "omitted": [
   {
    "module": "sympy.tensor.tensor",
-   "src": "t = p(a) + q(a); t",
-   "reason": "statement-or-setup"
-  },
-  {
-   "module": "sympy.tensor.tensor",
-   "src": "t",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.tensor.tensor",
    "src": "A(mu, -nu)",
    "reason": "not-exported-api"
   },
@@ -32,13 +22,9 @@
   },
   {
    "module": "sympy.tensor.tensor",
-   "src": "t = A(i, k)*B(-k, -j); t",
-   "reason": "statement-or-setup"
-  },
-  {
-   "module": "sympy.tensor.tensor",
    "src": "t",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "unbound-name: the name holds the result of a function that SymPy does not export"
   },
   {
    "module": "sympy.tensor.tensor",
@@ -81,21 +67,6 @@
    "reason": "private-api"
   },
   {
-   "module": "sympy.tensor.array.dense_ndim_array",
-   "src": "a",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.tensor.array.dense_ndim_array",
-   "src": "b",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.tensor.array.dense_ndim_array",
-   "src": "a",
-   "reason": "non-call-expression"
-  },
-  {
    "module": "sympy.tensor.array.ndim_array",
    "src": "NDimArray([1,2,3]).kind",
    "reason": "unsupported-result-type"
@@ -118,12 +89,8 @@
   {
    "module": "sympy.tensor.array.ndim_array",
    "src": "boolA.kind is ArrayKind(NumberKind)",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.tensor.array.ndim_array",
-   "src": "c",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "Python identity (is) of two objects"
   },
   {
    "module": "sympy.tensor.array.ndim_array",
@@ -136,66 +103,6 @@
    "reason": "unsupported-result-type"
   },
   {
-   "module": "sympy.tensor.array.arrayop",
-   "src": "[i for i in Flatten(A)]",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.tensor.indexed",
-   "src": "idx = Idx('qwerty'); idx",
-   "reason": "statement-or-setup"
-  },
-  {
-   "module": "sympy.tensor.indexed",
-   "src": "idx.lower, idx.upper",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.tensor.indexed",
-   "src": "idx = Idx(i, (L, U)); idx",
-   "reason": "statement-or-setup"
-  },
-  {
-   "module": "sympy.tensor.indexed",
-   "src": "idx.lower, idx.upper",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.tensor.indexed",
-   "src": "idx = Idx(i, n); idx.lower, idx.upper",
-   "reason": "statement-or-setup"
-  },
-  {
-   "module": "sympy.tensor.indexed",
-   "src": "idx = Idx(i, 4); idx.lower, idx.upper",
-   "reason": "statement-or-setup"
-  },
-  {
-   "module": "sympy.tensor.indexed",
-   "src": "idx = Idx(i, oo); idx.lower, idx.upper",
-   "reason": "statement-or-setup"
-  },
-  {
-   "module": "sympy.tensor.indexed",
-   "src": "Idx('j').lower is None",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.tensor.indexed",
-   "src": "Idx('j').upper is None",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.tensor.indexed",
-   "src": "q.rank == len(q.indices)",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.tensor.indexed",
-   "src": "A = IndexedBase('A'); A",
-   "reason": "statement-or-setup"
-  },
-  {
    "module": "sympy.tensor.indexed",
    "src": "type(A)",
    "reason": "not-exported-api"
@@ -204,11 +111,6 @@
    "module": "sympy.tensor.indexed",
    "src": "type(A[i, j, 2])",
    "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.tensor.array.sparse_ndim_array",
-   "src": "a",
-   "reason": "non-call-expression"
   },
   {
    "module": "sympy.tensor.index_methods",
@@ -293,7 +195,8 @@
   {
    "module": "sympy.tensor.array.expressions.array_expressions",
    "src": "cg",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "unbound-name: the name holds the result of a function that SymPy does not export"
   },
   {
    "module": "sympy.tensor.array.expressions.array_expressions",
@@ -313,7 +216,8 @@
   {
    "module": "sympy.tensor.array.expressions.array_expressions",
    "src": "cg",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "unbound-name: the name holds the result of a function that SymPy does not export"
   },
   {
    "module": "sympy.tensor.array.expressions.array_expressions",
@@ -330,6 +234,5 @@
    "src": "shape(Integral(x, x))",
    "reason": "reference-exception"
   }
- ],
- "preservedReferences": []
+ ]
 }

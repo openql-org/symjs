@@ -471,7 +471,7 @@ class ExtractTests(unittest.TestCase):
             global_assumptions.clear()
             global_assumptions.update(before)
 
-    def test_any_intervening_non_display_invalidates_the_assignment(self):
+    def test_a_name_keeps_its_call_until_statements_rebind_it(self):
         intervening = [
             "a = 3", "x = 10", "a.append(3)", "del x", "import math",
             "factor(4)\n4", "other\n7", "pass", "raise ValueError()",
@@ -485,9 +485,17 @@ class ExtractTests(unittest.TestCase):
                     ">>> a, other = [1], 7\n>>> x, w = symbols('x w')\n>>> x\nx\n"
                     f">>> {statement}\n>>> w\nw\n")
                 self.assertIn("x", [c["src"] for c in corpus["cases"]])
+                case = next(c for c in corpus["cases"] if c["src"] == "w")
+                self.assertEqual((case["fn"], case["pick"], case["args"]), ("symbols", 1, [extract.ser("x w")]))
+        for statement in ["w = 7", "w = [w]"]:
+            with self.subTest(statement=statement):
+                corpus = self.extract_examples(
+                    ">>> x, w = symbols('x w')\n>>> x\nx\n"
+                    f">>> {statement}\n>>> w\nw\n")
                 self.assertNotIn("w", [c["src"] for c in corpus["cases"]])
-                self.assertIn({"module": "sympy.core.expr", "src": "w", "reason": "non-call-expression"},
-                              corpus["extraction"]["omitted"])
+                record = next(r for r in corpus["extraction"]["omitted"] if r["src"] == "w")
+                self.assertEqual(record["reason"], "non-call-expression")
+                self.assertTrue(record["detail"].startswith("unbound-name: "))
 
     def test_assignments_do_not_leak_between_doctests_or_without_output(self):
         corpus = self.extract_examples([">>> x = factor(2)\n>>> x\n", ">>> x\nx\n"])
@@ -495,7 +503,7 @@ class ExtractTests(unittest.TestCase):
 
     def test_assignment_capture_rejects_unsupported_targets_and_nonpublic_calls(self):
         assignments = [
-            "x = factor(*[2])", "x = factor(2, **{})", "x = int(2)",
+            "x = factor(2, **{})", "x = int(2)",
             "x = Symbol('x')._hashable_content()", "x = 1 + 2",
             "x = y = factor(2)", "x, *tail = symbols('x y')",
             "(x, (y, z)) = (Symbol('x'), symbols('y z'))",

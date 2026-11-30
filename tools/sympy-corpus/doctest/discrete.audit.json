@@ -110,6 +110,5 @@
    "src": "ntt(_, prime=3*2**8 + 1)",
    "reason": "reference-exception"
   }
- ],
- "preservedReferences": []
+ ]
 }

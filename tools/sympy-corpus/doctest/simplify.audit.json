@@ -22,21 +22,6 @@
   },
   {
    "module": "sympy.simplify.simplify",
-   "src": "eq_x, reps = posify([eq, x]); eq_x",
-   "reason": "statement-or-setup"
-  },
-  {
-   "module": "sympy.simplify.simplify",
-   "src": "solve(*eq_x)",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.simplify.simplify",
-   "src": "separatevars(2*x + y*sin(x), symbols=(x, y), dict=True) is None",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.simplify.simplify",
    "src": "signsimp(_)",
    "reason": "reference-exception"
   },
@@ -44,21 +29,11 @@
    "module": "sympy.simplify.simplify",
    "src": "signsimp(_)",
    "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.simplify.simplify",
-   "src": "a",
-   "reason": "non-call-expression"
   },
   {
    "module": "sympy.simplify.simplify",
    "src": "cancel(_)",
    "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.simplify.simplify",
-   "src": "count_ops(simplify(root, ratio=oo)) > count_ops(root)",
-   "reason": "non-call-expression"
   },
   {
    "module": "sympy.simplify.simplify",
@@ -73,17 +48,13 @@
   {
    "module": "sympy.simplify.simplify",
    "src": "15./8 > 1.7 # 1.7 is the default ratio",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "Python operators, comparisons or attributes of Python values, not a SymPy operation"
   },
   {
    "module": "sympy.simplify.radsimp",
    "src": "_split_gcd(55, 35, 22, 14, 77, 10)",
    "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.simplify.radsimp",
-   "src": "ans = radsimp(1/(y*r2 + x*r2 + a*r5 + b*r5)); pprint(ans)",
-   "reason": "statement-or-setup"
   },
   {
    "module": "sympy.simplify.powsimp",
@@ -133,7 +104,8 @@
   {
    "module": "sympy.simplify.fu",
    "src": "for s in (0, pi/6, pi/4, pi/3, pi/2):\n   print('%s %s %s %s' % (cos(s), sin(s), tan(s), cot(s)))",
-   "reason": "statement-or-setup"
+   "reason": "statement-or-setup",
+   "detail": "Python string formatting of several values"
   },
   {
    "module": "sympy.simplify.fu",
@@ -238,7 +210,8 @@
   {
    "module": "sympy.simplify.cse_main",
    "src": "for i in defs:\n  print(i)",
-   "reason": "statement-or-setup"
+   "reason": "statement-or-setup",
+   "detail": "unbound-name: the name holds a value that Python statements build"
   },
   {
    "module": "sympy.simplify.cse_main",
@@ -249,11 +222,6 @@
    "module": "sympy.simplify.cse_main",
    "src": "print((k, v.as_unevaluated_basic()))",
    "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.simplify.cse_main",
-   "src": "for l, r in reps_toposort([(x, y + 1), (y, 2)]):\n    print(Eq(l, r))",
-   "reason": "statement-or-setup"
   },
   {
    "module": "sympy.simplify.hyperexpand",
@@ -320,6 +288,5 @@
    "src": "reduce_order(Hyper_Function((2, 4), (3, 3)))",
    "reason": "unstable-result-representation"
   }
- ],
- "preservedReferences": []
+ ]
 }

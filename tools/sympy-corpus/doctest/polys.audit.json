@@ -32,16 +32,6 @@
   },
   {
    "module": "sympy.polys.polytools",
-   "src": "list(G.fglm('lex'))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.polytools",
-   "src": "list(groebner(F, x, y, order='lex'))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.polytools",
    "src": "expand(sum(q*g for q, g in zip(Q, G)) + r)",
    "reason": "reference-exception"
   },
@@ -208,32 +198,26 @@
   {
    "module": "sympy.polys.polytools",
    "src": "f",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "unbound-name: the name holds a Python value"
   },
   {
    "module": "sympy.polys.polytools",
    "src": "g",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "unbound-name: the name holds a Python value"
   },
   {
    "module": "sympy.polys.polytools",
    "src": "factors = _torational_factor_list(p, x); factors",
-   "reason": "statement-or-setup"
+   "reason": "non-call-expression",
+   "detail": "unbound-name: the name holds the result of a private function or method"
   },
   {
    "module": "sympy.polys.polytools",
    "src": "factors = _torational_factor_list(p, x); factors",
-   "reason": "statement-or-setup"
-  },
-  {
-   "module": "sympy.polys.polytools",
-   "src": "for r in all_roots(p): print(r)",
-   "reason": "statement-or-setup"
-  },
-  {
-   "module": "sympy.polys.polytools",
-   "src": "[r.evalf(3) for r in all_roots(p)]",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "unbound-name: the name holds the result of a private function or method"
   },
   {
    "module": "sympy.polys.polytools",
@@ -262,43 +246,8 @@
   },
   {
    "module": "sympy.polys.polytools",
-   "src": "[r.evalf(3) for r in real_roots(p)]",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.polytools",
-   "src": "[r.evalf(5) for r in roots(p, multiple=True)]",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.polytools",
-   "src": "[r.evalf(5) for r in real_roots(p, x)]",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.polytools",
-   "src": "[r.is_real for r in roots(p, multiple=True)]",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.polytools",
-   "src": "[r.is_real for r in real_roots(p)]",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.polytools",
    "src": "real_roots(p)",
    "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.polys.polytools",
-   "src": "lc, r",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.polytools",
-   "src": "g",
-   "reason": "non-call-expression"
   },
   {
    "module": "sympy.polys.polyroots",
@@ -324,11 +273,6 @@
    "module": "sympy.polys.polyroots",
    "src": "sorted(str(tmp.evalf(n=2)) for tmp in r)",
    "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.polyfuncs",
-   "src": "[(i,interpolate((a, b), i)) for i in range(1, 4)]",
-   "reason": "non-call-expression"
   },
   {
    "module": "sympy.polys.orthopolys",
@@ -378,62 +322,38 @@
   {
    "module": "sympy.polys.numberfields.minpoly",
    "src": "p = _separate_sq(p); p",
-   "reason": "statement-or-setup"
+   "reason": "non-call-expression",
+   "detail": "unbound-name: the name holds the result of a private function or method"
   },
   {
    "module": "sympy.polys.numberfields.minpoly",
    "src": "p = _separate_sq(p); p",
-   "reason": "statement-or-setup"
+   "reason": "non-call-expression",
+   "detail": "unbound-name: the name holds the result of a private function or method"
   },
   {
    "module": "sympy.polys.numberfields.minpoly",
    "src": "p = _separate_sq(p); p",
-   "reason": "statement-or-setup"
+   "reason": "non-call-expression",
+   "detail": "unbound-name: the name holds the result of a private function or method"
   },
   {
    "module": "sympy.polys.polyutils",
    "src": "some.foo, some.bar",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "Python operators, comparisons or attributes of Python values, not a SymPy operation"
   },
   {
    "module": "sympy.polys.polyutils",
    "src": "some2.foo, some2.bar",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.appellseqs",
-   "src": "[andre_poly(n, 0) for n in range(11)]",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.appellseqs",
-   "src": "[euler(n) for n in range(11)]",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.appellseqs",
-   "src": "[andre_poly(n-1, 1) * n / (4**n - 2**n) for n in range(1, 11)]",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.appellseqs",
-   "src": "[bernoulli(n) for n in range(1, 11)]",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.appellseqs",
-   "src": "[-andre_poly(n-1, -1) * n / (-2)**(n-1) for n in range(1, 11)]",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.appellseqs",
-   "src": "[genocchi(n) for n in range(1, 11)]",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "Python operators, comparisons or attributes of Python values, not a SymPy operation"
   },
   {
    "module": "sympy.polys.appellseqs",
    "src": "[abs(andre_poly(n, n%2)) for n in range(11)]",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "the Python builtin abs() computes the displayed value"
   },
   {
    "module": "sympy.polys.appellseqs",
@@ -456,81 +376,6 @@
    "reason": "upstream-skip"
   },
   {
-   "module": "sympy.polys.dispersion",
-   "src": "sorted(dispersionset(fp))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.dispersion",
-   "src": "sorted(dispersionset(fp, gp))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.dispersion",
-   "src": "sorted(dispersionset(gp, fp))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.dispersion",
-   "src": "sorted(dispersionset(fp, gp))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.dispersion",
-   "src": "sorted(dispersionset(gp, fp))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.dispersion",
-   "src": "sorted(dispersionset(fp))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.dispersion",
-   "src": "sorted(dispersionset(fp))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.dispersion",
-   "src": "sorted(dispersionset(fp, gp))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.dispersion",
-   "src": "sorted(dispersionset(gp, fp))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.dispersion",
-   "src": "sorted(dispersionset(fp, gp))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.dispersion",
-   "src": "sorted(dispersionset(gp, fp))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.dispersion",
-   "src": "sorted(dispersionset(fp))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.heuristicgcd",
-   "src": "h, cff, cfg",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.heuristicgcd",
-   "src": "cff*h == f",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.heuristicgcd",
-   "src": "cfg*h == g",
-   "reason": "non-call-expression"
-  },
-  {
    "module": "sympy.polys.modulargcd",
    "src": "_LC(f)",
    "reason": "not-exported-api"
@@ -548,47 +393,20 @@
   {
    "module": "sympy.polys.modulargcd",
    "src": "hpq",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.modulargcd",
-   "src": "hpq.trunc_ground(p) == hp",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.modulargcd",
-   "src": "hpq.trunc_ground(q) == hq",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "unbound-name: the name holds the result of a private function or method"
   },
   {
    "module": "sympy.polys.modulargcd",
    "src": "hpq",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.modulargcd",
-   "src": "hpq.trunc_ground(p) == hp",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.modulargcd",
-   "src": "hpq.trunc_ground(q) == hq",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "unbound-name: the name holds the result of a private function or method"
   },
   {
    "module": "sympy.polys.modulargcd",
    "src": "hpq",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.modulargcd",
-   "src": "hpq.trunc_ground(p) == hp",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.modulargcd",
-   "src": "hpq.trunc_ground(q) == hq",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "unbound-name: the name holds the result of a private function or method"
   },
   {
    "module": "sympy.polys.modulargcd",
@@ -624,66 +442,6 @@
    "module": "sympy.polys.modulargcd",
    "src": "_primitive(f, p)",
    "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.modulargcd",
-   "src": "cff * h == f",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.modulargcd",
-   "src": "cfg * h == g",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.modulargcd",
-   "src": "cff * h == f",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.modulargcd",
-   "src": "cfg * h == g",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.modulargcd",
-   "src": "cff * h == f",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.modulargcd",
-   "src": "cfg * h == g",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.modulargcd",
-   "src": "cff * h == f",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.modulargcd",
-   "src": "cfg * h == g",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.modulargcd",
-   "src": "cff * h == f",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.modulargcd",
-   "src": "cfg * h == g",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.modulargcd",
-   "src": "cff * h == f",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.modulargcd",
-   "src": "cfg * h == g",
-   "reason": "non-call-expression"
   },
   {
    "module": "sympy.polys.monomials",
@@ -693,11 +451,6 @@
   {
    "module": "sympy.polys.monomials",
    "src": "sorted(itermonomials([x, y], 3), key=monomial_key('grlex', [y, x]))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.monomials",
-   "src": "set(itermonomials([a, b, x], 2))",
    "reason": "not-exported-api"
   },
   {
@@ -721,24 +474,16 @@
    "reason": "not-exported-api"
   },
   {
-   "module": "sympy.polys.monomials",
-   "src": "monomial_div((3, 4, 1), (1, 2, 2)) is None",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.orderings",
-   "src": "ilex((5,)) < ilex((0,))",
-   "reason": "non-call-expression"
-  },
-  {
    "module": "sympy.polys.orderings",
    "src": "P((2, 1, 1, 0, 0)) > P((1, 10, 0, 2, 0))",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "a part is omitted: not-exported-api"
   },
   {
    "module": "sympy.polys.orderings",
    "src": "P((2, 1, 1, 0, 0)) < P((2, 1, 0, 2, 0))",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "a part is omitted: not-exported-api"
   },
   {
    "module": "sympy.polys.polyoptions",
@@ -747,38 +492,13 @@
   },
   {
    "module": "sympy.polys.puiseux",
-   "src": "p",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.puiseux",
    "src": "isinstance(_, Expr)",
    "reason": "reference-exception"
   },
   {
    "module": "sympy.polys.puiseux",
-   "src": "list(p.itermonoms())",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.puiseux",
-   "src": "list(p.iterterms())",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.puiseux",
-   "src": "f",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.puiseux",
    "src": "rs_exp(x, x, 5)",
    "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.puiseux",
-   "src": "f",
-   "reason": "non-call-expression"
   },
   {
    "module": "sympy.polys.puiseux",
@@ -806,11 +526,6 @@
    "reason": "reference-exception"
   },
   {
-   "module": "sympy.polys.puiseux",
-   "src": "p",
-   "reason": "non-call-expression"
-  },
-  {
    "module": "sympy.polys.ring_series",
    "src": "_has_constant_term(p, x)",
    "reason": "not-exported-api"
@@ -826,109 +541,70 @@
    "reason": "not-exported-api"
   },
   {
-   "module": "sympy.polys.ring_series",
-   "src": "p1 = rs_series_reversion(p, x, 3, y); p1",
-   "reason": "statement-or-setup"
-  },
-  {
-   "module": "sympy.polys.rings",
-   "src": "(x + y)**2 + (x - y)**2",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.rings",
-   "src": "p1 == 4*x*y",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.rings",
-   "src": "p1 == 2*(x**2 + y**2)",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.rings",
-   "src": "p**3",
-   "reason": "non-call-expression"
-  },
-  {
    "module": "sympy.polys.rings",
    "src": "4 * p",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "reflected operator dispatch: Python calls the reflected method of the right operand"
   },
   {
    "module": "sympy.polys.rings",
    "src": "4 - p",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.rings",
-   "src": "p1 - p2",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "reflected operator dispatch: Python calls the reflected method of the right operand"
   },
   {
    "module": "sympy.polys.rings",
    "src": "p1",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "unbound-name: the name holds the result of a private function or method"
   },
   {
    "module": "sympy.polys.rings",
    "src": "p1 is p",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "Python identity (is) of two objects"
   },
   {
    "module": "sympy.polys.rings",
    "src": "p1",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "unbound-name: the name holds the result of a private function or method"
   },
   {
    "module": "sympy.polys.rings",
    "src": "p1 is p",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "Python identity (is) of two objects"
   },
   {
    "module": "sympy.polys.rings",
    "src": "p1",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "unbound-name: the name holds the result of a private function or method"
   },
   {
    "module": "sympy.polys.rings",
    "src": "p",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.rings",
-   "src": "p1",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "changed-value: Python statements changed the value in place after the call that produced it"
   },
   {
    "module": "sympy.polys.rings",
    "src": "p2",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.rings",
-   "src": "qv[0]",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.rings",
-   "src": "qv[1]",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.rings",
-   "src": "r",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "changed-value: Python statements changed the value in place after the call that produced it"
   },
   {
    "module": "sympy.polys.rings",
    "src": "p1 is p",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "Python identity (is) of two objects"
   },
   {
    "module": "sympy.polys.rings",
    "src": "p1 is p",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "Python identity (is) of two objects"
   },
   {
    "module": "sympy.polys.rings",
@@ -952,11 +628,6 @@
   },
   {
    "module": "sympy.polys.rings",
-   "src": "x + y + z",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.rings",
    "src": "type(_)",
    "reason": "reference-exception"
   },
@@ -967,43 +638,25 @@
   },
   {
    "module": "sympy.polys.rings",
-   "src": "x + y + z # noqa:",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.rings",
    "src": "type(_)",
    "reason": "reference-exception"
   },
   {
    "module": "sympy.polys.rings",
-   "src": "R",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.rings",
-   "src": "x + y + z",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.rings",
    "src": "type(_)",
    "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.polys.rootoftools",
-   "src": "r = rootof(4*x**5 + 16*x**3 + 12*x**2 + 7, 0); r",
-   "reason": "statement-or-setup"
   },
   {
    "module": "sympy.polys.rootoftools",
    "src": "interval = r._get_interval(); interval",
-   "reason": "statement-or-setup"
+   "reason": "non-call-expression",
+   "detail": "unbound-name: the name holds the result of a private function or method"
   },
   {
    "module": "sympy.polys.rootoftools",
    "src": "interval",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "unbound-name: the name holds the result of a private function or method"
   },
   {
    "module": "sympy.polys.rootoftools",
@@ -1046,11 +699,6 @@
    "reason": "not-exported-api"
   },
   {
-   "module": "sympy.polys.solvers",
-   "src": "ring",
-   "reason": "non-call-expression"
-  },
-  {
    "module": "sympy.polys.densearith",
    "src": "R.dmp_exquo(f, h)",
    "reason": "reference-exception"
@@ -1072,18 +720,8 @@
   },
   {
    "module": "sympy.polys.densebasic",
-   "src": "dmp_from_sympy([[S(1)], [S(2)]], 1, ZZ) == [[ZZ(1)], [ZZ(2)]]",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.densebasic",
    "src": "dmp_validate([[1], 1])",
    "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.polys.densebasic",
-   "src": "dup_from_sympy([S(1), S(2)], ZZ) == [ZZ(1), ZZ(2)]",
-   "reason": "non-call-expression"
   },
   {
    "module": "sympy.polys.densebasic",
@@ -1103,42 +741,31 @@
   {
    "module": "sympy.polys.galoistools",
    "src": "[ i for i in range(3) if not (i**2 + i + 7) % 3]",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "Python operators, comparisons or attributes of Python values, not a SymPy operation"
   },
   {
    "module": "sympy.polys.galoistools",
    "src": "[x + v * p**s for v in V]",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "Python operators, comparisons or attributes of Python values, not a SymPy operation"
   },
   {
    "module": "sympy.polys.galoistools",
    "src": "[ i for i in range(3**2) if not (i**2 + i + 7) % 3**2]",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "Python operators, comparisons or attributes of Python values, not a SymPy operation"
   },
   {
    "module": "sympy.polys.galoistools",
    "src": "[639985 % m for m in [99, 97, 95]]",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.galoistools",
-   "src": "for U in Us:\n    print(gf_crt2(U, M, p, E, S, ZZ))",
-   "reason": "statement-or-setup"
+   "reason": "non-call-expression",
+   "detail": "Python operators, comparisons or attributes of Python values, not a SymPy operation"
   },
   {
    "module": "sympy.polys.galoistools",
    "src": "gf_exquo(ZZ.map([1, 0, 1, 1]), ZZ.map([1, 1, 0]), 2, ZZ)",
    "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.polys.galoistools",
-   "src": "s, t, g",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.galoistools",
-   "src": "gf_add(S, T, 11, ZZ) == [1, 7]",
-   "reason": "non-call-expression"
   },
   {
    "module": "sympy.polys.galoistools",
@@ -1149,16 +776,6 @@
    "module": "sympy.polys.galoistools",
    "src": "gf_random(10, 5, ZZ) #doctest: +SKIP",
    "reason": "upstream-skip"
-  },
-  {
-   "module": "sympy.polys.galoistools",
-   "src": "gf_pow([1, 1], 11, 11, ZZ) == f",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.sqfreetools",
-   "src": "s == 1",
-   "reason": "non-call-expression"
   },
   {
    "module": "sympy.polys.domains.domain",
@@ -1183,22 +800,20 @@
   {
    "module": "sympy.polys.domains.domain",
    "src": "ZZ(2) + ZZ(3)",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "Python operators, comparisons or attributes of Python values, not a SymPy operation"
   },
   {
    "module": "sympy.polys.domains.domain",
    "src": "ZZ(5) // ZZ(2)",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "Python operators, comparisons or attributes of Python values, not a SymPy operation"
   },
   {
    "module": "sympy.polys.domains.domain",
    "src": "ZZ(5) % ZZ(2)",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.domains.domain",
-   "src": "K",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "Python operators, comparisons or attributes of Python values, not a SymPy operation"
   },
   {
    "module": "sympy.polys.domains.domain",
@@ -1209,11 +824,6 @@
    "module": "sympy.polys.domains.domain",
    "src": "K.dtype             # doctest: +SKIP",
    "reason": "upstream-skip"
-  },
-  {
-   "module": "sympy.polys.domains.domain",
-   "src": "p_expr",
-   "reason": "non-call-expression"
   },
   {
    "module": "sympy.polys.domains.domain",
@@ -1239,11 +849,6 @@
    "module": "sympy.polys.domains.domain",
    "src": "type(eq)  # doctest: +SKIP",
    "reason": "upstream-skip"
-  },
-  {
-   "module": "sympy.polys.domains.domain",
-   "src": "K",
-   "reason": "non-call-expression"
   },
   {
    "module": "sympy.polys.domains.domain",
@@ -1296,16 +901,6 @@
    "reason": "not-exported-api"
   },
   {
-   "module": "sympy.polys.domains.domain",
-   "src": "p_domain",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.domains.domainelement",
-   "src": "p",
-   "reason": "non-call-expression"
-  },
-  {
    "module": "sympy.polys.domains.algebraicfield",
    "src": "xk  # doctest: +SKIP",
    "reason": "upstream-skip"
@@ -1348,32 +943,25 @@
   {
    "module": "sympy.polys.domains.finitefield",
    "src": "x",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "unbound-name: the name holds the result of a function that SymPy does not export"
   },
   {
    "module": "sympy.polys.domains.finitefield",
    "src": "y",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "unbound-name: the name holds the result of a function that SymPy does not export"
   },
   {
    "module": "sympy.polys.domains.finitefield",
    "src": "z",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "unbound-name: the name holds the result of a function that SymPy does not export"
   },
   {
    "module": "sympy.polys.domains.gaussiandomains",
    "src": "type(z)",
    "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.domains.gaussiandomains",
-   "src": "z1",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.domains.gaussiandomains",
-   "src": "z2",
-   "reason": "non-call-expression"
   },
   {
    "module": "sympy.polys.domains.gaussiandomains",
@@ -1384,16 +972,6 @@
    "module": "sympy.polys.domains.gaussiandomains",
    "src": "type(z)",
    "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.domains.gaussiandomains",
-   "src": "z1",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.domains.gaussiandomains",
-   "src": "z2",
-   "reason": "non-call-expression"
   },
   {
    "module": "sympy.polys.domains.old_polynomialring",
@@ -1436,54 +1014,9 @@
    "reason": "private-api"
   },
   {
-   "module": "sympy.polys.domains.old_fractionfield",
-   "src": "QQx.from_FractionField(f, ZZx)",
-   "reason": "serialization-error"
-  },
-  {
-   "module": "sympy.polys.matrices.domainmatrix",
-   "src": "den",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.matrices.domainmatrix",
-   "src": "den_reduced",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.matrices.domainmatrix",
-   "src": "L.is_lower and U.is_upper and D.is_diagonal",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.matrices.domainmatrix",
-   "src": "list(A.iter_items())",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.matrices.domainmatrix",
-   "src": "list(A.iter_values())",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.matrices.domainmatrix",
-   "src": "A_null.shape == (cols, nullity)",
-   "reason": "non-call-expression"
-  },
-  {
    "module": "sympy.polys.matrices.domainmatrix",
    "src": "B.nullspace(divide_last=True)",
    "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.polys.matrices.domainmatrix",
-   "src": "M_primitive.content() == ZZ(1)",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.matrices.domainmatrix",
-   "src": "xsol_uncancelled",
-   "reason": "non-call-expression"
   },
   {
    "module": "sympy.polys.matrices.domainmatrix",
@@ -1517,23 +1050,8 @@
   },
   {
    "module": "sympy.polys.matrices.ddm",
-   "src": "A.shape",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.matrices.ddm",
-   "src": "A",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.matrices.ddm",
    "src": "type(A)",
    "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.matrices.ddm",
-   "src": "A @ A",
-   "reason": "non-call-expression"
   },
   {
    "module": "sympy.polys.matrices.ddm",
@@ -1548,32 +1066,8 @@
   {
    "module": "sympy.polys.matrices.ddm",
    "src": "A",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.matrices.ddm",
-   "src": "A == DDM.from_flat_nz(elements, data, A.domain)",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.matrices.ddm",
-   "src": "A == DDM([[ZZ(0), ZZ(1)], [ZZ(-1), ZZ(0)]], (2, 2), ZZ)",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.matrices.ddm",
-   "src": "A == DDM.from_list_flat(A.to_list_flat(), A.shape, A.domain)",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.matrices.ddm",
-   "src": "list(A.iter_items())",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.matrices.ddm",
-   "src": "list(A.iter_values())",
-   "reason": "not-exported-api"
+   "reason": "non-call-expression",
+   "detail": "changed-value: Python statements changed the value in place after the call that produced it"
   },
   {
    "module": "sympy.polys.matrices.ddm",
@@ -1592,53 +1086,8 @@
   },
   {
    "module": "sympy.polys.matrices.ddm",
-   "src": "A == DDM.from_flat_nz(elements, data, A.domain)",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.matrices.ddm",
-   "src": "A == DDM.from_list_flat(A.to_list_flat(), A.shape, A.domain)",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.matrices.ddm",
    "src": "type(A.to_sdm())",
    "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.matrices.sdm",
-   "src": "A + B",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.matrices.sdm",
-   "src": "A*B",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.matrices.sdm",
-   "src": "A*ZZ(2)",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.matrices.sdm",
-   "src": "list(A.iter_items())",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.matrices.sdm",
-   "src": "list(A.iter_values())",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.polys.matrices.sdm",
-   "src": "pivots",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.matrices.sdm",
-   "src": "nonpivots",
-   "reason": "non-call-expression"
   },
   {
    "module": "sympy.polys.matrices.sdm",
@@ -1653,97 +1102,20 @@
   {
    "module": "sympy.polys.matrices.dense",
    "src": "M",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.matrices.dense",
-   "src": "M",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "unbound-name: the name holds the result of a function that SymPy does not export"
   },
   {
    "module": "sympy.polys.matrices.dense",
    "src": "a",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.matrices.dense",
-   "src": "a",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "unbound-name: the name holds a Python value"
   },
   {
    "module": "sympy.polys.matrices.dense",
    "src": "[a[i][i] for i in range(len(a))]",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.matrices.dense",
-   "src": "ainv",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.matrices.dense",
-   "src": "result",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.matrices.dense",
-   "src": "a",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.matrices.dense",
-   "src": "A",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.matrices.dense",
-   "src": "x",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.matrices.dense",
-   "src": "L",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.matrices.dense",
-   "src": "U",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.matrices.dense",
-   "src": "M",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.matrices.dense",
-   "src": "pivots",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.matrices.dense",
-   "src": "M",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.matrices.dense",
-   "src": "den",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.matrices.dense",
-   "src": "pivots",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.agca.extensions",
-   "src": "R = FiniteExtension(Poly(x**2 - 2)); R",
-   "reason": "statement-or-setup"
-  },
-  {
-   "module": "sympy.polys.agca.extensions",
-   "src": "F = FiniteExtension(Poly(x**3 + x**2 + 2, modulus=5)); F",
-   "reason": "statement-or-setup"
+   "reason": "non-call-expression",
+   "detail": "Python operators, comparisons or attributes of Python values, not a SymPy operation"
   },
   {
    "module": "sympy.polys.agca.homomorphisms",
@@ -1907,114 +1279,26 @@
   },
   {
    "module": "sympy.polys.euclidtools",
-   "src": "R.dmp_inner_subresultants(f, g) == (prs, sres)",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.euclidtools",
-   "src": "res == b             # resultant has n-1 variables",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.euclidtools",
-   "src": "res == b.drop(x)",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.euclidtools",
-   "src": "prs == [f, g, a, b]",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.euclidtools",
-   "src": "R.dmp_subresultants(f, g) == [f, g, a, b]",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.euclidtools",
    "src": "R.dup_invert(f, h)",
    "reason": "reference-exception"
   },
   {
-   "module": "sympy.polys.euclidtools",
-   "src": "prs[0]",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.euclidtools",
-   "src": "prs[1]",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.euclidtools",
-   "src": "prs[2]",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.euclidtools",
-   "src": "prs[3]",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.euclidtools",
-   "src": "prs[4]",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.euclidtools",
-   "src": "prs[5]",
-   "reason": "non-call-expression"
-  },
-  {
    "module": "sympy.polys.rootisolation",
    "src": "i = root._get_interval(); i",
-   "reason": "statement-or-setup"
-  },
-  {
-   "module": "sympy.polys.rootisolation",
-   "src": "i.dx, i.dy",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.rootisolation",
-   "src": "i.b, i.bx, i.by",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.rootisolation",
-   "src": "i.a, i.ax, i.ay",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.rootisolation",
-   "src": "ic = i.conjugate(); ic",
-   "reason": "statement-or-setup"
-  },
-  {
-   "module": "sympy.polys.rootisolation",
-   "src": "(i.ax, i.ay), (i.bx, i.by)",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.rootisolation",
-   "src": "(ic.ax, ic.ay), (ic.bx, ic.by)",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "unbound-name: the name holds the result of a private function or method"
   },
   {
    "module": "sympy.polys.rootisolation",
    "src": "i  # for reference, this is the current interval",
-   "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.polys.rootisolation",
-   "src": "i.is_disjoint(i), i.is_disjoint(i.conjugate())",
-   "reason": "non-call-expression"
+   "reason": "non-call-expression",
+   "detail": "unbound-name: the name holds the result of a private function or method"
   },
   {
    "module": "sympy.polys.rootisolation",
    "src": "j = close._get_interval(); j",
-   "reason": "statement-or-setup"
+   "reason": "non-call-expression",
+   "detail": "unbound-name: the name holds the result of a private function or method"
   }
- ],
- "preservedReferences": []
+ ]
 }
