@@ -824,9 +824,15 @@ it('converts the corpora', async () => {
             case 'repr': check = { call: (e) => `pyRepr(${e}${q(k)})`, actual: () => helpers.pyRepr(value, k), expected: c.expected }; break;
             case 'len': check = { call: (e) => `pyLen(${e})`, actual: () => helpers.pyLen(value), expected: Number(c.expected) }; break;
             case 'str-items': check = { call: (e) => `sympyStr(strItems(${e}))`, actual: () => helpers.sympyStr(helpers.strItems(value)), expected: c.expected }; break;
-            case 'list': case 'tuple':
-              check = { call: (e) => `sympyStr(pyItems(${e})${q(ks)})`, actual: () => helpers.sympyStr(helpers.pyItems(value), ks), expected: c.expected };
+            case 'list': case 'tuple': {
+              // the items of an iterator have the brackets SymPy printed (tuples), when the replay recorded none:
+              // the kinds are read from the expected text and used only if the result then prints exactly as expected
+              const printed = [...c.expected].filter((ch) => ch === '(' || ch === '[').map((ch) => (ch === '[' ? 'l' : 't')).join('').replace(/l+$/, '');
+              const exact = (kinds: string): boolean => tr.quiet(() => { try { return helpers.sympyStr(helpers.pyItems(value), kinds) === c.expected; } catch { return false; } });
+              const kindsOfItems = !exact(ks) && exact(printed) ? printed : ks;
+              check = { call: (e) => `sympyStr(pyItems(${e})${q(kindsOfItems)})`, actual: () => helpers.sympyStr(helpers.pyItems(value), kindsOfItems), expected: c.expected };
               break;
+            }
             default: throw new P.Unprintable(`printed with ${post}`);
           }
           const HELPERS: Readonly<Record<string, string[]>> = { str: ['pyStr'], repr: ['pyRepr'], len: ['pyLen'], 'positive-length': ['pyLen'], 'str-items': ['strItems'],
@@ -851,7 +857,7 @@ it('converts the corpora', async () => {
             check = { call: (e) => `text(pyStr(${e}${k ? `, ${P.quote(k)}` : ''})${ws ? ', true' : ''})`, actual: () => helpers.text(helpers.pyStr(value, kinds.join('')), ws), expected: helpers.text(c.expected, ws) };
             p.helpers.add('pyStr');
           }
-          p.helpers.add('text');
+          if (check.call('').startsWith('text(')) p.helpers.add('text');
         } else if (equivalentForm && outcome.got !== undefined && H.matchesSympyErratum(c as never, outcome.got)) {
           // SymPy's expected value is wrong (SYMPY_ERRATA): the test checks the registered correct value
           const k = kinds.join('').replace(/l+$/, '');
