@@ -86,26 +86,26 @@ Fails: translated, the result differs. Todo: not translated yet.
 
 ## Doctest extraction by example
 
-An example is one `>>>` statement of a SymPy docstring (26316 in the extracted modules). Extracted: the example is a case. The other examples with an output are omitted, each with a reason. To extract: no decision covers the omission yet. Waiting for a symjs API: SymPy's public API has the operation or printed form the example uses and symjs does not yet. Out of scope: the example is about Python's runtime, SymPy's internals or an optional library, which no public symjs call can establish, or SymPy gives no usable expected value for it (the groups below). Without output: setup statements, which only run.
+An example is one `>>>` statement of a SymPy docstring (27056 in the extracted modules). Extracted: the example is a case. The other examples with an output are omitted, each with a reason. To extract: no decision covers the omission yet. Waiting for a symjs API: SymPy's public API has the operation or printed form the example uses and symjs does not yet. Out of scope: the example is about Python's runtime, SymPy's internals or an optional library, which no public symjs call can establish, or SymPy gives no usable expected value for it (the groups below). Without output: setup statements, which only run.
 
 | Examples | Count |
 | --- | ---: |
-| in the docstrings | 26316 |
-| extracted | 10009 |
-| to extract | 1774 |
-| waiting for a symjs API | 16 |
-| out of scope | 134 |
-| without output | 14383 |
+| in the docstrings | 27056 |
+| extracted | 11446 |
+| to extract | 29 |
+| waiting for a symjs API | 24 |
+| out of scope | 1070 |
+| without output | 14487 |
 
 | Omission reason | To extract | Waiting for a symjs API | Out of scope |
 | --- | ---: | ---: | ---: |
-| not-exported-api | 893 | 0 | 0 |
-| non-call-expression | 636 | 0 | 0 |
-| statement-or-setup | 181 | 0 | 0 |
-| private-api | 60 | 0 | 0 |
+| non-call-expression | 9 | 0 | 208 |
+| not-exported-api | 8 | 8 | 261 |
+| statement-or-setup | 7 | 0 | 40 |
+| unsupported-result-type | 3 | 0 | 4 |
 | printing-expression | 2 | 3 | 0 |
-| unsupported-result-type | 2 | 0 | 4 |
 | unstable-result-representation | 0 | 13 | 0 |
+| private-api | 0 | 0 | 427 |
 | upstream-skip | 0 | 0 | 93 |
 | reference-exception | 0 | 0 | 16 |
 | rendering-backend-construction | 0 | 0 | 16 |
@@ -114,10 +114,14 @@ An example is one `>>>` statement of a SymPy docstring (26316 in the extracted m
 
 | Out-of-scope group | Examples | Why |
 | --- | ---: | --- |
-| No SymPy reference | 100 | SymPy 1.14 gives no usable expected value: the example is marked # doctest: +SKIP and never runs, its written output elides a random value, it does not finish, its docstring fails as written and is not collected by SymPy's doctest run, or it raises or returns against what its docstring documents (the detail says which) |
+| SymPy internals the port does not have | 484 | The example documents a private helper of SymPy (a name with a leading underscore, or a method of a private class); the port has no counterpart with the same contract, so no public symjs call can establish it |
+| Python builtins and protocols | 423 | The example calls Python's math module or Python introspection, its outcome is decided by a Python class the docstring defines or by a Python builtin container, or its result is a Python object with no public name to compare (a NumPy function, a class SymPy does not export) |
+| No SymPy reference | 106 | SymPy 1.14 gives no usable expected value: the example is marked # doctest: +SKIP and never runs, its written output elides a random value, it does not finish, its docstring fails as written and is not collected by SymPy's doctest run, or it raises or returns against what its docstring documents (the detail says which) |
+| Python callables | 24 | The example passes or returns a Python function (a key function, a strategy rule composed from Python callables, the callback of an implemented function); its outcome is that function's Python behaviour |
 | Outside the base package | 16 | Plot rendering backends and external TeX rendering are done by connector packages, outside the base package |
 | Optional Python libraries | 10 | The example runs only with python-flint ground types or with TensorFlow; the reference uses Python ground types, and symjs has neither library |
-| Python builtins and protocols | 8 | The example calls Python's math module or Python introspection, its outcome is decided by a Python class the docstring defines or by a Python builtin container, or its result is a Python object with no public name to compare (a NumPy function, a class SymPy does not export) |
+| Nothing to verify | 4 | The example displays a constant of the singleton registry (S.Pi, S.EmptySet); there is no operation whose result could be checked |
+| Foreign library values | 3 | The example's input or result is a value of NumPy, mpmath or Python itself, not a SymPy object |
 
 ## Unit-test extraction by source site
 
@@ -126,21 +130,21 @@ A site is a line of SymPy's test source with assertions (65828 assertions on 637
 | Sites | Count |
 | --- | ---: |
 | in the test source | 63763 |
-| with extracted cases | 59605 |
-| to extract | 0 |
-| waiting for a symjs API | 137 |
-| out of scope | 4021 |
-| partly omitted | 1935 |
+| with extracted cases | 59739 |
+| to extract | 8 |
+| waiting for a symjs API | 15 |
+| out of scope | 4001 |
+| partly omitted | 1933 |
 | unrecorded | 0 |
 
 | Omission reason | To extract | Waiting for a symjs API | Out of scope | Partly omitted |
 | --- | ---: | ---: | ---: | ---: |
-| not-exported-api | 0 | 112 | 744 | 74 |
-| python-runtime-api | 0 | 9 | 409 | 51 |
-| unserializable-input | 0 | 8 | 664 | 3 |
-| unsupported-assertion | 0 | 5 | 16 | 3 |
-| optional-dependency | 0 | 3 | 385 | 0 |
+| unserializable-input | 4 | 6 | 666 | 3 |
+| optional-dependency | 3 | 0 | 385 | 0 |
+| unsupported-assertion | 1 | 0 | 16 | 3 |
+| not-exported-api | 0 | 9 | 720 | 69 |
 | private-api | 0 | 0 | 781 | 1069 |
+| python-runtime-api | 0 | 0 | 410 | 51 |
 | non-call-expression | 0 | 0 | 313 | 29 |
 | not-executed | 0 | 0 | 87 | 257 |
 | marked-xfail | 0 | 0 | 86 | 0 |
@@ -199,6 +203,7 @@ A site is a line of SymPy's test source with assertions (65828 assertions on 637
 | Python test class sympy.matrices.tests.test_matrixbase.test_issue_3981.<locals>.Index2 requires Python method execution | 0 | 0 | 2 | 0 |
 | Python test class sympy.polys.tests.test_partfrac.test_noncommutative_pseudomultivariate.<locals>.foo requires Python method execution | 0 | 0 | 2 | 0 |
 | Python test class sympy.printing.tests.test_latex.test_emptyPrinter.<locals>.MyObject requires Python method execution | 0 | 0 | 2 | 0 |
+| Python test class sympy.utilities.tests.test_lambdify.test_lambdify_Derivative_custom_printer.<locals>.MyPrinter requires Python method execution | 0 | 0 | 2 | 0 |
 | test-exception:UnhandledInput | 0 | 0 | 2 | 0 |
 | Python test class OperationsOnlyMatrix: its replace with map=True maps each entry to a (value, mapping) pair, unlike Matrix.replace | 0 | 0 | 1 | 0 |
 | Python test class sympy.assumptions.tests.test_refine.test_eval_refine.<locals>.MockExpr requires Python method execution | 0 | 0 | 1 | 0 |
@@ -226,17 +231,16 @@ A site is a line of SymPy's test source with assertions (65828 assertions on 637
 | Python test class sympy.utilities.tests.test_iterables.test_iterable.<locals>.Test4 requires Python method execution | 0 | 0 | 1 | 0 |
 | Python test class sympy.utilities.tests.test_iterables.test_iterable.<locals>.Test5 requires Python method execution | 0 | 0 | 1 | 0 |
 | Python test class sympy.utilities.tests.test_iterables.test_iterable.<locals>.Test6 requires Python method execution | 0 | 0 | 1 | 0 |
-| Python test class sympy.utilities.tests.test_lambdify.test_lambdify_Derivative_custom_printer.<locals>.MyPrinter requires Python method execution | 0 | 0 | 1 | 0 |
 | test-exception:RecursionError | 0 | 0 | 1 | 0 |
-| duplicate | 0 | 0 | 0 | 435 |
+| duplicate | 0 | 0 | 0 | 433 |
 | case-limit | 0 | 0 | 0 | 19 |
 | Python test class sympy.combinatorics.tests.test_permutations.test_Permutation_subclassing.<locals>.CustomPermutation requires Python method execution | 0 | 0 | 0 | 7 |
 | completed | 0 | 0 | 0 | 2 |
 
 | Out-of-scope group | Sites | Why |
 | --- | ---: | --- |
-| Python builtins and protocols | 1243 | The input is Python code or a Python runtime object that only the Python interpreter can execute |
-| SymPy internals that symjs does not port | 499 | The assertion is about a SymPy-internal object or helper that the port does not have; a public result does not establish it |
+| Python builtins and protocols | 1245 | The input is Python code or a Python runtime object that only the Python interpreter can execute |
+| SymPy internals that symjs does not port | 477 | The assertion is about a SymPy-internal object or helper that the port does not have; a public result does not establish it |
 | Outside the base package | 404 | sympy.physics and sympy.codegen are outside the base package |
 | No SymPy reference | 357 | SymPy 1.14 gives no usable expected value: the call raises or does not finish, the written XFAIL value is mathematically wrong, or the line does not run upstream (the detail says which) |
 | Canonicalization machinery | 114 | A correct expression does not establish the ordering or internal witness requested here |

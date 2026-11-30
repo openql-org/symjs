@@ -93,6 +93,30 @@
       "detail": "symjs has no ",
       "why": "SymPy's public API has the operation and symjs does not yet",
       "status": "api gap"
+    },
+    {
+      "group": "Python builtins and protocols",
+      "reason": "^(non-call-expression|statement-or-setup)$",
+      "detail": "^Python operators, comparisons or attributes of Python values|^Python identity \\(is\\)|^Python control flow or statements|^the Python builtin \\w+\\(\\) computes|^the documented exception comes from Python|^a Python chained comparison|^next\\(\\) draws from a Python iterator|^Python string formatting|^Python membership \\(in\\)|^reflected operator dispatch|^a call unpacks a Python iterator|^unserializable-input: |^a Python slice of the Python list|^a Python expression that is not a call|^a context manager that the replay does not have|^a method of a Python value|^the iterator reuses the object it yields|^a part is omitted: non-call-expression: the Python builtin|^unbound-name: the name (is imported or injected|holds a value that Python statements build|holds a Python value)|^(reassigned-name|changed-value): ",
+      "why": "The example calls Python's math module or Python introspection, its outcome is decided by a Python class the docstring defines or by a Python builtin container, or its result is a Python object with no public name to compare (a NumPy function, a class SymPy does not export)"
+    },
+    {
+      "group": "SymPy internals the port does not have",
+      "reason": "^(non-call-expression|statement-or-setup)$",
+      "detail": "^unbound-name: the name holds the result of a private function or method|^private-attribute:|^a private context manager",
+      "why": "The example documents a private helper of SymPy (a name with a leading underscore, or a method of a private class); the port has no counterpart with the same contract, so no public symjs call can establish it"
+    },
+    {
+      "group": "No SymPy reference",
+      "reason": "^(non-call-expression|statement-or-setup)$",
+      "detail": "^SymPy 1\\.14 gives no usable expected value",
+      "why": "SymPy 1.14 gives no usable expected value: the example is marked # doctest: +SKIP and never runs, its written output elides a random value, it does not finish, its docstring fails as written and is not collected by SymPy's doctest run, or it raises or returns against what its docstring documents (the detail says which)"
+    },
+    {
+      "group": "Nothing to verify",
+      "reason": "^(non-call-expression|statement-or-setup)$",
+      "detail": "^an attribute of the singleton registry S names a constant",
+      "why": "The example displays a constant of the singleton registry (S.Pi, S.EmptySet); there is no operation whose result could be checked"
     }
   ]
 }
