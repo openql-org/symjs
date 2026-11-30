@@ -919,11 +919,12 @@ function sympyLambdify(args: LambdifyArgs, body: LambdifyBody | undefined, optio
     return f;
   };
   /** Evaluates the body at the arguments; a body that is an argument returns the argument as it is. */
-  const evaluate = (b: PreparedBody, leaf: (e: Expr) => LambdifyValue): LambdifyValue => {
-    if (isBodyMap(b)) return new Map([...b].map(([k, v]) => [evaluate(k, leaf), evaluate(v, leaf)]));
-    if (isBodyList(b)) return b.map((x) => evaluate(x, leaf));
-    // a matrix is returned with the arguments substituted into its entries
-    if (isMatrixLike(b)) return b.xreplace(substitution());
+  const evaluate = (b: PreparedBody, leaf: (e: Expr) => LambdifyValue, numeric = false): LambdifyValue => {
+    if (isBodyMap(b)) return new Map([...b].map(([k, v]) => [evaluate(k, leaf, numeric), evaluate(v, leaf, numeric)]));
+    if (isBodyList(b)) return b.map((x) => evaluate(x, leaf, numeric));
+    // a matrix evaluated numerically is the array of its rows (SymPy returns a NumPy array); otherwise the
+    // matrix is returned with the arguments substituted into its entries
+    if (isMatrixLike(b)) return numeric ? b.toArray().map((row) => row.map((entry) => evaluate(entry, leaf, numeric))) : b.xreplace(substitution());
     const i = paramKeys.get(b.key);
     return i === undefined ? leaf(b) : at(raw, i);
   };
@@ -948,7 +949,7 @@ function sympyLambdify(args: LambdifyArgs, body: LambdifyBody | undefined, optio
       return evaluate(prepared, substituted);
     }
     const env = flat.map(argumentValue);
-    return evaluate(prepared, (e) => numericLeaf(e)(env));
+    return evaluate(prepared, (e) => numericLeaf(e)(env), true);
   };
 }
 
