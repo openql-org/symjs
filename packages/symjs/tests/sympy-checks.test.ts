@@ -8,13 +8,18 @@ import { Add, Compound, DM, Dummy, Float, I, ImageSet, Integers, MathMLContentPr
 import { LineOver1DRangeSeries } from '../src/plotting';
 import {
   agreeAt, allClose, allRootsInvariant, commutingTensorHead, complexClose, diopSimplify, dumeq, iterdicteq, normalTransformationOk, pellTransformationOk, testUnify, unradCheck, hyperexpandNumerically, hyperexpandsWithoutHyper, isInstanceOf, mathmlDom, mathmlSameXml,
-  meijergExpandNumerically, meijergExpandsWithoutMeijerg, numpySample, pyHas, rrefPivots, sameTree, sampleChecks,
+  meijergExpandNumerically, meijergExpandsWithoutMeijerg, numpySample, pyFloatFirsts, pyFloatValues, pyHas, rrefPivots, sameTree, sampleChecks,
 } from './sympy-checks';
 
 const [x, y, z] = symbols('x y z');
 const point = add(rational(1, 3), mul(rational(1, 5), I));
 
 describe('sympy-checks', () => {
+  it('prints Python floats', () => {
+    expect([...pyFloatValues(new Map([[1, -2], [2, 0.5]]))].map(([k, v]) => `${k}: ${String(v)}`)).toEqual(['1: -2.0', '2: 0.5']);
+    expect(pyFloatFirsts([[0, 'a'], [-1.25, 'b']]).map(([v, item]) => `${String(v)} ${item}`)).toEqual(['0.0 a', '-1.25 b']);
+  });
+
   it('tests occurrence like has() of expressions, function names and classes', () => {
     expect(pyHas([add(sin(x), y)], [{ fn: 'sin' }])).toBe(true);
     expect(pyHas([add(sin(x), y)], [{ fn: 'cos' }, y])).toBe(true);

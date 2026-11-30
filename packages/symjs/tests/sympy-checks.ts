@@ -686,3 +686,21 @@ export function sampleChecks(series: plotting.BaseSeries, checks: readonly Sampl
     return typeof left === 'number' && typeof right === 'number' && (op === 'Lt' ? left < right : left > right);
   });
 }
+
+/** A Python float: it prints as Python's `repr` (`-2.0`, `0.5`), where a JavaScript number prints `-2`. */
+export class PyFloat {
+  constructor(readonly value: number) {}
+  toString(): string {
+    return Number.isInteger(this.value) ? this.value.toFixed(1) : String(this.value);
+  }
+}
+
+/** A dict whose values are Python floats (dpll2 `SATSolver.lit_scores`). */
+export function pyFloatValues<K>(scores: ReadonlyMap<K, number>): Map<K, PyFloat> {
+  return new Map([...scores].map(([key, value]) => [key, new PyFloat(value)]));
+}
+
+/** A list of pairs whose first items are Python floats (dpll2 `SATSolver.lit_heap`). */
+export function pyFloatFirsts<T>(pairs: readonly (readonly [number, T])[]): [PyFloat, T][] {
+  return pairs.map(([value, item]) => [new PyFloat(value), item]);
+}

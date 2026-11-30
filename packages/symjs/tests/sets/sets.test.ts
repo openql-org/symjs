@@ -1614,3 +1614,21 @@ describe('integer sets contain an integer-valued expression by its assumptions',
     expect(Sets.containsQ(Sets.Integers, new sj.Sym('y'))).toBeUndefined();
   });
 });
+
+describe('disjoint and proper inclusion', () => {
+  it('isDisjoint compares the intersection with the empty set', () => {
+    expect(Sets.isDisjoint(I(0, 2), I(1, 2))).toBe(false);
+    expect(Sets.isDisjoint(I(0, 2), I(3, 4))).toBe(true);
+  });
+  it('isProperSubset is false for equal sets and otherwise the subset test', () => {
+    expect(Sets.isProperSubset(I(0, 0.5), I(0, 1))).toBe(true);
+    expect(Sets.isProperSubset(I(0, 1), I(0, 1))).toBe(false);
+    expect(Sets.isProperSubset(I(0, 2), I(0, 1))).toBe(false);
+    expect(Sets.isProperSubset(F(1, x), I(0, 1))).toBe('unknown');
+  });
+  it('isProperSuperset is false for equal sets and otherwise the superset test', () => {
+    expect(Sets.isProperSuperset(I(0, 1), I(0, 0.5))).toBe(true);
+    expect(Sets.isProperSuperset(I(0, 1), I(0, 1))).toBe(false);
+    expect(Sets.isProperSuperset(I(0, 1), F(1, x))).toBe('unknown');
+  });
+});

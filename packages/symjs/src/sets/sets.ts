@@ -3631,6 +3631,63 @@ export function isSubset(a: SetExpr, b: SetExpr): boolean | undefined {
 }
 
 /**
+ * Tests whether two sets have no element in common.
+ *
+ * @param a - The first set.
+ * @param b - The second set.
+ * @returns `true` when the intersection evaluates to the empty set, otherwise `false`.
+ * @see SymPy `sympy.sets.sets.Set.is_disjoint`
+ * @example
+ * ```ts
+ * import { interval, isDisjoint } from '@symjs/symjs';
+ *
+ * isDisjoint(interval(0, 2), interval(1, 2)); // => false
+ * isDisjoint(interval(0, 2), interval(3, 4)); // => true
+ * ```
+ */
+export function isDisjoint(a: SetExpr, b: SetExpr): boolean {
+  return intersection(a, b) === EmptySet;
+}
+
+/**
+ * Tests whether a set is a subset of another set and differs from it.
+ *
+ * @param a - The candidate proper subset.
+ * @param b - The containing set.
+ * @returns `false` for equal sets, otherwise the result of the subset test (`'unknown'` when undecidable).
+ * @see SymPy `sympy.sets.sets.Set.is_proper_subset`
+ * @example
+ * ```ts
+ * import { interval, isProperSubset } from '@symjs/symjs';
+ *
+ * isProperSubset(interval(0, 0.5), interval(0, 1)); // => true
+ * isProperSubset(interval(0, 1), interval(0, 1)); // => false
+ * ```
+ */
+export function isProperSubset(a: SetExpr, b: SetExpr): Truth {
+  return a.key === b.key ? false : isSubset(a, b) ?? 'unknown';
+}
+
+/**
+ * Tests whether a set is a superset of another set and differs from it.
+ *
+ * @param a - The candidate proper superset.
+ * @param b - The contained set.
+ * @returns `false` for equal sets, otherwise the result of the superset test (`'unknown'` when undecidable).
+ * @see SymPy `sympy.sets.sets.Set.is_proper_superset`
+ * @example
+ * ```ts
+ * import { interval, isProperSuperset } from '@symjs/symjs';
+ *
+ * isProperSuperset(interval(0, 1), interval(0, 0.5)); // => true
+ * isProperSuperset(interval(0, 1), interval(0, 1)); // => false
+ * ```
+ */
+export function isProperSuperset(a: SetExpr, b: SetExpr): Truth {
+  return isProperSubset(b, a);
+}
+
+/**
  * Expresses membership in a set as a condition on an element.
  *
  * @param s - The set defining the membership test.

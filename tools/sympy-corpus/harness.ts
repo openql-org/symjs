@@ -4642,9 +4642,9 @@ export const ADAPTERS: Record<string, Adapter> = {
   '.is_left_unbounded': (_args, kw, self) => (noKw(kw), (asSet(self) as sj.Interval).isLeftUnbounded),
   '.is_right_unbounded': (_args, kw, self) => (noKw(kw), (asSet(self) as sj.Interval).isRightUnbounded),
   '.is_superset': (args, kw, self) => (noKw(kw), none(sj.isSubset(asSet(args[0]), asSet(self)))),
-  '.is_proper_subset': (args, kw, self) => (noKw(kw), asSet(self).key === asSet(args[0]).key ? false : none(sj.isSubset(asSet(self), asSet(args[0])))),
-  '.is_proper_superset': (args, kw, self) => (noKw(kw), asSet(self).key === asSet(args[0]).key ? false : none(sj.isSubset(asSet(args[0]), asSet(self)))),
-  '.is_disjoint': (args, kw, self) => (noKw(kw), sj.Intersection(asSet(self), asSet(args[0])) === sj.EmptySet),
+  '.is_proper_subset': (args, kw, self) => (noKw(kw), none(sj.isProperSubset(asSet(self), asSet(args[0])))),
+  '.is_proper_superset': (args, kw, self) => (noKw(kw), none(sj.isProperSuperset(asSet(self), asSet(args[0])))),
+  '.is_disjoint': (args, kw, self) => (noKw(kw), sj.isDisjoint(asSet(self), asSet(args[0]))),
   // A.complement(U) is Complement(U, A)
   '.complement': (args, kw, self) => (noKw(kw), sj.complement(asSet(args[0]), asSet(self))),
   ImageSet: (args, kw) => {
@@ -10237,8 +10237,8 @@ function autoAdapter(c: Case): Adapter | undefined {
         const rep = dense(new sj.PolyRing(self.gens, K).fromExpr(self.asExpr()).toDense(), K);
         return { toString: () => `DMP_Python(${fmt(rep)}, ${K.toString()})` };
       }
-      if (self instanceof sj.SATSolver && name === 'litHeap') return new JsList(self.litHeap.map(([score, lit]) => new JsTuple([new JsFloat(score), lit])));
-      if (self instanceof sj.SATSolver && name === 'litScores') return new JsDict([...self.litScores].map(([lit, score]) => [lit, new JsFloat(score)]));
+      if (self instanceof sj.SATSolver && name === 'litHeap') return new JsList(sympyChecks.pyFloatFirsts(self.litHeap).map((pair) => new JsTuple(pair)));
+      if (self instanceof sj.SATSolver && name === 'litScores') return fromJs(sympyChecks.pyFloatValues(self.litScores));
       if (self instanceof sj.CNF && name === 'clauses') return new JsSet(self.clauses.map((clause) => new JsFrozenSet(clause)));
       let thisArg: unknown = self;
       // an instance method called on the class with the instance first (Quaternion.arc_coplanar(q1, q2))
