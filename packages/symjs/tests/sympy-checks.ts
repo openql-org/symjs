@@ -12,6 +12,7 @@
 
 import * as sj from '../src';
 import * as plotting from '../src/plotting';
+import { pyStr } from './sympy-str';
 
 /** Substitution pairs, as SymPy's `subs({a: v, ...})`. */
 export type Pairs = readonly (readonly [sj.Expr, sj.Expr])[];
@@ -185,6 +186,207 @@ export function allClose(a: sj.Expr, b: sj.Expr, rtol = 1e-5, atol = 1e-8): bool
   }
   return a.args.length > 0 && sj.funcName(a) === sj.funcName(b) && a.args.length === b.args.length
     && a.args.every((arg, i) => recur(arg, at(b.args, i)));
+}
+
+// ---- Python builtins and lambdas that SymPy's doctests pass as callbacks
+
+/** Python `len` of a string or a list. */
+export function len(x: string | readonly unknown[]): number {
+  return x.length;
+}
+
+/** Python `operator.ge` of two numbers. */
+export function ge(a: number, b: number): boolean {
+  return a >= b;
+}
+
+/** `lambda x: x % 2` of a Python int. */
+export function modTwo(x: number): number {
+  return ((x % 2) + 2) % 2;
+}
+
+/** `lambda v: -v` of a Python int. */
+export function negative(v: number): number {
+  return -v;
+}
+
+/** `lambda x: x.is_rational` as a binary key: an expression whose rationality is unknown is not selected. */
+export function isRationalKey(x: sj.Expr): boolean {
+  return sj.isRational(x) === true;
+}
+
+/** `lambda x: x + 1` (sympy.core.rules: `add1 = Transform(lambda x: x + 1)`). */
+export function addOne(x: sj.ExprLike): sj.Expr {
+  return sj.add(x, 1);
+}
+
+/** `lambda x: x % 2 == 1` (sympy.core.rules: the filter of `add1_odd`). */
+export function isOdd(x: sj.ExprLike): boolean {
+  return sj.Mod(x, 2).equals(1);
+}
+
+/** `(c for c in s)`: a generator of the characters of a string. */
+export function* charGenerator(s: string): Generator<string, void, undefined> {
+  yield* s;
+}
+
+/** mpmath `bitcount` (sympy.core.sympify: `exec('from sympy.core.evalf import bitcount', ns)`): the number of bits of |n|. */
+export function bitcount(n: sj.Expr): number {
+  if (!(n instanceof sj.Rational) || n.q !== 1n) throw new TypeError('bitcount requires an integer');
+  return (n.p < 0n ? -n.p : n.p).toString(2).length;
+}
+
+/**
+ * Python's `'%.Ne' % x`, `'%.NE' % x` and `'%.Nf' % x` of a number (the exponent has at least two digits).
+ */
+export function pyNumberFormat(format: string, v: sj.Expr): string {
+  const m = /^%(?:\.(\d+))?([eEf])$/.exec(format);
+  if (!m || !v.isNumber) throw new TypeError(`Python format ${format} of ${sj.str(v)}`);
+  const digits = Number(m[1] ?? '6');
+  const x = v.toNumber();
+  if (m[2] === 'f') return x.toFixed(digits);
+  const s = x.toExponential(digits).replace(/e([+-])(\d)$/, (_m, sign: string, d: string) => `e${sign}0${d}`);
+  return m[2] === 'E' ? s.toUpperCase() : s;
+}
+
+// ---- classes and functions that SymPy's doctests define
+
+/** sympy.core.sympify: `class MyList1` whose `__iter__` yields 1, 2 and whose `_sympy_` returns `Matrix(self)`. */
+export class MyList1 {
+  *[Symbol.iterator](): Generator<number, void, undefined> {
+    yield 1;
+    yield 2;
+  }
+  [sj.sympifyMethod](): sj.Matrix {
+    return sj.Matrix.of([...this].map((v) => [v]));
+  }
+}
+
+/** sympy.core.sympify: `class MyList2` (iterating 1, 2) with `converter[MyList2] = lambda x: Matrix(x)`. */
+export class MyList2 {
+  *[Symbol.iterator](): Generator<number, void, undefined> {
+    yield 1;
+    yield 2;
+  }
+}
+sj.converter.set(MyList2, (l: MyList2) => sj.Matrix.of([...l].map((v) => [v])));
+
+/**
+ * sympy.core.relational: `class MyBasic(Basic)` with `value = args[0]` and
+ * `@dispatch(MyBasic, MyBasic) def _eval_is_eq(a, b): return is_eq(a.value, b.value)`.
+ */
+export class MyBasic extends sj.ExtensionExpr {
+  constructor(arg: sj.ExprLike) {
+    super('MyBasic', [sj.sympify(arg)]);
+  }
+  withArgs(args: readonly sj.Expr[]): sj.Expr {
+    return new MyBasic(at(args, 0));
+  }
+  get value(): sj.Expr {
+    return at(this.args, 0);
+  }
+}
+sj.Q.eq.register([MyBasic, MyBasic], (a, b, assumptions) => sj.isEq(a.value, b.value, assumptions));
+
+/**
+ * sympy.core.relational: `class MyExpr(Expr)` with `value = args[0]` and
+ * `@dispatch(MyExpr, MyExpr) def _eval_is_ge(a, b): return is_ge(a.value, b.value)`.
+ */
+export class MyExpr extends sj.ExtensionExpr {
+  constructor(arg: sj.ExprLike) {
+    super('MyExpr', [sj.sympify(arg)]);
+  }
+  withArgs(args: readonly sj.Expr[]): sj.Expr {
+    return new MyExpr(at(args, 0));
+  }
+  get value(): sj.Expr {
+    return at(this.args, 0);
+  }
+}
+sj.Q.ge.register([MyExpr, MyExpr], (a, b, assumptions) => sj.isGe(a.value, b.value, assumptions));
+
+/** sympy.utilities.iterables: `class MyOp(Basic): pass`. */
+export class MyOp extends sj.BasicNode {
+  constructor(...args: sj.ExprLike[]) {
+    super(args.map((a) => sj.sympify(a)), 'MyOp');
+  }
+}
+
+/**
+ * sympy.printing.printer: `class ModOp(Mod)` whose `_latex(self, printer)` prints its arguments with
+ * `printer._print`, the printer that prints the whole expression.
+ */
+export class ModOp extends sj.ExtensionExpr {
+  constructor(a: sj.ExprLike, b: sj.ExprLike, name = 'ModOp') {
+    super(name, [sj.sympify(a), sj.sympify(b)]);
+  }
+  withArgs(args: readonly sj.Expr[]): sj.Expr {
+    return Reflect.construct(this.constructor, args);
+  }
+  /** The LaTeX of an argument: `printer._print(arg)`. */
+  protected latexOf(arg: sj.Expr, print: (e: sj.Expr) => string): string {
+    return print(arg);
+  }
+  override printLatex(print: (e: sj.Expr) => string): string {
+    const [a, b] = this.args.map((arg) => this.latexOf(arg, print));
+    return `\\operatorname{Mod}{\\left(${a}, ${b}\\right)}`;
+  }
+}
+
+/** sympy.printing.printer: `ModOpModeWrong`, whose `_latex` calls `printer.doprint(arg)` (the mode is applied again). */
+export class ModOpModeWrong extends ModOp {
+  constructor(a: sj.ExprLike, b: sj.ExprLike) {
+    super(a, b, 'ModOpModeWrong');
+  }
+  protected override latexOf(arg: sj.Expr): string {
+    return sj.latex(arg, { mode: 'inline' });
+  }
+}
+
+/** sympy.printing.printer: `ModOpNestedWrong`, whose `_latex` calls `str(arg)`. */
+export class ModOpNestedWrong extends ModOp {
+  constructor(a: sj.ExprLike, b: sj.ExprLike) {
+    super(a, b, 'ModOpNestedWrong');
+  }
+  protected override latexOf(arg: sj.Expr): string {
+    return sj.str(arg);
+  }
+}
+
+/** sympy.printing.printer: `ModOpSettingsWrong`, whose `_latex` calls `LatexPrinter()._print(arg)` (the settings are lost). */
+export class ModOpSettingsWrong extends ModOp {
+  constructor(a: sj.ExprLike, b: sj.ExprLike) {
+    super(a, b, 'ModOpSettingsWrong');
+  }
+  protected override latexOf(arg: sj.Expr): string {
+    return sj.latex(arg, {});
+  }
+}
+
+/**
+ * sympy.assumptions.wrapper: `class MyAbs(Function)` whose `eval` asks `AssumptionsWrapper(x, assumptions)` and whose
+ * `_eval_refine` evaluates again with the assumptions.
+ */
+export const MyAbs = sj.defineFunction('MyAbs', {
+  nargs: 1,
+  eval: (a) => (sj.isNonNegative(a) === true ? a : sj.isNegative(a) === true ? sj.neg(a) : undefined),
+});
+
+/**
+ * sympy.assumptions.relation.binrel: `class MyRel(BinaryRelation)` with `name = "R"`, `is_reflexive = False`, `Q.R = MyRel()`
+ * and `@Q.R.register(Number, Number) def _(n1, n2, assumptions): return ask(Q.zero(n1 - n2 - 1), assumptions)`.
+ */
+export const R: sj.Predicate = sj.BinaryRelation('R', (n1, n2, assumptions) => (sj.isNum(n1) && sj.isNum(n2) ? sj.ask(sj.Q.zero(sj.sub(sj.sub(n1, n2), 1)), assumptions) : 'unknown'), { isReflexive: false });
+
+/**
+ * sympy.utilities.memoization: `@recurrence_memo([1]) def factorial(n, prev): return n * prev[-1]` after the
+ * doctest's calls `factorial(4)` and `factorial(3)`.
+ */
+export function memoizedFactorial(): sj.RecurrenceMemo<number> {
+  const factorial = sj.recurrenceMemo([1])((n, prev) => n * at(prev, prev.length - 1));
+  factorial(4);
+  factorial(3);
+  return factorial;
 }
 
 /** An operand of `dumeq`: an expression, a polynomial, or a tuple or list of operands. */
@@ -685,4 +887,282 @@ export function sampleChecks(series: plotting.BaseSeries, checks: readonly Sampl
       ? left.length === right.length && left.every((x, i) => x === right[i]) : left === right;
     return typeof left === 'number' && typeof right === 'number' && (op === 'Lt' ? left < right : left > right);
   });
+}
+
+
+/** The Expr.diff doctest's `class MyScalar(Expr): _diff_wrt = True`. */
+export class MyScalar extends sj.ExtensionExpr {
+  constructor() {
+    super('MyScalar', []);
+  }
+  withArgs(): sj.Expr {
+    return new MyScalar();
+  }
+}
+
+/** The Expr.diff doctest's `class MySymbol(Expr): _diff_wrt = True; is_scalar = False`. */
+export class MySymbol extends sj.ExtensionExpr {
+  constructor() {
+    super('MySymbol', []);
+  }
+  withArgs(): sj.Expr {
+    return new MySymbol();
+  }
+  override get isScalar(): boolean {
+    return false;
+  }
+}
+
+/** `cos(pi/2 - x, evaluate=False)`. */
+const shiftedCos = (x: sj.Expr): sj.Expr => sj.fn('cos', [sj.sub(sj.mul(sj.pi, sj.rational(1, 2)), x)], { evaluate: false });
+
+/**
+ * The Basic.rewrite doctest's `MySin` with `_eval_rewrite(self, rule, args, **hints)`: `cos(pi/2 - x, evaluate=False)`
+ * for the rule `cos` and `sqrt(1 - cos(x)**2)` for the rule `sqrt`.
+ */
+export class MySin extends sj.ExtensionExpr {
+  constructor(arg: sj.ExprLike) {
+    super('MySin', [sj.sympify(arg)]);
+  }
+  withArgs(args: readonly sj.Expr[]): sj.Expr {
+    return new MySin(defined(args[0], 'argument'));
+  }
+  override rewriteSelf(target: string, args: readonly sj.Expr[]): sj.Expr | undefined {
+    const x = defined(args[0], 'argument');
+    if (target === 'cos') return shiftedCos(x);
+    if (target === 'sqrt') return sj.sqrt(sj.sub(1, sj.pow(sj.cos(x), 2)));
+    return undefined;
+  }
+}
+
+/** The Basic.rewrite doctest's second `MySin`, which defines `_eval_rewrite_as_cos(self, *args, **hints)` only. */
+export class MySinRewriteAsCos extends sj.ExtensionExpr {
+  constructor(arg: sj.ExprLike) {
+    super('MySin', [sj.sympify(arg)]);
+  }
+  withArgs(args: readonly sj.Expr[]): sj.Expr {
+    return new MySinRewriteAsCos(defined(args[0], 'argument'));
+  }
+  override rewriteSelf(target: string, args: readonly sj.Expr[]): sj.Expr | undefined {
+    return target === 'cos' ? shiftedCos(defined(args[0], 'argument')) : undefined;
+  }
+}
+
+/**
+ * The expand doctest's `MyClass` with `_eval_expand_double(self, *, force=False, **hints)`: the arguments twice,
+ * unless there are more than four of them and `force` is not set.
+ */
+export class MyClass extends sj.ExtensionExpr {
+  constructor(...args: sj.ExprLike[]) {
+    super('MyClass', args.map((a) => sj.sympify(a)));
+  }
+  withArgs(args: readonly sj.Expr[]): sj.Expr {
+    return new MyClass(...args);
+  }
+  override expandSelf(hint: string, hints: Readonly<Record<string, unknown>>): sj.Expr | undefined {
+    if (hint !== 'double') return undefined;
+    if (hints['force'] !== true && this.args.length > 4) return this;
+    return new MyClass(...this.args, ...this.args);
+  }
+}
+
+/** A Python generator expression over the items (`i for i in range(5)`). */
+export function* generatorOf<T>(items: readonly T[]): Generator<T, void, undefined> {
+  yield* items;
+}
+
+/** Python's `item in container` for a set or list of expressions (`x in I.free_symbols`). */
+export function containsExpr(container: Iterable<sj.Expr>, item: sj.Expr): boolean {
+  for (const member of container) {
+    if (member.equals(item)) return true;
+  }
+  return false;
+}
+
+/** The Basic.replace doctest's query `lambda x: x.is_Pow and x.exp.is_Add and x.exp.args[0] == 1`. */
+export function isPowOfOnePlus(e: sj.Expr): boolean {
+  return sj.isInstance(e, 'Pow') && e instanceof sj.Pow && sj.isInstance(e.exp, 'Add') && e.exp.args[0]?.equals(sj.S.One) === true;
+}
+
+/** The Basic.replace doctest's value `lambda x: x.base**(1 - (x.exp - 1))`. */
+export function powOfReflectedExponent(e: sj.Expr): sj.Expr {
+  if (!(e instanceof sj.Pow)) throw new TypeError('expected a power');
+  return sj.pow(e.base, sj.sub(1, sj.sub(e.exp, 1)));
+}
+
+/** The Derivative.as_finite_difference doctest's value `lambda arg: arg.as_finite_difference()`. */
+export function derivativeAsFiniteDifference(e: sj.Expr): sj.Expr {
+  if (!(e instanceof sj.Derivative)) throw new TypeError('expected a derivative');
+  return sj.asFiniteDifference(e);
+}
+
+/** Python's `max(*args)` of numbers. */
+export function pyMax(...xs: number[]): number {
+  return Math.max(...xs);
+}
+
+/** Python's `min(*args)` of numbers. */
+export function pyMin(...xs: number[]): number {
+  return Math.min(...xs);
+}
+
+/** The treeapply doctest's `add = lambda *args: sum(args)`. */
+export function sumOfArgs(...xs: number[]): number {
+  return xs.reduce((total, x) => total + x, 0);
+}
+
+/** The treeapply doctest's `mul(*args)`: the product of the arguments. */
+export function productOfArgs(...xs: number[]): number {
+  return xs.reduce((total, x) => total * x, 1);
+}
+
+/** The minimize doctest's `inc = lambda x: x + 1`. */
+export function inc(x: sj.Expr): sj.Expr {
+  return sj.add(x, 1);
+}
+
+/** The minimize doctest's `dec = lambda x: x - 1`. */
+export function dec(x: sj.Expr): sj.Expr {
+  return sj.sub(x, 1);
+}
+
+/** The minimize doctest's objective `lambda x: -x`. */
+export function negated(x: sj.Expr): sj.Expr {
+  return sj.mul(-1, x);
+}
+
+/** The fu doctest's measure `lambda x: -x.count_ops()`. */
+export function negatedCountOps(e: sj.Expr): number {
+  return -sj.countOps(e);
+}
+
+/**
+ * The simplify doctest's `my_measure`: `count_ops(expr, visual=True).subs(POW, 10)` with every other operation
+ * replaced by 1 (`count.replace(Symbol, type(S.One))`).
+ */
+export function myMeasure(expr: sj.Expr): sj.Expr {
+  const count = sj.subs(sj.countOps(expr, { visual: true }), [[new sj.Sym('POW'), 10]]);
+  return sj.xreplace(count, sj.atoms(count, sj.Sym).map((s) => [s, sj.S.One] as const));
+}
+
+/** The sqrt doctest's query `lambda i: i.is_Pow and abs(i.exp) is S.Half`. */
+export function isPowOfHalf(e: sj.Expr): boolean {
+  return sj.isInstance(e, 'Pow') && e instanceof sj.Pow && sj.abs(e.exp).equals(sj.S.Half);
+}
+
+
+/**
+ * The function of the doctest of `Poly.termwise`: `def func(k, coeff): k = k[0]; return coeff//10**(2-k)`.
+ *
+ * @param monom - The exponents of the term.
+ * @param coeff - The coefficient of the term.
+ * @returns The floor of the coefficient divided by ten to the power two minus the exponent.
+ */
+export function termwiseQuotient(monom: readonly number[], coeff: sj.Expr): sj.Expr {
+  return sj.floor(sj.mul(coeff, sj.pow(10, (monom[0] ?? 0) - 2)));
+}
+
+/**
+ * The generator of the doctest of `pollard_rho`: `F = lambda x: (2048*pow(x, 2, n) + 32767) % n` with n = 16843009.
+ *
+ * @param v - The current value of the sequence.
+ * @returns The next value of the sequence.
+ */
+export function pollardRhoDoctestF(v: bigint): bigint {
+  const n = 16843009n;
+  return (2048n * ((v * v) % n) + 32767n) % n;
+}
+
+/**
+ * The function of the doctests of `dup_apply_pairs` and `dmp_apply_pairs`: `h = lambda x, y, z: 2*x + y - z` on integers.
+ *
+ * @param x - A coefficient of the first polynomial.
+ * @param y - The coefficient of the second polynomial at the same position.
+ * @param z - The additional argument.
+ * @returns `2*x + y - z`.
+ * @throws TypeError when an argument is not an integer.
+ */
+export function applyPairsDoctestH(x: unknown, y: unknown, z: unknown): bigint {
+  if (typeof x !== 'bigint' || typeof y !== 'bigint' || typeof z !== 'bigint') throw new TypeError('expected integers');
+  return 2n * x + y - z;
+}
+
+/**
+ * The relations of `SubModule.intersect` and `SubModule.module_quotient` as SymPy holds them: elements of the
+ * polynomial ring in their dense representation (symjs gives the coefficients as expressions).
+ *
+ * @param rows - The relations, one row of coefficients per generator.
+ * @param symbols - The generators of the polynomial ring.
+ * @param K - The ground domain of the ring.
+ * @returns The rows with every coefficient as a dense polynomial over the domain.
+ */
+export function denseRelations(rows: readonly (readonly sj.Expr[])[], symbols: readonly sj.Expr[], K: sj.Domain): sj.DMPJs[][] {
+  const R = new sj.PolyRing(symbols, K);
+  const dense = (v: readonly unknown[]): unknown[] => v.map((x: unknown) => (Array.isArray(x) ? dense(x) : K.convert(x)));
+  return rows.map((row) => row.map((e) => new sj.DMPJs(dense(R.fromExpr(e).toDense()), K)));
+}
+
+
+/** A Python float: it prints as Python's `repr` (`-2.0`, `0.5`), where a JavaScript number prints `-2`. */
+export class PyFloat {
+  constructor(readonly value: number) {}
+  toString(): string {
+    return Number.isInteger(this.value) ? this.value.toFixed(1) : String(this.value);
+  }
+}
+
+/** A dict whose values are Python floats (dpll2 `SATSolver.lit_scores`). */
+export function pyFloatValues<K>(scores: ReadonlyMap<K, number>): Map<K, PyFloat> {
+  return new Map([...scores].map(([key, value]) => [key, new PyFloat(value)]));
+}
+
+/** A list of pairs whose first items are Python floats (dpll2 `SATSolver.lit_heap`). */
+export function pyFloatFirsts<T>(pairs: readonly (readonly [number, T])[]): [PyFloat, T][] {
+  return pairs.map(([value, item]) => [new PyFloat(value), item]);
+}
+
+/** Python's `sep.join(str(x) for x in items)`; `brackets` gives the kinds of the items' arrays (`t`: tuple, `l`: list). */
+export function joinStr(items: Iterable<unknown>, brackets = '', sep = ''): string {
+  return [...items].map((x) => pyStr(x, brackets)).join(sep);
+}
+
+/** Python's `text.replace(old, new)`: every occurrence. */
+export function pyReplace(text: string, old: string, replacement: string): string {
+  return text.split(old).join(replacement);
+}
+
+/** Python's `text.lower()` (a sort key of a doctest: `key=lambda x: x.lower()`). */
+export function pyLower(text: string): string {
+  return text.toLowerCase();
+}
+
+/**
+ * Python's `a == b` of two SymPy objects whose class keeps `Basic.__eq__` (a line, a plane): the same class and
+ * the same arguments. Their `equals` method is SymPy's `equals`, the test for the same mathematical entity.
+ */
+export function basicEq(a: sj.Expr, b: sj.Expr): boolean {
+  return a.key === b.key;
+}
+
+/** The doctest lambda `lambda a: a+1` of ArrayComprehensionMap: a function of a number. */
+export function addOneInt(a: number): number {
+  return a + 1;
+}
+
+/**
+ * The doctest class of `sympy.tensor.functions.shape`: `class NewExpr(Expr)` with
+ * `@shape.register(NewExpr)` returning the shape of its first argument.
+ */
+export class NewExpr extends sj.ExtensionExpr {
+  constructor(arg: sj.Expr) {
+    super('NewExpr', [arg]);
+  }
+  withArgs(args: readonly sj.Expr[]): sj.Expr {
+    const [arg] = args;
+    if (arg === undefined) throw new RangeError('NewExpr takes one argument');
+    return new NewExpr(arg);
+  }
+  get shape(): sj.Dimension[] {
+    return sj.shape(this.args[0]);
+  }
 }

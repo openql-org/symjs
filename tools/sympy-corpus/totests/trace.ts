@@ -62,11 +62,29 @@ export function unwrap<T>(v: T): T {
   return v;
 }
 
-const madeInCallback = new WeakSet<Node>();
+const madeInCallback = new WeakMap<Node, CallbackInfo>();
 
 /** The library call was made by a callback the replay passed in (the printed callback makes it again). */
 export function inCallback(n: Node): boolean {
   return madeInCallback.has(n);
+}
+
+/** The library calls of each run of a callback, in order. */
+const runsOf = new WeakMap<CallbackInfo, Node[][]>();
+
+/**
+ * For a library call made by a callback that the library ran more than once: the calls at the same place in every
+ * run (each run may give a value of another class), or `null` when the runs made different numbers of calls.
+ * Undefined for any other node.
+ */
+export function callbackRuns(n: Node): Node[] | null | undefined {
+  const info = madeInCallback.get(n);
+  const runs = info === undefined ? undefined : runsOf.get(info);
+  if (runs === undefined || runs.length < 2) return undefined;
+  const place = runs.find((run) => run.includes(n))?.indexOf(n) ?? -1;
+  const [first] = runs;
+  if (place < 0 || first === undefined || runs.some((run) => run.length !== first.length)) return null;
+  return runs.map((run) => run[place] as Node);
 }
 
 export function callbackInfo(f: Function): CallbackInfo | undefined {
@@ -155,8 +173,14 @@ function arrayProxyFor(v: unknown[]): unknown[] {
 const arrayHandler: ProxyHandler<unknown[]> = {
   get(target, prop) {
     const v: unknown = Reflect.get(target, prop);
-    if (depth > 0 || typeof prop !== 'string' || !/^\d+$/.test(prop) || !isObjectLike(v) || targetOf.has(v)) return v;
+    if (depth > 0 || typeof prop !== 'string' || !/^\d+$/.test(prop)) return v;
+    // an item of a frozen array is the value itself (a proxy may not return another)
+    const own = Reflect.getOwnPropertyDescriptor(target, prop);
+    if (own !== undefined && !own.configurable && own.writable === false) return v;
     const self = nodeOf.get(target);
+    // a primitive item (the flag of a (group, flag) pair) read from a library result is a result too
+    if (!isObjectLike(v) && v !== undefined && self !== undefined) results.push({ node: { k: 'get', obj: self, name: prop }, value: v });
+    if (!isObjectLike(v) || targetOf.has(v)) return v;
     if (self === undefined) return v;
     const known = nodeOf.get(v);
     if (known === undefined) return wrapOut(v, { k: 'get', obj: self, name: prop });
@@ -212,8 +236,13 @@ function snap(v: unknown): unknown {
   return v;
 }
 
+/** JavaScript's global constructors passed as type arguments (isSequence(x, String)): values, not callbacks. */
+export const globalConstructors: ReadonlySet<unknown> = new Set([String, Number, Boolean, BigInt, Array, Map, Set, Object]);
+
 /** Arguments the replay passes into the library are unwrapped; callbacks are recorded. */
 function unwrapIn(v: unknown): unknown {
+  // a class (a signature of predicate.register, a key of converter) is a value, not a callback
+  if (typeof v === 'function' && (globalConstructors.has(v) || (!targetOf.has(v) && isClass(v)))) return v;
   if (typeof v === 'function' && !targetOf.has(v)) return traceCallback(v as (...a: unknown[]) => unknown);
   if (Array.isArray(v)) {
     const t = targetOf.get(v);
@@ -242,20 +271,22 @@ function traceCallback(f: (...a: unknown[]) => unknown): (...a: unknown[]) => un
     depth = 0;
     const created: Node[] = [];
     log = created;
-    // an argument (and an item of it) is a parameter only inside the callback: afterwards it has its earlier provenance again
+    // an argument, an item of it or an object read from it is a parameter only inside the callback: afterwards every
+    // object has its earlier provenance again
     const earlier: [object, Node | undefined][] = [];
     const savedJournal = journal;
     journal = earlier;
-    let wrapped: unknown[];
-    try {
-      wrapped = args.map((a, i) => wrapOut(a, { k: 'param', fn: info, index: i }));
-    } finally {
-      journal = savedJournal;
-    }
     const start = results.length;
+    // a function taking its arguments as a rest parameter (a Python lambda the replay interprets) has the parameters it is given
+    info.params = Math.max(info.params, args.length);
     try {
+      // the last argument first: an object that is an argument and an item of a later one (Array.map's element and array)
+      // is the earlier parameter
+      const wrapped = args.map((a, i) => [a, i] as const).reverse().map(([a, i]) => wrapOut(a, { k: 'param', fn: info, index: i })).reverse();
       const result = f.apply(this, wrapped);
-      for (let i = start; i < results.length; i++) madeInCallback.add((results[i] as { node: Node }).node);
+      for (let i = start; i < results.length; i++) madeInCallback.set((results[i] as { node: Node }).node, info);
+      const run = results.slice(start).map((r) => r.node);
+      runsOf.set(info, [...(runsOf.get(info) ?? []), run]);
       // the last library result inside the callback, when the callback returned it
       const last = results.length > start ? results[results.length - 1] : undefined;
       const from = !isObjectLike(result) && last !== undefined && last.value === result ? last.node : undefined;
@@ -267,6 +298,7 @@ function traceCallback(f: (...a: unknown[]) => unknown): (...a: unknown[]) => un
     } finally {
       depth = savedDepth;
       log = savedLog;
+      journal = savedJournal;
       for (const [o, n] of earlier.reverse()) {
         if (n === undefined) nodeOf.delete(o);
         else nodeOf.set(o, n);
@@ -441,8 +473,8 @@ const handler: ProxyHandler<object> = {
     const known = nodeOf.get(v);
     if (known?.k === 'ref') return wrapOut(v, known);
     const n: Node = { k: 'get', obj: self, name: prop };
-    // an array attribute (shape, coeffs) is a result as a whole: the harness copies it item by item
-    if (Array.isArray(v)) results.push({ node: n, value: v });
+    // a container attribute (shape, coeffs, a density's dict) is a result as a whole: the harness copies it item by item
+    if (Array.isArray(v) || v instanceof Map || v instanceof Set) results.push({ node: n, value: v });
     // the item of an iterator step is a result too: the test reads it from the step, not from where it was made
     if (prop === 'value' && typeof Reflect.get(target, 'done') === 'boolean') results.push({ node: n, value: v });
     return wrapOut(v, n);

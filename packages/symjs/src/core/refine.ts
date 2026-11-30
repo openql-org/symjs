@@ -203,7 +203,9 @@ export interface Predicate {
   /** The name (positive for Q.positive). */
   readonly predicateName: string;
   /**
-   * Registers a handler for a combination of argument classes.
+   * Registers a handler for a combination of argument classes. A handler of a relational predicate (`Q.eq`, `Q.ge`, ...)
+   * decides the relation between operands of its classes before the built-in rules, also for `isEq`, `isGe` and the
+   * functions defined by them (SymPy's `@dispatch(A, B) def _eval_is_eq(lhs, rhs)`).
    * @param signature - One class or class name per argument.
    * @param handler - The evaluator called with the arguments followed by the assumptions.
    */
@@ -288,12 +290,17 @@ function evaluateAskHandler(handler: typeof AskHandler, expr: Expr, assumptions:
   return 'unknown';
 }
 
-function dispatch(predicate: Predicate | undefined, name: string, args: readonly Expr[], assumptions: Expr): Tri {
+/** The answer of the method registered for the classes of the arguments (`predicate.register`), when it decides. */
+function dispatchRegistered(predicate: Predicate | undefined, args: readonly Expr[], assumptions: Expr): Tri {
   const method = predicate && methods.get(predicate)?.lookup(args);
-  if (method) {
-    const value: unknown = Reflect.apply(method, undefined, [...args, assumptions]);
-    if (typeof value === 'boolean') return value;
-  }
+  if (!method) return undefined;
+  const value: unknown = Reflect.apply(method, undefined, [...args, assumptions]);
+  return typeof value === 'boolean' ? value : undefined;
+}
+
+function dispatch(predicate: Predicate | undefined, name: string, args: readonly Expr[], assumptions: Expr): Tri {
+  const decided = dispatchRegistered(predicate, args, assumptions);
+  if (decided !== undefined) return decided;
   const key = Q[name];
   const registered = (predicate && handlers.get(predicate)) ?? (key && handlers.get(key));
   let result: Tri;
@@ -1492,6 +1499,11 @@ function decide(prop: Expr, d: Decider): Tri {
     return decide(new AppliedPredicate(names[prop.op], [prop.lhs, prop.rhs]), d);
   }
   if (prop instanceof AppliedPredicate) {
+    // a method registered for the classes of a relation's sides (SymPy's dispatched _eval_is_eq, _eval_is_ge) decides first
+    if (prop.args.length === 2) {
+      const decided = dispatchRegistered(prop.function, prop.args, d.assumptions);
+      if (decided !== undefined) return decided;
+    }
     const rel = relationFact(prop, true);
     if (rel) {
       const v = d.q(rel[1], rel[0]);

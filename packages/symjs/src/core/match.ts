@@ -627,16 +627,33 @@ export function find(exprIn: ExprLike | string, query: Query): Expr[] | Sym {
 // count_ops
 // ---------------------------------------------------------------------------
 
+/** What count_ops counts: an expression, or a list, set or map of them; `null` and booleans have no operations. */
+export type CountOpsInput = ExprLike | boolean | null | readonly CountOpsInput[] | ReadonlySet<CountOpsInput> | ReadonlyMap<CountOpsInput, CountOpsInput>;
+
 /**
  * Counts operations under their SymPy names.
  *
- * @param exprIn - The expression to inspect.
+ * @param exprIn - The expression to inspect, or a list, set or map (its keys and values) of expressions.
  * @returns The multiplicity of each operation in the expression.
  * @see SymPy `sympy.core.function.count_ops`
+ * @example
+ * ```ts
+ * import { countOpsMap, ex } from '@symjs/symjs';
+ *
+ * countOpsMap([ex`x + 2`, ex`sin(x)`, null, true]); // => {ADD: 1, SIN: 1}
+ * ```
  */
-export function countOpsMap(exprIn: ExprLike): Map<string, number> {
+export function countOpsMap(exprIn: CountOpsInput): Map<string, number> {
   const ops = new Map<string, number>();
   const bump = (k: string, n = 1) => ops.set(k, (ops.get(k) ?? 0) + n);
+  if (exprIn === null || typeof exprIn === 'boolean') return ops;
+  if (!(exprIn instanceof Expr) && typeof exprIn === 'object') {
+    const items: readonly CountOpsInput[] = exprIn instanceof Map ? [...exprIn].flat() : [...exprIn];
+    for (const item of items) {
+      for (const [name, count] of countOpsMap(item)) bump(name, count);
+    }
+    return ops;
+  }
   const root = sympify(exprIn);
   if (root instanceof BasicNode && (root.name === 'Basic' || root.name === 'Atom')) {
     // In a Basic tree SymPy counts each non-leaf head, including containers.
@@ -755,7 +772,7 @@ const sympyName = (n: string): string => ({ abs: 'Abs', ff: 'FallingFactorial', 
  * The total number of operations; with
  * `{ visual: true }` the operations as an expression such as 2*ADD + SIN.
  *
- * @param exprIn - The input expression.
+ * @param exprIn - The input expression, or a list, set or map (its keys and values) of expressions.
  * @param opts - `visual` returns a symbolic sum of operation names.
  * @returns The operation count or its symbolic decomposition.
  * @see SymPy `sympy.core.function.count_ops`
@@ -764,11 +781,13 @@ const sympyName = (n: string): string => ({ abs: 'Abs', ff: 'FallingFactorial', 
  * import { countOps, ex } from '@symjs/symjs';
  *
  * countOps(ex`x + y*z`, { visual: true }); // => ADD + MUL
+ * countOps([ex`x`, ex`sin(x)`, null, true, ex`x + 2`]); // => 2
+ * countOps(new Map([[ex`x`, ex`sin(x)`], [ex`x + 2`, ex`y + 1`]]), { visual: true }); // => 2*ADD + SIN
  * ```
  */
-export function countOps(exprIn: ExprLike, opts?: { visual?: false }): number;
-export function countOps(exprIn: ExprLike, opts: { visual: true }): Expr;
-export function countOps(exprIn: ExprLike, opts: { visual?: boolean } = {}): number | Expr {
+export function countOps(exprIn: CountOpsInput, opts?: { visual?: false }): number;
+export function countOps(exprIn: CountOpsInput, opts: { visual: true }): Expr;
+export function countOps(exprIn: CountOpsInput, opts: { visual?: boolean } = {}): number | Expr {
   if (opts.visual) return countOpsVisual(exprIn);
   let n = 0;
   for (const v of countOpsMap(exprIn).values()) n += v;
@@ -778,9 +797,11 @@ export function countOps(exprIn: ExprLike, opts: { visual?: boolean } = {}): num
 /**
  * Counts operations by type and expresses the counts symbolically, as in `2*ADD + SIN`.
  *
+ * @param exprIn - The input expression, or a list, set or map (its keys and values) of expressions.
+ * @returns The symbolic sum of the operation names.
  * @see SymPy `sympy.core.function.count_ops`
  */
-export function countOpsVisual(exprIn: ExprLike): Expr {
+export function countOpsVisual(exprIn: CountOpsInput): Expr {
   const terms = [...countOpsMap(exprIn)].map(([k, v]) => mul(v, new Sym(k)));
   return add(...terms);
 }

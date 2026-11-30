@@ -50,6 +50,8 @@ it('solves linear systems with expression unknowns and rejects ambiguous unknown
   expect(sj.linsolve([sj.add(f, -5)], [f]).toString()).toBe('5');
   expect(sj.linsolve([sj.add(x, y, -1)], [x, y]).toString()).toBe('1 - y,y');
   expect(sj.linsolve([x, sj.add(x, 1)], [x])).toBe(EmptySet);
+  expect(sj.linsolve([], x)).toBe(EmptySet);
+  expect(sj.linsolve([], [])).toBe(EmptySet);
   expect(() => sj.linsolve([x], [])).toThrow(RangeError);
   expect(() => sj.linsolve([x], [x, x])).toThrow(RangeError);
 });

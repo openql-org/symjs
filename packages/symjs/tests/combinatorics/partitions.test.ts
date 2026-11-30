@@ -81,6 +81,11 @@ describe('Partition', () => {
 });
 
 describe('IntegerPartition', () => {
+  it('equals compares the parts', () => {
+    expect(new IntegerPartition([3, 1]).equals(new IntegerPartition([1, 3]))).toBe(true);
+    expect(new IntegerPartition([3, 1]).equals(new IntegerPartition([4]))).toBe(false);
+    expect(new IntegerPartition([3, 1]).equals([3, 1])).toBe(false);
+  });
   it('builds integer partitions', () => {
     const a = new IntegerPartition([5, 4, 3, 1, 1]);
     expect(a.repr()).toBe('IntegerPartition(14, (5, 4, 3, 1, 1))');

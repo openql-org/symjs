@@ -20,6 +20,9 @@ describe('Tuple and Dict (SymPy sympy.core.containers)', () => {
     expect([...t].map(String)).toEqual(['x', 'y', '1']);
     expect(t.toArray().length).toBe(3);
     expect(t instanceof sj.TupleNode).toBe(true);
+    // SymPy Tuple.fromiter(i for i in range(5))
+    expect(String(sj.Tuple.fromiter((function* () { for (let i = 0; i < 5; i++) yield i; })()))).toBe('(0, 1, 2, 3, 4)');
+    expect(String(sj.TupleNode.fromiter([x, 2n]))).toBe('(x, 2)');
   });
   it('Dict', () => {
     const d = sj.Dict(new Map<sj.ExprLike, sj.ExprLike>([[1, one], [2, x]]));
@@ -32,6 +35,8 @@ describe('Tuple and Dict (SymPy sympy.core.containers)', () => {
       ['one', 'x'],
     ]);
     expect(d.items().map(([k, v]) => `${String(k)}:${String(v)}`)).toEqual(['1:one', '2:x']);
+    // SymPy `'one' in D`: a value that does not sympify strictly is no key
+    expect([d.containsKey('one'), d.containsKey(2n), d.containsKey(sj.rational(2))]).toEqual([false, true, true]);
     expect(d.toMap().size).toBe(2);
     expect(sj.latex(d)).toBe('\\left\\{ 1 : one, \\  2 : x\\right\\}');
     expect(String(sj.Dict([[y, 1], [x, 2]]))).toBe('{x: 2, y: 1}');

@@ -26,6 +26,7 @@ import { primitiveRoot } from '../ntheory/residue';
 import { rng } from '../ntheory/random';
 import { Matrix } from '../matrices/matrix';
 import { invMod } from '../matrices/linalg';
+import { ModularInteger } from '../polys/domains/finitefield';
 
 /** A random seed: an integer seeds SymPy's shared generator, a list gives the values in turn. */
 export type CryptoSeed = IntLike | readonly IntLike[];
@@ -923,29 +924,39 @@ export function decodeMorse(msg: string, sep = '|', mapping: ReadonlyMap<string,
 /**
  * The first n terms of the LFSR sequence over GF(p)
  * with the given key (coefficients) and fill (initial terms).
+ *
+ * A key and a fill of finite field elements give a sequence of elements of the key's field;
+ * integers are reduced modulo `opts.modulus` and give integers.
  * @param key - The feedback coefficients in register order.
  * @param fill - The initial contents of the shift register.
  * @param n - The number of terms to generate.
- * @param opts - The modulus of the coefficient field (default 2).
+ * @param opts - The modulus of the coefficient field for integer input (default 2).
  * @returns The first `n` register outputs.
  * @see SymPy `sympy.crypto.crypto.lfsr_sequence`
  * @example
  * ```ts
- * import { lfsrSequence } from '@symjs/symjs';
- * lfsrSequence([1, 0, 0, 1], [1, 1, 0, 1], 10); // => [1, 1, 0, 1, 0, 1, 1, 0, 0, 1]
+ * import { GF, lfsrSequence } from '@symjs/symjs';
+ * lfsrSequence([1, 0, 0, 1], [1, 1, 0, 1], 10); // => [1n, 1n, 0n, 1n, 0n, 1n, 1n, 0n, 0n, 1n]
+ * const F = GF(2);
+ * lfsrSequence([F.new(1), F.new(1)], [F.new(1), F.new(0)], 4).map(String); // => ['1 mod 2', '0 mod 2', '1 mod 2', '1 mod 2']
  * ```
  */
-export function lfsrSequence(key: readonly IntLike[], fill: readonly IntLike[], n: number, opts: { modulus?: IntLike } = {}): bigint[] {
-  const p = asInt(opts.modulus ?? 2);
-  const K = key.map((x) => asInt(x));
-  let s = fill.map((x) => bmod(asInt(x), p));
+export function lfsrSequence(key: readonly ModularInteger[], fill: readonly ModularInteger[], n: number): ModularInteger[];
+export function lfsrSequence(key: readonly IntLike[], fill: readonly IntLike[], n: number, opts?: { modulus?: IntLike }): bigint[];
+export function lfsrSequence(key: readonly (IntLike | ModularInteger)[], fill: readonly (IntLike | ModularInteger)[], n: number, opts: { modulus?: IntLike } = {}): bigint[] | ModularInteger[] {
+  const [first] = key;
+  const field = first instanceof ModularInteger ? first.field : undefined;
+  const value = (x: IntLike | ModularInteger): bigint => (x instanceof ModularInteger ? x.val : asInt(x));
+  const p = field ? field.mod : asInt(opts.modulus ?? 2);
+  const K = key.map(value);
+  let s = fill.map((x) => bmod(value(x), p));
   const out: bigint[] = [];
   for (let i = 0; i < n; i++) {
     out.push(at(s, 0));
     const x = s.reduce((acc, v, j) => acc + at(K, j) * v, 0n);
     s = [...s.slice(1), bmod(x, p)];
   }
-  return out;
+  return field ? out.map((v) => new ModularInteger(v, field)) : out;
 }
 
 /**

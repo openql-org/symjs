@@ -129,6 +129,7 @@ export type { DefinedFunction, FunctionDefinition } from './core/defun';
 export type {
   ExprKind,
   ExprLike,
+  HasPattern,
   ComplexValue,
   NumericValues,
   EvalfOptions,
@@ -218,7 +219,7 @@ export {
   count,
   walk,
 } from './core/match';
-export type { Query, Replacement, WalkTarget } from './core/match';
+export type { CountOpsInput, Query, Replacement, WalkTarget } from './core/match';
 export {
   fn,
   sin,

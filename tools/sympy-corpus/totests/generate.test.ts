@@ -16,7 +16,8 @@
  * records the cases that do not type-check (type-errors.json, narrowed.json) and the cases whose
  * generated test disagrees with the replay (unreproduced.json) or does not finish (hangs.json); the next
  * round writes those as `it.todo`. Without UPDATE_CORPUS_TESTS the run only prints the tally: `ONLY=<module substring>`
- * selects cases and `SHOW=<n>` prints the first n tests of the first selected file.
+ * selects cases and `SHOW=<n>` prints the first n tests of the first selected file; `TODOS=<path>` writes the cases that are not passing tests and `PROBE=1` writes the selected cases as `<path>.probe.test.ts` files
+ * (`PROBE=<path>` also writes their line ranges, and `CORPUS_LISTS=<path>` reads the records from one file).
  */
 
 import { createHash } from 'node:crypto';
@@ -120,6 +121,16 @@ function testFile(c: CorpusCase): string | undefined {
 
 /** A test should run in under 2 seconds; the recorded replay is slower than the generated test. */
 const SLOW_SECONDS = 4;
+/** Doctest lines (module:source) that are Python statements without a symjs counterpart, with the reason. */
+const PYTHON_ONLY: Readonly<Record<string, string>> = {
+  'sympy.core.sympify:ns.update(dict(O=Symbol("O")))  # method 3': 'a Python dict method (dict.update returns None), not a SymPy call',
+  'sympy.utilities.iterables:a.sort()': 'a Python list method (list.sort returns None), not a SymPy call',
+  'sympy.core.parameters:thread.start()': 'a Python thread (threading.Thread.start): JavaScript runs the test in one thread',
+  'sympy.core.parameters:thread.join()': 'a Python thread (threading.Thread.join): JavaScript runs the test in one thread',
+  'sympy.utilities.lambdify:tf.compat.v1.enable_eager_execution()': 'a call of the TensorFlow Python package, not a SymPy call',
+  'sympy.printing.latex:print(latex(int))': "the LaTeX of a Python class object (<class 'int'>): JavaScript has no Python classes",
+  'sympy.core.operations:add.register_handlerclass((Add, NewAdd), NewAdd)': 'the registration of a Python handler class in the dispatcher of Add (AssocOpDispatcher), which returns None',
+};
 /** A serialized case larger than this (a huge matrix or expression) is not written as a test. */
 const MAX_CASE_CHARS = 200_000;
 /** A test checks at most this many library results that the replay tested on its way to the result. */
@@ -171,6 +182,14 @@ it('converts the corpora', async () => {
     const v = tr.valueAt.get(n);
     if (Array.isArray(v)) return '[]';
     if (v instanceof Map) return 'Map';
+    // the printed callback is its first run: a later run may give a value of another class
+    const runs = tr.callbackRuns(n);
+    if (runs !== undefined) {
+      const classes = new Set((runs ?? []).map((m) => { const x = tr.valueAt.get(m); return x === undefined ? undefined : exportedClasses.get(Object.getPrototypeOf(x) as object); }));
+      const [only] = classes;
+      if (classes.size === 1 && only !== undefined) return only;
+      return v instanceof sj.Expr ? 'Expr' : undefined;
+    }
     return v === undefined ? undefined : exportedClasses.get(Object.getPrototypeOf(v) as object);
   };
   /**
@@ -213,15 +232,17 @@ it('converts the corpora', async () => {
 
   const gaps = JSON.parse(readFileSync(`${ROOT}tools/sympy-corpus/unittest-known-gaps.json`, 'utf8')) as { timeouts: string[] };
   const timeouts = new Set(gaps.timeouts);
-  const typeErrors = new Set<string>(existsSync(TYPE_ERRORS) && !process.env['CORPUS_RECHECK_TYPES'] ? JSON.parse(readFileSync(TYPE_ERRORS, 'utf8')) as string[] : []);
-  const unreproduced = new Set<string>(existsSync(UNREPRODUCED) && !process.env['CORPUS_RECHECK_TYPES'] ? JSON.parse(readFileSync(UNREPRODUCED, 'utf8')) as string[] : []);
+  // CORPUS_LISTS names one file with the records of an inspection (PROBE) instead of the generator's
+  const lists = process.env['CORPUS_LISTS'] ? JSON.parse(readFileSync(process.env['CORPUS_LISTS'], 'utf8')) as { typeErrors?: string[]; unreproduced?: string[]; narrowed?: string[]; rejected?: string[]; numbers?: string[] } : undefined;
+  const typeErrors = new Set<string>(lists ? lists.typeErrors ?? [] : existsSync(TYPE_ERRORS) && !process.env['CORPUS_RECHECK_TYPES'] ? JSON.parse(readFileSync(TYPE_ERRORS, 'utf8')) as string[] : []);
+  const unreproduced = new Set<string>(lists ? lists.unreproduced ?? [] : existsSync(UNREPRODUCED) && !process.env['CORPUS_RECHECK_TYPES'] ? JSON.parse(readFileSync(UNREPRODUCED, 'utf8')) as string[] : []);
   // source lines whose replay did not finish (generate.ts stops a shard stuck on one case and lists its line)
   const hangs = new Set<string>(existsSync(HANGS) ? JSON.parse(readFileSync(HANGS, 'utf8')) as string[] : []);
   // cases whose values are checked against their runtime classes: those that do not type-check otherwise;
   // rejected: the cases expecting an error whose call the public types reject as well (marked @ts-expect-error:
   // a wrong-typed argument that the test passes on purpose)
   // numbers: the cases whose integers are written as number literals (the API takes Python ints as numbers)
-  const narrowing = (existsSync(NARROWED) && !process.env['CORPUS_RECHECK_TYPES'] ? JSON.parse(readFileSync(NARROWED, 'utf8')) : {}) as { narrowed?: string[]; rejected?: string[]; numbers?: string[] };
+  const narrowing = (lists ?? (existsSync(NARROWED) && !process.env['CORPUS_RECHECK_TYPES'] ? JSON.parse(readFileSync(NARROWED, 'utf8')) : {})) as { narrowed?: string[]; rejected?: string[]; numbers?: string[] };
   const narrowed = new Set<string>(narrowing.narrowed ?? []);
   const rejected = new Set<string>(narrowing.rejected ?? []);
   const numbered = new Set<string>(narrowing.numbers ?? []);
@@ -238,6 +259,15 @@ it('converts the corpora', async () => {
       return hv.map((x) => toPublic(x, kinds));
     }
     if (hv instanceof H.JsDict) return new Map(hv.entries.map(([k, x]) => [toPublic(k, kinds), toPublic(x, kinds)]));
+    // a set of frozensets that the library gives as an array of arrays (the clauses of a CNF): the kinds 's' and 'f'
+    if (hv instanceof H.JsSet && hv.items.length > 0 && hv.items.every((x) => x instanceof H.JsFrozenSet)) {
+      kinds.push('s');
+      return hv.items.map((x) => toPublic(x, kinds));
+    }
+    if (hv instanceof H.JsFrozenSet) {
+      kinds.push('f');
+      return hv.items.map((x) => toPublic(x, kinds));
+    }
     if (hv instanceof H.JsSet) return new Set(hv.items.map((x) => toPublic(x, kinds)));
     return hv;
   };
@@ -267,7 +297,9 @@ it('converts the corpora', async () => {
   const REPLAY_CALLS = new Set(['equals', 'eq', 'pprintUseUnicode', 'dummyEq', 'compare']);
   const calleeName = (n: TraceNode): string => (n.k === 'call' && n.fn.k === 'ref' ? n.fn.name : n.k === 'method' && typeof n.name === 'string' ? n.name : '');
   const isAbsenceTest = (n: TraceNode): boolean => n.k === 'call' && n.fn.k === 'ref' && ABSENCE_TESTS.has(n.fn.name);
-  const absent = (v: unknown): boolean => v === null || v === undefined || v === 'unknown' || tr.quiet(() => sj.isNoMatch(v) || sj.isUnsolved(v));
+  /** The library's EmptySet: the public form of "no solution", where SymPy returns None. */
+  const noSolution = (v: unknown): boolean => tr.unwrap(v) === tr.unwrap(sj.EmptySet);
+  const absent = (v: unknown): boolean => v === null || v === undefined || v === 'unknown' || noSolution(v) || tr.quiet(() => sj.isNoMatch(v) || sj.isUnsolved(v));
   /** The last library call that returned each value, and the value of each call, for the current recording. */
   let lastCall = new Map<unknown, ResultOf>();
   let lastAbsent: ResultOf | undefined;
@@ -299,11 +331,14 @@ it('converts the corpora', async () => {
       const items = [...lib];
       return [...pv].every((x, i) => sameItems(items[i], x));
     }
-    return tr.unwrap(lib) === tr.unwrap(pv);
+    // an absent item of a library container (NoMatch, Unsolved, 'unknown') is None in the harness's copy
+    return tr.unwrap(lib) === tr.unwrap(pv) || (pv === null && absent(lib));
   };
   /** The result as library values: objects and primitives are traced back to the call that returned them last. */
   /** The Python function of the case being converted. */
   let caseFn = '';
+  /** The index that the case reads from the call's result (`check, T = f(...)`). */
+  let casePick: number | undefined;
   /** A library container with the same items as a non-empty public container: a call's result, or a container inside one. */
   const wholeOf = (pv: unknown[] | Map<unknown, unknown> | Set<unknown>): unknown => {
     const size = pv instanceof Map || pv instanceof Set ? pv.size : pv.length;
@@ -330,6 +365,8 @@ it('converts the corpora', async () => {
       if (isAbsenceTest(r.node)) continue;
       const v = tr.unwrap(r.value);
       if (sameItems(v, pv)) return lastCall.get(v) ?? new P.ResultOf(r.node);
+      // a dict that the replay made of the (key, value) pairs the library returned (ground_roots)
+      if (pv instanceof Map && Array.isArray(v) && v.length === pv.size && v.every((x) => Array.isArray(tr.unwrap(x)) && (tr.unwrap(x) as unknown[]).length === 2) && sameItems(v, [...pv])) return new P.MapOf(lastCall.get(v) ?? new P.ResultOf(r.node));
       // a set that the replay made of a list the library returned (atoms, find)
       if (pv instanceof Set && Array.isArray(v) && sameItems(v, [...pv])) return new P.SetOf(lastCall.get(v) ?? new P.ResultOf(r.node));
       const nested = inside(v, 0);
@@ -375,6 +412,16 @@ it('converts the corpora', async () => {
       const last = [...tr.results].reverse().find((r) => !isAbsenceTest(r.node));
       if (last?.node.k === 'method' && (last.node.name === 'equals' || last.node.name === 'eq') && last.value === !pv) return new P.Negated(new P.ResultOf(last.node));
     }
+    // a primitive item that the case picks from an array the library returned: the item read from the call's result
+    if (!objectLike && casePick !== undefined) {
+      const index = casePick;
+      const whole = [...tr.results].reverse().find((r) => !isAbsenceTest(r.node) && Array.isArray(tr.unwrap(r.value)) && (tr.unwrap(r.value) as unknown[])[index] === pv);
+      if (whole !== undefined) {
+        const item: TraceNode = { k: 'get', obj: whole.node, name: String(index) };
+        valueOf.set(item, pv);
+        return new P.ResultOf(item);
+      }
+    }
     throw new P.Unprintable(objectLike ? 'a result object that did not come from the library' : 'a primitive result that no library call returned');
   };
   /** An expression printed by SymPy, parsed with the declared symbols (by name), and the locals that the test passes. */
@@ -410,6 +457,7 @@ it('converts the corpora', async () => {
     if (v instanceof P.ResultOf) return valueOf.get(v.node);
     if (v instanceof P.Negated) return !valueOf.get(v.inner.node);
     if (v instanceof P.SetOf) return new Set(deepUnwrap(v.inner) as unknown[]);
+    if (v instanceof P.MapOf) return new Map(deepUnwrap(v.inner) as [unknown, unknown][]);
     if (v instanceof P.SpreadOf) return [...(deepUnwrap(v.inner) as Iterable<unknown>)];
     return tr.unwrap(v);
   };
@@ -478,6 +526,23 @@ it('converts the corpora', async () => {
     return p.finish([...p.lines, `for (const v0 of integerInputs(${inputs.start}, ${P.quote(inputs.bits)})) expect(${call}).toBe(${expected});`]);
   };
 
+  /** A recorded call in brief (TRACE_TODOS). */
+  const describe = (n: TraceNode, depth = 0): string => {
+    const arg = (a: unknown): string => (a instanceof tr.Snap ? (depth > 2 ? '..' : describe(a.node, depth + 1)) : typeof a === 'function' ? 'fn' : typeof a === 'bigint' ? `${a}n` : typeof a === 'object' && a !== null ? (Array.isArray(a) ? `[${a.map(arg).join(',')}]` : `{${Object.keys(a).join(',')}}`) : String(a));
+    switch (n.k) {
+      case 'ref': return n.name;
+      case 'call': return `${describe(n.fn, depth)}(${n.args.map(arg).join(', ')})`;
+      case 'new': return `new ${describe(n.cls, depth)}(${n.args.map(arg).join(', ')})`;
+      case 'get': return `${depth > 2 ? '..' : describe(n.obj, depth + 1)}.${String(n.name)}`;
+      case 'method': return `${depth > 2 ? '..' : describe(n.obj, depth + 1)}.${String(n.name)}(${n.args.map(arg).join(', ')})`;
+      default: return `param${n.index}`;
+    }
+  };
+  const describeValue = (v: unknown): string => {
+    const u = tr.unwrap(v);
+    if (typeof u !== 'object' || u === null) return typeof u === 'function' ? 'function' : `${typeof u} ${String(u)}`;
+    return `${(u as object).constructor?.name ?? 'object'} ${tr.quiet(() => { try { return helpers.sympyStr(u).slice(0, 80); } catch { return '?'; } })}`;
+  };
   const out = new Map<string, Generated[]>();
   const tally = new Map<string, number>();
   const count = (k: string): void => { tally.set(k, (tally.get(k) ?? 0) + 1); };
@@ -494,15 +559,18 @@ it('converts the corpora', async () => {
     const id = caseId(c);
     converted.set(id, { again: () => convert(c, group, name, unit), raises: c.raises !== undefined });
     caseFn = c.fn;
+    casePick = typeof c.pick === 'number' ? c.pick : undefined;
     if (progress !== undefined) writeFileSync(progress, `${group} ${name} ${id}\n`);
     const list = out.get(file) ?? [];
     out.set(file, list);
     const base = { id, group, name, src: c.src, expected: c.expected, imports: new Map<string, Set<string>>(), helpers: new Set<string>(), body: [] as string[] };
     const todo = (reason: string): void => {
       count(`todo: ${reason.replace(/\d+/g, 'N').slice(0, 70)}`);
+      if (process.env['TRACE_TODOS']) console.log(`--- ${reason}\n${JSON.stringify(c).slice(0, 500)}\n${tr.results.slice(-Number(process.env["TRACE_TODOS"])).map((r) => `  ${describe(r.node)} -> ${describeValue(r.value)}`).join('\n')}`);
       list.push({ ...base, kind: 'todo', reason });
     };
-    if (c.pyFormat !== undefined) return todo('printed with a Python number format');
+    const pythonOnly = unit ? undefined : PYTHON_ONLY[`${c.module}:${c.src}`];
+    if (pythonOnly !== undefined) return todo(pythonOnly);
     if (c.kwargs && '_random_prec' in c.kwargs) return todo('an upstream private random fixture');
     if (unit && c.fn === '.random') return todo("a draw from Python's seeded random generator");
     if (unit && timeouts.has(T.testCaseKey(c as never))) return todo('the replay exceeds its deadline');
@@ -756,9 +824,15 @@ it('converts the corpora', async () => {
             case 'repr': check = { call: (e) => `pyRepr(${e}${q(k)})`, actual: () => helpers.pyRepr(value, k), expected: c.expected }; break;
             case 'len': check = { call: (e) => `pyLen(${e})`, actual: () => helpers.pyLen(value), expected: Number(c.expected) }; break;
             case 'str-items': check = { call: (e) => `sympyStr(strItems(${e}))`, actual: () => helpers.sympyStr(helpers.strItems(value)), expected: c.expected }; break;
-            case 'list': case 'tuple':
-              check = { call: (e) => `sympyStr(pyItems(${e})${q(ks)})`, actual: () => helpers.sympyStr(helpers.pyItems(value), ks), expected: c.expected };
+            case 'list': case 'tuple': {
+              // the items of an iterator have the brackets SymPy printed (tuples), when the replay recorded none:
+              // the kinds are read from the expected text and used only if the result then prints exactly as expected
+              const printed = [...c.expected].filter((ch) => ch === '(' || ch === '[').map((ch) => (ch === '[' ? 'l' : 't')).join('').replace(/l+$/, '');
+              const exact = (kinds: string): boolean => tr.quiet(() => { try { return helpers.sympyStr(helpers.pyItems(value), kinds) === c.expected; } catch { return false; } });
+              const kindsOfItems = !exact(ks) && exact(printed) ? printed : ks;
+              check = { call: (e) => `sympyStr(pyItems(${e})${q(kindsOfItems)})`, actual: () => helpers.sympyStr(helpers.pyItems(value), kindsOfItems), expected: c.expected };
               break;
+            }
             default: throw new P.Unprintable(`printed with ${post}`);
           }
           const HELPERS: Readonly<Record<string, string[]>> = { str: ['pyStr'], repr: ['pyRepr'], len: ['pyLen'], 'positive-length': ['pyLen'], 'str-items': ['strItems'],
@@ -767,17 +841,23 @@ it('converts the corpora', async () => {
         } else if (byValue) {
           check = { call: (e) => `pyEquals(${e}, ${c.expected})`, actual: () => helpers.pyEquals(value, Number(c.expected)), expected: true };
           p.helpers.add('pyEquals');
-        } else if (c.text) {
+        } else if (c.text && !(equivalentForm && typeof value !== 'string')) {
+          // (print() of a result in an equivalent form is compared as the same statement without print is)
           const ws = Boolean(c.ws);
-          if (typeof value === 'string') {
-            check = { call: (e) => `text(${e}${ws ? ', true' : ''})`, actual: () => helpers.text(value, ws), expected: helpers.text(c.expected, ws) };
+          if (value === 'unknown' && c.expected === 'None' && pv instanceof P.ResultOf) {
+            // print() of a three-valued result that SymPy gives as None: the library's 'unknown'
+            check = { call: (e) => e, actual: () => value, expected: 'unknown' };
+          } else if (typeof value === 'string') {
+            // a result typed as a union with string (a root or a message) is narrowed to the string it is
+            const narrow = narrowed.has(id);
+            check = { call: (e) => `text(${narrow ? `String(${e})` : e}${ws ? ', true' : ''})`, actual: () => helpers.text(value, ws), expected: helpers.text(c.expected, ws) };
           } else {
             // print(obj) of a result that is not text: Python's str() of the result
             const k = kinds.join('').replace(/l+$/, '');
             check = { call: (e) => `text(pyStr(${e}${k ? `, ${P.quote(k)}` : ''})${ws ? ', true' : ''})`, actual: () => helpers.text(helpers.pyStr(value, kinds.join('')), ws), expected: helpers.text(c.expected, ws) };
             p.helpers.add('pyStr');
           }
-          p.helpers.add('text');
+          if (check.call('').startsWith('text(')) p.helpers.add('text');
         } else if (equivalentForm && outcome.got !== undefined && H.matchesSympyErratum(c as never, outcome.got)) {
           // SymPy's expected value is wrong (SYMPY_ERRATA): the test checks the registered correct value
           const k = kinds.join('').replace(/l+$/, '');
@@ -796,7 +876,9 @@ it('converts the corpora', async () => {
         } else {
           const k = kinds.join('').replace(/l+$/, '');
           const exact = tr.quiet(() => helpers.sympyStr(value, kinds.join(''))) === c.expected;
-          if (exact || !passing || !positive) check = { call: (e) => `sympyStr(${e}${k ? `, ${P.quote(k)}` : ''})`, actual: () => helpers.sympyStr(value, kinds.join('')), expected: c.expected };
+          // SymPy's None for "no solution" where the library returned EmptySet: the test checks the EmptySet
+          if (c.expected === 'None' && passing && positive && noSolution(value)) check = { call: (e) => `sympyStr(${e})`, actual: () => helpers.sympyStr(value), expected: 'EmptySet' };
+          else if (exact || !passing || !positive) check = { call: (e) => `sympyStr(${e}${k ? `, ${P.quote(k)}` : ''})`, actual: () => helpers.sympyStr(value, kinds.join('')), expected: c.expected };
           else {
             // the same result up to the order of set items, list or tuple brackets and layout
             // or, for Python's == of a library object and an expression of another type (a Poly and its expression),
@@ -889,6 +971,11 @@ it('converts the corpora', async () => {
   }
   console.log([...tally].sort((a, b) => b[1] - a[1]).map(([k, n]) => `${n}\t${k}`).join('\n'));
 
+  if (process.env['TODOS']) {
+    // the cases that are not passing tests, with their reasons (for inspection)
+    const rows = [...out].flatMap(([file, cases]) => cases.filter((c) => c.kind !== 'pass').map((c) => ({ file, kind: c.kind, reason: c.reason, group: c.group, src: c.src, expected: c.expected, id: c.id })));
+    writeFileSync(process.env['TODOS'], JSON.stringify(rows, null, 1));
+  }
   if (process.env['UPDATE_CORPUS_TESTS']) {
     // this shard's files; generate.ts type-checks all of them and records the cases with a type error
     const ranges: [string, [number, number, string][]][] = [];
@@ -900,6 +987,15 @@ it('converts the corpora', async () => {
     }
     const raisingCases = [...converted].filter(([, v]) => v.raises).map(([id]) => id);
     writeFileSync(process.env['CORPUS_PART'] ?? `${ROOT}node_modules/.corpus-part.json`, JSON.stringify({ ranges, raisingCases }));
+  } else if (process.env['PROBE']) {
+    // the files of the selected cases beside the generated ones, to type-check and run them (for inspection)
+    const ranges: [string, [number, number, string][]][] = [];
+    for (const [file, cases] of out) {
+      const { text, lines } = render(file, cases);
+      writeFileSync(`${TESTS}${file}.probe.test.ts`, text);
+      ranges.push([`${TESTS}${file}.probe.test.ts`, lines]);
+    }
+    if (process.env['PROBE'] !== '1') writeFileSync(process.env['PROBE'], JSON.stringify({ ranges, raisingCases: [...converted].filter(([, v]) => v.raises).map(([id]) => id) }));
   } else if (process.env['SHOW']) {
     const [file, cases] = [...out][0] ?? [];
     if (file !== undefined && cases !== undefined) console.log(render(file, cases.slice(0, Number(process.env['SHOW']))).text);

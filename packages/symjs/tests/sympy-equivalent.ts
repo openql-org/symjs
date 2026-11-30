@@ -7,7 +7,9 @@
  * Both strings are read back as values (expressions, lists, tuples, sets,
  * dicts, matrices). Expressions are equivalent when they agree at independently sampled
  * points (or simplify(a - b) == 0); collections are compared element-wise
- * (sets and solution lists without regard to order). A result that is still
+ * (sets and solution lists without regard to order). Solutions with constants
+ * of integration (C1, C2, ...) are also equivalent when they are the same family
+ * with the constants parametrized differently. A result that is still
  * unevaluated (Integral, Limit, Sum, ...) where SymPy computed a value is
  * never equivalent: "cannot compute" is not the same capability.
  */
@@ -215,6 +217,147 @@ function valueEquivalent(a: V, b: V, unorderedLists = false): boolean {
   return false;
 }
 
+/** The integration constants (C1, C2, ...) in expressions: symbols of that name that the test does not declare. */
+function integrationConstants(es: readonly Expr[]): sj.Sym[] {
+  const found = new Map<string, sj.Sym>();
+  for (const e of es) {
+    for (const s of sj.freeSymbols(e)) if (s instanceof sj.Sym && /^C\d+$/.test(s.name) && !(s.name in symbolTable)) found.set(s.name, s);
+  }
+  return [...found.values()].sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/** The expressions two values of the same shape hold at the same places (the right sides of equations of the same left side). */
+function alignedPairs(a: V, b: V): [Expr, Expr][] | undefined {
+  if (a.t === 'expr' && b.t === 'expr') {
+    if (!(a.e instanceof sj.Rel) && !(b.e instanceof sj.Rel)) return [[a.e, b.e]];
+    if (!(a.e instanceof sj.Rel && b.e instanceof sj.Rel) || a.e.op !== b.e.op || a.e.lhs.key !== b.e.lhs.key) return undefined;
+    return [[a.e.rhs, b.e.rhs]];
+  }
+  if ((a.t === 'list' || a.t === 'tuple') && (b.t === 'list' || b.t === 'tuple') && a.items.length === b.items.length) {
+    const parts = a.items.map((v, i) => alignedPairs(v, b.items[i]!));
+    return parts.every((x) => x !== undefined) ? parts.flat() : undefined;
+  }
+  return undefined;
+}
+
+/** Solve the linear system A d = y (Gaussian elimination with partial pivoting); undefined for a singular matrix. */
+function solveLinear(A: number[][], y: number[]): number[] | undefined {
+  const n = y.length;
+  const M = A.map((row, i) => [...row, y[i]!]);
+  for (let c = 0; c < n; c++) {
+    let pivot = c;
+    for (let r = c + 1; r < n; r++) if (Math.abs(M[r]![c]!) > Math.abs(M[pivot]![c]!)) pivot = r;
+    if (!(Math.abs(M[pivot]![c]!) > 1e-300)) return undefined;
+    [M[c], M[pivot]] = [M[pivot]!, M[c]!];
+    for (let r = 0; r < n; r++) {
+      if (r === c) continue;
+      const f = M[r]![c]! / M[c]![c]!;
+      for (let k = c; k <= n; k++) M[r]![k]! -= f * M[c]![k]!;
+    }
+  }
+  return M.map((row, i) => row[n]! / row[i]!);
+}
+
+/** Minimize the sum of squares of the residuals from a starting point (Levenberg-Marquardt); the point reached. */
+function leastSquares(residual: (u: number[]) => number[] | undefined, start: number[]): { u: number[]; r: number[] } | undefined {
+  const norm = (r: number[]): number => r.reduce((t, x) => t + x * x, 0);
+  let u = start;
+  let r = residual(u);
+  if (r === undefined) return undefined;
+  let lambda = 1e-3;
+  for (let iteration = 0; iteration < 40 && norm(r) > 1e-24 && lambda < 1e8; iteration++) {
+    const base = r;
+    const columns: number[][] = [];
+    for (let k = 0; k < u.length; k++) {
+      const h = 1e-7 * (1 + Math.abs(u[k]!));
+      const shifted = residual(u.map((y, i) => (i === k ? y + h : y)));
+      if (shifted === undefined) return { u, r };
+      columns.push(shifted.map((v, i) => (v - base[i]!) / h));
+    }
+    const A = columns.map((ci, i) => columns.map((cj, j) => ci.reduce((t, x, k) => t + x * cj[k]!, 0) * (i === j ? 1 + lambda : 1)));
+    const d = solveLinear(A, columns.map((ci) => -ci.reduce((t, x, k) => t + x * base[k]!, 0)));
+    const next = d?.map((x, i) => u[i]! + x);
+    const rNext = next === undefined ? undefined : residual(next);
+    if (next === undefined || rNext === undefined || !(norm(rNext) < norm(base))) lambda *= 10;
+    else {
+      u = next;
+      r = rNext;
+      lambda /= 10;
+    }
+  }
+  return { u, r };
+}
+
+/**
+ * The same family of functions with other integration constants: for values of the constants of `got` there are
+ * values of the constants of `expected` (found from sample points of the other symbols) with which both agree at
+ * further sample points. Both must have the same number of constants.
+ */
+function reparametrized(got: V, expected: V): boolean {
+  const pairs = alignedPairs(got, expected);
+  if (pairs === undefined || !pairs.length) return false;
+  const gotConstants = integrationConstants(pairs.map(([g]) => g));
+  const constants = integrationConstants(pairs.map(([, e]) => e));
+  const n = constants.length;
+  if (n === 0 || gotConstants.length !== n) return false;
+  const isConstant = new Set([...gotConstants, ...constants].map((c) => c.key));
+  const variables = [...new Map(pairs.flatMap(([g, e]) => [...sj.freeSymbols(g), ...sj.freeSymbols(e)]).filter((v) => !isConstant.has(v.key)).map((v) => [v.key, v])).values()];
+  const point = (i: number): [Expr, Expr][] => variables.map((v, k): [Expr, Expr] => [v, sj.Rational.of(13 + 7 * i + 3 * k, 10 + k)]);
+  const fit = Array.from({ length: n + 2 }, (_, i) => point(i));
+  const check = Array.from({ length: 3 }, (_, i) => point(n + 2 + i));
+  const complex = (re: number, im: number): Expr => sj.add(new sj.Float(re), sj.mul(new sj.Float(im), sj.I));
+  for (let trial = 0; trial < 2; trial++) {
+    const values = gotConstants.map((_, k) => (3 + 2 * k + 5 * trial) / (7 + 4 * k));
+    const chosen = gotConstants.map((c, k): [Expr, Expr] => [c, new sj.Float(values[k]!)]);
+    const targets = (points: [Expr, Expr][][]): (sj.ComplexValue | undefined)[] => points.flatMap((p) => pairs.map(([g]) => numericValue(g, [...p, ...chosen])));
+    const residualAt = (points: [Expr, Expr][][], target: (sj.ComplexValue | undefined)[]) => (u: number[]): number[] | undefined => {
+      const at = constants.map((c, k): [Expr, Expr] => [c, complex(u[2 * k]!, u[2 * k + 1]!)]);
+      const out: number[] = [];
+      let i = 0;
+      for (const p of points) {
+        for (const [, e] of pairs) {
+          const v = numericValue(e, [...p, ...at]);
+          const t = target[i++];
+          if (v === undefined || t === undefined) return undefined;
+          const scale = 1 + Math.hypot(t.re, t.im);
+          out.push((v.re - t.re) / scale, (v.im - t.im) / scale);
+        }
+      }
+      return out;
+    };
+    const fitResidual = residualAt(fit, targets(fit));
+    const checkResidual = residualAt(check, targets(check));
+    // starting points: the chosen values (in each order), simple functions of them and complex points
+    const forms: ((x: number) => number)[] = [(x) => x, (x) => 2 * x, (x) => x / 2, (x) => -x, (x) => 4 * x, (x) => x / 4, (x) => 1 / x, (x) => 1 + 1 / x, (x) => x + 1, (x) => x - 1];
+    const starts = [
+      ...forms.flatMap((f) => [values.map(f), [...values].reverse().map(f)]).map((xs) => xs.flatMap((x) => [x, 0])),
+      ...Array.from({ length: 8 }, (_, s) => constants.flatMap((_, k) => [Math.sin(1 + 3 * s + k) * (1 + s), Math.cos(2 + 5 * s + 3 * k) * (s % 2)])),
+    ];
+    const small = (r: number[] | undefined, tolerance: number): boolean => r !== undefined && r.every((x) => Math.abs(x) < tolerance);
+    const distinct = [...new Map(starts.map((start) => [start.join(','), start])).values()];
+    const found = distinct.some((start) => {
+      const reached = leastSquares(fitResidual, start);
+      return reached !== undefined && small(reached.r, 1e-8) && small(checkResidual(reached.u), 1e-6);
+    });
+    if (!found) return false;
+  }
+  return true;
+}
+
+/** Solutions with integration constants: the same families (each solution with its own constants, in any order). */
+function solutionsEquivalent(got: V, expected: V): boolean {
+  // a list of solutions that are lists themselves (the solutions of a system): each with its own constants
+  const several = got.t === 'list' && got.items.length > 0 && got.items.every((v) => v.t === 'list');
+  if (!several) return reparametrized(got, expected);
+  if (got.t !== 'list' || expected.t !== 'list' || got.items.length !== expected.items.length) return false;
+  const used = new Set<number>();
+  return got.items.every((g) => {
+    const j = expected.items.findIndex((e, i) => !used.has(i) && (valueEquivalent(g, e) || reparametrized(g, e)));
+    if (j >= 0) used.add(j);
+    return j >= 0;
+  });
+}
+
 function unorderedEquivalent(xs: V[], ys: V[]): boolean {
   if (xs.length !== ys.length) return false;
   const used = new Set<number>();
@@ -299,7 +442,11 @@ function equivalentForm(got: string, expected: string, symbols: readonly sj.Sym[
   // reading back a factorial of a huge integer would evaluate it (Mod(factorial(10**9), p) stays unevaluated)
   if (/\b(?:factorial2?|subfactorial|binomial)\(\d{7,}/.test(got)) return false;
   try {
-    return valueEquivalent(parseValue(got), parseValue(expected), ['solve', 'roots', 'solve_poly_system'].includes(opts.fn ?? ''));
+    const g = parseValue(got);
+    const e = parseValue(expected);
+    if (valueEquivalent(g, e, ['solve', 'roots', 'solve_poly_system'].includes(opts.fn ?? ''))) return true;
+    // solutions of differential equations: the constants of integration may be parametrized differently
+    return /\bC\d+\b/.test(got) && /\bC\d+\b/.test(expected) && solutionsEquivalent(g, e);
   } catch {
     return false;
   }

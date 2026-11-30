@@ -362,6 +362,16 @@ describe('atoms, as_coeff_exponent, powers and coefficient dicts', () => {
   it('atoms and as_coeff_exponent', () => {
     expect(sj.atoms(E('x + 2*y + sin(x)')).map(String).sort()).toEqual(['2', 'x', 'y']);
     expect(sj.atoms(E('x + 2*y + sin(x)'), (q) => q instanceof sj.Sym).map(String).sort()).toEqual(['x', 'y']);
+    // a filter stands for its SymPy class: One, Zero, NegativeOne and Half are classes of their own
+    const e = E('1 + x + 2*sin(y + I*pi)');
+    expect(sj.atoms(e, sj.SymNumber, sj.NumberSymbol).map(String).sort()).toEqual(['1', '2', 'pi']);
+    expect(sj.atoms(e, sj.SymNumber, sj.NumberSymbol, sj.I).map(String).sort()).toEqual(['1', '2', 'I', 'pi']);
+    expect(sj.atoms(e, sj.S.One).map(String)).toEqual(['1']);
+    expect(sj.atoms(e, sj.rational(2)).map(String).sort()).toEqual(['1', '2']);
+    expect(sj.atoms(E('x/2 - 1 + y/3'), sj.S.Half).map(String)).toEqual(['1/2']);
+    expect(sj.atoms(E('x/2 - 1 + y/3'), sj.rational(-1)).map(String)).toEqual(['-1']);
+    expect(sj.atoms(new sj.Add([sj.S.Zero, sj.S.One, new sj.Sym('x')]), sj.S.Zero).map(String)).toEqual(['0']);
+    expect(sj.atoms(E('x/2 - 1 + y/3'), sj.rational(1, 3)).map(String).sort()).toEqual(['-1', '1/2', '1/3']);
     expect(show(sj.asCoeffExponent(E('3*x**2'), x))).toBe('[3, 2]');
     expect(show(sj.asCoeffExponent(E('3*x'), x))).toBe('[3, 1]');
     expect(show(sj.asCoeffExponent(E('3*sin(x)'), x))).toBe('[3*sin(x), 0]');

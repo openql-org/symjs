@@ -54,6 +54,7 @@ import { fps as fn_fps, type FormalPowerSeries } from '../series/formal';
 import { fourierSeries as fn_fourierSeries, type FourierSeries } from '../series/fourier';
 import { asExprVariables as fn_asExprVariables, asLeadingTerm as fn_asLeadingTerm, aseries as fn_aseries, extractLeadingOrder as fn_extractLeadingOrder, leadterm as fn_leadterm, taylorTerm as fn_taylorTerm } from '../series/series';
 import { isSubset as fn_isSubset } from '../sets';
+import { isDisjoint as fn_isDisjoint, isProperSubset as fn_isProperSubset, isProperSuperset as fn_isProperSuperset } from '../sets';
 import { ConditionSet, FiniteSet, Interval, ProductSetNode, Range, SetExpr, SymmetricDifferenceNode, asRelational as fn_asRelational, complement as fn_complement, symmetricDifference as fn_symmetricDifference, union as fn_union } from '../sets/sets';
 import { combsimp as fn_combsimp, gammasimp as fn_gammasimp } from '../simplify/gammasimp';
 import { powsimp as fn_powsimp } from '../simplify/powsimp';
@@ -1023,6 +1024,21 @@ declare module '../sets/sets' {
        */
       isSubset(...args: Rest<typeof fn_isSubset>): ReturnType<typeof fn_isSubset>;
       /**
+       * The method form of {@link isDisjoint}, with this object as the first argument.
+       * @see SymPy `sympy.sets.sets.Set.is_disjoint`
+       */
+      isDisjoint(...args: Rest<typeof fn_isDisjoint>): ReturnType<typeof fn_isDisjoint>;
+      /**
+       * The method form of {@link isProperSubset}, with this object as the first argument.
+       * @see SymPy `sympy.sets.sets.Set.is_proper_subset`
+       */
+      isProperSubset(...args: Rest<typeof fn_isProperSubset>): ReturnType<typeof fn_isProperSubset>;
+      /**
+       * The method form of {@link isProperSuperset}, with this object as the first argument.
+       * @see SymPy `sympy.sets.sets.Set.is_proper_superset`
+       */
+      isProperSuperset(...args: Rest<typeof fn_isProperSuperset>): ReturnType<typeof fn_isProperSuperset>;
+      /**
        * The method form of {@link symmetricDifference}, with this object as the first argument.
        * @see SymPy `sympy.sets.sets.Set.symmetric_difference`
        */
@@ -1327,6 +1343,9 @@ defineMethods(Range, {
 defineMethods(SetExpr, {
   complement: (self: SetExpr, universe: SetExpr) => fn_complement(universe, self),
   isSubset: fn_isSubset,
+  isDisjoint: fn_isDisjoint,
+  isProperSubset: fn_isProperSubset,
+  isProperSuperset: fn_isProperSuperset,
   symmetricDifference: fn_symmetricDifference,
   union: fn_union,
 });

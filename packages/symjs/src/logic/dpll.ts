@@ -72,18 +72,27 @@ class LitHeap {
  */
 export class Level {
   /** The signed literals assigned at this search level or solver state. */
-  readonly varSettings = new Set<number>();
+  readonly varSettings: Set<number>;
   /**
    * Creates a Level instance.
    *
    * @param decision - The literal chosen at this decision level.
    * @param flipped - Whether the opposite choice has already been tried.
+   * @param settings - The signed literals already assigned at this level.
+   * @example
+   * ```ts
+   * import { Level } from '@symjs/symjs';
+   * new Level(0, false, [1, 2]).varSettings; // => Set {1, 2}
+   * ```
    */
   constructor(
     /** The decision literal for this level of the SAT search. */
     readonly decision: number,
     /** Indicates whether the opposite decision has already been tried. */
-    readonly flipped = false) {}
+    readonly flipped = false,
+    settings: Iterable<number> = []) {
+    this.varSettings = new Set(settings);
+  }
 }
 
 /** A complete DPLL search checkpoint; containers are copied when restored. */
@@ -160,11 +169,7 @@ export class SATSolver {
     for (const [lit, score] of state.scores) solver.scores.set(lit, score);
     solver.heap.restore(state.heap);
     solver.numLearnedClauses = state.learned;
-    solver.levels.splice(0, solver.levels.length, ...state.levels.map((entry) => {
-      const restored = new Level(entry.decision, entry.flipped);
-      for (const lit of entry.settings) restored.varSettings.add(lit);
-      return restored;
-    }));
+    solver.levels.splice(0, solver.levels.length, ...state.levels.map((entry) => new Level(entry.decision, entry.flipped, entry.settings)));
     solver.unitQueue = [...state.queue];
     solver.isUnsatisfied = state.unsatisfied;
     return solver;

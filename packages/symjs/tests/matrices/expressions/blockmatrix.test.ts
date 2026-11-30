@@ -16,7 +16,9 @@ import { cast } from '../../../src/core/guard';
 import { MatrixExpr } from '../../../src/matrices/expressions/matexpr';
 import { NonInvertibleMatrixError } from '../../../src/core/errors';
 
-const s = (e: unknown): string => sstr(e as Expr);
+// the layout of a printed block matrix (rows on separate lines, right-aligned columns) is checked in 'prints like SymPy'
+const oneLine = (t: string): string => t.replace(/\n/g, ' ').replace(/ +/g, ' ').replace(/\[ /g, '[');
+const s = (e: unknown): string => oneLine(sstr(e as Expr));
 const L = (e: unknown): string => latex(e as Expr);
 const M = (e: Expr): MatrixExpr => e as MatrixExpr;
 const ones = (r: number, c = r): Matrix => Matrix.fromFunction(r, c, () => 1);
@@ -39,9 +41,20 @@ const NS = BlockMatrix([
   [MatrixSymbol('P', 2, 3), MatrixSymbol('Q', 2, 2)],
   [MatrixSymbol('R', 3, 3), MatrixSymbol('S', 3, 2)],
 ]);
-const toStr = (e: unknown): string => String(e);
+const toStr = (e: unknown): string => oneLine(String(e));
 
 describe('blockmatrix', () => {
+  it('prints like SymPy', () => {
+    const [n, m] = symbols('n m');
+    const X = MatrixSymbol('X', n, n);
+    const Y = MatrixSymbol('Y', m, m);
+    const Z = MatrixSymbol('Z', n, m);
+    const B = BlockMatrix([[X, Z], [ZeroMatrix(m, n), Y]]);
+    expect(String(B)).toBe('Matrix([\n[X, Z],\n[0, Y]])');
+    expect(String(B.transpose())).toBe('Matrix([\n[X.T,   0],\n[Z.T, Y.T]])');
+    expect(String(BlockMatrix([[Identity(n), Z]]))).toBe('Matrix([[I, Z]])');
+    expect(String(BlockDiagMatrix())).toBe('Matrix(0, 0, [])');
+  });
   const [n, m] = symbols('n m');
   const X = MatrixSymbol('X', n, n);
   const Y = MatrixSymbol('Y', m, m);

@@ -10,7 +10,8 @@ import { describe, expect, it } from 'vitest';
 import { type Expr, latex, Matrix, sstr, symbols } from '../../../src';
 import { Adjoint, det, Identity, MatMul, MatPow, type MatrixExpr, MatrixPermute, MatrixSymbol, OneMatrix, PermutationMatrix, PermutationNode, Transpose, ZeroMatrix } from '../../../src/matrices/expressions';
 
-const s = (e: unknown): string => sstr(e as Expr);
+// a block matrix prints its rows on separate lines with right-aligned columns: compared without the layout
+const s = (e: unknown): string => sstr(e as Expr).replace(/\n/g, ' ').replace(/ +/g, ' ').replace(/\[ /g, '[');
 const L = (e: unknown): string => latex(e as Expr);
 const M = (e: Expr): MatrixExpr => e as MatrixExpr;
 const [i, j, k] = symbols('i j k', { integer: true });

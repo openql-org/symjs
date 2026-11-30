@@ -72,7 +72,7 @@ export function rmId(isid: (x: Expr) => boolean, newFn: NewFn = basicNew): Rule<
 export function glom<K>(key: (x: Expr) => K, count: (x: Expr) => ExprLike, combine: (cnt: Expr, arg: K) => Expr): Rule<Expr> {
   return function conglomerate(expr: Expr): Expr {
     const groups = sift(expr.args, key);
-    const newargs = [...groups].map(([mat, args]) => combine(add(...args.map(count)), mat));
+    const newargs = [...groups].map(([mat, args]) => combine(add(...args.map((arg) => count(arg))), mat));
     const keys = (xs: readonly Expr[]) => [...new Set(xs.map(valueKey))].sort().join('\u0000');
     return keys(newargs) !== keys(expr.args) ? basicNew(expr, newargs) : expr;
   };

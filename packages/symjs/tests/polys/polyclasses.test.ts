@@ -93,6 +93,8 @@ it('keeps recursive dense representations and independent levels', () => {
   expect(f.l1Norm()?.toString()).toBe('6');
   expect(f.exclude()[0]).toEqual([]);
   expect(dense([[[1], []]]).exclude()[0]).toEqual([0, 2]);
+  expect(String(new DMPJs([[[2n], [1n, 0n]], [[]]], ZZ).permute([1, 0, 2]))).toBe('DMP_Python([[[2], []], [[1, 0], []]], ZZ)');
+  expect(String(new DMPJs([[[2n], [1n, 0n]], [[]]], ZZ).permute([1, 2, 0]))).toBe('DMP_Python([[[1], []], [[2, 0], []]], ZZ)');
 });
 
 it('performs dense arithmetic and exact and pseudo division', () => {

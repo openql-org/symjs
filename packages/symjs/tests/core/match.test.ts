@@ -294,6 +294,14 @@ describe('count_ops', () => {
     expect(s(countOps(Max(x, y, z), { visual: true }))).toBe('2*MAX');
     expect(s(countOps(Min(x, y), { visual: true }))).toBe('MIN');
   });
+  it('counts the items of lists, sets and maps (SymPy count_ops of an iterable or a dict)', () => {
+    expect(countOps([x, sin(x), null, true, add(x, 2)])).toBe(2);
+    expect(s(countOps([x, sin(x), null, true, add(x, 2)], { visual: true }))).toBe('ADD + SIN');
+    expect(s(countOps(new Map([[x, sin(x)], [add(x, 2), add(y, 1)]]), { visual: true }))).toBe('2*ADD + SIN');
+    expect(countOps(new Set([add(x, 1), [add(y, 1)]]))).toBe(2);
+    expect(s(countOps([], { visual: true }))).toBe('0');
+    expect(countOps(false)).toBe(0);
+  });
 });
 
 describe('match (SymPy Basic.match)', () => {

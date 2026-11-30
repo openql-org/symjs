@@ -5,7 +5,7 @@
  * @file Prints recorded public-API calls (trace.ts) as TypeScript statements.
  */
 
-import { callbackInfo, provenance, Snap, type CallbackInfo, type Node } from './trace';
+import { callbackInfo, globalConstructors, provenance, results, Snap, type CallbackInfo, type Node } from './trace';
 
 export class Unprintable extends Error {}
 
@@ -21,6 +21,11 @@ export class Negated {
 
 /** The set of the items of an array result (Python's set of a list that SymPy returns as a set). */
 export class SetOf {
+  constructor(readonly inner: ResultOf) {}
+}
+
+/** The map of the (key, value) pairs of an array result (Python's dict of the pairs that SymPy returns as a dict). */
+export class MapOf {
   constructor(readonly inner: ResultOf) {}
 }
 
@@ -70,7 +75,7 @@ export class Program {
 
   /** Count how often each node is referenced from the values that will be printed. */
   count(v: unknown, seen = new Set<unknown>()): void {
-    if (v instanceof Negated || v instanceof SetOf || v instanceof SpreadOf) return this.count(v.inner, seen);
+    if (v instanceof Negated || v instanceof SetOf || v instanceof SpreadOf || v instanceof MapOf) return this.count(v.inner, seen);
     const n = v instanceof ResultOf || v instanceof Snap ? v.node : provenanceOf(v);
     if (n !== undefined) {
       this.countNode(n, seen);
@@ -148,6 +153,7 @@ export class Program {
     // the items are not typed: a result typed as a union of arrays (Expr[][] | Expr[]) is not one iterable type
     if (v instanceof SetOf) return `new Set<unknown>(${this.expr(v.inner)})`;
     if (v instanceof SpreadOf) return `[...${this.expr(v.inner)}]`;
+    if (v instanceof MapOf) return `new Map(${this.expr(v.inner)})`;
     if (v instanceof Negated) return `!${this.expr(v.inner)}`;
     const n = v instanceof ResultOf || v instanceof Snap ? v.node : provenanceOf(v);
     if (n !== undefined) return this.node(n);
@@ -174,13 +180,19 @@ export class Program {
       const x = k !== undefined ? this.options.typeName?.([...v.values()]) : undefined;
       // the class names in a type (Expr[][] | Sym) are imported
       const type = (t: string): string => t.replace(/[A-Za-z_$][\w$]*/g, (name) => (['number', 'bigint', 'string', 'boolean'].includes(name) ? name : this.ref('index', name)));
-      const types = k !== undefined && x !== undefined ? `<${type(k)}, ${type(x)}>` : '';
+      // a map from classes to functions (the joins of a strategy tree): the classes have no common instance type
+      const callable = (a: unknown): boolean => typeof a === 'function' || (a instanceof Snap && (a.node.k === 'ref' || a.node.k === 'get'));
+      const callables = v.size > 1 && [...v.keys()].some((a) => typeof a === 'function') && [...v].every(([a, b]) => callable(a) && callable(b));
+      const types = k !== undefined && x !== undefined ? `<${type(k)}, ${type(x)}>` : callables ? '<abstract new (...args: never[]) => unknown, (...args: never[]) => unknown>' : '';
       return `new Map${types}(${v.size ? `[${[...v].map(([a, b]) => `[${this.expr(a)}, ${this.expr(b)}]`).join(', ')}]` : ''})`;
     }
     if (v instanceof Set) return `new Set(${v.size ? `[${[...v].map((a) => this.expr(a)).join(', ')}]` : ''})`;
     if (typeof v === 'function') {
+      if (globalConstructors.has(v)) return v.name;
       const info = callbackInfo(v);
       if (info !== undefined) return this.callback(info);
+      // the JavaScript array class (a container type of a strategy tree)
+      if (v === Array) return 'Array';
       throw new Unprintable('a function that did not come from the library');
     }
     if (isPlain(v)) {
@@ -400,6 +412,7 @@ export class Program {
       const shapeOf = (b: CallbackInfo['bodies'][number]): string | undefined => (b.from === undefined ? undefined : shape(new Snap(b.from), info, b.exported));
       const first = shapeOf(body);
       if (from === undefined || first === undefined || info.bodies.some((b) => shapeOf(b) !== first)) {
+        if (process.env['TRACE_TODOS']) console.log(`callback bodies: ${info.bodies.map((b) => `${String(b.result)} from ${shapeOf(b) ?? (b.from === undefined ? 'no call' : 'no shape')}`).join(' | ').slice(0, 1500)}`);
         throw new Unprintable('a callback whose invocations return different values');
       }
       body = { ...body, result: new ResultOf(from) };
@@ -413,9 +426,23 @@ export class Program {
     this.indent += '  ';
     const sub = new Set<unknown>();
     this.count(body.result, sub);
+    // a call of a function parameter that returns nothing is made for its effect (the print function of capture)
+    const effects = body.created.filter((n) => n.k === 'call' && n.fn.k === 'param' && n.fn.fn === info && results.some((r) => r.node === n && r.value === undefined));
+    for (const n of effects) {
+      if (n.k !== 'call') continue;
+      // a text argument is the library call of the callback that returned it (print(pretty(e)))
+      const made = (a: unknown): unknown => {
+        const from = typeof a === 'string' ? results.find((r) => r.value === a && body?.created.includes(r.node)) : undefined;
+        return from === undefined ? a : new ResultOf(from.node);
+      };
+      const call: Node = { ...n, args: n.args.map(made) };
+      call.args.forEach((a) => this.count(a, sub));
+      this.lines.push(`${this.indent}${this.nodeText(call)};`);
+    }
     const result = this.expr(body.result);
     const inner = this.lines.splice(savedLines);
     this.indent = saved;
+    if (effects.length && body.result === undefined) return `(${names.join(', ')}) => {\n${inner.join('\n')}\n${saved}}`;
     // a parameter the body does not read is marked unused
     const text = [result, ...inner].join('\n');
     const params = names.map((n) => (new RegExp(`\\b${n}\\b`).test(text) ? n : `_${n}`)).join(', ');
@@ -448,6 +475,8 @@ function shape(v: unknown, info: CallbackInfo, exported?: ReadonlyMap<Node, numb
     }
   }
   if (Array.isArray(v)) return join('[', all(v), ']');
+  // an options object: its entries by name
+  if (isPlain(v)) return join('{', all(Object.entries(v).sort(([a], [b]) => (a < b ? -1 : 1)).flat()), '}');
   if (isObjectLike(v)) return undefined;
   return `${typeof v}:${String(v)}`;
 }
