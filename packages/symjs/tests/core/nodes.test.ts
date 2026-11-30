@@ -522,5 +522,7 @@ it('uses constant rewrite targets and delegates order membership', () => {
 it('distinguishes string patterns and handles explicit derivative hints', () => {
   const x = new sj.Sym('x');
   expect(x.has('x')).toBe(false);
+  // SymPy has(*patterns): any of the patterns, and False without patterns
+  expect([x.has(), x.has(y, x), x.has(y, 'x'), sj.add(x, 1).has(y, sj.S.One, x)]).toEqual([false, true, false, true]);
   expect(new sj.Derivative([x, x]).doit({ deep: true }).equals(1)).toBe(true);
 });

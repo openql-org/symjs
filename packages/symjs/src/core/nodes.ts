@@ -1164,10 +1164,11 @@ export abstract class Expr {
     return impl.freeSymbols(this);
   }
   /**
-   * Checks for the operand as a subexpression, subsum, or subproduct.
+   * Checks for any of the operands as a subexpression, subsum, or subproduct.
    *
    * @param sub - The expression to look for.
-   * @returns Whether it occurs.
+   * @param more - Further expressions to look for.
+   * @returns Whether one of them occurs; false when no expression is given.
    * @see SymPy `sympy.core.basic.Basic.has`
    * @example
    * ```ts
@@ -1176,9 +1177,13 @@ export abstract class Expr {
    * ex`sin(x) + y + 1`.has(ex`x`); // => True
    * ex`sin(x) + y + 1`.has(ex`y + 1`); // => True
    * ex`sin(x) + y + 1`.has(ex`z`); // => False
+   * ex`sin(x) + y + 1`.has(ex`z`, ex`y`); // => True
+   * ex`x`.has(); // => False
    * ```
    */
-  has(sub: Expr | string): boolean {
+  has(sub?: Expr | string, ...more: (Expr | string)[]): boolean {
+    if (sub === undefined) return false;
+    if (more.length) return this.has(sub) || more.some((p) => this.has(p));
     if (typeof sub === 'string') return false;
     if (this.key === sub.key) return true;
     if (this.constructor === sub.constructor && (this instanceof Add || this instanceof Mul)) {

@@ -217,7 +217,7 @@ export {
   countOps,
   count,
 } from './core/match';
-export type { Query, Replacement } from './core/match';
+export type { CountOpsInput, Query, Replacement } from './core/match';
 export {
   fn,
   sin,

@@ -10,7 +10,7 @@
  */
 
 import type { Expr, ExprLike } from './nodes';
-import { Derivative, ExtensionExpr, Integral, Piecewise } from './nodes';
+import { Derivative, Expr as ExprBase, ExtensionExpr, Integral, Piecewise, registerFromiter } from './nodes';
 import { Concrete } from './concrete';
 import { sympify } from './ops';
 import { callableClass } from './callable';
@@ -158,6 +158,7 @@ export class TupleNode extends ExtensionExpr {
  */
 export const Tuple = /* @__PURE__ */ callableClass(TupleNode, (...xs: ExprLike[]): TupleNode => new TupleNode(xs.map(sympify)));
 export type Tuple = TupleNode;
+registerFromiter(TupleNode, (args) => new TupleNode(args));
 
 
 type DictInput = ReadonlyMap<ExprLike, ExprLike> | readonly (readonly [ExprLike, ExprLike])[];
@@ -219,12 +220,22 @@ export class DictNode extends ExtensionExpr {
     throw new RangeError(`${String(key)} is not a key of the Dict`);
   }
   /**
-   * Tests whether the key occurs in the dictionary.
+   * Tests whether the key occurs in the dictionary. A value that is not an expression (a string) is no key.
    *
    * @param key - The lookup key.
    * @returns True if the key is present.
+   * @see SymPy `sympy.core.containers.Dict.__contains__`
+   * @example
+   * ```ts
+   * import { Dict, ex } from '@symjs/symjs';
+   *
+   * const d = Dict([[1, ex`one`], [2, ex`two`]]);
+   * d.containsKey(1); // => True
+   * d.containsKey('one'); // => False
+   * ```
    */
-  containsKey(key: ExprLike): boolean {
+  containsKey(key: ExprLike | string): boolean {
+    if (!(key instanceof ExprBase) && typeof key !== 'number' && typeof key !== 'bigint') return false;
     return this.map.has(sympify(key).key);
   }
   /**

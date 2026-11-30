@@ -302,7 +302,8 @@ it('converts the corpora', async () => {
       const items = [...lib];
       return [...pv].every((x, i) => sameItems(items[i], x));
     }
-    return tr.unwrap(lib) === tr.unwrap(pv);
+    // an undecided truth value ('unknown') is None in the public result
+    return tr.unwrap(lib) === tr.unwrap(pv) || (pv === null && lib === 'unknown');
   };
   /** The result as library values: objects and primitives are traced back to the call that returned them last. */
   /** The Python function of the case being converted. */
