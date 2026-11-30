@@ -3,22 +3,26 @@
   {
    "module": "sympy.assumptions.ask",
    "src": "_ask_single_fact(key, local_facts)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.assumptions.ask._ask_single_fact"
   },
   {
    "module": "sympy.assumptions.ask",
    "src": "_ask_single_fact(key, local_facts)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.assumptions.ask._ask_single_fact"
   },
   {
    "module": "sympy.assumptions.ask",
    "src": "_ask_single_fact(key, local_facts)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.assumptions.ask._ask_single_fact"
   },
   {
    "module": "sympy.assumptions.ask",
    "src": "_ask_single_fact(key, local_facts)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.assumptions.ask._ask_single_fact"
   },
   {
    "module": "sympy.assumptions.ask",
@@ -28,7 +32,8 @@
   {
    "module": "sympy.assumptions.assume",
    "src": "type(Q.integer(1))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.type"
   },
   {
    "module": "sympy.assumptions.assume",
@@ -53,7 +58,8 @@
   {
    "module": "sympy.assumptions.assume",
    "src": "type(Q.P)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.type"
   },
   {
    "module": "sympy.assumptions.assume",
@@ -148,33 +154,26 @@
   {
    "module": "sympy.assumptions.sathandlers",
    "src": "reg(Abs(x))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "sympy.assumptions.sathandlers.ClassFactRegistry.__call__: an input the corpus does not serialize (ClassFactRegistry)"
   },
   {
    "module": "sympy.assumptions.sathandlers",
    "src": "reg2(Abs(x))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.assumptions.wrapper",
-   "src": "_x.is_integer",
-   "reason": "private-api"
-  },
-  {
-   "module": "sympy.assumptions.wrapper",
-   "src": "_x.is_odd",
-   "reason": "private-api"
+   "reason": "not-exported-api",
+   "detail": "sympy.assumptions.sathandlers.ClassFactRegistry.__call__: an input the corpus does not serialize (ClassFactRegistry)"
   },
   {
    "module": "sympy.assumptions.wrapper",
    "src": "MyAbs(x)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "a Python class defined by the example"
   },
   {
    "module": "sympy.assumptions.wrapper",
    "src": "MyAbs(Symbol('y', negative=True))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "a Python class defined by the example"
   }
- ],
- "preservedReferences": []
+ ]
 }

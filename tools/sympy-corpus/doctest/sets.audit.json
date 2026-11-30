@@ -2,21 +2,6 @@
  "omitted": [
   {
    "module": "sympy.sets.sets",
-   "src": "len(D1)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.sets.sets",
-   "src": "len(D2)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.sets.sets",
-   "src": "len(D3)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.sets.sets",
    "src": "S.EmptySet",
    "reason": "non-call-expression"
   },
@@ -24,11 +9,6 @@
    "module": "sympy.sets.sets",
    "src": "f",
    "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.sets.sets",
-   "src": "set(coin**2)",
-   "reason": "not-exported-api"
   },
   {
    "module": "sympy.sets.sets",
@@ -59,11 +39,6 @@
    "module": "sympy.sets.sets",
    "src": "PowerSet({1, 2, 3}).kind",
    "reason": "unsupported-result-type"
-  },
-  {
-   "module": "sympy.sets.sets",
-   "src": "list(p)",
-   "reason": "not-exported-api"
   },
   {
    "module": "sympy.sets.sets",
@@ -108,47 +83,44 @@
   {
    "module": "sympy.sets.fancysets",
    "src": "next(iterable)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.next: the operand is a saved object, not the result of a call"
   },
   {
    "module": "sympy.sets.fancysets",
    "src": "next(iterable)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.next: the operand is a saved object, not the result of a call"
   },
   {
    "module": "sympy.sets.fancysets",
    "src": "next(iterable)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.next: the operand is a saved object, not the result of a call"
   },
   {
    "module": "sympy.sets.fancysets",
    "src": "next(iterable)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.next: the operand is a saved object, not the result of a call"
   },
   {
    "module": "sympy.sets.fancysets",
    "src": "next(iterable)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.next: the operand is a saved object, not the result of a call"
   },
   {
    "module": "sympy.sets.fancysets",
    "src": "next(iterable)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.next: the operand is a saved object, not the result of a call"
   },
   {
    "module": "sympy.sets.fancysets",
    "src": "next(iterable)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.sets.fancysets",
-   "src": "list(Range(3))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.sets.fancysets",
-   "src": "list(Range(10, 0, -2))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.next: the operand is a saved object, not the result of a call"
   },
   {
    "module": "sympy.sets.fancysets",
@@ -158,7 +130,8 @@
   {
    "module": "sympy.sets.fancysets",
    "src": "next(iter(r.reversed))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.iter"
   },
   {
    "module": "sympy.sets.fancysets",
@@ -190,6 +163,5 @@
    "src": "ConditionSet(x + 1, x + 1 < 1, S.Integers)",
    "reason": "reference-exception"
   }
- ],
- "preservedReferences": []
+ ]
 }

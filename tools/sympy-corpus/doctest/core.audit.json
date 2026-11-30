@@ -3,17 +3,20 @@
   {
    "module": "sympy.core.add",
    "src": "type(expr)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.type"
   },
   {
    "module": "sympy.core.add",
    "src": "uAdd(x + 1, x + 2)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.core.add._unevaluated_Add"
   },
   {
    "module": "sympy.core.mul",
    "src": "type(expr)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.type"
   },
   {
    "module": "sympy.core.mul",
@@ -23,27 +26,32 @@
   {
    "module": "sympy.core.mul",
    "src": "_keep_coeff(S.Half, x + 2)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.core.mul._keep_coeff"
   },
   {
    "module": "sympy.core.mul",
    "src": "_keep_coeff(S.Half, x + 2, clear=False)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.core.mul._keep_coeff"
   },
   {
    "module": "sympy.core.mul",
    "src": "_keep_coeff(S.Half, (x + 2)*y, clear=False)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.core.mul._keep_coeff"
   },
   {
    "module": "sympy.core.mul",
    "src": "_keep_coeff(S(-1), x + y)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.core.mul._keep_coeff"
   },
   {
    "module": "sympy.core.mul",
    "src": "_keep_coeff(S(-1), x + y, sign=True)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.core.mul._keep_coeff"
   },
   {
    "module": "sympy.core.mul",
@@ -98,7 +106,8 @@
   {
    "module": "sympy.core.expr",
    "src": "sqrt(2)._random(2)",
-   "reason": "private-api"
+   "reason": "private-api",
+   "detail": "sympy.core.power.Pow._random"
   },
   {
    "module": "sympy.core.expr",
@@ -198,7 +207,8 @@
   {
    "module": "sympy.core.expr",
    "src": "isinstance(round(S(123), -2), Number)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.isinstance"
   },
   {
    "module": "sympy.core.expr",
@@ -208,17 +218,20 @@
   {
    "module": "sympy.core.expr",
    "src": "_mag(Float(.1))",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.core.expr._mag"
   },
   {
    "module": "sympy.core.expr",
    "src": "_mag(Float(.01))",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.core.expr._mag"
   },
   {
    "module": "sympy.core.expr",
    "src": "_mag(Float(1234))",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.core.expr._mag"
   },
   {
    "module": "sympy.core.basic",
@@ -228,12 +241,14 @@
   {
    "module": "sympy.core.basic",
    "src": "isinstance(A, Basic)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.isinstance"
   },
   {
    "module": "sympy.core.basic",
    "src": "isinstance(B, Basic)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.isinstance"
   },
   {
    "module": "sympy.core.basic",
@@ -244,11 +259,6 @@
    "module": "sympy.core.basic",
    "src": "_.variables[0].is_real is None",
    "reason": "reference-exception"
-  },
-  {
-   "module": "sympy.core.basic",
-   "src": "Derivative(x, (y, n)).free_symbols",
-   "reason": "serialization-error"
   },
   {
    "module": "sympy.core.basic",
@@ -293,7 +303,8 @@
   {
    "module": "sympy.core.basic",
    "src": "sorted([S(1)/2, I, -I], key=lambda x: x.sort_key())",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.sorted"
   },
   {
    "module": "sympy.core.basic",
@@ -308,37 +319,38 @@
   {
    "module": "sympy.core.basic",
    "src": "_atomic(x + y)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.core.basic._atomic"
   },
   {
    "module": "sympy.core.basic",
    "src": "_atomic(x + f(y))",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.core.basic._atomic"
   },
   {
    "module": "sympy.core.basic",
    "src": "_atomic(Derivative(f(x), x) + cos(x) + y)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.core.basic._atomic"
   },
   {
    "module": "sympy.core.basic",
    "src": "basic._cmp_name(cos, tan)",
-   "reason": "private-api"
+   "reason": "private-api",
+   "detail": "sympy.core.basic._cmp_name"
   },
   {
    "module": "sympy.core.basic",
    "src": "basic._cmp_name(cos, tan)",
-   "reason": "private-api"
+   "reason": "private-api",
+   "detail": "sympy.core.basic._cmp_name"
   },
   {
    "module": "sympy.core.basic",
    "src": "basic._cmp_name(sin, cos)",
-   "reason": "private-api"
-  },
-  {
-   "module": "sympy.core.function",
-   "src": "f(x)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.core.basic._cmp_name"
   },
   {
    "module": "sympy.core.function",
@@ -388,32 +400,31 @@
   {
    "module": "sympy.core.function",
    "src": "vsort([(x, 1), (x, 1)])",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.core.function.Derivative._sort_variable_count"
   },
   {
    "module": "sympy.core.function",
    "src": "vsort([(y, 1), (f(x), 1), (y, 1), (f(x), 1)])",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.core.function.Derivative._sort_variable_count"
   },
   {
    "module": "sympy.core.function",
    "src": "vsort0(y, x)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
   },
   {
    "module": "sympy.core.function",
    "src": "vsort0(g(y), g(x), f(y))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
   },
   {
    "module": "sympy.core.function",
    "src": "f",
    "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.core.function",
-   "src": "f(x)",
-   "reason": "not-exported-api"
   },
   {
    "module": "sympy.core.function",
@@ -433,7 +444,8 @@
   {
    "module": "sympy.core.function",
    "src": "loggamma(1/x)._eval_nseries(x,0,None)",
-   "reason": "private-api"
+   "reason": "private-api",
+   "detail": "sympy.functions.special.gamma_functions.loggamma._eval_nseries"
   },
   {
    "module": "sympy.core.function",
@@ -443,22 +455,8 @@
   {
    "module": "sympy.core.function",
    "src": "len(f(1).args)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.core.function",
-   "src": "f(4)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.core.function",
-   "src": "f2(1, 2, 3, 4)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.core.function",
-   "src": "f((1, 2), 3)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.len: the operand is a Python value, not a SymPy object"
   },
   {
    "module": "sympy.core.function",
@@ -493,32 +491,38 @@
   {
    "module": "sympy.core.function",
    "src": "_coeff_isneg(-3*pi)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.core.function._coeff_isneg"
   },
   {
    "module": "sympy.core.function",
    "src": "_coeff_isneg(S(3))",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.core.function._coeff_isneg"
   },
   {
    "module": "sympy.core.function",
    "src": "_coeff_isneg(-oo)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.core.function._coeff_isneg"
   },
   {
    "module": "sympy.core.function",
    "src": "_coeff_isneg(Symbol('n', negative=True)) # coeff is 1",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.core.function._coeff_isneg"
   },
   {
    "module": "sympy.core.function",
    "src": "_coeff_isneg(-sqrt(2)*A)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.core.function._coeff_isneg"
   },
   {
    "module": "sympy.core.function",
    "src": "_coeff_isneg(sqrt(2)*A)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.core.function._coeff_isneg"
   },
   {
    "module": "sympy.core.function",
@@ -528,22 +532,26 @@
   {
    "module": "sympy.core.function",
    "src": "type(diff(sin(x), x))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.type"
   },
   {
    "module": "sympy.core.function",
    "src": "type(diff(sin(x), x, evaluate=False))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.type"
   },
   {
    "module": "sympy.core.function",
    "src": "type(diff(sin(x), x, 0))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.type"
   },
   {
    "module": "sympy.core.function",
    "src": "type(diff(sin(x), x, 0, evaluate=False))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.type"
   },
   {
    "module": "sympy.core.function",
@@ -578,17 +586,14 @@
   {
    "module": "sympy.core.numbers",
    "src": "print(a)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.print: the printed value is not the result of a call"
   },
   {
    "module": "sympy.core.numbers",
    "src": "print(b)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.core.numbers",
-   "src": "print(b.primitive_element() == a.primitive_element())",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.print: the printed value is not the result of a call"
   },
   {
    "module": "sympy.core.numbers",
@@ -598,27 +603,32 @@
   {
    "module": "sympy.core.numbers",
    "src": "show(t)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
   },
   {
    "module": "sympy.core.numbers",
    "src": "show(Float(t, 20)) # higher prec, not higher accuracy",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
   },
   {
    "module": "sympy.core.numbers",
    "src": "show(Float(t, 2)) # lower prec",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
   },
   {
    "module": "sympy.core.numbers",
    "src": "show(t.evalf(20))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
   },
   {
    "module": "sympy.core.numbers",
    "src": "show(t.evalf(2))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
   },
   {
    "module": "sympy.core.numbers",
@@ -698,12 +708,14 @@
   {
    "module": "sympy.core.numbers",
    "src": "abs(1/pi4 - 0.3183)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.abs"
   },
   {
    "module": "sympy.core.numbers",
    "src": "abs(pi4 - 3.14)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.abs"
   },
   {
    "module": "sympy.core.symbol",
@@ -728,7 +740,8 @@
   {
    "module": "sympy.core.symbol",
    "src": "_symbol('y')",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.core.symbol._symbol"
   },
   {
    "module": "sympy.core.symbol",
@@ -738,12 +751,14 @@
   {
    "module": "sympy.core.symbol",
    "src": "_symbol('y', real=True).is_real",
-   "reason": "private-api"
+   "reason": "private-api",
+   "detail": "sympy.core.symbol._symbol"
   },
   {
    "module": "sympy.core.symbol",
    "src": "_symbol(x, real=True)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.core.symbol._symbol"
   },
   {
    "module": "sympy.core.symbol",
@@ -753,22 +768,26 @@
   {
    "module": "sympy.core.symbol",
    "src": "_symbol('x', sym).name",
-   "reason": "private-api"
+   "reason": "private-api",
+   "detail": "sympy.core.symbol._symbol"
   },
   {
    "module": "sympy.core.symbol",
    "src": "_symbol('x', sym, real=False).is_real",
-   "reason": "private-api"
+   "reason": "private-api",
+   "detail": "sympy.core.symbol._symbol"
   },
   {
    "module": "sympy.core.symbol",
    "src": "_symbol('foo', sym)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.core.symbol._symbol"
   },
   {
    "module": "sympy.core.symbol",
    "src": "_symbol('foo', sym, real=False).is_real",
-   "reason": "private-api"
+   "reason": "private-api",
+   "detail": "sympy.core.symbol._symbol"
   },
   {
    "module": "sympy.core.symbol",
@@ -878,7 +897,8 @@
   {
    "module": "sympy.core.relational",
    "src": "type( e )",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.type"
   },
   {
    "module": "sympy.core.relational",
@@ -933,7 +953,8 @@
   {
    "module": "sympy.core.relational",
    "src": "type( e )",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.type"
   },
   {
    "module": "sympy.core.relational",
@@ -1033,7 +1054,8 @@
   {
    "module": "sympy.core.relational",
    "src": "type( e )",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.type"
   },
   {
    "module": "sympy.core.relational",
@@ -1088,7 +1110,8 @@
   {
    "module": "sympy.core.relational",
    "src": "type( e )",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.type"
   },
   {
    "module": "sympy.core.relational",
@@ -1198,52 +1221,62 @@
   {
    "module": "sympy.core.exprtools",
    "src": "_mask_nc(A**2 - x**2, 'd')",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.core.exprtools._mask_nc"
   },
   {
    "module": "sympy.core.exprtools",
    "src": "_mask_nc(A**2 - B**2, 'd')",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.core.exprtools._mask_nc"
   },
   {
    "module": "sympy.core.exprtools",
    "src": "_mask_nc(1 + x*Commutator(A, B), 'd')",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.core.exprtools._mask_nc"
   },
   {
    "module": "sympy.core.exprtools",
    "src": "_mask_nc(NO(Fd(x)*F(y)), 'd')",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.core.exprtools._mask_nc"
   },
   {
    "module": "sympy.core.exprtools",
    "src": "_mask_nc(eq, 'd')",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.core.exprtools._mask_nc"
   },
   {
    "module": "sympy.core.exprtools",
    "src": "_mask_nc(eq, 'd')",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.core.exprtools._mask_nc"
   },
   {
    "module": "sympy.core.exprtools",
    "src": "F(nn + 1)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.core.exprtools._monotonic_sign"
   },
   {
    "module": "sympy.core.exprtools",
    "src": "F(p - 1)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.core.exprtools._monotonic_sign"
   },
   {
    "module": "sympy.core.exprtools",
    "src": "F(nn*p + 1)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.core.exprtools._monotonic_sign"
   },
   {
    "module": "sympy.core.exprtools",
    "src": "F(p2*p + 1)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.core.exprtools._monotonic_sign"
   },
   {
    "module": "sympy.core.sympify",
@@ -1278,7 +1311,8 @@
   {
    "module": "sympy.core.sympify",
    "src": "set(_clash1)  # if this fails, see issue #23903",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.set: the operand is a saved object, not the result of a call"
   },
   {
    "module": "sympy.core.sympify",
@@ -1294,11 +1328,6 @@
    "module": "sympy.core.intfunc",
    "src": "x*100 + y*2004",
    "reason": "non-call-expression"
-  },
-  {
-   "module": "sympy.core.intfunc",
-   "src": "is_square(26)",
-   "reason": "not-exported-api"
   },
   {
    "module": "sympy.core.intfunc",
@@ -1348,17 +1377,8 @@
   {
    "module": "sympy.core.containers",
    "src": "g(0, (1, 2), 3)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.core.traversal",
-   "src": "list(iterargs(Integral(f(x), (f(x), 1))))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.core.traversal",
-   "src": "list(iterfreeargs(Integral(f(x), (f(x), 1))))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "sympy.core.containers.tuple_wrapper.<locals>.wrap_tuples: an input the corpus does not serialize (function)"
   },
   {
    "module": "sympy.core.traversal",
@@ -1367,18 +1387,8 @@
   },
   {
    "module": "sympy.core.traversal",
-   "src": "list(postorder_traversal(w + (x + y)*z, keys=True))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.core.traversal",
    "src": "list(preorder_traversal((x + y)*z, keys=None)) # doctest: +SKIP",
    "reason": "upstream-skip"
-  },
-  {
-   "module": "sympy.core.traversal",
-   "src": "list(preorder_traversal((x + y)*z, keys=True))",
-   "reason": "not-exported-api"
   },
   {
    "module": "sympy.core.traversal",
@@ -1388,17 +1398,20 @@
   {
    "module": "sympy.core.traversal",
    "src": "list(walk(Min(x, Max(y, Min(1, z))), Min))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "sympy.core.traversal.walk: symjs has no walk"
   },
   {
    "module": "sympy.core.traversal",
    "src": "list(walk(Min(x, Max(y, Min(1, z))), Min, Max))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "sympy.core.traversal.walk: symjs has no walk"
   },
   {
    "module": "sympy.core.sorting",
    "src": "sorted(a, key=default_sort_key)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.sorted"
   },
   {
    "module": "sympy.core.sorting",
@@ -1408,42 +1421,44 @@
   {
    "module": "sympy.core.sorting",
    "src": "min(a, key=default_sort_key)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.min"
   },
   {
    "module": "sympy.core.sorting",
    "src": "sorted(eq.args, key=default_sort_key)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.sorted"
   },
   {
    "module": "sympy.core.sorting",
    "src": "sorted(eq.args, key=lambda i: default_sort_key(i, order='rev-lex'))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.sorted"
   },
   {
    "module": "sympy.core.sorting",
    "src": "sorted([sin(x)*cos(x), sin(x)], key=default_sort_key)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.sorted"
   },
   {
    "module": "sympy.core.sorting",
    "src": "sorted([x, x**2, sqrt(x), x**3], key=default_sort_key)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.sorted"
   },
   {
    "module": "sympy.core.sorting",
    "src": "list(ordered([y + 2, x + 2, x**2 + y + 3],\n   count_ops, default=False, warn=False))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.core.sorting",
-   "src": "list(ordered([y + 2, x + 2, x**2 + y + 3]))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "sympy.core.sorting.ordered: key functions are Python callables"
   },
   {
    "module": "sympy.core.sorting",
    "src": "list(ordered(seq, keys, default=False, warn=False))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "sympy.core.sorting.ordered: key functions are Python callables"
   },
   {
    "module": "sympy.core.sorting",
@@ -1453,17 +1468,20 @@
   {
    "module": "sympy.core.operations",
    "src": "(a+sin(b)*c)._matches_commutative(x+sin(y)*z)",
-   "reason": "private-api"
+   "reason": "private-api",
+   "detail": "sympy.core.add.Add._matches_commutative"
   },
   {
    "module": "sympy.core.operations",
    "src": "(x+sin(b)*c)._matches_commutative(x+sin(y)*z, repl_dict={a: x})",
-   "reason": "private-api"
+   "reason": "private-api",
+   "detail": "sympy.core.add.Add._matches_commutative"
   },
   {
    "module": "sympy.core.operations",
    "src": "(x+sin(b)*c)._matches_commutative(x+sin(y)*z)",
-   "reason": "private-api"
+   "reason": "private-api",
+   "detail": "sympy.core.add.Add._matches_commutative"
   },
   {
    "module": "sympy.core.operations",
@@ -1493,12 +1511,14 @@
   {
    "module": "sympy.core.operations",
    "src": "my_join(0, 1, 4, 2, 3, 4)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "a Python class defined by the example"
   },
   {
    "module": "sympy.core.operations",
    "src": "my_join(1, 2)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "a Python class defined by the example"
   },
   {
    "module": "sympy.core.parameters",
@@ -1513,22 +1533,13 @@
   {
    "module": "sympy.core.parameters",
    "src": "print(log)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.core.parameters",
-   "src": "print(2*(x + 1))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.print: the printed value is not the result of a call"
   },
   {
    "module": "sympy.core.parameters",
    "src": "with distribute(False):\n    print(2*(x + 1))",
    "reason": "statement-or-setup"
-  },
-  {
-   "module": "sympy.core.parameters",
-   "src": "print(x + x)",
-   "reason": "not-exported-api"
   },
   {
    "module": "sympy.core.parameters",
@@ -1567,13 +1578,9 @@
   },
   {
    "module": "sympy.core.random",
-   "src": "td(sin(x), x)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.core.random",
    "src": "tn(sin(x)**2 + cos(x)**2, 1, x)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "sympy.core.random.verify_numerically: symjs has no verify_numerically"
   },
   {
    "module": "sympy.core.singleton",
@@ -1668,22 +1675,26 @@
   {
    "module": "sympy.core.logic",
    "src": "_fuzzy_group([False, False, True])",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.core.logic._fuzzy_group"
   },
   {
    "module": "sympy.core.logic",
    "src": "_fuzzy_group([False, True, True], quick_exit=True)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.core.logic._fuzzy_group"
   },
   {
    "module": "sympy.core.logic",
    "src": "_torf((True, True))",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.core.logic._torf"
   },
   {
    "module": "sympy.core.logic",
    "src": "_torf((False, False))",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.core.logic._torf"
   },
   {
    "module": "sympy.core.logic",
@@ -1730,6 +1741,5 @@
    "src": "Mul._kind_dispatcher(MatrixKind(NumberKind), MatrixKind(UndefinedKind))",
    "reason": "reference-exception"
   }
- ],
- "preservedReferences": []
+ ]
 }

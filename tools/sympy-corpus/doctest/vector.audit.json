@@ -3,22 +3,26 @@
   {
    "module": "sympy.vector.basisdependent",
    "src": "type(diff(sin(x), x))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.type"
   },
   {
    "module": "sympy.vector.basisdependent",
    "src": "type(diff(sin(x), x, evaluate=False))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.type"
   },
   {
    "module": "sympy.vector.basisdependent",
    "src": "type(diff(sin(x), x, 0))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.type"
   },
   {
    "module": "sympy.vector.basisdependent",
    "src": "type(diff(sin(x), x, 0, evaluate=False))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.type"
   },
   {
    "module": "sympy.vector.basisdependent",
@@ -43,12 +47,14 @@
   {
    "module": "sympy.vector.basisdependent",
    "src": "my_measure(g)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
   },
   {
    "module": "sympy.vector.basisdependent",
    "src": "my_measure(h)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
   },
   {
    "module": "sympy.vector.basisdependent",
@@ -95,6 +101,5 @@
    "src": "v3._projections",
    "reason": "non-call-expression"
   }
- ],
- "preservedReferences": []
+ ]
 }

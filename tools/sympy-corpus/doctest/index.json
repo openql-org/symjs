@@ -7161,16 +7161,15 @@
     "reasons": {
       "statement-or-setup": 14473,
       "non-call-expression": 611,
-      "reference-exception": 325,
+      "reference-exception": 331,
       "printing-expression": 31,
       "external-TeX-rendering": 9,
       "rendering-backend-construction: rendering is done by connector packages": 30,
       "rendering-backend-object: rendering is done by connector packages": 1,
-      "not-exported-api": 875,
+      "private-api": 431,
       "upstream-skip": 113,
-      "private-api": 71,
-      "serialization-error": 2,
-      "unsupported-result-type": 71,
+      "not-exported-api": 255,
+      "unsupported-result-type": 68,
       "python-runtime-api": 4,
       "unstable-result-representation": 13,
       "illustrative-output": 1
@@ -7178,20 +7177,28 @@
   },
   "caseOrder": [
     [
+      "diffgeom",
+      98
+    ],
+    [
       "categories",
-      35
+      55
+    ],
+    [
+      "plotting",
+      3
     ],
     [
       "polys",
-      5
+      7
     ],
     [
       "combinatorics",
-      124
+      135
     ],
     [
       "tensor",
-      50
+      57
     ],
     [
       "pde",
@@ -7199,11 +7206,11 @@
     ],
     [
       "core",
-      940
+      948
     ],
     [
       "functions",
-      244
+      263
     ],
     [
       "simplify",
@@ -7211,11 +7218,11 @@
     ],
     [
       "polys",
-      385
+      412
     ],
     [
       "solvers",
-      162
+      164
     ],
     [
       "ode",
@@ -7231,23 +7238,23 @@
     ],
     [
       "matrices",
-      620
+      623
     ],
     [
       "special",
-      340
+      344
     ],
     [
       "logic",
-      165
+      169
     ],
     [
       "tensor",
-      82
+      95
     ],
     [
       "ntheory",
-      213
+      234
     ],
     [
       "assumptions",
@@ -7255,11 +7262,11 @@
     ],
     [
       "utilities",
-      73
+      106
     ],
     [
       "combinatorics",
-      155
+      170
     ],
     [
       "calculus",
@@ -7267,11 +7274,11 @@
     ],
     [
       "matrices",
-      60
+      64
     ],
     [
       "sets",
-      163
+      170
     ],
     [
       "special",
@@ -7283,7 +7290,7 @@
     ],
     [
       "core",
-      22
+      27
     ],
     [
       "simplify",
@@ -7291,11 +7298,11 @@
     ],
     [
       "polys",
-      10
+      14
     ],
     [
       "solvers",
-      85
+      100
     ],
     [
       "ode",
@@ -7303,7 +7310,7 @@
     ],
     [
       "calculus",
-      169
+      177
     ],
     [
       "matrices",
@@ -7315,7 +7322,7 @@
     ],
     [
       "combinatorics",
-      125
+      136
     ],
     [
       "ntheory",
@@ -7323,11 +7330,11 @@
     ],
     [
       "utilities",
-      27
+      39
     ],
     [
       "tensor",
-      15
+      19
     ],
     [
       "discrete",
@@ -7339,11 +7346,11 @@
     ],
     [
       "strategies",
-      8
+      9
     ],
     [
       "unify",
-      2
+      9
     ],
     [
       "geometry",
@@ -7359,7 +7366,7 @@
     ],
     [
       "printing",
-      33
+      36
     ],
     [
       "utilities",
@@ -7371,23 +7378,23 @@
     ],
     [
       "polys",
-      1157
+      1201
     ],
     [
       "core",
-      23
+      26
     ],
     [
       "assumptions",
-      164
+      166
     ],
     [
       "combinatorics",
-      131
+      135
     ],
     [
       "calculus",
-      63
+      68
     ],
     [
       "crypto",
@@ -7399,7 +7406,7 @@
     ],
     [
       "calculus",
-      27
+      59
     ],
     [
       "liealgebras",
@@ -7415,7 +7422,7 @@
     ],
     [
       "parsing",
-      26
+      29
     ],
     [
       "calculus",
@@ -7439,7 +7446,7 @@
     ],
     [
       "tensor",
-      106
+      110
     ],
     [
       "polys",
@@ -7451,7 +7458,7 @@
     ],
     [
       "combinatorics",
-      70
+      74
     ],
     [
       "core",
@@ -7462,52 +7469,8 @@
       2
     ],
     [
-      "printing",
-      2
-    ],
-    [
       "special",
       6
-    ],
-    [
-      "polys",
-      8
-    ],
-    [
-      "tensor",
-      12
-    ],
-    [
-      "calculus",
-      32
-    ],
-    [
-      "parsing",
-      3
-    ],
-    [
-      "categories",
-      19
-    ],
-    [
-      "plotting",
-      3
-    ],
-    [
-      "diffgeom",
-      98
-    ],
-    [
-      "polys",
-      4
-    ],
-    [
-      "functions",
-      18
-    ],
-    [
-      "categories",
-      1
     ],
     [
       "polys",
@@ -7516,30 +7479,6 @@
     [
       "tensor",
       12
-    ],
-    [
-      "matrices",
-      4
-    ],
-    [
-      "calculus",
-      2
-    ],
-    [
-      "combinatorics",
-      1
-    ],
-    [
-      "tensor",
-      4
-    ],
-    [
-      "printing",
-      1
-    ],
-    [
-      "polys",
-      1
     ],
     [
       "calculus",
@@ -7561,31 +7500,31 @@
         }
       ],
       "auditFile": "algebras.audit.json",
-      "auditBytes": 750
+      "auditBytes": 986
     },
     "assumptions": {
-      "cases": 220,
+      "cases": 222,
       "shards": [
         {
           "file": "assumptions.json",
-          "cases": 220,
-          "bytes": 129857
+          "cases": 222,
+          "bytes": 130494
         }
       ],
       "auditFile": "assumptions.audit.json",
-      "auditBytes": 4285
+      "auditBytes": 4685
     },
     "calculus": {
-      "cases": 606,
+      "cases": 617,
       "shards": [
         {
           "file": "calculus.json",
-          "cases": 606,
-          "bytes": 351590
+          "cases": 617,
+          "bytes": 389576
         }
       ],
       "auditFile": "calculus.audit.json",
-      "auditBytes": 14730
+      "auditBytes": 17232
     },
     "categories": {
       "cases": 55,
@@ -7597,31 +7536,31 @@
         }
       ],
       "auditFile": "categories.audit.json",
-      "auditBytes": 1057
+      "auditBytes": 1029
     },
     "combinatorics": {
-      "cases": 606,
+      "cases": 650,
       "shards": [
         {
           "file": "combinatorics.json",
-          "cases": 606,
-          "bytes": 320645
+          "cases": 650,
+          "bytes": 340109
         }
       ],
       "auditFile": "combinatorics.audit.json",
-      "auditBytes": 26108
+      "auditBytes": 23216
     },
     "core": {
-      "cases": 1018,
+      "cases": 1034,
       "shards": [
         {
           "file": "core.json",
-          "cases": 1018,
-          "bytes": 361811
+          "cases": 1034,
+          "bytes": 368150
         }
       ],
       "auditFile": "core.audit.json",
-      "auditBytes": 40911
+      "auditBytes": 43218
     },
     "crypto": {
       "cases": 80,
@@ -7633,7 +7572,7 @@
         }
       ],
       "auditFile": "crypto.audit.json",
-      "auditBytes": 4488
+      "auditBytes": 4631
     },
     "diffgeom": {
       "cases": 98,
@@ -7645,7 +7584,7 @@
         }
       ],
       "auditFile": "diffgeom.audit.json",
-      "auditBytes": 694
+      "auditBytes": 666
     },
     "discrete": {
       "cases": 58,
@@ -7657,19 +7596,19 @@
         }
       ],
       "auditFile": "discrete.audit.json",
-      "auditBytes": 2674
+      "auditBytes": 2646
     },
     "functions": {
-      "cases": 268,
+      "cases": 269,
       "shards": [
         {
           "file": "functions.json",
-          "cases": 268,
-          "bytes": 77252
+          "cases": 269,
+          "bytes": 77516
         }
       ],
       "auditFile": "functions.audit.json",
-      "auditBytes": 5083
+      "auditBytes": 5650
     },
     "geometry": {
       "cases": 531,
@@ -7681,7 +7620,7 @@
         }
       ],
       "auditFile": "geometry.audit.json",
-      "auditBytes": 4841
+      "auditBytes": 5000
     },
     "holonomic": {
       "cases": 38,
@@ -7693,7 +7632,7 @@
         }
       ],
       "auditFile": "holonomic.audit.json",
-      "auditBytes": 47
+      "auditBytes": 19
     },
     "liealgebras": {
       "cases": 43,
@@ -7705,43 +7644,43 @@
         }
       ],
       "auditFile": "liealgebras.audit.json",
-      "auditBytes": 170
+      "auditBytes": 142
     },
     "logic": {
-      "cases": 210,
+      "cases": 214,
       "shards": [
         {
           "file": "logic.json",
-          "cases": 210,
-          "bytes": 83760
+          "cases": 214,
+          "bytes": 85316
         }
       ],
       "auditFile": "logic.audit.json",
-      "auditBytes": 6847
+      "auditBytes": 7684
     },
     "matrices": {
-      "cases": 1094,
+      "cases": 1097,
       "shards": [
         {
           "file": "matrices.json",
-          "cases": 1094,
-          "bytes": 659034
+          "cases": 1097,
+          "bytes": 660424
         }
       ],
       "auditFile": "matrices.audit.json",
-      "auditBytes": 16498
+      "auditBytes": 17141
     },
     "ntheory": {
-      "cases": 232,
+      "cases": 253,
       "shards": [
         {
           "file": "ntheory.json",
-          "cases": 232,
-          "bytes": 59844
+          "cases": 253,
+          "bytes": 67713
         }
       ],
       "auditFile": "ntheory.audit.json",
-      "auditBytes": 15393
+      "auditBytes": 14718
     },
     "ode": {
       "cases": 113,
@@ -7753,7 +7692,7 @@
         }
       ],
       "auditFile": "ode.audit.json",
-      "auditBytes": 4849
+      "auditBytes": 5315
     },
     "parsing": {
       "cases": 29,
@@ -7761,11 +7700,11 @@
         {
           "file": "parsing.json",
           "cases": 29,
-          "bytes": 10516
+          "bytes": 10602
         }
       ],
       "auditFile": "parsing.audit.json",
-      "auditBytes": 842
+      "auditBytes": 892
     },
     "pde": {
       "cases": 16,
@@ -7777,7 +7716,7 @@
         }
       ],
       "auditFile": "pde.audit.json",
-      "auditBytes": 47
+      "auditBytes": 19
     },
     "plotting": {
       "cases": 3,
@@ -7789,19 +7728,19 @@
         }
       ],
       "auditFile": "plotting.audit.json",
-      "auditBytes": 4071
+      "auditBytes": 4239
     },
     "polys": {
-      "cases": 1629,
+      "cases": 1693,
       "shards": [
         {
           "file": "polys.json",
-          "cases": 1629,
-          "bytes": 1202482
+          "cases": 1693,
+          "bytes": 1264528
         }
       ],
       "auditFile": "polys.audit.json",
-      "auditBytes": 48546
+      "auditBytes": 45115
     },
     "printing": {
       "cases": 75,
@@ -7809,23 +7748,23 @@
         {
           "file": "printing.json",
           "cases": 75,
-          "bytes": 32510
+          "bytes": 33149
         }
       ],
       "auditFile": "printing.audit.json",
-      "auditBytes": 1067
+      "auditBytes": 1431
     },
     "sets": {
-      "cases": 175,
+      "cases": 182,
       "shards": [
         {
           "file": "sets.json",
-          "cases": 175,
-          "bytes": 72765
+          "cases": 182,
+          "bytes": 75001
         }
       ],
       "auditFile": "sets.audit.json",
-      "auditBytes": 4219
+      "auditBytes": 4135
     },
     "simplify": {
       "cases": 333,
@@ -7837,31 +7776,31 @@
         }
       ],
       "auditFile": "simplify.audit.json",
-      "auditBytes": 8858
+      "auditBytes": 10363
     },
     "solvers": {
-      "cases": 323,
+      "cases": 340,
       "shards": [
         {
           "file": "solvers.json",
-          "cases": 323,
-          "bytes": 180110
+          "cases": 340,
+          "bytes": 195087
         }
       ],
       "auditFile": "solvers.audit.json",
-      "auditBytes": 21232
+      "auditBytes": 23783
     },
     "special": {
-      "cases": 761,
+      "cases": 765,
       "shards": [
         {
           "file": "special.json",
-          "cases": 761,
-          "bytes": 252850
+          "cases": 765,
+          "bytes": 253982
         }
       ],
       "auditFile": "special.audit.json",
-      "auditBytes": 8564
+      "auditBytes": 8344
     },
     "stats": {
       "cases": 449,
@@ -7869,59 +7808,59 @@
         {
           "file": "stats.json",
           "cases": 449,
-          "bytes": 385947
+          "bytes": 385948
         }
       ],
       "auditFile": "stats.audit.json",
-      "auditBytes": 3353
+      "auditBytes": 3407
     },
     "strategies": {
-      "cases": 8,
+      "cases": 9,
       "shards": [
         {
           "file": "strategies.json",
-          "cases": 8,
-          "bytes": 2413
+          "cases": 9,
+          "bytes": 3187
         }
       ],
       "auditFile": "strategies.audit.json",
-      "auditBytes": 1418
+      "auditBytes": 2141
     },
     "tensor": {
-      "cases": 281,
+      "cases": 293,
       "shards": [
         {
           "file": "tensor.json",
-          "cases": 281,
-          "bytes": 298511
+          "cases": 293,
+          "bytes": 309799
         }
       ],
       "auditFile": "tensor.audit.json",
-      "auditBytes": 8060
+      "auditBytes": 8002
     },
     "unify": {
-      "cases": 2,
+      "cases": 9,
       "shards": [
         {
           "file": "unify.json",
-          "cases": 2,
-          "bytes": 1130
+          "cases": 9,
+          "bytes": 5504
         }
       ],
       "auditFile": "unify.audit.json",
-      "auditBytes": 1649
+      "auditBytes": 922
     },
     "utilities": {
-      "cases": 102,
+      "cases": 147,
       "shards": [
         {
           "file": "utilities.json",
-          "cases": 102,
-          "bytes": 46439
+          "cases": 147,
+          "bytes": 66390
         }
       ],
       "auditFile": "utilities.audit.json",
-      "auditBytes": 22381
+      "auditBytes": 20648
     },
     "vector": {
       "cases": 166,
@@ -7933,7 +7872,7 @@
         }
       ],
       "auditFile": "vector.audit.json",
-      "auditBytes": 2271
+      "auditBytes": 2477
     }
   }
 }

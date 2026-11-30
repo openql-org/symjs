@@ -3,17 +3,20 @@
   {
    "module": "sympy.simplify.simplify",
    "src": "_real_to_rational(.76 + .1*x**.5)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.simplify.simplify._real_to_rational"
   },
   {
    "module": "sympy.simplify.simplify",
    "src": "_real_to_rational(0.333333333333333, rational_conversion='exact')",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.simplify.simplify._real_to_rational"
   },
   {
    "module": "sympy.simplify.simplify",
    "src": "_real_to_rational(0.333333333333333)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.simplify.simplify._real_to_rational"
   },
   {
    "module": "sympy.simplify.simplify",
@@ -63,12 +66,14 @@
   {
    "module": "sympy.simplify.simplify",
    "src": "my_measure(g)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
   },
   {
    "module": "sympy.simplify.simplify",
    "src": "my_measure(h)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
   },
   {
    "module": "sympy.simplify.simplify",
@@ -78,7 +83,8 @@
   {
    "module": "sympy.simplify.radsimp",
    "src": "_split_gcd(55, 35, 22, 14, 77, 10)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.simplify.radsimp._split_gcd"
   },
   {
    "module": "sympy.simplify.radsimp",
@@ -98,12 +104,14 @@
   {
    "module": "sympy.simplify.sqrtdenest",
    "src": "_sqrt_match(1 + sqrt(2) + sqrt(2)*sqrt(3) +  2*sqrt(1+sqrt(5)))",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.simplify.sqrtdenest._sqrt_match"
   },
   {
    "module": "sympy.simplify.sqrtdenest",
    "src": "_sqrt_symbolic_denest(a, b, r)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.simplify.sqrtdenest._sqrt_symbolic_denest"
   },
   {
    "module": "sympy.simplify.sqrtdenest",
@@ -113,17 +121,20 @@
   {
    "module": "sympy.simplify.sqrtdenest",
    "src": "_sqrtdenest_rec(sqrt(-72*sqrt(2) + 158*sqrt(5) + 498))",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.simplify.sqrtdenest._sqrtdenest_rec"
   },
   {
    "module": "sympy.simplify.sqrtdenest",
    "src": "_sqrtdenest_rec(sqrt(w))",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.simplify.sqrtdenest._sqrtdenest_rec"
   },
   {
    "module": "sympy.simplify.sqrtdenest",
    "src": "_subsets(2)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.simplify.sqrtdenest._subsets"
   },
   {
    "module": "sympy.simplify.fu",
@@ -158,77 +169,92 @@
   {
    "module": "sympy.simplify.fu",
    "src": "_TR11(sin(x/3)/(cos(x/6)))",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.simplify.fu._TR11"
   },
   {
    "module": "sympy.simplify.fu",
    "src": "_TR11(sin(x/6)/(sin(x/3)))",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.simplify.fu._TR11"
   },
   {
    "module": "sympy.simplify.fu",
    "src": "T(sin(x)**3, sin, cos, h, 4, False)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.simplify.fu._TR56"
   },
   {
    "module": "sympy.simplify.fu",
    "src": "T(sin(x)**6, sin, cos, h, 6, False)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.simplify.fu._TR56"
   },
   {
    "module": "sympy.simplify.fu",
    "src": "T(sin(x)**6, sin, cos, h, 6, True)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.simplify.fu._TR56"
   },
   {
    "module": "sympy.simplify.fu",
    "src": "T(sin(x)**8, sin, cos, h, 10, True)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.simplify.fu._TR56"
   },
   {
    "module": "sympy.simplify.fu",
    "src": "f(fu(t))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "sympy.simplify.fu.hyper_as_trig.<locals>.<lambda>: a returned function that is not the saved result of a public call"
   },
   {
    "module": "sympy.simplify.cse_main",
    "src": "output(1)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
   },
   {
    "module": "sympy.simplify.cse_main",
    "src": "output('cos(x)')",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
   },
   {
    "module": "sympy.simplify.cse_main",
    "src": "output(cos(x))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
   },
   {
    "module": "sympy.simplify.cse_main",
    "src": "output(Tuple(1, x))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
   },
   {
    "module": "sympy.simplify.cse_main",
    "src": "output(Matrix([[1,0], [0,1]]))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
   },
   {
    "module": "sympy.simplify.cse_main",
    "src": "output([1, x])",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
   },
   {
    "module": "sympy.simplify.cse_main",
    "src": "output((1, x))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
   },
   {
    "module": "sympy.simplify.cse_main",
    "src": "output({1, x})",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
   },
   {
    "module": "sympy.simplify.cse_main",
@@ -243,12 +269,14 @@
   {
    "module": "sympy.simplify.cse_main",
    "src": "print(rvs)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.print: the printed value is not the result of a call"
   },
   {
    "module": "sympy.simplify.cse_main",
    "src": "print((k, v.as_unevaluated_basic()))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.print: the printed value is not the result of a call"
   },
   {
    "module": "sympy.simplify.cse_main",
@@ -320,6 +348,5 @@
    "src": "reduce_order(Hyper_Function((2, 4), (3, 3)))",
    "reason": "unstable-result-representation"
   }
- ],
- "preservedReferences": []
+ ]
 }

@@ -83,17 +83,20 @@
   {
    "module": "sympy.geometry.polygon",
    "src": "square._do_poly_distance(triangle)",
-   "reason": "private-api"
+   "reason": "private-api",
+   "detail": "sympy.geometry.polygon.Polygon._do_poly_distance"
   },
   {
    "module": "sympy.geometry.polygon",
    "src": "Polygon._is_clockwise(a, b, c)",
-   "reason": "private-api"
+   "reason": "private-api",
+   "detail": "sympy.geometry.polygon.Polygon._is_clockwise"
   },
   {
    "module": "sympy.geometry.polygon",
    "src": "Polygon._is_clockwise(a, c, b)",
-   "reason": "private-api"
+   "reason": "private-api",
+   "detail": "sympy.geometry.polygon.Polygon._is_clockwise"
   },
   {
    "module": "sympy.geometry.polygon",
@@ -190,6 +193,5 @@
    "src": "find(x, Dummy('x'))",
    "reason": "reference-exception"
   }
- ],
- "preservedReferences": []
+ ]
 }

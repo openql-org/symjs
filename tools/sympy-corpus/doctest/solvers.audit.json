@@ -2,13 +2,9 @@
  "omitted": [
   {
    "module": "sympy.solvers.solvers",
-   "src": "list(ordered(tsolve(3**(2*x + 5) - 4, x)))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.solvers.solvers",
    "src": "tsolve(log(x) + 2*x, x)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.solvers._tsolve"
   },
   {
    "module": "sympy.solvers.solvers",
@@ -53,7 +49,8 @@
   {
    "module": "sympy.solvers.solvers",
    "src": "abs(real_root(eq.subs(x, sol[0])).n(2))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.abs"
   },
   {
    "module": "sympy.solvers.solvers",
@@ -73,152 +70,182 @@
   {
    "module": "sympy.solvers.solveset",
    "src": "invert_modular(Mod(exp(x), 7), S(5), n, x)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.solveset._invert_modular"
   },
   {
    "module": "sympy.solvers.solveset",
    "src": "invert_modular(Mod(x, 7), S(5), n, x)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.solveset._invert_modular"
   },
   {
    "module": "sympy.solvers.solveset",
    "src": "invert_modular(Mod(3*x + 8, 7), S(5), n, x)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.solveset._invert_modular"
   },
   {
    "module": "sympy.solvers.solveset",
    "src": "invert_modular(Mod(x**4, 7), S(5), n, x)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.solveset._invert_modular"
   },
   {
    "module": "sympy.solvers.solveset",
    "src": "invert_modular(Mod(2**(x**2 + x + 1), 7), S(2), n, x)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.solveset._invert_modular"
   },
   {
    "module": "sympy.solvers.solveset",
    "src": "check(y, y)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.solveset._is_exponential"
   },
   {
    "module": "sympy.solvers.solveset",
    "src": "check(x**y - 1, y)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.solveset._is_exponential"
   },
   {
    "module": "sympy.solvers.solveset",
    "src": "check(x**y*2**y - 1, y)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.solveset._is_exponential"
   },
   {
    "module": "sympy.solvers.solveset",
    "src": "check(exp(x + 3) + 3**x, x)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.solveset._is_exponential"
   },
   {
    "module": "sympy.solvers.solveset",
    "src": "check(cos(2**x), x)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.solveset._is_exponential"
   },
   {
    "module": "sympy.solvers.solveset",
    "src": "_is_function_class_equation(TrigonometricFunction, exp(x) + tan(x), x)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.solveset._is_function_class_equation"
   },
   {
    "module": "sympy.solvers.solveset",
    "src": "_is_function_class_equation(TrigonometricFunction, tan(x) + sin(x), x)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.solveset._is_function_class_equation"
   },
   {
    "module": "sympy.solvers.solveset",
    "src": "_is_function_class_equation(TrigonometricFunction, tan(x**2), x)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.solveset._is_function_class_equation"
   },
   {
    "module": "sympy.solvers.solveset",
    "src": "_is_function_class_equation(TrigonometricFunction, tan(x + 2), x)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.solveset._is_function_class_equation"
   },
   {
    "module": "sympy.solvers.solveset",
    "src": "_is_function_class_equation(HyperbolicFunction, tanh(x) + sinh(x), x)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.solveset._is_function_class_equation"
   },
   {
    "module": "sympy.solvers.solveset",
    "src": "_is_lambert(3*log(x) - x*log(3), x)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.solveset._is_lambert"
   },
   {
    "module": "sympy.solvers.solveset",
    "src": "_is_lambert(log(log(x - 3)) + log(x-3), x)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.solveset._is_lambert"
   },
   {
    "module": "sympy.solvers.solveset",
    "src": "_is_lambert(cosh(x) - sinh(x), x)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.solveset._is_lambert"
   },
   {
    "module": "sympy.solvers.solveset",
    "src": "_is_lambert((x**2 - 2*x + 1).subs(x, (log(x) + 3*x)**2 - 1), x)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.solveset._is_lambert"
   },
   {
    "module": "sympy.solvers.solveset",
    "src": "check(log(x + 2) - log(x + 3), x)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.solveset._is_logarithmic"
   },
   {
    "module": "sympy.solvers.solveset",
    "src": "check(tan(log(2*x)), x)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.solveset._is_logarithmic"
   },
   {
    "module": "sympy.solvers.solveset",
    "src": "check(x*log(x), x)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.solveset._is_logarithmic"
   },
   {
    "module": "sympy.solvers.solveset",
    "src": "check(x + log(x), x)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.solveset._is_logarithmic"
   },
   {
    "module": "sympy.solvers.solveset",
    "src": "check(y + log(x), x)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.solveset._is_logarithmic"
   },
   {
    "module": "sympy.solvers.solveset",
    "src": "check(Mod(x, 3) - 1, x)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.solveset._is_modular"
   },
   {
    "module": "sympy.solvers.solveset",
    "src": "check(Mod(x, 3) - 1, y)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.solveset._is_modular"
   },
   {
    "module": "sympy.solvers.solveset",
    "src": "check(Mod(x, 3)**2 - 5, x)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.solveset._is_modular"
   },
   {
    "module": "sympy.solvers.solveset",
    "src": "check(Mod(x, 3)**2 - y, x)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.solveset._is_modular"
   },
   {
    "module": "sympy.solvers.solveset",
    "src": "check(exp(Mod(x, 3)) - 1, x)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.solveset._is_modular"
   },
   {
    "module": "sympy.solvers.solveset",
    "src": "check(Mod(3, y) - 1, y)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.solveset._is_modular"
   },
   {
    "module": "sympy.solvers.solveset",
@@ -238,67 +265,80 @@
   {
    "module": "sympy.solvers.solveset",
    "src": "solve_expo(2**x + 3**x - 5**x, 0, x, S.Reals)  # not solvable",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.solveset._solve_exponential"
   },
   {
    "module": "sympy.solvers.solveset",
    "src": "solve_expo(a**x - b**x, 0, x, S.Reals)  # solvable but incorrect assumptions",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.solveset._solve_exponential"
   },
   {
    "module": "sympy.solvers.solveset",
    "src": "solve_expo(3**(2*x) - 2**(x + 3), 0, x, S.Reals)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.solveset._solve_exponential"
   },
   {
    "module": "sympy.solvers.solveset",
    "src": "solve_expo(2**x - 4**x, 0, x, S.Reals)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.solveset._solve_exponential"
   },
   {
    "module": "sympy.solvers.solveset",
    "src": "solve_log(f, 0, x, S.Reals)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.solveset._solve_logarithm"
   },
   {
    "module": "sympy.solvers.solveset",
    "src": "solve_modulo(Mod(5*x - 8, 7) - 3, x, S.Integers)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.solveset._solve_modular"
   },
   {
    "module": "sympy.solvers.solveset",
    "src": "solve_modulo(Mod(5*x - 8, 7) - 3, x, S.Reals)  # domain should be subset of integers.",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.solveset._solve_modular"
   },
   {
    "module": "sympy.solvers.solveset",
    "src": "solve_modulo(-7 + Mod(x, 5), x, S.Integers)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.solveset._solve_modular"
   },
   {
    "module": "sympy.solvers.solveset",
    "src": "solve_modulo(Mod(12**x, 21) - 18, x, S.Integers)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.solveset._solve_modular"
   },
   {
    "module": "sympy.solvers.solveset",
    "src": "solve_modulo(Mod(sin(x), 7) - 3, x, S.Integers) # not solvable",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.solveset._solve_modular"
   },
   {
    "module": "sympy.solvers.solveset",
    "src": "solve_modulo(3 - Mod(x, 5), x, Intersection(S.Integers, Interval(0, 100)))",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.solveset._solve_modular"
   },
   {
    "module": "sympy.solvers.solveset",
    "src": "list(_term_factors(-2 - x**2 + x*(x + 1)))",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.solveset._term_factors"
   },
   {
    "module": "sympy.solvers.solveset",
    "src": "transolve(5**(x - 3) - 3**(2*x + 1), x, S.Reals)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.solveset._transolve"
   },
   {
    "module": "sympy.solvers.solveset",
@@ -351,11 +391,6 @@
    "reason": "reference-exception"
   },
   {
-   "module": "sympy.solvers.solveset",
-   "src": "sd(f1, x, S.Reals)",
-   "reason": "not-exported-api"
-  },
-  {
    "module": "sympy.solvers.polysys",
    "src": "solve_generic([a, b], NewOption, strict=True)",
    "reason": "reference-exception"
@@ -368,27 +403,32 @@
   {
    "module": "sympy.solvers.inequalities",
    "src": "f(x - 2 < 0, x)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.inequalities._solve_inequality"
   },
   {
    "module": "sympy.solvers.inequalities",
    "src": "f(-x - 6 < x, x)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.inequalities._solve_inequality"
   },
   {
    "module": "sympy.solvers.inequalities",
    "src": "f(x**2 + 4 < 0, x)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.inequalities._solve_inequality"
   },
   {
    "module": "sympy.solvers.inequalities",
    "src": "f(x**2 - 4 < 0, x)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.inequalities._solve_inequality"
   },
   {
    "module": "sympy.solvers.inequalities",
    "src": "f(x**2 - 4 < 0, x, linear=True)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.inequalities._solve_inequality"
   },
   {
    "module": "sympy.solvers.inequalities",
@@ -398,27 +438,32 @@
   {
    "module": "sympy.solvers.inequalities",
    "src": "f(x*y < 1, x)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.inequalities._solve_inequality"
   },
   {
    "module": "sympy.solvers.inequalities",
    "src": "f(Eq(x*nz, 1), x)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.inequalities._solve_inequality"
   },
   {
    "module": "sympy.solvers.inequalities",
    "src": "f(x*nz <= 1, x)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.inequalities._solve_inequality"
   },
   {
    "module": "sympy.solvers.inequalities",
    "src": "f(x*p <= 1, x)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.inequalities._solve_inequality"
   },
   {
    "module": "sympy.solvers.inequalities",
    "src": "f(x < x*(2/x - 1), x)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.inequalities._solve_inequality"
   },
   {
    "module": "sympy.solvers.diophantine.diophantine",
@@ -433,7 +478,8 @@
   {
    "module": "sympy.solvers.diophantine.diophantine",
    "src": "list(s1.dict_iterator())",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "sympy.solvers.diophantine.diophantine.DiophantineSolutionSet: the corpus records the solution set without its symbols and parameters"
   },
   {
    "module": "sympy.solvers.diophantine.diophantine",
@@ -443,42 +489,38 @@
   {
    "module": "sympy.solvers.diophantine.diophantine",
    "src": "s3(-2, 3)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "sympy.solvers.diophantine.diophantine.DiophantineSolutionSet: the corpus records the solution set without its symbols and parameters"
   },
   {
    "module": "sympy.solvers.diophantine.diophantine",
    "src": "s3(5)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "sympy.solvers.diophantine.diophantine.DiophantineSolutionSet: the corpus records the solution set without its symbols and parameters"
   },
   {
    "module": "sympy.solvers.diophantine.diophantine",
    "src": "s3(None, 2)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "sympy.solvers.diophantine.diophantine.DiophantineSolutionSet: the corpus records the solution set without its symbols and parameters"
   },
   {
    "module": "sympy.solvers.diophantine.diophantine",
    "src": "sorted(GeneralSumOfSquares(a**2 + b**2 + c**2 + d**2 + e**2 - 2345).solve(limit=3))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.solvers.diophantine.diophantine",
-   "src": "next(pqa) # (P_0, Q_0, a_0, A_0, B_0, G_0)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.solvers.diophantine.diophantine",
-   "src": "next(pqa) # (P_1, Q_1, a_1, A_1, B_1, G_1)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.sorted: Python ordering of items other than integers or strings"
   },
   {
    "module": "sympy.solvers.diophantine.diophantine",
    "src": "_special_diop_DN(13, -3) # Solves equation x**2 - 13*y**2 = -3",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.diophantine.diophantine._special_diop_DN"
   },
   {
    "module": "sympy.solvers.diophantine.diophantine",
    "src": "_special_diop_DN(2445, -20) # Solves equation x**2 - 2445*y**2 = -20",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.diophantine.diophantine._special_diop_DN"
   },
   {
    "module": "sympy.solvers.diophantine.diophantine",
@@ -517,71 +559,6 @@
   },
   {
    "module": "sympy.solvers.diophantine.diophantine",
-   "src": "next(f)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.solvers.diophantine.diophantine",
-   "src": "next(f)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.solvers.diophantine.diophantine",
-   "src": "next(g)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.solvers.diophantine.diophantine",
-   "src": "next(g)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.solvers.diophantine.diophantine",
-   "src": "next(g)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.solvers.diophantine.diophantine",
-   "src": "next(f)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.solvers.diophantine.diophantine",
-   "src": "next(f)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.solvers.diophantine.diophantine",
-   "src": "list(power_representation(125, 2, 3, zeros=True))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.solvers.diophantine.diophantine",
-   "src": "list(permute_signs((1, 12)))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.solvers.diophantine.diophantine",
-   "src": "list(signed_permutations((1, 12)))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.solvers.diophantine.diophantine",
-   "src": "list(sum_of_squares(25, 2))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.solvers.diophantine.diophantine",
-   "src": "list(sum_of_squares(25, 2, True))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.solvers.diophantine.diophantine",
-   "src": "list(sum_of_squares(25, 4))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.solvers.diophantine.diophantine",
    "src": "u",
    "reason": "non-call-expression"
   },
@@ -593,42 +570,50 @@
   {
    "module": "sympy.solvers.bivariate",
    "src": "_filtered_gens(Poly(x + 1/x + exp(x)), x)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.bivariate._filtered_gens"
   },
   {
    "module": "sympy.solvers.bivariate",
    "src": "_linab(S(2), x)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.bivariate._linab"
   },
   {
    "module": "sympy.solvers.bivariate",
    "src": "_linab(2*x, x)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.bivariate._linab"
   },
   {
    "module": "sympy.solvers.bivariate",
    "src": "_linab(y + y*x + 2*x, x)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.bivariate._linab"
   },
   {
    "module": "sympy.solvers.bivariate",
    "src": "_linab(3 + 2*exp(x), x)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.bivariate._linab"
   },
   {
    "module": "sympy.solvers.bivariate",
    "src": "_mostfunc(exp(x) + exp(exp(x) + 2), exp)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.bivariate._mostfunc"
   },
   {
    "module": "sympy.solvers.bivariate",
    "src": "_mostfunc(exp(x) + exp(exp(y) + 2), exp)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.bivariate._mostfunc"
   },
   {
    "module": "sympy.solvers.bivariate",
    "src": "_mostfunc(exp(x) + exp(exp(y) + 2), exp, x)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.bivariate._mostfunc"
   },
   {
    "module": "sympy.solvers.bivariate",
@@ -638,7 +623,8 @@
   {
    "module": "sympy.solvers.bivariate",
    "src": "_mostfunc(exp(x) + exp(x*y), exp, x)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.bivariate._mostfunc"
   },
   {
    "module": "sympy.solvers.bivariate",
@@ -698,22 +684,26 @@
   {
    "module": "sympy.solvers.simplex",
    "src": "lp(min, f, c)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.simplex._lp"
   },
   {
    "module": "sympy.solvers.simplex",
    "src": "lp(max, f, c)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.simplex._lp"
   },
   {
    "module": "sympy.solvers.simplex",
    "src": "lp(max, f, c + [Eq(y - 9*x, 1)])",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.simplex._lp"
   },
   {
    "module": "sympy.solvers.simplex",
    "src": "lp(min, x, [y + x >= 3, x >= 0])",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.simplex._lp"
   },
   {
    "module": "sympy.solvers.simplex",
@@ -723,7 +713,8 @@
   {
    "module": "sympy.solvers.simplex",
    "src": "_abcd(m)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.simplex._abcd"
   },
   {
    "module": "sympy.solvers.simplex",
@@ -743,47 +734,56 @@
   {
    "module": "sympy.solvers.simplex",
    "src": "_primal_dual(m, False)  # last condition is 2*x1 >= -2",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.simplex._primal_dual"
   },
   {
    "module": "sympy.solvers.simplex",
    "src": "_primal_dual(m)  # condition now x1 >= -1",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.simplex._primal_dual"
   },
   {
    "module": "sympy.solvers.simplex",
    "src": "_primal_dual(m.T)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.simplex._primal_dual"
   },
   {
    "module": "sympy.solvers.simplex",
    "src": "_primal_dual(Matrix([[1, 2]]))",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.simplex._primal_dual"
   },
   {
    "module": "sympy.solvers.simplex",
    "src": "_primal_dual(Matrix([]))",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.simplex._primal_dual"
   },
   {
    "module": "sympy.solvers.simplex",
    "src": "_rel_as_nonpos([x >= y, x >= 0, y >= 0], (x, y))",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.simplex._rel_as_nonpos"
   },
   {
    "module": "sympy.solvers.simplex",
    "src": "_rel_as_nonpos([x >= 3, x <= 5], [x])",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.simplex._rel_as_nonpos"
   },
   {
    "module": "sympy.solvers.simplex",
    "src": "_rel_as_nonpos([x <= 5], [x])",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.simplex._rel_as_nonpos"
   },
   {
    "module": "sympy.solvers.simplex",
    "src": "_rel_as_nonpos([x >= 1], [x])",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.simplex._rel_as_nonpos"
   },
   {
    "module": "sympy.solvers.simplex",
@@ -793,12 +793,14 @@
   {
    "module": "sympy.solvers.simplex",
    "src": "_simplex(-A, -B, C, D)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.simplex._simplex"
   },
   {
    "module": "sympy.solvers.simplex",
    "src": "_simplex(a, b, -c, -d)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.simplex._simplex"
   },
   {
    "module": "sympy.solvers.simplex",
@@ -808,12 +810,14 @@
   {
    "module": "sympy.solvers.simplex",
    "src": "_simplex(A, B, -C, -D)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.simplex._simplex"
   },
   {
    "module": "sympy.solvers.simplex",
    "src": "_simplex(A, B, -C, -D, dual=True)  # [5, 0] != [3, 2]",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.solvers.simplex._simplex"
   },
   {
    "module": "sympy.solvers.simplex",
@@ -825,6 +829,5 @@
    "src": "lpmin(x, [x <= 3])",
    "reason": "reference-exception"
   }
- ],
- "preservedReferences": []
+ ]
 }

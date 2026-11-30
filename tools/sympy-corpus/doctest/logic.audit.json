@@ -58,22 +58,26 @@
   {
    "module": "sympy.logic.boolalg",
    "src": "dict(finger(eq))",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.logic.boolalg._finger"
   },
   {
    "module": "sympy.logic.boolalg",
    "src": "dict(finger(x & ~y))",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.logic.boolalg._finger"
   },
   {
    "module": "sympy.logic.boolalg",
    "src": "dict(finger(to_cnf(Xor(*symbols('a:5')))))",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.logic.boolalg._finger"
   },
   {
    "module": "sympy.logic.boolalg",
    "src": "dict(finger(And(Or(x, y), y)))",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.logic.boolalg._finger"
   },
   {
    "module": "sympy.logic.boolalg",
@@ -137,11 +141,6 @@
   },
   {
    "module": "sympy.logic.boolalg",
-   "src": "list(table)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.logic.boolalg",
    "src": "values",
    "reason": "non-call-expression"
   },
@@ -152,88 +151,87 @@
   },
   {
    "module": "sympy.logic.inference",
-   "src": "next(satisfiable(A & ~A, all_models=True))",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.logic.inference",
-   "src": "next(models)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.logic.inference",
-   "src": "next(models)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.logic.inference",
    "src": "use_models(satisfiable(A >> ~A, all_models=True))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
   },
   {
    "module": "sympy.logic.inference",
    "src": "use_models(satisfiable(A ^ A, all_models=True))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
   },
   {
    "module": "sympy.logic.algorithms.dpll2",
    "src": "next(l._find_model())",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.logic.algorithms.dpll2.SATSolver._find_model"
   },
   {
    "module": "sympy.logic.algorithms.dpll2",
    "src": "l._clause_sat(0)",
-   "reason": "private-api"
+   "reason": "private-api",
+   "detail": "sympy.logic.algorithms.dpll2.SATSolver._clause_sat"
   },
   {
    "module": "sympy.logic.algorithms.dpll2",
    "src": "l._clause_sat(1)",
-   "reason": "private-api"
+   "reason": "private-api",
+   "detail": "sympy.logic.algorithms.dpll2.SATSolver._clause_sat"
   },
   {
    "module": "sympy.logic.algorithms.dpll2",
    "src": "next(l._find_model())",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.logic.algorithms.dpll2.SATSolver._find_model"
   },
   {
    "module": "sympy.logic.algorithms.dpll2",
    "src": "list(l._find_model())",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.logic.algorithms.dpll2.SATSolver._find_model"
   },
   {
    "module": "sympy.logic.algorithms.dpll2",
    "src": "list(l._find_model())",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.logic.algorithms.dpll2.SATSolver._find_model"
   },
   {
    "module": "sympy.logic.algorithms.dpll2",
    "src": "next(l._find_model())",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.logic.algorithms.dpll2.SATSolver._find_model"
   },
   {
    "module": "sympy.logic.algorithms.dpll2",
    "src": "l._is_sentinel(2, 3)",
-   "reason": "private-api"
+   "reason": "private-api",
+   "detail": "sympy.logic.algorithms.dpll2.SATSolver._is_sentinel"
   },
   {
    "module": "sympy.logic.algorithms.dpll2",
    "src": "l._is_sentinel(-3, 1)",
-   "reason": "private-api"
+   "reason": "private-api",
+   "detail": "sympy.logic.algorithms.dpll2.SATSolver._is_sentinel"
   },
   {
    "module": "sympy.logic.algorithms.dpll2",
    "src": "next(l._find_model())",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.logic.algorithms.dpll2.SATSolver._find_model"
   },
   {
    "module": "sympy.logic.algorithms.dpll2",
    "src": "l._simple_compute_conflict()",
-   "reason": "private-api"
+   "reason": "private-api",
+   "detail": "sympy.logic.algorithms.dpll2.SATSolver._simple_compute_conflict"
   },
   {
    "module": "sympy.logic.algorithms.dpll2",
    "src": "next(l._find_model())",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.logic.algorithms.dpll2.SATSolver._find_model"
   },
   {
    "module": "sympy.logic.algorithms.dpll2",
@@ -248,7 +246,8 @@
   {
    "module": "sympy.logic.algorithms.dpll2",
    "src": "l._vsids_calculate()",
-   "reason": "private-api"
+   "reason": "private-api",
+   "detail": "sympy.logic.algorithms.dpll2.SATSolver._vsids_calculate"
   },
   {
    "module": "sympy.logic.algorithms.lra_theory",
@@ -268,18 +267,20 @@
   {
    "module": "sympy.logic.algorithms.lra_theory",
    "src": "_sep_const_coeff(2*x)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.logic.algorithms.lra_theory._sep_const_coeff"
   },
   {
    "module": "sympy.logic.algorithms.lra_theory",
    "src": "_sep_const_coeff(2*x + 3*y)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.logic.algorithms.lra_theory._sep_const_coeff"
   },
   {
    "module": "sympy.logic.algorithms.lra_theory",
    "src": "_sep_const_terms(2*x + 3*y + 2)",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.logic.algorithms.lra_theory._sep_const_terms"
   }
- ],
- "preservedReferences": []
+ ]
 }

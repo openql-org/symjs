@@ -62,26 +62,6 @@
   },
   {
    "module": "sympy.functions.combinatorial.numbers",
-   "src": "find_first_n_carmichaels(5)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.functions.combinatorial.numbers",
-   "src": "find_carmichael_numbers_in_range(0, 562)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.functions.combinatorial.numbers",
-   "src": "find_carmichael_numbers_in_range(0,1000)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.functions.combinatorial.numbers",
-   "src": "find_carmichael_numbers_in_range(0,2000)",
-   "reason": "not-exported-api"
-  },
-  {
-   "module": "sympy.functions.combinatorial.numbers",
    "src": "[catalan(i) for i in range(1,10)]",
    "reason": "non-call-expression"
   },
@@ -123,7 +103,8 @@
   {
    "module": "sympy.functions.combinatorial.numbers",
    "src": "sorted(set([i**2 % 7 for i in range(7)]))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.set"
   },
   {
    "module": "sympy.functions.combinatorial.numbers",
@@ -143,12 +124,14 @@
   {
    "module": "sympy.functions.combinatorial.numbers",
    "src": "sum(nC(4, i) for i in range(5))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.sum"
   },
   {
    "module": "sympy.functions.combinatorial.numbers",
    "src": "set([''.join(i) for i in enum('abc')])",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.set: the operand is a Python expression, not the result of a call"
   },
   {
    "module": "sympy.functions.combinatorial.numbers",
@@ -253,7 +236,8 @@
   {
    "module": "sympy.functions.combinatorial.numbers",
    "src": "sum(1 for p in parts if all(delta(i) >= d for i in p))",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "builtins.sum"
   },
   {
    "module": "sympy.functions.combinatorial.numbers",
@@ -263,22 +247,26 @@
   {
    "module": "sympy.functions.special.error_functions",
    "src": "findroot(li, 2)",
-   "reason": "not-exported-api"
+   "reason": "not-exported-api",
+   "detail": "mpmath.calculus.optimization.findroot"
   },
   {
    "module": "sympy.functions.special.hyper",
    "src": "_prep_tuple([1, 2, 3])",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.functions.special.hyper._prep_tuple"
   },
   {
    "module": "sympy.functions.special.hyper",
    "src": "_prep_tuple((4, 5))",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.functions.special.hyper._prep_tuple"
   },
   {
    "module": "sympy.functions.special.hyper",
    "src": "_prep_tuple((7, 8, 9))",
-   "reason": "not-exported-api"
+   "reason": "private-api",
+   "detail": "sympy.functions.special.hyper._prep_tuple"
   },
   {
    "module": "sympy.functions.special.hyper",
@@ -290,6 +278,5 @@
    "src": "[hermite_prob(n,I) / I**n for n in range(11)]",
    "reason": "non-call-expression"
   }
- ],
- "preservedReferences": []
+ ]
 }
