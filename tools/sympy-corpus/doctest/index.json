@@ -7536,7 +7536,7 @@
         }
       ],
       "auditFile": "categories.audit.json",
-      "auditBytes": 860
+      "auditBytes": 910
     },
     "combinatorics": {
       "cases": 621,
