@@ -496,6 +496,8 @@ export class Expander {
       if (term.e.isNegative && !isZeroCoeff(term.c)) throw new SeriesError('essential singularity');
     }
     const g0 = sg.coeff(S.Zero);
+    // sin and cos of an argument that grows like log(x) oscillate without a limit (SymPy: PoleError)
+    if ((e.name === 'sin' || e.name === 'cos') && g0.has(this.L)) throw new SeriesError('essential singularity');
     const h = new PS(
       sg.terms.filter((x) => x.e.isPositive),
       sg.order,

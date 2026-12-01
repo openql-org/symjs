@@ -1224,3 +1224,29 @@ it('recasts non-symbol unknowns to dummies and gives the restoring map (SymPy re
   expect(show([e, s, d])).toEqual([['_X0 + _X2', '3', '_X1'], ['_X0', '_X2', '_X0', 'x', '_X1'], ['_X0: g(x)', '_X1: sin(y)', '_X2: Derivative(f(x), x)']]);
   expect(e.map((i) => String(sj.xreplace(i, d)))).toEqual(['g(x) + Derivative(f(x), x)', '3', 'sin(y)']);
 });
+
+describe('nsolve by the secant method (mpmath findroot)', () => {
+  it('checks the residual unless verify is off', async () => {
+    const sj = await import('../../src');
+    const x = new sj.Sym('x');
+    const f = sj.parse('cos(x)*cosh(x) - 1');
+    expect(() => sj.nsolve(f, x, new sj.Float(314))).toThrow('Could not find root within given tolerance. (1.39266');
+    expect(String(sj.nsolve(f, x, new sj.Float(314), { verify: false }))).toBe('312.588469032184');
+    expect(() => sj.nsolve(sj.parse('x**2/(1 - x)/(1 - 2*x)**2 - 100'), x, new sj.Float(0.46))).toThrow(RangeError);
+    expect(String(sj.nsolve(sj.parse('x**2 + 2'), x, sj.I))).toBe('1.4142135623731*I');
+    expect(String(sj.nsolve(sj.parse('x - 2'), x, 1))).toBe('2.00000000000000');
+  });
+  it('stops when the secant has no slope, and evaluates other functions as expressions', async () => {
+    const sj = await import('../../src');
+    const x = new sj.Sym('x');
+    expect(() => sj.nsolve(sj.parse('(x - 1)*(x - 5/4)'), x, 1)).toThrow('Could not find root using the given solver.');
+    expect(String(sj.nsolve(sj.parse('Piecewise((x - 1, x > 0), (x + 1, True))'), x, 3))).toBe('1.00000000000000');
+    expect(() => sj.nsolve(sj.parse('x - oo'), x, 1)).toThrow(RangeError);
+    expect(() => sj.nsolve(sj.parse('x - y'), x, 1)).toThrow(TypeError);
+  });
+  it('finds no exact root of a radical equation with irrational coefficients', async () => {
+    const sj = await import('../../src');
+    const rhs = sj.parse('-3**(1/3) - (-1)**(3/5)*3**(1/5)');
+    expect(sj.solve(sj.Eq(sj.parse('x**(1/3) - x**(1/5)'), rhs), new sj.Sym('x'), { check: false })).toEqual([]);
+  });
+});

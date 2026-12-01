@@ -1685,7 +1685,7 @@ describe("sympy/concrete/tests/test_sums_products.py", () => {
   //   raises(ValueError, lambda: Sum(1, (x, 0, 1), (k, 0, 1)).euler_maclaurin())
   //   => None
   it.todo("test_euler_maclaurin:468");
-  it.fails("test_evalf_euler_maclaurin:473", () => {
+  it("test_evalf_euler_maclaurin:473", () => {
     const k = new Sym('k');
     const unicode = pprintUseUnicode(false);
     try {
@@ -1694,7 +1694,7 @@ describe("sympy/concrete/tests/test_sums_products.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_evalf_euler_maclaurin:474", () => {
+  it("test_evalf_euler_maclaurin:474", () => {
     const k = new Sym('k');
     const unicode = pprintUseUnicode(false);
     try {
@@ -1721,7 +1721,7 @@ describe("sympy/concrete/tests/test_sums_products.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_evalf_euler_maclaurin:478", () => {
+  it("test_evalf_euler_maclaurin:478", () => {
     const k = new Sym('k');
     const unicode = pprintUseUnicode(false);
     try {
@@ -1730,7 +1730,7 @@ describe("sympy/concrete/tests/test_sums_products.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_evalf_euler_maclaurin:479", () => {
+  it("test_evalf_euler_maclaurin:479", () => {
     const k = new Sym('k');
     const unicode = pprintUseUnicode(false);
     try {

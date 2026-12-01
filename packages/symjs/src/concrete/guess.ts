@@ -24,6 +24,7 @@ import { subs } from '../core/traverse';
 import type { UndefinedFunction } from '../core/undef';
 import { SymFunction } from '../core/undef';
 import { ceiling, floor } from '../functions/special/special';
+import { RealElement } from '../polys/domains/mpelements';
 import { polyLcm } from '../polys/sympoly';
 import { rationalInterpolate } from '../polys/polyfuncs';
 import { denom } from '../simplify/rational';
@@ -134,7 +135,7 @@ export function findSimpleRecurrence(v: readonly ExprLike[], A: UndefinedFunctio
  * Example: rationalize(Float(0.333333333333333)) is 1/3; with maxcoeff 250,
  * pi gives 355/113.
  *
- * @param xIn - The argument of the function.
+ * @param xIn - The real number: an expression, or a real number of an `MPContext` (an mpmath `mpf`).
  * @param maxcoeff - The partial-quotient threshold for truncating the continued fraction.
  * @returns The rational convergent retained by the continued-fraction algorithm.
  * @see SymPy `sympy.concrete.guess.rationalize`
@@ -145,8 +146,8 @@ export function findSimpleRecurrence(v: readonly ExprLike[], A: UndefinedFunctio
  * rationalize(0.3333333333333333); // => 1/3
  * ```
  */
-export function rationalize(xIn: ExprLike, maxcoeff: ExprLike = 10000): Expr {
-  let x = sympify(xIn);
+export function rationalize(xIn: ExprLike | RealElement, maxcoeff: ExprLike = 10000): Expr {
+  let x = xIn instanceof RealElement ? xIn.toSympy() : sympify(xIn);
   const maxc = sympify(maxcoeff);
   let [p0, p1, q0, q1]: [Expr, Expr, Expr, Expr] = [S.Zero, S.One, S.One, S.Zero];
   let a = floor(x);

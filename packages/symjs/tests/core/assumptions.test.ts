@@ -477,3 +477,12 @@ it('recognizes real powers that include the zero exponent', () => {
   expect(isNonNegative(sj.pow(n, k))).toBe(true);
   expect(isNonNegative(sj.mul(n, k))).toBe(true);
 });
+
+describe('a sum whose imaginary parts cancel numerically', () => {
+  it('has no decided sign (SymPy: an imaginary part without significance)', async () => {
+    const sj = await import('../../src');
+    const r = sj.parse('3/2 + 13/(4*(39/8 + 13*I/4)**(1/3)) + (39/8 + 13*I/4)**(1/3)');
+    expect(sj.isUnknown(sj.isReal(r))).toBe(true);
+    expect(sj.isUnknown(sj.isPositive(r))).toBe(true);
+  });
+});

@@ -13,7 +13,7 @@ import { add, mul, pow, sympify } from '../core/ops';
 import { isZero } from '../core/assumptions';
 import { fn } from '../functions/elementary/elementary';
 import { rebuild, some, xreplace } from '../core/traverse';
-import { Concrete, doitConcrete, sumIsConvergent } from '../concrete/summations';
+import { Concrete, doitConcrete, eulerMaclaurin, sumIsConvergent } from '../concrete/summations';
 import { integrate } from '../integrals/integrate';
 import { limit } from '../series/limits';
 import './diff';
@@ -87,7 +87,7 @@ export function doit(ex: ExprLike | Matrix, options: { manual?: boolean } = {}):
 const EVALF_TERMS = 1000n;
 
 /** A sum or product with finite integer limits evaluated to a number (SymPy Sum.evalf), or undefined. */
-export function evalConcreteValue(c: Concrete): Expr | undefined {
+export function evalConcreteValue(c: Concrete, prec?: number): Expr | undefined {
   const finite = c.limits.every(([, a, b]) => a instanceof Rational && b instanceof Rational && a.isInteger && b.isInteger && b.p - a.p < EVALF_TERMS);
   if (!finite) {
     const infiniteSum = c.kind2 === 'Sum' && c.limits.length === 1 && c.limits.some(([, a, b]) => a === S.NegativeInfinity || b === S.Infinity);
@@ -95,8 +95,29 @@ export function evalConcreteValue(c: Concrete): Expr | undefined {
     if (sumIsConvergent(c) === false) throw new RangeError('the sum diverges');
   }
   const v = doitConcrete(c);
+  if (v instanceof Concrete && !finite && prec !== undefined) return eulerMaclaurinValue(c, prec);
   return v instanceof Concrete || v.freeSymbols().size ? undefined : v;
 }
 
-impl.evalConcrete = (c) => evalConcreteValue(cast(c, Concrete));
+/**
+ * An infinite sum without a closed form by Euler-Maclaurin summation to the precision `prec` in bits
+ * (the general branch of SymPy evalf_sum), or undefined.
+ */
+function eulerMaclaurinValue(c: Concrete, prec: number): Expr | undefined {
+  const [, a, b] = at(c.limits, 0);
+  if (b !== S.Infinity || !(a instanceof Rational) || !a.isInteger) return undefined;
+  const eps = 2 ** -prec;
+  let value: Expr | undefined;
+  for (let i = 1; i < 5; i++) {
+    const terms = 2 ** i * prec;
+    const [s, error] = eulerMaclaurin(c, terms, terms, eps);
+    const size = error.toComplex().re;
+    if (Number.isNaN(size)) return undefined;
+    value = s;
+    if (size <= eps) break;
+  }
+  return value;
+}
+
+impl.evalConcrete = (c, prec) => evalConcreteValue(cast(c, Concrete), prec);
 impl.doit = doit;

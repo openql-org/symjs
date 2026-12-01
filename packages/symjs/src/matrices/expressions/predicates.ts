@@ -33,7 +33,8 @@ import {
   toExpr,
 } from './matexpr';
 import { isInt, same, sameList } from './util';
-import { at, first } from '../../core/guard';
+import { at, defined, first } from '../../core/guard';
+import { Q, ask, registerRefineHandler } from '../../core/refine';
 import { FactorizationNode } from './misc';
 import { DFTNode } from './funcmatrix';
 
@@ -263,13 +264,14 @@ export function askInvertible(m: Expr, assumptions: readonly MatrixPredicate[] =
 // refine
 // ---------------------------------------------------------------------------
 
-function refineNode(e: Expr, as: readonly MatrixPredicate[]): Expr {
-  if (e instanceof TransposeNode) return askPred('symmetric', e, as) === true ? e.arg : e;
+/** One node refined with the answers of `asks` (SymPy refine_Transpose, refine_Inverse, refine_MatMul, refine_Determinant). */
+function refineNode(e: Expr, asks: (name: MatrixPredicateName, m: Expr) => Truth): Expr {
+  if (e instanceof TransposeNode) return asks('symmetric', e) === true ? e.arg : e;
   if (e instanceof InverseNode) {
-    if (askPred('orthogonal', e, as) === true) return e.arg.transpose();
+    if (asks('orthogonal', e) === true) return e.arg.transpose();
     // the inverse of a unitary matrix is its conjugate transpose (SymPy returns the conjugate)
-    if (askPred('unitary', e, as) === true) return e.arg.adjoint();
-    if (askPred('singular', e, as) === true) throw new RangeError(`Inverse of singular matrix ${str(e.arg)}`);
+    if (asks('unitary', e) === true) return e.arg.adjoint();
+    if (asks('singular', e) === true) throw new RangeError(`Inverse of singular matrix ${str(e.arg)}`);
     return e;
   }
   if (e instanceof MatMulNode) {
@@ -281,9 +283,9 @@ function refineNode(e: Expr, as: readonly MatrixPredicate[]): Expr {
     }
     let last: MatrixExpr = first(exprargs);
     for (const arg of exprargs.slice(1)) {
-      if (same(arg, last.T) && askPred('orthogonal', arg, as) === true) last = new IdentityNode(arg.rows);
+      if (same(arg, last.T) && asks('orthogonal', arg) === true) last = new IdentityNode(arg.rows);
       // X*Adjoint(X) = I for a unitary X (SymPy compares with the conjugate, which is not the inverse)
-      else if (same(arg, last.adjoint()) && askPred('unitary', arg, as) === true) last = new IdentityNode(arg.rows);
+      else if (same(arg, last.adjoint()) && asks('unitary', arg) === true) last = new IdentityNode(arg.rows);
       else {
         newargs.push(last);
         last = arg;
@@ -293,13 +295,19 @@ function refineNode(e: Expr, as: readonly MatrixPredicate[]): Expr {
     return MatMulNode.create(newargs);
   }
   if (e instanceof DeterminantNode) {
-    if (askPred('orthogonal', e.arg, as) === true) return S.One;
-    if (askPred('singular', e.arg, as) === true) return S.Zero;
-    if (askPred('unit_triangular', e.arg, as) === true) return S.One;
+    if (asks('orthogonal', e.arg) === true) return S.One;
+    if (asks('singular', e.arg) === true) return S.Zero;
+    if (asks('unit_triangular', e.arg) === true) return S.One;
     return e;
   }
   return e;
 }
+
+// the general refine applies the same rules with the answers of ask (assumptions given or set by assuming)
+registerRefineHandler((e, assumptions) =>
+  e instanceof TransposeNode || e instanceof InverseNode || e instanceof MatMulNode || e instanceof DeterminantNode
+    ? refineNode(e, (name, m) => ask(defined(Q[name], `Q.${name}`)(m), assumptions))
+    : e);
 
 /**
  * Simplifies matrix expressions using the supplied matrix assumptions.
@@ -327,7 +335,7 @@ export function refineMatrix(expr: MatArg, assumptions?: MatrixAssumption): Expr
     if (!e.args.length) return e;
     const args = e.args.map(go);
     const r = sameList(args, e.args) ? e : e instanceof ExtensionExpr ? e.withArgs(args) : rebuild(e, args);
-    return refineNode(r, as);
+    return refineNode(r, (name, m) => askPred(name, m, as));
   };
   return go(toExpr(expr));
 }

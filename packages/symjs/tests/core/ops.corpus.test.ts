@@ -323,10 +323,10 @@ describe("doctests of sympy.core.sympify", () => {
   it("sympify(\"2e-45\").is_real", () => {
     expect(sympyStr(isReal(Float.fromPrec({ man: 6427752177035961n, exp: -201n }, 53)))).toBe('True');
   });
-  it.fails("sympify(\"x***2\")", () => {
+  it("sympify(\"x***2\")", () => {
     expect(() => parse('x***2', { locals: { factor: (_p0) => { throw new RangeError('not called in the replay'); }, integrate: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } })).toThrow(SympifyError);
   });
-  it.fails("sympify(\"2x+1\")", () => {
+  it("sympify(\"2x+1\")", () => {
     expect(() => parse('2x+1', { locals: { factor: (_p0) => { throw new RangeError('not called in the replay'); }, integrate: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } })).toThrow(SympifyError);
   });
   it("parse_expr(\"2x+1\", transformations=\"all\")", () => {
@@ -338,7 +338,7 @@ describe("doctests of sympy.core.sympify", () => {
   it("sympify(\"O(x)\")", () => {
     expect(sympyStr(parse('O(x)', { locals: { factor: (_p0) => { throw new RangeError('not called in the replay'); }, integrate: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }))).toBe('O(x)');
   });
-  it.fails("sympify(\"O + 1\")", () => {
+  it("sympify(\"O + 1\")", () => {
     expect(() => parse('O + 1', { locals: { factor: (_p0) => { throw new RangeError('not called in the replay'); }, integrate: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } })).toThrow(TypeError);
   });
   it("sympify(s, locals=ns)", () => {
@@ -364,8 +364,7 @@ describe("doctests of sympy.core.sympify", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("sympify(None, strict=True)", () => {
-    // @ts-expect-error -- the public types reject the call as well
+  it("sympify(None, strict=True)", () => {
     expect(() => sympify(null, { strict: true })).toThrow(SympifyError);
   });
   it("sympify('2**2 / 3 + 5')", () => {
@@ -2046,19 +2045,19 @@ describe("sympy/core/tests/test_sympify.py", () => {
   it("test_sympify_factorial:252", () => {
     expect(sympyStr(parse('factorial2(x)!', { locals: { factor: (_p0) => { throw new RangeError('not called in the replay'); }, integrate: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }))).toBe('factorial(factorial2(x))');
   });
-  it.fails("test_sympify_factorial:254", () => {
+  it("test_sympify_factorial:254", () => {
     expect(() => parse('+!!', { locals: { factor: (_p0) => { throw new RangeError('not called in the replay'); }, integrate: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } })).toThrow(SympifyError);
   });
-  it.fails("test_sympify_factorial:255", () => {
+  it("test_sympify_factorial:255", () => {
     expect(() => parse(')!!', { locals: { factor: (_p0) => { throw new RangeError('not called in the replay'); }, integrate: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } })).toThrow(SympifyError);
   });
-  it.fails("test_sympify_factorial:256", () => {
+  it("test_sympify_factorial:256", () => {
     expect(() => parse('!', { locals: { factor: (_p0) => { throw new RangeError('not called in the replay'); }, integrate: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } })).toThrow(SympifyError);
   });
-  it.fails("test_sympify_factorial:257", () => {
+  it("test_sympify_factorial:257", () => {
     expect(() => parse('(!)', { locals: { factor: (_p0) => { throw new RangeError('not called in the replay'); }, integrate: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } })).toThrow(SympifyError);
   });
-  it.fails("test_sympify_factorial:258", () => {
+  it("test_sympify_factorial:258", () => {
     expect(() => parse('x!!!', { locals: { factor: (_p0) => { throw new RangeError('not called in the replay'); }, integrate: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } })).toThrow(SympifyError);
   });
   it("test_issue_3595:262", () => {
@@ -2098,7 +2097,7 @@ describe("sympy/core/tests/test_sympify.py", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => sympify('lambda: 1')).toThrow(SympifyError);
   });
-  it.fails("test_sympify_raises:283", () => {
+  it("test_sympify_raises:283", () => {
     expect(() => parse('fx)', { locals: { factor: (_p0) => { throw new RangeError('not called in the replay'); }, integrate: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } })).toThrow(SympifyError);
   });
   it("test_sympify_raises:289", () => {

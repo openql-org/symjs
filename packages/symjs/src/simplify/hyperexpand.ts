@@ -29,7 +29,7 @@ import { isIntegerQ, isNegative, isPolar, isPositive } from '../core/assumptions
 import { compareKeys, sortKey } from '../printing/sortkey';
 import { ExprMap } from '../core/exprmap';
 import { diff } from '../calculus/diff';
-import { PolynomialError } from '../core/errors';
+import { NotImplementedError, PolynomialError } from '../core/errors';
 import { polyCoefficients } from '../polys/poly';
 import { abs, asin, atan, cos, cosh, fn, log, re, sin, sinh } from '../functions/elementary/elementary';
 import { Ci, Chi, Ei, Shi, Si, erf, expandFunc, expandFuncRules, expint, factorial, fresnelc, fresnels, gamma, lowergamma, uppergamma } from '../functions/special/special';
@@ -1015,32 +1015,46 @@ function devisePlanInternal(target: HyperFunc, origin: HyperFunc, z: Expr): Name
 const defined2 = (b: Map<string, { mod: Expr; items: Expr[] }>): Map<string, Expr[]> => new Map([...b].map(([k, v]) => [k, v.items]));
 
 /**
- * Operators taking the G-function fro to to (SymPy devise_plan_meijer). The
- * Meijer G formulas of the table differ from the functions they match only in
- * the parameters bm, so only those are shifted.
+ * Operators taking the G-function fro to to (SymPy devise_plan_meijer): an inverse shift when one
+ * is possible, a shift otherwise, until every parameter has reached its counterpart.
  */
 function devisePlanMeijerInternal(fro: GFunc, to: GFunc, z: Expr): NamedOp[] {
-  const f: GParams = [[...fro.an], [...fro.ap], [...fro.bm], [...fro.bq]];
-  const fbm = f[2];
-  const ops: NamedOp[] = [];
-  const step = (): NamedOp | undefined => {
-    // a decrease first (MeijerUnShiftA, unless the parameter meets an upper one), then an increase (MeijerShiftA)
-    for (const [idx, b] of fbm.entries()) {
-      if (asRational(expand(sub(at(to.bm, idx), b))).isNegative && [...f[0], ...f[1]].every((x) => x.key !== b.key)) {
-        const op = meijerUnShift('A', [f[0].slice(), f[1].slice(), fbm.slice(), f[3].slice()], idx, z);
-        fbm[idx] = sub(b, 1);
+  const fan = [...fro.an], fap = [...fro.ap], fbm = [...fro.bm], fbq = [...fro.bq];
+  const params = (): GParams => [fan.slice(), fap.slice(), fbm.slice(), fbq.slice()];
+  /** Moves one parameter of `list` by `diff` towards its target, unless it equals a parameter of `counter`. */
+  const tryShift = (list: Expr[], target: readonly Expr[], shifter: (i: number) => NamedOp, diff: 1 | -1, counter: readonly Expr[]): NamedOp | undefined => {
+    for (const [idx, a] of list.slice(0, target.length).entries()) {
+      const distance = expand(sub(at(target, idx), a));
+      if (isInt(distance) && (diff === 1 ? distance.isPositive : distance.isNegative) && counter.every((x) => x.key !== a.key)) {
+        const op = shifter(idx);
+        list[idx] = add(a, diff);
         return op;
-      }
-    }
-    for (const [idx, b] of fbm.entries()) {
-      if (asRational(expand(sub(at(to.bm, idx), b))).isPositive) {
-        fbm[idx] = add(b, 1);
-        return meijerShifts.A(b);
       }
     }
     return undefined;
   };
-  for (let op = step(); op; op = step()) ops.push(op);
+  const attempts: (() => NamedOp | undefined)[] = [
+    () => tryShift(fan, to.an, (i) => meijerUnShift('B', params(), i, z), 1, [...fbm, ...fbq]),
+    () => tryShift(fap, to.ap, (i) => meijerUnShift('D', params(), i, z), 1, [...fbm, ...fbq]),
+    () => tryShift(fbm, to.bm, (i) => meijerUnShift('A', params(), i, z), -1, [...fan, ...fap]),
+    () => tryShift(fbq, to.bq, (i) => meijerUnShift('C', params(), i, z), -1, [...fan, ...fap]),
+    () => tryShift(fan, to.an, (i) => meijerShifts.B(at(fan, i)), -1, []),
+    () => tryShift(fap, to.ap, (i) => meijerShifts.D(at(fap, i)), -1, []),
+    () => tryShift(fbm, to.bm, (i) => meijerShifts.A(at(fbm, i)), 1, []),
+    () => tryShift(fbq, to.bq, (i) => meijerShifts.C(at(fbq, i)), 1, []),
+  ];
+  const ops: NamedOp[] = [];
+  for (;;) {
+    let op: NamedOp | undefined;
+    for (const attempt of attempts) {
+      op = attempt();
+      if (op) break;
+    }
+    if (!op) break;
+    ops.push(op);
+  }
+  const reached = (from: readonly Expr[], target: readonly Expr[]): boolean => from.length === target.length && from.every((x, i) => x.key === at(target, i).key);
+  if (!reached(fan, to.an) || !reached(fap, to.ap) || !reached(fbm, to.bm) || !reached(fbq, to.bq)) throw new NotImplementedError('Could not devise plan.');
   return ops.reverse();
 }
 

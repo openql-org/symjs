@@ -246,3 +246,10 @@ it('fastlog adds the exponent and the mantissa width of an mpf tuple', () => {
   expect(sj.fastlog([1, 0n, 0n, 0])).toBe(0);
   expect(sj.fastlog([0, 0n, 0n, 2])).toBe(2);
 });
+
+describe('isqrt argument type', () => {
+  it('rejects a string (SymPy TypeError)', async () => {
+    const sj = await import('../../src');
+    expect(() => sj.isqrt('30' as never)).toThrow(TypeError);
+  });
+});

@@ -1074,3 +1074,17 @@ describe('methods registered for the classes of a relation', () => {
     expect(sj.isGe(new Wrapped(1), x)).toBe('unknown');
   });
 });
+
+describe('applied predicates and binary relations', () => {
+  it('an applied predicate is a boolean (SymPy Q.even(3).kind)', async () => {
+    const sj = await import('../../src');
+    expect(sj.kindOf(sj.Q.even(sj.rational(3)))).toBe(sj.BooleanKind);
+  });
+  it('asks an undecided relation again with simplified sides', async () => {
+    const sj = await import('../../src');
+    const x = new sj.Sym('x');
+    expect(sj.ask(sj.Q.eq(sj.add(sj.pow(sj.sin(x), 2), sj.pow(sj.cos(x), 2)), 1))).toBe(true);
+    expect(sj.isUnknown(sj.ask(sj.Q.eq(x, new sj.Sym('y'))))).toBe(true);
+    expect(sj.isUnknown(sj.ask(sj.Q.gt(sj.add(sj.pow(sj.sin(x), 2), sj.pow(sj.cos(x), 2)), new sj.Sym('y'))))).toBe(true);
+  });
+});

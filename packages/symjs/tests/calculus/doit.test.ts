@@ -96,3 +96,19 @@ it('forwards manual integration hints to scalar and matrix entries', () => {
   expect(String(sj.doit(integral, { manual: true }))).toBe(expected);
   expect(String(sj.doit(sj.Matrix.of([[integral]]), { manual: true }).get(0, 0))).toBe(expected);
 });
+
+describe('numerical value of an infinite sum without a closed form', () => {
+  it('sums by the Euler-Maclaurin formula (SymPy evalf_sum)', async () => {
+    const sj = await import('../../src');
+    const k = new sj.Sym('k');
+    const N = (src: string, a: unknown, b: unknown, n: number): string => String(sj.evalf(sj.Sum(sj.parse(src), [k, a as never, b as never]), n));
+    expect(N('k**(-k)', 1, sj.oo, 4)).toBe('1.291');
+    expect(N('k**(-k)', 1, sj.oo, 15)).toBe('1.29128599706266');
+    expect(N('1/(k**2*log(k + 1))', 1, sj.oo, 6)).toBe('1.88204');
+    expect(N('sin(k)/k', 1, sj.oo, 2)).toBe('1.1');
+    expect(N('k**(-k)', sj.rational(1, 2), sj.oo, 6)).toContain('Sum(');
+    expect(N('(1 - k)**(k - 1)', sj.S.NegativeInfinity, 0, 6)).toContain('Sum(');
+    expect(N('abs(k)**(-abs(k))', sj.S.NegativeInfinity, sj.oo, 6)).toContain('Sum(');
+    expect(N('sqrt(sin(pi*k)**2)/k**2', 1, sj.oo, 6)).toContain('Sum(');
+  }, 120_000);
+});

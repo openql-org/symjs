@@ -209,3 +209,17 @@ describe('refineMatrix', () => {
     expect(s(refineMatrix(Det(X).add(1), MatrixQ.orthogonal(X)))).toBe('2');
   });
 });
+
+describe('refine of matrix expressions with the assumptions of ask', () => {
+  it('applies the rules under assuming and with given assumptions', async () => {
+    const sj = await import('../../../src');
+    const X = new sj.MatrixSymbol('X', 2, 2);
+    const { Q } = sj;
+    expect(String(sj.assuming([Q.orthogonal(X)], () => sj.refine(sj.MatMul(X, sj.Transpose(X)))))).toBe('I');
+    expect(String(sj.assuming([Q.orthogonal(X)], () => sj.refine(sj.Inverse(X))))).toBe('X.T');
+    expect(String(sj.assuming([Q.orthogonal(X)], () => sj.refine(sj.Determinant(X))))).toBe('1');
+    expect(String(sj.assuming([Q.symmetric(X)], () => sj.refine(sj.Transpose(X))))).toBe('X');
+    expect(String(sj.refine(sj.Determinant(X), Q.singular(X)))).toBe('0');
+    expect(String(sj.refine(sj.Transpose(X)))).toBe('X.T');
+  });
+});

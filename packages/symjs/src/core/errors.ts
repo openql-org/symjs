@@ -12,6 +12,16 @@
  */
 export class SympifyError extends TypeError {
   /**
+   * Tests whether a value is a `SympifyError`. The syntax error of a text that is not an expression
+   * is one as well: parsing a string is SymPy's sympify of that string.
+   *
+   * @param value - The value to test.
+   * @returns Whether the value is an instance of this class.
+   */
+  static override [Symbol.hasInstance](value: unknown): boolean {
+    return Function.prototype[Symbol.hasInstance].call(this, value) || (this === SympifyError && value instanceof ExpressionSyntaxError);
+  }
+  /**
    * Creates a `SympifyError` error.
    *
    * @param message - The diagnostic message.
@@ -24,6 +34,24 @@ export class SympifyError extends TypeError {
   ) {
     super(message);
     this.name = 'SympifyError';
+  }
+}
+
+/**
+ * The error of a text that is not a valid expression: a SyntaxError (SymPy parse_expr) that
+ * `instanceof SympifyError` accepts as well (SymPy sympify of a string).
+ *
+ * @internal
+ */
+export class ExpressionSyntaxError extends SyntaxError {
+  /**
+   * Creates an `ExpressionSyntaxError` error.
+   *
+   * @param message - The diagnostic message.
+   */
+  constructor(message: string) {
+    super(message);
+    this.name = 'SyntaxError';
   }
 }
 

@@ -1986,6 +1986,19 @@ export class FractionField extends SymbolicDomain {
   protected recompose(K: Domain, gens: readonly Expr[]): GeneratorDomain {
     return K.fracField(...gens);
   }
+  /**
+   * Converts a fraction-field element to this field when representable. A fraction of dense
+   * polynomials (`DMF`) stays one, with its coefficients converted to the coefficient domain of this field.
+   *
+   * @param a - The element.
+   * @param K0 - The field of the element.
+   * @returns The converted element or `NoMatch`.
+   * @see SymPy `sympy.polys.domains.old_fractionfield.FractionField.from_FractionField`
+   */
+  override fromFractionField(a: unknown, K0: Domain): unknown {
+    if (a instanceof DMF && this.gens.length === 1) return this.domain.oldPolyRing(a.field.ring.gen).getField().fromFractionField(a);
+    return super.fromFractionField(a, K0);
+  }
 }
 
 /**
@@ -2769,6 +2782,19 @@ export class OldFractionField {
   toSympy(f: DMF): Expr {
     return mul(this.ring.toSympy(f.num), pow(this.ring.toSympy(f.den), -1));
   }
+  /**
+   * Converts an element of another fraction field in the same generator, with its coefficients
+   * converted to the coefficient domain of this field.
+   *
+   * @param a - The element.
+   * @returns The element of this field.
+   * @see SymPy `sympy.polys.domains.old_fractionfield.FractionField.from_FractionField`
+   */
+  fromFractionField(a: DMF): DMF {
+    if (a.field.dom === this.dom) return a;
+    const convert = (p: DMP): DMP => this.ring.fromSympy(a.field.ring.toSympy(p));
+    return this.frac(convert(a.num), convert(a.den));
+  }
 }
 
 /**
@@ -2904,11 +2930,15 @@ export class DMF {
     return this.field.toSympy(this);
   }
   /**
-   * Formats this object as text.
+   * Formats the fraction as SymPy prints it: the coefficient lists of the numerator and the denominator, and the domain.
    *
    * @returns The formatted text.
+   * @see SymPy `sympy.polys.polyclasses.DMF.__repr__`
    */
   toString(): string {
-    return `DMF(${str(this.toSympy())}, ${this.field.dom.toString()})`;
+    const dom = this.field.dom;
+    const element = (c: Expr): string => (dom === QQ && c instanceof Rational ? `MPQ(${c.p},${c.q})` : dom === EX ? `EX(${str(c)})` : str(c));
+    const list = (p: DMP): string => `[${p.rep.map(element).join(', ')}]`;
+    return `DMF((${list(this.num)}, ${list(this.den)}), ${dom.toString()})`;
   }
 }

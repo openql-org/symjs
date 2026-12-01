@@ -424,11 +424,11 @@ export class Matrix {
   /**
    * Forms the Dirac conjugate of the matrix.
    * @returns The conjugate transpose multiplied by the Dirac gamma-zero matrix.
-   * @throws ShapeError when the matrix has a row count other than four.
+   * @throws TypeError when the matrix has a row count other than four (SymPy raises AttributeError).
    * @see SymPy `sympy.matrices.dense.MutableDenseMatrix.D`
    */
   get D(): Matrix {
-    if (this.rows !== 4) throw new ShapeError('Dirac conjugation requires four rows');
+    if (this.rows !== 4) throw new TypeError('Matrix has no attribute D.');
     return this.H.mul(Matrix.diag(1, 1, -1, -1));
   }
 

@@ -317,3 +317,14 @@ it('delegates expansions when the special-function order also varies', () => {
   const ei = new UndefFn(SCALED_EI, [t.add(1)]);
   expect(String(expander.ser(ei, Rational.of(2)).coeff(sj.S.One))).toBe('1 - _eis(1)');
 });
+
+describe('sin and cos of a logarithmically growing argument', () => {
+  it('have no expansion (SymPy PoleError)', async () => {
+    const sj = await import('../../src');
+    const x = new sj.Sym('x');
+    expect(() => sj.series(sj.parse('sin(log(x))'), x, 0, 6)).toThrow(sj.PoleError);
+    expect(() => sj.nseries(sj.parse('cos(log(x) + 1)'), x, 0, 6)).toThrow(sj.PoleError);
+    expect(String(sj.nseries(sj.parse('sin(log(x))'), x, 0, 6, '+', { logx: new sj.Sym('logx') }))).toBe('sin(logx)');
+    expect(String(sj.series(sj.parse('sin(x*log(x))'), x, 0, 3))).toBe('x*log(x) + O(x**3*log(x)**3)');
+  });
+});

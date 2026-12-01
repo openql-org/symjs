@@ -598,3 +598,23 @@ it('includes the simple- and double-pole contributions to a Meijer G expansion',
   expect(hyperexpand(partial).equals(partial)).toBe(true);
   expect(hyperexpand(partial, { allowHyper: true }).equals(partial)).toBe(false);
 });
+
+describe('devisePlanMeijer over all four parameter lists', () => {
+  it('gives the plans of SymPy devise_plan_meijer', async () => {
+    const sj = await import('../../src');
+    const z = new sj.Sym('z');
+    const G = (an: number[], ap: number[], bm: number[], bq: number[]) => new sj.G_Function(an, ap, bm, bq);
+    const plan = (a: InstanceType<typeof sj.G_Function>, b: InstanceType<typeof sj.G_Function>): string => `[${sj.devisePlanMeijer(a, b, z).map(String).join(', ')}]`;
+    expect(plan(G([1], [2], [3], [4]), G([1], [2], [3], [4]))).toBe('[]');
+    expect(plan(G([0], [], [], []), G([1], [], [], []))).toBe('[<Increment upper a index #0 of [0], [], [], [].>]');
+    expect(plan(G([0], [], [], []), G([-1], [], [], []))).toBe('[<Decrement upper a=0.>]');
+    expect(plan(G([], [1], [], []), G([], [2], [], []))).toBe('[<Increment lower a index #0 of [], [1], [], [].>]');
+    expect(plan(G([0], [], [], []), G([2], [], [], []))).toBe('[<Increment upper a index #0 of [1], [], [], [].>, <Increment upper a index #0 of [0], [], [], [].>]');
+    expect(plan(G([0], [], [0], []), G([-1], [], [1], []))).toBe('[<Increment upper b=0.>, <Decrement upper a=0.>]');
+    expect(plan(G([0], [], [0], []), G([1], [], [1], []))).toBe('[<Increment upper a index #0 of [0], [], [1], [].>, <Increment upper b=0.>]');
+    expect(sj.devisePlanMeijer(G([], [1], [], [2]), G([], [0], [], [1]), z)).toHaveLength(2);
+    expect(sj.devisePlanMeijer(G([], [], [1], [1]), G([], [], [0], [2]), z)).toHaveLength(2);
+    expect(() => sj.devisePlanMeijer(G([0], [], [], []), new sj.G_Function([sj.rational(1, 2)], [], [], []), z)).toThrow(sj.NotImplementedError);
+    expect(() => sj.devisePlanMeijer(G([0], [], [], []), G([0, 1], [], [], []), z)).toThrow(sj.NotImplementedError);
+  });
+});

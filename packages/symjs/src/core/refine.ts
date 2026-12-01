@@ -25,6 +25,7 @@ import { BoolOp, and, not, or, xor } from './boolalg';
 import type { Truth } from './truth';
 import { at, getOrThrow, pair } from './guard';
 import { SympifyError } from './errors';
+import { BooleanKind, type Kind } from './kind';
 
 /** Predicate names of Q (SymPy Q.<name>). */
 export type PredicateName =
@@ -143,6 +144,15 @@ export class AppliedPredicate extends ExtensionExpr {
    */
   get arg(): Expr {
     return at(this.args, 0);
+  }
+  /**
+   * Reports the kind of the application: a predicate applied to arguments is a boolean.
+   *
+   * @returns BooleanKind.
+   * @see SymPy `sympy.logic.boolalg.Boolean.kind`
+   */
+  override kindSelf(): Kind {
+    return BooleanKind;
   }
   /**
    * Formats the node in LaTeX using the supplied child printer.
@@ -333,6 +343,8 @@ export function registerRefineHandler(handler: (expr: Expr, assumptions: Assumpt
 const refineHandlers: ((expr: Expr, assumptions: Assumption) => Expr)[] = [];
 
 const REL_PREDICATES = { Gt: 'gt', Lt: 'lt', Ge: 'ge', Le: 'le', Eq: 'eq', Ne: 'ne' } as const;
+/** The relational predicates of two arguments (SymPy's BinaryRelation instances of Q). */
+const BINARY_RELATIONS: ReadonlySet<string> = new Set(Object.values(REL_PREDICATES));
 
 /**
  * Create a callable predicate. Assign it to a custom key on Q and register methods by argument type,
@@ -1579,6 +1591,11 @@ export function ask(proposition: ExprLike | boolean, assumptions: Assumption = t
   const vs = branches(relationAssumed).map((b) => decide(prop, new Decider(b, relationAssumed)));
   if (vs.every((v) => v === true)) return true;
   if (vs.every((v) => v === false)) return false;
+  // SymPy AppliedBinaryRelation._eval_ask: an undecided relation is asked again with simplified sides
+  if (prop instanceof AppliedPredicate && prop.args.length === 2 && BINARY_RELATIONS.has(prop.predicate)) {
+    const simplified = prop.args.map((a) => impl.simplify(a));
+    if (simplified.some((a, i) => !a.equals(at(prop.args, i)))) return ask(prop.withArgs(simplified), assumptions);
+  }
   return 'unknown';
 }
 
