@@ -877,6 +877,11 @@ it('solves numeric systems with a Jacobian and arbitrary precision', () => {
   expect(() => nsolve([x], x as never, [1])).toThrow(RangeError);
   expect(() => nsolve([x], [x], 1 as never)).toThrow(TypeError);
   expect(() => nsolve([x], [x], [1], { solver: 'bisect' })).toThrow(TypeError);
+  // Newton iteration from a starting point (SymPy nsolve(..., solver='newton'))
+  expect(String(nsolve(parse('cos(x) - x'), x, 1, { solver: 'newton' }))).toBe('0.739085133215161');
+  expect(String(nsolve(parse('x**2 + 1'), x, sj.S.I, { solver: 'newton' }))).toBe('1.0*I');
+  // a zero derivative at the start ends the iteration there (SymPy: 0)
+  expect(String(nsolve(parse('x**3'), x, 0, { solver: 'newton' }))).toBe('0');
   expect(() => nsolve(x, [x] as never, 1)).toThrow(TypeError);
   expect(() => nsolve(x, x, [1] as never)).toThrow(TypeError);
   expect(() => nsolve([parse('x**3 - 2*x + 2')], [x], [0])).toThrow('did not converge');
