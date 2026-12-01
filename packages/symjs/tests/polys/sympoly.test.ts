@@ -2036,3 +2036,13 @@ it('factor takes the generators as positional arguments', () => {
   expect(str(sj.factor(parse('x**2*y - y'), x))).toBe(str(sj.factor(parse('x**2*y - y'), { gens: [x] })));
   expect(y).toBeDefined();
 });
+
+describe('Poly.revert over a ring', () => {
+  it('requires a unit constant term (SymPy NotReversible)', async () => {
+    const sj = await import('../../src');
+    const x = new sj.Sym('x');
+    expect(() => sj.Poly.from(sj.parse('x**2 - 2'), [x]).revert(2)).toThrow(sj.NotReversible);
+    expect(String(sj.Poly.from(sj.parse('x - 1'), [x]).revert(3))).toBe("Poly(-x**2 - x - 1, x, domain='ZZ')");
+    expect(String(sj.Poly.from(sj.parse('x**2 - 2'), [x], { domain: 'QQ' }).revert(2))).toBe("Poly(-1/2, x, domain='QQ')");
+  });
+});

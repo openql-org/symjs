@@ -569,3 +569,12 @@ describe('the printed form of the rules (SymPy dataclass repr)', () => {
     expect(restricted.toString()).toBe('TrigSubstitutionRule(integrand=1/(x**2*sqrt(x**2 - 9)), variable=x, theta=_theta, func=3*sec(_theta), rewritten=cos(_theta)/9, substep=ConstantTimesRule(integrand=cos(_theta)/9, variable=_theta, constant=1/9, other=cos(_theta), substep=CosRule(integrand=cos(_theta), variable=_theta)), restriction=(x > -3) & (x < 3))');
   });
 });
+
+describe('AddRule substeps', () => {
+  it('follow the order of the terms (SymPy as_ordered_terms)', async () => {
+    const sj = await import('../../src');
+    const x = new sj.Sym('x');
+    const rule = sj.integralSteps(sj.parse('x**4 + 6*x**2 + 9'), x) as unknown as { substeps: { integrand: unknown }[] };
+    expect(rule.substeps.map((s) => String(s.integrand))).toEqual(['x**4', '6*x**2', '9']);
+  });
+});

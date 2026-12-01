@@ -409,7 +409,7 @@ it('exposes matrix predicates and conjugates', () => {
   expect(Matrix.eye(3).isLowerHessenberg).toBe(true);
   expect(Matrix.col(0, parse('1 + I'), 2, 3).D.toString()).toBe('Matrix([[0, 1 - I, -2, -3]])');
   expect(Matrix.col(I).C.toString()).toBe('Matrix([[-I]])');
-  expect(() => Matrix.eye(2).D).toThrow(ShapeError);
+  expect(() => Matrix.eye(2).D).toThrow(TypeError);
 });
 
 it('free symbols and undecidable Hermitian matrices', async () => {

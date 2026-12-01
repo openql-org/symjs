@@ -110,3 +110,10 @@ describe('guess', () => {
     expect(range(1, 10).map((n) => sj.str(sj.doit(sj.subs(r[0]!, [[i0, n]]))))).toEqual(['1', '2', '7', '42', '429', '7436', '218348', '10850216', '911835460']);
   });
 });
+
+describe('rationalize of an mpmath real', () => {
+  it('takes a real number of an MPContext', async () => {
+    const sj = await import('../../src');
+    expect(String(sj.rationalize(new sj.MPContext(53).mpf({ man: 4503599627370497n, exp: -53n })))).toBe('1/2');
+  });
+});

@@ -180,7 +180,7 @@ describe('Permutation class doctests', () => {
     expect(arr(P(1, 2, { size: 10 }))).toBe('Permutation([0, 2, 1], size=10)');
     expect(arr(P(9).call(1, 2))).toBe('Permutation([0, 2, 1], size=10)');
     expect(arr(P(5))).toBe('Permutation([], size=6)');
-    expect(() => P(1, 2).call(3)).toThrow(TypeError);
+    expect(() => P(1, 2).call(3)).toThrow(RangeError);
     expect(arr(P(3).call(1, 2))).toBe('Permutation([0, 2, 1, 3])');
     expect(P(1, 2).call(3, 4).equals(P(3, 4).call(1, 2))).toBe(true);
   });
@@ -858,4 +858,14 @@ it('decides Eq of permutations of the same size (SymPy _eval_is_eq)', () => {
   expect(sj.Eq(a, new sj.Perm([1, 2, 0]))).toBe(sj.S.true);
   expect(str(sj.Eq(a, new sj.Perm([1, 2, 0, 3])))).toBe('Eq((0 1 2), (3)(0 1 2))');
   expect(sj.Lt(1, 2)).toBe(sj.S.true);
+});
+
+describe('Permutation call out of range', () => {
+  it('the size itself is an IndexError, beyond it a TypeError', async () => {
+    const sj = await import('../../src');
+    const p = new sj.Permutation([0, 2, 1]);
+    expect(() => p.call(3)).toThrow(RangeError);
+    expect(() => p.call(4)).toThrow(TypeError);
+    expect(() => p.call(-1)).toThrow(TypeError);
+  });
 });

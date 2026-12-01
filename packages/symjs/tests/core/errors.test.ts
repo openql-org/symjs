@@ -33,3 +33,18 @@ it('retains the SymPy exception name and diagnostic on specialized errors', () =
   expect(new sj.EvalfValueError('pole').name).toBe('ValueError');
   expect(new sj.ReorderError('A*B', 'noncommutative').message).toBe('A*B could not be reordered: noncommutative.');
 });
+
+describe('the syntax error of a text that is not an expression', () => {
+  it('is a SyntaxError and a SympifyError', async () => {
+    const { ExpressionSyntaxError, SympifyError } = await import('../../src/core/errors');
+    const error = new ExpressionSyntaxError('bad');
+    expect(error).toBeInstanceOf(SyntaxError);
+    expect(error instanceof SympifyError).toBe(true);
+    expect(error.name).toBe('SyntaxError');
+    expect(new SympifyError('x') instanceof SympifyError).toBe(true);
+    expect(new TypeError('x') instanceof SympifyError).toBe(false);
+    class Narrow extends SympifyError {}
+    expect(error instanceof Narrow).toBe(false);
+    expect(new Narrow('x') instanceof Narrow).toBe(true);
+  });
+});

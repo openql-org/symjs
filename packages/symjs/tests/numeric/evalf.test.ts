@@ -460,7 +460,7 @@ describe('lambdify in SymPy argument order (SymPy test_lambdify)', () => {
     expect(() => L([x, y], add(x, y), { modules: 'sympy' })([1], 2)).toThrow(TypeError);
     const A = sj.Matrix.of([[x, mul(x, y)], [add(sj.sin(z), 4), sj.pow(x, z)]]);
     expect(String(L([x, y, z], A, { modules: 'sympy' })(1, 2, 3))).toBe('Matrix([[1, 2], [sin(3) + 4, 1]])');
-    expect(String(L([x, y, z], A)(1, 2, 3))).toBe('Matrix([[1, 2], [sin(3) + 4, 1]])');
+    expect(L([x, y, z], A)(1, 2, 3)).toEqual([[1, 2], [Math.sin(3) + 4, 1]]);
     expect(String(L([sj.SymFunction('F')(t)], sj.Matrix.of([[sj.SymFunction('F')(t)]]), { modules: 'sympy' })(2))).toBe('Matrix([[2]])');
     const d = new sj.Dummy();
     expect(L([x, d], new Map([[x, 3], [d, 3]]), { modules: 'sympy' })(2, 3)).toEqual(new Map([[2, Rational.of(3n)], [3, Rational.of(3n)]]));
@@ -568,5 +568,13 @@ describe('definite integrals by quadrature (SymPy evalf_integral)', () => {
     // a limit at the wrong infinity is no quadrature
     expect(new sj.Integral([exp(x), x, S.NegativeInfinity, S.NegativeInfinity]).evalf(15)).toBeDefined();
     expect(new sj.Integral([exp(x), x, S.Infinity, S.One]).evalf(15)).toBeDefined();
+  });
+});
+
+describe('lambdify of a matrix', () => {
+  it('evaluates numerically to the array of its rows', async () => {
+    const sj = await import('../../src');
+    const x = new sj.Sym('x');
+    expect(sj.lambdify(x, sj.Matrix.of([[x], [sj.add(1, x)]]))(1)).toEqual([[1], [2]]);
   });
 });

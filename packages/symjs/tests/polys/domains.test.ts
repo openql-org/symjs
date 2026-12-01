@@ -189,7 +189,7 @@ describe('old polynomial rings (DMP) and their fraction fields (DMF)', () => {
     const f = K.fromSympy(P('(2*x + 2)/(-4*x**2 + 4)'));
     expect(s(f.numer().toSympy())).toBe('-1');
     expect(s(f.denom().toSympy())).toBe('2*x - 2');
-    expect(String(f)).toBe('DMF(-1/(2*x - 2), ZZ)');
+    expect(String(f)).toBe('DMF(([-1], [2, -2]), ZZ)');
     expect(s(f.toSympy())).toBe('-1/(2*x - 2)');
     expect(f.add(f.neg()).isZero).toBe(true);
     expect(s(f.add(R.one).toSympy())).toBe('(2*x - 3)/(2*x - 2)');
@@ -541,4 +541,23 @@ it('converts integer powers of power generators into a fraction field only (SymP
   expect(sstr(ZZ.fracField(P("exp(1/3)")).fromSympy(P("E")))).toBe('E');
   expect(sstr(ZZ.fracField(P("2**x")).fromSympy(P("2**(-x)")))).toBe('2**(-x)');
   expect(() => ZZ.polyRing(P('x**2')).convert(P('x**6'))).toThrow(CoercionFailed);
+});
+
+describe('fractions of dense polynomials between fields', () => {
+  it('prints the coefficient lists and converts the coefficient domain', async () => {
+    const sj = await import('../../src');
+    const x = new sj.Sym('x');
+    const ring = sj.ZZ.oldPolyRing(x);
+    const K = ring.getField();
+    const f = K.frac(ring.fromList([sj.rational(1), sj.rational(2)]), ring.fromList([sj.rational(1), sj.rational(1)]));
+    expect(String(f)).toBe('DMF(([1, 2], [1, 1]), ZZ)');
+    expect(K.fromFractionField(f)).toBe(f);
+    const QK = sj.QQ.oldPolyRing(x).getField();
+    expect(String(QK.fromFractionField(f))).toBe('DMF(([MPQ(1,1), MPQ(2,1)], [MPQ(1,1), MPQ(1,1)]), QQ)');
+    expect(String(sj.QQ.fracField(x).fromFractionField(f, sj.ZZ.fracField(x)))).toBe('DMF(([MPQ(1,1), MPQ(2,1)], [MPQ(1,1), MPQ(1,1)]), QQ)');
+    expect(sj.QQ.fracField(x, new sj.Sym('y')).fromFractionField(f, sj.ZZ.fracField(x))).not.toBeInstanceOf(sj.DMF);
+    expect(String(sj.QQ.fracField(x).fromFractionField(sj.parse('1/x'), sj.ZZ.fracField(x)))).toBe('1/x');
+    const E = sj.EX.oldPolyRing(x).getField();
+    expect(String(E.fromSympy(sj.parse('sqrt(2)*x')))).toBe('DMF(([EX(sqrt(2)), EX(0)], [EX(1)]), EX)');
+  });
 });

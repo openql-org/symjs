@@ -550,3 +550,21 @@ describe('split_symbols with implicit multiplication (SymPy test_implicit_multip
     expect(sstr(parse('sin(x) + 1', tr))).toBe('sin(x) + 1');
   });
 });
+
+describe('errors of sympify for strings', () => {
+  it('a syntax error is a SympifyError as well', async () => {
+    const sj = await import('../../src');
+    expect(() => sj.parse('x***2')).toThrow(sj.SympifyError);
+    expect(() => sj.parse('x***2')).toThrow(SyntaxError);
+    expect(() => sj.parse('2x+1')).toThrow(sj.SympifyError);
+  });
+  it('a function that is an operand of arithmetic is a TypeError', async () => {
+    const sj = await import('../../src');
+    expect(() => sj.parse('O + 1')).toThrow(TypeError);
+    expect(() => sj.parse('1 + sin')).toThrow(TypeError);
+    expect(() => sj.parse('2*sin')).toThrow(TypeError);
+    expect(String(sj.parse('sin'))).toBe('sin');
+    expect(String(sj.parse('sin + 1', { symbols: { sin: new sj.Sym('s') } }))).toBe('s + 1');
+    expect(String(sj.ex`gamma + 1`)).toBe('gamma + 1');
+  });
+});
