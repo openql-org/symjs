@@ -2393,7 +2393,9 @@ def receiver_after(call, globs, result):
         return None
     receiver = globs.get(call.func.value.id)
     from sympy.matrices.repmatrix import MutableRepMatrix
-    return str(receiver) if isinstance(receiver, MutableRepMatrix) else None
+    # (a property that is None, such as is_hermitian, changes nothing)
+    method = isinstance(getattr(type(receiver), call.func.attr, None), types.FunctionType)
+    return str(receiver) if method and isinstance(receiver, MutableRepMatrix) else None
 
 
 def printed_result_type(result):
@@ -2550,8 +2552,12 @@ def private_instance(source, globs):
     """Whether the receiver is a saved instance of a private SymPy class (P = _pure_key_dict())."""
     value = globs.get(source) if source.isidentifier() else None
     cls = type(value)
-    return (value is not None and not isinstance(value, type) and (cls.__module__ or "").startswith("sympy.")
-            and re.match(r"_[A-Za-z]", cls.__name__) is not None)
+    if (value is None or isinstance(value, type) or not (cls.__module__ or "").startswith("sympy.")
+            or re.match(r"_[A-Za-z]", cls.__name__) is None):
+        return False
+    # a public singleton of its module (global_parameters, TensorManager) is public
+    module = sys.modules.get(cls.__module__)
+    return not any(not name.startswith("_") and item is value for name, item in vars(module).items())
 
 
 # public SymPy functions and methods that the paths opened by resolve_callee and the projections reach and
@@ -3381,7 +3387,8 @@ def main(dst, baseline_path=None, refresh=False, only=()):
                     else:
                         omit("serialization-error", modname, ex, f"{type(error).__name__} while serializing the inputs of the call")
                     continue
-                after = receiver_after(call, globs, result) if raises is None and bound is None else None
+                in_place = raises is None and bound is None and text is None and not printed and not record.get("synthetic")
+                after = receiver_after(call, globs, result) if in_place else None
                 if after is not None:
                     record["selfAfter"] = after
                 if post is not None and raises is None:

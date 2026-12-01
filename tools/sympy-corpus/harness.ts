@@ -2740,6 +2740,8 @@ function divisionAdapter(kind: 'div' | 'rem' | 'quo' | 'exquo'): Adapter {
     if (kind === 'rem') return wrap(f.rem(g, auto));
     if (kind === 'quo') return wrap(f.quo(g, auto));
     const [q, r] = f.divAuto(g, auto);
+    // a division that is not exact: the library's own error
+    if (!r.isZero) f.exquo(g);
     if (!r.isZero) throw new sj.ExactQuotientFailed('polynomial division is not exact');
     return wrap(q);
   };
@@ -3333,7 +3335,12 @@ export const ADAPTERS: Record<string, Adapter> = {
     const degree = asPoly(f).rem(asPoly(g)).degree();
     return asPoly(g).degree() >= degree || degree === 0;
   },
-  // f(*values) of f = lambdify(params, expression, **options), in SymPy's argument order
+  // lambdify(params, expression, modules): the modules given by position are the `modules` option
+  lambdify: ([vars, expression, modules, ...rest], kw) => {
+    if (rest.length > 0 || (modules !== undefined && kw['modules'] !== undefined)) throw new Unsupported('lambdify arguments');
+    const options = lambdifyOptions(modules === undefined ? kw : { ...kw, modules });
+    return Object.keys(options).length > 0 ? sj.lambdify(lambdifyArgs(vars), lambdifyBody(expression), options) : sj.lambdify(lambdifyArgs(vars), lambdifyBody(expression));
+  },
   lambdify_call: ([vars, expression, values], kw) => {
     if (!(values instanceof JsTuple)) throw new Unsupported('lambdified call arguments');
     const f = sj.lambdify(lambdifyArgs(vars), lambdifyBody(expression), lambdifyOptions(kw));
@@ -4592,7 +4599,8 @@ export const ADAPTERS: Record<string, Adapter> = {
       const expr = asExpr(v);
       if (expr instanceof sj.Float) return sj.rationalFromFloat(expr);
       if (expr instanceof sj.Rational) return expr;
-      throw new TypeError('Rational requires numeric arguments');
+      // an argument that is not a number: the library's own error
+      return Reflect.apply(sj.rational, undefined, [expr]) as sj.Rational;
     };
     const p = conv(args[0]);
     if (args.length === 1) return p;
@@ -7640,6 +7648,12 @@ Object.assign(ADAPTERS, {
     const [sign, mantissa, exponent, bits] = t.items.map(intArg) as [number, number, number, number];
     return sj.fastlog([sign, BigInt(mantissa), BigInt(exponent), bits]);
   },
+  cycle_length: ([f, x0], kw) => {
+    for (const k of Object.keys(kw)) if (k !== 'nmax' && k !== 'values') throw new Unsupported(`kwargs ${k}`);
+    const limit = kw['nmax'] === undefined || kw['nmax'] === null ? {} : { nmax: intArg(kw['nmax']) };
+    const step = (x: Expr): Expr => lambdaArg(f)(x);
+    return kw['values'] === true ? sj.cycleLength(step, asExpr(x0), { ...limit, values: true }) : sj.cycleLength(step, asExpr(x0), limit);
+  },
   Basic: generic((...a) => sj.Basic(...a)),
   Expr: generic((...a) => sj.genericExpr(...a)),
   Atom: generic((...a) => sj.Atom(...a)),
@@ -9236,20 +9250,21 @@ function serializedReceiverAdapter(c: Case): Adapter | undefined {
     };
   }
   if (c.self?.t === 'PermutationGroup' && ['.generate_dimino', '.generate_schreier_sims'].includes(c.fn) && (c.kwargs?.['af'] !== undefined || c.args?.length === 1)) {
-    return function* (args, kw, group) {
+    return (args, kw, group) => {
       const arrayForm = args[0] ?? kw['af'];
       if (!(group instanceof sj.PermutationGroup) || typeof arrayForm !== 'boolean') throw new Unsupported(`PermutationGroup${c.fn} arguments`);
-      for (const permutation of c.fn === '.generate_dimino' ? group.generateDimino() : group.generateSchreierSims()) yield arrayForm ? permutation.arrayForm : permutation;
+      if (c.fn === '.generate_dimino') return arrayForm ? group.generateDimino(true) : group.generateDimino();
+      return arrayForm ? group.generateSchreierSims(true) : group.generateSchreierSims();
     };
   }
   if (c.self?.t === 'PermutationGroup' && c.fn === '.generate' && (c.kwargs?.['af'] !== undefined || c.args?.length === 2)) {
-    return function* (args, kw, group) {
+    return (args, kw, group) => {
       const method = args[0] ?? kw['method'] ?? 'coset';
       const arrayForm = args[1] ?? kw['af'];
       if (!(group instanceof sj.PermutationGroup) || (method !== 'coset' && method !== 'dimino') || typeof arrayForm !== 'boolean') {
         throw new Unsupported('PermutationGroup.generate arguments');
       }
-      for (const permutation of group.generate(method)) yield arrayForm ? permutation.arrayForm : permutation;
+      return arrayForm ? group.generate(method, true) : group.generate(method);
     };
   }
   if (c.self?.t === 'Domain' && c.args?.[0]?.t === 'DMF' && ['.is_unit', '.revert', '.exquo'].includes(c.fn)) return ([value, divisor], _kw, receiver) => {
@@ -9503,7 +9518,7 @@ function autoAdapter(c: Case): Adapter | undefined {
   };
   if (c.fn === 'Rational') return (args, kw) => {
     noKw(kw);
-    if (args.some((arg) => !(arg instanceof sj.Rational || arg instanceof sj.Float || typeof arg === 'string'))) throw new TypeError('Rational requires numeric arguments');
+    if (args.some((arg) => !(arg instanceof sj.Rational || arg instanceof sj.Float || typeof arg === 'string'))) return Reflect.apply(sj.rational, undefined, args.map((arg) => (arg instanceof JsList || arg instanceof JsTuple ? arg : asExpr(arg))));
     return ADAPTERS['Rational']!(args, kw);
   };
   if (c.fn === 'igcd' || c.fn === 'ilcm') return (args, kw) => {

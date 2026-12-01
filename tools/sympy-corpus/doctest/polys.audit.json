@@ -463,6 +463,24 @@
    "detail": "sympy.polys.rootoftools.ComplexRootOf._get_interval"
   },
   {
+   "module": "sympy.polys.rootoftools",
+   "src": "P[y]",
+   "reason": "private-api",
+   "detail": "sympy.polys.rootoftools._pure_key_dict.__getitem__"
+  },
+  {
+   "module": "sympy.polys.rootoftools",
+   "src": "P[y + 1]",
+   "reason": "private-api",
+   "detail": "sympy.polys.rootoftools._pure_key_dict.__getitem__"
+  },
+  {
+   "module": "sympy.polys.rootoftools",
+   "src": "x + 1 in P",
+   "reason": "private-api",
+   "detail": "sympy.polys.rootoftools._pure_key_dict.__contains__"
+  },
+  {
    "module": "sympy.polys.solvers",
    "src": "_solve_lin_sys(eqs, eqs_rhs, R)",
    "reason": "private-api",

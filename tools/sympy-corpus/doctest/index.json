@@ -7164,7 +7164,7 @@
       "external-TeX-rendering": 9,
       "rendering-backend-construction": 30,
       "rendering-backend-object": 3,
-      "private-api": 443,
+      "private-api": 446,
       "non-call-expression": 209,
       "upstream-skip": 113,
       "not-exported-api": 271,
@@ -7377,7 +7377,7 @@
     ],
     [
       "polys",
-      1393
+      1390
     ],
     [
       "core",
@@ -7659,7 +7659,7 @@
         {
           "file": "matrices.json",
           "cases": 1217,
-          "bytes": 731902
+          "bytes": 732194
         }
       ],
       "auditFile": "matrices.audit.json",
@@ -7726,16 +7726,16 @@
       "auditBytes": 5224
     },
     "polys": {
-      "cases": 1961,
+      "cases": 1958,
       "shards": [
         {
           "file": "polys.json",
-          "cases": 1961,
-          "bytes": 1461429
+          "cases": 1958,
+          "bytes": 1459273
         }
       ],
       "auditFile": "polys.audit.json",
-      "auditBytes": 34690
+      "auditBytes": 35184
     },
     "printing": {
       "cases": 76,

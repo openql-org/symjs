@@ -788,20 +788,29 @@ export class PermutationGroupNode extends ExtensionExpr {
   /**
    * The elements, by Schreier-Sims ('coset', the default) or Dimino's method.
    * @param method - The permutation enumeration method.
+   * @param af - Whether the elements are given in array form (SymPy `af=True`) instead of as permutations.
    * @returns An iterator over the successive values.
    * @see SymPy `sympy.combinatorics.perm_groups.PermutationGroup.generate`
    */
-  *generate(method: 'coset' | 'dimino' = 'coset'): Generator<Permutation> {
-    if (method === 'dimino') yield* this.generateDimino();
-    else yield* this.generateSchreierSims();
+  generate(method?: 'coset' | 'dimino', af?: false): Generator<Permutation>;
+  generate(method: 'coset' | 'dimino', af: true): Generator<number[]>;
+  *generate(method: 'coset' | 'dimino' = 'coset', af = false): Generator<Permutation | number[]> {
+    for (const p of method === 'dimino' ? this.generateDimino() : this.generateSchreierSims()) yield af ? [...p.arrayForm] : p;
   }
 
   /**
    * The elements in the order of Dimino's method.
+   * @param af - Whether the elements are given in array form (SymPy `af=True`) instead of as permutations.
    * @returns An iterator over the successive values.
    * @see SymPy `sympy.combinatorics.perm_groups.PermutationGroup.generate_dimino`
    */
-  *generateDimino(): Generator<Permutation> {
+  generateDimino(af?: false): Generator<Permutation>;
+  generateDimino(af: true): Generator<number[]>;
+  *generateDimino(af = false): Generator<Permutation | number[]> {
+    if (af) {
+      for (const p of this.generateDimino()) yield [...p.arrayForm];
+      return;
+    }
     const idn = range(this.degree);
     const elementList = [idn];
     const seen = new Set([idn.join(',')]);
@@ -833,10 +842,17 @@ export class PermutationGroupNode extends ExtensionExpr {
 
   /**
    * The elements from the basic transversals, without repeats.
+   * @param af - Whether the elements are given in array form (SymPy `af=True`) instead of as permutations.
    * @returns An iterator over the successive values.
    * @see SymPy `sympy.combinatorics.perm_groups.PermutationGroup.generate_schreier_sims`
    */
-  *generateSchreierSims(): Generator<Permutation> {
+  generateSchreierSims(af?: false): Generator<Permutation>;
+  generateSchreierSims(af: true): Generator<number[]>;
+  *generateSchreierSims(af = false): Generator<Permutation | number[]> {
+    if (af) {
+      for (const p of this.generateSchreierSims()) yield [...p.arrayForm];
+      return;
+    }
     const n = this.degree;
     const { transversals, basicOrbits } = this.#ensureBsgs();
     if (transversals.length === 0) {
