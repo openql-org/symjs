@@ -72,6 +72,8 @@ describe('canonicalization', () => {
 
   it('handles exact rationals', () => {
     expect(rational(1, 2).add(rational(1, 3)).toString()).toBe('5/6');
+    // @ts-expect-error -- an expression is not a number
+    expect(() => rational(S.Pi)).toThrow(TypeError);
     expect(mul(x, rational(1, 2)).toString()).toBe('x/2');
     expect(add(x, 0.5).toString()).toBe('x + 0.5');
   });

@@ -31,6 +31,7 @@ import json
 import math
 import random
 import sys
+import threading
 import warnings
 from itertools import groupby
 from contextvars import ContextVar
@@ -2324,6 +2325,79 @@ def python_raise_detail(record, call, globs):
     return None
 
 
+# the modules of SymPy's code printers for other programming languages (ccode, fcode, jscode, ...)
+CODE_PRINTER_MODULES = {"sympy.printing." + name for name in (
+    "codeprinter", "c", "cxx", "fortran", "glsl", "jscode", "julia", "maple", "octave", "rcode", "rust", "smtlib")}
+CODE_GENERATION_DETAIL = "code generation for other programming languages is outside the base package"
+PRINTING_FUNCTIONS = {"latex", "print_latex", "pretty", "pprint", "sstr", "sstrrepr", "srepr", "mathml", "print_mathml"}
+
+
+def python_statement_detail(record, call, globs, result, has_output):
+    """(reason, detail) of a call that is not an operation of the base package, or None.
+
+    A statement without output whose receiver is a Python value: a method of a builtin container that
+    returns None (list.sort, dict.update), a thread, a function of another library's module, the show()
+    or save() of a plot. The registration of handler classes in an operation dispatcher. With output: a
+    code printer for another programming language, and a printing function applied to a Python builtin
+    class."""
+    if not isinstance(call, ast.Call):
+        return None
+    if isinstance(call.func, ast.Name):
+        callee = globs.get(call.func.id)
+        module = getattr(callee, "__module__", None)
+        if isinstance(callee, types.FunctionType) and module in CODE_PRINTER_MODULES:
+            return "not-exported-api", f"{module}.{callee.__name__}: {CODE_GENERATION_DETAIL}"
+        if call.func.id in PRINTING_FUNCTIONS and (module or "").startswith("sympy.printing.") and call.args:
+            try:
+                first = eval(compile(ast.Expression(call.args[0]), "<operand>", "eval"), globs)
+            except Exception:
+                return None
+            if isinstance(first, type) and first.__module__ == "builtins" and getattr(builtins, first.__name__, None) is first:
+                return ("python-runtime-api", f"the argument is the Python builtin class {first.__name__}: "
+                        "the output is Python's repr of the class")
+        return None
+    receiver_node = call.func.value if isinstance(call.func, ast.Attribute) else None
+    node = receiver_node
+    while isinstance(node, ast.Attribute):
+        node = node.value
+    if not isinstance(node, ast.Name) or result is not None or has_output:
+        return None
+    try:
+        receiver = eval(compile(ast.Expression(receiver_node), "<receiver>", "eval"), globs)
+    except Exception:
+        return None
+    method = call.func.attr
+    kind = type(receiver)
+    if kind in (list, dict, set):
+        return "python-runtime-api", (f"builtins.{kind.__name__}.{method}: a method of a Python builtin container that "
+                                      "returns None, not a SymPy operation")
+    if isinstance(receiver, threading.Thread):
+        return "python-runtime-api", f"threading.Thread.{method}: a Python thread, not a SymPy operation"
+    if isinstance(receiver, types.ModuleType) and receiver.__name__.split(".")[0] not in ("sympy", "mpmath"):
+        return "python-runtime-api", f"{receiver.__name__}.{method}: a function of another Python library, not a SymPy operation"
+    from sympy.plotting.plot import Plot
+    if isinstance(receiver, Plot) and method in ("show", "save"):
+        return "rendering-backend-object", RENDERING_DETAIL
+    from sympy.core.operations import AssocOpDispatcher
+    if isinstance(receiver, AssocOpDispatcher) and method == "register_handlerclass":
+        return "not-exported-api", ("sympy.core.operations.AssocOpDispatcher.register_handlerclass: symjs has no "
+                                    "dispatcher of handler classes for Add and Mul")
+    return None
+
+
+def receiver_after(call, globs, result):
+    """str() of the mutable matrix that a method returning None changed in place (M.simplify()), or None:
+    the value that the call leaves in the receiver."""
+    if (result is not None or not isinstance(call, ast.Call) or not isinstance(call.func, ast.Attribute)
+            or not isinstance(call.func.value, ast.Name)):
+        return None
+    receiver = globs.get(call.func.value.id)
+    from sympy.matrices.repmatrix import MutableRepMatrix
+    # (a property that is None, such as is_hermitian, changes nothing)
+    method = isinstance(getattr(type(receiver), call.func.attr, None), types.FunctionType)
+    return str(receiver) if method and isinstance(receiver, MutableRepMatrix) else None
+
+
 def printed_result_type(result):
     """Whether a result that is not a Basic is a value of the public API that its str() identifies:
     kinds, classes, Factors, CNF literals and clauses, elliptic curves and their points, frozensets,
@@ -2472,6 +2546,18 @@ def private_receiver(source, globs):
         return False
     value = globs.get(match.group(0))
     return isinstance(value, (type, types.FunctionType, types.MethodType)) or match.group(0) not in globs
+
+
+def private_instance(source, globs):
+    """Whether the receiver is a saved instance of a private SymPy class (P = _pure_key_dict())."""
+    value = globs.get(source) if source.isidentifier() else None
+    cls = type(value)
+    if (value is None or isinstance(value, type) or not (cls.__module__ or "").startswith("sympy.")
+            or re.match(r"_[A-Za-z]", cls.__name__) is None):
+        return False
+    # a public singleton of its module (global_parameters, TensorManager) is public
+    module = sys.modules.get(cls.__module__)
+    return not any(not name.startswith("_") and item is value for name, item in vars(module).items())
 
 
 # public SymPy functions and methods that the paths opened by resolve_callee and the projections reach and
@@ -3198,6 +3284,10 @@ def main(dst, baseline_path=None, refresh=False, only=()):
                         continue
                     omit("non-call-expression", modname, ex, derive.detail(ex))
                     continue
+                outside = python_statement_detail(record, call, globs, result, bool(ex.want.strip())) if raises is None and bound is None else None
+                if outside is not None:
+                    omit(outside[0], modname, ex, outside[1])
+                    continue
                 fn = record["fn"]
                 # only the public API: top-level sympy names and public methods
                 reason = public_api_reason(fn, globs, extra_public) if bound is None else None
@@ -3235,6 +3325,10 @@ def main(dst, baseline_path=None, refresh=False, only=()):
                     detail = private_member_detail(record, globs)
                 if reason is None and bound is None and private_receiver(record.get("selfSrc", ""), globs):
                     # a method of a private class (_TensorDataLazyEvaluator.parse_data) or of a private call's result
+                    reason = "private-api"
+                    detail = private_member_detail(record, globs)
+                if reason is None and bound is None and private_instance(record.get("selfSrc", ""), globs):
+                    # a method or item of a saved instance of a private class (P = _pure_key_dict(); P[y])
                     reason = "private-api"
                     detail = private_member_detail(record, globs)
                 if reason is None and subject is None and re.match(r"_[A-Za-z]", record.get("selfSrc", "")):
@@ -3293,6 +3387,10 @@ def main(dst, baseline_path=None, refresh=False, only=()):
                     else:
                         omit("serialization-error", modname, ex, f"{type(error).__name__} while serializing the inputs of the call")
                     continue
+                in_place = raises is None and bound is None and text is None and not printed and not record.get("synthetic")
+                after = receiver_after(call, globs, result) if in_place else None
+                if after is not None:
+                    record["selfAfter"] = after
                 if post is not None and raises is None:
                     record.update({"category": category, "module": modname, "src": src, "post": post,
                                    "expected": (repr if post == "repr" else str)(result)})

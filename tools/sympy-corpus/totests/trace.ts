@@ -17,6 +17,7 @@ export type Node =
   | { k: 'new'; cls: Node; args: unknown[] }
   | { k: 'get'; obj: Node; name: string | symbol }
   | { k: 'method'; obj: Node; name: string | symbol; args: unknown[] }
+  | { k: 'set'; obj: Node; name: string; value: unknown }
   | { k: 'param'; fn: CallbackInfo; index: number };
 
 /** A function that the replay passed into the library (a callback). */
@@ -24,9 +25,10 @@ export interface CallbackInfo {
   params: number;
   /**
    * The nodes created while the library ran the callback, by invocation, and its result; `from` is the
-   * last library call or property read inside the callback, when it returned the callback's primitive result.
+   * last library call or property read inside the callback, when it returned the callback's primitive result;
+   * `primitives` are the arguments of the invocation that are not objects, by position.
    */
-  bodies: { created: Node[]; result: unknown; from?: Node; exported?: Map<Node, number> }[];
+  bodies: { created: Node[]; result: unknown; from?: Node; exported?: Map<Node, number>; primitives?: unknown[] }[];
 }
 
 /** An argument as it was when the call was made: the node that last produced the object. */
@@ -293,7 +295,8 @@ function traceCallback(f: (...a: unknown[]) => unknown): (...a: unknown[]) => un
       // the arguments that are exports keep their names: they are parameters of this invocation all the same
       const exported = new Map<Node, number>();
       args.forEach((a, i) => { const n = isObjectLike(a) ? nodeOf.get(a) : undefined; if (n?.k === 'ref') exported.set(n, i); });
-      info.bodies.push({ created, result: snap(result), ...(from === undefined ? {} : { from }), ...(exported.size ? { exported } : {}) });
+      const primitives = args.map((a) => (isObjectLike(a) ? undefined : a));
+      info.bodies.push({ created, result: snap(result), ...(from === undefined ? {} : { from }), ...(exported.size ? { exported } : {}), primitives });
       return unwrapIn(result);
     } finally {
       depth = savedDepth;
@@ -407,18 +410,40 @@ function onTarget(target: object, prop: PropertyKey, method: (...a: unknown[]) =
   return f;
 }
 
-const privateRead = (e: unknown): boolean => e instanceof TypeError && e.message.includes('private member');
+/** The exports that stand for an absent value (SymPy's None). */
+const ABSENT_EXPORTS: ReadonlySet<string> = new Set(['NoMatch', 'Unsolved']);
+
+const privateRead =(e: unknown): boolean => e instanceof TypeError && e.message.includes('private member');
+
+const innerIterators = new WeakMap<Node, Node>();
+
+/**
+ * For an iterator that the iteration of a library object made by calling one of the object's own methods (a
+ * traversal's generator): the node of that object, which a test iterates itself.
+ */
+export function iteratedObject(n: Node): Node | undefined {
+  return innerIterators.get(n);
+}
 
 /** The iteration of a traced object: through the proxy, or again on the object itself when its first step reads a private field. */
 function iterateOn(target: object, method: () => Iterator<unknown>): () => Iterator<unknown> {
   return function (this: unknown): Iterator<unknown> {
+    const first = results.length;
     let it = Reflect.apply(method, this, []) as Iterator<unknown>;
     let started = this !== proxyOf.get(target);
     const step: Iterator<unknown> = {
       next: (...a: [] | [unknown]) => {
         try {
+          const fresh = !started;
           const r = it.next(...a);
           started = true;
+          const self = fresh ? nodeOf.get(target) : undefined;
+          if (self !== undefined) {
+            for (const made of results.slice(first)) {
+              const v = unwrap(made.value);
+              if (made.node.k === 'method' && made.node.obj === self && isObjectLike(v) && typeof Reflect.get(v, 'next') === 'function') innerIterators.set(made.node, self);
+            }
+          }
           return r;
         } catch (e) {
           if (started || !privateRead(e)) throw e;
@@ -471,13 +496,24 @@ const handler: ProxyHandler<object> = {
       return v;
     }
     const known = nodeOf.get(v);
-    if (known?.k === 'ref') return wrapOut(v, known);
     const n: Node = { k: 'get', obj: self, name: prop };
+    if (known?.k === 'ref') {
+      // an attribute of a library object that is absent (the lower bound of an Idx without a range) is a result
+      if (ABSENT_EXPORTS.has(known.name) && self.k !== 'ref') results.push({ node: n, value: v });
+      return wrapOut(v, known);
+    }
     // a container attribute (shape, coeffs, a density's dict) is a result as a whole: the harness copies it item by item
     if (Array.isArray(v) || v instanceof Map || v instanceof Set) results.push({ node: n, value: v });
     // the item of an iterator step is a result too: the test reads it from the step, not from where it was made
     if (prop === 'value' && typeof Reflect.get(target, 'done') === 'boolean') results.push({ node: n, value: v });
     return wrapOut(v, n);
+  },
+  set(target, prop, value) {
+    // an attribute that the replay assigns to a library object (astr.labelDisplacement = '>') is an effect on it
+    const self = nodeOf.get(target);
+    const done = Reflect.set(target, prop, unwrap(value), target);
+    if (done && self !== undefined && self.k !== 'ref' && depth === 0 && typeof prop === 'string') results.push({ node: note({ k: 'set', obj: self, name: prop, value: snap(value) }), value: undefined });
+    return done;
   },
   apply(target, thisArg, args) {
     const self = nodeOf.get(target);

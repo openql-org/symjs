@@ -1049,7 +1049,6 @@
 {"fn":"sympify","args":[{"t":"Str","v":"O(x)"}],"kwargs":{},"category":"core","module":"sympy.core.sympify","src":"sympify(\"O(x)\")","expected":"O(x)"},
 {"fn":"sympify","args":[{"t":"Str","v":"O + 1"}],"kwargs":{},"category":"core","module":"sympy.core.sympify","src":"sympify(\"O + 1\")","expected":"None","raises":"TypeError"},
 {"fn":"sympify","args":[{"t":"Str","v":"bitcount(42)"}],"unsupportedArg":"type","category":"core","module":"sympy.core.sympify","src":"sympify(s, locals=ns)","expected":"6"},
-{"fn":".update","unsupportedArg":"type","category":"core","module":"sympy.core.sympify","src":"ns.update(dict(O=Symbol(\"O\")))  # method 3","expected":"None"},
 {"fn":"sympify","args":[{"t":"Str","v":"O + 1"}],"unsupportedArg":"type","category":"core","module":"sympy.core.sympify","src":"sympify(\"O + 1\", locals=ns)","expected":"O + 1"},
 {"fn":"sympify","args":[{"t":"Str","v":"I & Q"},{"t":"Dict","items":[[{"t":"Str","v":"O"},{"t":"Str","v":""}],[{"t":"Str","v":"Q"},{"t":"Str","v":""}],[{"t":"Str","v":"N"},{"t":"Str","v":""}],[{"t":"Str","v":"I"},{"t":"Str","v":""}],[{"t":"Str","v":"E"},{"t":"Str","v":""}],[{"t":"Str","v":"S"},{"t":"Str","v":""}]]}],"kwargs":{},"category":"core","module":"sympy.core.sympify","src":"sympify('I & Q', _clash1)","expected":"I & Q"},
 {"fn":"sympify","args":[{"t":"Js","v":null}],"kwargs":{},"text":true,"category":"core","module":"sympy.core.sympify","src":"print(sympify(None))","expected":"None"},
@@ -1150,8 +1149,6 @@
 {"fn":".__eq__","self":{"t":"JsSet","items":[{"t":"Symbol","name":"y","assume":{}},{"t":"Mul","args":[{"t":"Symbol","name":"x","assume":{}},{"t":"Symbol","name":"y","assume":{}}]}]},"args":[{"t":"JsSet","items":[{"t":"Symbol","name":"y","assume":{}},{"t":"Mul","args":[{"t":"Symbol","name":"x","assume":{}},{"t":"Symbol","name":"y","assume":{}}]}]}],"kwargs":{},"category":"core","module":"sympy.core.operations","src":"set(Add.make_args(x*y + y)) == set([y, x*y])","expected":"True"},
 {"fn":".evaluate","self":{"t":"GlobalParameters","evaluate":true,"distribute":true,"expIsPow":false},"args":[],"kwargs":{},"category":"core","module":"sympy.core.parameters","src":"gp.evaluate","expected":"True"},
 {"fn":".__add__","self":{"t":"Symbol","name":"x","assume":{}},"args":[{"t":"Symbol","name":"x","assume":{}}],"kwargs":{},"category":"core","module":"sympy.core.parameters","src":"x+x","expected":"2*x"},
-{"fn":".start","unsupportedArg":"Thread","category":"core","module":"sympy.core.parameters","src":"thread.start()","expected":"None"},
-{"fn":".join","unsupportedArg":"Thread","category":"core","module":"sympy.core.parameters","src":"thread.join()","expected":"None"},
 {"fn":".evaluate","self":{"t":"GlobalParameters","evaluate":true,"distribute":true,"expIsPow":false},"args":[],"kwargs":{},"category":"core","module":"sympy.core.parameters","src":"gp.evaluate","expected":"True"},
 {"fn":".__add__","self":{"t":"Symbol","name":"x","assume":{}},"args":[{"t":"Symbol","name":"x","assume":{}}],"kwargs":{},"category":"core","module":"sympy.core.parameters","src":"x+x","expected":"2*x"},
 {"fn":".__mul__","self":{"t":"Rational","p":"2","q":"1","py":true},"args":[{"t":"Add","args":[{"t":"Rational","p":"1","q":"1"},{"t":"Symbol","name":"x","assume":{}}]}],"kwargs":{},"text":true,"category":"core","module":"sympy.core.parameters","src":"print(2*(x + 1))","expected":"2*x + 2"},
@@ -1211,6 +1208,5 @@
 {"fn":"fuzzy_or","args":[{"t":"Tuple","items":[{"t":"Js","v":true},{"t":"Js","v":false}],"list":true}],"kwargs":{},"category":"core","module":"sympy.core.logic","src":"fuzzy_or([True, False])","expected":"True"},
 {"fn":"fuzzy_or","args":[{"t":"Tuple","items":[{"t":"Js","v":true},{"t":"Js","v":null}],"list":true}],"kwargs":{},"category":"core","module":"sympy.core.logic","src":"fuzzy_or([True, None])","expected":"True"},
 {"fn":"fuzzy_or","args":[{"t":"Tuple","items":[{"t":"Js","v":false},{"t":"Js","v":false}],"list":true}],"kwargs":{},"category":"core","module":"sympy.core.logic","src":"fuzzy_or([False, False])","expected":"False"},
-{"fn":"fuzzy_or","args":[{"t":"Tuple","items":[{"t":"Js","v":false},{"t":"Js","v":null}],"list":true}],"kwargs":{},"text":true,"category":"core","module":"sympy.core.logic","src":"print(fuzzy_or([False, None]))","expected":"None"},
-{"fn":".register_handlerclass","unsupportedArg":"AssocOpDispatcher","category":"core","module":"sympy.core.operations","src":"add.register_handlerclass((Add, NewAdd), NewAdd)","expected":"None"}
+{"fn":"fuzzy_or","args":[{"t":"Tuple","items":[{"t":"Js","v":false},{"t":"Js","v":null}],"list":true}],"kwargs":{},"text":true,"category":"core","module":"sympy.core.logic","src":"print(fuzzy_or([False, None]))","expected":"None"}
 ]

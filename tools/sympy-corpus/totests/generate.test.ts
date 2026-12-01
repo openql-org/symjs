@@ -53,6 +53,7 @@ interface CorpusCase {
   brackets?: string;
   textOperands?: string[];
   mutatedArgument?: number;
+  selfAfter?: string;
   category?: string;
   comparisonTree?: Tree;
   fieldResult?: Tree[];
@@ -121,16 +122,6 @@ function testFile(c: CorpusCase): string | undefined {
 
 /** A test should run in under 2 seconds; the recorded replay is slower than the generated test. */
 const SLOW_SECONDS = 4;
-/** Doctest lines (module:source) that are Python statements without a symjs counterpart, with the reason. */
-const PYTHON_ONLY: Readonly<Record<string, string>> = {
-  'sympy.core.sympify:ns.update(dict(O=Symbol("O")))  # method 3': 'a Python dict method (dict.update returns None), not a SymPy call',
-  'sympy.utilities.iterables:a.sort()': 'a Python list method (list.sort returns None), not a SymPy call',
-  'sympy.core.parameters:thread.start()': 'a Python thread (threading.Thread.start): JavaScript runs the test in one thread',
-  'sympy.core.parameters:thread.join()': 'a Python thread (threading.Thread.join): JavaScript runs the test in one thread',
-  'sympy.utilities.lambdify:tf.compat.v1.enable_eager_execution()': 'a call of the TensorFlow Python package, not a SymPy call',
-  'sympy.printing.latex:print(latex(int))': "the LaTeX of a Python class object (<class 'int'>): JavaScript has no Python classes",
-  'sympy.core.operations:add.register_handlerclass((Add, NewAdd), NewAdd)': 'the registration of a Python handler class in the dispatcher of Add (AssocOpDispatcher), which returns None',
-};
 /** A serialized case larger than this (a huge matrix or expression) is not written as a test. */
 const MAX_CASE_CHARS = 200_000;
 /** A test checks at most this many library results that the replay tested on its way to the result. */
@@ -434,6 +425,24 @@ it('converts the corpora', async () => {
       return undefined;
     }
   };
+  /** The last library result that is the exported class whose name SymPy printed (`<class 'sympy.core.mul.Mul'>`). */
+  const returnedClass = (expected: string): { result: ResultOf; name: string } | undefined => {
+    const name = /^<class '(?:\w+\.)*(\w+)'>$/.exec(expected)?.[1];
+    const exported: unknown = name === undefined ? undefined : tr.unwrap(Reflect.get(sj, name));
+    if (name === undefined || typeof exported !== 'function') return undefined;
+    // (an exported class that is callable shares its prototype with the class the library returns)
+    const prototype: unknown = Reflect.get(exported, 'prototype');
+    const last = [...tr.results].reverse().find((r) => { const v: unknown = tr.unwrap(r.value); return !isAbsenceTest(r.node) && typeof v === 'function' && typeof prototype === 'object' && prototype !== null && Reflect.get(v, 'prototype') === prototype; });
+    return last === undefined ? undefined : { result: new P.ResultOf(last.node), name };
+  };
+  /** The diagonalLength that the replay read last, when it is an unevaluated Min (SymPy gives None for it). */
+  const undecidedLength = (): ResultOf | undefined => {
+    const read = [...tr.results].reverse().map((r) => (r.node.k === 'get' ? r.node.obj : undefined)).find((n) => n?.k === 'get' && n.name === 'diagonalLength');
+    const length = read === undefined ? undefined : tr.valueAt.get(read);
+    if (read === undefined || !(length instanceof sj.Expr) || tr.quiet(() => sj.funcName(length)) !== 'Min') return undefined;
+    valueOf.set(read, length);
+    return new P.ResultOf(read);
+  };
   /** The projections that iterate the result. */
   const ITERATING = new Set(['list', 'tuple', 'iterated-length', 'sorted', 'set', 'str-items', 'dict']);
   const isIterator = (v: unknown): v is Iterator<unknown> => typeof v === 'object' && v !== null && !Array.isArray(v) && Symbol.iterator in v && typeof Reflect.get(v, 'next') === 'function';
@@ -448,7 +457,8 @@ it('converts the corpora', async () => {
     const last = steps.at(-1);
     if (last?.done !== true || steps.slice(0, -1).some((s) => s?.done !== false)) return undefined;
     const items = steps.slice(0, -1).map((s) => s?.value);
-    return items.length === pv.length && items.every((x, i) => sameItems(x, pv[i])) ? new P.ResultOf(source.node) : undefined;
+    // an iterator that the iteration of a library object made itself (a traversal's generator): the test iterates the object
+    return items.length === pv.length && items.every((x, i) => sameItems(x, pv[i])) ? new P.ResultOf(tr.iteratedObject(source.node) ?? source.node) : undefined;
   };
   const deepUnwrap = (v: unknown): unknown => {
     if (Array.isArray(v)) return v.map(deepUnwrap);
@@ -535,6 +545,7 @@ it('converts the corpora', async () => {
       case 'new': return `new ${describe(n.cls, depth)}(${n.args.map(arg).join(', ')})`;
       case 'get': return `${depth > 2 ? '..' : describe(n.obj, depth + 1)}.${String(n.name)}`;
       case 'method': return `${depth > 2 ? '..' : describe(n.obj, depth + 1)}.${String(n.name)}(${n.args.map(arg).join(', ')})`;
+      case 'set': return `${depth > 2 ? '..' : describe(n.obj, depth + 1)}.${n.name} = ${arg(n.value)}`;
       default: return `param${n.index}`;
     }
   };
@@ -569,8 +580,6 @@ it('converts the corpora', async () => {
       if (process.env['TRACE_TODOS']) console.log(`--- ${reason}\n${JSON.stringify(c).slice(0, 500)}\n${tr.results.slice(-Number(process.env["TRACE_TODOS"])).map((r) => `  ${describe(r.node)} -> ${describeValue(r.value)}`).join('\n')}`);
       list.push({ ...base, kind: 'todo', reason });
     };
-    const pythonOnly = unit ? undefined : PYTHON_ONLY[`${c.module}:${c.src}`];
-    if (pythonOnly !== undefined) return todo(pythonOnly);
     if (c.kwargs && '_random_prec' in c.kwargs) return todo('an upstream private random fixture');
     if (unit && c.fn === '.random') return todo("a draw from Python's seeded random generator");
     if (unit && timeouts.has(T.testCaseKey(c as never))) return todo('the replay exceeds its deadline');
@@ -624,6 +633,9 @@ it('converts the corpora', async () => {
         p.count(r);
         const e = p.expr(r);
         p.helpers.add('attributeAbsent');
+        // the test passes when the attribute is absent, whichever error its getter throws
+        const object = tr.valueAt.get(receiver);
+        if (object !== undefined) passing = tr.quiet(() => helpers.attributeAbsent(object, attribute));
         body = p.finish([...p.lines, `expect(attributeAbsent(${e}, ${P.quote(attribute)})).toBe(true);`]);
       } else if (c.raises !== undefined) {
         // the call that is expected to raise: the one that threw, or for a case that did not raise, the last call;
@@ -746,7 +758,16 @@ it('converts the corpora', async () => {
             throw e;
           }
         };
-        const pv = table !== undefined ? new P.ResultOf(table.node) : iterated ?? fromCase();
+        // SymPy's None for a diagonal whose length is not decided: the library gives the unevaluated Min of the dimensions
+        const undecided = c.fn === '.diagonal_length' && pub === null && c.expected === 'None' && passing ? undecidedLength() : undefined;
+        // a method that SymPy runs in place, returning None, and the library answers with the changed object
+        // (Matrix.simplify): the test compares the returned object with SymPy's receiver after the call
+        const changed = c.selfAfter !== undefined && pub === null && c.expected === 'None'
+          ? [...tr.results].reverse().find((r) => r.node.k === 'method' && r.node.name === c.fn.slice(1).replace(/_([a-z])/g, (_, ch: string) => ch.toUpperCase()) && isObjectLike(tr.unwrap(r.value))) : undefined;
+        const returned = changed === undefined ? undefined : new P.ResultOf(changed.node);
+        // a class that the library returned (classof): the exported class of the name SymPy printed
+        const classResult = pub instanceof H.TypeRef ? returnedClass(c.expected) : undefined;
+        const pv = table !== undefined ? new P.ResultOf(table.node) : classResult?.result ?? returned ?? undecided ?? iterated ?? fromCase();
         const value = deepUnwrap(iterated !== undefined ? pub : pv);
         const op = c.op ?? '==';
         const positive = !(op === '!=' || op === 'is not');
@@ -825,12 +846,18 @@ it('converts the corpora', async () => {
             case 'len': check = { call: (e) => `pyLen(${e})`, actual: () => helpers.pyLen(value), expected: Number(c.expected) }; break;
             case 'str-items': check = { call: (e) => `sympyStr(strItems(${e}))`, actual: () => helpers.sympyStr(helpers.strItems(value)), expected: c.expected }; break;
             case 'list': case 'tuple': {
+              // the items are read once: an iterator that the replay did not step is consumed by reading it
+              const listed = tr.quiet(() => helpers.pyItems(value));
               // the items of an iterator have the brackets SymPy printed (tuples), when the replay recorded none:
               // the kinds are read from the expected text and used only if the result then prints exactly as expected
               const printed = [...c.expected].filter((ch) => ch === '(' || ch === '[').map((ch) => (ch === '[' ? 'l' : 't')).join('').replace(/l+$/, '');
-              const exact = (kinds: string): boolean => tr.quiet(() => { try { return helpers.sympyStr(helpers.pyItems(value), kinds) === c.expected; } catch { return false; } });
+              const exact = (kinds: string): boolean => tr.quiet(() => { try { return helpers.sympyStr(listed, kinds) === c.expected; } catch { return false; } });
               const kindsOfItems = !exact(ks) && exact(printed) ? printed : ks;
-              check = { call: (e) => `sympyStr(pyItems(${e})${q(kindsOfItems)})`, actual: () => helpers.sympyStr(helpers.pyItems(value), kindsOfItems), expected: c.expected };
+              // the same items up to list or tuple brackets and the MPQ notation of rational ground elements
+              const alike = passing && !exact(kindsOfItems) && tr.quiet(() => { try { return helpers.sympyMatches(listed, c.expected, ks); } catch { return false; } });
+              check = alike
+                ? { call: (e) => (p.helpers.add('sympyMatches'), `sympyMatches(pyItems(${e}), ${P.quote(c.expected)}${q(ks)})`), actual: () => helpers.sympyMatches(listed, c.expected, ks), expected: true }
+                : { call: (e) => `sympyStr(pyItems(${e})${q(kindsOfItems)})`, actual: () => helpers.sympyStr(listed, kindsOfItems), expected: c.expected };
               break;
             }
             default: throw new P.Unprintable(`printed with ${post}`);
@@ -853,8 +880,12 @@ it('converts the corpora', async () => {
             check = { call: (e) => `text(${narrow ? `String(${e})` : e}${ws ? ', true' : ''})`, actual: () => helpers.text(value, ws), expected: helpers.text(c.expected, ws) };
           } else {
             // print(obj) of a result that is not text: Python's str() of the result
-            const k = kinds.join('').replace(/l+$/, '');
-            check = { call: (e) => `text(pyStr(${e}${k ? `, ${P.quote(k)}` : ''})${ws ? ', true' : ''})`, actual: () => helpers.text(helpers.pyStr(value, kinds.join('')), ws), expected: helpers.text(c.expected, ws) };
+            // the brackets SymPy printed (a tuple the library gives as an array), when the result then prints exactly as expected
+            const recorded = kinds.join('').replace(/l+$/, '');
+            const printed = [...c.expected].filter((ch) => ch === '(' || ch === '[').map((ch) => (ch === '[' ? 'l' : 't')).join('').replace(/l+$/, '');
+            const shows = (given: string): boolean => tr.quiet(() => { try { return helpers.text(helpers.pyStr(value, given), ws) === helpers.text(c.expected, ws); } catch { return false; } });
+            const k = Array.isArray(value) && !shows(recorded) && shows(printed) ? printed : recorded;
+            check = { call: (e) => `text(pyStr(${e}${k ? `, ${P.quote(k)}` : ''})${ws ? ', true' : ''})`, actual: () => helpers.text(helpers.pyStr(value, k), ws), expected: helpers.text(c.expected, ws) };
             p.helpers.add('pyStr');
           }
           if (check.call('').startsWith('text(')) p.helpers.add('text');
@@ -875,9 +906,12 @@ it('converts the corpora', async () => {
           p.helpers.add('equivalent');
         } else {
           const k = kinds.join('').replace(/l+$/, '');
-          const exact = tr.quiet(() => helpers.sympyStr(value, kinds.join(''))) === c.expected;
+          const exact = classResult === undefined && tr.quiet(() => helpers.sympyStr(value, kinds.join(''))) === c.expected;
+          if (classResult !== undefined) check = { call: (e) => `${e}.prototype === ${p.importName('index', classResult.name)}.prototype`, actual: () => true, expected: true };
+          else if (returned !== undefined) check = { call: (e) => `sympyStr(${e})`, actual: () => helpers.sympyStr(value), expected: c.selfAfter };
+          else if (undecided !== undefined) check = { call: (e) => `sympyStr(${e})`, actual: () => helpers.sympyStr(value), expected: tr.quiet(() => helpers.sympyStr(value)) };
           // SymPy's None for "no solution" where the library returned EmptySet: the test checks the EmptySet
-          if (c.expected === 'None' && passing && positive && noSolution(value)) check = { call: (e) => `sympyStr(${e})`, actual: () => helpers.sympyStr(value), expected: 'EmptySet' };
+          else if (c.expected === 'None' && passing && positive && noSolution(value)) check = { call: (e) => `sympyStr(${e})`, actual: () => helpers.sympyStr(value), expected: 'EmptySet' };
           else if (exact || !passing || !positive) check = { call: (e) => `sympyStr(${e}${k ? `, ${P.quote(k)}` : ''})`, actual: () => helpers.sympyStr(value, kinds.join('')), expected: c.expected };
           else {
             // the same result up to the order of set items, list or tuple brackets and layout
@@ -906,7 +940,10 @@ it('converts the corpora', async () => {
         // and the steps of an iterator before the step that the test reads (the second next(e))
         const read = new Set<TraceNode>();
         const step = (n: TraceNode): boolean => iterated === undefined && n.k === 'method' && n.name === 'next' && !read.has(n.obj) && !(p.used(n) && read.add(n.obj));
-        for (const r of tr.results) if (r.node.k === 'method' && (step(r.node) || r.value === undefined) && (p.uses_(r.node.obj) || r.node.obj.k === 'ref')) p.effect(r.node);
+        for (const r of tr.results) {
+          if (r.node.k === 'method' && (step(r.node) || r.value === undefined) && (p.uses_(r.node.obj) || r.node.obj.k === 'ref')) p.effect(r.node);
+          else if (r.node.k === 'set' && p.uses_(r.node.obj)) p.effect(r.node);
+        }
         // an in-place function (ddm_irref(a)) whose result is the argument it wrote into: the call is made first
         let written: string | undefined;
         if (c.mutatedArgument !== undefined) {
@@ -926,7 +963,7 @@ it('converts the corpora', async () => {
         // Python's != and `is not` compare structure: a different printed form satisfies them
         if (!positive && !c.text && c.post === undefined && !equivalentForm) passing = actual !== check.expected;
         // Python compares a finite field element with an int by value, which its printed form ("4 mod 7") does not show
-        if (byValue) passing = actual === check.expected;
+        if (byValue || returned !== undefined || classResult !== undefined) passing = actual === check.expected;
         if (passing && (positive ? actual !== check.expected : actual === check.expected)) throw new P.Unprintable(equivalentForm ? 'an equivalent form that the declared symbols do not confirm' : `the printed result differs (${String(actual).slice(0, 40)})`);
         const lit = typeof check.expected === 'number' || typeof check.expected === 'boolean' ? String(check.expected) : P.quote(String(check.expected));
         const assertion = `expect(${check.call(e)})${positive ? '' : '.not'}.toBe(${lit});`;

@@ -1397,6 +1397,7 @@ function exactDouble(v: bigint | number): [bigint, bigint] {
  * @param q - The denominator.
  * @returns The rational number in lowest terms.
  * @throws RangeError when `q` is zero or a number is not finite.
+ * @throws TypeError when an argument is not a number (SymPy raises TypeError for `Rational(pi)`).
  * @see SymPy `sympy.core.numbers.Rational`
  * @example
  * ```ts
@@ -1409,6 +1410,7 @@ function exactDouble(v: bigint | number): [bigint, bigint] {
  * ```
  */
 export function rational(p: bigint | number, q: bigint | number = 1): Rational {
+  for (const v of [p, q] as unknown[]) if (typeof v !== 'bigint' && typeof v !== 'number') throw new TypeError(`rational: invalid input: ${String(v)}`);
   if ((typeof p === 'bigint' || Number.isInteger(p)) && (typeof q === 'bigint' || Number.isInteger(q))) return Rational.of(p, q);
   const [pn, pd] = exactDouble(p), [qn, qd] = exactDouble(q);
   return Rational.of(pn * qd, pd * qn);

@@ -106,6 +106,8 @@ async function round(recheck: boolean): Promise<number> {
   // type-check every emitted file once; a case with a type error moves one step
   const tsc = spawnSync(`${root}node_modules/.bin/tsc`, ['--noEmit', '-p', root], { encoding: 'utf8', maxBuffer: 1 << 28, cwd: root, env: { ...process.env, NODE_OPTIONS: runHeap } });
   const bad = new Set<string>();
+  // cases whose @ts-expect-error has no error left: narrowing made the call type-check
+  const unused = new Set<string>();
   const log: string[] = [];
   const outside: string[] = [];
   for (const m of tsc.stdout.matchAll(/^(.+?\.corpus\.test\.ts)\((\d+),\d+\): error (.*)$/gm)) {
@@ -114,6 +116,7 @@ async function round(recheck: boolean): Promise<number> {
     const hit = ranges.get(path)?.find(([a, b]) => line >= a && line <= b);
     if (hit) {
       bad.add(hit[2]);
+      if ((m[3] ?? '').startsWith('TS2578')) unused.add(hit[2]);
       log.push(`${hit[2]}\t${m[3] ?? ''}`);
     } else outside.push(m[0]);
   }
@@ -127,6 +130,10 @@ async function round(recheck: boolean): Promise<number> {
   const typeErrors = new Set(readJson<string[]>(TYPE_ERRORS, []));
   let toNarrow = 0, toNumbers = 0, toTodo = 0;
   for (const id of bad) {
+    if (unused.has(id) && rejected.has(id)) {
+      rejected.delete(id);
+      continue;
+    }
     if (numbers.has(id)) {
       typeErrors.add(id);
       toTodo++;

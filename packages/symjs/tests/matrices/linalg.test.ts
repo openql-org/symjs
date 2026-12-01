@@ -276,6 +276,9 @@ describe('vector operations and norms', () => {
   it('pinv and jacobian', () => {
     expect(s(L.pinv(M([[1, 2], [3, 4], [5, 6]])))).toBe('Matrix([[-4/3, -1/3, 2/3], [13/12, 1/3, -5/12]])');
     expect(s(L.pinv(M([[1, 2, 3], [4, 5, 6]])))).toBe('Matrix([[-17/18, 4/9], [-1/9, 1/9], [13/18, -2/9]])');
+    expect(s(L.pinv(M([[1, 2, 3], [4, 5, 6]]), { method: 'ED' }).simplify())).toBe('Matrix([[-17/18, 4/9], [-1/9, 1/9], [13/18, -2/9]])');
+    expect(s(L.pinv(M([[1, 0], [0, 0], [0, 0]]), { method: 'ED' }))).toBe('Matrix([[1, 0, 0], [0, 0, 0]])');
+    expect(s(L.pinv(M([[1, 2], [3, 4]]), { method: 'RD' }))).toBe(s(L.pinv(M([[1, 2], [3, 4]]))));
     expect(s(L.jacobian(Matrix.col(x.mul(y), x.add(y)), [x, y]))).toBe('Matrix([[y, x], [1, 1]])');
     expect(s(L.jacobian(Matrix.col(x.mul(y), x.add(y)), Matrix.row(x, y)))).toBe('Matrix([[y, x], [1, 1]])');
   });

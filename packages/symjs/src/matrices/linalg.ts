@@ -1161,8 +1161,10 @@ export function norm(m: Matrix, ord?: ExprLike | string): Expr {
 }
 
 /**
- * Moore-Penrose pseudo-inverse via a full rank factorization.
+ * Moore-Penrose pseudo-inverse: by a full rank factorization (`'RD'`, the default), or by the
+ * diagonalization of the Hermitian matrix A^H A or A A^H (`'ED'`).
  * @param m - The input matrix.
+ * @param opts - `method` selects the algorithm (SymPy `method='RD'` or `'ED'`).
  * @returns The resulting matrix.
  * @see SymPy `sympy.matrices.matrixbase.MatrixBase.pinv`
  * @remarks SymPy prints this result as `Matrix([[-17/18, 4/9], [-1/9, 1/9], [13/18, -2/9]])`.
@@ -1175,7 +1177,16 @@ export function norm(m: Matrix, ord?: ExprLike | string): Expr {
  * //   [ 13/18, -2/9]])
  * ```
  */
-export function pinv(m: Matrix): Matrix {
+export function pinv(m: Matrix, opts: { method?: 'RD' | 'ED' } = {}): Matrix {
+  if (opts.method === 'ED') {
+    const AH = m.adjoint();
+    const tall = m.rows >= m.cols;
+    const [vectors, D] = diagonalize(tall ? AH.mul(m) : m.mul(AH));
+    const columns = Array.from({ length: vectors.cols }, (_, j) => normalized(vectors.col(j)));
+    const P = first(columns).hstack(...columns.slice(1));
+    const inverse = D.map((x) => (isZero(x) === true ? S.Zero : pow(x, -1)));
+    return (tall ? P.mul(inverse).mul(P.adjoint()).mul(AH) : AH.mul(P).mul(inverse).mul(P.adjoint())).map(tidy);
+  }
   const [B, C] = rankDecomposition(m);
   if (B.cols === 0) return Matrix.zeros(m.cols, m.rows);
   const BH = B.adjoint(), CH = C.adjoint();

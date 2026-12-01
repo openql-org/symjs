@@ -29,7 +29,13 @@
       "group": "Outside the base package",
       "reason": "^(rendering-backend-construction|rendering-backend-object|external-TeX-rendering)$",
       "detail": "",
-      "why": "Plot rendering backends and external TeX rendering are done by connector packages, outside the base package"
+      "why": "Plot rendering backends and external TeX rendering are done by connector packages, and code printers for other programming languages (ccode) belong to code generation; all are outside the base package"
+    },
+    {
+      "group": "Outside the base package",
+      "reason": "^not-exported-api$",
+      "detail": ": code generation for other programming languages is outside the base package$",
+      "why": "Plot rendering backends and external TeX rendering are done by connector packages, and code printers for other programming languages (ccode) belong to code generation; all are outside the base package"
     },
     {
       "group": "Python builtins and protocols",

@@ -1,6 +1,12 @@
 {
  "omitted": [
   {
+   "module": "sympy.printing.latex",
+   "src": "print(latex(int))",
+   "reason": "python-runtime-api",
+   "detail": "the argument is the Python builtin class int: the output is Python's repr of the class"
+  },
+  {
    "module": "sympy.printing.str",
    "src": "printer._print_Pow(sqrt(x), rational=True)",
    "reason": "private-api",

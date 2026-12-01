@@ -300,3 +300,12 @@ describe('the generators of a derived subgroup come in the order of SymPy (a Pyt
     expect(H.derivedSubgroup().generators.slice(0, 2).map((p) => p.arrayForm)).toEqual([[1, 2, 0, 4, 5, 3], [1, 0, 2, 3, 5, 4]]);
   });
 });
+
+it('generates the elements in array form', () => {
+  const G = PermutationGroup([new Permutation([1, 0, 2])]);
+  expect([...G.generate('coset', true)]).toEqual([[0, 1, 2], [1, 0, 2]]);
+  expect([...G.generate('dimino', true)]).toEqual([[0, 1, 2], [1, 0, 2]]);
+  expect([...G.generateDimino(true)]).toEqual([[0, 1, 2], [1, 0, 2]]);
+  expect([...G.generateSchreierSims(true)]).toEqual([[0, 1, 2], [1, 0, 2]]);
+  expect([...G.generate()].map(String)).toEqual([...G.generateSchreierSims()].map(String));
+});

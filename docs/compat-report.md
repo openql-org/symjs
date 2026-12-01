@@ -91,32 +91,32 @@ An example is one `>>>` statement of a SymPy docstring (27077 in the extracted m
 | Examples | Count |
 | --- | ---: |
 | in the docstrings | 27077 |
-| extracted | 11518 |
+| extracted | 11502 |
 | to extract | 0 |
 | waiting for a symjs API | 0 |
-| out of scope | 1072 |
-| without output | 14487 |
+| out of scope | 1077 |
+| without output | 14498 |
 
 | Omission reason | To extract | Waiting for a symjs API | Out of scope |
 | --- | ---: | ---: | ---: |
-| private-api | 0 | 0 | 427 |
-| not-exported-api | 0 | 0 | 263 |
+| private-api | 0 | 0 | 430 |
+| not-exported-api | 0 | 0 | 264 |
 | non-call-expression | 0 | 0 | 208 |
 | upstream-skip | 0 | 0 | 93 |
 | statement-or-setup | 0 | 0 | 40 |
 | reference-exception | 0 | 0 | 16 |
 | rendering-backend-construction | 0 | 0 | 16 |
-| python-runtime-api | 0 | 0 | 4 |
+| python-runtime-api | 0 | 0 | 5 |
 | unsupported-result-type | 0 | 0 | 4 |
 | illustrative-output | 0 | 0 | 1 |
 
 | Out-of-scope group | Examples | Why |
 | --- | ---: | --- |
-| SymPy internals the port does not have | 484 | The example documents a private helper of SymPy (a name with a leading underscore, or a method of a private class); the port has no counterpart with the same contract, so no public symjs call can establish it |
-| Python builtins and protocols | 423 | The example calls Python's math module or Python introspection, its outcome is decided by a Python class the docstring defines or by a Python builtin container, or its result is a Python object with no public name to compare (a NumPy function, a class SymPy does not export) |
+| SymPy internals the port does not have | 487 | The example documents a private helper of SymPy (a name with a leading underscore, or a method of a private class); the port has no counterpart with the same contract, so no public symjs call can establish it |
+| Python builtins and protocols | 424 | The example calls Python's math module or Python introspection, its outcome is decided by a Python class the docstring defines or by a Python builtin container, or its result is a Python object with no public name to compare (a NumPy function, a class SymPy does not export) |
 | No SymPy reference | 106 | SymPy 1.14 gives no usable expected value: the example is marked # doctest: +SKIP and never runs, its written output elides a random value, it does not finish, its docstring fails as written and is not collected by SymPy's doctest run, or it raises or returns against what its docstring documents (the detail says which) |
 | Python callables | 26 | The example passes or returns a Python function (a key function, a strategy rule composed from Python callables, the callback of an implemented function, the lambdas that select the exponents of a product order); its outcome is that function's Python behaviour |
-| Outside the base package | 16 | Plot rendering backends and external TeX rendering are done by connector packages, outside the base package |
+| Outside the base package | 17 | Plot rendering backends and external TeX rendering are done by connector packages, and code printers for other programming languages (ccode) belong to code generation; all are outside the base package |
 | Optional Python libraries | 10 | The example runs only with python-flint ground types or with TensorFlow; the reference uses Python ground types, and symjs has neither library |
 | Nothing to verify | 4 | The example displays a constant of the singleton registry (S.Pi, S.EmptySet); there is no operation whose result could be checked |
 | Foreign library values | 3 | The example's input or result is a value of NumPy, mpmath or Python itself, not a SymPy object |

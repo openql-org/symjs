@@ -119,6 +119,13 @@ export class Program {
 
   /** A call made for its effect on an object the program uses (a mutating method returning nothing). */
   effect(n: Node): void {
+    if (n.k === 'set') {
+      // an assignment to an attribute of an object the program uses
+      this.uses.set(n.obj, (this.uses.get(n.obj) ?? 0) + 2);
+      this.count(n.value);
+      this.lines.push(`${this.indent}${member(this.node(n.obj), n.name)} = ${this.expr(n.value)};`);
+      return;
+    }
     if (n.k !== 'method') return;
     // the receiver is bound to a constant so that the effect applies to the same object
     this.uses.set(n.obj, (this.uses.get(n.obj) ?? 0) + 2);
@@ -419,6 +426,7 @@ export class Program {
     }
     const names = Array.from({ length: info.params }, (_, i) => `p${i}`);
     this.params.set(info, names);
+    if (body !== undefined) primitiveParameters(info, names);
     // a callback the library did not call: a call would throw (its type is any function's)
     if (body === undefined) return `(${names.map((n) => `_${n}`).join(', ')}) => { throw new RangeError('not called in the replay'); }`;
     const saved = this.indent;
@@ -448,6 +456,74 @@ export class Program {
     const params = names.map((n) => (new RegExp(`\\b${n}\\b`).test(text) ? n : `_${n}`)).join(', ');
     if (!inner.length) return `(${params}) => ${result.startsWith('{') ? `(${result})` : result}`;
     return `(${params}) => {\n${inner.join('\n')}\n${saved}  return ${result};\n${saved}}`;
+  }
+}
+
+/**
+ * The integers that a callback is given (the index a matrix callback gets with each entry) have no provenance: the
+ * first invocation's calls hold the first invocation's integers. Where the invocations make the same calls but for
+ * integers that are, in every invocation, its argument at one position, the integer of the first invocation is
+ * replaced by that parameter. Nothing is replaced when the invocations differ in any other way.
+ */
+function primitiveParameters(info: CallbackInfo, names: readonly string[]): void {
+  const bodies = info.bodies;
+  const [first] = bodies;
+  if (first === undefined || bodies.length < 2 || bodies.some((b) => b.primitives === undefined)) return;
+  const integer = (v: unknown): v is number | bigint => typeof v === 'bigint' || (typeof v === 'number' && Number.isInteger(v));
+  const sites: { container: unknown[] | Record<string, unknown>; key: number | string; param: number }[] = [];
+  const parameter = (values: unknown[]): number => {
+    if (!values.every((v) => integer(v) && typeof v === typeof values[0])) return -1;
+    for (let i = 0; i < info.params; i++) {
+      if (bodies.every((b, k) => { const given = b.primitives?.[i]; return integer(given) && BigInt(given) === BigInt(values[k] as number | bigint); })) return i;
+    }
+    return -1;
+  };
+  const seen = new Set<Node>();
+  const same = (values: unknown[]): boolean => values.every((v) => v === values[0]);
+  const items = (containers: (unknown[] | Record<string, unknown>)[], keys: (number | string)[]): boolean => keys.every((key) => {
+    const values = containers.map((c) => (Array.isArray(c) ? c[key as number] : c[key as string]));
+    if (values.every((v) => !isObjectLike(v))) {
+      if (same(values)) return true;
+      const param = parameter(values);
+      const [container] = containers;
+      if (param < 0 || container === undefined) return false;
+      sites.push({ container, key, param });
+      return true;
+    }
+    return walk(values);
+  });
+  const nodes = (ns: Node[]): boolean => {
+    const [n] = ns;
+    if (n === undefined || same(ns) || seen.has(n)) return true;
+    if (ns.some((m) => m.k !== n.k)) return false;
+    seen.add(n);
+    switch (n.k) {
+      case 'ref': return ns.every((m) => m.k === 'ref' && m.name === n.name && m.module === n.module);
+      case 'param': return ns.every((m) => m.k === 'param' && m.index === n.index && m.fn === n.fn);
+      case 'call': return nodes(ns.map((m) => (m as typeof n).fn)) && walk(ns.map((m) => (m as typeof n).args));
+      case 'new': return nodes(ns.map((m) => (m as typeof n).cls)) && walk(ns.map((m) => (m as typeof n).args));
+      case 'get': return ns.every((m) => (m as typeof n).name === n.name) && nodes(ns.map((m) => (m as typeof n).obj));
+      case 'method': return ns.every((m) => (m as typeof n).name === n.name) && nodes(ns.map((m) => (m as typeof n).obj)) && walk(ns.map((m) => (m as typeof n).args));
+      default: return false;
+    }
+  };
+  const walk = (values: unknown[]): boolean => {
+    if (same(values)) return true;
+    if (values.every((v) => v instanceof Snap)) return nodes(values.map((v) => (v as Snap).node));
+    const [v] = values;
+    if (Array.isArray(v)) return values.every((x) => Array.isArray(x) && x.length === v.length) && items(values as unknown[][], v.map((_, i) => i));
+    if (isPlain(v)) {
+      const keys = Object.keys(v);
+      return values.every((x) => isPlain(x) && Object.keys(x).length === keys.length) && items(values as Record<string, unknown>[], keys);
+    }
+    return false;
+  };
+  if (!walk(bodies.map((b) => b.result))) return;
+  for (const { container, key, param } of sites) {
+    const literal: unknown = Array.isArray(container) ? container[key as number] : container[key as string];
+    const code = new Code(typeof literal === 'bigint' ? `BigInt(${names[param]})` : names[param] ?? '');
+    if (Array.isArray(container)) container[key as number] = code;
+    else container[key as string] = code;
   }
 }
 
