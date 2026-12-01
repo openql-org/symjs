@@ -372,6 +372,9 @@ describe('atoms, as_coeff_exponent, powers and coefficient dicts', () => {
     expect(sj.atoms(E('x/2 - 1 + y/3'), sj.rational(-1)).map(String)).toEqual(['-1']);
     expect(sj.atoms(new sj.Add([sj.S.Zero, sj.S.One, new sj.Sym('x')]), sj.S.Zero).map(String)).toEqual(['0']);
     expect(sj.atoms(E('x/2 - 1 + y/3'), sj.rational(1, 3)).map(String).sort()).toEqual(['-1', '1/2', '1/3']);
+    // a filter that is neither a class, an atom nor a predicate
+    // @ts-expect-error A string is not an atom filter.
+    expect(() => sj.atoms(E('x + 3'), 'Integer')).toThrow(TypeError);
     expect(show(sj.asCoeffExponent(E('3*x**2'), x))).toBe('[3, 2]');
     expect(show(sj.asCoeffExponent(E('3*x'), x))).toBe('[3, 1]');
     expect(show(sj.asCoeffExponent(E('3*sin(x)'), x))).toBe('[3*sin(x), 0]');
@@ -686,6 +689,14 @@ describe('Basic and Expr methods without structure of their own (SymPy)', () => 
     expect(s(sj.nseries(sj.exp(x), y))).toBe('exp(x)');
     expect(s(sj.nseries(R(2)))).toBe('2');
     expect(() => sj.nseries(Ad(x, y))).toThrow('x must be given for multivariate functions.');
+    // keyword forms: sin(x).nseries(n=3), sin(x).nseries(x, n=3), exp(x).nseries(x, 1, 2)
+    expect(s(sj.nseries(sj.sin(x), { n: 3 }))).toBe('x + O(x**3)');
+    expect(s(sj.nseries(sj.sin(x), x, { n: 3 }))).toBe('x + O(x**3)');
+    expect(s(sj.nseries(sj.sin(x), x, {}))).toBe('x - x**3/6 + x**5/120 + O(x**6)');
+    expect(s(sj.nseries(sj.sin(x), { x0: 0 }))).toBe('x - x**3/6 + x**5/120 + O(x**6)');
+    expect(s(sj.nseries(sj.sin(x), x, 0, { x0: 0 }))).toBe('x - x**3/6 + x**5/120 + O(x**6)');
+    expect(s(sj.nseries(sj.exp(x), x, { x0: 1, n: 2 }))).toBe('E + E*(x - 1) + O((x - 1)**2, (x, 1))');
+    expect(s(sj.nseries(sj.exp(x), x, 1, { n: 2 }))).toBe('E + E*(x - 1) + O((x - 1)**2, (x, 1))');
   });
   it('rcall', () => {
     expect(sj.rcall(sj.S.One, null)).toBe(sj.S.One);
