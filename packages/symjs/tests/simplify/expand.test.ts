@@ -20,6 +20,9 @@ it('factors integer logarithms when requested and cancels common log bases', () 
   expect(sstr(expandLog(P('log(12)'), { factor: true }))).toBe('log(3) + 2*log(2)');
   expect(sstr(expandLog(P('log(21)/log(7)')))).toBe('log(3)/log(7) + 1');
   expect(sstr(expandLog(P('log(6)/log(35)')))).toBe('log(6)/log(35)');
+  // the logarithm of a product is the sum of the logarithms (SymPy log._eval_expand_log)
+  expect(sstr(expandLog(P('log(Product(f(k), (k, 1, n)))'), { force: true }))).toBe('Sum(log(f(k)), (k, 1, n))');
+  expect(sstr(expandLog(P('log(Product(k + 1, (k, 1, n)))')))).toBe('log(Product(k + 1, (k, 1, n)))');
   expect(sstr(expandLog(fn('log', [-2], { evaluate: false })))).toBe('log(2) + I*pi');
   expect(sstr(expandLog(fn('log', [1], { evaluate: false })))).toBe('0');
 });

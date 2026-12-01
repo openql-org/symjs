@@ -721,6 +721,12 @@ it('solves affine congruences over the integers', () => {
   expect(solveset(sj.Mod(add(mul(5, x), -8), 7).sub(3), x, Integers).toString()).toMatch(/7\*.* \+ 5/);
   expect(solveset(sj.Mod(mul(2, x), 4).sub(1), x, Integers)).toBe(sj.EmptySet);
   expect(solveset(sj.Mod(x, 3).sub(SS.I), x, Integers)).toBe(sj.EmptySet);
+  // no term or factor free of x, and a power with x in base and exponent: unsolved as in SymPy
+  for (const [term, expected] of [
+    ['x**2 + x', 'ConditionSet(x, Eq(Mod(x**2 + x, 3) - 1, 0), Integers)'],
+    ['x*2**x', 'ConditionSet(x, Eq(Mod(2**x*x, 3) - 1, 0), Integers)'],
+    ['x**x', 'ConditionSet(x, Eq(Mod(x**x, 3) - 1, 0), Integers)'],
+  ] as const) expect(solveset(sj.Mod(p(term), 3).sub(1), x, Integers).toString()).toBe(expected);
 });
 
 it('folds minimum and maximum over their real branches', () => {

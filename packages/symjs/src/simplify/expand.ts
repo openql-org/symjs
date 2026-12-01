@@ -343,9 +343,6 @@ function expandLogNode(e: Expr, force: boolean, factor: boolean): Expr {
     };
     if (force || (isReal(x) === true && (isPositive(b) === true || unitExp())) || isPolar(b)) return mul(x, expandLogNode(log(b), force, factor));
   }
-  if (a instanceof Concrete && a.kind2 === 'Product' && (force || isPositive(a.function) === true)) {
-    return new Concrete('Sum', [log(a.function), ...a.args.slice(1)]);
-  }
   return e;
 }
 

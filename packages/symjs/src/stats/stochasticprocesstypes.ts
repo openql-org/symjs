@@ -33,7 +33,6 @@ import { callableClass } from '../core/callable';
 import { NonSquareMatrixError, NotImplementedError } from '../core/errors';
 import { at, cast, defined, expectType, first } from '../core/guard';
 import { igcd } from '../core/numberutils';
-import { isIntegerQ, isNonNegative } from '../core/assumptions';
 import {
   EmptySet,
   FiniteSet,
@@ -351,7 +350,7 @@ function discreteAt(process: StochasticProcess, timeIn: ExprLike): RandomIndexed
   const time = sympify(timeIn);
   if (!(time instanceof Sym)) {
     // SymPy time in Naturals0 decides an integer time by its assumptions
-    const c = containsQ(process.indexSet, time) ?? (isIntegerQ(time) === true && isNonNegative(time) === true ? true : undefined);
+    const c = containsQ(process.indexSet, time);
     if (c === undefined) throw new TypeError(`did not evaluate to a bool: ${time.toString()} in ${process.indexSet.toString()}`);
     if (!c) throw new RangeError(`${time.toString()} is not in the index set of ${process.symbol.toString()}`);
   }
