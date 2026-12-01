@@ -19,6 +19,11 @@ describe('symmetrize', () => {
     expect(s(sj.symmetrize(sj.parse('x**2 + y**2'), [x, y]))).toBe('(s1**2 - 2*s2, 0, ((s1, x + y), (s2, x*y)))');
     expect(s(sj.symmetrize(sj.parse('x + 2*y')))).toBe('(s1, y, ((s1, x + y), (s2, x*y)))');
     expect(s(sj.symmetrize(5))).toBe('(5, 0, ())');
+    // generators given as a list followed by a symbol, or with an absent argument
+    const z = sj.symbol('z');
+    const xyz = '(s1**2 - 2*s2, 0, ((s1, x + y + z), (s2, x*y + x*z + y*z), (s3, x*y*z)))';
+    expect(s(sj.symmetrize(sj.parse('x**2 + y**2 + z**2'), [x, y], z))).toBe(xyz);
+    expect(s(sj.symmetrize(sj.parse('x**2 + y**2'), x, y, undefined))).toBe('(s1**2 - 2*s2, 0, ((s1, x + y), (s2, x*y)))');
   });
   it('formal=False substitutes the polynomials back', () => {
     expect(s(sj.symmetrizeExpr(sj.parse('x**2 + y**2')))).toBe('(-2*x*y + (x + y)**2, 0)');

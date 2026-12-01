@@ -148,6 +148,8 @@ describe("mpmath's inf and nan (MpSpecialValue)", () => {
     expect(E(pow(S.E, f(6)))).toBe('0');
     expect(E(fn('atan', [f(4)]))).toBe('1.57079632679490');
     expect(E(fn('atan', [f(6)]))).toBe('-1.57079632679490');
+    // an undefined part stays undefined (SymPy: atan(f(3)).evalf() = nan)
+    expect(E(fn('atan', [f(3)]))).toBe('nan');
     expect(E(fn('sign', [f(4)]))).toBe('1.00000000000000');
     expect(E(fn('sign', [f(6)]))).toBe('-1.00000000000000');
     // no special-value rule: left unevaluated (SymPy: mathieus(f(4), 1, 1).evalf() is unevaluated)

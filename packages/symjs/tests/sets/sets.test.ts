@@ -695,6 +695,18 @@ describe('Range with symbolic bounds (SymPy 1.14 Range)', () => {
   };
   const L = (s: Sets.SetExpr): string => sj.latex(s);
 
+  it('is empty when an integer start runs away from its infinite stop', () => {
+    // SymPy Range(i, -oo), Range(i, -oo, 2), Range(i, oo, -1)
+    expect([Sets.range(i, sj.S.NegativeInfinity), Sets.range(i, sj.S.NegativeInfinity, 2), Sets.range(i, sj.oo, -1)].map(String)).toEqual(['Range(0, 0, 1)', 'Range(0, 0, 1)', 'Range(0, 0, 1)']);
+  });
+  it('as_relational with a symbolic step and an infinite stop', () => {
+    const s = new sj.Sym('s', { integer: true });
+    const xi = new sj.Sym('x', { integer: true });
+    // SymPy Range(1, -oo, s).as_relational(x) = (s <= -1) & (x <= 1) & Eq(Mod(x - 1, s), 0)
+    expect(String(Sets.asRelational(R(1, sj.S.NegativeInfinity, s), xi))).toBe('(s <= -1) & (x <= 1) & Eq(Mod(x - 1, s), 0)');
+    expect(String(Sets.asRelational(R(1, sj.oo, s), xi))).toBe('(s >= 1) & (x >= 1) & Eq(Mod(x - 1, s), 0)');
+    expect(String(Sets.asRelational(R(0, 10, s), xi))).toBe('Eq(Mod(x, s), 0) & (((s >= 1) & (x >= 0) & (x <= 10 - s)) | ((s <= -1) & (x <= 0) & (x >= 10 - s)))');
+  });
   it('construction', () => {
     // SymPy Range(n), Range(0, n), Range(a, b, 2), Range(a, b, c)
     expect([R(nn), R(0, nn), R(a, b, 2), R(a, b, c)].map(String)).toEqual(['Range(0, n, 1)', 'Range(0, n, 1)', 'Range(a, b, 2)', 'Range(a, b, c)']);
@@ -1447,6 +1459,12 @@ it('renames each component of nested condition-set signatures without capture', 
 describe('membership decided by assumptions (SymPy Interval._contains, FiniteSet._contains)', () => {
   const l = new sj.Sym('l', { positive: true }), n = new sj.Sym('n', { negative: true }), r = new sj.Sym('r', { real: true }), x = new sj.Sym('x');
   const oo = sj.oo;
+  it('compares the elements of a finite set of matrices', () => {
+    // SymPy FiniteSet(A).contains(x) = False, FiniteSet(A, x).contains(1) = Eq(x, 1)
+    const A = sj.MatrixSymbol('A', 2, 2);
+    expect(String(Sets.contains(sj.FiniteSet.of(A), x))).toBe('False');
+    expect(String(Sets.contains(sj.FiniteSet.of(A, x), sj.S.One))).toBe('Eq(x, 1)');
+  });
   it('places a signed symbol in an interval', () => {
     expect(Sets.containsQ(sj.Interval.of(0, oo), l)).toBe(true);
     expect(Sets.containsQ(sj.Interval.open(0, 1), n)).toBe(false);

@@ -983,23 +983,24 @@ function halfRisingTerm(n: number, x: Expr): Expr {
 
 /**
  * The n-th term of the series at 0 of functions without a Maclaurin series, in the form SymPy's
- * taylor_term gives it (Laurent terms of cot and csc, the log term of asec, acsc, asech, acsch).
+ * taylor_term gives it (Laurent terms of cot and csc, the log term of asec, acsc, asech, acsch),
+ * for n >= 0.
  */
 const SERIES_TERMS: Readonly<Record<string, (n: number, x: Expr) => Expr>> = {
-  cot: (n, x) => n === 0 ? pow(x, -1) : n < 0 || n % 2 === 0 ? S.Zero
+  cot: (n, x) => n === 0 ? pow(x, -1) : n % 2 === 0 ? S.Zero
     : mul((n + 1) % 4 === 0 ? 1 : -1, pow(2, n + 1), bernoulliNumber(n + 1), Rational.of(1n, factorialOf(n + 1)), pow(x, n)),
   csc: (n, x) => {
     if (n === 0) return pow(x, -1);
-    if (n < 0 || n % 2 === 0) return S.Zero;
+    if (n % 2 === 0) return S.Zero;
     const k = (n - 1) / 2 + 1;
     return mul(k % 2 === 1 ? 1 : -1, 2, add(pow(2, 2 * k - 1), -1), bernoulliNumber(2 * k), pow(x, 2 * k - 1), Rational.of(1n, factorialOf(2 * k)));
   },
-  log: (n, x) => n < 0 ? S.Zero : mul(Rational.of(n % 2 === 0 ? 1 : -1, n + 1), pow(x, n + 1)),
-  asec: (n, x) => n === 0 ? mul(S.I, log(mul(2, pow(x, -1)))) : n < 0 || n % 2 === 1 ? S.Zero : mul(neg(S.I), halfRisingTerm(n, x)),
-  acsc: (n, x) => n === 0 ? add(mul(S.Pi, S.Half), mul(neg(S.I), log(2)), mul(S.I, log(x))) : n < 0 || n % 2 === 1 ? S.Zero : mul(S.I, halfRisingTerm(n, x)),
-  asech: (n, x) => n === 0 ? log(mul(2, pow(x, -1))) : n < 0 || n % 2 === 1 ? S.Zero : neg(halfRisingTerm(n, x)),
-  acsch: (n, x) => n === 0 ? log(mul(2, pow(x, -1))) : n < 0 || n % 2 === 1 ? S.Zero : mul((n / 2) % 2 === 1 ? 1 : -1, halfRisingTerm(n, x)),
-  fresnelc: (n, x) => n < 0 ? S.Zero : mul(pow(mul(S.Half, S.Pi), 2 * n), pow(x, 4 * n + 1),
+  log: (n, x) => mul(Rational.of(n % 2 === 0 ? 1 : -1, n + 1), pow(x, n + 1)),
+  asec: (n, x) => n === 0 ? mul(S.I, log(mul(2, pow(x, -1)))) : n % 2 === 1 ? S.Zero : mul(neg(S.I), halfRisingTerm(n, x)),
+  acsc: (n, x) => n === 0 ? add(mul(S.Pi, S.Half), mul(neg(S.I), log(2)), mul(S.I, log(x))) : n % 2 === 1 ? S.Zero : mul(S.I, halfRisingTerm(n, x)),
+  asech: (n, x) => n === 0 ? log(mul(2, pow(x, -1))) : n % 2 === 1 ? S.Zero : neg(halfRisingTerm(n, x)),
+  acsch: (n, x) => n === 0 ? log(mul(2, pow(x, -1))) : n % 2 === 1 ? S.Zero : mul((n / 2) % 2 === 1 ? 1 : -1, halfRisingTerm(n, x)),
+  fresnelc: (n, x) => mul(pow(mul(S.Half, S.Pi), 2 * n), pow(x, 4 * n + 1),
     Rational.of(n % 2 === 0 ? 1n : -1n, factorialOf(2 * n) * BigInt(4 * n + 1))),
 };
 

@@ -247,14 +247,15 @@ export function orFn(...xs: readonly BoolLike[]): Expr {
 }
 
 function lattice(op: 'And' | 'Or', xs: readonly Expr[]): Expr {
-  const r = op === 'And' ? coreAnd(...xs) : coreOr(...xs);
+  // And merges equal relations among its flattened arguments in sorted order (coreAnd)
+  if (op === 'And') return coreAnd(...xs);
+  const r = coreOr(...xs);
   if (!isOp(r, op)) return r;
-  // SymPy And looks at the flattened arguments in sorted order, Or at the given arguments in the given order
-  const args = op === 'And' ? r.args : xs;
+  // SymPy Or looks at the given arguments in the given order
   const seen: Rel[] = [];
   const kept: Expr[] = [];
   let dropped = false;
-  for (const x of args) {
+  for (const x of xs) {
     if (x instanceof Rel) {
       const c = relCanonical(x);
       if (seen.some((s) => s.key === c.key)) {
@@ -265,8 +266,7 @@ function lattice(op: 'And' | 'Or', xs: readonly Expr[]): Expr {
     }
     kept.push(x);
   }
-  if (!dropped) return r;
-  return op === 'And' ? coreAnd(...kept) : coreOr(...kept);
+  return dropped ? coreOr(...kept) : r;
 }
 
 /**

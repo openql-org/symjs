@@ -867,17 +867,15 @@ const INVALID_SYMBOLIC = 'Invalid method for symbolic Range';
 const hasSymbol = (e: Expr): boolean => e.freeSymbols().size > 0;
 const integerOrInf = (e: Expr): boolean => isInf(e) || isIntegerQ(e) === true;
 /**
- * The sign of an infinite count (stop - start)/step: oo or -oo, or oo plus finite (integer)
- * terms as SymPy's oo - i; undefined when the count is not known to be infinite.
+ * A count (stop - start)/step known to be oo: oo itself or oo plus finite (integer) terms as SymPy's
+ * oo - i. (A count of -oo is negative, which makes the range empty when it is built.)
  */
-function infSign(e: Expr): 1 | -1 | undefined {
+function infiniteCount(e: Expr): boolean {
   const terms = e instanceof Add ? e.args : [e];
-  const infs = terms.filter(isInf);
-  if (infs.length !== 1 || !terms.every((a) => isInf(a) || isIntegerQ(a) === true)) return undefined;
-  return isOo(first(infs)) ? 1 : -1;
+  return terms.filter(isInf).length === 1 && terms.every((a) => isOo(a) || isIntegerQ(a) === true);
 }
 /** SymPy is_extended_positive of a count. */
-const extPositive = (n: Expr): boolean => isPositive(n) === true || infSign(n) === 1;
+const extPositive = (n: Expr): boolean => isPositive(n) === true || infiniteCount(n);
 
 /**
  * The integers start, start + step, ... below stop. start or stop may be infinite,
@@ -1006,7 +1004,7 @@ export class Range extends SetExpr {
   get size(): Expr {
     if (this.isEmpty) return S.Zero;
     const n = this.count();
-    if (infSign(n) !== undefined) return S.Infinity;
+    if (infiniteCount(n)) return S.Infinity;
     if (isNonNegative(n) === true && this.args.every((a) => isIntegerQ(a) === true)) return impl.abs(fn('floor', [n]));
     throw new RangeError(INVALID_SYMBOLIC);
   }
@@ -1067,7 +1065,7 @@ export class Range extends SetExpr {
     const val = div(add(rv, neg(this.start)), this.step);
     // (SymPy tests n - val >= 0, which takes r[n] for an element: Range(i, i + 6, 2)[3] is i + 6
     // there; the index must be below the size)
-    const rel = infSign(val) !== undefined || (isNonNegative(val) === true && isPositive(add(n, neg(val))) === true);
+    const rel = infiniteCount(val) || (isNonNegative(val) === true && isPositive(add(n, neg(val))) === true);
     if (rel) return rv;
     if (isNonNegative(val) === false || isPositive(add(n, neg(val))) === false) throw new RangeError('Range index out of range');
     throw new RangeError(INVALID_SYMBOLIC);
@@ -1230,13 +1228,15 @@ function rangeAsRelational(r: Range, x: Expr): Expr {
   // (an integer is finite: -oo < x < oo holds, as SymPy's Lt evaluates for a finite x)
   const finite = isIntegerQ(x) === true;
   const lower = (lo: Expr): Expr => (isInf(lo) ? (finite ? S.true : Gt(x, lo)) : Ge(x, lo));
-  const upper = (hi: Expr): Expr => (isInf(hi) ? (finite ? S.true : Lt(x, hi)) : Le(x, hi));
+  // the last element of a symbolic-step range below may be -oo, which no finite x reaches
+  const upper = (hi: Expr): Expr => (isInf(hi) ? (finite && isOo(hi) ? S.true : Lt(x, hi)) : Le(x, hi));
   let cond: Expr;
   try {
     cond = and(lower(inf(r)), upper(sup(r)));
   } catch {
+    // a symbolic step; the start is finite, as the reversed range above has no symbolic step
     const [a, b] = [r.start, add(r.stop, neg(r.step))];
-    cond = or(and(Ge(step, 1), lower(a), upper(b)), and(Le(step, -1), isInf(a) ? Lt(x, a) : Le(x, a), isInf(b) ? Lt(b, x) : Ge(x, b)));
+    cond = or(and(Ge(step, 1), lower(a), upper(b)), and(Le(step, -1), Le(x, a), isInf(b) ? Lt(b, x) : Ge(x, b)));
   }
   return and(inSeq, ints, cond);
 }
@@ -1295,7 +1295,7 @@ export function range(startIn: ExprLike, stopIn?: ExprLike, stepIn: ExprLike = 1
           if (isNegative(add(end, neg(stop))) === true) end = add(end, step);
         } else if (isNegative(add(div(end, stop), -1)) === true) end = add(end, step);
       }
-    } else if (isNegative(n) === true || infSign(n) === -1) nul = true;
+    } else if (isNegative(n) === true) nul = true;
   } else if (isInf(start)) {
     const span = mul(step, add(stop, neg(start)));
     if ((span instanceof Special && span.name === 'nan') || cmpReal(span, S.Zero) !== 1) nul = true;
