@@ -1688,7 +1688,7 @@ describe("sympy/concrete/tests/test_sums_products.py", () => {
     const [x, k] = symbols('x k');
     expect(() => eulerMaclaurin(asInstance(Sum(rational(1), [x, rational(0), rational(1)], [k, rational(0), rational(1)]), Concrete), 0, 0, 0)).toThrow(RangeError);
   });
-  it.fails("test_evalf_euler_maclaurin:473", () => {
+  it("test_evalf_euler_maclaurin:473", () => {
     const k = new Sym('k');
     const unicode = pprintUseUnicode(false);
     try {
@@ -1697,7 +1697,7 @@ describe("sympy/concrete/tests/test_sums_products.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_evalf_euler_maclaurin:474", () => {
+  it("test_evalf_euler_maclaurin:474", () => {
     const k = new Sym('k');
     const unicode = pprintUseUnicode(false);
     try {
@@ -1724,7 +1724,7 @@ describe("sympy/concrete/tests/test_sums_products.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_evalf_euler_maclaurin:478", () => {
+  it("test_evalf_euler_maclaurin:478", () => {
     const k = new Sym('k');
     const unicode = pprintUseUnicode(false);
     try {
@@ -1733,7 +1733,7 @@ describe("sympy/concrete/tests/test_sums_products.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_evalf_euler_maclaurin:479", () => {
+  it("test_evalf_euler_maclaurin:479", () => {
     const k = new Sym('k');
     const unicode = pprintUseUnicode(false);
     try {

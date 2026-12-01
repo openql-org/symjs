@@ -558,13 +558,14 @@ describe('errors of sympify for strings', () => {
     expect(() => sj.parse('x***2')).toThrow(SyntaxError);
     expect(() => sj.parse('2x+1')).toThrow(sj.SympifyError);
   });
-  it('a function that is an operand of arithmetic is a TypeError', async () => {
+  it('a constructor that is an operand of arithmetic is a TypeError', async () => {
     const sj = await import('../../src');
     expect(() => sj.parse('O + 1')).toThrow(TypeError);
-    expect(() => sj.parse('1 + sin')).toThrow(TypeError);
-    expect(() => sj.parse('2*sin')).toThrow(TypeError);
-    expect(String(sj.parse('sin'))).toBe('sin');
-    expect(String(sj.parse('sin + 1', { symbols: { sin: new sj.Sym('s') } }))).toBe('s + 1');
-    expect(String(sj.ex`gamma + 1`)).toBe('gamma + 1');
+    expect(() => sj.parse('1 + O')).toThrow(TypeError);
+    expect(() => sj.parse('2*Sum')).toThrow(TypeError);
+    expect(String(sj.parse('O'))).toBe('O');
+    expect(String(sj.parse('O + 1', { symbols: { O: new sj.Sym('s') } }))).toBe('s + 1');
+    expect(String(sj.parse('beta + 1'))).toBe('beta + 1');
+    expect(String(sj.ex`O + 1`)).toBe('O + 1');
   });
 });

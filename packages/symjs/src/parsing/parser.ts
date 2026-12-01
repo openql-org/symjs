@@ -911,9 +911,9 @@ class Parser {
           this.expect(')');
           return tupleFn ? tupleFn(args) : f(plainArgs(args, t.v));
         }
-        // a function that is an operand of arithmetic: Python cannot add or multiply the function class (O + 1)
-        if (!this.template && (knownFn !== undefined || tupleFn !== undefined) && !this.symbols.has(t.v) && !this.localFns.has(t.v) && (this.arithmeticAt(this.i) || this.arithmeticAt(this.i - 2))) {
-          throw new TypeError(`unsupported operand: the function ${t.v} is not applied at ${t.pos}`);
+        // a constructor (O, Sum, Integral) that is an operand of arithmetic: Python cannot add or multiply the class (O + 1)
+        if (!this.template && tupleFn !== undefined && !this.symbols.has(t.v) && (this.arithmeticAt(this.i) || this.arithmeticAt(this.i - 2))) {
+          throw new TypeError(`unsupported operand: ${t.v} is not applied at ${t.pos}`);
         }
         return this.symbolOf(t.v);
       }
