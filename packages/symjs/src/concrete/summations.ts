@@ -1079,8 +1079,8 @@ function sumTestsConvergence(f: Expr, k: Sym, a: Expr, b: Expr): boolean | undef
     const ratioLimit = seqLimit(mul(f, pow(order, -1)), k);
     return isNumberValue(ratioLimit) && isZeroQ(ratioLimit) === false && fact(ratioLimit, 'finite') === true;
   };
-  // p-series test
-  const pm = order.key === k.key ? S.One : order instanceof Pow && order.base.key === k.key ? order.exp : order.key === S.One.key ? S.Zero : undefined;
+  // p-series test (an order of k or 1 goes to the comparison below with p = -1 or 0)
+  const pm = order instanceof Pow && order.base.key === k.key ? order.exp : undefined;
   if (pm instanceof Rational) {
     if (pm.value < -1) return true;
     if (sameSize()) return false;
