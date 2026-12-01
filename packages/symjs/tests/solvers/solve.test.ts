@@ -1242,10 +1242,11 @@ describe('nsolve by the secant method (mpmath findroot)', () => {
     expect(() => sj.nsolve(sj.parse('(x - 1)*(x - 5/4)'), x, 1)).toThrow('Could not find root using the given solver.');
     expect(String(sj.nsolve(sj.parse('Piecewise((x - 1, x > 0), (x + 1, True))'), x, 3))).toBe('1.00000000000000');
     expect(() => sj.nsolve(sj.parse('x - oo'), x, 1)).toThrow(RangeError);
+    expect(() => sj.nsolve(sj.parse('x - y'), x, 1)).toThrow(TypeError);
   });
   it('finds no exact root of a radical equation with irrational coefficients', async () => {
     const sj = await import('../../src');
     const rhs = sj.parse('-3**(1/3) - (-1)**(3/5)*3**(1/5)');
-    expect(sj.solve(sj.Eq(sj.parse('x**(1/3) - x**(1/5)'), rhs), { check: false })).toEqual([]);
+    expect(sj.solve(sj.Eq(sj.parse('x**(1/3) - x**(1/5)'), rhs), new sj.Sym('x'), { check: false })).toEqual([]);
   });
 });

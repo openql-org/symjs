@@ -45,5 +45,8 @@ describe('sympify strict', () => {
     expect(String(sj.sympify(2, { strict: true }))).toBe('2');
     expect(sj.sympify(null, {})).toBe(null);
     expect(sj.sympify([1], { strict: false })).toHaveLength(1);
+    expect(sj.sympify(new Map([[1, 2]])).size).toBe(1);
+    expect(sj.sympify(new Set([1, 2])).size).toBe(2);
+    expect(() => sj.sympify(new Set([1]), { strict: true })).toThrow(sj.SympifyError);
   });
 });
