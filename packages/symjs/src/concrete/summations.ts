@@ -1072,7 +1072,7 @@ function sumTestsConvergence(f: Expr, k: Sym, a: Expr, b: Expr): boolean | undef
   if (lim !== undefined && oscillates(lim)) return false;
   const limAbs = seqLimit(abs(f), k);
   if (limAbs !== undefined && isZeroQ(limAbs) === false) return false;
-  const order: Expr = unlessNotImplemented(() => first(O(f, [k], S.Infinity).args)) ?? f;
+  const order = first(O(f, [k], S.Infinity).args);
   // The order term bounds |f| from above, which proves convergence; divergence also needs f to be
   // of the exact size of the order term (sin(k)/k is O(1/k) and converges).
   const sameSize = (): boolean => {
