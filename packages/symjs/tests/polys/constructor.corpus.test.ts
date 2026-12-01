@@ -242,10 +242,18 @@ describe("sympy/polys/tests/test_constructor.py", () => {
     expect(sympyStr(Lt(Float.fromPrec({ man: 70835497243044678205433n, exp: -149n }, 80), new Float(1e-14)))).toBe('True');
   });
   it("test_precision:224", () => {
-    expect(sympyStr(new MPContext(53).mpf({ man: 45035996273705n, exp: -52n }).gt(new Float(1e-50)))).toBe('True');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(v1.mpf({ man: 45035996273705n, exp: -52n }).gt(new Float(1e-50)))).toBe('True');
   });
   it("test_precision:228", () => {
-    expect(sympyStr(new MPContext(80).mpf({ man: 15n, exp: -77n }).gt(new Float(1e-50)))).toBe('True');
+    const v1 = new MPContext(80);
+    v1.pretty = false;
+    v1.prec = 80;
+    v1.prec = 80;
+    expect(sympyStr(v1.mpf({ man: 15n, exp: -77n }).gt(new Float(1e-50)))).toBe('True');
   });
   it("test_issue_11538:233", () => {
     expect(sympyStr(ZZ.polyRing(E))).toBe('ZZ[E]');

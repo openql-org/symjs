@@ -1117,7 +1117,7 @@ describe("sympy/polys/tests/test_densebasic.py", () => {
   it("test_dmp_list_terms:665", () => {
     expect(sympyMatches(dmpListTerms([[2, 0, 0, 0], [1, 0, 0, 0, 0, 0], []], 1, ZZ, 'grlex'), '[((1, 5), 1), ((2, 3), 2)]')).toBe(true);
   });
-  // the generated test does not reproduce the replay
+  // the arguments do not type-check against the public API
   //   assert dmp_apply_pairs([1, 2, 3], [4, 5, 6], h, [], 0, ZZ) == [4, 10, 18]
   //   => [4, 10, 18]
   it.todo("test_dmp_apply_pairs:672");
@@ -1129,7 +1129,7 @@ describe("sympy/polys/tests/test_densebasic.py", () => {
   //   assert dmp_apply_pairs([1, 2, 3], [5, 6], h, [], 0, ZZ) == [10, 18]
   //   => [10, 18]
   it.todo("test_dmp_apply_pairs:675");
-  // the generated test does not reproduce the replay
+  // the arguments do not type-check against the public API
   //   assert dmp_apply_pairs(
   //           [[1, 2], [3]], [[4, 5], [6]], h, [], 1, ZZ) == [[4, 10], [18]]
   //   => [[4, 10], [18]]

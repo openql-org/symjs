@@ -382,10 +382,6 @@ describe("doctests of sympy.core.operations", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(mul(x, y).equals(mul(x, y)))).toBe('True');
   });
-  // the registration of a Python handler class in the dispatcher of Add (AssocOpDispatcher), which returns None
-  //   add.register_handlerclass((Add, NewAdd), NewAdd)
-  //   => None
-  it.todo("add.register_handlerclass((Add, NewAdd), NewAdd)");
 });
 
 describe("doctests of sympy.core.singleton", () => {

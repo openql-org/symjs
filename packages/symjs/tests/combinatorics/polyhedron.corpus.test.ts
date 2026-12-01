@@ -101,14 +101,6 @@ describe("doctests of sympy.combinatorics.polyhedron", () => {
     const y = new Sym('y');
     expect(sympyStr(y.equals(y))).toBe('True');
   });
-  // no adapter for .append
-  //   pgroup.append(Permutation((0, 2, 1, 3)))
-  //   => None
-  it.todo("pgroup.append(Permutation((0, 2, 1, 3)))");
-  // no adapter for .append
-  //   pgroup.append(Permutation((2, 0, 3, 1)))
-  //   => None
-  it.todo("pgroup.append(Permutation((2, 0, 3, 1)))");
   it("square.rotate(square.pgroup[0])", () => {
     const v1 = new Polyhedron([rational(1), rational(2), rational(3), rational(4)], [[0, 1, 3, 2]], [new Perm([0, 2, 1, 3]), new Perm([2, 0, 3, 1])]);
     v1.rotate(new Perm([0, 2, 1, 3]));

@@ -441,10 +441,9 @@ describe("sympy/polys/numberfields/tests/test_modules.py", () => {
   it("test_PowerBasis_element__conversions:253", () => {
     expect(sympyStr(makeModElt(new PowerBasis(Poly.from(new Add([rational(1), new Pow(new Dummy('x', {}, 1000000), rational(2)), new Pow(new Dummy('x', {}, 1000000), rational(3)), new Pow(new Dummy('x', {}, 1000000), rational(4)), new Dummy('x', {}, 1000000)]), [new Dummy('x', {}, 1000000)], { domain: 'ZZ', pure: true })), toCol([42n, 30n, 2n, 3n]), 6n).denom)).toBe('6');
   });
-  // the arguments do not type-check against the public API
-  //   raises(StructureError, lambda: eps.to_alg_num())
-  //   => None
-  it.todo("test_PowerBasis_element__conversions:255");
+  it("test_PowerBasis_element__conversions:255", () => {
+    expect(() => asInstance(makeModElt(new PowerBasis(asInstance(Poly.from(new Add([rational(1), new Pow(new Dummy('x', {}, 1000000), rational(2)), new Pow(new Dummy('x', {}, 1000000), rational(3)), new Pow(new Dummy('x', {}, 1000000), rational(4)), new Dummy('x', {}, 1000000)]), [new Dummy('x', {}, 1000000)], { domain: 'ZZ', pure: true }), Poly)), asInstance(toCol([42n, 30n, 2n, 3n]), DomainMatrix), 6n), PowerBasisElement).toAlgNum()).toThrow(StructureError);
+  });
   it("test_Submodule_repr:262", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);

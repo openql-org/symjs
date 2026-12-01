@@ -295,7 +295,7 @@ describe("doctests of sympy.ntheory.factor_", () => {
     expect(sympyStr(pollardPm1(21477639576571, { B: 1787 }))).toBe('4410317');
   });
   it("next(cycle_length(lambda x: (x**2+12)%17, 2))", () => {
-    expect(sympyMatches(asItems(asInstance(cycleLength((p0) => asInstance(asInstance(Lambda([new Dummy('x', {}, 1000000)], asInstance(Mod(asInstance(add(12, asInstance(pow(new Dummy('x', {}, 1000000), 2), Pow)), Add), rational(17)), DefinedFunctionCall)), Lambda).call(p0), Rational), rational(2)), cycleLength).next().value), '(3, 3)')).toBe(true);
+    expect(sympyMatches(asItems(asInstance(cycleLength((p0) => asInstance(asInstance(Lambda([new Dummy('x', {}, 1000000)], asInstance(Mod(asInstance(add(12, asInstance(pow(new Dummy('x', {}, 1000000), 2), Pow)), Add), rational(17)), DefinedFunctionCall)), Lambda).call(p0), Rational), rational(2), {}), cycleLength).next().value), '(3, 3)')).toBe(true);
   });
   it("list(cycle_length(lambda x: (x**2+12)%17, 2, values=True))", () => {
     expect(sympyStr(pyItems(asInstance(cycleLength((p0) => asInstance(asInstance(Lambda([new Dummy('x', {}, 1000000)], asInstance(Mod(asInstance(add(12, asInstance(pow(new Dummy('x', {}, 1000000), 2), Pow)), Add), rational(17)), DefinedFunctionCall)), Lambda).call(p0), Rational), rational(2), { values: true }), cycleLength)))).toBe('[2, 16, 13, 11, 14, 4]');

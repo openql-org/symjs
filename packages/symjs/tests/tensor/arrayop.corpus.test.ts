@@ -995,10 +995,9 @@ describe("sympy/tensor/array/tests/test_immutable_ndim_array.py", () => {
   it("test_ndim_array_initiation:51", () => {
     expect(sympyStr(ImmutableSparseNDimArray([rational(0), rational(0), rational(0), rational(0), rational(0)], [5]).rank())).toBe('1');
   });
-  // the printed result differs (3)
-  //   assert len(n_dim_array) == 3 * 3 * 3 * 3
-  //   => 81
-  it.todo("test_ndim_array_initiation:54");
+  it("test_ndim_array_initiation:54", () => {
+    expect(pyLen(new Array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80], [3, 3, 3, 3]))).toBe(81);
+  });
   it("test_ndim_array_initiation:55", () => {
     expect(sympyMatches(Array([rational(0), rational(1), rational(2), rational(3), rational(4), rational(5), rational(6), rational(7), rational(8), rational(9), rational(10), rational(11), rational(12), rational(13), rational(14), rational(15), rational(16), rational(17), rational(18), rational(19), rational(20), rational(21), rational(22), rational(23), rational(24), rational(25), rational(26), rational(27), rational(28), rational(29), rational(30), rational(31), rational(32), rational(33), rational(34), rational(35), rational(36), rational(37), rational(38), rational(39), rational(40), rational(41), rational(42), rational(43), rational(44), rational(45), rational(46), rational(47), rational(48), rational(49), rational(50), rational(51), rational(52), rational(53), rational(54), rational(55), rational(56), rational(57), rational(58), rational(59), rational(60), rational(61), rational(62), rational(63), rational(64), rational(65), rational(66), rational(67), rational(68), rational(69), rational(70), rational(71), rational(72), rational(73), rational(74), rational(75), rational(76), rational(77), rational(78), rational(79), rational(80)], [3, 3, 3, 3]).shape, '(3, 3, 3, 3)')).toBe(true);
   });
@@ -1008,10 +1007,9 @@ describe("sympy/tensor/array/tests/test_immutable_ndim_array.py", () => {
   it("test_ndim_array_initiation:60", () => {
     expect(pyLen(ImmutableSparseNDimArray([rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0)], [3, 3, 3, 3]).sparseArray)).toBe(0);
   });
-  // the printed result differs (3)
-  //   assert len(sparse_array) == 3 * 3 * 3 * 3
-  //   => 81
-  it.todo("test_ndim_array_initiation:61");
+  it("test_ndim_array_initiation:61", () => {
+    expect(pyLen(ImmutableSparseNDimArray.zeros(3, 3, 3, 3))).toBe(81);
+  });
   it("test_ndim_array_initiation:62", () => {
     expect(sympyMatches(Array([rational(0), rational(1), rational(2), rational(3), rational(4), rational(5), rational(6), rational(7), rational(8), rational(9), rational(10), rational(11), rational(12), rational(13), rational(14), rational(15), rational(16), rational(17), rational(18), rational(19), rational(20), rational(21), rational(22), rational(23), rational(24), rational(25), rational(26), rational(27), rational(28), rational(29), rational(30), rational(31), rational(32), rational(33), rational(34), rational(35), rational(36), rational(37), rational(38), rational(39), rational(40), rational(41), rational(42), rational(43), rational(44), rational(45), rational(46), rational(47), rational(48), rational(49), rational(50), rational(51), rational(52), rational(53), rational(54), rational(55), rational(56), rational(57), rational(58), rational(59), rational(60), rational(61), rational(62), rational(63), rational(64), rational(65), rational(66), rational(67), rational(68), rational(69), rational(70), rational(71), rational(72), rational(73), rational(74), rational(75), rational(76), rational(77), rational(78), rational(79), rational(80)], [3, 3, 3, 3]).shape, '(3, 3, 3, 3)')).toBe(true);
   });
@@ -1030,10 +1028,9 @@ describe("sympy/tensor/array/tests/test_immutable_ndim_array.py", () => {
   it("test_ndim_array_initiation:69", () => {
     expect(sympyStr(Array([rational(2), rational(3), rational(1)], [3]).tolist())).toBe('[2, 3, 1]');
   });
-  // the printed result differs (3)
-  //   assert len(array_with_many_args) == 3 * 3
-  //   => 9
-  it.todo("test_ndim_array_initiation:73");
+  it("test_ndim_array_initiation:73", () => {
+    expect(pyLen(ImmutableSparseNDimArray.zeros(3, 3))).toBe(9);
+  });
   it("test_ndim_array_initiation:74", () => {
     expect(sympyMatches(ImmutableSparseNDimArray([rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0)], [3, 3]).shape, '(3, 3)')).toBe(true);
   });
@@ -1043,10 +1040,9 @@ describe("sympy/tensor/array/tests/test_immutable_ndim_array.py", () => {
   it("test_ndim_array_initiation:76", () => {
     expect(sympyStr(ImmutableSparseNDimArray([rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0)], [3, 3]).rank())).toBe('2');
   });
-  // the printed result differs (3)
-  //   assert len(array_with_long_shape) == 3 * 3
-  //   => 9
-  it.todo("test_ndim_array_initiation:80");
+  it("test_ndim_array_initiation:80", () => {
+    expect(pyLen(ImmutableSparseNDimArray.zeros(3, 3))).toBe(9);
+  });
   it("test_ndim_array_initiation:81", () => {
     expect(sympyMatches(ImmutableSparseNDimArray([rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0)], [3, 3]).shape, '(3, 3)')).toBe(true);
   });
@@ -1120,10 +1116,9 @@ describe("sympy/tensor/array/tests/test_immutable_ndim_array.py", () => {
   it("test_reshape:108", () => {
     expect(sympyStr(Array([rational(0), rational(1), rational(2), rational(3), rational(4), rational(5), rational(6), rational(7), rational(8), rational(9), rational(10), rational(11), rational(12), rational(13), rational(14), rational(15), rational(16), rational(17), rational(18), rational(19), rational(20), rational(21), rational(22), rational(23), rational(24), rational(25), rational(26), rational(27), rational(28), rational(29), rational(30), rational(31), rational(32), rational(33), rational(34), rational(35), rational(36), rational(37), rational(38), rational(39), rational(40), rational(41), rational(42), rational(43), rational(44), rational(45), rational(46), rational(47), rational(48), rational(49)], [5, 5, 2]).rank())).toBe('3');
   });
-  // the printed result differs (5)
-  //   assert len(array) == 50
-  //   => 50
-  it.todo("test_reshape:109");
+  it("test_reshape:109", () => {
+    expect(pyLen(Array([rational(0), rational(1), rational(2), rational(3), rational(4), rational(5), rational(6), rational(7), rational(8), rational(9), rational(10), rational(11), rational(12), rational(13), rational(14), rational(15), rational(16), rational(17), rational(18), rational(19), rational(20), rational(21), rational(22), rational(23), rational(24), rational(25), rational(26), rational(27), rational(28), rational(29), rational(30), rational(31), rational(32), rational(33), rational(34), rational(35), rational(36), rational(37), rational(38), rational(39), rational(40), rational(41), rational(42), rational(43), rational(44), rational(45), rational(46), rational(47), rational(48), rational(49)], [50]).reshape(5, 5, 2))).toBe(50);
+  });
   it("test_getitem:115", () => {
     expect(sympyStr(Array([rational(0), rational(1), rational(2), rational(3), rational(4), rational(5), rational(6), rational(7), rational(8), rational(9), rational(10), rational(11), rational(12), rational(13), rational(14), rational(15), rational(16), rational(17), rational(18), rational(19), rational(20), rational(21), rational(22), rational(23)], [2, 3, 4]).tolist())).toBe('[[[0, 1, 2, 3], [4, 5, 6, 7], [8, 9, 10, 11]], [[12, 13, 14, 15], [16, 17, 18, 19], [20, 21, 22, 23]]]');
   });
@@ -1301,10 +1296,9 @@ describe("sympy/tensor/array/tests/test_immutable_ndim_array.py", () => {
   it("test_iterator:133", () => {
     expect(sympyStr(Array([rational(0), rational(1), rational(2), rational(3)], [2, 2]).get(1))).toBe('[2, 3]');
   });
-  // the printed result differs (2)
-  //   assert len(sparse_array) == 2 * 2
-  //   => 4
-  it.todo("test_sparse:144");
+  it("test_sparse:144", () => {
+    expect(pyLen(new ImmutableSparseNDimArray([0, 0, 0, 1], [2, 2]))).toBe(4);
+  });
   it("test_sparse:146", () => {
     expect(pyLen(ImmutableSparseNDimArray([rational(0), rational(0), rational(0), rational(1)], [2, 2]).sparseArray)).toBe(1);
   });

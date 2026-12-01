@@ -157,7 +157,7 @@ describe("sympy/integrals/tests/test_risch.py", () => {
     const [t, z] = symbols('t z');
     expect(sympyStr(asPoly1t(rational(0), t, z))).toBe('Poly(0, t, z, domain=\'ZZ\')');
   });
-  // a value without provenance ([object Object] Add)
+  // a value that depends on itself
   //   assert derivation(p, DE) == Poly(-20*x**4*t**6 + (2*x**3 + 16*x**4)*t**5 +
   //           (21*x**2 + 12*x**3)*t**4 + (x*Rational(7, 2) - 25*x**2 - 12*x**3)*t**3 +
   //           (-5 - x*Rational(15, 2) + 7*x**2)*t**2 - (3 - 8*x - 10*x**2 - 4*x**3)/(2*x)*t +
@@ -168,16 +168,16 @@ describe("sympy/integrals/tests/test_risch.py", () => {
   //   assert derivation(Poly(1, t), DE) == Poly(0, t)
   //   => Poly(0, t, domain='ZZ')
   it.todo("test_derivation:66");
-  // a value without provenance ([object Object] Add)
+  // a value that depends on itself
   //   assert derivation(Poly(t, t), DE) == DE.d
   //   => Poly(-t**2 - 3/(2*x)*t + 1/(2*x), t, domain='ZZ(x)')
   it.todo("test_derivation:67");
-  // a value without provenance ([object Object] Add)
+  // a value that depends on itself
   //   assert derivation(Poly(t**2 + 1/x*t + (1 - 2*x)/(4*x**2), t), DE) == \
   //           Poly(-2*t**3 - 4/x*t**2 - (5 - 2*x)/(2*x**2)*t - (1 - 2*x)/(2*x**3), t, domain='ZZ(x)')
   //   => Poly(-2*t**3 - 4/x*t**2 + (2*x - 5)/(2*x**2)*t + (2*x - 1)/(2*x**3), t, domain='ZZ(x)')
   it.todo("test_derivation:68");
-  // a value without provenance ([object Object] Mul)
+  // a value that depends on itself
   //   assert derivation(Poly(x*t*t1, t), DE) == Poly(t*t1 + x*t*t1 + t, t)
   //   => Poly((t1*x + t1 + 1)*t, t, domain='ZZ[x,t1]')
   it.todo("test_derivation:71");
@@ -186,7 +186,7 @@ describe("sympy/integrals/tests/test_risch.py", () => {
   //           Poly((1 + t1)*t, t)
   //   => Poly((t1 + 1)*t, t, domain='ZZ[t1]')
   it.todo("test_derivation:72");
-  // a value without provenance ([object Object] Rational)
+  // a value that depends on itself
   //   assert derivation(Poly(x, x), DE) == Poly(1, x)
   //   => Poly(1, x, domain='ZZ')
   it.todo("test_derivation:75");
@@ -202,13 +202,13 @@ describe("sympy/integrals/tests/test_risch.py", () => {
   //   assert derivation(t + 1, DE, basic=True) == t
   //   => t
   it.todo("test_derivation:80");
-  // a value without provenance ([object Object] Add)
+  // a value that depends on itself
   //   assert splitfactor(p, DE) == (Poly(4*x**4*t**3 + (-8*x**3 - 4*x**4)*t**2 +
   //           (4*x**2 + 8*x**3)*t - 4*x**2, t, domain='ZZ(x)'),
   //           Poly(t**2 + 1/x*t + (1 - 2*x)/(4*x**2), t, domain='ZZ(x)'))
   //   => (Poly(4*x**4*t**3 + (-4*x**4 - 8*x**3)*t**2 + (8*x**3 + 4*x**2)*t - 4*x**2, t, domain='ZZ(x)'), Poly(t**2 + 1/x*t + (1 - 2*x)/(4*x**2), t, domain='ZZ(x)'))
   it.todo("test_splitfactor:87");
-  // a value without provenance ([object Object] Rational)
+  // a value that depends on itself
   //   assert splitfactor(Poly(x, t), DE) == (Poly(x, t), Poly(1, t))
   //   => (Poly(x, t, domain='ZZ[x]'), Poly(1, t, domain='ZZ'))
   it.todo("test_splitfactor:90");
@@ -222,7 +222,7 @@ describe("sympy/integrals/tests/test_risch.py", () => {
   //           (((Poly(x*z - x**2 - z*x**3 + x**4, t), 1),), ((Poly(-x**2 + 4*x**2*z**2, t), 1),))
   //   => (((Poly(x**4 - x**3*z - x**2 + x*z, t, domain='ZZ[x,z]'), 1),), ((Poly(4*x**2*z**2 - x**2, t, domain='ZZ[x,z]'), 1),))
   it.todo("test_splitfactor:95");
-  // a value without provenance ([object Object] Rational)
+  // a value without provenance ([object Object] KPoly)
   //   assert splitfactor(Poly(0, t), DE) == (Poly(0, t), Poly(1, t))
   //   => (Poly(0, t, domain='ZZ'), Poly(1, t, domain='ZZ'))
   it.todo("test_splitfactor:97");
@@ -230,14 +230,14 @@ describe("sympy/integrals/tests/test_risch.py", () => {
   //   assert splitfactor_sqf(Poly(0, t), DE) == (((Poly(0, t), 1),), ())
   //   => (((Poly(0, t, domain='ZZ'), 1),), ())
   it.todo("test_splitfactor:98");
-  // a value without provenance ([object Object] Rational)
+  // a value that depends on itself
   //   assert canonical_representation(Poly(x - t, t), Poly(t**2, t), DE) == \
   //           (Poly(0, t, domain='ZZ[x]'), (Poly(0, t, domain='QQ[x]'),
   //           Poly(1, t, domain='ZZ')), (Poly(-t + x, t, domain='QQ[x]'),
   //           Poly(t**2, t)))
   //   => (Poly(0, t, domain='ZZ[x]'), (Poly(0, t, domain='QQ[x]'), Poly(1, t, domain='ZZ')), (Poly(-t + x, t, domain='QQ[x]'), Poly(t**2, t, domain='ZZ')))
   it.todo("test_canonical_representation:103");
-  // a value without provenance ([object Object] Add)
+  // a value that depends on itself
   //   assert canonical_representation(Poly(t**5 + t**3 + x**2*t + 1, t),
   //       Poly((t**2 + 1)**3, t), DE) == \
   //           (Poly(0, t, domain='ZZ[x]'), (Poly(t**5 + t**3 + x**2*t + 1, t, domain='QQ[x]'),
@@ -245,14 +245,14 @@ describe("sympy/integrals/tests/test_risch.py", () => {
   //           (Poly(0, t, domain='QQ[x]'), Poly(1, t, domain='QQ')))
   //   => (Poly(0, t, domain='ZZ[x]'), (Poly(t**5 + t**3 + x**2*t + 1, t, domain='QQ[x]'), Poly(t**6 + 3*t**4 + 3*t**2 + 1, t, domain='QQ')), (Poly(0, t, domain='QQ[x]'), Poly(1, t, domain='QQ')))
   it.todo("test_canonical_representation:108");
-  // a value without provenance ([object Object] Mul)
+  // a value that depends on itself
   //   assert hermite_reduce(Poly(x - t, t), Poly(t**2, t), DE) == \
   //           ((Poly(-x, t, domain='QQ[x]'), Poly(t, t, domain='QQ[x]')),
   //            (Poly(0, t, domain='QQ[x]'), Poly(1, t, domain='QQ[x]')),
   //            (Poly(-x, t, domain='QQ[x]'), Poly(1, t, domain='QQ[x]')))
   //   => ((Poly(-x, t, domain='QQ[x]'), Poly(t, t, domain='QQ[x]')), (Poly(0, t, domain='QQ[x]'), Poly(1, t, domain='QQ[x]')), (Poly(-x, t, domain='QQ[x]'), Poly(1, t, domain='QQ[x]')))
   it.todo("test_hermite_reduce:118");
-  // a value without provenance ([object Object] Add)
+  // a value that depends on itself
   //   assert hermite_reduce(
   //               Poly(x**2*t**5 + x*t**4 - nu**2*t**3 - x*(x**2 + 1)*t**2 - (x**2 - nu**2)*t - x**5/4, t),
   //               Poly(x**2*t**4 + x**2*(x**2 + 2)*t**2 + x**2 + x**4 + x**6/4, t), DE) == \
@@ -262,7 +262,7 @@ describe("sympy/integrals/tests/test_risch.py", () => {
   //            (Poly(x*t + 1, t, domain='ZZ(x,nu)'), Poly(x, t, domain='ZZ(x,nu)')))
   //   => ((Poly(-x**2 - 4, t, domain='ZZ(x,nu)'), Poly(4*t**2 + 2*x**2 + 4, t, domain='ZZ(x,nu)')), (Poly((-2*nu**2 - x**4)*t - 2*x**3 - 2*x, t, domain='ZZ(x,nu)'), Poly(2*x**2*t**2 + x**4 + 2*x**2, t, domain='ZZ(x,nu)')), (Poly(x*t + 1, t, domain='ZZ(x,nu)'), Poly(x, t, domain='ZZ(x,nu)')))
   it.todo("test_hermite_reduce:125");
-  // a value without provenance ([object Object] Add)
+  // a value that depends on itself
   //   assert hermite_reduce(a, d, DE) == \
   //           ((Poly(3*t**2 + t + 3*x, t, domain='ZZ(x)'),
   //             Poly(3*t**4 - 9*x*t**3 + 9*x**2*t**2 - 3*x**3*t, t, domain='ZZ(x)')),
@@ -270,7 +270,7 @@ describe("sympy/integrals/tests/test_risch.py", () => {
   //            (Poly(0, t, domain='ZZ(x)'), Poly(1, t, domain='ZZ(x)')))
   //   => ((Poly(3*t**2 + t + 3*x, t, domain='ZZ(x)'), Poly(3*t**4 - 9*x*t**3 + 9*x**2*t**2 - 3*x**3*t, t, domain='ZZ(x)')), (Poly(0, t, domain='ZZ(x)'), Poly(1, t, domain='ZZ(x)')), (Poly(0, t, domain='ZZ(x)'), Poly(1, t, domain='ZZ(x)')))
   it.todo("test_hermite_reduce:138");
-  // a value without provenance ([object Object] Rational)
+  // a value that depends on itself
   //   assert hermite_reduce(
   //               Poly(-t**2 + 2*t + 2, t, domain='ZZ(x)'),
   //               Poly(-x*t**2 + 2*x*t - x, t, domain='ZZ(x)'), DE) == \
@@ -279,7 +279,7 @@ describe("sympy/integrals/tests/test_risch.py", () => {
   //            (Poly(1, t, domain='ZZ(x)'), Poly(x, t, domain='ZZ(x)')))
   //   => ((Poly(3, t, domain='ZZ(x)'), Poly(t - 1, t, domain='ZZ(x)')), (Poly(0, t, domain='ZZ(x)'), Poly(1, t, domain='ZZ(x)')), (Poly(1, t, domain='ZZ(x)'), Poly(x, t, domain='ZZ(x)')))
   it.todo("test_hermite_reduce:144");
-  // a value without provenance ([object Object] Add)
+  // a value that depends on itself
   //   assert hermite_reduce(
   //               Poly(-x**2*t**6 + (-1 - 2*x**3 + x**4)*t**3 + (-3 - 3*x**4)*t**2 -
   //                   2*x*t - x - 3*x**2, t, domain='ZZ(x)'),
@@ -289,7 +289,7 @@ describe("sympy/integrals/tests/test_risch.py", () => {
   //            (Poly(-1, t, domain='ZZ(x)'), Poly(x**2, t, domain='ZZ(x)')))
   //   => ((Poly(x**3*t + x**4 + 1, t, domain='ZZ(x)'), Poly(x**3*t**3 - x, t, domain='ZZ(x)')), (Poly(0, t, domain='ZZ(x)'), Poly(1, t, domain='ZZ(x)')), (Poly(-1, t, domain='ZZ(x)'), Poly(x**2, t, domain='ZZ(x)')))
   it.todo("test_hermite_reduce:151");
-  // a value without provenance ([object Object] Add)
+  // a value that depends on itself
   //   assert hermite_reduce(
   //               Poly((-2 + 3*x)*t**3 + (-1 + x)*t**2 + (-4*x + 2*x**2)*t + x**2, t),
   //               Poly(x*t**6 - 4*x**2*t**5 + 6*x**3*t**4 - 4*x**4*t**3 + x**5*t**2, t), DE) == \

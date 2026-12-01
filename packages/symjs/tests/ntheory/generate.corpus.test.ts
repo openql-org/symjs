@@ -48,19 +48,17 @@ describe("doctests of sympy.ntheory.generate", () => {
     expect(sympyStr(compositepi(rational(1000)))).toBe('831');
   });
   it("next(cycle_length(func, 4))", () => {
-    expect(sympyMatches(asItems(asInstance(cycleLength((p0) => asInstance(asInstance(Lambda([new Dummy('i', {}, 1000000)], asInstance(Mod(asInstance(add(1, asInstance(pow(new Dummy('i', {}, 1000000), 2), Pow)), Add), rational(51)), DefinedFunctionCall)), Lambda).call(p0), Rational), rational(4)), cycleLength).next().value), '(6, 3)')).toBe(true);
+    expect(sympyMatches(asItems(asInstance(cycleLength((p0) => asInstance(asInstance(Lambda([new Dummy('i', {}, 1000000)], asInstance(Mod(asInstance(add(1, asInstance(pow(new Dummy('i', {}, 1000000), 2), Pow)), Add), rational(51)), DefinedFunctionCall)), Lambda).call(p0), Rational), rational(4), {}), cycleLength).next().value), '(6, 3)')).toBe(true);
   });
   it("list(iter)", () => {
     expect(sympyStr(pyItems(asInstance(cycleLength((p0) => asInstance(asInstance(Lambda([new Dummy('i', {}, 1000000)], asInstance(Mod(asInstance(add(1, asInstance(pow(new Dummy('i', {}, 1000000), 2), Pow)), Add), rational(51)), DefinedFunctionCall)), Lambda).call(p0), Rational), rational(4), { values: true }), cycleLength)))).toBe('[4, 17, 35, 2, 5, 26, 14, 44, 50, 2, 5, 26, 14]');
   });
-  // the arguments do not type-check against the public API
-  //   next(cycle_length(func, 4, nmax = 4))
-  //   => (4, None)
-  it.todo("next(cycle_length(func, 4, nmax = 4))");
-  // the arguments do not type-check against the public API
-  //   list(cycle_length(func, 4, nmax = 4, values=True))
-  //   => [4, 17, 35, 2]
-  it.todo("list(cycle_length(func, 4, nmax = 4, values=True))");
+  it("next(cycle_length(func, 4, nmax = 4))", () => {
+    expect(sympyMatches(asItems(asInstance(cycleLength((p0) => asInstance(asInstance(Lambda([new Dummy('i', {}, 1000000)], asInstance(Mod(asInstance(add(1, asInstance(pow(new Dummy('i', {}, 1000000), 2), Pow)), Add), rational(51)), DefinedFunctionCall)), Lambda).call(p0), Rational), rational(4), { nmax: 4 }), cycleLength).next().value), '(4, None)')).toBe(true);
+  });
+  it("list(cycle_length(func, 4, nmax = 4, values=True))", () => {
+    expect(sympyStr(pyItems(asInstance(cycleLength((p0) => asInstance(asInstance(Lambda([new Dummy('i', {}, 1000000)], asInstance(Mod(asInstance(add(1, asInstance(pow(new Dummy('i', {}, 1000000), 2), Pow)), Add), rational(51)), DefinedFunctionCall)), Lambda).call(p0), Rational), rational(4), { nmax: 4, values: true }), cycleLength)))).toBe('[4, 17, 35, 2]');
+  });
   it("[(i, nextprime(i)) for i in range(10, 15)]", () => {
     expect(sympyStr(nextprime(rational(10)))).toBe('11');
   });
@@ -9598,20 +9596,17 @@ describe("sympy/ntheory/tests/test_generate.py", () => {
     expect(sympyStr(mr(rational(1), [2]))).toBe('False');
   });
   it("test_generate:212", () => {
-    expect(sympyMatches(asItems(asInstance(cycleLength((p0) => asInstance(asInstance(Lambda([new Dummy('i', {}, 1000000)], asInstance(Mod(new Add([rational(1), new Pow(new Dummy('i', {}, 1000000), rational(2))]), rational(51)), DefinedFunctionCall)), Lambda).call(p0), Rational), rational(4)), cycleLength).next().value), '(6, 3)')).toBe(true);
+    expect(sympyMatches(asItems(asInstance(cycleLength((p0) => asInstance(asInstance(Lambda([new Dummy('i', {}, 1000000)], asInstance(Mod(new Add([rational(1), new Pow(new Dummy('i', {}, 1000000), rational(2))]), rational(51)), DefinedFunctionCall)), Lambda).call(p0), Rational), rational(4), {}), cycleLength).next().value), '(6, 3)')).toBe(true);
   });
   it("test_generate:213", () => {
     expect(sympyStr(pyItems(asInstance(cycleLength((p0) => asInstance(asInstance(Lambda([new Dummy('i', {}, 1000000)], asInstance(Mod(new Add([rational(1), new Pow(new Dummy('i', {}, 1000000), rational(2))]), rational(51)), DefinedFunctionCall)), Lambda).call(p0), Rational), rational(4), { values: true }), cycleLength)))).toBe('[4, 17, 35, 2, 5, 26, 14, 44, 50, 2, 5, 26, 14]');
   });
-  // the arguments do not type-check against the public API
-  //   assert next(cycle_length(func, 4, nmax=5)) == (5, None)
-  //   => (5, None)
-  it.todo("test_generate:215");
-  // the arguments do not type-check against the public API
-  //   assert list(cycle_length(func, 4, nmax=5, values=True)) == \
-  //           [4, 17, 35, 2, 5]
-  //   => [4, 17, 35, 2, 5]
-  it.todo("test_generate:216");
+  it("test_generate:215", () => {
+    expect(sympyMatches(asItems(asInstance(cycleLength((p0) => asInstance(asInstance(Lambda([new Dummy('i', {}, 1000000)], asInstance(Mod(new Add([rational(1), new Pow(new Dummy('i', {}, 1000000), rational(2))]), rational(51)), DefinedFunctionCall)), Lambda).call(p0), Rational), rational(4), { nmax: 5 }), cycleLength).next().value), '(5, None)')).toBe(true);
+  });
+  it("test_generate:216", () => {
+    expect(sympyStr(pyItems(asInstance(cycleLength((p0) => asInstance(asInstance(Lambda([new Dummy('i', {}, 1000000)], asInstance(Mod(new Add([rational(1), new Pow(new Dummy('i', {}, 1000000), rational(2))]), rational(51)), DefinedFunctionCall)), Lambda).call(p0), Rational), rational(4), { nmax: 5, values: true }), cycleLength)))).toBe('[4, 17, 35, 2, 5]');
+  });
   it("test_generate:219", () => {
     expect(sympyStr(nextprime(rational(2968)))).toBe('2969');
   });

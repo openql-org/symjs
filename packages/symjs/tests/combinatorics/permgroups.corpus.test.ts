@@ -251,10 +251,9 @@ describe("doctests of sympy.combinatorics.perm_groups", () => {
   it("S.derived_series()[2].is_subgroup(DihedralGroup(2))", () => {
     expect(sympyStr(PermutationGroup([new Perm([3, 2, 1, 0]), new Perm([1, 0, 3, 2])]).isSubgroup(PermutationGroup([new Perm([1, 0, 3, 2]), new Perm([2, 3, 0, 1]), new Perm([3, 2, 1, 0])])))).toBe('True');
   });
-  // a result object that did not come from the library
-  //   list(C.generate(af=True))
-  //   => [[0, 1, 2, 3, 4], [0, 1, 3, 4, 2], [0, 1, 4, 2, 3]]
-  it.todo("list(C.generate(af=True))");
+  it("list(C.generate(af=True))", () => {
+    expect(sympyStr(pyItems(PermutationGroup([new Perm([0, 1, 3, 4, 2]), new Perm([0, 1, 4, 2, 3])]).generate('coset', true)))).toBe('[[0, 1, 2, 3, 4], [0, 1, 3, 4, 2], [0, 1, 4, 2, 3]]');
+  });
   it("p.elements", () => {
     expect(sympyStr(PermutationGroup([new Perm([0, 3, 2, 1]), new Perm([0, 2, 1, 3])]).elements)).toBe('[Permutation(3), Permutation(3)(1, 2), Permutation(1, 3), Permutation(2, 3), Permutation(1, 2, 3), Permutation(1, 3, 2)]');
   });
@@ -273,14 +272,12 @@ describe("doctests of sympy.combinatorics.perm_groups", () => {
   it("_.is_group", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 0, 3, 2]), new Perm([0, 2, 3, 1]), new Perm([0, 3, 1, 2]), new Perm([3, 0, 2, 1]), new Perm([2, 1, 3, 0]), new Perm([3, 2, 1, 0]), new Perm([1, 3, 2, 0]), new Perm([2, 0, 1, 3]), new Perm([3, 1, 0, 2]), new Perm([1, 2, 0, 3]), new Perm([2, 3, 0, 1])]).isGroup)).toBe('True');
   });
-  // a result object that did not come from the library
-  //   list(g.generate_dimino(af=True))
-  //   => [[0, 1, 2, 3], [0, 2, 1, 3], [0, 2, 3, 1], [0, 1, 3, 2], [0, 3, 2, 1], [0, 3, 1, 2]]
-  it.todo("list(g.generate_dimino(af=True))");
-  // a result object that did not come from the library
-  //   list(g.generate_schreier_sims(af=True))
-  //   => [[0, 1, 2, 3], [0, 2, 1, 3], [0, 3, 2, 1], [0, 1, 3, 2], [0, 2, 3, 1], [0, 3, 1, 2]]
-  it.todo("list(g.generate_schreier_sims(af=True))");
+  it("list(g.generate_dimino(af=True))", () => {
+    expect(sympyStr(pyItems(PermutationGroup([new Perm([0, 2, 1, 3]), new Perm([0, 2, 3, 1])]).generateDimino(true)))).toBe('[[0, 1, 2, 3], [0, 2, 1, 3], [0, 2, 3, 1], [0, 1, 3, 2], [0, 3, 2, 1], [0, 3, 1, 2]]');
+  });
+  it("list(g.generate_schreier_sims(af=True))", () => {
+    expect(sympyStr(pyItems(PermutationGroup([new Perm([0, 2, 1, 3]), new Perm([0, 2, 3, 1])]).generateSchreierSims(true)))).toBe('[[0, 1, 2, 3], [0, 2, 1, 3], [0, 3, 2, 1], [0, 1, 3, 2], [0, 2, 3, 1], [0, 3, 1, 2]]');
+  });
   it("G.generators", () => {
     expect(sympyStr(PermutationGroup([new Perm([0, 2, 1]), new Perm([1, 0, 2])]).generators)).toBe('[Permutation(1, 2), Permutation(2)(0, 1)]');
   });
@@ -547,10 +544,9 @@ describe("sympy/combinatorics/tests/test_perm_groups.py", () => {
   it("test_generate:45", () => {
     expect(sympyStr(pyItems(PermutationGroup([new Perm([1, 0])]).generate('dimino')))).toBe('[Permutation(1), Permutation(0, 1)]');
   });
-  // a result object that did not come from the library
-  //   assert len(list(g)) == 360
-  //   => 360
-  it.todo("test_generate:59");
+  it("test_generate:59", () => {
+    expect(pyItems(PermutationGroup([new Perm([2, 0, 1, 3, 4, 5]), new Perm([2, 1, 3, 4, 5, 0])]).generate('coset', true)).length).toBe(360);
+  });
   it("test_order:66", () => {
     expect(sympyStr(PermutationGroup([new Perm([2, 0, 1, 3, 4, 5, 6, 7, 8, 9]), new Perm([2, 1, 3, 4, 5, 6, 7, 8, 9, 0])]).order())).toBe('1814400');
   });
@@ -584,10 +580,9 @@ describe("sympy/combinatorics/tests/test_perm_groups.py", () => {
   it("test_stabilizer:102", () => {
     expect(sympyStr(PermutationGroup([new Perm([3, 7, 2, 6, 1, 5, 0, 4]), new Perm([0, 4, 2, 6, 1, 5, 3, 7]), new Perm([6, 7, 2, 3, 4, 5, 0, 1]), new Perm([3, 1, 2, 0, 7, 5, 6, 4]), new Perm([6, 4, 2, 0, 7, 5, 3, 1])]).order())).toBe('6');
   });
-  // a result object that did not come from the library
-  //   assert v == [[0, 1, 2, 3, 4, 5, 6, 7], [3, 1, 2, 0, 7, 5, 6, 4]]
-  //   => [[0, 1, 2, 3, 4, 5, 6, 7], [3, 1, 2, 0, 7, 5, 6, 4]]
-  it.todo("test_stabilizer:105");
+  it("test_stabilizer:105", () => {
+    expect(sympyStr(pyItems(PermutationGroup([new Perm([3, 1, 2, 0, 7, 5, 6, 4])]).generate('coset', true)))).toBe('[[0, 1, 2, 3, 4, 5, 6, 7], [3, 1, 2, 0, 7, 5, 6, 4]]');
+  });
   it("test_stabilizer:115", () => {
     expect(sympyStr(PermutationGroup([new Perm([0, 1, 2, 3, 4, 5, 19, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 7, 17, 18]), new Perm([0, 1, 2, 3, 4, 5, 6, 7, 9, 18, 16, 11, 12, 13, 14, 15, 8, 17, 10, 19])]).order())).toBe('181440');
   });

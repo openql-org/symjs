@@ -1161,10 +1161,9 @@ describe("sympy/geometry/tests/test_polygon.py", () => {
   //   assert p4 == None
   //   => None
   it.todo("test_cut_section:636");
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: p.cut_section(Line((0, a), slope=0)))
-  //   => None
-  it.todo("test_cut_section:639");
+  it("test_cut_section:639", () => {
+    expect(() => asInstance(Polygon(asInstance(Point2D(rational(0), rational(10), { evaluate: false }), Point2D), asInstance(Point2D(rational(0), rational(0), { evaluate: false }), Point2D), asInstance(Point2D(rational(20), rational(0), { evaluate: false }), Point2D), asInstance(Point2D(rational(20), rational(10), { evaluate: false }), Point2D)), Polygon).cutSection(asInstance(Line2D(asInstance(Point2D(rational(0), rational(20), { evaluate: false }), Point2D), asInstance(Point2D(rational(1), rational(20), { evaluate: false }), Point2D)), Line2D))).toThrow(RangeError);
+  });
   it("test_type_of_triangle:644", () => {
     expect(sympyStr(asInstance(Triangle(asInstance(Point2D(rational(0), rational(0), { evaluate: false }), Point2D), asInstance(Point2D(rational(5), rational(0), { evaluate: false }), Point2D), asInstance(Point2D(rational(2), rational(4), { evaluate: false }), Point2D)), Triangle).isIsosceles())).toBe('True');
   });

@@ -18,14 +18,16 @@ describe("doctests of sympy.categories.diagram_drawing", () => {
   it("print(str(astr)) (3)", () => {
     expect(pyStr(new ArrowStringDescription('mm', '', NoMatch, 'u', 'l', '', '', '_', 'f'))).toBe('\\ar@(u,l)[]_{f}');
   });
-  // the generated test does not reproduce the replay
-  //   print(str(astr))
-  //   => \ar@/^12mm/[dr]_>{f}
-  it.todo("print(str(astr)) (4)");
-  // the generated test does not reproduce the replay
-  //   print(str(astr))
-  //   => \ar@/^12mm/@{-->}[dr]_{f}
-  it.todo("print(str(astr)) (5)");
+  it("print(str(astr)) (4)", () => {
+    const v1 = new ArrowStringDescription('mm', '^', 12, '', '', 'd', 'r', '_', 'f');
+    v1.labelDisplacement = '>';
+    expect(pyStr(v1)).toBe('\\ar@/^12mm/[dr]_>{f}');
+  });
+  it("print(str(astr)) (5)", () => {
+    const v1 = new ArrowStringDescription('mm', '^', 12, '', '', 'd', 'r', '_', 'f');
+    v1.arrowStyle = '{-->}';
+    expect(pyStr(v1)).toBe('\\ar@/^12mm/@{-->}[dr]_{f}');
+  });
   it("(grid.width, grid.height)", () => {
     expect(sympyStr(new DiagramGrid(Diagram([NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), NamedMorphism(new SymObject('B'), new SymObject('C'), 'g')], Dict([])), {}).width)).toBe('2');
   });

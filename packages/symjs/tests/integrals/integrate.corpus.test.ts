@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { allClose, pyHas } from '../sympy-checks';
-import { Add, And, AppliedUndef, ConstantTimesRule, CoordSys3D, Curve, DiracDelta, Dummy, E, Float, Fn, Heaviside, I, Idx, IndexedBase, Integral, LambertW, Lt, Matrix, Mul, O, Or, Piecewise, Poly, Pow, Rational, Relational, S, SingularityFunction, Special, Sum, Sym, URule, add, asDummy, asSum, atoms, comp, derivative, diff, doit, evalf, expand, expandFunc, expandMul, exprEquals, factor, findSubstitutions, fn, fu, gammasimp, heurisch, hyper, integral, integralSteps, integrate, isSame, isZero, lineIntegrate, manualSubs, manualintegrate, meijerg, mul, nan, oo, parse, pi, piecewise, piecewiseFold, pow, pprintUseUnicode, principalValue, rational, rebuild, rischIntegrate, series, simplify, sstr, subs, symbols, together, transformIntegral, trigsimp } from '../../src';
+import { Add, And, AppliedUndef, ConstantTimesRule, CoordSys3D, Curve, DiracDelta, Dummy, E, Float, Fn, Heaviside, I, Idx, IndexedBase, Integral, LambertW, Lt, Matrix, Mul, NotImplementedError, O, Or, Piecewise, Poly, Pow, Rational, Relational, S, SingularityFunction, Special, Sum, Sym, URule, add, asDummy, asSum, atoms, comp, derivative, diff, doit, evalf, expand, expandFunc, expandMul, exprEquals, factor, findSubstitutions, fn, fu, gammasimp, heurisch, hyper, integral, integralSteps, integrate, isSame, isZero, lineIntegrate, manualSubs, manualintegrate, meijerg, mul, nan, oo, parse, pi, piecewise, piecewiseFold, pow, pprintUseUnicode, principalValue, rational, rebuild, rischIntegrate, series, simplify, sstr, subs, symbols, together, transformIntegral, trigsimp } from '../../src';
 import { asInstance, asItems, at, pyEquals, pyIsClose, pyStr, sympyMatches, sympyStr, text } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
@@ -124,10 +124,10 @@ describe("doctests of sympy.integrals.integrals", () => {
     const [x, u] = symbols('x u');
     expect(sympyStr(asInstance(transformIntegral(asInstance(integral(asInstance(mul(x, asInstance(fn('cos', [asInstance(add(-1, asInstance(pow(x, 2), Pow)), Add)], { evaluate: false }), Fn)), Mul), [x, rational(0), rational(1)]), Integral), asInstance(add(-1, asInstance(pow(x, 2), Pow)), Add), u), Integral))).toBe('Integral(cos(u)/2, (u, -1, 0))');
   });
-  // the arguments do not type-check against the public API
-  //   Integral(cos(x**2 - 1), (x, 0, 1)).transform(x**2 - 1, u)
-  //   => None
-  it.todo("Integral(cos(x**2 - 1), (x, 0, 1)).transform(x**2 - 1, u)");
+  it("Integral(cos(x**2 - 1), (x, 0, 1)).transform(x**2 - 1, u)", () => {
+    const [x, u] = symbols('x u');
+    expect(() => transformIntegral(asInstance(integral(asInstance(fn('cos', [asInstance(add(-1, asInstance(pow(x, 2), Pow)), Add)], { evaluate: false }), Fn), [x, rational(0), rational(1)]), Integral), asInstance(add(-1, asInstance(pow(x, 2), Pow)), Add), u)).toThrow(RangeError);
+  });
   it("ui.transform(sqrt(u + 1), x) == i", () => {
     const x = new Sym('x');
     expect(sympyStr(integral(mul(x, fn('cos', [add(-1, pow(x, 2))], { evaluate: false })), [x, rational(0), rational(1)]).equals(integral(mul(x, fn('cos', [add(-1, pow(x, 2))], { evaluate: false })), [x, rational(0), rational(1)])))).toBe('True');
@@ -350,21 +350,21 @@ describe("sympy/integrals/tests/test_integrals.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(asInstance(principalValue(asInstance(integral(new Pow(x, rational(-1)), [y, asInstance(S.NegativeInfinity, Special), oo]), Integral)), Mul))).toBe('oo*sign(1/x)');
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: Integral(g, (x)).principal_value())
-  //   => None
-  it.todo("test_principal_value:70");
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: Integral(g).principal_value())
-  //   => None
-  it.todo("test_principal_value:71");
+  it.fails("test_principal_value:70", () => {
+    const x = new Sym('x');
+    expect(() => asInstance(integral(new Pow(x, rational(-1)), [x]), Integral).principalValue()).toThrow(RangeError);
+  });
+  it.fails("test_principal_value:71", () => {
+    const x = new Sym('x');
+    expect(() => asInstance(integral(new Pow(x, rational(-1)), [x]), Integral).principalValue()).toThrow(RangeError);
+  });
   it("test_principal_value:74", () => {
     expect(sympyStr(together(new Mul([rational(-1, 3), pi, new Pow(rational(3), rational(1, 2))])))).toBe('-sqrt(3)*pi/3');
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: Integral(l, (x, -oo, 1)).principal_value())
-  //   => None
-  it.todo("test_principal_value:75");
+  it("test_principal_value:75", () => {
+    const x = new Sym('x');
+    expect(() => principalValue(asInstance(integral(new Pow(new Add([rational(-1), new Pow(x, rational(3))]), rational(-1)), [x, asInstance(S.NegativeInfinity, Special), rational(1)]), Integral))).toThrow(RangeError);
+  });
   it("test_principal_value:78", () => {
     const x = new Sym('x');
     expect(sympyStr(asInstance(principalValue(asInstance(integral(new Pow(new Add([rational(-1), new Pow(x, rational(2))]), rational(-1)), [x, asInstance(S.NegativeInfinity, Special), oo]), Integral)), Rational))).toBe('0');
@@ -1013,30 +1013,30 @@ describe("sympy/integrals/tests/test_integrals.py", () => {
     const [x, b, s] = symbols('x b s');
     expect(sympyStr(asInstance(transformIntegral(asInstance(integral(x, [x, asInstance(integral(new Pow(E, new Mul([rational(-1), new Pow(x, rational(2))])), [x, asInstance(S.NegativeInfinity, Special), oo]), Integral), b]), Integral), x, new Mul([rational(2), s])), Integral))).toBe('Integral(4*s, (s, Integral(exp(-x**2), (x, -oo, oo))/2, b/2))');
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: i.transform(x, 1))
-  //   => None
-  it.todo("test_transform:501");
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: i.transform(x, s*t))
-  //   => None
-  it.todo("test_transform:502");
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: i.transform(x, -s))
-  //   => None
-  it.todo("test_transform:503");
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: i.transform(x, (s, t)))
-  //   => None
-  it.todo("test_transform:504");
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: i.transform(2*x, 2*s))
-  //   => None
-  it.todo("test_transform:505");
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: i.transform(x**2, s))
-  //   => None
-  it.todo("test_transform:508");
+  it("test_transform:501", () => {
+    const [x, b] = symbols('x b');
+    expect(() => transformIntegral(asInstance(integral(x, [x, asInstance(integral(new Pow(E, new Mul([rational(-1), new Pow(x, rational(2))])), [x, asInstance(S.NegativeInfinity, Special), oo]), Integral), b]), Integral), x, rational(1))).toThrow(RangeError);
+  });
+  it("test_transform:502", () => {
+    const [x, b, s, t] = symbols('x b s t');
+    expect(() => transformIntegral(asInstance(integral(x, [x, asInstance(integral(new Pow(E, new Mul([rational(-1), new Pow(x, rational(2))])), [x, asInstance(S.NegativeInfinity, Special), oo]), Integral), b]), Integral), x, new Mul([s, t]))).toThrow(RangeError);
+  });
+  it("test_transform:503", () => {
+    const [x, b, s] = symbols('x b s');
+    expect(() => transformIntegral(asInstance(integral(x, [x, asInstance(integral(new Pow(E, new Mul([rational(-1), new Pow(x, rational(2))])), [x, asInstance(S.NegativeInfinity, Special), oo]), Integral), b]), Integral), x, new Mul([rational(-1), s]))).toThrow(RangeError);
+  });
+  it("test_transform:504", () => {
+    const [x, b, s, t] = symbols('x b s t');
+    expect(() => transformIntegral(asInstance(integral(x, [x, asInstance(integral(new Pow(E, new Mul([rational(-1), new Pow(x, rational(2))])), [x, asInstance(S.NegativeInfinity, Special), oo]), Integral), b]), Integral), x, s, t)).toThrow(RangeError);
+  });
+  it("test_transform:505", () => {
+    const [x, b, s] = symbols('x b s');
+    expect(() => transformIntegral(asInstance(integral(x, [x, asInstance(integral(new Pow(E, new Mul([rational(-1), new Pow(x, rational(2))])), [x, asInstance(S.NegativeInfinity, Special), oo]), Integral), b]), Integral), new Mul([rational(2), x]), new Mul([rational(2), s]))).toThrow(RangeError);
+  });
+  it("test_transform:508", () => {
+    const [x, s] = symbols('x s');
+    expect(() => transformIntegral(asInstance(integral(new Pow(x, rational(2)), [x, rational(1), rational(2)]), Integral), new Pow(x, rational(2)), s)).toThrow(RangeError);
+  });
   it("test_transform:514", () => {
     const [x, s] = symbols('x s');
     const b = new Sym('b', { positive: true });
@@ -1590,10 +1590,10 @@ describe("sympy/integrals/tests/test_integrals.py", () => {
   it("test_as_sum_midpoint1:833", () => {
     expect(sympyStr(Lt(Float.fromPrec({ man: 15894585950899n, exp: -45n }, 53), new Float(0.5)))).toBe('True');
   });
-  // the arguments do not type-check against the public API
-  //   raises(NotImplementedError, lambda: e.as_sum(4))
-  //   => None
-  it.todo("test_as_sum_midpoint1:836");
+  it("test_as_sum_midpoint1:836", () => {
+    const [x, y] = symbols('x y');
+    expect(() => asSum(asInstance(integral(new Pow(new Add([new Pow(x, rational(3)), new Pow(y, rational(3))]), rational(1, 2)), [x, rational(2), rational(10)], [y, rational(0), rational(10)]), Integral), rational(4), 'midpoint', { evaluate: true })).toThrow(NotImplementedError);
+  });
   it("test_as_sum_midpoint2:842", () => {
     const y = new Sym('y');
     expect(sympyStr(expand(new Pow(new Add([rational(1, 2), y]), rational(2)), {}))).toBe('y**2 + y + 1/4');
@@ -1686,22 +1686,22 @@ describe("sympy/integrals/tests/test_integrals.py", () => {
     const x = new Sym('x');
     expect(sympyStr(asInstance(asSum(asInstance(integral(asInstance(fn('sign', [x]), Fn), [x, rational(0), rational(1)]), Integral), rational(1), 'trapezoid', { evaluate: true }), Rational))).toBe('1/2');
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: e.as_sum(-1))
-  //   => None
-  it.todo("test_as_sum_raises:884");
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: e.as_sum(0))
-  //   => None
-  it.todo("test_as_sum_raises:885");
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: Integral(x).as_sum(3))
-  //   => None
-  it.todo("test_as_sum_raises:886");
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: e.as_sum(oo))
-  //   => None
-  it.todo("test_as_sum_raises:887");
+  it("test_as_sum_raises:884", () => {
+    const [x, y] = symbols('x y');
+    expect(() => asSum(asInstance(integral(new Pow(new Add([x, y]), rational(2)), [x, rational(0), rational(1)]), Integral), rational(-1), 'midpoint', { evaluate: true })).toThrow(RangeError);
+  });
+  it("test_as_sum_raises:885", () => {
+    const [x, y] = symbols('x y');
+    expect(() => asSum(asInstance(integral(new Pow(new Add([x, y]), rational(2)), [x, rational(0), rational(1)]), Integral), rational(0), 'midpoint', { evaluate: true })).toThrow(RangeError);
+  });
+  it("test_as_sum_raises:886", () => {
+    const x = new Sym('x');
+    expect(() => asInstance(integral(x, [x]), Integral).asSum(rational(3))).toThrow(RangeError);
+  });
+  it("test_as_sum_raises:887", () => {
+    const [x, y] = symbols('x y');
+    expect(() => asSum(asInstance(integral(new Pow(new Add([x, y]), rational(2)), [x, rational(0), rational(1)]), Integral), oo, 'midpoint', { evaluate: true })).toThrow(RangeError);
+  });
   it("test_as_sum_raises:888", () => {
     const [x, y] = symbols('x y');
     // @ts-expect-error -- the public types reject the call as well

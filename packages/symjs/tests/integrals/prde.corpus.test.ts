@@ -8,7 +8,7 @@ import { Add, Mul, Poly, PolyMatrix, PolyMatrixRing, Pow, QQ, Sym, rational, sym
 import { pyLen, sympyStr } from '../sympy-str';
 
 describe("sympy/integrals/tests/test_prde.py", () => {
-  // a value without provenance ([object Object] Rational)
+  // a value that depends on itself
   //   assert prde_normal_denom(fa, fd, G, DE) == \
   //           (Poly(x, t, domain='ZZ(x)'), (Poly(1, t, domain='ZZ(x)'), Poly(1, t,
   //               domain='ZZ(x)')), [(Poly(x*t, t, domain='ZZ(x)'),
@@ -16,20 +16,20 @@ describe("sympy/integrals/tests/test_prde.py", () => {
   //                Poly(t**2 + 1, t, domain='ZZ(x)'))], Poly(1, t, domain='ZZ(x)'))
   //   => (Poly(x, t, domain='ZZ(x)'), (Poly(1, t, domain='ZZ(x)'), Poly(1, t, domain='ZZ(x)')), [(Poly(x*t, t, domain='ZZ(x)'), Poly(t**2 + 1, t, domain='ZZ(x)')), (Poly(1, t, domain='ZZ(x)'), Poly(t**2 + 1, t, domain='ZZ(x)'))], Poly(1, t, domain='ZZ(x)'))
   it.todo("test_prde_normal_denom:27");
-  // a value without provenance ([object Object] Add)
+  // a value that depends on itself
   //   assert prde_normal_denom(Poly(x, t), Poly(1, t), G, DE) == \
   //           (Poly(t + 1, t), (Poly((-1 + x)*t + x, t), Poly(1, t, domain='ZZ[x]')), [(Poly(t, t),
   //           Poly(1, t)), (Poly(x*t, t), Poly(1, t, domain='ZZ[x]')), (Poly(x*t**2, t),
   //           Poly(1, t, domain='ZZ[x]'))], Poly(t + 1, t))
   //   => (Poly(t + 1, t, domain='ZZ'), (Poly((x - 1)*t + x, t, domain='ZZ[x]'), Poly(1, t, domain='ZZ[x]')), [(Poly(t, t, domain='ZZ'), Poly(1, t, domain='ZZ')), (Poly(x*t, t, domain='ZZ[x]'), Poly(1, t, domain='ZZ[x]')), (Poly(x*t**2, t, domain='ZZ[x]'), Poly(1, t, domain='ZZ[x]'))], Poly(t + 1, t, domain='ZZ'))
   it.todo("test_prde_normal_denom:35");
-  // a value without provenance ([object Object] Add)
+  // a value that depends on itself
   //   assert prde_special_denom(a, ba, bd, G, DE) == \
   //           (Poly(t + 1, t), Poly(t**2, t), [(Poly(t, t), Poly(1, t)),
   //           (Poly(t**2, t), Poly(1, t)), (Poly(t**3, t), Poly(1, t))], Poly(1, t))
   //   => (Poly(t + 1, t, domain='ZZ'), Poly(t**2, t, domain='ZZ'), [(Poly(t, t, domain='ZZ'), Poly(1, t, domain='ZZ')), (Poly(t**2, t, domain='ZZ'), Poly(1, t, domain='ZZ')), (Poly(t**3, t, domain='ZZ'), Poly(1, t, domain='ZZ'))], Poly(1, t, domain='ZZ'))
   it.todo("test_prde_special_denom:47");
-  // a value without provenance ([object Object] Rational)
+  // a value that depends on itself
   //   assert prde_special_denom(Poly(1, t), Poly(t**2, t), Poly(1, t), G, DE) == \
   //           (Poly(1, t), Poly(t**2 - 1, t), [(Poly(t**2, t), Poly(1, t)),
   //           (Poly(1, t), Poly(1, t))], Poly(t, t))
@@ -53,7 +53,7 @@ describe("sympy/integrals/tests/test_prde.py", () => {
   //           Poly(x**2, t, x))], Poly(1, t))
   //   => (Poly(t + 1, t, domain='ZZ'), Poly(0, t, domain='ZZ[x]'), [(Poly(t + x, t, domain='ZZ[x]'), Poly(x*t, t, domain='ZZ[x]')), (Poly(2*t, t, x, domain='ZZ'), Poly(x**2, t, x, domain='ZZ'))], Poly(1, t, domain='ZZ'))
   it.todo("test_prde_special_denom:65");
-  // a value without provenance ([object Object] Mul)
+  // a value without provenance ([object Object] KPoly)
   //   assert prde_linear_constraints(Poly(1, x), Poly(0, x), G, DE) == \
   //           ((Poly(2*x, x, domain='QQ'), Poly(0, x, domain='QQ'), Poly(0, x, domain='QQ')),
   //               Matrix([[1, 1, -1], [5, 1, 1]], x))
@@ -61,13 +61,13 @@ describe("sympy/integrals/tests/test_prde.py", () => {
   //   [1, 1, -1],
   //   [5, 1,  1]], ring=QQ[x]))
   it.todo("test_prde_linear_constraints:74");
-  // a value without provenance ([object Object] Pow)
+  // a value without provenance ([object Object] KPoly)
   //   assert prde_linear_constraints(Poly(t + 1, t), Poly(t**2, t), G, DE) == \
   //           ((Poly(t, t, domain='QQ'), Poly(t**2, t, domain='QQ'), Poly(t**3, t, domain='QQ')),
   //               Matrix(0, 3, [], t))
   //   => ((Poly(t, t, domain='QQ'), Poly(t**2, t, domain='QQ'), Poly(t**3, t, domain='QQ')), PolyMatrix(0, 3, [], ring=QQ[t]))
   it.todo("test_prde_linear_constraints:79");
-  // a value without provenance ([object Object] Mul)
+  // a value without provenance ([object Object] KPoly)
   //   assert prde_linear_constraints(Poly(1, t), Poly(0, t), G, DE) == \
   //           ((Poly(0, t, domain='QQ[x]'), Poly(0, t, domain='QQ[x]')), Matrix([[2*x, -x]], t))
   //   => ((Poly(0, t, domain='QQ[x]'), Poly(0, t, domain='QQ[x]')), PolyMatrix([[2*x, -x]], ring=ZZ(x)[t]))
@@ -95,7 +95,7 @@ describe("sympy/integrals/tests/test_prde.py", () => {
   //           [Poly(-x**2, t, domain='ZZ(x)'), Poly(0, t, domain='ZZ(x)')], n - 1)
   //   => (Poly(t, t, domain='ZZ'), Poly(0, t, domain='ZZ(x)'), [Poly(2*x, t, domain='ZZ(x)'), Poly(-x, t, domain='ZZ(x)')], [Poly(-x**2, t, domain='ZZ(x)'), Poly(0, t, domain='ZZ(x)')], n - 1)
   it.todo("test_prde_spde:106");
-  // a value without provenance ([object Object] Add)
+  // a value that depends on itself
   //   assert prde_no_cancel_b_large(Poly(1, x), [Poly(x**2, x), Poly(1, x)], 2, DE) == \
   //           ([Poly(x**2 - 2*x + 2, x), Poly(1, x)], Matrix([[1, 0, -1, 0],
   //                                                           [0, 1, 0, -1]], x))
@@ -103,7 +103,7 @@ describe("sympy/integrals/tests/test_prde.py", () => {
   //   [1, 0, -1,  0],
   //   [0, 1,  0, -1]], ring=QQ[x]))
   it.todo("test_prde_no_cancel:115");
-  // a value without provenance ([object Object] Add)
+  // a value that depends on itself
   //   assert prde_no_cancel_b_large(Poly(1, x), [Poly(x**3, x), Poly(1, x)], 3, DE) == \
   //           ([Poly(x**3 - 3*x**2 + 6*x - 6, x), Poly(1, x)], Matrix([[1, 0, -1, 0],
   //                                                                    [0, 1, 0, -1]], x))
@@ -121,7 +121,7 @@ describe("sympy/integrals/tests/test_prde.py", () => {
   //   [1,  0, -1,  0],
   //   [0,  1,  0, -1]], ring=QQ[x]))
   it.todo("test_prde_no_cancel:121");
-  // a value without provenance ([object Object] Add)
+  // a value that depends on itself
   //   assert prde_no_cancel_b_small(Poly(x*t, t), G, 4, DE) == \
   //           ([Poly(t**4/4 - x/12*t**3 + x**2/24*t**2 + (Rational(-11, 12) - x**3/24)*t + x/24, t),
   //           Poly(x/3*t**3 - x**2/6*t**2 + (Rational(-1, 3) + x**3/6)*t - x/6, t), Poly(t, t),
@@ -196,7 +196,7 @@ describe("sympy/integrals/tests/test_prde.py", () => {
     const x = new Sym('x');
     expect(sympyStr(Poly.from(rational(0), [x], { domain: 'QQ', pure: false }).add(Poly.from(new Add([rational(3), new Pow(x, rational(2)), new Mul([rational(-5), x])]), [x], { domain: 'QQ', pure: false })))).toBe('Poly(x**2 - 5*x + 3, x, domain=\'QQ\')');
   });
-  // a value without provenance ([object Object] Add)
+  // a value that depends on itself
   //   assert len(h) == 3
   //   => 3
   it.todo("test_param_rischDE:212");
@@ -240,12 +240,12 @@ describe("sympy/integrals/tests/test_prde.py", () => {
   //           ((Poly(x**2 - x + 2, x), Poly(x - 1, x, domain='QQ')), [2])
   //   => ((Poly(x**2 - x + 2, x, domain='ZZ'), Poly(x - 1, x, domain='QQ')), [2])
   it.todo("test_limited_integrate:245");
-  // a value without provenance ([object Object] Mul)
+  // a value that depends on itself
   //   assert limited_integrate(Poly(5*x**2, x), Poly(3, x), G, DE) == \
   //           ((Poly(5*x**3/9, x), Poly(1, x, domain='QQ')), [0])
   //   => ((Poly(5/9*x**3, x, domain='QQ'), Poly(1, x, domain='QQ')), [0])
   it.todo("test_limited_integrate:249");
-  // a primitive result that no library call returned
+  // set
   //   assert is_log_deriv_k_t_radical(Poly(2*x, x), Poly(1, x), DE) is None
   //   => None
   it.todo("test_is_log_deriv_k_t_radical:256");

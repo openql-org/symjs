@@ -623,10 +623,10 @@ describe("sympy/geometry/tests/test_ellipse.py", () => {
     const x = new Sym('x', { real: true });
     expect(sympyStr(asItems(asInstance(Ellipse(asInstance(Point2D(rational(0), rational(0), { evaluate: false }), Point2D), x, rational(1)), Ellipse).normalLines([new Add([rational(1), x]), 0])))).toBe('[Line2D(Point2D(0, 0), Point2D(1, 0))]');
   });
-  // the arguments do not type-check against the public API
-  //   raises(NotImplementedError, lambda: e.normal_lines((x + 1, 1)))
-  //   => None
-  it.todo("test_ellipse_geom:213");
+  it("test_ellipse_geom:213", () => {
+    const x = new Sym('x', { real: true });
+    expect(() => asInstance(Ellipse(asInstance(Point2D(rational(0), rational(0), { evaluate: false }), Point2D), x, rational(1)), Ellipse).normalLines([new Add([rational(1), x]), 1])).toThrow(NotImplementedError);
+  });
   it("test_ellipse_geom:218", () => {
     expect(sympyStr(asInstance(asInstance(Ellipse(asInstance(Point2D(rational(1), rational(1), { evaluate: false }), Point2D), rational(1), rational(3)), Ellipse).focusDistance, Mul))).toBe('2*sqrt(2)');
   });
@@ -1094,10 +1094,9 @@ describe("sympy/geometry/tests/test_ellipse.py", () => {
   it("test_is_tangent:487", () => {
     expect(sympyStr(asInstance(Ellipse(asInstance(Point2D(rational(0), rational(0), { evaluate: false }), Point2D), rational(3), rational(5)), Ellipse).isTangent(asInstance(Triangle(asInstance(Point2D(rational(3), rational(0), { evaluate: false }), Point2D), asInstance(Point2D(rational(5), rational(7), { evaluate: false }), Point2D), asInstance(Point2D(rational(6), rational(-5), { evaluate: false }), Point2D)), Triangle)))).toBe('False');
   });
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: e1.is_tangent(Point(0, 0, 0)))
-  //   => None
-  it.todo("test_is_tangent:488");
+  it("test_is_tangent:488", () => {
+    expect(() => asInstance(Ellipse(asInstance(Point2D(rational(0), rational(0), { evaluate: false }), Point2D), rational(3), rational(5)), Ellipse).isTangent(asInstance(Point3D(rational(0), rational(0), rational(0), { evaluate: false }), Point3D))).toThrow(TypeError);
+  });
   it("test_is_tangent:489", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => asInstance(Ellipse(asInstance(Point2D(rational(0), rational(0), { evaluate: false }), Point2D), rational(3), rational(5)), Ellipse).isTangent(5)).toThrow(TypeError);

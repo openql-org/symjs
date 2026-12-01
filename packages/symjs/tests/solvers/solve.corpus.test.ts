@@ -440,14 +440,16 @@ describe("doctests of sympy.solvers.solvers", () => {
     const v1 = x;
     expect(sympyStr(solve(add(rational(1, 7), pow(x, rational(1, 3)), mul(-1, pow(x, rational(1, 5)))), v1, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[CRootOf(7*x**5 - 7*x**3 + 1, 1)**15, CRootOf(7*x**5 - 7*x**3 + 1, 2)**15]');
   });
-  // the arguments do not type-check against the public API
-  //   solve(eq, check=False), solve(eq1, check=False)
-  //   => []
-  it.todo("solve(eq, check=False), solve(eq1, check=False)");
-  // the arguments do not type-check against the public API
-  //   solve(eq, check=False), solve(eq1, check=False)
-  //   => []
-  it.todo("solve(eq, check=False), solve(eq1, check=False) (2)");
+  it("solve(eq, check=False), solve(eq1, check=False)", () => {
+    const x = new Sym('x');
+    const v1 = x;
+    expect(sympyStr(solve(Relational(add(pow(x, rational(1, 3)), mul(-1, pow(x, rational(1, 5)))), add(mul(-1, pow(3, rational(1, 3))), mul(-1, pow(-1, rational(3, 5)), pow(3, rational(1, 5)))), '==', { evaluate: false }), v1, { check: false, implicit: false, simplify: true, cubics: true }))).toBe('[]');
+  });
+  it("solve(eq, check=False), solve(eq1, check=False) (2)", () => {
+    const x = new Sym('x');
+    const v1 = x;
+    expect(sympyStr(solve(Relational(add(mul(pow(-1, rational(2, 3)), pow(x, rational(1, 3))), mul(-1, pow(-1, rational(2, 5)), pow(x, rational(1, 5)))), add(mul(-1, pow(3, rational(1, 3))), mul(-1, pow(-1, rational(3, 5)), pow(3, rational(1, 5)))), '==', { evaluate: false }), v1, { check: false, implicit: false, simplify: true, cubics: true }))).toBe('[]');
+  });
   it("[xi.n(chop=1e-9) for xi in xvals if abs(z.subs(x, xi).n()) < 1e-9]", () => {
     expect(sympyStr(Lt(Float.fromPrec({ man: 2444791516079129n, exp: -50n }, 53), new Float(1e-9)))).toBe('False');
   });

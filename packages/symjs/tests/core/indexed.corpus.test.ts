@@ -93,14 +93,14 @@ describe("doctests of sympy.tensor.indexed", () => {
   it("idx = Idx('qwerty'); idx", () => {
     expect(sympyStr(Idx('qwerty'))).toBe('qwerty');
   });
-  // a primitive result that no library call returned
-  //   idx.lower, idx.upper
-  //   => None
-  it.todo("idx.lower, idx.upper");
-  // a primitive result that no library call returned
-  //   idx.lower, idx.upper
-  //   => None
-  it.todo("idx.lower, idx.upper (2)");
+  it("idx.lower, idx.upper", () => {
+    const qwerty = new Sym('qwerty', { integer: true });
+    expect(sympyStr(asInstance(Idx(qwerty), Idx).lower)).toBe('None');
+  });
+  it("idx.lower, idx.upper (2)", () => {
+    const qwerty = new Sym('qwerty', { integer: true });
+    expect(sympyStr(asInstance(Idx(qwerty), Idx).upper)).toBe('None');
+  });
   it("idx = Idx(i, (L, U)); idx", () => {
     const i = new Sym('i', { integer: true });
     const L = new Sym('L', { integer: true });
@@ -152,20 +152,20 @@ describe("doctests of sympy.tensor.indexed", () => {
   it("Idx('j', 5).lower", () => {
     expect(sympyStr(rational(0))).toBe('0');
   });
-  // a primitive result that no library call returned
-  //   Idx('j').lower is None
-  //   => None
-  it.todo("Idx('j').lower is None");
+  it("Idx('j').lower is None", () => {
+    const j = new Sym('j', { integer: true });
+    expect(sympyStr(asInstance(Idx(j), Idx).lower)).toBe('None');
+  });
   it("Idx('j', 2).upper", () => {
     expect(sympyStr(rational(1))).toBe('1');
   });
   it("Idx('j', 5).upper", () => {
     expect(sympyStr(rational(4))).toBe('4');
   });
-  // a primitive result that no library call returned
-  //   Idx('j').upper is None
-  //   => None
-  it.todo("Idx('j').upper is None");
+  it("Idx('j').upper is None", () => {
+    const j = new Sym('j', { integer: true });
+    expect(sympyStr(asInstance(Idx(j), Idx).upper)).toBe('None');
+  });
   it("Indexed('A', i, j)", () => {
     const i = new Sym('i', { integer: true });
     const j = new Sym('j', { integer: true });
@@ -304,10 +304,6 @@ describe("doctests of sympy.tensor.indexed", () => {
     const A = new Sym('A');
     expect(sympyStr(A)).toBe('A');
   });
-  // no adapter for ccode
-  //   ccode(A[i, j, k])
-  //   => A[l*i + m*j + n*k + o]
-  it.todo("ccode(A[i, j, k])");
   it("IndexedBase('A', shape=(x, y)).shape", () => {
     const [A, x, y] = symbols('A x y');
     expect(sympyMatches(new IndexedBase(A, { shape: [x, y] }).shape, '(x, y)')).toBe(true);
@@ -401,14 +397,14 @@ describe("sympy/tensor/tests/test_indexed.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // a primitive result that no library call returned
-  //   assert Idx(i).lower is None
-  //   => None
-  it.todo("test_Idx_bounds:46");
-  // a primitive result that no library call returned
-  //   assert Idx(i).upper is None
-  //   => None
-  it.todo("test_Idx_bounds:47");
+  it("test_Idx_bounds:46", () => {
+    const i = new Sym('i', { integer: true });
+    expect(sympyStr(asInstance(Idx(i), Idx).lower)).toBe('None');
+  });
+  it("test_Idx_bounds:47", () => {
+    const i = new Sym('i', { integer: true });
+    expect(sympyStr(asInstance(Idx(i), Idx).upper)).toBe('None');
+  });
   it("test_Idx_bounds:48", () => {
     expect(sympyStr(rational(0))).toBe('0');
   });
@@ -449,14 +445,14 @@ describe("sympy/tensor/tests/test_indexed.py", () => {
   it("test_Idx_bounds:59", () => {
     expect(sympyStr(oo)).toBe('oo');
   });
-  // a primitive result that no library call returned
-  //   assert Idx(x).lower is None
-  //   => None
-  it.todo("test_Idx_fixed_bounds:64");
-  // a primitive result that no library call returned
-  //   assert Idx(x).upper is None
-  //   => None
-  it.todo("test_Idx_fixed_bounds:65");
+  it("test_Idx_fixed_bounds:64", () => {
+    const x = new Sym('x', { integer: true });
+    expect(sympyStr(asInstance(Idx(x), Idx).lower)).toBe('None');
+  });
+  it("test_Idx_fixed_bounds:65", () => {
+    const x = new Sym('x', { integer: true });
+    expect(sympyStr(asInstance(Idx(x), Idx).upper)).toBe('None');
+  });
   it("test_Idx_fixed_bounds:66", () => {
     expect(sympyStr(rational(0))).toBe('0');
   });

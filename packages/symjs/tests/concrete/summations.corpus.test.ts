@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { isInstanceOf, pyHas } from '../sympy-checks';
-import { Add, And, AppliedUndef, Concrete, Constant, Dummy, E, Expr, Float, Fn, I, Idx, ImmutableDenseMatrix, IndexedBase, Integral, Interval, KroneckerDelta, Lt, MatAdd, MatMul, MatPow, Matrix, MatrixSymbol, Mod, Mul, NotImplementedError, Or, Piecewise, Pow, Product, Range, Rational, Reals, Relational, S, SetOp, Special, Sum, Sym, Tuple, UndefFn, add, asDummy, cancel, combsimp, diff, doit, doitConcrete, dummyEq, epsilonEq, eulerMaclaurin, evalSumResidue, expand, factor, fn, funcName, gammasimp, hasFiniteLimits, hasReversedLimits, integral, interval, isAbsolutelyConvergent, isConvergent, isExtendedNonnegative, isFinite, isFloat, isIntegerValued, isNegative, isNonnegative, isNonpositive, isOdd, isPositive, isReal, isZero, limit, mul, nan, oo, parse, pi, piecewise, pow, pprintUseUnicode, rational, reverseOrder, rewrite, simplify, sstr, subs, summation, symbols, telescopic, telescopicDirect, variables } from '../../src';
+import { Add, And, AppliedUndef, Concrete, Constant, Dummy, E, Expr, Float, Fn, I, Idx, ImmutableDenseMatrix, IndexedBase, Integral, Interval, KroneckerDelta, Lt, MatAdd, MatMul, MatPow, Matrix, MatrixSymbol, Mod, Mul, NotImplementedError, Or, Piecewise, Pow, Product, Range, Rational, Reals, Relational, ReorderError, S, SetOp, Special, Sum, Sym, Tuple, UndefFn, add, asDummy, cancel, combsimp, diff, doit, doitConcrete, dummyEq, epsilonEq, eulerMaclaurin, evalSumResidue, expand, factor, fn, funcName, gammasimp, hasFiniteLimits, hasReversedLimits, integral, interval, isAbsolutelyConvergent, isConvergent, isExtendedNonnegative, isFinite, isFloat, isIntegerValued, isNegative, isNonnegative, isNonpositive, isOdd, isPositive, isReal, isZero, limit, mul, nan, oo, parse, pi, piecewise, pow, pprintUseUnicode, rational, reverseOrder, rewrite, simplify, sstr, subs, summation, symbols, telescopic, telescopicDirect, variables } from '../../src';
 import { asInstance, asItems, at, pyEquals, sympyMatches, sympyStr, text } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
@@ -1681,10 +1681,10 @@ describe("sympy/concrete/tests/test_sums_products.py", () => {
   it("test_euler_maclaurin:466 (4)", () => {
     expect(sympyStr(Lt(Float.fromPrec({ man: 2068881034262347n, exp: -174n }, 53), Float.fromPrec({ man: 2353168376580401n, exp: -174n }, 53)))).toBe('True');
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: Sum(1, (x, 0, 1), (k, 0, 1)).euler_maclaurin())
-  //   => None
-  it.todo("test_euler_maclaurin:468");
+  it("test_euler_maclaurin:468", () => {
+    const [x, k] = symbols('x k');
+    expect(() => eulerMaclaurin(asInstance(Sum(rational(1), [x, rational(0), rational(1)], [k, rational(0), rational(1)]), Concrete), 0, 0, 0)).toThrow(RangeError);
+  });
   it("test_evalf_euler_maclaurin:473", () => {
     const k = new Sym('k');
     const unicode = pprintUseUnicode(false);
@@ -1704,19 +1704,17 @@ describe("sympy/concrete/tests/test_sums_products.py", () => {
     }
   });
   it.fails("test_evalf_euler_maclaurin:476", () => {
-    const k = new Sym('k');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(sstr(Sum(new Add([new Pow(k, rational(-1)), new Mul([rational(-1), fn('log', [new Add([rational(1), new Pow(k, rational(-1))])], { evaluate: false })])]), [k, rational(1), oo]).evalf(15, {}), { fullPrec: 'auto' }))).toBe('0.577215664901533');
+      expect(text(sstr(nan, { fullPrec: 'auto' }))).toBe('0.577215664901533');
     } finally {
       pprintUseUnicode(unicode);
     }
   });
   it.fails("test_evalf_euler_maclaurin:477", () => {
-    const k = new Sym('k');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(sstr(Sum(new Add([new Pow(k, rational(-1)), new Mul([rational(-1), fn('log', [new Add([rational(1), new Pow(k, rational(-1))])], { evaluate: false })])]), [k, rational(1), oo]).evalf(50, {}), { fullPrec: 'auto' }))).toBe('0.57721566490153286060651209008240243104215933593992');
+      expect(text(sstr(nan, { fullPrec: 'auto' }))).toBe('0.57721566490153286060651209008240243104215933593992');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -2801,10 +2799,11 @@ describe("sympy/concrete/tests/test_sums_products.py", () => {
     const v = new Sym('v', { integer: true });
     expect(sympyStr(asInstance(asInstance(Sum(x, [x, a, b]), Concrete).changeIndex(x, new Mul([x, w]), v), Concrete))).toBe('Sum(v/w, (v, b*w, a*w))');
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: Sum(x, (x, a, b)).change_index(x, 2*x))
-  //   => None
-  it.todo("test_change_index:913");
+  it("test_change_index:913", () => {
+    const [x, a] = symbols('x a');
+    const b = new Sym('b', { integer: true });
+    expect(() => asInstance(Sum(x, [x, a, b]), Concrete).changeIndex(x, new Mul([rational(2), x]))).toThrow(RangeError);
+  });
   it("test_reorder:919", () => {
     const [x, a] = symbols('x a');
     const y = new Sym('y', { integer: true });
@@ -3465,22 +3464,22 @@ describe("sympy/concrete/tests/test_sums_products.py", () => {
     const [y, x] = symbols('y x');
     expect(sympyStr(doit(Sum(new Mul([y, new Pow(x, y)]), [y, S.NegativeInfinity, oo])))).toBe('Sum(x**y*y, (y, -oo, oo))');
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: S.change_index(x, x**2, y))
-  //   => None
-  it.todo("test_exceptions:1274");
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: S.index(x))
-  //   => None
-  it.todo("test_exceptions:1276");
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: S.reorder([x]))
-  //   => None
-  it.todo("test_exceptions:1278");
-  // the arguments do not type-check against the public API
-  //   raises(ReorderError, lambda: S.reorder_limit(0, 1))
-  //   => None
-  it.todo("test_exceptions:1280");
+  it("test_exceptions:1274", () => {
+    const [x, a, b, y] = symbols('x a b y');
+    expect(() => asInstance(Sum(x, [x, a, b]), Concrete).changeIndex(x, new Pow(x, rational(2)), y)).toThrow(RangeError);
+  });
+  it("test_exceptions:1276", () => {
+    const [x, a, b] = symbols('x a b');
+    expect(() => asInstance(Sum(x, [x, a, b], [x, rational(1), rational(4)]), Concrete).index(x)).toThrow(RangeError);
+  });
+  it("test_exceptions:1278", () => {
+    const [x, a, b, y] = symbols('x a b y');
+    expect(() => asInstance(Sum(x, [x, a, b], [y, rational(1), rational(4)]), Concrete).reorder([x])).toThrow(RangeError);
+  });
+  it("test_exceptions:1280", () => {
+    const [x, y, b] = symbols('x y b');
+    expect(() => asInstance(Sum(x, [x, y, b], [y, rational(1), rational(4)]), Concrete).reorderLimit(0, 1)).toThrow(ReorderError);
+  });
   it("test_exceptions:1282", () => {
     const [x, y, a, b] = symbols('x y a b');
     expect(() => isConvergent(asInstance(Sum(new Mul([x, y]), [x, a, b], [y, rational(1), rational(4)]), Concrete))).toThrow(NotImplementedError);

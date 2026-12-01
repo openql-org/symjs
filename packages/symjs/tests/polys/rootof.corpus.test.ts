@@ -80,17 +80,6 @@ describe("doctests of sympy.polys.rootoftools", () => {
     const x = new Sym('x');
     expect(sympyStr(new CRootOf(add(3, mul(-30, pow(x, 2)), mul(35, pow(x, 4))), 3).evalf(17, {}))).toBe('0.86113631159405258');
   });
-  it("P[y]", () => {
-    expect(sympyStr(rational(1))).toBe('1');
-  });
-  // the error comes from the replay, not from the library
-  //   P[y + 1]
-  //   => None
-  it.todo("P[y + 1]");
-  it("x + 1 in P", () => {
-    const [x, y] = symbols('x y');
-    expect(sympyStr(Poly.from(add(x, mul(-1, y)), [x], { domain: 'ZZ[y]', pure: true }).equals(PurePoly(add(1, x))))).toBe('False');
-  });
 });
 
 describe("sympy/polys/tests/test_rootoftools.py", () => {

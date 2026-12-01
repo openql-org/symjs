@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { ANP, Add, AlgebraicNumber, E, I, Mul, Perm, PermutationGroup, Poly, Pow, PythonMPQ, QQ, S6TransitiveSubgroups, Sym, add, cancel, exp, factor, gcd, isAlgebraic, minimalPolynomial, mul, pi, pow, pprintUseUnicode, primitiveElement, rational } from '../../../src';
-import { asInstance, sympyMatches, sympyStr } from '../../sympy-str';
+import { asInstance, pyStr, sympyMatches, sympyStr, text } from '../../sympy-str';
 import { equivalent } from '../../sympy-equivalent';
 
 describe("doctests of sympy.polys.domains.algebraicfield", () => {
@@ -173,8 +173,13 @@ describe("doctests of sympy.polys.domains.algebraicfield", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the printed result differs (1/2 + sqrt(5)/2)
-  //   print(B2[1])
-  //   => alpha/2 + 1/2
-  it.todo("print(B2[1])");
+  it("print(B2[1])", () => {
+    const alpha = new Sym('alpha');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pyStr(new AlgebraicNumber(new AlgebraicNumber(pow(5, rational(1, 2)), [rational(1), rational(0)], { alias: alpha }), [rational(1, 2), rational(1, 2)], { alias: alpha })))).toBe('alpha/2 + 1/2');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
 });

@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { MyOp, charGenerator, ge, isRationalKey, len, modTwo, negative } from '../sympy-checks';
-import { Float, GeneratorType, Matrix, RGSEnum, RGSUnrank, S, Sym, asBaseExp, binaryPartitions, capture, commonPrefix, commonSuffix, connectedComponents, dictMerge, exp, flatten, fn, generateBell, generateDerangements, generateInvolutions, generateOrientedForest, group, hasDups, hasVariety, ibin, iproduct, isPalindromic, isSequence, iterable, kbins, leastRotation, minlex, mul, multiset, multisetCombinations, multisetDerangements, multisetPartitions, multisetPermutations, necklaces, numberedSymbols, orderedPartitions, partitions, permuteSigns, pi, postfixes, pow, pprintUseUnicode, prefixes, pretty, printNonzero, rational, reshape, rotateLeft, rotateRight, rotations, runs, sequencePartitions, sequencePartitionsEmpty, sift, signedPermutations, sqrt, stronglyConnectedComponents, subsets, symbols, take, topologicalSort, unflatten, uniq, variations } from '../../src';
+import { Dummy, Float, GeneratorType, Lambda, Matrix, Mod, Mul, RGSEnum, RGSUnrank, Rational, S, Sym, asBaseExp, binaryPartitions, capture, commonPrefix, commonSuffix, connectedComponents, dictMerge, exp, flatten, fn, generateBell, generateDerangements, generateInvolutions, generateOrientedForest, group, hasDups, hasVariety, ibin, iproduct, isPalindromic, isSequence, iterable, kbins, leastRotation, minlex, mul, multiset, multisetCombinations, multisetDerangements, multisetPartitions, multisetPermutations, necklaces, numberedSymbols, orderedPartitions, partitions, permuteSigns, pi, postfixes, pow, pprintUseUnicode, prefixes, pretty, printNonzero, rational, reshape, rotateLeft, rotateRight, rotations, runs, sequencePartitions, sequencePartitionsEmpty, sift, signedPermutations, sqrt, stronglyConnectedComponents, subsets, symbols, take, topologicalSort, unflatten, uniq, variations } from '../../src';
 import { at, pyItems, sympyMatches, sympyStr, text } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
@@ -283,10 +283,6 @@ describe("doctests of sympy.utilities.iterables", () => {
   it("list(multiset_partitions([1, 2, 3, 4], 1))", () => {
     expect(sympyStr(pyItems(multisetPartitions([1, 2, 3, 4], 1)))).toBe('[[[1, 2, 3, 4]]]');
   });
-  // a Python list method (list.sort returns None), not a SymPy call
-  //   a.sort()
-  //   => None
-  it.todo("a.sort()");
   it("list(multiset_partitions(a, 2)) == ans", () => {
     expect(sympyStr(pyItems(multisetPartitions([1, 1, 2, 2], 2)))).toBe('[[[1, 1, 2], [2]], [[1, 1], [2, 2]], [[1, 2, 2], [1]], [[1, 2], [1, 2]]]');
   });
@@ -826,10 +822,9 @@ describe("sympy/utilities/tests/test_iterables.py", () => {
     const C1 = new Sym('C1');
     expect(sympyStr(numberedSymbols('C', { start: 1, exclude: [C1] }).next().value)).toBe('C2');
   });
-  // the generated test does not reproduce the replay
-  //   assert sift(list(range(5)), lambda _: _ % 2) == {1: [1, 3], 0: [0, 2, 4]}
-  //   => {1: [1, 3], 0: [0, 2, 4]}
-  it.todo("test_sift:209");
+  it("test_sift:209", () => {
+    expect(sympyMatches(sift([0, 1, 2, 3, 4], (p0) => Lambda([new Dummy('_', {}, 1000000)], Mod(new Dummy('_', {}, 1000000), rational(2))).call(Rational.of(BigInt(p0)))), '{1: [1, 3], 0: [0, 2, 4]}')).toBe(true);
+  });
   // a callback whose invocations return different values
   //   assert sift([x, y], lambda _: _.has(x)) == {False: [y], True: [x]}
   //   => {False: [y], True: [x]}
@@ -837,21 +832,17 @@ describe("sympy/utilities/tests/test_iterables.py", () => {
   it("test_sift:211", () => {
     expect(sympyStr(sift([1], (_p0) => false))).toBe('{False: [1]}');
   });
-  // the generated test does not reproduce the replay
-  //   assert sift([0, 1, 2, 3], lambda x: x % 2, binary=True) == (
-  //           [1, 3], [0, 2])
-  //   => ([1, 3], [0, 2])
-  it.todo("test_sift:212");
+  it("test_sift:212", () => {
+    expect(sympyMatches(sift([0, 1, 2, 3], (p0) => Lambda([new Dummy('x', {}, 1000000)], Mod(new Dummy('x', {}, 1000000), rational(2))).call(Rational.of(BigInt(p0))), { binary: true }), '([1, 3], [0, 2])')).toBe(true);
+  });
   // a callback whose invocations return different values
   //   assert sift([0, 1, 2, 3], lambda x: x % 3 == 1, binary=True) == (
   //           [1], [0, 2, 3])
   //   => ([1], [0, 2, 3])
   it.todo("test_sift:214");
-  // the generated test does not reproduce the replay
-  //   raises(ValueError, lambda:
-  //           sift([0, 1, 2, 3], lambda x: x % 3, binary=True))
-  //   => None
-  it.todo("test_sift:216");
+  it("test_sift:216", () => {
+    expect(() => sift([0, 1, 2, 3], (p0) => Lambda([new Dummy('x', {}, 1000000)], Mod(new Dummy('x', {}, 1000000), rational(3))).call(Rational.of(BigInt(p0))), { binary: true })).toThrow(RangeError);
+  });
   // a value without provenance ([object Generator] )
   //   assert take(X, 5) == list(symbols('x0:5'))
   //   => [x0, x1, x2, x3, x4]
@@ -914,11 +905,9 @@ describe("sympy/utilities/tests/test_iterables.py", () => {
   it("test_topological_sort:264", () => {
     expect(sympyStr(topologicalSort([[2, 3, 5, 7, 8, 9, 10, 11], [[7, 11], [7, 8], [5, 11], [3, 8], [3, 10], [11, 2], [11, 9], [11, 10], [8, 9]]]))).toBe('[3, 5, 7, 8, 11, 2, 9, 10]');
   });
-  // the generated test does not reproduce the replay
-  //   assert topological_sort((V, E), key=lambda v: -v) == \
-  //           [7, 5, 11, 3, 10, 8, 9, 2]
-  //   => [7, 5, 11, 3, 10, 8, 9, 2]
-  it.todo("test_topological_sort:265");
+  it("test_topological_sort:265", () => {
+    expect(sympyStr(topologicalSort([[2, 3, 5, 7, 8, 9, 10, 11], [[7, 11], [7, 8], [5, 11], [3, 8], [3, 10], [11, 2], [11, 9], [11, 10], [8, 9]]], (p0) => Lambda([new Dummy('v', {}, 1000000)], new Mul([rational(-1), new Dummy('v', {}, 1000000)])).call(Rational.of(BigInt(p0)))))).toBe('[7, 5, 11, 3, 10, 8, 9, 2]');
+  });
   it("test_topological_sort:268", () => {
     expect(() => topologicalSort([[2, 3, 5, 7, 8, 9, 10, 11], [[7, 11], [7, 8], [5, 11], [3, 8], [3, 10], [11, 2], [11, 9], [11, 10], [8, 9], [10, 7]]])).toThrow(RangeError);
   });
@@ -1241,35 +1230,21 @@ describe("sympy/utilities/tests/test_iterables.py", () => {
   it("test_partitions:476 (2)", () => {
     expect(sympyStr(pyItems(partitions(6, { m: 2, k: 0, size: true })), 'lt')).toBe('[(0, {})]');
   });
-  // the printed result differs ([{2: 3}, {2: 2, 1: 2}, {2: 1, 1: 4}, {1:)
-  //   assert list(partitions(6, k=2)) == [
-  //           {2: 3}, {1: 2, 2: 2}, {1: 4, 2: 1}, {1: 6}]
-  //   => [{2: 3}, {1: 2, 2: 2}, {1: 4, 2: 1}, {1: 6}]
-  it.todo("test_partitions:478");
-  // the printed result differs ([{3: 2}, {3: 1, 2: 1, 1: 1}, {3: 1, 1: 3)
-  //   assert list(partitions(6, k=3)) == [
-  //           {3: 2}, {1: 1, 2: 1, 3: 1}, {1: 3, 3: 1}, {2: 3}, {1: 2, 2: 2},
-  //           {1: 4, 2: 1}, {1: 6}]
-  //   => [{3: 2}, {1: 1, 2: 1, 3: 1}, {1: 3, 3: 1}, {2: 3}, {1: 2, 2: 2}, {1: 4, 2: 1}, {1: 6}]
-  it.todo("test_partitions:481");
-  // the printed result differs ([{4: 2}, {4: 1, 3: 1, 1: 1}, {4: 1, 2: 2)
-  //   assert list(partitions(8, k=4, m=3)) == [
-  //           {4: 2}, {1: 1, 3: 1, 4: 1}, {2: 2, 4: 1}, {2: 1, 3: 2}] == [
-  //           i for i in partitions(8, k=4, m=3) if all(k <= 4 for k in i)
-  //           and sum(i.values()) <=3]
-  //   => [{4: 2}, {1: 1, 3: 1, 4: 1}, {2: 2, 4: 1}, {2: 1, 3: 2}]
-  it.todo("test_partitions:485");
-  // the printed result differs ([{3: 1}, {2: 1, 1: 1}])
-  //   assert list(partitions(S(3), m=2)) == [
-  //           {3: 1}, {1: 1, 2: 1}]
-  //   => [{3: 1}, {1: 1, 2: 1}]
-  it.todo("test_partitions:490");
-  // the printed result differs ([{3: 1, 1: 1}, {2: 2}, {2: 1, 1: 2}, {1:)
-  //   assert list(partitions(4, k=3)) == [
-  //           {1: 1, 3: 1}, {2: 2}, {1: 2, 2: 1}, {1: 4}] == [
-  //           i for i in partitions(4) if all(k <= 3 for k in i)]
-  //   => [{1: 1, 3: 1}, {2: 2}, {1: 2, 2: 1}, {1: 4}]
-  it.todo("test_partitions:493");
+  it("test_partitions:478", () => {
+    expect(sympyMatches(pyItems(partitions(6, { m: null, k: 2 })), '[{2: 3}, {1: 2, 2: 2}, {1: 4, 2: 1}, {1: 6}]')).toBe(true);
+  });
+  it("test_partitions:481", () => {
+    expect(sympyMatches(pyItems(partitions(6, { m: null, k: 3 })), '[{3: 2}, {1: 1, 2: 1, 3: 1}, {1: 3, 3: 1}, {2: 3}, {1: 2, 2: 2}, {1: 4, 2: 1}, {1: 6}]')).toBe(true);
+  });
+  it("test_partitions:485", () => {
+    expect(sympyMatches(pyItems(partitions(8, { m: 3, k: 4 })), '[{4: 2}, {1: 1, 3: 1, 4: 1}, {2: 2, 4: 1}, {2: 1, 3: 2}]')).toBe(true);
+  });
+  it("test_partitions:490", () => {
+    expect(sympyMatches(pyItems(partitions(3, { m: 2, k: null })), '[{3: 1}, {1: 1, 2: 1}]')).toBe(true);
+  });
+  it("test_partitions:493", () => {
+    expect(sympyMatches(pyItems(partitions(4, { m: null, k: 3 })), '[{1: 1, 3: 1}, {2: 2}, {1: 2, 2: 1}, {1: 4}]')).toBe(true);
+  });
   it("test_partitions:506", () => {
     expect(sympyStr(RGSUnrank(0, 2))).toBe('[0, 0]');
   });

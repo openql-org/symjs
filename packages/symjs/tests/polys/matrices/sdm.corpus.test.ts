@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { DDM, DMBadInputError, DMDomainError, DMShapeError, Dummy, EXRAW, Lambda, Matrix, Mul, Poly, PythonMPQ, QQ, Rational, S, SDM, Sym, ZZ, oo, pprintUseUnicode, rational, rref, sdmBerk, sdmIrref, sdmRrefDen, slice } from '../../../src';
-import { asInstance, asItems, asMap, at, pyDict, pyStr, sympyMatches, sympyStr } from '../../sympy-str';
+import { asInstance, asItems, asMap, at, pyDict, pyItems, pyStr, sympyMatches, sympyStr } from '../../sympy-str';
 
 describe("doctests of sympy.polys.matrices.sdm", () => {
   it("A", () => {
@@ -78,14 +78,12 @@ describe("doctests of sympy.polys.matrices.sdm", () => {
   it("A.inv()", () => {
     expect(sympyStr(SDM.fromList([[QQ.fromSympy(rational(1)), QQ.fromSympy(rational(2))], [QQ.fromSympy(rational(3)), QQ.fromSympy(rational(4))]], [2, 2], QQ).inv())).toBe('{0: {0: -2, 1: 1}, 1: {0: 3/2, 1: -1/2}}');
   });
-  // the printed result differs ([[[0, 1], 2], [[1, 0], 3]])
-  //   list(A.iter_items())
-  //   => [((0, 1), MPQ(2,1)), ((1, 0), MPQ(3,1))]
-  it.todo("list(A.iter_items())");
-  // the printed result differs ([2, 3])
-  //   list(A.iter_values())
-  //   => [MPQ(2,1), MPQ(3,1)]
-  it.todo("list(A.iter_values())");
+  it("list(A.iter_items())", () => {
+    expect(sympyMatches(pyItems(SDM.fromList([[QQ.fromSympy(rational(0)), QQ.fromSympy(rational(2))], [QQ.fromSympy(rational(3)), QQ.fromSympy(rational(0))]], [2, 2], QQ).iterItems()), '[((0, 1), MPQ(2,1)), ((1, 0), MPQ(3,1))]')).toBe(true);
+  });
+  it("list(A.iter_values())", () => {
+    expect(sympyMatches(pyItems(SDM.fromList([[QQ.fromSympy(rational(0)), QQ.fromSympy(rational(2))], [QQ.fromSympy(rational(3)), QQ.fromSympy(rational(0))]], [2, 2], QQ).iterValues()), '[MPQ(2,1), MPQ(3,1)]')).toBe(true);
+  });
   it("A.lu()", () => {
     expect(sympyMatches(SDM.fromList([[QQ.fromSympy(rational(1)), QQ.fromSympy(rational(2))], [QQ.fromSympy(rational(3)), QQ.fromSympy(rational(4))]], [2, 2], QQ).lu(), '(SDM({0: {0: MPQ(1,1)}, 1: {0: MPQ(3,1), 1: MPQ(1,1)}}, (2, 2), QQ), SDM({0: {0: MPQ(1,1), 1: MPQ(2,1)}, 1: {1: MPQ(-2,1)}}, (2, 2), QQ), [])')).toBe(true);
   });

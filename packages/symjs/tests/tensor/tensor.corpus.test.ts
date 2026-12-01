@@ -121,14 +121,6 @@ describe("doctests of sympy.tensor.tensor", () => {
     const dim_L = new Sym('dim_L');
     expect(sympyStr(asItems(asInstance(TensorElement(new Tensor(asInstance(TensorHead('A', [asInstance(TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType), asInstance(TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType)], new TensorSymmetry(2, 1), asInstance(S.Zero, Rational)), TensorHead), [asInstance(TensorIndex('i', asInstance(TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType), true), TensorIndex), asInstance(TensorIndex('j', asInstance(TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType), true), TensorIndex)]), new Map([[asInstance(TensorIndex('i', asInstance(TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType), true), TensorIndex), rational(2)]])), TensorElement).getFreeIndices()))).toBe('[j]');
   });
-  // a primitive result that no library call returned
-  //   repl.update({F(-i0, -i1): [
-  //   [0, Ex/c, Ey/c, Ez/c],
-  //   [-Ex/c, 0, -Bz, By],
-  //   [-Ey/c, Bz, 0, -Bx],
-  //   [-Ez/c, -By, Bx, 0]]})
-  //   => None
-  it.todo("repl.update({F(-i0, -i1): [");
   it("F(i0, i1).replace_with_arrays(repl, [i0, i1])", () => {
     const [dim_L, E_x, E_y, E_z, B_z, B_y, B_x] = symbols('dim_L E_x E_y E_z B_z B_y B_x');
     const c = new Sym('c', { positive: true });
@@ -139,10 +131,6 @@ describe("doctests of sympy.tensor.tensor", () => {
     const c = new Sym('c', { positive: true });
     expect(sympyStr(new Tensor(TensorHead('F', [TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, -1), S.Zero), [TensorIndex('i0', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('i1', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), false)]).replaceWithArrays(new Map<ExtensionExpr, ((number | Expr)[])[] | Matrix>([[TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), Matrix.of([[rational(1), rational(0), rational(0), rational(0)], [rational(0), rational(-1), rational(0), rational(0)], [rational(0), rational(0), rational(-1), rational(0)], [rational(0), rational(0), rational(0), rational(-1)]])], [new Tensor(TensorHead('F', [TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, -1), S.Zero), [TensorIndex('i0', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), false), TensorIndex('i1', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), false)]), [[0, mul(E_x, pow(c, -1)), mul(E_y, pow(c, -1)), mul(E_z, pow(c, -1))], [mul(-1, E_x, pow(c, -1)), 0, mul(-1, B_z), B_y], [mul(-1, E_y, pow(c, -1)), B_z, 0, mul(-1, B_x)], [mul(-1, E_z, pow(c, -1)), mul(-1, B_y), B_x, 0]]]]), [TensorIndex('i0', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('i1', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), false)]))).toBe('[[0, E_x/c, E_y/c, E_z/c], [E_x/c, 0, B_z, -B_y], [E_y/c, -B_z, 0, B_x], [E_z/c, B_y, -B_x, 0]]');
   });
-  // a primitive result that no library call returned
-  //   repl.update({P(i0): [E, px, py, pz]})
-  //   => None
-  it.todo("repl.update({P(i0): [E, px, py, pz]})");
   it("P(i0).replace_with_arrays(repl, [i0])", () => {
     const [dim_L, E_x, E_y, E_z, B_z, B_y, B_x] = symbols('dim_L E_x E_y E_z B_z B_y B_x');
     const c = new Sym('c', { positive: true });
@@ -3555,18 +3543,17 @@ describe("sympy/tensor/tests/test_tensor.py", () => {
   //   assert expr._extract_data(repl) == ([], 4)
   //   => ([], 4)
   it.todo("test_tensor_replacement:1993");
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: expr.replace_with_arrays(repl, [j]))
-  //   => None
-  it.todo("test_tensor_replacement:1998");
+  it("test_tensor_replacement:1998", () => {
+    const dim_L = new Sym('dim_L');
+    expect(() => asInstance(mul(new Tensor(asInstance(TensorHead('A', [asInstance(TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType)], new TensorSymmetry(1, 0), asInstance(S.Zero, Rational)), TensorHead), [asInstance(TensorIndex('i', asInstance(TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType), true), TensorIndex)]), new Tensor(asInstance(TensorHead('A', [asInstance(TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType)], new TensorSymmetry(1, 0), asInstance(S.Zero, Rational)), TensorHead), [asInstance(TensorIndex('j', asInstance(TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType), true), TensorIndex)])), TensMul).replaceWithArrays(new Map([[new Tensor(asInstance(TensorHead('A', [asInstance(TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType)], new TensorSymmetry(1, 0), asInstance(S.Zero, Rational)), TensorHead), [asInstance(TensorIndex('i', asInstance(TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType), true), TensorIndex)]), [1, 2]]]), [asInstance(TensorIndex('j', asInstance(TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType), true), TensorIndex)])).toThrow(RangeError);
+  });
   it("test_tensor_replacement:2003", () => {
     const dim_L = new Sym('dim_L');
     expect(() => new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]).replaceWithArrays(new Map([[new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), [[1, 2]]]]), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])).toThrow(RangeError);
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: expr.replace_with_arrays(repl, [u1, -u2]))
-  //   => None
-  it.todo("test_tensor_replacement:2010");
+  it("test_tensor_replacement:2010", () => {
+    expect(() => asInstance(mul(new Tensor(asInstance(TensorHead('U', [asInstance(TensorIndexType('L2', { dim: rational(2), dummyName: 'L' }), TensorIndexType)], new TensorSymmetry(1, 0), asInstance(S.Zero, Rational)), TensorHead), [asInstance(TensorIndex('u1', asInstance(TensorIndexType('L2', { dim: rational(2), dummyName: 'L' }), TensorIndexType), true), TensorIndex)]), new Tensor(asInstance(TensorHead('U', [asInstance(TensorIndexType('L2', { dim: rational(2), dummyName: 'L' }), TensorIndexType)], new TensorSymmetry(1, 0), asInstance(S.Zero, Rational)), TensorHead), [asInstance(TensorIndex('u2', asInstance(TensorIndexType('L2', { dim: rational(2), dummyName: 'L' }), TensorIndexType), false), TensorIndex)])), TensMul).replaceWithArrays(new Map([[new Tensor(asInstance(TensorHead('U', [asInstance(TensorIndexType('L2', { dim: rational(2), dummyName: 'L' }), TensorIndexType)], new TensorSymmetry(1, 0), asInstance(S.Zero, Rational)), TensorHead), [asInstance(TensorIndex('u1', asInstance(TensorIndexType('L2', { dim: rational(2), dummyName: 'L' }), TensorIndexType), true), TensorIndex)]), [[1]]]]), [asInstance(TensorIndex('u1', asInstance(TensorIndexType('L2', { dim: rational(2), dummyName: 'L' }), TensorIndexType), true), TensorIndex), asInstance(TensorIndex('u2', asInstance(TensorIndexType('L2', { dim: rational(2), dummyName: 'L' }), TensorIndexType), false), TensorIndex)])).toThrow(RangeError);
+  });
   it("test_rewrite_tensor_to_Indexed:2022", () => {
     expect(sympyStr(rewrite(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: rational(4), dummyName: 'L' }), TensorIndexType('L', { dim: rational(4), dummyName: 'L' }), TensorIndexType('L', { dim: rational(4), dummyName: 'L' }), TensorIndexType('L', { dim: rational(4), dummyName: 'L' })], new TensorSymmetry(4, 0), S.Zero), [TensorIndex('i0', TensorIndexType('L', { dim: rational(4), dummyName: 'L' }), true), TensorIndex('i1', TensorIndexType('L', { dim: rational(4), dummyName: 'L' }), true), TensorIndex('i2', TensorIndexType('L', { dim: rational(4), dummyName: 'L' }), true), TensorIndex('i3', TensorIndexType('L', { dim: rational(4), dummyName: 'L' }), true)]), 'Indexed', { pattern: [], deep: true, hints: {} }))).toBe('A[i0, i1, i2, i3]');
   });

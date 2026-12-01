@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { DDM, DMBadInputError, DMDomainError, DMNonInvertibleMatrixError, DMShapeError, NotImplementedError, QQ, Rational, ZZ, ddmIdet, pprintUseUnicode, rational, slice } from '../../../src';
-import { asInstance, at, pyStr, sympyMatches, sympyStr } from '../../sympy-str';
+import { asInstance, at, pyItems, pyStr, sympyMatches, sympyStr } from '../../sympy-str';
 
 describe("doctests of sympy.polys.matrices.ddm", () => {
   it("A.shape", () => {
@@ -59,14 +59,12 @@ describe("doctests of sympy.polys.matrices.ddm", () => {
   it("A.hstack(B, C)", () => {
     expect(sympyStr(new DDM([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(4))]], [2, 2], ZZ).hstack(new DDM([[ZZ.fromSympy(rational(5)), ZZ.fromSympy(rational(6))], [ZZ.fromSympy(rational(7)), ZZ.fromSympy(rational(8))]], [2, 2], ZZ), new DDM([[ZZ.fromSympy(rational(9)), ZZ.fromSympy(rational(10))], [ZZ.fromSympy(rational(11)), ZZ.fromSympy(rational(12))]], [2, 2], ZZ)))).toBe('[[1, 2, 5, 6, 9, 10], [3, 4, 7, 8, 11, 12]]');
   });
-  // the printed result differs ([[[0, 0], 1], [[1, 0], 3], [[1, 1], 4]])
-  //   list(A.iter_items())
-  //   => [((0, 0), MPQ(1,1)), ((1, 0), MPQ(3,1)), ((1, 1), MPQ(4,1))]
-  it.todo("list(A.iter_items())");
-  // the printed result differs ([1, 3, 4])
-  //   list(A.iter_values())
-  //   => [MPQ(1,1), MPQ(3,1), MPQ(4,1)]
-  it.todo("list(A.iter_values())");
+  it("list(A.iter_items())", () => {
+    expect(sympyMatches(pyItems(new DDM([[QQ.fromSympy(rational(1)), QQ.fromSympy(rational(0))], [QQ.fromSympy(rational(3)), QQ.fromSympy(rational(4))]], [2, 2], QQ).iterItems()), '[((0, 0), MPQ(1,1)), ((1, 0), MPQ(3,1)), ((1, 1), MPQ(4,1))]')).toBe(true);
+  });
+  it("list(A.iter_values())", () => {
+    expect(sympyMatches(pyItems(new DDM([[QQ.fromSympy(rational(1)), QQ.fromSympy(rational(0))], [QQ.fromSympy(rational(3)), QQ.fromSympy(rational(4))]], [2, 2], QQ).iterValues()), '[MPQ(1,1), MPQ(3,1), MPQ(4,1)]')).toBe(true);
+  });
   it("A.scc()", () => {
     expect(sympyStr(new DDM([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))]], [2, 2], ZZ).scc())).toBe('[[0], [1]]');
   });

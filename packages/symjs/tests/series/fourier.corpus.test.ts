@@ -52,14 +52,6 @@ describe("doctests of sympy.series.fourier", () => {
     const v1 = symbols('x y z');
     expect(sympyStr(fourierSeries(pow(at(v1, 0), 2), at(v1, 0)).scalex(2).truncate())).toBe('-4*cos(2*x) + cos(4*x) + pi**2/3');
   });
-  // argument type MatplotlibBackend
-  //   p.show()
-  //   => None
-  it.todo("p.show()");
-  // argument type MatplotlibBackend
-  //   p.show()
-  //   => None
-  it.todo("p.show() (2)");
 });
 
 describe("sympy/series/tests/test_fourier.py", () => {

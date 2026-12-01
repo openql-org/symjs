@@ -692,14 +692,12 @@ describe("sympy/sets/tests/test_fancysets.py", () => {
   it("test_Range_set:272", () => {
     expect(sympyStr(asInstance(asInstance(Range.of(1, 10, 3), Range).at(-1), Rational))).toBe('7');
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: Range(oo,0,-1)[1:3:0])
-  //   => None
-  it.todo("test_Range_set:273");
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: Range(oo,0,-1)[:1])
-  //   => None
-  it.todo("test_Range_set:274");
+  it("test_Range_set:273", () => {
+    expect(() => asInstance(Range.of(oo, rational(0), rational(-1)), Range).slice(1, 3, 0)).toThrow(RangeError);
+  });
+  it("test_Range_set:274", () => {
+    expect(() => asInstance(Range.of(oo, rational(0), rational(-1)), Range).slice(undefined, 1)).toThrow(RangeError);
+  });
   it("test_Range_set:275", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => asInstance(Range.of(rational(1), oo, rational(1)), Range).at(rational(-2))).toThrow(RangeError);
@@ -716,27 +714,24 @@ describe("sympy/sets/tests/test_fancysets.py", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => asInstance(Range.of(rational(0), rational(10), rational(1)), Range).at(rational(20))).toThrow(RangeError);
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: Range(2, -oo, -2)[2:2:0])
-  //   => None
-  it.todo("test_Range_set:279");
+  it("test_Range_set:279", () => {
+    expect(() => asInstance(Range.of(rational(2), asInstance(S.NegativeInfinity, Special), rational(-2)), Range).slice(2, 2, 0)).toThrow(RangeError);
+  });
   it("test_Range_set:280", () => {
     expect(sympyStr(asInstance(asInstance(Range.of(rational(2), asInstance(S.NegativeInfinity, Special), rational(-2)), Range).slice(2, 2, 2), Range))).toBe('Range(0, 0, 1)');
   });
   it("test_Range_set:281", () => {
     expect(sympyStr(asInstance(asInstance(Range.of(rational(2), asInstance(S.NegativeInfinity, Special), rational(-2)), Range).slice(undefined, 2, 2), Range))).toBe('Range(2, -2, -4)');
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: Range(-oo, 4, 2)[:2:2])
-  //   => None
-  it.todo("test_Range_set:282");
+  it("test_Range_set:282", () => {
+    expect(() => asInstance(Range.of(asInstance(S.NegativeInfinity, Special), rational(4), rational(2)), Range).slice(undefined, 2, 2)).toThrow(RangeError);
+  });
   it("test_Range_set:283", () => {
     expect(sympyStr(asInstance(asInstance(Range.of(asInstance(S.NegativeInfinity, Special), rational(4), rational(2)), Range).slice(undefined, undefined, -2), Range))).toBe('Range(2, -oo, -4)');
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: Range(-oo, 4, 2)[::2])
-  //   => None
-  it.todo("test_Range_set:284");
+  it("test_Range_set:284", () => {
+    expect(() => asInstance(Range.of(asInstance(S.NegativeInfinity, Special), rational(4), rational(2)), Range).slice(undefined, undefined, 2)).toThrow(RangeError);
+  });
   it("test_Range_set:285", () => {
     expect(sympyStr(asInstance(asInstance(Range.of(oo, rational(2), rational(-2)), Range).slice(), Range))).toBe('Range(oo, 2, -2)');
   });
@@ -746,43 +741,36 @@ describe("sympy/sets/tests/test_fancysets.py", () => {
   it("test_Range_set:287", () => {
     expect(sympyStr(asInstance(asInstance(Range.of(asInstance(S.NegativeInfinity, Special), rational(4), rational(2)), Range).slice(undefined, -2, 2), Range))).toBe('Range(-oo, 0, 4)');
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: Range(-oo, 4, 2)[:0:-2])
-  //   => None
-  it.todo("test_Range_set:288");
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: Range(-oo, 4, 2)[:2:-2])
-  //   => None
-  it.todo("test_Range_set:289");
+  it("test_Range_set:288", () => {
+    expect(() => asInstance(Range.of(asInstance(S.NegativeInfinity, Special), rational(4), rational(2)), Range).slice(undefined, 0, -2)).toThrow(RangeError);
+  });
+  it("test_Range_set:289", () => {
+    expect(() => asInstance(Range.of(asInstance(S.NegativeInfinity, Special), rational(4), rational(2)), Range).slice(undefined, 2, -2)).toThrow(RangeError);
+  });
   it("test_Range_set:290", () => {
     expect(sympyStr(asInstance(asInstance(Range.of(asInstance(S.NegativeInfinity, Special), rational(4), rational(2)), Range).slice(-2, undefined, -2), Range))).toBe('Range(0, -oo, -4)');
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: Range(-oo, 4, 2)[-2:0:-2])
-  //   => None
-  it.todo("test_Range_set:291");
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: Range(-oo, 4, 2)[0::2])
-  //   => None
-  it.todo("test_Range_set:292");
+  it("test_Range_set:291", () => {
+    expect(() => asInstance(Range.of(asInstance(S.NegativeInfinity, Special), rational(4), rational(2)), Range).slice(-2, 0, -2)).toThrow(RangeError);
+  });
+  it("test_Range_set:292", () => {
+    expect(() => asInstance(Range.of(asInstance(S.NegativeInfinity, Special), rational(4), rational(2)), Range).slice(0, undefined, 2)).toThrow(RangeError);
+  });
   it("test_Range_set:293", () => {
     expect(sympyStr(asInstance(asInstance(Range.of(oo, rational(2), rational(-2)), Range).slice(0), Range))).toBe('Range(oo, 2, -2)');
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: Range(-oo, 4, 2)[0:-2:2])
-  //   => None
-  it.todo("test_Range_set:294");
+  it("test_Range_set:294", () => {
+    expect(() => asInstance(Range.of(asInstance(S.NegativeInfinity, Special), rational(4), rational(2)), Range).slice(0, -2, 2)).toThrow(RangeError);
+  });
   it("test_Range_set:295", () => {
     expect(sympyStr(asInstance(asInstance(Range.of(oo, rational(2), rational(-2)), Range).slice(0, -2), Range))).toBe('Range(oo, 6, -2)');
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: Range(oo, 2, -2)[0:2:])
-  //   => None
-  it.todo("test_Range_set:296");
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: Range(-oo, 4, 2)[2::-1])
-  //   => None
-  it.todo("test_Range_set:297");
+  it("test_Range_set:296", () => {
+    expect(() => asInstance(Range.of(oo, rational(2), rational(-2)), Range).slice(0, 2)).toThrow(RangeError);
+  });
+  it("test_Range_set:297", () => {
+    expect(() => asInstance(Range.of(asInstance(S.NegativeInfinity, Special), rational(4), rational(2)), Range).slice(2, undefined, -1)).toThrow(RangeError);
+  });
   it("test_Range_set:298", () => {
     expect(sympyStr(asInstance(asInstance(Range.of(asInstance(S.NegativeInfinity, Special), rational(4), rational(2)), Range).slice(-2, undefined, 2), Range))).toBe('Range(0, 4, 4)');
   });
@@ -793,24 +781,21 @@ describe("sympy/sets/tests/test_fancysets.py", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => asInstance(Range.of(oo, rational(0), rational(-2)), Range).at(rational(0))).toThrow(RangeError);
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: Range(oo, 0, -2)[-10:10:2])
-  //   => None
-  it.todo("test_Range_set:301");
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: Range(oo, 0, -2)[0::-2])
-  //   => None
-  it.todo("test_Range_set:302");
+  it("test_Range_set:301", () => {
+    expect(() => asInstance(Range.of(oo, rational(0), rational(-2)), Range).slice(-10, 10, 2)).toThrow(RangeError);
+  });
+  it("test_Range_set:302", () => {
+    expect(() => asInstance(Range.of(oo, rational(0), rational(-2)), Range).slice(0, undefined, -2)).toThrow(RangeError);
+  });
   it("test_Range_set:303", () => {
     expect(sympyStr(asInstance(asInstance(Range.of(oo, rational(0), rational(-2)), Range).slice(0, -4, -2), Range))).toBe('Range(0, 0, 1)');
   });
   it("test_Range_set:304", () => {
     expect(sympyStr(asInstance(asInstance(Range.of(oo, rational(0), rational(-2)), Range).slice(undefined, 0, 2), Range))).toBe('Range(0, 0, 1)');
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: Range(oo, 0, -2)[:1:-1])
-  //   => None
-  it.todo("test_Range_set:305");
+  it("test_Range_set:305", () => {
+    expect(() => asInstance(Range.of(oo, rational(0), rational(-2)), Range).slice(undefined, 1, -1)).toThrow(RangeError);
+  });
   it("test_Range_set:308", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(Range.of(x, x, y))).toBe('Range(0, 0, 1)');
@@ -1365,10 +1350,10 @@ describe("sympy/sets/tests/test_fancysets.py", () => {
     const [x, y, t] = symbols('x y t');
     expect(sympyStr(Intersection(Range.of(x, y, t), finiteSet(x)))).toBe('Intersection({x}, Range(x, y, t))');
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: sr[:2])
-  //   => None
-  it.todo("test_Range_symbolic:405");
+  it("test_Range_symbolic:405", () => {
+    const [x, y, t] = symbols('x y t');
+    expect(() => asInstance(Range.of(x, y, t), Range).slice(undefined, 2)).toThrow(RangeError);
+  });
   it("test_Range_symbolic:406", () => {
     const x = new Sym('x');
     // @ts-expect-error -- the public types reject the call as well
@@ -1466,10 +1451,10 @@ describe("sympy/sets/tests/test_fancysets.py", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => asInstance(Range.of(x, y, t), Range).at(rational(-1))).toThrow(RangeError);
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: sr[:2])
-  //   => None
-  it.todo("test_Range_symbolic:441");
+  it("test_Range_symbolic:441", () => {
+    const [x, y, t] = symbols('x y t');
+    expect(() => asInstance(Range.of(x, y, t), Range).slice(undefined, 2)).toThrow(RangeError);
+  });
   it("test_Range_symbolic:442", () => {
     const i = new Sym('i', { integer: true });
     expect(sympyStr(asInstance(asInstance(Range.of(i, new Add([rational(20), i]), rational(2)), Range).slice(undefined, 2), Range))).toBe('Range(i, i + 4, 2)');
@@ -3295,20 +3280,16 @@ describe("sympy/sets/tests/test_fancysets.py", () => {
   it("test_issue_17858:1305", () => {
     expect(sympyStr(Range.of(S.NegativeInfinity, oo, rational(1)).hasElement(S.NegativeInfinity))).toBe('False');
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError,lambda: r[::2])
-  //   => None
-  it.todo("test_issue_17859:1309");
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: r[::-2])
-  //   => None
-  it.todo("test_issue_17859:1310");
-  // the arguments do not type-check against the public API
-  //   raises(ValueError,lambda: r[::2])
-  //   => None
-  it.todo("test_issue_17859:1312");
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: r[::-2])
-  //   => None
-  it.todo("test_issue_17859:1313");
+  it("test_issue_17859:1309", () => {
+    expect(() => asInstance(Range.of(asInstance(S.NegativeInfinity, Special), oo, rational(1)), Range).slice(undefined, undefined, 2)).toThrow(RangeError);
+  });
+  it("test_issue_17859:1310", () => {
+    expect(() => asInstance(Range.of(asInstance(S.NegativeInfinity, Special), oo, rational(1)), Range).slice(undefined, undefined, -2)).toThrow(RangeError);
+  });
+  it("test_issue_17859:1312", () => {
+    expect(() => asInstance(Range.of(oo, asInstance(S.NegativeInfinity, Special), rational(-1)), Range).slice(undefined, undefined, 2)).toThrow(RangeError);
+  });
+  it("test_issue_17859:1313", () => {
+    expect(() => asInstance(Range.of(oo, asInstance(S.NegativeInfinity, Special), rational(-1)), Range).slice(undefined, undefined, -2)).toThrow(RangeError);
+  });
 });

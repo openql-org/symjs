@@ -2305,10 +2305,10 @@ describe("sympy/matrices/expressions/tests/test_matpow.py", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(unchanged(MatPow, MatPow(new MatrixSymbol('C', n, n), rational(1)), rational(1)))).toBe('True');
   });
-  // the arguments do not type-check against the public API
-  //   raises(NotImplementedError, lambda: 3**(-2*C))
-  //   => None
-  it.todo("test_no_exponentiation:217");
+  it("test_no_exponentiation:217", () => {
+    const n = new Sym('n', { integer: true });
+    expect(() => asInstance(MatMul(rational(-2), new MatrixSymbol('C', n, n)), MatMul).rpow(rational(3))).toThrow(NotImplementedError);
+  });
 });
 
 describe("sympy/matrices/expressions/tests/test_slice.py", () => {
@@ -2324,10 +2324,10 @@ describe("sympy/matrices/expressions/tests/test_slice.py", () => {
     const [n, m, a, b, c, d, k, l] = symbols('n m a b c d k l');
     expect(sympyStr(asInstance(asInstance(MatrixSlice(new MatrixSymbol('X', n, m), [a, b, rational(1)], [c, d, rational(1)]), MatrixSlice).at(k, l), MatrixElement))).toBe('X[a + k, c + l]');
   });
-  // the arguments do not type-check against the public API
-  //   raises(IndexError, lambda : MatrixSlice(X, 1, (2, 5))[1, 0])
-  //   => None
-  it.todo("test_entry:20");
+  it("test_entry:20", () => {
+    const [n, m] = symbols('n m');
+    expect(() => asInstance(MatrixSlice(new MatrixSymbol('X', n, m), [rational(1), rational(2), rational(1)], [rational(2), rational(5), rational(1)]), MatrixSlice).at(1, 0)).toThrow(RangeError);
+  });
   it("test_entry:22", () => {
     const [n, m] = symbols('n m');
     expect(sympyStr(asInstance(asInstance(MatrixSlice(new MatrixSymbol('X', n, m), [rational(1), n, rational(2)], [rational(0), m, rational(1)]), MatrixSlice).at(1, 3), MatrixElement))).toBe('X[3, 3]');

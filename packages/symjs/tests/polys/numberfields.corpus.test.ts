@@ -945,10 +945,9 @@ describe("sympy/polys/numberfields/tests/test_numbers.py", () => {
   it("test_AlgebraicNumber:151", () => {
     expect(sympyStr(new AlgebraicNumber(new Pow(rational(2), rational(1, 2)), [rational(1), rational(2), rational(3)], {}).args, 'tt')).toBe('(sqrt(2), (1, 2, 3))');
   });
-  // the printed result differs (false)
-  //   assert a == b
-  //   => alpha + 2
-  it.todo("test_AlgebraicNumber:156");
+  it("test_AlgebraicNumber:156", () => {
+    expect(sympyStr(new AlgebraicNumber(new Pow(rational(2), rational(1, 2)), [rational(1), rational(2)], { alias: 'alpha' }))).toBe('alpha + 2');
+  });
   it("test_AlgebraicNumber:157", () => {
     const gamma = new Sym('gamma');
     const unicode = pprintUseUnicode(false);

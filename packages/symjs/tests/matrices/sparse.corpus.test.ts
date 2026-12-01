@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { pyHas } from '../sympy-checks';
-import { Add, Dummy, Float, I, LDLdecomposition, Lambda, Matrix, Mul, MutableDenseMatrix, MutableSparseMatrix, NonSquareMatrixError, Poly, Pow, QRdecomposition, Rational, ShapeError, Sym, add, cholesky, colDel, cross, diagonalSolve, eigenvects, jacobian, linalg, liupc, lowerTriangularSolve, matrixSolve, mul, pow, rational, rowDel, rowStructureSymbolicCholesky, rref, slice, solveLeastSquares, symbols, upperTriangularSolve } from '../../src';
+import { Add, Dummy, Float, I, LDLdecomposition, Lambda, Matrix, MatrixElement, Mul, MutableDenseMatrix, MutableSparseMatrix, NonSquareMatrixError, Poly, Pow, QRdecomposition, Rational, ShapeError, Sym, add, cholesky, colDel, cross, diagonalSolve, eigenvects, jacobian, linalg, liupc, lowerTriangularSolve, matrixSolve, mul, pow, rational, rowDel, rowStructureSymbolicCholesky, rref, slice, solveLeastSquares, symbols, sympify, upperTriangularSolve, xreplace } from '../../src';
 import { asInstance, at, pyLen, sympyMatches, sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.matrices.sparse", () => {
@@ -888,14 +888,12 @@ describe("sympy/matrices/tests/test_sparse.py", () => {
   it("test_sparse_matrix:435", () => {
     expect(sympyStr(linalg.isSymmetric(new MutableSparseMatrix(2, 2, [[rational(1), new Add([rational(2), I])], [rational(3), rational(4)]]), false))).toBe('False');
   });
-  // the generated test does not reproduce the replay
-  //   assert M == SparseMatrix([
-  //           [ 2, 4, 0],
-  //           [-1, 0, 0],
-  //           [ 0, 0, 2]
-  //       ])
-  //   => Matrix([[2, 4, 0], [-1, 0, 0], [0, 0, 2]])
-  it.todo("test_sparse_matrix:441");
+  it("test_sparse_matrix:441", () => {
+    const v1 = asInstance(new MutableSparseMatrix(3, 3, [[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).mul(rational(2)), MutableSparseMatrix);
+    v1.set(1, 0, rational(-1));
+    v1.colOp(1, (p0, p1) => asInstance(xreplace(new Add([new Mul([rational(2), asInstance(MatrixElement(new MutableSparseMatrix(3, 3, [[rational(2), rational(0), rational(0)], [rational(-1), rational(2), rational(0)], [rational(0), rational(0), rational(2)]]), new Dummy('i', {}, 1000001), rational(0)), MatrixElement)]), new Dummy('v', {}, 1000000)]), [[new Dummy('v', {}, 1000000), asInstance(sympify(p0), Rational)], [new Dummy('i', {}, 1000001), asInstance(sympify(p1), Rational)]]), Rational));
+    expect(sympyStr(v1)).toBe('Matrix([[2, 4, 0], [-1, 0, 0], [0, 0, 2]])');
+  });
   it("test_sparse_matrix:450", () => {
     const v1 = MutableSparseMatrix.eye(3);
     v1.fill(rational(2));
@@ -1000,7 +998,7 @@ describe("sympy/matrices/tests/test_sparse.py", () => {
   });
   it.fails("test_errors:581", () => {
     // @ts-expect-error -- the public types reject the call as well
-    expect(() => new MutableSparseMatrix(new Float(1.4), rational(2), (_p0, _p1) => asInstance(asInstance(Lambda([new Dummy('i', {}, 1000000), new Dummy('j', {}, 1000001)], rational(0)), Lambda).call(Rational.of(0n), Rational.of(0n)), Rational))).toThrow(RangeError);
+    expect(() => new MutableSparseMatrix(new Float(1.4), rational(2), (p0, p1) => asInstance(asInstance(Lambda([new Dummy('i', {}, 1000000), new Dummy('j', {}, 1000001)], rational(0)), Lambda).call(Rational.of(BigInt(p0)), Rational.of(BigInt(p1))), Rational))).toThrow(RangeError);
   });
   it("test_errors:582", () => {
     // @ts-expect-error -- the public types reject the call as well

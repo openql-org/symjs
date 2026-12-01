@@ -174,7 +174,7 @@ describe("sympy/simplify/tests/test_epathtools.py", () => {
     const [x, t, y, z] = symbols('x t y z');
     expect(sympyMatches(epath('/*/[2]', [[[x, 1, t], 2], [[3, y, 4], z]], (_p0) => { throw new RangeError('not called in the replay'); }), '[((x, 1, t), 2), ((3, y, 4), z)]')).toBe(true);
   });
-  // the generated test does not reproduce the replay
+  // the arguments do not type-check against the public API
   //   assert epath("/*/[0]/int", expr, func) == [((x, 1, t), 2), ((9, y, 16), z)]
   //   => [((x, 1, t), 2), ((9, y, 16), z)]
   it.todo("test_epath_apply:64");
@@ -182,7 +182,7 @@ describe("sympy/simplify/tests/test_epathtools.py", () => {
     const [x, t, y, z] = symbols('x t y z');
     expect(sympyMatches(epath('/*/[0]/Symbol', [[[x, 1, t], 2], [[3, y, 4], z]], (p0) => Lambda([new Dummy('expr', {}, 1000000)], new Pow(new Dummy('expr', {}, 1000000), rational(2))).call(p0)), '[((x**2, 1, t**2), 2), ((3, y**2, 4), z)]')).toBe(true);
   });
-  // the generated test does not reproduce the replay
+  // the arguments do not type-check against the public API
   //   assert epath(
   //           "/*/[0]/int[1:]", expr, func) == [((x, 1, t), 2), ((3, y, 16), z)]
   //   => [((x, 1, t), 2), ((3, y, 16), z)]

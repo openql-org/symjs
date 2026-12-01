@@ -1355,10 +1355,12 @@ describe("doctests of sympy.polys.polytools", () => {
     const v2 = sortGens([at(Poly.from(v1, undefined, {}).gens, 0)]);
     expect(sympyStr(at(Poly.from(add(-1, pow(x, 2)), v2, {}).divAuto(Poly.from(v1, v2, {}), true), 0).asExpr())).toBe('x + 1');
   });
-  // the error comes from the replay, not from the library
-  //   exquo(x**2 + 1, 2*x - 4)
-  //   => None
-  it.todo("exquo(x**2 + 1, 2*x - 4)");
+  it("exquo(x**2 + 1, 2*x - 4)", () => {
+    const x = new Sym('x');
+    const v1 = add(-4, mul(2, x));
+    const v2 = sortGens([at(Poly.from(v1, undefined, {}).gens, 0)]);
+    expect(() => Poly.from(add(1, pow(x, 2)), v2, {}).exquo(Poly.from(v1, v2, {}))).toThrow(ExactQuotientFailed);
+  });
   it("factor(2*x**5 + 2*x**4*y + 4*x**3 + 4*x**2*y + 2*x + 2*y)", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(factor(add(mul(2, x), mul(2, y), mul(2, pow(x, 5)), mul(4, pow(x, 3)), mul(2, y, pow(x, 4)), mul(4, y, pow(x, 2))), { deep: false, gaussian: false, fraction: true, expand: true, gens: [] }))).toBe('2*(x + y)*(x**2 + 1)**2');
@@ -7883,14 +7885,14 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   it("test_intervals:2943 (12)", () => {
     expect(sympyStr(Lt(Float.fromPrec({ man: 204572093357081n, exp: -47n }, 53), rational(85, 56)))).toBe('True');
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: intervals(x**2 - 2, eps=10**-100000))
-  //   => None
-  it.todo("test_intervals:2946");
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: Poly(x**2 - 2).intervals(eps=10**-100000))
-  //   => None
-  it.todo("test_intervals:2947");
+  it("test_intervals:2946", () => {
+    const x = new Sym('x');
+    expect(() => asInstance(Poly.from(new Add([rational(-2), new Pow(x, rational(2))]), []), Poly).intervals(asInstance(nsimplify(new Float(0)), Rational), { fast: false })).toThrow(RangeError);
+  });
+  it("test_intervals:2947", () => {
+    const x = new Sym('x');
+    expect(() => asInstance(Poly.from(new Add([rational(-2), new Pow(x, rational(2))]), [x], { domain: 'ZZ', pure: false }), Poly).intervals(asInstance(nsimplify(new Float(0)), Rational), { fast: false })).toThrow(RangeError);
+  });
   // the error comes from the replay, not from the library
   //   raises(
   //           ValueError, lambda: intervals([x**2 - 2, x**2 - 3], eps=10**-100000))
@@ -7975,14 +7977,14 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   it("test_refine_root:2986", () => {
     expect(() => Poly.from(rational(1), []).refineRoot(rational(7), rational(8), rational(1, 100), undefined, false)).toThrow(PolynomialError);
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: Poly(f).refine_root(1, 2, eps=10**-100000))
-  //   => None
-  it.todo("test_refine_root:2988");
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: refine_root(f, 1, 2, eps=10**-100000))
-  //   => None
-  it.todo("test_refine_root:2989");
+  it("test_refine_root:2988", () => {
+    const x = new Sym('x');
+    expect(() => asInstance(Poly.from(new Add([rational(-2), new Pow(x, rational(2))]), [x], { domain: 'ZZ', pure: false }), Poly).refineRoot(rational(1), rational(2), asInstance(nsimplify(new Float(0)), Rational), undefined, false)).toThrow(RangeError);
+  });
+  it("test_refine_root:2989", () => {
+    const x = new Sym('x');
+    expect(() => asInstance(Poly.from(new Add([rational(-2), new Pow(x, rational(2))]), []), Poly).refineRoot(rational(1), rational(2), asInstance(nsimplify(new Float(0)), Rational), undefined, false)).toThrow(RangeError);
+  });
   it("test_count_roots:2993", () => {
     const x = new Sym('x');
     expect(sympyStr(Poly.from(new Add([rational(-2), new Pow(x, rational(2))]), []).countRoots())).toBe('2');

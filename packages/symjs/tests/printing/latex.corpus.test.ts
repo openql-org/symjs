@@ -284,10 +284,6 @@ describe("doctests of sympy.printing.latex", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the LaTeX of a Python class object (<class 'int'>): JavaScript has no Python classes
-  //   print(latex(int))
-  //   => \mathtt{\text{<class 'int'>}}
-  it.todo("print(latex(int))");
   it("print(latex(\"plain % text\"))", () => {
     const unicode = pprintUseUnicode(false);
     try {

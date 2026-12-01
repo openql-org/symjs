@@ -62,21 +62,21 @@ describe("sympy/integrals/tests/test_rde.py", () => {
   it.fails("test_order_at:38", () => {
     expect(sympyStr(oo.toComplex().re)).toBe('oo');
   });
-  // a value without provenance ([object Object] Add)
+  // a value that depends on itself
   //   assert r == (Poly(t**5 - t**4 - 4*t**3 + 4*t**2 + 4*t - 4, t, domain='ZZ[x]'),
   //           (Poly((1 + x)*t**2 + x*t, t, domain='ZZ[x]'),
   //            Poly(t + 1, t, domain='ZZ[x]')))
   //   => (Poly(t**5 - t**4 - 4*t**3 + 4*t**2 + 4*t - 4, t, domain='ZZ[x]'), (Poly((x + 1)*t**2 + x*t, t, domain='ZZ[x]'), Poly(t + 1, t, domain='ZZ[x]')))
   it.todo("test_weak_normalizer:45");
-  // a value without provenance ([object Object] Rational)
+  // a value that depends on itself
   //   assert weak_normalizer(r[1][0], r[1][1], DE) == (Poly(1, t), r[1])
   //   => (Poly(1, t, domain='ZZ'), (Poly((x + 1)*t**2 + x*t, t, domain='ZZ[x]'), Poly(t + 1, t, domain='ZZ[x]')))
   it.todo("test_weak_normalizer:48");
-  // a value without provenance ([object Object] Add)
+  // a value that depends on itself
   //   assert r == (Poly(t**4 - 2*t**2 + 1, t), (Poly(-3*t**2 + 1, t), Poly(t**2 - 1, t)))
   //   => (Poly(t**4 - 2*t**2 + 1, t, domain='ZZ'), (Poly(-3*t**2 + 1, t, domain='ZZ'), Poly(t**2 - 1, t, domain='ZZ')))
   it.todo("test_weak_normalizer:50");
-  // a value without provenance ([object Object] Rational)
+  // a value that depends on itself
   //   assert weak_normalizer(r[1][0], r[1][1], DE, z) == (Poly(1, t), r[1])
   //   => (Poly(1, t, domain='ZZ'), (Poly(-3*t**2 + 1, t, domain='ZZ'), Poly(t**2 - 1, t, domain='ZZ')))
   it.todo("test_weak_normalizer:51");
@@ -84,7 +84,7 @@ describe("sympy/integrals/tests/test_rde.py", () => {
   //   assert r == (Poly(t, t), (Poly(0, t), Poly(1, t)))
   //   => (Poly(t, t, domain='ZZ'), (Poly(0, t, domain='ZZ'), Poly(1, t, domain='ZZ')))
   it.todo("test_weak_normalizer:54");
-  // a value without provenance ([object Object] Rational)
+  // a value that depends on itself
   //   assert weak_normalizer(r[1][0], r[1][1], DE, z) == (Poly(1, t), r[1])
   //   => (Poly(1, t, domain='ZZ'), (Poly(0, t, domain='ZZ'), Poly(1, t, domain='ZZ')))
   it.todo("test_weak_normalizer:55");
@@ -99,7 +99,7 @@ describe("sympy/integrals/tests/test_rde.py", () => {
   //           Poly(1, t)), Poly(t, t))
   //   => (Poly(t, t, domain='ZZ'), (Poly(t**3 - t**2 + t - 1, t, domain='ZZ'), Poly(1, t, domain='ZZ')), (Poly(1, t, domain='ZZ'), Poly(1, t, domain='ZZ')), Poly(t, t, domain='ZZ'))
   it.todo("test_normal_denom:65");
-  // a value without provenance ([object Object] Rational)
+  // a value that depends on itself
   //   assert special_denom(Poly(1, t), Poly(t**2, t), Poly(1, t), Poly(t**2 - 1, t),
   //       Poly(t, t), DE) == \
   //           (Poly(1, t), Poly(t**2 - 1, t), Poly(t**2 - 1, t), Poly(t, t))
@@ -181,12 +181,12 @@ describe("sympy/integrals/tests/test_rde.py", () => {
   //           (Poly(1, x, domain='QQ'), Poly(x + 1, x, domain='QQ'), 1, Poly(x**4 - x**3, x), Poly(x**3 - x**2, x, domain='QQ'))
   //   => (Poly(1, x, domain='QQ'), Poly(x + 1, x, domain='QQ'), 1, Poly(x**4 - x**3, x, domain='ZZ'), Poly(x**3 - x**2, x, domain='QQ'))
   it.todo("test_spde:150");
-  // a value without provenance ([object Object] Add)
+  // a value that depends on itself
   //   assert solve_poly_rde(Poly(t**2 + 1, t), Poly(t**3 + (x + 1)*t**2 + t + x + 2, t),
   //       oo, DE) == Poly(t + x, t)
   //   => Poly(t + x, t, domain='ZZ[x]')
   it.todo("test_solve_poly_rde_no_cancel:156");
-  // a value without provenance ([object Object] Add)
+  // a value that depends on itself
   //   assert solve_poly_rde(Poly(0, x), Poly(x/2 - Rational(1, 4), x), oo, DE) == \
   //           Poly(x**2/4 - x/4, x)
   //   => Poly(1/4*x**2 - 1/4*x, x, domain='QQ')

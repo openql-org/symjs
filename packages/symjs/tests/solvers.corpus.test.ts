@@ -405,19 +405,39 @@ describe("sympy/solvers/tests/test_numeric.py", () => {
     expect(() => nsolve(asInstance(Relational(new Mul([rational(2), x]), rational(2), '==', { evaluate: false }), Rel), x, rational(1), rational(2))).toThrow(TypeError);
   });
   it("test_nsolve:50", () => {
-    expect(sympyStr(new MPContext(53).mpf({ man: 1n, exp: -51n }).le(new Float(1e-10)))).toBe('True');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(v1.mpf({ man: 1n, exp: -51n }).le(new Float(1e-10)))).toBe('True');
   });
   it("test_nsolve:50 (2)", () => {
-    expect(sympyStr(new MPContext(53).mpf({ man: 1n, exp: -48n }).le(new Float(1e-10)))).toBe('True');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(v1.mpf({ man: 1n, exp: -48n }).le(new Float(1e-10)))).toBe('True');
   });
   it("test_nsolve:50 (3)", () => {
-    expect(sympyStr(new MPContext(53).mpf({ man: 1711n, exp: -47n }).le(new Float(1e-10)))).toBe('True');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(v1.mpf({ man: 1711n, exp: -47n }).le(new Float(1e-10)))).toBe('True');
   });
   it("test_nsolve:50 (4)", () => {
-    expect(sympyStr(new MPContext(53).mpf({ man: 7n, exp: -49n }).le(new Float(1e-10)))).toBe('True');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(v1.mpf({ man: 7n, exp: -49n }).le(new Float(1e-10)))).toBe('True');
   });
   it("test_nsolve:64", () => {
-    expect(sympyStr(new MPContext(53).mpf({ man: 5566820900897591n, exp: -105n }).le(new Float(1e-8)))).toBe('True');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(v1.mpf({ man: 5566820900897591n, exp: -105n }).le(new Float(1e-8)))).toBe('True');
   });
   // the printed result differs (false)
   //   assert nsolve([Eq(

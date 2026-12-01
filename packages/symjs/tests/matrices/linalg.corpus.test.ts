@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { pyHas } from '../sympy-checks';
-import { Add, And, AppliedUndef, Array, ArrayDerivative, BlockDiagMatrix, BlockMatrix, BoolAtom, DMShapeError, DeferredVector, Dummy, E, Expr, FiniteSet, Float, Fn, Ge, GramSchmidt, Gt, I, ImmutableDenseMatrix, ImmutableMatrix, LDLdecomposition, LUdecomposition, LUdecompositionSimple, Lambda, Lt, MatPow, Matrix, MatrixElement, MatrixError, MatrixSymbol, Mod, Mul, MutableDenseMatrix, MutableSparseMatrix, NonInvertibleMatrixError, NonSquareMatrixError, NotImplementedError, O, Perm, PermutationMatrix, Poly, Pow, Q, QRdecomposition, Rational, Rel, Relational, S, ShapeError, Sym, SymFunction, Wild, add, analyticFunc, asEquation, bidiagonalDecomposition, bidiagonalize, blockDiagSized, casoratian, cholesky, choleskySolve, colDel, columnspace, comp, conditionNumber, connectedComponents, connectedComponentsDecomposition, cross, derivative, diagonalSolve, diagonalize, diff, doit, dot, echelonForm, eigenvects, elementaryColOp, elementaryRowOp, epsilonEq, expand, expandMul, finiteSet, flatten, fn, gaussJordanSolve, getDiagBlocks, hessian, integrate, irregular, isDiagonalizable, isEchelon, isIndefinite, isInstance, isNegativeDefinite, isNegativeSemidefinite, isPositiveDefinite, isPositiveSemidefinite, iterable, jacobian, jordanForm, leftEigenvects, limit, linalg, linearEqToMatrix, liupc, lowerTriangularSolve, matrixExp, matrixLog, matrixSolve, mul, multiplyElementwise, norm, normalized, nullspace, oo, parse, permanent, pi, pinv, pinvSolve, pow, pprint, pprintUseUnicode, randMatrix, rank, rankDecomposition, rational, refine, rotAxis1, rotAxis2, rotAxis3, rotCcwAxis1, rotCcwAxis2, rotCcwAxis3, rowDel, rowStructureSymbolicCholesky, rowspace, rref, rrefRhs, simplify, singularValueDecomposition, singularValues, slice, solveLeastSquares, solveSystem, sstr, stronglyConnectedComponents, stronglyConnectedComponentsDecomposition, subs, symbols, sympifyMatrix, trigsimp, upperHessenbergDecomposition, upperTriangularSolve, wronskian } from '../../src';
+import { Add, And, AppliedUndef, Array, ArrayDerivative, BlockDiagMatrix, BlockMatrix, BoolAtom, DMShapeError, DeferredVector, Dummy, E, Expr, FiniteSet, Float, Fn, Ge, GramSchmidt, Gt, I, ImmutableDenseMatrix, ImmutableMatrix, LDLdecomposition, LUdecomposition, LUdecompositionSimple, Lambda, Lt, MatPow, Matrix, MatrixElement, MatrixError, MatrixSymbol, Mod, Mul, MutableDenseMatrix, MutableSparseMatrix, NonInvertibleMatrixError, NonSquareMatrixError, NotImplementedError, O, Perm, PermutationMatrix, Poly, Pow, Q, QRdecomposition, Rational, Rel, Relational, S, ShapeError, Sym, SymFunction, Wild, add, analyticFunc, asEquation, bidiagonalDecomposition, bidiagonalize, blockDiagSized, casoratian, cholesky, choleskySolve, colDel, columnspace, comp, conditionNumber, connectedComponents, connectedComponentsDecomposition, cross, derivative, diagonalSolve, diagonalize, diff, doit, dot, echelonForm, eigenvects, elementaryColOp, elementaryRowOp, epsilonEq, expand, expandMul, finiteSet, flatten, fn, gaussJordanSolve, getDiagBlocks, hessian, integrate, irregular, isDiagonalizable, isEchelon, isIndefinite, isInstance, isNegativeDefinite, isNegativeSemidefinite, isPositiveDefinite, isPositiveSemidefinite, iterable, jacobian, jordanForm, leftEigenvects, limit, linalg, linearEqToMatrix, liupc, lowerTriangularSolve, matrixExp, matrixLog, matrixSolve, mul, multiplyElementwise, norm, normalized, nullspace, oo, parse, permanent, pi, pinv, pinvSolve, pow, pprint, pprintUseUnicode, randMatrix, rank, rankDecomposition, rational, refine, rotAxis1, rotAxis2, rotAxis3, rotCcwAxis1, rotCcwAxis2, rotCcwAxis3, rowDel, rowStructureSymbolicCholesky, rowspace, rref, rrefRhs, simplify, singularValueDecomposition, singularValues, slice, solveLeastSquares, solveSystem, sstr, stronglyConnectedComponents, stronglyConnectedComponentsDecomposition, subs, symbols, sympify, sympifyMatrix, trigsimp, upperHessenbergDecomposition, upperTriangularSolve, wronskian, xreplace } from '../../src';
 import { asInstance, asItems, at, attributeAbsent, pyItems, pyLen, pySet, pyStr, sympyMatches, sympyStr, text } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
@@ -635,14 +635,12 @@ describe("doctests of sympy.matrices.inverse", () => {
   it("A.pinv()", () => {
     expect(sympyStr(pinv(Matrix.of([[rational(1), rational(2), rational(3)], [rational(4), rational(5), rational(6)]])))).toBe('Matrix([[-17/18, 4/9], [-1/9, 1/9], [13/18, -2/9]])');
   });
-  // a primitive result that no library call returned
-  //   B.simplify()
-  //   => None
-  it.todo("B.simplify()");
-  // the arguments do not type-check against the public API
-  //   B
-  //   => Matrix([[-17/18, 4/9], [-1/9, 1/9], [13/18, -2/9]])
-  it.todo("B");
+  it("B.simplify()", () => {
+    expect(sympyStr(Matrix.of([[rational(-17, 18), rational(4, 9)], [rational(-1, 9), rational(1, 9)], [rational(13, 18), rational(-2, 9)]]).simplify())).toBe('Matrix([[-17/18, 4/9], [-1/9, 1/9], [13/18, -2/9]])');
+  });
+  it("B", () => {
+    expect(sympyStr(MutableDenseMatrix.from(Matrix.of([[rational(1), rational(2), rational(3)], [rational(4), rational(5), rational(6)]]).pinv({ method: 'ED' })).simplify())).toBe('Matrix([[-17/18, 4/9], [-1/9, 1/9], [13/18, -2/9]])');
+  });
 });
 
 describe("doctests of sympy.matrices.matrices", () => {
@@ -4726,10 +4724,9 @@ describe("sympy/matrices/tests/test_matrices.py", () => {
   it("test_conjugate:1148", () => {
     expect(sympyStr(Matrix.of([[rational(0), I, rational(5)], [rational(1), rational(2), rational(0)]]).H)).toBe('Matrix([[0, 1], [-I, 2], [5, 0]])');
   });
-  // the generated test does not reproduce the replay
-  //   raises(AttributeError, lambda: eye(3).D)
-  //   => None
-  it.todo("test_conj_dirac:1154");
+  it("test_conj_dirac:1154", () => {
+    expect(attributeAbsent(Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]), 'D')).toBe(true);
+  });
   it("test_conj_dirac:1161", () => {
     expect(sympyStr(Matrix.of([[rational(1), I, I, I], [rational(0), rational(1), I, I], [rational(0), rational(0), rational(1), I], [rational(0), rational(0), rational(0), rational(1)]]).D)).toBe('Matrix([[1, 0, 0, 0], [-I, 1, 0, 0], [-I, -I, -1, 0], [-I, -I, I, -1]])');
   });
@@ -4740,16 +4737,19 @@ describe("sympy/matrices/tests/test_matrices.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyMatches(Matrix.of([[x, rational(0), rational(0)], [rational(0), y, rational(0)]]).shape, '(2, 3)')).toBe(true);
   });
-  // the generated test does not reproduce the replay
-  //   assert M == Matrix([[x,     0, 0],
-  //                           [1, y + 2, 3]])
-  //   => Matrix([[x, 0, 0], [1, y + 2, 3]])
-  it.todo("test_col_row_op:1184");
-  // the generated test does not reproduce the replay
-  //   assert M == Matrix([[x + 1,     0, 0],
-  //                           [1 + y, y + 2, 3]])
-  //   => Matrix([[x + 1, 0, 0], [y + 1, y + 2, 3]])
-  it.todo("test_col_row_op:1188");
+  it("test_col_row_op:1184", () => {
+    const [x, y] = symbols('x y');
+    const v1 = MutableDenseMatrix.from(Matrix.of([[x, rational(0), rational(0)], [rational(0), y, rational(0)]]));
+    v1.rowOp(1, (p0, p1) => xreplace(new Add([rational(1), new Dummy('j', {}, 1000001), new Dummy('r', {}, 1000000)]), [[new Dummy('r', {}, 1000000), sympify(p0)], [new Dummy('j', {}, 1000001), sympify(p1)]]));
+    expect(sympyStr(v1)).toBe('Matrix([[x, 0, 0], [1, y + 2, 3]])');
+  });
+  it("test_col_row_op:1188", () => {
+    const [x, y] = symbols('x y');
+    const v1 = MutableDenseMatrix.from(Matrix.of([[x, rational(0), rational(0)], [rational(0), y, rational(0)]]));
+    v1.rowOp(1, (p0, p1) => xreplace(new Add([rational(1), new Dummy('j', {}, 1000001), new Dummy('r', {}, 1000000)]), [[new Dummy('r', {}, 1000000), sympify(p0)], [new Dummy('j', {}, 1000001), sympify(p1)]]));
+    v1.colOp(0, (p0, p1) => xreplace(new Add([new Pow(y, new Dummy('j', {}, 1000001)), new Dummy('c', {}, 1000000)]), [[new Dummy('c', {}, 1000000), sympify(p0)], [new Dummy('j', {}, 1000001), sympify(p1)]]));
+    expect(sympyStr(v1)).toBe('Matrix([[x + 1, 0, 0], [y + 1, y + 2, 3]])');
+  });
   it("test_col_row_op:1193", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(Matrix.of([[new Add([rational(1), x]), rational(0), rational(0)], [new Add([rational(1), y]), new Add([rational(2), y]), rational(3)]]).row(0))).toBe('Matrix([[x + 1, 0, 0]])');

@@ -118,8 +118,12 @@ describe("sympy/utilities/tests/test_wester.py", () => {
     }
   });
   it("test_D3:280", () => {
-    const v1 = new MPContext(53).mpf({ man: 8204294145024023n, exp: 5n });
-    expect(sympyStr(v1.context.almosteq(v1, rational(262537412640768744n)))).toBe('True');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    const v2 = v1.mpf({ man: 8204294145024023n, exp: 5n });
+    expect(sympyStr(v2.context.almosteq(v2, rational(262537412640768744n)))).toBe('True');
   });
   it("test_D4:284", () => {
     expect(sympyStr(fn('floor', [rational(-5, 3)], { evaluate: true }))).toBe('-2');
@@ -352,8 +356,18 @@ describe("sympy/utilities/tests/test_wester.py", () => {
     expect(sympyStr(fn('polygamma', [rational(0), rational(1, 3)], { evaluate: true }))).toBe('-log(3) - sqrt(3)*pi/6 - EulerGamma - log(sqrt(3))');
   });
   it("test_J6:728", () => {
-    const v1 = new MPContext(53).mpc({ man: 5992293227101925n, exp: -57n }, { man: 8913439409053327n, exp: -55n });
-    expect(sympyStr(v1.context.almosteq(v1, new MPContext(53).mpc({ man: 5992293227101925n, exp: -57n }, { man: 8913439409053327n, exp: -55n })))).toBe('True');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    v1.prec = 53;
+    const v2 = new MPContext(53);
+    v2.pretty = false;
+    v2.prec = 53;
+    v2.prec = 53;
+    v2.prec = 53;
+    const v3 = v1.mpc({ man: 5992293227101925n, exp: -57n }, { man: 8913439409053327n, exp: -55n });
+    expect(sympyStr(v3.context.almosteq(v3, v2.mpc({ man: 5992293227101925n, exp: -57n }, { man: 8913439409053327n, exp: -55n })))).toBe('True');
   });
   it("test_J7:732", () => {
     expect(sympyStr(simplify(fn('besselj', [rational(-5, 2), new Mul([rational(1, 2), pi])]), { inverse: false, rational: false, doit: true }))).toBe('12/pi**2');

@@ -339,15 +339,12 @@ describe("doctests of sympy.core.sympify", () => {
     expect(sympyStr(parse('O(x)', { locals: { factor: (_p0) => { throw new RangeError('not called in the replay'); }, integrate: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }))).toBe('O(x)');
   });
   it("sympify(\"O + 1\")", () => {
-    expect(() => parse('O + 1', { locals: { factor: (_p0) => { throw new RangeError('not called in the replay'); }, integrate: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } })).toThrow(TypeError);
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => sympify('O + 1')).toThrow(TypeError);
   });
   it("sympify(s, locals=ns)", () => {
     expect(sympyStr(parse('bitcount(42)', { locals: { bitcount: bitcount } }))).toBe('6');
   });
-  // a Python dict method (dict.update returns None), not a SymPy call
-  //   ns.update(dict(O=Symbol("O")))  # method 3
-  //   => None
-  it.todo("ns.update(dict(O=Symbol(\"O\")))  # method 3");
   it("sympify(\"O + 1\", locals=ns)", () => {
     const O = new Sym('O');
     expect(sympyStr(parse('O + 1', { locals: { bitcount: bitcount, O: O } }))).toBe('O + 1');
@@ -1879,7 +1876,11 @@ describe("sympy/core/tests/test_sympify.py", () => {
     expect(sympyStr(parse('(19290123283179/156250000000000)'))).toBe('19290123283179/156250000000000');
   });
   it("test_sympify_mpmath:127", () => {
-    expect(sympyStr(new MPContext(53).mpf({ man: 1n, exp: 0n }).toSympy())).toBe('1.00000000000000');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(v1.mpf({ man: 1n, exp: 0n }).toSympy())).toBe('1.00000000000000');
   });
   it("test_sympify_mpmath:130", () => {
     expect(sympyStr(epsilonEq(Float.fromPrec({ man: 6908435304715n, exp: -41n }, 43), Float.fromPrec({ man: 3537118876014453n, exp: -50n }, 53), Float.fromPrec({ man: 4951760157141521n, exp: -92n }, 53)))).toBe('True');
@@ -1894,7 +1895,12 @@ describe("sympy/core/tests/test_sympify.py", () => {
     expect(sympyStr(epsilonEq(Float.fromPrec({ man: 6588397n, exp: -21n }, 23), Float.fromPrec({ man: 3537115888337719n, exp: -50n }, 53), Float.fromPrec({ man: 4722366482869645n, exp: -72n }, 53)))).toBe('False');
   });
   it("test_sympify_mpmath:142", () => {
-    expect(sympyStr(new MPContext(53).mpc({ man: 1n, exp: 0n }, { man: 1n, exp: 1n }).toSympy())).toBe('1.0 + 2.0*I');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(v1.mpc({ man: 1n, exp: 0n }, { man: 1n, exp: 1n }).toSympy())).toBe('1.0 + 2.0*I');
   });
   // the generated test does not reproduce the replay
   //   assert _sympify(a) == x**3

@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { pyHas } from '../sympy-checks';
 import { Add, E, Mul, O, Pow, Sym, fn, lseries, rational, symbols } from '../../src';
-import { sympyStr } from '../sympy-str';
+import { pyItems, sympyStr } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
 describe("sympy/series/tests/test_lseries.py", () => {
@@ -93,21 +93,23 @@ describe("sympy/series/tests/test_lseries.py", () => {
     v1.next();
     expect(sympyStr(v1.next().value)).toBe('-31*E*x**6/720');
   });
-  // the printed result differs ([])
-  //   assert list(x.lseries()) == [x]
-  //   => [x]
-  it.todo("test_simple:41");
-  // the printed result differs ([])
-  //   assert list(S.One.lseries(x)) == [1]
-  //   => [1]
-  it.todo("test_simple:42");
+  it("test_simple:41", () => {
+    const x = new Sym('x');
+    const v1 = x;
+    expect(sympyStr(pyItems(lseries(v1, v1, 0)))).toBe('[x]');
+  });
+  it("test_simple:42", () => {
+    const x = new Sym('x');
+    expect(sympyStr(pyItems(lseries(rational(1), x, 0)))).toBe('[1]');
+  });
   it("test_simple:43", () => {
     expect(sympyStr(pyHas([rational(1)], [{ type: 'Order' }]))).toBe('False');
   });
-  // the printed result differs ([])
-  //   assert list(s) == [1/x, x]
-  //   => [1/x, x]
-  it.todo("test_issue_5183:48");
+  it("test_issue_5183:48", () => {
+    const x = new Sym('x');
+    const v1 = x;
+    expect(sympyStr(pyItems(lseries(new Add([x, new Pow(v1, rational(-1))]), v1, 0)))).toBe('[1/x, x]');
+  });
   it("test_issue_5183:49", () => {
     const x = new Sym('x');
     const v1 = x;

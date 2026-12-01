@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, AxisOrienter, BaseScalar, BaseVector, BodyOrienter, CoordSys3D, Dummy, Expr, Fn, Lambda, Matrix, Mul, Pow, QuaternionOrienter, Rational, SpaceOrienter, Sym, Tuple, TupleNode, Vector, VectorAdd, VectorMul, VectorPoint, VectorZero, diff, expand, exprEquals, express, fn, mul, pi, rational, rebuild, simplify, symbols, trigsimp } from '../../src';
-import { asInstance, asItems, at, sympyMatches, sympyStr } from '../sympy-str';
+import { asInstance, asItems, at, attributeAbsent, sympyMatches, sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.vector.coordsysrect", () => {
   it("b.transformation_to_parent()", () => {
@@ -465,18 +465,15 @@ describe("sympy/vector/tests/test_coordsysrect.py", () => {
   it("test_transformation_equations:339", () => {
     expect(sympyStr(at(CoordSys3D('a', { vectorNames: ['i', 'j', 'k'], variableNames: ['r', 'theta', 'phi'], transformation: 'spherical' }).baseScalars(), 2))).toBe('a.phi');
   });
-  // the generated test does not reproduce the replay
-  //   raises(AttributeError, lambda: a.x)
-  //   => None
-  it.todo("test_transformation_equations:341");
-  // the generated test does not reproduce the replay
-  //   raises(AttributeError, lambda: a.y)
-  //   => None
-  it.todo("test_transformation_equations:342");
-  // the generated test does not reproduce the replay
-  //   raises(AttributeError, lambda: a.z)
-  //   => None
-  it.todo("test_transformation_equations:343");
+  it("test_transformation_equations:341", () => {
+    expect(attributeAbsent(CoordSys3D('a', { vectorNames: ['i', 'j', 'k'], variableNames: ['r', 'theta', 'phi'], transformation: 'spherical' }), 'x')).toBe(true);
+  });
+  it("test_transformation_equations:342", () => {
+    expect(attributeAbsent(CoordSys3D('a', { vectorNames: ['i', 'j', 'k'], variableNames: ['r', 'theta', 'phi'], transformation: 'spherical' }), 'y')).toBe(true);
+  });
+  it("test_transformation_equations:343", () => {
+    expect(attributeAbsent(CoordSys3D('a', { vectorNames: ['i', 'j', 'k'], variableNames: ['r', 'theta', 'phi'], transformation: 'spherical' }), 'z')).toBe(true);
+  });
   it("test_transformation_equations:345", () => {
     expect(sympyMatches(CoordSys3D('a', { vectorNames: ['i', 'j', 'k'], variableNames: ['r', 'theta', 'phi'], transformation: 'spherical' }).transformationToParent(), '(a.r*sin(a.theta)*cos(a.phi), a.r*sin(a.phi)*sin(a.theta), a.r*cos(a.theta))')).toBe(true);
   });

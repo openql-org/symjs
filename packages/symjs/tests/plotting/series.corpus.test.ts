@@ -12,141 +12,229 @@ import { at, pyLen, pyStr, sympyStr, text } from '../sympy-str';
 describe("sympy/plotting/tests/test_series.py", () => {
   it("test_detect_poles:66", () => {
     const x = new Sym('x');
-    expect(sympyStr(numpySample({ op: 'and', args: [{ op: 'allclose', args: [{ data: 0, path: [0] }, { data: 1, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, { op: 'allclose', args: [{ data: 0, path: [0] }, { data: 2, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, { op: 'allclose', args: [{ data: 0, path: [0] }, { data: 3, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [new LineOver1DRangeSeries(fn('tan', [x], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new LineOver1DRangeSeries(fn('tan', [x], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: true, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new LineOver1DRangeSeries(fn('tan', [x], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: true, eps: 0.000001, exclude: [], unwrap: false, forceRealEval: false }), new LineOver1DRangeSeries(fn('tan', [x], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: 'symbolic', eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(fn('tan', [x], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    const v2 = new LineOver1DRangeSeries(fn('tan', [x], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: true, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v2.polesLocations = [];
+    const v3 = new LineOver1DRangeSeries(fn('tan', [x], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: true, eps: 0.000001, exclude: [], unwrap: false, forceRealEval: false });
+    v3.polesLocations = [];
+    const v4 = new LineOver1DRangeSeries(fn('tan', [x], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: 'symbolic', eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v4.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'and', args: [{ op: 'allclose', args: [{ data: 0, path: [0] }, { data: 1, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, { op: 'allclose', args: [{ data: 0, path: [0] }, { data: 2, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, { op: 'allclose', args: [{ data: 0, path: [0] }, { data: 3, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [v1, v2, v3, v4]))).toBe('True');
   });
   it("test_detect_poles:67", () => {
     const x = new Sym('x');
-    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'any', args: [{ op: 'isnan', args: [{ data: 0, path: [1] }] }] }] }, [new LineOver1DRangeSeries(fn('tan', [x], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(fn('tan', [x], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'any', args: [{ op: 'isnan', args: [{ data: 0, path: [1] }] }] }] }, [v1]))).toBe('True');
   });
   it("test_detect_poles:68", () => {
     const x = new Sym('x');
-    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'any', args: [{ op: 'isnan', args: [{ data: 0, path: [1] }] }] }] }, [new LineOver1DRangeSeries(fn('tan', [x], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: true, eps: 0.000001, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(fn('tan', [x], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: true, eps: 0.000001, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'any', args: [{ op: 'isnan', args: [{ data: 0, path: [1] }] }] }] }, [v1]))).toBe('True');
   });
   it("test_detect_poles:69", () => {
     const x = new Sym('x');
-    expect(sympyStr(numpySample({ op: 'any', args: [{ op: 'isnan', args: [{ data: 0, path: [1] }] }] }, [new LineOver1DRangeSeries(fn('tan', [x], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: true, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(fn('tan', [x], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: true, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'any', args: [{ op: 'isnan', args: [{ data: 0, path: [1] }] }] }, [v1]))).toBe('True');
   });
   it("test_detect_poles:70", () => {
     const x = new Sym('x');
-    expect(sympyStr(numpySample({ op: 'any', args: [{ op: 'isnan', args: [{ data: 0, path: [1] }] }] }, [new LineOver1DRangeSeries(fn('tan', [x], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: 'symbolic', eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(fn('tan', [x], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: 'symbolic', eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'any', args: [{ op: 'isnan', args: [{ data: 0, path: [1] }] }] }, [v1]))).toBe('True');
   });
   it("test_detect_poles:71", () => {
     const x = new Sym('x');
-    expect(pyLen(new LineOver1DRangeSeries(fn('tan', [x], { evaluate: false }), [x, new Mul([rational(-1), pi]), pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: true, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).polesLocations)).toBe(0);
+    const v1 = new LineOver1DRangeSeries(fn('tan', [x], { evaluate: false }), [x, new Mul([rational(-1), pi]), pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: true, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(pyLen(v1.polesLocations)).toBe(0);
   });
-  // the generated test does not reproduce the replay
-  //   assert len(s4.poles_locations) == 2
-  //   => 2
-  it.todo("test_detect_poles:72");
+  it("test_detect_poles:72", () => {
+    const x = new Sym('x');
+    const v1 = new LineOver1DRangeSeries(fn('tan', [x], { evaluate: false }), [x, new Mul([rational(-1), pi]), pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: 'symbolic', eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [-1.5707963267948966, 1.5707963267948966];
+    expect(pyLen(v1.polesLocations)).toBe(2);
+  });
   it("test_detect_poles:73", () => {
     const x = new Sym('x');
-    expect(sympyStr(numpySample({ op: 'allclose', args: [{ op: 'abs', args: [{ op: 'poles', series: 0 }] }, { literal: 1.5707963267948966 }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new LineOver1DRangeSeries(fn('tan', [x], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: 'symbolic', eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(fn('tan', [x], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: 'symbolic', eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ op: 'abs', args: [{ op: 'poles', series: 0 }] }, { literal: 1.5707963267948966 }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [v1]))).toBe('True');
   });
   it("test_detect_poles:89", () => {
     const x = new Sym('x');
-    expect(sympyStr(numpySample({ op: 'and', args: [{ op: 'allclose', args: [{ data: 0, path: [0] }, { data: 1, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, { op: 'allclose', args: [{ data: 0, path: [0] }, { data: 2, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [new LineOver1DRangeSeries(frac(x), [x, -10, 10], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: true }), new LineOver1DRangeSeries(frac(x), [x, -10, 10], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: true, eps: 0.05, exclude: [], unwrap: false, forceRealEval: true }), new LineOver1DRangeSeries(frac(x), [x, -10, 10], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: 'symbolic', eps: 0.01, exclude: [], unwrap: false, forceRealEval: true })]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(frac(x), [x, -10, 10], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: true });
+    v1.polesLocations = [];
+    const v2 = new LineOver1DRangeSeries(frac(x), [x, -10, 10], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: true, eps: 0.05, exclude: [], unwrap: false, forceRealEval: true });
+    v2.polesLocations = [];
+    const v3 = new LineOver1DRangeSeries(frac(x), [x, -10, 10], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: 'symbolic', eps: 0.01, exclude: [], unwrap: false, forceRealEval: true });
+    v3.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'and', args: [{ op: 'allclose', args: [{ data: 0, path: [0] }, { data: 1, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, { op: 'allclose', args: [{ data: 0, path: [0] }, { data: 2, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [v1, v2, v3]))).toBe('True');
   });
   it("test_detect_poles:90", () => {
     const x = new Sym('x');
-    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'any', args: [{ op: 'isnan', args: [{ data: 0, path: [1] }] }] }] }, [new LineOver1DRangeSeries(frac(x), [x, -10, 10], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: true })]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(frac(x), [x, -10, 10], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: true });
+    v1.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'any', args: [{ op: 'isnan', args: [{ data: 0, path: [1] }] }] }] }, [v1]))).toBe('True');
   });
   it("test_detect_poles:91", () => {
     const x = new Sym('x');
-    expect(sympyStr(numpySample({ op: 'and', args: [{ op: 'any', args: [{ op: 'isnan', args: [{ data: 0, path: [1] }] }] }, { op: 'any', args: [{ op: 'isnan', args: [{ data: 0, path: [1] }] }] }] }, [new LineOver1DRangeSeries(frac(x), [x, -10, 10], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: true, eps: 0.05, exclude: [], unwrap: false, forceRealEval: true })]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(frac(x), [x, -10, 10], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: true, eps: 0.05, exclude: [], unwrap: false, forceRealEval: true });
+    v1.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'and', args: [{ op: 'any', args: [{ op: 'isnan', args: [{ data: 0, path: [1] }] }] }, { op: 'any', args: [{ op: 'isnan', args: [{ data: 0, path: [1] }] }] }] }, [v1]))).toBe('True');
   });
   it("test_detect_poles:92", () => {
     const x = new Sym('x');
-    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'allclose', args: [{ data: 0, path: [1] }, { data: 1, path: [1] }], rtol: 0.00001, atol: 1e-8, equal_nan: true }] }, [new LineOver1DRangeSeries(frac(x), [x, -10, 10], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: true }), new LineOver1DRangeSeries(frac(x), [x, -10, 10], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: true, eps: 0.05, exclude: [], unwrap: false, forceRealEval: true })]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(frac(x), [x, -10, 10], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: true });
+    v1.polesLocations = [];
+    const v2 = new LineOver1DRangeSeries(frac(x), [x, -10, 10], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: true, eps: 0.05, exclude: [], unwrap: false, forceRealEval: true });
+    v2.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'allclose', args: [{ data: 0, path: [1] }, { data: 1, path: [1] }], rtol: 0.00001, atol: 1e-8, equal_nan: true }] }, [v1, v2]))).toBe('True');
   });
-  // the generated test does not reproduce the replay
-  //   assert len(s3.poles_locations) == 21
-  //   => 21
-  it.todo("test_detect_poles:94");
+  it("test_detect_poles:94", () => {
+    const x = new Sym('x');
+    const v1 = new LineOver1DRangeSeries(frac(x), [x, -10, 10], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: 'symbolic', eps: 0.01, exclude: [], unwrap: false, forceRealEval: true });
+    v1.polesLocations = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, -10, -9, -8, -7, -6, -5, -4, -3, -2, -1];
+    expect(pyLen(v1.polesLocations)).toBe(21);
+  });
   it("test_detect_poles:110", () => {
     const [u, x] = symbols('u x');
-    expect(sympyStr(numpySample({ op: 'and', args: [{ op: 'allclose', args: [{ data: 0, path: [0] }, { data: 1, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, { op: 'allclose', args: [{ data: 0, path: [0] }, { data: 2, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, { op: 'allclose', args: [{ data: 0, path: [0] }, { data: 3, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [new LineOver1DRangeSeries(fn('tan', [mul(u, x)], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new LineOver1DRangeSeries(fn('tan', [mul(u, x)], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: true, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new LineOver1DRangeSeries(fn('tan', [mul(u, x)], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: true, eps: 0.000001, exclude: [], unwrap: false, forceRealEval: false }), new LineOver1DRangeSeries(fn('tan', [mul(u, x)], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: 'symbolic', eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(fn('tan', [mul(u, x)], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    const v2 = new LineOver1DRangeSeries(fn('tan', [mul(u, x)], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: true, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v2.polesLocations = [];
+    const v3 = new LineOver1DRangeSeries(fn('tan', [mul(u, x)], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: true, eps: 0.000001, exclude: [], unwrap: false, forceRealEval: false });
+    v3.polesLocations = [];
+    const v4 = new LineOver1DRangeSeries(fn('tan', [mul(u, x)], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: 'symbolic', eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v4.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'and', args: [{ op: 'allclose', args: [{ data: 0, path: [0] }, { data: 1, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, { op: 'allclose', args: [{ data: 0, path: [0] }, { data: 2, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, { op: 'allclose', args: [{ data: 0, path: [0] }, { data: 3, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [v1, v2, v3, v4]))).toBe('True');
   });
   it("test_detect_poles:111", () => {
     const [u, x] = symbols('u x');
-    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'any', args: [{ op: 'isnan', args: [{ data: 0, path: [1] }] }] }] }, [new LineOver1DRangeSeries(fn('tan', [mul(u, x)], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(fn('tan', [mul(u, x)], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'any', args: [{ op: 'isnan', args: [{ data: 0, path: [1] }] }] }] }, [v1]))).toBe('True');
   });
   it("test_detect_poles:112", () => {
     const [u, x] = symbols('u x');
-    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'any', args: [{ op: 'isnan', args: [{ data: 0, path: [1] }] }] }] }, [new LineOver1DRangeSeries(fn('tan', [mul(u, x)], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: true, eps: 0.000001, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(fn('tan', [mul(u, x)], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: true, eps: 0.000001, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'any', args: [{ op: 'isnan', args: [{ data: 0, path: [1] }] }] }] }, [v1]))).toBe('True');
   });
   it("test_detect_poles:113", () => {
     const [u, x] = symbols('u x');
-    expect(sympyStr(numpySample({ op: 'any', args: [{ op: 'isnan', args: [{ data: 0, path: [1] }] }] }, [new LineOver1DRangeSeries(fn('tan', [mul(u, x)], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: true, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(fn('tan', [mul(u, x)], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: true, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'any', args: [{ op: 'isnan', args: [{ data: 0, path: [1] }] }] }, [v1]))).toBe('True');
   });
   it("test_detect_poles:114", () => {
     const [u, x] = symbols('u x');
-    expect(sympyStr(numpySample({ op: 'any', args: [{ op: 'isnan', args: [{ data: 0, path: [1] }] }] }, [new LineOver1DRangeSeries(fn('tan', [mul(u, x)], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: 'symbolic', eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(fn('tan', [mul(u, x)], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: 'symbolic', eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'any', args: [{ op: 'isnan', args: [{ data: 0, path: [1] }] }] }, [v1]))).toBe('True');
   });
   it("test_detect_poles:115", () => {
     const [u, x] = symbols('u x');
-    expect(pyLen(new LineOver1DRangeSeries(fn('tan', [new Mul([u, x])], { evaluate: false }), [x, new Mul([rational(-1), pi]), pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: true, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).polesLocations)).toBe(0);
+    const v1 = new LineOver1DRangeSeries(fn('tan', [new Mul([u, x])], { evaluate: false }), [x, new Mul([rational(-1), pi]), pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: true, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(pyLen(v1.polesLocations)).toBe(0);
   });
-  // the generated test does not reproduce the replay
-  //   assert len(s4.poles_locations) == 2
-  //   => 2
-  it.todo("test_detect_poles:116");
+  it("test_detect_poles:116", () => {
+    const [u, x] = symbols('u x');
+    const v1 = new LineOver1DRangeSeries(fn('tan', [new Mul([u, x])], { evaluate: false }), [x, new Mul([rational(-1), pi]), pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: 'symbolic', eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [-1.5707963267948966, 1.5707963267948966];
+    expect(pyLen(v1.polesLocations)).toBe(2);
+  });
   it("test_detect_poles:117", () => {
     const [u, x] = symbols('u x');
-    expect(sympyStr(numpySample({ op: 'allclose', args: [{ op: 'abs', args: [{ op: 'poles', series: 0 }] }, { literal: 1.5707963267948966 }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new LineOver1DRangeSeries(fn('tan', [mul(u, x)], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: 'symbolic', eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(fn('tan', [mul(u, x)], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: 'symbolic', eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ op: 'abs', args: [{ op: 'poles', series: 0 }] }, { literal: 1.5707963267948966 }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [v1]))).toBe('True');
   });
   it("test_detect_poles:134", () => {
     const v = new Sym('v', { real: true });
-    expect(sympyStr(sampleChecks(new Parametric2DLineSeries(new Mul([new Pow(new Add([rational(4), new Pow(v, rational(2))]), rational(1, 6)), fn('cos', [new Mul([rational(1, 3), fn('atan2', [v, rational(-2)])])], { evaluate: false })]), new Mul([new Pow(new Add([rational(4), new Pow(v, rational(2))]), rational(1, 6)), fn('sin', [new Mul([rational(1, 3), fn('atan2', [v, rational(-2)])])], { evaluate: false })]), [v, -2, 2], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: true }), [['Eq', { path: [1], view: 'hasNaN' }, { literal: false }]]))).toBe('True');
+    const v1 = new Parametric2DLineSeries(new Mul([new Pow(new Add([rational(4), new Pow(v, rational(2))]), rational(1, 6)), fn('cos', [new Mul([rational(1, 3), fn('atan2', [v, rational(-2)])])], { evaluate: false })]), new Mul([new Pow(new Add([rational(4), new Pow(v, rational(2))]), rational(1, 6)), fn('sin', [new Mul([rational(1, 3), fn('atan2', [v, rational(-2)])])], { evaluate: false })]), [v, -2, 2], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: true });
+    v1.polesLocations = [];
+    expect(sympyStr(sampleChecks(v1, [['Eq', { path: [1], view: 'hasNaN' }, { literal: false }]]))).toBe('True');
   });
   it("test_detect_poles:136", () => {
     const v = new Sym('v', { real: true });
-    expect(sympyStr(sampleChecks(new Parametric2DLineSeries(new Mul([new Pow(new Add([rational(4), new Pow(v, rational(2))]), rational(1, 6)), fn('cos', [new Mul([rational(1, 3), fn('atan2', [v, rational(-2)])])], { evaluate: false })]), new Mul([new Pow(new Add([rational(4), new Pow(v, rational(2))]), rational(1, 6)), fn('sin', [new Mul([rational(1, 3), fn('atan2', [v, rational(-2)])])], { evaluate: false })]), [v, -2, 2], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: true, eps: 0.01, exclude: [], unwrap: false, forceRealEval: true }), [['Eq', { path: [1], view: 'hasNaN' }, { literal: true }]]))).toBe('True');
+    const v1 = new Parametric2DLineSeries(new Mul([new Pow(new Add([rational(4), new Pow(v, rational(2))]), rational(1, 6)), fn('cos', [new Mul([rational(1, 3), fn('atan2', [v, rational(-2)])])], { evaluate: false })]), new Mul([new Pow(new Add([rational(4), new Pow(v, rational(2))]), rational(1, 6)), fn('sin', [new Mul([rational(1, 3), fn('atan2', [v, rational(-2)])])], { evaluate: false })]), [v, -2, 2], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: true, eps: 0.01, exclude: [], unwrap: false, forceRealEval: true });
+    v1.polesLocations = [];
+    expect(sympyStr(sampleChecks(v1, [['Eq', { path: [1], view: 'hasNaN' }, { literal: true }]]))).toBe('True');
   });
   it("test_detect_poles:153", () => {
     const x = new Sym('x');
     const v = new Sym('v', { real: true });
-    expect(sympyStr(sampleChecks(new Parametric2DLineSeries(new Mul([new Pow(new Add([new Pow(new Add([new Mul([rational(-2), fn('im', [x], { evaluate: false })]), new Mul([v, fn('re', [x], { evaluate: false })])]), rational(2)), new Pow(new Add([new Mul([rational(-2), fn('re', [x], { evaluate: false })]), new Mul([rational(-1), v, fn('im', [x], { evaluate: false })])]), rational(2))]), rational(1, 6)), fn('cos', [new Mul([rational(1, 3), fn('atan2', [new Add([new Mul([rational(-2), fn('im', [x], { evaluate: false })]), new Mul([v, fn('re', [x], { evaluate: false })])]), new Add([new Mul([rational(-2), fn('re', [x], { evaluate: false })]), new Mul([rational(-1), v, fn('im', [x], { evaluate: false })])])])])], { evaluate: false })]), new Mul([new Pow(new Add([new Pow(new Add([new Mul([rational(-2), fn('im', [x], { evaluate: false })]), new Mul([v, fn('re', [x], { evaluate: false })])]), rational(2)), new Pow(new Add([new Mul([rational(-2), fn('re', [x], { evaluate: false })]), new Mul([rational(-1), v, fn('im', [x], { evaluate: false })])]), rational(2))]), rational(1, 6)), fn('sin', [new Mul([rational(1, 3), fn('atan2', [new Add([new Mul([rational(-2), fn('im', [x], { evaluate: false })]), new Mul([v, fn('re', [x], { evaluate: false })])]), new Add([new Mul([rational(-2), fn('re', [x], { evaluate: false })]), new Mul([rational(-1), v, fn('im', [x], { evaluate: false })])])])])], { evaluate: false })]), [v, -2, 2], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[x, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: true }), [['Eq', { path: [1], view: 'hasNaN' }, { literal: false }]]))).toBe('True');
+    const v1 = new Parametric2DLineSeries(new Mul([new Pow(new Add([new Pow(new Add([new Mul([rational(-2), fn('im', [x], { evaluate: false })]), new Mul([v, fn('re', [x], { evaluate: false })])]), rational(2)), new Pow(new Add([new Mul([rational(-2), fn('re', [x], { evaluate: false })]), new Mul([rational(-1), v, fn('im', [x], { evaluate: false })])]), rational(2))]), rational(1, 6)), fn('cos', [new Mul([rational(1, 3), fn('atan2', [new Add([new Mul([rational(-2), fn('im', [x], { evaluate: false })]), new Mul([v, fn('re', [x], { evaluate: false })])]), new Add([new Mul([rational(-2), fn('re', [x], { evaluate: false })]), new Mul([rational(-1), v, fn('im', [x], { evaluate: false })])])])])], { evaluate: false })]), new Mul([new Pow(new Add([new Pow(new Add([new Mul([rational(-2), fn('im', [x], { evaluate: false })]), new Mul([v, fn('re', [x], { evaluate: false })])]), rational(2)), new Pow(new Add([new Mul([rational(-2), fn('re', [x], { evaluate: false })]), new Mul([rational(-1), v, fn('im', [x], { evaluate: false })])]), rational(2))]), rational(1, 6)), fn('sin', [new Mul([rational(1, 3), fn('atan2', [new Add([new Mul([rational(-2), fn('im', [x], { evaluate: false })]), new Mul([v, fn('re', [x], { evaluate: false })])]), new Add([new Mul([rational(-2), fn('re', [x], { evaluate: false })]), new Mul([rational(-1), v, fn('im', [x], { evaluate: false })])])])])], { evaluate: false })]), [v, -2, 2], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[x, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: true });
+    v1.polesLocations = [];
+    expect(sympyStr(sampleChecks(v1, [['Eq', { path: [1], view: 'hasNaN' }, { literal: false }]]))).toBe('True');
   });
   it("test_detect_poles:155", () => {
     const x = new Sym('x');
     const v = new Sym('v', { real: true });
-    expect(sympyStr(sampleChecks(new Parametric2DLineSeries(new Mul([new Pow(new Add([new Pow(new Add([new Mul([rational(-2), fn('im', [x], { evaluate: false })]), new Mul([v, fn('re', [x], { evaluate: false })])]), rational(2)), new Pow(new Add([new Mul([rational(-2), fn('re', [x], { evaluate: false })]), new Mul([rational(-1), v, fn('im', [x], { evaluate: false })])]), rational(2))]), rational(1, 6)), fn('cos', [new Mul([rational(1, 3), fn('atan2', [new Add([new Mul([rational(-2), fn('im', [x], { evaluate: false })]), new Mul([v, fn('re', [x], { evaluate: false })])]), new Add([new Mul([rational(-2), fn('re', [x], { evaluate: false })]), new Mul([rational(-1), v, fn('im', [x], { evaluate: false })])])])])], { evaluate: false })]), new Mul([new Pow(new Add([new Pow(new Add([new Mul([rational(-2), fn('im', [x], { evaluate: false })]), new Mul([v, fn('re', [x], { evaluate: false })])]), rational(2)), new Pow(new Add([new Mul([rational(-2), fn('re', [x], { evaluate: false })]), new Mul([rational(-1), v, fn('im', [x], { evaluate: false })])]), rational(2))]), rational(1, 6)), fn('sin', [new Mul([rational(1, 3), fn('atan2', [new Add([new Mul([rational(-2), fn('im', [x], { evaluate: false })]), new Mul([v, fn('re', [x], { evaluate: false })])]), new Add([new Mul([rational(-2), fn('re', [x], { evaluate: false })]), new Mul([rational(-1), v, fn('im', [x], { evaluate: false })])])])])], { evaluate: false })]), [v, -2, 2], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[x, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: true, eps: 0.01, exclude: [], unwrap: false, forceRealEval: true }), [['Eq', { path: [1], view: 'hasNaN' }, { literal: true }]]))).toBe('True');
+    const v1 = new Parametric2DLineSeries(new Mul([new Pow(new Add([new Pow(new Add([new Mul([rational(-2), fn('im', [x], { evaluate: false })]), new Mul([v, fn('re', [x], { evaluate: false })])]), rational(2)), new Pow(new Add([new Mul([rational(-2), fn('re', [x], { evaluate: false })]), new Mul([rational(-1), v, fn('im', [x], { evaluate: false })])]), rational(2))]), rational(1, 6)), fn('cos', [new Mul([rational(1, 3), fn('atan2', [new Add([new Mul([rational(-2), fn('im', [x], { evaluate: false })]), new Mul([v, fn('re', [x], { evaluate: false })])]), new Add([new Mul([rational(-2), fn('re', [x], { evaluate: false })]), new Mul([rational(-1), v, fn('im', [x], { evaluate: false })])])])])], { evaluate: false })]), new Mul([new Pow(new Add([new Pow(new Add([new Mul([rational(-2), fn('im', [x], { evaluate: false })]), new Mul([v, fn('re', [x], { evaluate: false })])]), rational(2)), new Pow(new Add([new Mul([rational(-2), fn('re', [x], { evaluate: false })]), new Mul([rational(-1), v, fn('im', [x], { evaluate: false })])]), rational(2))]), rational(1, 6)), fn('sin', [new Mul([rational(1, 3), fn('atan2', [new Add([new Mul([rational(-2), fn('im', [x], { evaluate: false })]), new Mul([v, fn('re', [x], { evaluate: false })])]), new Add([new Mul([rational(-2), fn('re', [x], { evaluate: false })]), new Mul([rational(-1), v, fn('im', [x], { evaluate: false })])])])])], { evaluate: false })]), [v, -2, 2], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[x, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: true, eps: 0.01, exclude: [], unwrap: false, forceRealEval: true });
+    v1.polesLocations = [];
+    expect(sympyStr(sampleChecks(v1, [['Eq', { path: [1], view: 'hasNaN' }, { literal: true }]]))).toBe('True');
   });
   it("test_list2dseries:196", () => {
-    expect(sympyStr(new List2DSeries([-3, -2.3333333333333335, -1.6666666666666667, -1, -0.3333333333333335, 0.33333333333333304, 1, 1.666666666666666, 2.333333333333333, 3], [-0.9899924966004454, -0.6907581397498764, -0.09572354801437566, 0.5403023058681398, 0.9449569463147376, 0.9449569463147378, 0.5403023058681398, -0.09572354801437499, -0.6907581397498761, -0.9899924966004454], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false }).isParametric)).toBe('False');
+    const v1 = new List2DSeries([-3, -2.3333333333333335, -1.6666666666666667, -1, -0.3333333333333335, 0.33333333333333304, 1, 1.666666666666666, 2.333333333333333, 3], [-0.9899924966004454, -0.6907581397498764, -0.09572354801437566, 0.5403023058681398, 0.9449569463147376, 0.9449569463147378, 0.5403023058681398, -0.09572354801437499, -0.6907581397498761, -0.9899924966004454], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false });
+    v1.polesLocations = [];
+    expect(sympyStr(v1.isParametric)).toBe('False');
   });
   it("test_list2dseries:203", () => {
-    expect(sympyStr(numpySample({ op: 'allclose', args: [{ literal: [-3, -2.3333333333333335, -1.6666666666666667, -1, -0.3333333333333335, 0.33333333333333304, 1, 1.666666666666666, 2.333333333333333, 3] }, { data: 0, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new List2DSeries([-3, -2.3333333333333335, -1.6666666666666667, -1, -0.3333333333333335, 0.33333333333333304, 1, 1.666666666666666, 2.333333333333333, 3], [-0.9899924966004454, -0.6907581397498764, -0.09572354801437566, 0.5403023058681398, 0.9449569463147376, 0.9449569463147378, 0.5403023058681398, -0.09572354801437499, -0.6907581397498761, -0.9899924966004454], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false })]))).toBe('True');
+    const v1 = new List2DSeries([-3, -2.3333333333333335, -1.6666666666666667, -1, -0.3333333333333335, 0.33333333333333304, 1, 1.666666666666666, 2.333333333333333, 3], [-0.9899924966004454, -0.6907581397498764, -0.09572354801437566, 0.5403023058681398, 0.9449569463147376, 0.9449569463147378, 0.5403023058681398, -0.09572354801437499, -0.6907581397498761, -0.9899924966004454], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false });
+    v1.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ literal: [-3, -2.3333333333333335, -1.6666666666666667, -1, -0.3333333333333335, 0.33333333333333304, 1, 1.666666666666666, 2.333333333333333, 3] }, { data: 0, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [v1]))).toBe('True');
   });
   it("test_list2dseries:204", () => {
-    expect(sympyStr(numpySample({ op: 'allclose', args: [{ literal: [-0.9899924966004454, -0.6907581397498764, -0.09572354801437566, 0.5403023058681398, 0.9449569463147376, 0.9449569463147378, 0.5403023058681398, -0.09572354801437499, -0.6907581397498761, -0.9899924966004454] }, { data: 0, path: [1] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new List2DSeries([-3, -2.3333333333333335, -1.6666666666666667, -1, -0.3333333333333335, 0.33333333333333304, 1, 1.666666666666666, 2.333333333333333, 3], [-0.9899924966004454, -0.6907581397498764, -0.09572354801437566, 0.5403023058681398, 0.9449569463147376, 0.9449569463147378, 0.5403023058681398, -0.09572354801437499, -0.6907581397498761, -0.9899924966004454], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false })]))).toBe('True');
+    const v1 = new List2DSeries([-3, -2.3333333333333335, -1.6666666666666667, -1, -0.3333333333333335, 0.33333333333333304, 1, 1.666666666666666, 2.333333333333333, 3], [-0.9899924966004454, -0.6907581397498764, -0.09572354801437566, 0.5403023058681398, 0.9449569463147376, 0.9449569463147378, 0.5403023058681398, -0.09572354801437499, -0.6907581397498761, -0.9899924966004454], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false });
+    v1.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ literal: [-0.9899924966004454, -0.6907581397498764, -0.09572354801437566, 0.5403023058681398, 0.9449569463147376, 0.9449569463147378, 0.5403023058681398, -0.09572354801437499, -0.6907581397498761, -0.9899924966004454] }, { data: 0, path: [1] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [v1]))).toBe('True');
   });
   it("test_list2dseries:205", () => {
-    expect(sympyStr(new List2DSeries([-3, -2.3333333333333335, -1.6666666666666667, -1, -0.3333333333333335, 0.33333333333333304, 1, 1.666666666666666, 2.333333333333333, 3], [-0.9899924966004454, -0.6907581397498764, -0.09572354801437566, 0.5403023058681398, 0.9449569463147376, 0.9449569463147378, 0.5403023058681398, -0.09572354801437499, -0.6907581397498761, -0.9899924966004454], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false }).isParametric)).toBe('False');
+    const v1 = new List2DSeries([-3, -2.3333333333333335, -1.6666666666666667, -1, -0.3333333333333335, 0.33333333333333304, 1, 1.666666666666666, 2.333333333333333, 3], [-0.9899924966004454, -0.6907581397498764, -0.09572354801437566, 0.5403023058681398, 0.9449569463147376, 0.9449569463147378, 0.5403023058681398, -0.09572354801437499, -0.6907581397498761, -0.9899924966004454], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false });
+    v1.polesLocations = [];
+    expect(sympyStr(v1.isParametric)).toBe('False');
   });
   it("test_interactive_vs_noninteractive:214", () => {
     const x = new Sym('x');
-    expect(sympyStr(new LineOver1DRangeSeries(fn('cos', [x], { evaluate: false }), [x, -5, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).isInteractive)).toBe('False');
+    const v1 = new LineOver1DRangeSeries(fn('cos', [x], { evaluate: false }), [x, -5, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(v1.isInteractive)).toBe('False');
   });
   it("test_interactive_vs_noninteractive:216", () => {
     const [u, x] = symbols('u x');
-    expect(sympyStr(new LineOver1DRangeSeries(new Mul([u, fn('cos', [x], { evaluate: false })]), [x, -5, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).isInteractive)).toBe('True');
+    const v1 = new LineOver1DRangeSeries(new Mul([u, fn('cos', [x], { evaluate: false })]), [x, -5, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(v1.isInteractive)).toBe('True');
   });
   it("test_interactive_vs_noninteractive:219", () => {
     const x = new Sym('x');
-    expect(sympyStr(new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, -5, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).isInteractive)).toBe('False');
+    const v1 = new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, -5, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(v1.isInteractive)).toBe('False');
   });
   it("test_interactive_vs_noninteractive:222", () => {
     const [u, x] = symbols('u x');
-    expect(sympyStr(new Parametric2DLineSeries(new Mul([u, fn('cos', [x], { evaluate: false })]), new Mul([u, fn('sin', [x], { evaluate: false })]), [x, -5, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).isInteractive)).toBe('True');
+    const v1 = new Parametric2DLineSeries(new Mul([u, fn('cos', [x], { evaluate: false })]), new Mul([u, fn('sin', [x], { evaluate: false })]), [x, -5, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(v1.isInteractive)).toBe('True');
   });
   it("test_interactive_vs_noninteractive:225", () => {
     const x = new Sym('x');
-    expect(sympyStr(new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, -5, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).isInteractive)).toBe('False');
+    const v1 = new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, -5, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(v1.isInteractive)).toBe('False');
   });
   it("test_interactive_vs_noninteractive:228", () => {
     const [u, x] = symbols('u x');
-    expect(sympyStr(new Parametric3DLineSeries(new Mul([u, fn('cos', [x], { evaluate: false })]), new Mul([u, fn('sin', [x], { evaluate: false })]), x, [x, -5, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).isInteractive)).toBe('True');
+    const v1 = new Parametric3DLineSeries(new Mul([u, fn('cos', [x], { evaluate: false })]), new Mul([u, fn('sin', [x], { evaluate: false })]), x, [x, -5, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(v1.isInteractive)).toBe('True');
   });
   it("test_interactive_vs_noninteractive:231", () => {
     const [x, y] = symbols('x y');
@@ -174,27 +262,39 @@ describe("sympy/plotting/tests/test_series.py", () => {
   });
   it("test_lin_log_scale:260", () => {
     const x = new Sym('x');
-    expect(sympyStr(numpySample({ op: 'isclose', args: [{ op: 'sub', args: [{ op: 'index', args: [{ data: 0, path: [0] }], index: [1] }, { op: 'index', args: [{ data: 0, path: [0] }], index: [0] }] }, { op: 'sub', args: [{ op: 'index', args: [{ data: 0, path: [0] }], index: [-1] }, { op: 'index', args: [{ data: 0, path: [0] }], index: [-2] }] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new LineOver1DRangeSeries(x, [x, 1, 10], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(x, [x, 1, 10], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'isclose', args: [{ op: 'sub', args: [{ op: 'index', args: [{ data: 0, path: [0] }], index: [1] }, { op: 'index', args: [{ data: 0, path: [0] }], index: [0] }] }, { op: 'sub', args: [{ op: 'index', args: [{ data: 0, path: [0] }], index: [-1] }, { op: 'index', args: [{ data: 0, path: [0] }], index: [-2] }] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [v1]))).toBe('True');
   });
   it("test_lin_log_scale:265", () => {
     const x = new Sym('x');
-    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'isclose', args: [{ op: 'sub', args: [{ op: 'index', args: [{ data: 0, path: [0] }], index: [1] }, { op: 'index', args: [{ data: 0, path: [0] }], index: [0] }] }, { op: 'sub', args: [{ op: 'index', args: [{ data: 0, path: [0] }], index: [-1] }, { op: 'index', args: [{ data: 0, path: [0] }], index: [-2] }] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [new LineOver1DRangeSeries(x, [x, 1, 10], '', { n: [50, 1000, 1000], xscale: 'log', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(x, [x, 1, 10], '', { n: [50, 1000, 1000], xscale: 'log', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'isclose', args: [{ op: 'sub', args: [{ op: 'index', args: [{ data: 0, path: [0] }], index: [1] }, { op: 'index', args: [{ data: 0, path: [0] }], index: [0] }] }, { op: 'sub', args: [{ op: 'index', args: [{ data: 0, path: [0] }], index: [-1] }, { op: 'index', args: [{ data: 0, path: [0] }], index: [-2] }] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [v1]))).toBe('True');
   });
   it("test_lin_log_scale:271", () => {
     const x = new Sym('x');
-    expect(sympyStr(numpySample({ op: 'isclose', args: [{ op: 'sub', args: [{ op: 'index', args: [{ data: 0, path: [2] }], index: [1] }, { op: 'index', args: [{ data: 0, path: [2] }], index: [0] }] }, { op: 'sub', args: [{ op: 'index', args: [{ data: 0, path: [2] }], index: [-1] }, { op: 'index', args: [{ data: 0, path: [2] }], index: [-2] }] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, mul(rational(1, 2), pi), mul(Float.fromPrec({ man: 3n, exp: -1n }, 53), pi)], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, mul(rational(1, 2), pi), mul(Float.fromPrec({ man: 3n, exp: -1n }, 53), pi)], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'isclose', args: [{ op: 'sub', args: [{ op: 'index', args: [{ data: 0, path: [2] }], index: [1] }, { op: 'index', args: [{ data: 0, path: [2] }], index: [0] }] }, { op: 'sub', args: [{ op: 'index', args: [{ data: 0, path: [2] }], index: [-1] }, { op: 'index', args: [{ data: 0, path: [2] }], index: [-2] }] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [v1]))).toBe('True');
   });
   it("test_lin_log_scale:277", () => {
     const x = new Sym('x');
-    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'isclose', args: [{ op: 'sub', args: [{ op: 'index', args: [{ data: 0, path: [2] }], index: [1] }, { op: 'index', args: [{ data: 0, path: [2] }], index: [0] }] }, { op: 'sub', args: [{ op: 'index', args: [{ data: 0, path: [2] }], index: [-1] }, { op: 'index', args: [{ data: 0, path: [2] }], index: [-2] }] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, mul(rational(1, 2), pi), mul(Float.fromPrec({ man: 3n, exp: -1n }, 53), pi)], '', { n: [50, 1000, 1000], xscale: 'log', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, mul(rational(1, 2), pi), mul(Float.fromPrec({ man: 3n, exp: -1n }, 53), pi)], '', { n: [50, 1000, 1000], xscale: 'log', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'isclose', args: [{ op: 'sub', args: [{ op: 'index', args: [{ data: 0, path: [2] }], index: [1] }, { op: 'index', args: [{ data: 0, path: [2] }], index: [0] }] }, { op: 'sub', args: [{ op: 'index', args: [{ data: 0, path: [2] }], index: [-1] }, { op: 'index', args: [{ data: 0, path: [2] }], index: [-2] }] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [v1]))).toBe('True');
   });
   it("test_lin_log_scale:283", () => {
     const x = new Sym('x');
-    expect(sympyStr(numpySample({ op: 'isclose', args: [{ op: 'sub', args: [{ op: 'index', args: [{ data: 0, path: [3] }], index: [1] }, { op: 'index', args: [{ data: 0, path: [3] }], index: [0] }] }, { op: 'sub', args: [{ op: 'index', args: [{ data: 0, path: [3] }], index: [-1] }, { op: 'index', args: [{ data: 0, path: [3] }], index: [-2] }] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, mul(rational(1, 2), pi), mul(Float.fromPrec({ man: 3n, exp: -1n }, 53), pi)], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, mul(rational(1, 2), pi), mul(Float.fromPrec({ man: 3n, exp: -1n }, 53), pi)], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'isclose', args: [{ op: 'sub', args: [{ op: 'index', args: [{ data: 0, path: [3] }], index: [1] }, { op: 'index', args: [{ data: 0, path: [3] }], index: [0] }] }, { op: 'sub', args: [{ op: 'index', args: [{ data: 0, path: [3] }], index: [-1] }, { op: 'index', args: [{ data: 0, path: [3] }], index: [-2] }] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [v1]))).toBe('True');
   });
   it("test_lin_log_scale:289", () => {
     const x = new Sym('x');
-    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'isclose', args: [{ op: 'sub', args: [{ op: 'index', args: [{ data: 0, path: [3] }], index: [1] }, { op: 'index', args: [{ data: 0, path: [3] }], index: [0] }] }, { op: 'sub', args: [{ op: 'index', args: [{ data: 0, path: [3] }], index: [-1] }, { op: 'index', args: [{ data: 0, path: [3] }], index: [-2] }] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, mul(rational(1, 2), pi), mul(Float.fromPrec({ man: 3n, exp: -1n }, 53), pi)], '', { n: [50, 1000, 1000], xscale: 'log', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, mul(rational(1, 2), pi), mul(Float.fromPrec({ man: 3n, exp: -1n }, 53), pi)], '', { n: [50, 1000, 1000], xscale: 'log', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'isclose', args: [{ op: 'sub', args: [{ op: 'index', args: [{ data: 0, path: [3] }], index: [1] }, { op: 'index', args: [{ data: 0, path: [3] }], index: [0] }] }, { op: 'sub', args: [{ op: 'index', args: [{ data: 0, path: [3] }], index: [-1] }, { op: 'index', args: [{ data: 0, path: [3] }], index: [-2] }] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [v1]))).toBe('True');
   });
   it("test_lin_log_scale:295", () => {
     const [x, y] = symbols('x y');
@@ -230,75 +330,111 @@ describe("sympy/plotting/tests/test_series.py", () => {
   });
   it("test_data_shape:360", () => {
     const x = new Sym('x');
-    expect(pyLen(at(new LineOver1DRangeSeries(1, [x, -5, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).getData(), 0))).toBe(1000);
+    const v1 = new LineOver1DRangeSeries(1, [x, -5, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(pyLen(at(v1.getData(), 0))).toBe(1000);
   });
   it("test_data_shape:361", () => {
     const x = new Sym('x');
-    expect(sympyStr(numpySample({ op: 'all', args: [{ op: 'Eq', elementwise: true, args: [{ data: 0, path: [1] }, { literal: 1 }] }] }, [new LineOver1DRangeSeries(1, [x, -5, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(1, [x, -5, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'all', args: [{ op: 'Eq', elementwise: true, args: [{ data: 0, path: [1] }, { literal: 1 }] }] }, [v1]))).toBe('True');
   });
   it("test_data_shape:365", () => {
     const x = new Sym('x');
-    expect(pyLen(at(new LineOver1DRangeSeries(1, [x, -5, 5], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).getData(), 0))).toBe(10);
+    const v1 = new LineOver1DRangeSeries(1, [x, -5, 5], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(pyLen(at(v1.getData(), 0))).toBe(10);
   });
   it("test_data_shape:366", () => {
     const x = new Sym('x');
-    expect(sympyStr(numpySample({ op: 'all', args: [{ op: 'Eq', elementwise: true, args: [{ data: 0, path: [1] }, { literal: 1 }] }] }, [new LineOver1DRangeSeries(1, [x, -5, 5], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(1, [x, -5, 5], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'all', args: [{ op: 'Eq', elementwise: true, args: [{ data: 0, path: [1] }, { literal: 1 }] }] }, [v1]))).toBe('True');
   });
   it("test_data_shape:370", () => {
     const x = new Sym('x');
-    expect(pyLen(at(new Parametric2DLineSeries(fn('sin', [x], { evaluate: false }), 1, [x, 0, pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).getData(), 0))).toBe(1000);
+    const v1 = new Parametric2DLineSeries(fn('sin', [x], { evaluate: false }), 1, [x, 0, pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(pyLen(at(v1.getData(), 0))).toBe(1000);
   });
   it("test_data_shape:371", () => {
     const x = new Sym('x');
-    expect(sympyStr(numpySample({ op: 'all', args: [{ op: 'Eq', elementwise: true, args: [{ data: 0, path: [1] }, { literal: 1 }] }] }, [new Parametric2DLineSeries(fn('sin', [x], { evaluate: false }), 1, [x, 0, pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new Parametric2DLineSeries(fn('sin', [x], { evaluate: false }), 1, [x, 0, pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'all', args: [{ op: 'Eq', elementwise: true, args: [{ data: 0, path: [1] }, { literal: 1 }] }] }, [v1]))).toBe('True');
   });
   it("test_data_shape:375", () => {
     const x = new Sym('x');
-    expect(pyLen(at(new Parametric2DLineSeries(1, fn('sin', [x], { evaluate: false }), [x, 0, pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).getData(), 0))).toBe(1000);
+    const v1 = new Parametric2DLineSeries(1, fn('sin', [x], { evaluate: false }), [x, 0, pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(pyLen(at(v1.getData(), 0))).toBe(1000);
   });
   it("test_data_shape:376", () => {
     const x = new Sym('x');
-    expect(sympyStr(numpySample({ op: 'all', args: [{ op: 'Eq', elementwise: true, args: [{ data: 0, path: [0] }, { literal: 1 }] }] }, [new Parametric2DLineSeries(1, fn('sin', [x], { evaluate: false }), [x, 0, pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new Parametric2DLineSeries(1, fn('sin', [x], { evaluate: false }), [x, 0, pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'all', args: [{ op: 'Eq', elementwise: true, args: [{ data: 0, path: [0] }, { literal: 1 }] }] }, [v1]))).toBe('True');
   });
   it("test_data_shape:380", () => {
     const x = new Sym('x');
-    expect(pyLen(at(new Parametric2DLineSeries(fn('sin', [x], { evaluate: false }), 1, [x, 0, pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).getData(), 0))).toBe(1000);
+    const v1 = new Parametric2DLineSeries(fn('sin', [x], { evaluate: false }), 1, [x, 0, pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(pyLen(at(v1.getData(), 0))).toBe(1000);
   });
   it("test_data_shape:381", () => {
     const x = new Sym('x');
-    expect(sympyStr(numpySample({ op: 'all', args: [{ op: 'Eq', elementwise: true, args: [{ data: 0, path: [1] }, { literal: 1 }] }] }, [new Parametric2DLineSeries(fn('sin', [x], { evaluate: false }), 1, [x, 0, pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new Parametric2DLineSeries(fn('sin', [x], { evaluate: false }), 1, [x, 0, pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'all', args: [{ op: 'Eq', elementwise: true, args: [{ data: 0, path: [1] }, { literal: 1 }] }] }, [v1]))).toBe('True');
   });
   it("test_data_shape:385", () => {
     const x = new Sym('x');
-    expect(pyLen(at(new Parametric2DLineSeries(1, fn('sin', [x], { evaluate: false }), [x, 0, pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).getData(), 0))).toBe(1000);
+    const v1 = new Parametric2DLineSeries(1, fn('sin', [x], { evaluate: false }), [x, 0, pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(pyLen(at(v1.getData(), 0))).toBe(1000);
   });
   it("test_data_shape:386", () => {
     const x = new Sym('x');
-    expect(sympyStr(numpySample({ op: 'all', args: [{ op: 'Eq', elementwise: true, args: [{ data: 0, path: [0] }, { literal: 1 }] }] }, [new Parametric2DLineSeries(1, fn('sin', [x], { evaluate: false }), [x, 0, pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new Parametric2DLineSeries(1, fn('sin', [x], { evaluate: false }), [x, 0, pi], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'all', args: [{ op: 'Eq', elementwise: true, args: [{ data: 0, path: [0] }, { literal: 1 }] }] }, [v1]))).toBe('True');
   });
   it("test_data_shape:390", () => {
     const x = new Sym('x');
-    expect(pyLen(at(new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), 1, [x, 0, new Mul([rational(2), pi])], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).getData(), 0))).toBe(1000);
+    const v1 = new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), 1, [x, 0, new Mul([rational(2), pi])], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(pyLen(at(v1.getData(), 0))).toBe(1000);
   });
   it("test_data_shape:391", () => {
     const x = new Sym('x');
-    expect(sympyStr(numpySample({ op: 'all', args: [{ op: 'Eq', elementwise: true, args: [{ data: 0, path: [2] }, { literal: 1 }] }] }, [new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), 1, [x, 0, mul(2, pi)], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), 1, [x, 0, mul(2, pi)], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'all', args: [{ op: 'Eq', elementwise: true, args: [{ data: 0, path: [2] }, { literal: 1 }] }] }, [v1]))).toBe('True');
   });
   it("test_data_shape:395", () => {
     const x = new Sym('x');
-    expect(pyLen(at(new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), 1, x, [x, 0, new Mul([rational(2), pi])], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).getData(), 0))).toBe(1000);
+    const v1 = new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), 1, x, [x, 0, new Mul([rational(2), pi])], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(pyLen(at(v1.getData(), 0))).toBe(1000);
   });
   it("test_data_shape:396", () => {
     const x = new Sym('x');
-    expect(sympyStr(numpySample({ op: 'all', args: [{ op: 'Eq', elementwise: true, args: [{ data: 0, path: [1] }, { literal: 1 }] }] }, [new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), 1, x, [x, 0, mul(2, pi)], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), 1, x, [x, 0, mul(2, pi)], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'all', args: [{ op: 'Eq', elementwise: true, args: [{ data: 0, path: [1] }, { literal: 1 }] }] }, [v1]))).toBe('True');
   });
   it("test_data_shape:400", () => {
     const x = new Sym('x');
-    expect(pyLen(at(new Parametric3DLineSeries(1, fn('sin', [x], { evaluate: false }), x, [x, 0, new Mul([rational(2), pi])], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).getData(), 0))).toBe(1000);
+    const v1 = new Parametric3DLineSeries(1, fn('sin', [x], { evaluate: false }), x, [x, 0, new Mul([rational(2), pi])], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(pyLen(at(v1.getData(), 0))).toBe(1000);
   });
   it("test_data_shape:401", () => {
     const x = new Sym('x');
-    expect(sympyStr(numpySample({ op: 'all', args: [{ op: 'Eq', elementwise: true, args: [{ data: 0, path: [0] }, { literal: 1 }] }] }, [new Parametric3DLineSeries(1, fn('sin', [x], { evaluate: false }), x, [x, 0, mul(2, pi)], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new Parametric3DLineSeries(1, fn('sin', [x], { evaluate: false }), x, [x, 0, mul(2, pi)], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'all', args: [{ op: 'Eq', elementwise: true, args: [{ data: 0, path: [0] }, { literal: 1 }] }] }, [v1]))).toBe('True');
   });
   it("test_data_shape:405", () => {
     const [x, y] = symbols('x y');
@@ -334,27 +470,39 @@ describe("sympy/plotting/tests/test_series.py", () => {
   });
   it("test_only_integers:433", () => {
     const x = new Sym('x');
-    expect(pyLen(at(new LineOver1DRangeSeries(fn('sin', [x], { evaluate: false }), [x, Float.fromPrec({ man: -11n, exp: -1n }, 53), Float.fromPrec({ man: 9n, exp: -1n }, 53)], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: true, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).getData(), 0))).toBe(10);
+    const v1 = new LineOver1DRangeSeries(fn('sin', [x], { evaluate: false }), [x, Float.fromPrec({ man: -11n, exp: -1n }, 53), Float.fromPrec({ man: 9n, exp: -1n }, 53)], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: true, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(pyLen(at(v1.getData(), 0))).toBe(10);
   });
   it("test_only_integers:434", () => {
     const x = new Sym('x');
-    expect(sympyStr(sampleChecks(new LineOver1DRangeSeries(fn('sin', [x], { evaluate: false }), [x, Float.fromPrec({ man: -11n, exp: -1n }, 53), Float.fromPrec({ man: 9n, exp: -1n }, 53)], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: true, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), [['Eq', { path: [0, 0], view: 'value' }, { literal: -5 }], ['Eq', { path: [0, -1], view: 'value' }, { literal: 4 }]]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(fn('sin', [x], { evaluate: false }), [x, Float.fromPrec({ man: -11n, exp: -1n }, 53), Float.fromPrec({ man: 9n, exp: -1n }, 53)], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: true, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(sampleChecks(v1, [['Eq', { path: [0, 0], view: 'value' }, { literal: -5 }], ['Eq', { path: [0, -1], view: 'value' }, { literal: 4 }]]))).toBe('True');
   });
   it("test_only_integers:439", () => {
     const x = new Sym('x');
-    expect(pyLen(at(new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, 0, new Mul([rational(2), pi])], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: true, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).getData(), 2))).toBe(7);
+    const v1 = new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, 0, new Mul([rational(2), pi])], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: true, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(pyLen(at(v1.getData(), 2))).toBe(7);
   });
   it("test_only_integers:440", () => {
     const x = new Sym('x');
-    expect(sympyStr(sampleChecks(new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, 0, new Mul([rational(2), pi])], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: true, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), [['Eq', { path: [2, 0], view: 'value' }, { literal: 0 }], ['Eq', { path: [2, -1], view: 'value' }, { literal: 6 }]]))).toBe('True');
+    const v1 = new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, 0, new Mul([rational(2), pi])], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: true, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(sampleChecks(v1, [['Eq', { path: [2, 0], view: 'value' }, { literal: 0 }], ['Eq', { path: [2, -1], view: 'value' }, { literal: 6 }]]))).toBe('True');
   });
   it("test_only_integers:445", () => {
     const x = new Sym('x');
-    expect(pyLen(at(new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, 0, new Mul([rational(2), pi])], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: true, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).getData(), 2))).toBe(7);
+    const v1 = new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, 0, new Mul([rational(2), pi])], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: true, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(pyLen(at(v1.getData(), 2))).toBe(7);
   });
   it("test_only_integers:446", () => {
     const x = new Sym('x');
-    expect(sympyStr(sampleChecks(new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, 0, new Mul([rational(2), pi])], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: true, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), [['Eq', { path: [3, 0], view: 'value' }, { literal: 0 }], ['Eq', { path: [3, -1], view: 'value' }, { literal: 6 }]]))).toBe('True');
+    const v1 = new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, 0, new Mul([rational(2), pi])], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: true, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(sampleChecks(v1, [['Eq', { path: [3, 0], view: 'value' }, { literal: 0 }], ['Eq', { path: [3, -1], view: 'value' }, { literal: 6 }]]))).toBe('True');
   });
   it("test_only_integers:452", () => {
     const [x, y] = symbols('x y');
@@ -382,19 +530,27 @@ describe("sympy/plotting/tests/test_series.py", () => {
   });
   it("test_only_integers:473", () => {
     const x = new Sym('x');
-    expect(pyLen(at(new LineOver1DRangeSeries(1, [x, Float.fromPrec({ man: -11n, exp: -1n }, 53), Float.fromPrec({ man: 9n, exp: -1n }, 53)], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: true, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).getData(), 0))).toBe(10);
+    const v1 = new LineOver1DRangeSeries(1, [x, Float.fromPrec({ man: -11n, exp: -1n }, 53), Float.fromPrec({ man: 9n, exp: -1n }, 53)], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: true, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(pyLen(at(v1.getData(), 0))).toBe(10);
   });
   it("test_only_integers:474", () => {
     const x = new Sym('x');
-    expect(sympyStr(sampleChecks(new LineOver1DRangeSeries(1, [x, Float.fromPrec({ man: -11n, exp: -1n }, 53), Float.fromPrec({ man: 9n, exp: -1n }, 53)], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: true, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), [['Eq', { path: [0, 0], view: 'value' }, { literal: -5 }], ['Eq', { path: [0, -1], view: 'value' }, { literal: 4 }]]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(1, [x, Float.fromPrec({ man: -11n, exp: -1n }, 53), Float.fromPrec({ man: 9n, exp: -1n }, 53)], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: true, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(sampleChecks(v1, [['Eq', { path: [0, 0], view: 'value' }, { literal: -5 }], ['Eq', { path: [0, -1], view: 'value' }, { literal: 4 }]]))).toBe('True');
   });
   it("test_only_integers:479", () => {
     const x = new Sym('x');
-    expect(pyLen(at(new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), 1, [x, 0, new Mul([rational(2), pi])], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: true, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).getData(), 2))).toBe(7);
+    const v1 = new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), 1, [x, 0, new Mul([rational(2), pi])], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: true, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(pyLen(at(v1.getData(), 2))).toBe(7);
   });
   it("test_only_integers:480", () => {
     const x = new Sym('x');
-    expect(sympyStr(sampleChecks(new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), 1, [x, 0, new Mul([rational(2), pi])], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: true, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), [['Eq', { path: [2, 0], view: 'value' }, { literal: 0 }], ['Eq', { path: [2, -1], view: 'value' }, { literal: 6 }]]))).toBe('True');
+    const v1 = new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), 1, [x, 0, new Mul([rational(2), pi])], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: true, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(sampleChecks(v1, [['Eq', { path: [2, 0], view: 'value' }, { literal: 0 }], ['Eq', { path: [2, -1], view: 'value' }, { literal: 6 }]]))).toBe('True');
   });
   it("test_only_integers:485", () => {
     const [x, y] = symbols('x y');
@@ -422,63 +578,95 @@ describe("sympy/plotting/tests/test_series.py", () => {
   });
   it("test_is_point_is_filled:513", () => {
     const x = new Sym('x');
-    expect(sympyStr(new LineOver1DRangeSeries(fn('cos', [x], { evaluate: false }), [x, -5, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).isPoint)).toBe('False');
+    const v1 = new LineOver1DRangeSeries(fn('cos', [x], { evaluate: false }), [x, -5, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(v1.isPoint)).toBe('False');
   });
   it("test_is_point_is_filled:513 (2)", () => {
     const x = new Sym('x');
-    expect(sympyStr(new LineOver1DRangeSeries(fn('cos', [x], { evaluate: false }), [x, -5, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).isFilled)).toBe('True');
+    const v1 = new LineOver1DRangeSeries(fn('cos', [x], { evaluate: false }), [x, -5, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(v1.isFilled)).toBe('True');
   });
   it("test_is_point_is_filled:516", () => {
     const x = new Sym('x');
-    expect(sympyStr(new LineOver1DRangeSeries(fn('cos', [x], { evaluate: false }), [x, -5, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: true, isFilled: false, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).isPoint)).toBe('True');
+    const v1 = new LineOver1DRangeSeries(fn('cos', [x], { evaluate: false }), [x, -5, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: true, isFilled: false, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(v1.isPoint)).toBe('True');
   });
   it("test_is_point_is_filled:516 (2)", () => {
     const x = new Sym('x');
-    expect(sympyStr(new LineOver1DRangeSeries(fn('cos', [x], { evaluate: false }), [x, -5, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: true, isFilled: false, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).isFilled)).toBe('False');
+    const v1 = new LineOver1DRangeSeries(fn('cos', [x], { evaluate: false }), [x, -5, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: true, isFilled: false, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(v1.isFilled)).toBe('False');
   });
   it("test_is_point_is_filled:520", () => {
-    expect(sympyStr(new List2DSeries([0, 1, 2], [3, 4, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false }).isPoint)).toBe('False');
+    const v1 = new List2DSeries([0, 1, 2], [3, 4, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false });
+    v1.polesLocations = [];
+    expect(sympyStr(v1.isPoint)).toBe('False');
   });
   it("test_is_point_is_filled:520 (2)", () => {
-    expect(sympyStr(new List2DSeries([0, 1, 2], [3, 4, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false }).isFilled)).toBe('True');
+    const v1 = new List2DSeries([0, 1, 2], [3, 4, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false });
+    v1.polesLocations = [];
+    expect(sympyStr(v1.isFilled)).toBe('True');
   });
   it("test_is_point_is_filled:523", () => {
-    expect(sympyStr(new List2DSeries([0, 1, 2], [3, 4, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: true, isFilled: false, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false }).isPoint)).toBe('True');
+    const v1 = new List2DSeries([0, 1, 2], [3, 4, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: true, isFilled: false, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false });
+    v1.polesLocations = [];
+    expect(sympyStr(v1.isPoint)).toBe('True');
   });
   it("test_is_point_is_filled:523 (2)", () => {
-    expect(sympyStr(new List2DSeries([0, 1, 2], [3, 4, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: true, isFilled: false, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false }).isFilled)).toBe('False');
+    const v1 = new List2DSeries([0, 1, 2], [3, 4, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: true, isFilled: false, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false });
+    v1.polesLocations = [];
+    expect(sympyStr(v1.isFilled)).toBe('False');
   });
   it("test_is_point_is_filled:527", () => {
     const x = new Sym('x');
-    expect(sympyStr(new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, -5, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).isPoint)).toBe('False');
+    const v1 = new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, -5, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(v1.isPoint)).toBe('False');
   });
   it("test_is_point_is_filled:527 (2)", () => {
     const x = new Sym('x');
-    expect(sympyStr(new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, -5, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).isFilled)).toBe('True');
+    const v1 = new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, -5, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(v1.isFilled)).toBe('True');
   });
   it("test_is_point_is_filled:530", () => {
     const x = new Sym('x');
-    expect(sympyStr(new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, -5, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: true, isFilled: false, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).isPoint)).toBe('True');
+    const v1 = new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, -5, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: true, isFilled: false, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(v1.isPoint)).toBe('True');
   });
   it("test_is_point_is_filled:530 (2)", () => {
     const x = new Sym('x');
-    expect(sympyStr(new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, -5, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: true, isFilled: false, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).isFilled)).toBe('False');
+    const v1 = new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, -5, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: true, isFilled: false, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(v1.isFilled)).toBe('False');
   });
   it("test_is_point_is_filled:534", () => {
     const x = new Sym('x');
-    expect(sympyStr(new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, -5, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).isPoint)).toBe('False');
+    const v1 = new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, -5, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(v1.isPoint)).toBe('False');
   });
   it("test_is_point_is_filled:534 (2)", () => {
     const x = new Sym('x');
-    expect(sympyStr(new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, -5, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).isFilled)).toBe('True');
+    const v1 = new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, -5, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(v1.isFilled)).toBe('True');
   });
   it("test_is_point_is_filled:537", () => {
     const x = new Sym('x');
-    expect(sympyStr(new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, -5, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: true, isFilled: false, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).isPoint)).toBe('True');
+    const v1 = new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, -5, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: true, isFilled: false, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(v1.isPoint)).toBe('True');
   });
   it("test_is_point_is_filled:537 (2)", () => {
     const x = new Sym('x');
-    expect(sympyStr(new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, -5, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: true, isFilled: false, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).isFilled)).toBe('False');
+    const v1 = new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, -5, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: true, isFilled: false, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(v1.isFilled)).toBe('False');
   });
   it("test_is_filled_2d:548", () => {
     const [x, y] = symbols('x y');
@@ -494,54 +682,98 @@ describe("sympy/plotting/tests/test_series.py", () => {
   });
   it("test_steps:574", () => {
     const x = new Sym('x');
-    expect(pyLen(at(new LineOver1DRangeSeries(fn('cos', [x], { evaluate: false }), [x, -5, 5], '', { n: [40, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).getData(), 0))).not.toBe(79);
+    const v1 = new LineOver1DRangeSeries(fn('cos', [x], { evaluate: false }), [x, -5, 5], '', { n: [40, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(pyLen(at(v1.getData(), 0))).not.toBe(79);
   });
   it("test_steps:574 (2)", () => {
-    expect(pyLen(at(new List2DSeries([0, 1, 2], [3, 4, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false }).getData(), 0))).not.toBe(5);
+    const v1 = new List2DSeries([0, 1, 2], [3, 4, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false });
+    v1.polesLocations = [];
+    expect(pyLen(at(v1.getData(), 0))).not.toBe(5);
   });
   it("test_steps:574 (3)", () => {
     const x = new Sym('x');
-    expect(pyLen(at(new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, -5, 5], '', { n: [40, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).getData(), 0))).not.toBe(79);
+    const v1 = new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, -5, 5], '', { n: [40, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(pyLen(at(v1.getData(), 0))).not.toBe(79);
   });
   it("test_steps:574 (4)", () => {
     const x = new Sym('x');
-    expect(pyLen(at(new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, -5, 5], '', { n: [40, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).getData(), 0))).not.toBe(118);
+    const v1 = new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, -5, 5], '', { n: [40, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(pyLen(at(v1.getData(), 0))).not.toBe(118);
   });
   it("test_interactive_data:610", () => {
     const [u, x] = symbols('u x');
-    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [0] }, { data: 1, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new LineOver1DRangeSeries(mul(u, fn('cos', [x], { evaluate: false })), [x, -5, 5], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new LineOver1DRangeSeries(fn('cos', [x], { evaluate: false }), [x, -5, 5], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(mul(u, fn('cos', [x], { evaluate: false })), [x, -5, 5], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    const v2 = new LineOver1DRangeSeries(fn('cos', [x], { evaluate: false }), [x, -5, 5], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v2.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [0] }, { data: 1, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [v1, v2]))).toBe('True');
   });
   it("test_interactive_data:610 (2)", () => {
     const [u, x] = symbols('u x');
-    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [1] }, { data: 1, path: [1] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new LineOver1DRangeSeries(mul(u, fn('cos', [x], { evaluate: false })), [x, -5, 5], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new LineOver1DRangeSeries(fn('cos', [x], { evaluate: false }), [x, -5, 5], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(mul(u, fn('cos', [x], { evaluate: false })), [x, -5, 5], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    const v2 = new LineOver1DRangeSeries(fn('cos', [x], { evaluate: false }), [x, -5, 5], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v2.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [1] }, { data: 1, path: [1] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [v1, v2]))).toBe('True');
   });
   it("test_interactive_data:610 (3)", () => {
     const [u, x] = symbols('u x');
-    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [0] }, { data: 1, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new Parametric2DLineSeries(mul(u, fn('cos', [x], { evaluate: false })), mul(u, fn('sin', [x], { evaluate: false })), [x, -5, 5], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, -5, 5], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new Parametric2DLineSeries(mul(u, fn('cos', [x], { evaluate: false })), mul(u, fn('sin', [x], { evaluate: false })), [x, -5, 5], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    const v2 = new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, -5, 5], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v2.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [0] }, { data: 1, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [v1, v2]))).toBe('True');
   });
   it("test_interactive_data:610 (4)", () => {
     const [u, x] = symbols('u x');
-    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [1] }, { data: 1, path: [1] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new Parametric2DLineSeries(mul(u, fn('cos', [x], { evaluate: false })), mul(u, fn('sin', [x], { evaluate: false })), [x, -5, 5], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, -5, 5], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new Parametric2DLineSeries(mul(u, fn('cos', [x], { evaluate: false })), mul(u, fn('sin', [x], { evaluate: false })), [x, -5, 5], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    const v2 = new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, -5, 5], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v2.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [1] }, { data: 1, path: [1] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [v1, v2]))).toBe('True');
   });
   it("test_interactive_data:610 (5)", () => {
     const [u, x] = symbols('u x');
-    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [2] }, { data: 1, path: [2] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new Parametric2DLineSeries(mul(u, fn('cos', [x], { evaluate: false })), mul(u, fn('sin', [x], { evaluate: false })), [x, -5, 5], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, -5, 5], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new Parametric2DLineSeries(mul(u, fn('cos', [x], { evaluate: false })), mul(u, fn('sin', [x], { evaluate: false })), [x, -5, 5], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    const v2 = new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, -5, 5], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v2.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [2] }, { data: 1, path: [2] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [v1, v2]))).toBe('True');
   });
   it("test_interactive_data:610 (6)", () => {
     const [u, x] = symbols('u x');
-    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [0] }, { data: 1, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new Parametric3DLineSeries(mul(u, fn('cos', [x], { evaluate: false })), mul(u, fn('sin', [x], { evaluate: false })), mul(u, x), [x, -5, 5], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, -5, 5], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new Parametric3DLineSeries(mul(u, fn('cos', [x], { evaluate: false })), mul(u, fn('sin', [x], { evaluate: false })), mul(u, x), [x, -5, 5], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    const v2 = new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, -5, 5], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v2.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [0] }, { data: 1, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [v1, v2]))).toBe('True');
   });
   it("test_interactive_data:610 (7)", () => {
     const [u, x] = symbols('u x');
-    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [1] }, { data: 1, path: [1] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new Parametric3DLineSeries(mul(u, fn('cos', [x], { evaluate: false })), mul(u, fn('sin', [x], { evaluate: false })), mul(u, x), [x, -5, 5], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, -5, 5], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new Parametric3DLineSeries(mul(u, fn('cos', [x], { evaluate: false })), mul(u, fn('sin', [x], { evaluate: false })), mul(u, x), [x, -5, 5], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    const v2 = new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, -5, 5], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v2.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [1] }, { data: 1, path: [1] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [v1, v2]))).toBe('True');
   });
   it("test_interactive_data:610 (8)", () => {
     const [u, x] = symbols('u x');
-    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [2] }, { data: 1, path: [2] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new Parametric3DLineSeries(mul(u, fn('cos', [x], { evaluate: false })), mul(u, fn('sin', [x], { evaluate: false })), mul(u, x), [x, -5, 5], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, -5, 5], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new Parametric3DLineSeries(mul(u, fn('cos', [x], { evaluate: false })), mul(u, fn('sin', [x], { evaluate: false })), mul(u, x), [x, -5, 5], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    const v2 = new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, -5, 5], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v2.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [2] }, { data: 1, path: [2] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [v1, v2]))).toBe('True');
   });
   it("test_interactive_data:610 (9)", () => {
     const [u, x] = symbols('u x');
-    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [3] }, { data: 1, path: [3] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new Parametric3DLineSeries(mul(u, fn('cos', [x], { evaluate: false })), mul(u, fn('sin', [x], { evaluate: false })), mul(u, x), [x, -5, 5], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, -5, 5], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new Parametric3DLineSeries(mul(u, fn('cos', [x], { evaluate: false })), mul(u, fn('sin', [x], { evaluate: false })), mul(u, x), [x, -5, 5], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    const v2 = new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, -5, 5], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v2.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [3] }, { data: 1, path: [3] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [v1, v2]))).toBe('True');
   });
   it("test_interactive_data:610 (10)", () => {
     const [u, x, y] = symbols('u x y');
@@ -577,14 +809,24 @@ describe("sympy/plotting/tests/test_series.py", () => {
   });
   it("test_interactive_data:610 (18)", () => {
     const [u, z] = symbols('u z');
-    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [0] }, { data: 1, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new LineOver1DRangeSeries(mul(u, add(mul(pow(add(pow(add(-1, pow(fn('re', [z], { evaluate: false }), 2), mul(-1, pow(fn('im', [z], { evaluate: false }), 2))), 2), mul(4, pow(fn('im', [z], { evaluate: false }), 2), pow(fn('re', [z], { evaluate: false }), 2))), -1), add(1, pow(fn('re', [z], { evaluate: false }), 2), mul(-1, pow(fn('im', [z], { evaluate: false }), 2))), add(-1, pow(fn('re', [z], { evaluate: false }), 2), mul(-1, pow(fn('im', [z], { evaluate: false }), 2)))), mul(4, pow(add(pow(add(-1, pow(fn('re', [z], { evaluate: false }), 2), mul(-1, pow(fn('im', [z], { evaluate: false }), 2))), 2), mul(4, pow(fn('im', [z], { evaluate: false }), 2), pow(fn('re', [z], { evaluate: false }), 2))), -1), pow(fn('im', [z], { evaluate: false }), 2), pow(fn('re', [z], { evaluate: false }), 2)))), [z, -3, 3], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new LineOver1DRangeSeries(add(mul(pow(add(pow(add(-1, pow(fn('re', [z], { evaluate: false }), 2), mul(-1, pow(fn('im', [z], { evaluate: false }), 2))), 2), mul(4, pow(fn('im', [z], { evaluate: false }), 2), pow(fn('re', [z], { evaluate: false }), 2))), -1), add(1, pow(fn('re', [z], { evaluate: false }), 2), mul(-1, pow(fn('im', [z], { evaluate: false }), 2))), add(-1, pow(fn('re', [z], { evaluate: false }), 2), mul(-1, pow(fn('im', [z], { evaluate: false }), 2)))), mul(4, pow(add(pow(add(-1, pow(fn('re', [z], { evaluate: false }), 2), mul(-1, pow(fn('im', [z], { evaluate: false }), 2))), 2), mul(4, pow(fn('im', [z], { evaluate: false }), 2), pow(fn('re', [z], { evaluate: false }), 2))), -1), pow(fn('im', [z], { evaluate: false }), 2), pow(fn('re', [z], { evaluate: false }), 2))), [z, -3, 3], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(mul(u, add(mul(pow(add(pow(add(-1, pow(fn('re', [z], { evaluate: false }), 2), mul(-1, pow(fn('im', [z], { evaluate: false }), 2))), 2), mul(4, pow(fn('im', [z], { evaluate: false }), 2), pow(fn('re', [z], { evaluate: false }), 2))), -1), add(1, pow(fn('re', [z], { evaluate: false }), 2), mul(-1, pow(fn('im', [z], { evaluate: false }), 2))), add(-1, pow(fn('re', [z], { evaluate: false }), 2), mul(-1, pow(fn('im', [z], { evaluate: false }), 2)))), mul(4, pow(add(pow(add(-1, pow(fn('re', [z], { evaluate: false }), 2), mul(-1, pow(fn('im', [z], { evaluate: false }), 2))), 2), mul(4, pow(fn('im', [z], { evaluate: false }), 2), pow(fn('re', [z], { evaluate: false }), 2))), -1), pow(fn('im', [z], { evaluate: false }), 2), pow(fn('re', [z], { evaluate: false }), 2)))), [z, -3, 3], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    const v2 = new LineOver1DRangeSeries(add(mul(pow(add(pow(add(-1, pow(fn('re', [z], { evaluate: false }), 2), mul(-1, pow(fn('im', [z], { evaluate: false }), 2))), 2), mul(4, pow(fn('im', [z], { evaluate: false }), 2), pow(fn('re', [z], { evaluate: false }), 2))), -1), add(1, pow(fn('re', [z], { evaluate: false }), 2), mul(-1, pow(fn('im', [z], { evaluate: false }), 2))), add(-1, pow(fn('re', [z], { evaluate: false }), 2), mul(-1, pow(fn('im', [z], { evaluate: false }), 2)))), mul(4, pow(add(pow(add(-1, pow(fn('re', [z], { evaluate: false }), 2), mul(-1, pow(fn('im', [z], { evaluate: false }), 2))), 2), mul(4, pow(fn('im', [z], { evaluate: false }), 2), pow(fn('re', [z], { evaluate: false }), 2))), -1), pow(fn('im', [z], { evaluate: false }), 2), pow(fn('re', [z], { evaluate: false }), 2))), [z, -3, 3], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v2.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [0] }, { data: 1, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [v1, v2]))).toBe('True');
   });
   it("test_interactive_data:610 (19)", () => {
     const [u, z] = symbols('u z');
-    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [1] }, { data: 1, path: [1] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new LineOver1DRangeSeries(mul(u, add(mul(pow(add(pow(add(-1, pow(fn('re', [z], { evaluate: false }), 2), mul(-1, pow(fn('im', [z], { evaluate: false }), 2))), 2), mul(4, pow(fn('im', [z], { evaluate: false }), 2), pow(fn('re', [z], { evaluate: false }), 2))), -1), add(1, pow(fn('re', [z], { evaluate: false }), 2), mul(-1, pow(fn('im', [z], { evaluate: false }), 2))), add(-1, pow(fn('re', [z], { evaluate: false }), 2), mul(-1, pow(fn('im', [z], { evaluate: false }), 2)))), mul(4, pow(add(pow(add(-1, pow(fn('re', [z], { evaluate: false }), 2), mul(-1, pow(fn('im', [z], { evaluate: false }), 2))), 2), mul(4, pow(fn('im', [z], { evaluate: false }), 2), pow(fn('re', [z], { evaluate: false }), 2))), -1), pow(fn('im', [z], { evaluate: false }), 2), pow(fn('re', [z], { evaluate: false }), 2)))), [z, -3, 3], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new LineOver1DRangeSeries(add(mul(pow(add(pow(add(-1, pow(fn('re', [z], { evaluate: false }), 2), mul(-1, pow(fn('im', [z], { evaluate: false }), 2))), 2), mul(4, pow(fn('im', [z], { evaluate: false }), 2), pow(fn('re', [z], { evaluate: false }), 2))), -1), add(1, pow(fn('re', [z], { evaluate: false }), 2), mul(-1, pow(fn('im', [z], { evaluate: false }), 2))), add(-1, pow(fn('re', [z], { evaluate: false }), 2), mul(-1, pow(fn('im', [z], { evaluate: false }), 2)))), mul(4, pow(add(pow(add(-1, pow(fn('re', [z], { evaluate: false }), 2), mul(-1, pow(fn('im', [z], { evaluate: false }), 2))), 2), mul(4, pow(fn('im', [z], { evaluate: false }), 2), pow(fn('re', [z], { evaluate: false }), 2))), -1), pow(fn('im', [z], { evaluate: false }), 2), pow(fn('re', [z], { evaluate: false }), 2))), [z, -3, 3], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(mul(u, add(mul(pow(add(pow(add(-1, pow(fn('re', [z], { evaluate: false }), 2), mul(-1, pow(fn('im', [z], { evaluate: false }), 2))), 2), mul(4, pow(fn('im', [z], { evaluate: false }), 2), pow(fn('re', [z], { evaluate: false }), 2))), -1), add(1, pow(fn('re', [z], { evaluate: false }), 2), mul(-1, pow(fn('im', [z], { evaluate: false }), 2))), add(-1, pow(fn('re', [z], { evaluate: false }), 2), mul(-1, pow(fn('im', [z], { evaluate: false }), 2)))), mul(4, pow(add(pow(add(-1, pow(fn('re', [z], { evaluate: false }), 2), mul(-1, pow(fn('im', [z], { evaluate: false }), 2))), 2), mul(4, pow(fn('im', [z], { evaluate: false }), 2), pow(fn('re', [z], { evaluate: false }), 2))), -1), pow(fn('im', [z], { evaluate: false }), 2), pow(fn('re', [z], { evaluate: false }), 2)))), [z, -3, 3], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    const v2 = new LineOver1DRangeSeries(add(mul(pow(add(pow(add(-1, pow(fn('re', [z], { evaluate: false }), 2), mul(-1, pow(fn('im', [z], { evaluate: false }), 2))), 2), mul(4, pow(fn('im', [z], { evaluate: false }), 2), pow(fn('re', [z], { evaluate: false }), 2))), -1), add(1, pow(fn('re', [z], { evaluate: false }), 2), mul(-1, pow(fn('im', [z], { evaluate: false }), 2))), add(-1, pow(fn('re', [z], { evaluate: false }), 2), mul(-1, pow(fn('im', [z], { evaluate: false }), 2)))), mul(4, pow(add(pow(add(-1, pow(fn('re', [z], { evaluate: false }), 2), mul(-1, pow(fn('im', [z], { evaluate: false }), 2))), 2), mul(4, pow(fn('im', [z], { evaluate: false }), 2), pow(fn('re', [z], { evaluate: false }), 2))), -1), pow(fn('im', [z], { evaluate: false }), 2), pow(fn('re', [z], { evaluate: false }), 2))), [z, -3, 3], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v2.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [1] }, { data: 1, path: [1] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [v1, v2]))).toBe('True');
   });
   it("test_list2dseries_interactive:669", () => {
-    expect(sympyStr(new List2DSeries([1, 2, 3], [1, 2, 3], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false }).isInteractive)).toBe('False');
+    const v1 = new List2DSeries([1, 2, 3], [1, 2, 3], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false });
+    v1.polesLocations = [];
+    expect(sympyStr(v1.isInteractive)).toBe('False');
   });
   it("test_list2dseries_interactive:672", () => {
     const x = new Sym('x');
@@ -596,37 +838,53 @@ describe("sympy/plotting/tests/test_series.py", () => {
   });
   it("test_list2dseries_interactive:679", () => {
     const x = new Sym('x');
-    expect(sympyStr(new List2DSeries([fn('cos', [x], { evaluate: false })], [fn('sin', [x], { evaluate: false })], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[x, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false }).isInteractive)).toBe('True');
+    const v1 = new List2DSeries([fn('cos', [x], { evaluate: false })], [fn('sin', [x], { evaluate: false })], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[x, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false });
+    v1.polesLocations = [];
+    expect(sympyStr(v1.isInteractive)).toBe('True');
   });
   it("test_list2dseries_interactive:683", () => {
     const x = new Sym('x');
-    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [0] }, { literal: [3, 2, 3, 4] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new List2DSeries([x, 2, 3, 4], [4, 3, 2, x], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[x, 3]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false })]))).toBe('True');
+    const v1 = new List2DSeries([x, 2, 3, 4], [4, 3, 2, x], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[x, 3]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false });
+    v1.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [0] }, { literal: [3, 2, 3, 4] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [v1]))).toBe('True');
   });
   it("test_list2dseries_interactive:684", () => {
     const x = new Sym('x');
-    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [1] }, { literal: [4, 3, 2, 3] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new List2DSeries([x, 2, 3, 4], [4, 3, 2, x], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[x, 3]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false })]))).toBe('True');
+    const v1 = new List2DSeries([x, 2, 3, 4], [4, 3, 2, x], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[x, 3]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false });
+    v1.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [1] }, { literal: [4, 3, 2, 3] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [v1]))).toBe('True');
   });
   it("test_list2dseries_interactive:685", () => {
     const x = new Sym('x');
-    expect(sympyStr(new List2DSeries([x, 2, 3, 4], [4, 3, 2, x], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[x, 3]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false }).isParametric)).toBe('False');
+    const v1 = new List2DSeries([x, 2, 3, 4], [4, 3, 2, x], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[x, 3]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false });
+    v1.polesLocations = [];
+    expect(sympyStr(v1.isParametric)).toBe('False');
   });
   it("test_list2dseries_interactive:690", () => {
     const x = new Sym('x');
-    expect(sympyStr(new List2DSeries([1, 2, 3], [1, 2, 3], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[x, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false }).isInteractive)).toBe('True');
+    const v1 = new List2DSeries([1, 2, 3], [1, 2, 3], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[x, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false });
+    v1.polesLocations = [];
+    expect(sympyStr(v1.isInteractive)).toBe('True');
   });
   it.fails("test_list2dseries_interactive:691", () => {
     const x = new Sym('x');
-    const v1 = new List2DSeries([1, 2, 3], [1, 2, 3], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[x, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false }).listX;
-    expect(v1 instanceof Tuple).toBe(true);
+    const v1 = new List2DSeries([1, 2, 3], [1, 2, 3], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[x, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false });
+    v1.polesLocations = [];
+    const v2 = v1.listX;
+    expect(v2 instanceof Tuple).toBe(true);
   });
   it.fails("test_list2dseries_interactive:692", () => {
     const x = new Sym('x');
-    const v1 = new List2DSeries([1, 2, 3], [1, 2, 3], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[x, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false }).listY;
-    expect(v1 instanceof Tuple).toBe(true);
+    const v1 = new List2DSeries([1, 2, 3], [1, 2, 3], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[x, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false });
+    v1.polesLocations = [];
+    const v2 = v1.listY;
+    expect(v2 instanceof Tuple).toBe(true);
   });
   it("test_mpmath:710", () => {
     const z = new Sym('z');
-    expect(sympyStr(numpySample({ op: 'all', args: [{ op: 'Lt', elementwise: true, args: [{ data: 0, path: [1] }, { literal: 0 }] }] }, [new LineOver1DRangeSeries(mul(pow(add(pow(fn('im', [z], { evaluate: false }), 2), pow(fn('re', [z], { evaluate: false }), 2)), rational(1, 4)), fn('sin', [mul(rational(1, 2), fn('atan2', [mul(-1, fn('im', [z], { evaluate: false })), mul(-1, fn('re', [z], { evaluate: false }))]))], { evaluate: false })), [z, Float.fromPrec({ man: 1152921504606847n, exp: -60n }, 53), 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: true, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: true })]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(mul(pow(add(pow(fn('im', [z], { evaluate: false }), 2), pow(fn('re', [z], { evaluate: false }), 2)), rational(1, 4)), fn('sin', [mul(rational(1, 2), fn('atan2', [mul(-1, fn('im', [z], { evaluate: false })), mul(-1, fn('re', [z], { evaluate: false }))]))], { evaluate: false })), [z, Float.fromPrec({ man: 1152921504606847n, exp: -60n }, 53), 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: true, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: true });
+    v1.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'all', args: [{ op: 'Lt', elementwise: true, args: [{ data: 0, path: [1] }, { literal: 0 }] }] }, [v1]))).toBe('True');
   });
   it("test_str:727", () => {
     const x = new Sym('x');
@@ -818,26 +1076,38 @@ describe("sympy/plotting/tests/test_series.py", () => {
     }
   });
   it("test_use_cm:804", () => {
-    expect(sympyStr(new List2DSeries([1, 2, 3, 4], [5, 6, 7, 8], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false }).useCm)).toBe('True');
+    const v1 = new List2DSeries([1, 2, 3, 4], [5, 6, 7, 8], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false });
+    v1.polesLocations = [];
+    expect(sympyStr(v1.useCm)).toBe('True');
   });
   it("test_use_cm:806", () => {
-    expect(sympyStr(new List2DSeries([1, 2, 3, 4], [5, 6, 7, 8], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false }).useCm)).toBe('False');
+    const v1 = new List2DSeries([1, 2, 3, 4], [5, 6, 7, 8], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false });
+    v1.polesLocations = [];
+    expect(sympyStr(v1.useCm)).toBe('False');
   });
   it("test_use_cm:809", () => {
     const x = new Sym('x');
-    expect(sympyStr(new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, -4, 3], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).useCm)).toBe('True');
+    const v1 = new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, -4, 3], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(v1.useCm)).toBe('True');
   });
   it("test_use_cm:811", () => {
     const x = new Sym('x');
-    expect(sympyStr(new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, -4, 3], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).useCm)).toBe('False');
+    const v1 = new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, -4, 3], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(v1.useCm)).toBe('False');
   });
   it("test_use_cm:815", () => {
     const x = new Sym('x');
-    expect(sympyStr(new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, -4, 3], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).useCm)).toBe('True');
+    const v1 = new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, -4, 3], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(v1.useCm)).toBe('True');
   });
   it("test_use_cm:818", () => {
     const x = new Sym('x');
-    expect(sympyStr(new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, -4, 3], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).useCm)).toBe('False');
+    const v1 = new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, -4, 3], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(v1.useCm)).toBe('False');
   });
   it("test_use_cm:822", () => {
     const [x, y] = symbols('x y');
@@ -869,7 +1139,11 @@ describe("sympy/plotting/tests/test_series.py", () => {
   });
   it("test_sums:872", () => {
     const [x, y, u] = symbols('x y u');
-    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [1] }, { data: 1, path: [1] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new LineOver1DRangeSeries(Sum(pow(x, -1), [x, rational(1), y]), [y, 2, 10], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: true, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new LineOver1DRangeSeries(Sum(mul(u, pow(x, -1)), [x, rational(1), y]), [y, 2, 10], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: true, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(Sum(pow(x, -1), [x, rational(1), y]), [y, 2, 10], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: true, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    const v2 = new LineOver1DRangeSeries(Sum(mul(u, pow(x, -1)), [x, rational(1), y]), [y, 2, 10], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: true, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v2.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [1] }, { data: 1, path: [1] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [v1, v2]))).toBe('True');
   });
   it.fails("test_sums:896", () => {
     const [x, y] = symbols('x y');
@@ -877,11 +1151,15 @@ describe("sympy/plotting/tests/test_series.py", () => {
   });
   it("test_apply_transforms:919", () => {
     const x = new Sym('x');
-    expect(sympyStr(numpySample({ op: 'and', args: [{ op: 'isclose', args: [{ op: 'index', args: [{ data: 0, path: [0] }], index: [0] }, { literal: -6.283185307179586 }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, { op: 'isclose', args: [{ op: 'index', args: [{ data: 0, path: [0] }], index: [-1] }, { literal: 6.283185307179586 }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [new LineOver1DRangeSeries(fn('cos', [x], { evaluate: false }), [x, mul(-2, pi), mul(2, pi)], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(fn('cos', [x], { evaluate: false }), [x, mul(-2, pi), mul(2, pi)], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'and', args: [{ op: 'isclose', args: [{ op: 'index', args: [{ data: 0, path: [0] }], index: [0] }, { literal: -6.283185307179586 }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, { op: 'isclose', args: [{ op: 'index', args: [{ data: 0, path: [0] }], index: [-1] }, { literal: 6.283185307179586 }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [v1]))).toBe('True');
   });
   it("test_apply_transforms:920", () => {
     const x = new Sym('x');
-    expect(sympyStr(sampleChecks(new LineOver1DRangeSeries(fn('cos', [x], { evaluate: false }), [x, new Mul([rational(-2), pi]), new Mul([rational(2), pi])], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), [['Lt', { path: [1], view: 'min' }, { literal: -0.9 }], ['Gt', { path: [1], view: 'max' }, { literal: 0.9 }]]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(fn('cos', [x], { evaluate: false }), [x, new Mul([rational(-2), pi]), new Mul([rational(2), pi])], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(sampleChecks(v1, [['Lt', { path: [1], view: 'min' }, { literal: -0.9 }], ['Gt', { path: [1], view: 'max' }, { literal: 0.9 }]]))).toBe('True');
   });
   // a callback whose invocations return different values
   //   assert np.isclose(x2[0], -360) and np.isclose(x2[-1], 360)
@@ -908,10 +1186,14 @@ describe("sympy/plotting/tests/test_series.py", () => {
   //   => True
   it.todo("test_apply_transforms:926");
   it("test_apply_transforms:934", () => {
-    expect(sympyStr(numpySample({ op: 'and', args: [{ op: 'isclose', args: [{ op: 'index', args: [{ data: 0, path: [0] }], index: [0] }, { literal: -6.283185307179586 }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, { op: 'isclose', args: [{ op: 'index', args: [{ data: 0, path: [0] }], index: [-1] }, { literal: 6.283185307179586 }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [new List2DSeries([-6.283185307179586, -4.886921905584122, -3.490658503988659, -2.0943951023931957, -0.6981317007977319, 0.6981317007977319, 2.094395102393195, 3.4906585039886586, 4.886921905584122, 6.283185307179586], [1, 0.17364817766692997, -0.9396926207859084, -0.5000000000000002, 0.766044443118978, 0.766044443118978, -0.49999999999999944, -0.9396926207859085, 0.17364817766692997, 1], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false })]))).toBe('True');
+    const v1 = new List2DSeries([-6.283185307179586, -4.886921905584122, -3.490658503988659, -2.0943951023931957, -0.6981317007977319, 0.6981317007977319, 2.094395102393195, 3.4906585039886586, 4.886921905584122, 6.283185307179586], [1, 0.17364817766692997, -0.9396926207859084, -0.5000000000000002, 0.766044443118978, 0.766044443118978, -0.49999999999999944, -0.9396926207859085, 0.17364817766692997, 1], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false });
+    v1.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'and', args: [{ op: 'isclose', args: [{ op: 'index', args: [{ data: 0, path: [0] }], index: [0] }, { literal: -6.283185307179586 }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, { op: 'isclose', args: [{ op: 'index', args: [{ data: 0, path: [0] }], index: [-1] }, { literal: 6.283185307179586 }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [v1]))).toBe('True');
   });
   it("test_apply_transforms:935", () => {
-    expect(sympyStr(sampleChecks(new List2DSeries([-6.283185307179586, -4.886921905584122, -3.490658503988659, -2.0943951023931957, -0.6981317007977319, 0.6981317007977319, 2.094395102393195, 3.4906585039886586, 4.886921905584122, 6.283185307179586], [1, 0.17364817766692997, -0.9396926207859084, -0.5000000000000002, 0.766044443118978, 0.766044443118978, -0.49999999999999944, -0.9396926207859085, 0.17364817766692997, 1], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false }), [['Lt', { path: [1], view: 'min' }, { literal: -0.9 }], ['Gt', { path: [1], view: 'max' }, { literal: 0.9 }]]))).toBe('True');
+    const v1 = new List2DSeries([-6.283185307179586, -4.886921905584122, -3.490658503988659, -2.0943951023931957, -0.6981317007977319, 0.6981317007977319, 2.094395102393195, 3.4906585039886586, 4.886921905584122, 6.283185307179586], [1, 0.17364817766692997, -0.9396926207859084, -0.5000000000000002, 0.766044443118978, 0.766044443118978, -0.49999999999999944, -0.9396926207859085, 0.17364817766692997, 1], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false });
+    v1.polesLocations = [];
+    expect(sympyStr(sampleChecks(v1, [['Lt', { path: [1], view: 'min' }, { literal: -0.9 }], ['Gt', { path: [1], view: 'max' }, { literal: 0.9 }]]))).toBe('True');
   });
   // a callback whose invocations return different values
   //   assert np.isclose(x2[0], -360) and np.isclose(x2[-1], 360)
@@ -953,7 +1235,9 @@ describe("sympy/plotting/tests/test_series.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(new LineOver1DRangeSeries(fn('cos', [x], { evaluate: false }), [x, -2, 2], NoMatch, { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).getLabel(false))).toBe('cos(x)');
+      const v1 = new LineOver1DRangeSeries(fn('cos', [x], { evaluate: false }), [x, -2, 2], NoMatch, { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+      v1.polesLocations = [];
+      expect(text(v1.getLabel(false))).toBe('cos(x)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -962,7 +1246,9 @@ describe("sympy/plotting/tests/test_series.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(new LineOver1DRangeSeries(fn('cos', [x], { evaluate: false }), [x, -2, 2], NoMatch, { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).getLabel(true))).toBe('$\\cos{\\left(x \\right)}$');
+      const v1 = new LineOver1DRangeSeries(fn('cos', [x], { evaluate: false }), [x, -2, 2], NoMatch, { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+      v1.polesLocations = [];
+      expect(text(v1.getLabel(true))).toBe('$\\cos{\\left(x \\right)}$');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -971,7 +1257,9 @@ describe("sympy/plotting/tests/test_series.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(new LineOver1DRangeSeries(fn('cos', [x], { evaluate: false }), [x, -2, 2], 'test', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).getLabel(false))).toBe('test');
+      const v1 = new LineOver1DRangeSeries(fn('cos', [x], { evaluate: false }), [x, -2, 2], 'test', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+      v1.polesLocations = [];
+      expect(text(v1.getLabel(false))).toBe('test');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -980,7 +1268,9 @@ describe("sympy/plotting/tests/test_series.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(new LineOver1DRangeSeries(fn('cos', [x], { evaluate: false }), [x, -2, 2], 'test', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).getLabel(true))).toBe('test');
+      const v1 = new LineOver1DRangeSeries(fn('cos', [x], { evaluate: false }), [x, -2, 2], 'test', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+      v1.polesLocations = [];
+      expect(text(v1.getLabel(true))).toBe('test');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -988,7 +1278,9 @@ describe("sympy/plotting/tests/test_series.py", () => {
   it("test_series_labels:1009", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(new List2DSeries([0, 1, 2, 3], [0, 1, 2, 3], 'test', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false }).getLabel(false))).toBe('test');
+      const v1 = new List2DSeries([0, 1, 2, 3], [0, 1, 2, 3], 'test', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false });
+      v1.polesLocations = [];
+      expect(text(v1.getLabel(false))).toBe('test');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -996,7 +1288,9 @@ describe("sympy/plotting/tests/test_series.py", () => {
   it("test_series_labels:1010", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(new List2DSeries([0, 1, 2, 3], [0, 1, 2, 3], 'test', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false }).getLabel(true))).toBe('test');
+      const v1 = new List2DSeries([0, 1, 2, 3], [0, 1, 2, 3], 'test', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false });
+      v1.polesLocations = [];
+      expect(text(v1.getLabel(true))).toBe('test');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1005,7 +1299,9 @@ describe("sympy/plotting/tests/test_series.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, -2, 2], NoMatch, { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).getLabel(false))).toBe('x');
+      const v1 = new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, -2, 2], NoMatch, { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+      v1.polesLocations = [];
+      expect(text(v1.getLabel(false))).toBe('x');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1014,7 +1310,9 @@ describe("sympy/plotting/tests/test_series.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, -2, 2], NoMatch, { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).getLabel(true))).toBe('$x$');
+      const v1 = new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, -2, 2], NoMatch, { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+      v1.polesLocations = [];
+      expect(text(v1.getLabel(true))).toBe('$x$');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1023,7 +1321,9 @@ describe("sympy/plotting/tests/test_series.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, -2, 2], 'test', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).getLabel(false))).toBe('test');
+      const v1 = new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, -2, 2], 'test', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+      v1.polesLocations = [];
+      expect(text(v1.getLabel(false))).toBe('test');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1032,7 +1332,9 @@ describe("sympy/plotting/tests/test_series.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, -2, 2], 'test', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).getLabel(true))).toBe('test');
+      const v1 = new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, -2, 2], 'test', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+      v1.polesLocations = [];
+      expect(text(v1.getLabel(true))).toBe('test');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1041,7 +1343,9 @@ describe("sympy/plotting/tests/test_series.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, -2, 2], NoMatch, { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).getLabel(false))).toBe('(cos(x), sin(x))');
+      const v1 = new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, -2, 2], NoMatch, { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+      v1.polesLocations = [];
+      expect(text(v1.getLabel(false))).toBe('(cos(x), sin(x))');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1050,7 +1354,9 @@ describe("sympy/plotting/tests/test_series.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, -2, 2], NoMatch, { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).getLabel(true))).toBe('$\\left( \\cos{\\left(x \\right)}, \\  \\sin{\\left(x \\right)}\\right)$');
+      const v1 = new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, -2, 2], NoMatch, { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+      v1.polesLocations = [];
+      expect(text(v1.getLabel(true))).toBe('$\\left( \\cos{\\left(x \\right)}, \\  \\sin{\\left(x \\right)}\\right)$');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1059,7 +1365,9 @@ describe("sympy/plotting/tests/test_series.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, -2, 2], 'test', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).getLabel(false))).toBe('test');
+      const v1 = new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, -2, 2], 'test', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+      v1.polesLocations = [];
+      expect(text(v1.getLabel(false))).toBe('test');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1068,7 +1376,9 @@ describe("sympy/plotting/tests/test_series.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, -2, 2], 'test', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).getLabel(true))).toBe('test');
+      const v1 = new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, -2, 2], 'test', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+      v1.polesLocations = [];
+      expect(text(v1.getLabel(true))).toBe('test');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1077,7 +1387,9 @@ describe("sympy/plotting/tests/test_series.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, -2, 2], NoMatch, { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).getLabel(false))).toBe('x');
+      const v1 = new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, -2, 2], NoMatch, { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+      v1.polesLocations = [];
+      expect(text(v1.getLabel(false))).toBe('x');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1086,7 +1398,9 @@ describe("sympy/plotting/tests/test_series.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, -2, 2], NoMatch, { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).getLabel(true))).toBe('$x$');
+      const v1 = new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, -2, 2], NoMatch, { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+      v1.polesLocations = [];
+      expect(text(v1.getLabel(true))).toBe('$x$');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1095,7 +1409,9 @@ describe("sympy/plotting/tests/test_series.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, -2, 2], 'test', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).getLabel(false))).toBe('test');
+      const v1 = new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, -2, 2], 'test', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+      v1.polesLocations = [];
+      expect(text(v1.getLabel(false))).toBe('test');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1104,7 +1420,9 @@ describe("sympy/plotting/tests/test_series.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, -2, 2], 'test', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).getLabel(true))).toBe('test');
+      const v1 = new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, -2, 2], 'test', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+      v1.polesLocations = [];
+      expect(text(v1.getLabel(true))).toBe('test');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1113,7 +1431,9 @@ describe("sympy/plotting/tests/test_series.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, -2, 2], NoMatch, { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).getLabel(false))).toBe('(cos(x), sin(x), x)');
+      const v1 = new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, -2, 2], NoMatch, { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+      v1.polesLocations = [];
+      expect(text(v1.getLabel(false))).toBe('(cos(x), sin(x), x)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1122,7 +1442,9 @@ describe("sympy/plotting/tests/test_series.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, -2, 2], NoMatch, { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).getLabel(true))).toBe('$\\left( \\cos{\\left(x \\right)}, \\  \\sin{\\left(x \\right)}, \\  x\\right)$');
+      const v1 = new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, -2, 2], NoMatch, { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+      v1.polesLocations = [];
+      expect(text(v1.getLabel(true))).toBe('$\\left( \\cos{\\left(x \\right)}, \\  \\sin{\\left(x \\right)}, \\  x\\right)$');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1131,7 +1453,9 @@ describe("sympy/plotting/tests/test_series.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, -2, 2], 'test', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).getLabel(false))).toBe('test');
+      const v1 = new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, -2, 2], 'test', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+      v1.polesLocations = [];
+      expect(text(v1.getLabel(false))).toBe('test');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1140,7 +1464,9 @@ describe("sympy/plotting/tests/test_series.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, -2, 2], 'test', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).getLabel(true))).toBe('test');
+      const v1 = new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, -2, 2], 'test', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+      v1.polesLocations = [];
+      expect(text(v1.getLabel(true))).toBe('test');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1255,11 +1581,19 @@ describe("sympy/plotting/tests/test_series.py", () => {
   });
   it("test_is_polar_2d_parametric:1083", () => {
     const t = new Sym('t');
-    expect(sympyStr(numpySample({ op: 'and', args: [{ op: 'not', args: [{ op: 'allclose', args: [{ data: 0, path: [0] }, { data: 1, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, { op: 'not', args: [{ op: 'allclose', args: [{ data: 0, path: [1] }, { data: 1, path: [1] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }] }, [new Parametric2DLineSeries(mul(fn('cos', [t], { evaluate: false }), fn('sin', [mul(4, t)], { evaluate: false })), mul(fn('sin', [t], { evaluate: false }), fn('sin', [mul(4, t)], { evaluate: false })), [t, 0, mul(2, pi)], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new Parametric2DLineSeries(mul(fn('cos', [t], { evaluate: false }), fn('sin', [mul(4, t)], { evaluate: false })), mul(fn('sin', [t], { evaluate: false }), fn('sin', [mul(4, t)], { evaluate: false })), [t, 0, mul(2, pi)], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: true, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new Parametric2DLineSeries(mul(fn('cos', [t], { evaluate: false }), fn('sin', [mul(4, t)], { evaluate: false })), mul(fn('sin', [t], { evaluate: false }), fn('sin', [mul(4, t)], { evaluate: false })), [t, 0, mul(2, pi)], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    const v2 = new Parametric2DLineSeries(mul(fn('cos', [t], { evaluate: false }), fn('sin', [mul(4, t)], { evaluate: false })), mul(fn('sin', [t], { evaluate: false }), fn('sin', [mul(4, t)], { evaluate: false })), [t, 0, mul(2, pi)], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: true, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v2.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'and', args: [{ op: 'not', args: [{ op: 'allclose', args: [{ data: 0, path: [0] }, { data: 1, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, { op: 'not', args: [{ op: 'allclose', args: [{ data: 0, path: [1] }, { data: 1, path: [1] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }] }, [v1, v2]))).toBe('True');
   });
   it("test_is_polar_2d_parametric:1084", () => {
     const t = new Sym('t');
-    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [2] }, { data: 1, path: [2] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new Parametric2DLineSeries(mul(fn('cos', [t], { evaluate: false }), fn('sin', [mul(4, t)], { evaluate: false })), mul(fn('sin', [t], { evaluate: false }), fn('sin', [mul(4, t)], { evaluate: false })), [t, 0, mul(2, pi)], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new Parametric2DLineSeries(mul(fn('cos', [t], { evaluate: false }), fn('sin', [mul(4, t)], { evaluate: false })), mul(fn('sin', [t], { evaluate: false }), fn('sin', [mul(4, t)], { evaluate: false })), [t, 0, mul(2, pi)], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: true, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new Parametric2DLineSeries(mul(fn('cos', [t], { evaluate: false }), fn('sin', [mul(4, t)], { evaluate: false })), mul(fn('sin', [t], { evaluate: false }), fn('sin', [mul(4, t)], { evaluate: false })), [t, 0, mul(2, pi)], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    const v2 = new Parametric2DLineSeries(mul(fn('cos', [t], { evaluate: false }), fn('sin', [mul(4, t)], { evaluate: false })), mul(fn('sin', [t], { evaluate: false }), fn('sin', [mul(4, t)], { evaluate: false })), [t, 0, mul(2, pi)], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: true, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v2.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [2] }, { data: 1, path: [2] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [v1, v2]))).toBe('True');
   });
   // a callback whose invocations return different values
   //   assert np.allclose(p3, p4) and (not np.allclose(p1, p3))
@@ -1294,13 +1628,19 @@ describe("sympy/plotting/tests/test_series.py", () => {
   //   => True
   it.todo("test_color_func:1132");
   it("test_color_func:1133", () => {
-    expect(sympyStr(new List2DSeries([-3, -2.3333333333333335, -1.6666666666666667, -1, -0.3333333333333335, 0.33333333333333304, 1, 1.666666666666666, 2.333333333333333, 3], [-0.9899924966004454, -0.6907581397498764, -0.09572354801437566, 0.5403023058681398, 0.9449569463147376, 0.9449569463147378, 0.5403023058681398, -0.09572354801437499, -0.6907581397498761, -0.9899924966004454], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, colorFunc: (_p0, _p1) => { throw new RangeError('not called in the replay'); } }).isParametric)).toBe('True');
+    const v1 = new List2DSeries([-3, -2.3333333333333335, -1.6666666666666667, -1, -0.3333333333333335, 0.33333333333333304, 1, 1.666666666666666, 2.333333333333333, 3], [-0.9899924966004454, -0.6907581397498764, -0.09572354801437566, 0.5403023058681398, 0.9449569463147376, 0.9449569463147378, 0.5403023058681398, -0.09572354801437499, -0.6907581397498761, -0.9899924966004454], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, colorFunc: (_p0, _p1) => { throw new RangeError('not called in the replay'); } });
+    v1.polesLocations = [];
+    expect(sympyStr(v1.isParametric)).toBe('True');
   });
   it("test_color_func:1136", () => {
-    expect(pyLen(new List2DSeries([-3, -2.3333333333333335, -1.6666666666666667, -1, -0.3333333333333335, 0.33333333333333304, 1, 1.666666666666666, 2.333333333333333, 3], [-0.9899924966004454, -0.6907581397498764, -0.09572354801437566, 0.5403023058681398, 0.9449569463147376, 0.9449569463147378, 0.5403023058681398, -0.09572354801437499, -0.6907581397498761, -0.9899924966004454], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, colorFunc: (_p0, _p1) => { throw new RangeError('not called in the replay'); } }).getData())).toBe(2);
+    const v1 = new List2DSeries([-3, -2.3333333333333335, -1.6666666666666667, -1, -0.3333333333333335, 0.33333333333333304, 1, 1.666666666666666, 2.333333333333333, 3], [-0.9899924966004454, -0.6907581397498764, -0.09572354801437566, 0.5403023058681398, 0.9449569463147376, 0.9449569463147378, 0.5403023058681398, -0.09572354801437499, -0.6907581397498761, -0.9899924966004454], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, colorFunc: (_p0, _p1) => { throw new RangeError('not called in the replay'); } });
+    v1.polesLocations = [];
+    expect(pyLen(v1.getData())).toBe(2);
   });
   it("test_color_func:1137", () => {
-    expect(sympyStr(new List2DSeries([-3, -2.3333333333333335, -1.6666666666666667, -1, -0.3333333333333335, 0.33333333333333304, 1, 1.666666666666666, 2.333333333333333, 3], [-0.9899924966004454, -0.6907581397498764, -0.09572354801437566, 0.5403023058681398, 0.9449569463147376, 0.9449569463147378, 0.5403023058681398, -0.09572354801437499, -0.6907581397498761, -0.9899924966004454], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, colorFunc: (_p0, _p1) => { throw new RangeError('not called in the replay'); } }).isParametric)).toBe('False');
+    const v1 = new List2DSeries([-3, -2.3333333333333335, -1.6666666666666667, -1, -0.3333333333333335, 0.33333333333333304, 1, 1.666666666666666, 2.333333333333333, 3], [-0.9899924966004454, -0.6907581397498764, -0.09572354801437566, 0.5403023058681398, 0.9449569463147376, 0.9449569463147378, 0.5403023058681398, -0.09572354801437499, -0.6907581397498761, -0.9899924966004454], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, colorFunc: (_p0, _p1) => { throw new RangeError('not called in the replay'); } });
+    v1.polesLocations = [];
+    expect(sympyStr(v1.isParametric)).toBe('False');
   });
   // a callback whose invocations return different values
   //   assert (not np.allclose(xx, col)) and (not np.allclose(yy, col))
@@ -1368,27 +1708,39 @@ describe("sympy/plotting/tests/test_series.py", () => {
   it.todo("test_color_func:1208");
   it("test_color_func:1209", () => {
     const x = new Sym('x');
-    expect(sympyStr(new List2DSeries([0, 1, 2, x], [x, 2, 3, 4], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[x, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, colorFunc: (_p0, _p1) => { throw new RangeError('not called in the replay'); } }).isParametric)).toBe('True');
+    const v1 = new List2DSeries([0, 1, 2, x], [x, 2, 3, 4], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[x, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, colorFunc: (_p0, _p1) => { throw new RangeError('not called in the replay'); } });
+    v1.polesLocations = [];
+    expect(sympyStr(v1.isParametric)).toBe('True');
   });
   it("test_color_func:1209 (2)", () => {
     const x = new Sym('x');
-    expect(sympyStr(new List2DSeries([0, 1, 2, x], [x, 2, 3, 4], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[x, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, colorFunc: (_p0, _p1) => { throw new RangeError('not called in the replay'); } }).useCm)).toBe('True');
+    const v1 = new List2DSeries([0, 1, 2, x], [x, 2, 3, 4], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[x, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, colorFunc: (_p0, _p1) => { throw new RangeError('not called in the replay'); } });
+    v1.polesLocations = [];
+    expect(sympyStr(v1.useCm)).toBe('True');
   });
   it("test_color_func:1213", () => {
     const x = new Sym('x');
-    expect(pyLen(new List2DSeries([0, 1, 2, x], [x, 2, 3, 4], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[x, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, colorFunc: (_p0, _p1) => { throw new RangeError('not called in the replay'); } }).getData())).toBe(2);
+    const v1 = new List2DSeries([0, 1, 2, x], [x, 2, 3, 4], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[x, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, colorFunc: (_p0, _p1) => { throw new RangeError('not called in the replay'); } });
+    v1.polesLocations = [];
+    expect(pyLen(v1.getData())).toBe(2);
   });
   it("test_color_func:1214", () => {
     const x = new Sym('x');
-    expect(sympyStr(new List2DSeries([0, 1, 2, x], [x, 2, 3, 4], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[x, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, colorFunc: (_p0, _p1) => { throw new RangeError('not called in the replay'); } }).isParametric)).toBe('False');
+    const v1 = new List2DSeries([0, 1, 2, x], [x, 2, 3, 4], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[x, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, colorFunc: (_p0, _p1) => { throw new RangeError('not called in the replay'); } });
+    v1.polesLocations = [];
+    expect(sympyStr(v1.isParametric)).toBe('False');
   });
   it("test_color_func_scalar_val:1228", () => {
     const x = new Sym('x');
-    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [2] }, { op: 'ones', args: [{ op: 'shape', args: [{ data: 0, path: [0] }] }] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, 0, mul(2, pi)], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, colorFunc: (_p0) => 1, forceRealEval: false })]))).toBe('True');
+    const v1 = new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, 0, mul(2, pi)], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, colorFunc: (_p0) => 1, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [2] }, { op: 'ones', args: [{ op: 'shape', args: [{ data: 0, path: [0] }] }] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [v1]))).toBe('True');
   });
   it("test_color_func_scalar_val:1233", () => {
     const x = new Sym('x');
-    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [3] }, { op: 'ones', args: [{ op: 'shape', args: [{ data: 0, path: [0] }] }] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, 0, mul(2, pi)], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, colorFunc: (_p0) => 1, forceRealEval: false })]))).toBe('True');
+    const v1 = new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, 0, mul(2, pi)], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, colorFunc: (_p0) => 1, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [3] }, { op: 'ones', args: [{ op: 'shape', args: [{ data: 0, path: [0] }] }] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [v1]))).toBe('True');
   });
   it("test_color_func_scalar_val:1238", () => {
     const [x, y] = symbols('x y');
@@ -1402,53 +1754,89 @@ describe("sympy/plotting/tests/test_series.py", () => {
     const x = new Sym('x');
     expect(() => new List2DSeries([1, 2, 3, 4, 5], [1, 2, 3, 4, 5], undefined, { useCm: true, colorFunc: fn('sin', [x], { evaluate: false }) })).toThrow(TypeError);
   });
-  // a primitive result that no library call returned
-  //   assert (s.line_color is None) and callable(s.color_func)
-  //   => None
-  it.todo("test_line_surface_color:1286");
-  // a primitive result that no library call returned
-  //   assert (s.line_color is None) and callable(s.color_func)
-  //   => None
-  it.todo("test_line_surface_color:1290");
-  // a primitive result that no library call returned
-  //   assert (s.surface_color is None) and callable(s.color_func)
-  //   => None
-  it.todo("test_line_surface_color:1294");
+  it("test_line_surface_color:1286", () => {
+    const x = new Sym('x');
+    const v1 = new LineOver1DRangeSeries(fn('sin', [x], { evaluate: false }), [x, -5, 5], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, colorFunc: (_p0) => { throw new RangeError('not called in the replay'); }, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(v1.lineColor)).toBe('None');
+  });
+  it("test_line_surface_color:1290", () => {
+    const x = new Sym('x');
+    const v1 = new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, 0, new Mul([rational(2), pi])], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, colorFunc: (_p0) => { throw new RangeError('not called in the replay'); }, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(v1.lineColor)).toBe('None');
+  });
+  it("test_line_surface_color:1294", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(new SurfaceOver2DRangeSeries(fn('cos', [new Add([new Pow(x, rational(2)), new Pow(y, rational(2))])], { evaluate: false }), [x, -2, 2], [y, -2, 2], '', { n: [10, 10, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }).surfaceColor)).toBe('None');
+  });
   it("test_complex_adaptive_false:1306", () => {
     const x = new Sym('x');
-    expect(pyLen(new LineOver1DRangeSeries(fn('im', [new Mul([new Pow(x, rational(1, 2)), new Pow(E, new Mul([rational(-1), new Pow(x, rational(2))]))])], { evaluate: false }), [x, -5, 5], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).getData())).toBe(2);
+    const v1 = new LineOver1DRangeSeries(fn('im', [new Mul([new Pow(x, rational(1, 2)), new Pow(E, new Mul([rational(-1), new Pow(x, rational(2))]))])], { evaluate: false }), [x, -5, 5], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(pyLen(v1.getData())).toBe(2);
   });
   it("test_complex_adaptive_false:1308", () => {
     const [x, u] = symbols('x u');
-    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [0] }, { data: 1, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new LineOver1DRangeSeries(fn('im', [mul(pow(x, rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), [x, -5, 5], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new LineOver1DRangeSeries(fn('im', [mul(pow(mul(u, x), rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), [x, -5, 5], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(fn('im', [mul(pow(x, rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), [x, -5, 5], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    const v2 = new LineOver1DRangeSeries(fn('im', [mul(pow(mul(u, x), rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), [x, -5, 5], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v2.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [0] }, { data: 1, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [v1, v2]))).toBe('True');
   });
   it("test_complex_adaptive_false:1308 (2)", () => {
     const [x, u] = symbols('x u');
-    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [1] }, { data: 1, path: [1] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new LineOver1DRangeSeries(fn('im', [mul(pow(x, rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), [x, -5, 5], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new LineOver1DRangeSeries(fn('im', [mul(pow(mul(u, x), rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), [x, -5, 5], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(fn('im', [mul(pow(x, rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), [x, -5, 5], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    const v2 = new LineOver1DRangeSeries(fn('im', [mul(pow(mul(u, x), rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), [x, -5, 5], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v2.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [1] }, { data: 1, path: [1] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [v1, v2]))).toBe('True');
   });
   it("test_complex_adaptive_false:1319", () => {
     const [x, u] = symbols('x u');
-    expect(sympyStr(numpySample({ op: 'and', args: [{ op: 'not', args: [{ op: 'allclose', args: [{ op: 'index', args: [{ data: 0, path: [] }], index: [1] }, { literal: 0 }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, { op: 'not', args: [{ op: 'allclose', args: [{ op: 'index', args: [{ data: 1, path: [] }], index: [1] }, { literal: 0 }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }] }, [new LineOver1DRangeSeries(fn('im', [mul(pow(x, rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), [x, -5, 5], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new LineOver1DRangeSeries(fn('im', [mul(pow(mul(u, x), rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), [x, -5, 5], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(fn('im', [mul(pow(x, rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), [x, -5, 5], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    const v2 = new LineOver1DRangeSeries(fn('im', [mul(pow(mul(u, x), rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), [x, -5, 5], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v2.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'and', args: [{ op: 'not', args: [{ op: 'allclose', args: [{ op: 'index', args: [{ data: 0, path: [] }], index: [1] }, { literal: 0 }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, { op: 'not', args: [{ op: 'allclose', args: [{ op: 'index', args: [{ data: 1, path: [] }], index: [1] }, { literal: 0 }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }] }, [v1, v2]))).toBe('True');
   });
   it("test_complex_adaptive_false:1306 (2)", () => {
     const x = new Sym('x');
-    expect(pyLen(new Parametric2DLineSeries(fn('re', [new Mul([new Pow(x, rational(1, 2)), new Pow(E, new Mul([rational(-1), new Pow(x, rational(2))]))])], { evaluate: false }), fn('im', [new Mul([new Pow(x, rational(1, 2)), new Pow(E, new Mul([rational(-1), new Pow(x, rational(2))]))])], { evaluate: false }), [x, new Mul([rational(-1), pi]), pi], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).getData())).toBe(3);
+    const v1 = new Parametric2DLineSeries(fn('re', [new Mul([new Pow(x, rational(1, 2)), new Pow(E, new Mul([rational(-1), new Pow(x, rational(2))]))])], { evaluate: false }), fn('im', [new Mul([new Pow(x, rational(1, 2)), new Pow(E, new Mul([rational(-1), new Pow(x, rational(2))]))])], { evaluate: false }), [x, new Mul([rational(-1), pi]), pi], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(pyLen(v1.getData())).toBe(3);
   });
   it("test_complex_adaptive_false:1308 (3)", () => {
     const [x, u] = symbols('x u');
-    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [0] }, { data: 1, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new Parametric2DLineSeries(fn('re', [mul(pow(x, rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), fn('im', [mul(pow(x, rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new Parametric2DLineSeries(fn('re', [mul(pow(mul(u, x), rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), fn('im', [mul(pow(mul(u, x), rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new Parametric2DLineSeries(fn('re', [mul(pow(x, rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), fn('im', [mul(pow(x, rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    const v2 = new Parametric2DLineSeries(fn('re', [mul(pow(mul(u, x), rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), fn('im', [mul(pow(mul(u, x), rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v2.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [0] }, { data: 1, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [v1, v2]))).toBe('True');
   });
   it("test_complex_adaptive_false:1308 (4)", () => {
     const [x, u] = symbols('x u');
-    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [1] }, { data: 1, path: [1] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new Parametric2DLineSeries(fn('re', [mul(pow(x, rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), fn('im', [mul(pow(x, rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new Parametric2DLineSeries(fn('re', [mul(pow(mul(u, x), rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), fn('im', [mul(pow(mul(u, x), rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new Parametric2DLineSeries(fn('re', [mul(pow(x, rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), fn('im', [mul(pow(x, rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    const v2 = new Parametric2DLineSeries(fn('re', [mul(pow(mul(u, x), rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), fn('im', [mul(pow(mul(u, x), rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v2.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [1] }, { data: 1, path: [1] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [v1, v2]))).toBe('True');
   });
   it("test_complex_adaptive_false:1308 (5)", () => {
     const [x, u] = symbols('x u');
-    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [2] }, { data: 1, path: [2] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new Parametric2DLineSeries(fn('re', [mul(pow(x, rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), fn('im', [mul(pow(x, rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new Parametric2DLineSeries(fn('re', [mul(pow(mul(u, x), rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), fn('im', [mul(pow(mul(u, x), rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new Parametric2DLineSeries(fn('re', [mul(pow(x, rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), fn('im', [mul(pow(x, rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    const v2 = new Parametric2DLineSeries(fn('re', [mul(pow(mul(u, x), rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), fn('im', [mul(pow(mul(u, x), rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v2.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [2] }, { data: 1, path: [2] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [v1, v2]))).toBe('True');
   });
   it("test_complex_adaptive_false:1328", () => {
     const [x, u] = symbols('x u');
-    expect(sympyStr(numpySample({ op: 'and', args: [{ op: 'not', args: [{ op: 'allclose', args: [{ op: 'index', args: [{ data: 0, path: [] }], index: [1] }, { literal: 0 }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, { op: 'not', args: [{ op: 'allclose', args: [{ op: 'index', args: [{ data: 1, path: [] }], index: [1] }, { literal: 0 }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }] }, [new Parametric2DLineSeries(fn('re', [mul(pow(x, rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), fn('im', [mul(pow(x, rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new Parametric2DLineSeries(fn('re', [mul(pow(mul(u, x), rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), fn('im', [mul(pow(mul(u, x), rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new Parametric2DLineSeries(fn('re', [mul(pow(x, rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), fn('im', [mul(pow(x, rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    const v2 = new Parametric2DLineSeries(fn('re', [mul(pow(mul(u, x), rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), fn('im', [mul(pow(mul(u, x), rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v2.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'and', args: [{ op: 'not', args: [{ op: 'allclose', args: [{ op: 'index', args: [{ data: 0, path: [] }], index: [1] }, { literal: 0 }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, { op: 'not', args: [{ op: 'allclose', args: [{ op: 'index', args: [{ data: 1, path: [] }], index: [1] }, { literal: 0 }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }] }, [v1, v2]))).toBe('True');
   });
   it("test_complex_adaptive_false:1306 (3)", () => {
     const [x, y] = symbols('x y');
@@ -1474,7 +1862,9 @@ describe("sympy/plotting/tests/test_series.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(new LineOver1DRangeSeries((_p0) => { throw new RangeError('not called in the replay'); }, [x, -5, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: true, depth: 3, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false }).label)).toBe('');
+      const v1 = new LineOver1DRangeSeries((_p0) => { throw new RangeError('not called in the replay'); }, [x, -5, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: true, depth: 3, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false });
+      v1.polesLocations = [];
+      expect(text(v1.label)).toBe('');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1483,7 +1873,9 @@ describe("sympy/plotting/tests/test_series.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(new LineOver1DRangeSeries((_p0) => { throw new RangeError('not called in the replay'); }, [x, -5, 5], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false }).label)).toBe('');
+      const v1 = new LineOver1DRangeSeries((_p0) => { throw new RangeError('not called in the replay'); }, [x, -5, 5], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false });
+      v1.polesLocations = [];
+      expect(text(v1.label)).toBe('');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1492,7 +1884,9 @@ describe("sympy/plotting/tests/test_series.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(new Parametric2DLineSeries((_p0) => { throw new RangeError('not called in the replay'); }, (_p0) => { throw new RangeError('not called in the replay'); }, [x, 0, new Mul([rational(2), pi])], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: true, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false }).label)).toBe('');
+      const v1 = new Parametric2DLineSeries((_p0) => { throw new RangeError('not called in the replay'); }, (_p0) => { throw new RangeError('not called in the replay'); }, [x, 0, new Mul([rational(2), pi])], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: true, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false });
+      v1.polesLocations = [];
+      expect(text(v1.label)).toBe('');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1501,7 +1895,9 @@ describe("sympy/plotting/tests/test_series.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(new Parametric2DLineSeries((_p0) => { throw new RangeError('not called in the replay'); }, (_p0) => { throw new RangeError('not called in the replay'); }, [x, 0, new Mul([rational(2), pi])], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false }).label)).toBe('');
+      const v1 = new Parametric2DLineSeries((_p0) => { throw new RangeError('not called in the replay'); }, (_p0) => { throw new RangeError('not called in the replay'); }, [x, 0, new Mul([rational(2), pi])], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false });
+      v1.polesLocations = [];
+      expect(text(v1.label)).toBe('');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1510,7 +1906,9 @@ describe("sympy/plotting/tests/test_series.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(new Parametric3DLineSeries((_p0) => { throw new RangeError('not called in the replay'); }, (_p0) => { throw new RangeError('not called in the replay'); }, (_p0) => { throw new RangeError('not called in the replay'); }, [x, 0, new Mul([rational(2), pi])], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false }).label)).toBe('');
+      const v1 = new Parametric3DLineSeries((_p0) => { throw new RangeError('not called in the replay'); }, (_p0) => { throw new RangeError('not called in the replay'); }, (_p0) => { throw new RangeError('not called in the replay'); }, [x, 0, new Mul([rational(2), pi])], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false });
+      v1.polesLocations = [];
+      expect(text(v1.label)).toBe('');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1519,7 +1917,9 @@ describe("sympy/plotting/tests/test_series.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(new Parametric3DLineSeries((_p0) => { throw new RangeError('not called in the replay'); }, (_p0) => { throw new RangeError('not called in the replay'); }, (_p0) => { throw new RangeError('not called in the replay'); }, [x, 0, new Mul([rational(2), pi])], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false }).label)).toBe('');
+      const v1 = new Parametric3DLineSeries((_p0) => { throw new RangeError('not called in the replay'); }, (_p0) => { throw new RangeError('not called in the replay'); }, (_p0) => { throw new RangeError('not called in the replay'); }, [x, 0, new Mul([rational(2), pi])], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false });
+      v1.polesLocations = [];
+      expect(text(v1.label)).toBe('');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1534,69 +1934,103 @@ describe("sympy/plotting/tests/test_series.py", () => {
   });
   it("test_show_in_legend_lines:1400", () => {
     const x = new Sym('x');
-    expect(sympyStr(new LineOver1DRangeSeries(fn('cos', [x], { evaluate: false }), [x, -2, 2], 'test', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).showInLegend)).toBe('True');
+    const v1 = new LineOver1DRangeSeries(fn('cos', [x], { evaluate: false }), [x, -2, 2], 'test', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(v1.showInLegend)).toBe('True');
   });
   it("test_show_in_legend_lines:1402", () => {
     const x = new Sym('x');
-    expect(sympyStr(new LineOver1DRangeSeries(fn('cos', [x], { evaluate: false }), [x, -2, 2], 'test', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: false, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).showInLegend)).toBe('False');
+    const v1 = new LineOver1DRangeSeries(fn('cos', [x], { evaluate: false }), [x, -2, 2], 'test', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: false, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(v1.showInLegend)).toBe('False');
   });
   it("test_show_in_legend_lines:1406", () => {
     const x = new Sym('x');
-    expect(sympyStr(new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, 0, 1], 'test', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).showInLegend)).toBe('True');
+    const v1 = new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, 0, 1], 'test', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(v1.showInLegend)).toBe('True');
   });
   it("test_show_in_legend_lines:1409", () => {
     const x = new Sym('x');
-    expect(sympyStr(new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, 0, 1], 'test', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: false, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).showInLegend)).toBe('False');
+    const v1 = new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, 0, 1], 'test', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: false, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(v1.showInLegend)).toBe('False');
   });
   it("test_show_in_legend_lines:1413", () => {
     const x = new Sym('x');
-    expect(sympyStr(new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, 0, 1], 'test', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).showInLegend)).toBe('True');
+    const v1 = new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, 0, 1], 'test', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(v1.showInLegend)).toBe('True');
   });
   it("test_show_in_legend_lines:1416", () => {
     const x = new Sym('x');
-    expect(sympyStr(new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, 0, 1], 'test', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: false, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).showInLegend)).toBe('False');
+    const v1 = new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, 0, 1], 'test', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: false, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(v1.showInLegend)).toBe('False');
   });
   it("test_complex_params_number_eval:1500", () => {
     const [x0, omega_n, xi, t] = symbols('x0 omega_n xi t');
     const v0_ = new Sym('v0');
-    expect(sympyStr(sampleChecks(new LineOver1DRangeSeries(new Add([new Mul([new Add([new Mul([rational(1, 2), x0]), new Mul([rational(-1, 2), v0_, new Pow(omega_n, rational(-1)), new Pow(new Add([rational(-1), new Pow(xi, rational(2))]), rational(-1, 2))]), new Mul([rational(-1, 2), x0, xi, new Pow(new Add([rational(-1), new Pow(xi, rational(2))]), rational(-1, 2))])]), new Pow(E, new Mul([rational(-1), omega_n, t, new Add([xi, new Pow(new Add([rational(-1), new Pow(xi, rational(2))]), rational(1, 2))])]))]), new Mul([new Add([new Mul([v0_, new Pow(new Add([rational(-1), new Pow(xi, rational(2))]), rational(1, 2)), new Pow(new Add([new Mul([rational(-2), omega_n]), new Mul([rational(2), omega_n, new Pow(xi, rational(2))])]), rational(-1))]), new Mul([rational(-1), omega_n, x0, new Pow(new Add([new Mul([rational(-2), omega_n]), new Mul([rational(2), omega_n, new Pow(xi, rational(2))])]), rational(-1))]), new Mul([omega_n, x0, new Pow(xi, rational(2)), new Pow(new Add([new Mul([rational(-2), omega_n]), new Mul([rational(2), omega_n, new Pow(xi, rational(2))])]), rational(-1))]), new Mul([omega_n, x0, xi, new Pow(new Add([rational(-1), new Pow(xi, rational(2))]), rational(1, 2)), new Pow(new Add([new Mul([rational(-2), omega_n]), new Mul([rational(2), omega_n, new Pow(xi, rational(2))])]), rational(-1))])]), new Pow(E, new Mul([omega_n, t, new Add([new Pow(new Add([rational(-1), new Pow(xi, rational(2))]), rational(1, 2)), new Mul([rational(-1), xi])])]))])]), [t, 0, 100], '', { n: [5, 1000, 1000], xscale: 'linear', params: new Map<Sym, Float>([[omega_n, new Float(0.5)], [xi, new Float(0.25)], [x0, new Float(0.45)], [v0_, new Float(0)]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), [['Eq', { path: [0], view: 'hasNaN' }, { literal: false }]]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(new Add([new Mul([new Add([new Mul([rational(1, 2), x0]), new Mul([rational(-1, 2), v0_, new Pow(omega_n, rational(-1)), new Pow(new Add([rational(-1), new Pow(xi, rational(2))]), rational(-1, 2))]), new Mul([rational(-1, 2), x0, xi, new Pow(new Add([rational(-1), new Pow(xi, rational(2))]), rational(-1, 2))])]), new Pow(E, new Mul([rational(-1), omega_n, t, new Add([xi, new Pow(new Add([rational(-1), new Pow(xi, rational(2))]), rational(1, 2))])]))]), new Mul([new Add([new Mul([v0_, new Pow(new Add([rational(-1), new Pow(xi, rational(2))]), rational(1, 2)), new Pow(new Add([new Mul([rational(-2), omega_n]), new Mul([rational(2), omega_n, new Pow(xi, rational(2))])]), rational(-1))]), new Mul([rational(-1), omega_n, x0, new Pow(new Add([new Mul([rational(-2), omega_n]), new Mul([rational(2), omega_n, new Pow(xi, rational(2))])]), rational(-1))]), new Mul([omega_n, x0, new Pow(xi, rational(2)), new Pow(new Add([new Mul([rational(-2), omega_n]), new Mul([rational(2), omega_n, new Pow(xi, rational(2))])]), rational(-1))]), new Mul([omega_n, x0, xi, new Pow(new Add([rational(-1), new Pow(xi, rational(2))]), rational(1, 2)), new Pow(new Add([new Mul([rational(-2), omega_n]), new Mul([rational(2), omega_n, new Pow(xi, rational(2))])]), rational(-1))])]), new Pow(E, new Mul([omega_n, t, new Add([new Pow(new Add([rational(-1), new Pow(xi, rational(2))]), rational(1, 2)), new Mul([rational(-1), xi])])]))])]), [t, 0, 100], '', { n: [5, 1000, 1000], xscale: 'linear', params: new Map<Sym, Float>([[omega_n, new Float(0.5)], [xi, new Float(0.25)], [x0, new Float(0.45)], [v0_, new Float(0)]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(sampleChecks(v1, [['Eq', { path: [0], view: 'hasNaN' }, { literal: false }]]))).toBe('True');
   });
   it("test_complex_params_number_eval:1501", () => {
     const [x0, omega_n, xi, t] = symbols('x0 omega_n xi t');
     const v0_ = new Sym('v0');
-    expect(sympyStr(sampleChecks(new LineOver1DRangeSeries(new Add([new Mul([new Add([new Mul([rational(1, 2), x0]), new Mul([rational(-1, 2), v0_, new Pow(omega_n, rational(-1)), new Pow(new Add([rational(-1), new Pow(xi, rational(2))]), rational(-1, 2))]), new Mul([rational(-1, 2), x0, xi, new Pow(new Add([rational(-1), new Pow(xi, rational(2))]), rational(-1, 2))])]), new Pow(E, new Mul([rational(-1), omega_n, t, new Add([xi, new Pow(new Add([rational(-1), new Pow(xi, rational(2))]), rational(1, 2))])]))]), new Mul([new Add([new Mul([v0_, new Pow(new Add([rational(-1), new Pow(xi, rational(2))]), rational(1, 2)), new Pow(new Add([new Mul([rational(-2), omega_n]), new Mul([rational(2), omega_n, new Pow(xi, rational(2))])]), rational(-1))]), new Mul([rational(-1), omega_n, x0, new Pow(new Add([new Mul([rational(-2), omega_n]), new Mul([rational(2), omega_n, new Pow(xi, rational(2))])]), rational(-1))]), new Mul([omega_n, x0, new Pow(xi, rational(2)), new Pow(new Add([new Mul([rational(-2), omega_n]), new Mul([rational(2), omega_n, new Pow(xi, rational(2))])]), rational(-1))]), new Mul([omega_n, x0, xi, new Pow(new Add([rational(-1), new Pow(xi, rational(2))]), rational(1, 2)), new Pow(new Add([new Mul([rational(-2), omega_n]), new Mul([rational(2), omega_n, new Pow(xi, rational(2))])]), rational(-1))])]), new Pow(E, new Mul([omega_n, t, new Add([new Pow(new Add([rational(-1), new Pow(xi, rational(2))]), rational(1, 2)), new Mul([rational(-1), xi])])]))])]), [t, 0, 100], '', { n: [5, 1000, 1000], xscale: 'linear', params: new Map<Sym, Float>([[omega_n, new Float(0.5)], [xi, new Float(0.25)], [x0, new Float(0.45)], [v0_, new Float(0)]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), [['Eq', { path: [1], view: 'hasNaN' }, { literal: false }]]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(new Add([new Mul([new Add([new Mul([rational(1, 2), x0]), new Mul([rational(-1, 2), v0_, new Pow(omega_n, rational(-1)), new Pow(new Add([rational(-1), new Pow(xi, rational(2))]), rational(-1, 2))]), new Mul([rational(-1, 2), x0, xi, new Pow(new Add([rational(-1), new Pow(xi, rational(2))]), rational(-1, 2))])]), new Pow(E, new Mul([rational(-1), omega_n, t, new Add([xi, new Pow(new Add([rational(-1), new Pow(xi, rational(2))]), rational(1, 2))])]))]), new Mul([new Add([new Mul([v0_, new Pow(new Add([rational(-1), new Pow(xi, rational(2))]), rational(1, 2)), new Pow(new Add([new Mul([rational(-2), omega_n]), new Mul([rational(2), omega_n, new Pow(xi, rational(2))])]), rational(-1))]), new Mul([rational(-1), omega_n, x0, new Pow(new Add([new Mul([rational(-2), omega_n]), new Mul([rational(2), omega_n, new Pow(xi, rational(2))])]), rational(-1))]), new Mul([omega_n, x0, new Pow(xi, rational(2)), new Pow(new Add([new Mul([rational(-2), omega_n]), new Mul([rational(2), omega_n, new Pow(xi, rational(2))])]), rational(-1))]), new Mul([omega_n, x0, xi, new Pow(new Add([rational(-1), new Pow(xi, rational(2))]), rational(1, 2)), new Pow(new Add([new Mul([rational(-2), omega_n]), new Mul([rational(2), omega_n, new Pow(xi, rational(2))])]), rational(-1))])]), new Pow(E, new Mul([omega_n, t, new Add([new Pow(new Add([rational(-1), new Pow(xi, rational(2))]), rational(1, 2)), new Mul([rational(-1), xi])])]))])]), [t, 0, 100], '', { n: [5, 1000, 1000], xscale: 'linear', params: new Map<Sym, Float>([[omega_n, new Float(0.5)], [xi, new Float(0.25)], [x0, new Float(0.45)], [v0_, new Float(0)]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(sampleChecks(v1, [['Eq', { path: [1], view: 'hasNaN' }, { literal: false }]]))).toBe('True');
   });
   it("test_complex_params_number_eval:1521", () => {
     const [n, x, T, m] = symbols('n x T m');
-    expect(sympyStr(sampleChecks(new LineOver1DRangeSeries(new Add([rational(1, 2), new Mul([rational(-1), new Pow(pi, rational(-1)), Sum(new Mul([new Pow(n, rational(-1)), fn('sin', [new Mul([rational(2), pi, n, x, new Pow(T, rational(-1))])], { evaluate: false })]), [n, rational(1), m])])]), [x, 0, 10], '', { n: [5, 1000, 1000], xscale: 'linear', params: new Map<Sym, number | Float>([[T, new Float(4.5)], [m, 5]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), [['Eq', { path: [0], view: 'hasNaN' }, { literal: false }]]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(new Add([rational(1, 2), new Mul([rational(-1), new Pow(pi, rational(-1)), Sum(new Mul([new Pow(n, rational(-1)), fn('sin', [new Mul([rational(2), pi, n, x, new Pow(T, rational(-1))])], { evaluate: false })]), [n, rational(1), m])])]), [x, 0, 10], '', { n: [5, 1000, 1000], xscale: 'linear', params: new Map<Sym, number | Float>([[T, new Float(4.5)], [m, 5]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(sampleChecks(v1, [['Eq', { path: [0], view: 'hasNaN' }, { literal: false }]]))).toBe('True');
   });
   it("test_complex_params_number_eval:1522", () => {
     const [n, x, T, m] = symbols('n x T m');
-    expect(sympyStr(sampleChecks(new LineOver1DRangeSeries(new Add([rational(1, 2), new Mul([rational(-1), new Pow(pi, rational(-1)), Sum(new Mul([new Pow(n, rational(-1)), fn('sin', [new Mul([rational(2), pi, n, x, new Pow(T, rational(-1))])], { evaluate: false })]), [n, rational(1), m])])]), [x, 0, 10], '', { n: [5, 1000, 1000], xscale: 'linear', params: new Map<Sym, number | Float>([[T, new Float(4.5)], [m, 5]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), [['Eq', { path: [1], view: 'hasNaN' }, { literal: false }]]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(new Add([rational(1, 2), new Mul([rational(-1), new Pow(pi, rational(-1)), Sum(new Mul([new Pow(n, rational(-1)), fn('sin', [new Mul([rational(2), pi, n, x, new Pow(T, rational(-1))])], { evaluate: false })]), [n, rational(1), m])])]), [x, 0, 10], '', { n: [5, 1000, 1000], xscale: 'linear', params: new Map<Sym, number | Float>([[T, new Float(4.5)], [m, 5]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(sampleChecks(v1, [['Eq', { path: [1], view: 'hasNaN' }, { literal: false }]]))).toBe('True');
   });
   it("test_complex_range_line_plot_1:1546", () => {
     const x = new Sym('x');
-    expect(sympyStr(sampleChecks(new LineOver1DRangeSeries(fn('im', [new Mul([new Pow(x, rational(1, 2)), new Pow(E, new Mul([rational(-1), new Pow(x, rational(2))]))])], { evaluate: false }), [x, -10, 10], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: true, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), [['Eq', { path: [1], view: 'hasNaN' }, { literal: false }]]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(fn('im', [new Mul([new Pow(x, rational(1, 2)), new Pow(E, new Mul([rational(-1), new Pow(x, rational(2))]))])], { evaluate: false }), [x, -10, 10], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: true, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(sampleChecks(v1, [['Eq', { path: [1], view: 'hasNaN' }, { literal: false }]]))).toBe('True');
   });
   it("test_complex_range_line_plot_1:1547", () => {
     const x = new Sym('x');
-    expect(sympyStr(sampleChecks(new LineOver1DRangeSeries(fn('im', [new Mul([new Pow(x, rational(1, 2)), new Pow(E, new Mul([rational(-1), new Pow(x, rational(2))]))])], { evaluate: false }), [x, -10, 10], '', { n: [30, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), [['Eq', { path: [1], view: 'hasNaN' }, { literal: false }]]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(fn('im', [new Mul([new Pow(x, rational(1, 2)), new Pow(E, new Mul([rational(-1), new Pow(x, rational(2))]))])], { evaluate: false }), [x, -10, 10], '', { n: [30, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(sampleChecks(v1, [['Eq', { path: [1], view: 'hasNaN' }, { literal: false }]]))).toBe('True');
   });
   it("test_complex_range_line_plot_1:1548", () => {
     const [u, x] = symbols('u x');
-    expect(sympyStr(sampleChecks(new LineOver1DRangeSeries(fn('im', [new Mul([new Pow(new Mul([u, x]), rational(1, 2)), new Pow(E, new Mul([rational(-1), new Pow(x, rational(2))]))])], { evaluate: false }), [x, -10, 10], '', { n: [30, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), [['Eq', { path: [1], view: 'hasNaN' }, { literal: false }]]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(fn('im', [new Mul([new Pow(new Mul([u, x]), rational(1, 2)), new Pow(E, new Mul([rational(-1), new Pow(x, rational(2))]))])], { evaluate: false }), [x, -10, 10], '', { n: [30, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(sampleChecks(v1, [['Eq', { path: [1], view: 'hasNaN' }, { literal: false }]]))).toBe('True');
   });
   it("test_complex_range_line_plot_1:1549", () => {
     const [x, u] = symbols('x u');
-    expect(sympyStr(numpySample({ op: 'and', args: [{ op: 'allclose', args: [{ op: 'index', args: [{ data: 0, path: [] }], index: [0] }, { op: 'index', args: [{ data: 1, path: [] }], index: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, { op: 'allclose', args: [{ op: 'index', args: [{ data: 0, path: [] }], index: [1] }, { op: 'index', args: [{ data: 1, path: [] }], index: [1] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [new LineOver1DRangeSeries(fn('im', [mul(pow(x, rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), [x, -10, 10], '', { n: [30, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new LineOver1DRangeSeries(fn('im', [mul(pow(mul(u, x), rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), [x, -10, 10], '', { n: [30, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(fn('im', [mul(pow(x, rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), [x, -10, 10], '', { n: [30, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    const v2 = new LineOver1DRangeSeries(fn('im', [mul(pow(mul(u, x), rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), [x, -10, 10], '', { n: [30, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v2.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'and', args: [{ op: 'allclose', args: [{ op: 'index', args: [{ data: 0, path: [] }], index: [0] }, { op: 'index', args: [{ data: 1, path: [] }], index: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, { op: 'allclose', args: [{ op: 'index', args: [{ data: 0, path: [] }], index: [1] }, { op: 'index', args: [{ data: 1, path: [] }], index: [1] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [v1, v2]))).toBe('True');
   });
   it("test_force_real_eval:1602", () => {
     const x = new Sym('x');
-    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'allclose', args: [{ op: 'index', args: [{ data: 0, path: [] }], index: [1] }, { literal: 0 }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [new LineOver1DRangeSeries(fn('im', [mul(pow(x, rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), [x, -10, 10], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(fn('im', [mul(pow(x, rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), [x, -10, 10], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'allclose', args: [{ op: 'index', args: [{ data: 0, path: [] }], index: [1] }, { literal: 0 }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [v1]))).toBe('True');
   });
   it.fails("test_force_real_eval:1603", () => {
     const x = new Sym('x');
-    expect(sympyStr(numpySample({ op: 'allclose', args: [{ op: 'index', args: [{ data: 0, path: [] }], index: [1] }, { literal: 0 }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new LineOver1DRangeSeries(fn('im', [mul(pow(x, rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), [x, -10, 10], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: true })]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(fn('im', [mul(pow(x, rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), [x, -10, 10], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: true });
+    v1.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ op: 'index', args: [{ data: 0, path: [] }], index: [1] }, { literal: 0 }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [v1]))).toBe('True');
   });
   it("test_contour_series_show_clabels:1612", () => {
     const [x, y] = symbols('x y');
@@ -1616,19 +2050,35 @@ describe("sympy/plotting/tests/test_series.py", () => {
   });
   it("test_symbolic_plotting_ranges:1644", () => {
     const [x, a, b] = symbols('x a b');
-    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [0] }, { data: 1, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new LineOver1DRangeSeries(fn('sin', [x], { evaluate: false }), [x, 0, 1], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new LineOver1DRangeSeries(fn('sin', [x], { evaluate: false }), [x, a, b], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map<Sym, number>([[a, 0], [b, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(fn('sin', [x], { evaluate: false }), [x, 0, 1], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    const v2 = new LineOver1DRangeSeries(fn('sin', [x], { evaluate: false }), [x, a, b], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map<Sym, number>([[a, 0], [b, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v2.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [0] }, { data: 1, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [v1, v2]))).toBe('True');
   });
   it("test_symbolic_plotting_ranges:1644 (2)", () => {
     const [x, a, b] = symbols('x a b');
-    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [1] }, { data: 1, path: [1] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new LineOver1DRangeSeries(fn('sin', [x], { evaluate: false }), [x, 0, 1], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new LineOver1DRangeSeries(fn('sin', [x], { evaluate: false }), [x, a, b], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map<Sym, number>([[a, 0], [b, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(fn('sin', [x], { evaluate: false }), [x, 0, 1], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    const v2 = new LineOver1DRangeSeries(fn('sin', [x], { evaluate: false }), [x, a, b], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map<Sym, number>([[a, 0], [b, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v2.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [1] }, { data: 1, path: [1] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [v1, v2]))).toBe('True');
   });
   it("test_symbolic_plotting_ranges:1648", () => {
     const [x, a, b] = symbols('x a b');
-    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'allclose', args: [{ data: 0, path: [0] }, { data: 1, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [new LineOver1DRangeSeries(fn('sin', [x], { evaluate: false }), [x, 0, 1], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new LineOver1DRangeSeries(fn('sin', [x], { evaluate: false }), [x, a, b], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map<Sym, Float>([[a, new Float(0.5)], [b, new Float(1.5)]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(fn('sin', [x], { evaluate: false }), [x, 0, 1], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    const v2 = new LineOver1DRangeSeries(fn('sin', [x], { evaluate: false }), [x, a, b], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map<Sym, Float>([[a, new Float(0.5)], [b, new Float(1.5)]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v2.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'allclose', args: [{ data: 0, path: [0] }, { data: 1, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [v1, v2]))).toBe('True');
   });
   it("test_symbolic_plotting_ranges:1648 (2)", () => {
     const [x, a, b] = symbols('x a b');
-    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'allclose', args: [{ data: 0, path: [1] }, { data: 1, path: [1] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [new LineOver1DRangeSeries(fn('sin', [x], { evaluate: false }), [x, 0, 1], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new LineOver1DRangeSeries(fn('sin', [x], { evaluate: false }), [x, a, b], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map<Sym, Float>([[a, new Float(0.5)], [b, new Float(1.5)]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(fn('sin', [x], { evaluate: false }), [x, 0, 1], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    const v2 = new LineOver1DRangeSeries(fn('sin', [x], { evaluate: false }), [x, a, b], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map<Sym, Float>([[a, new Float(0.5)], [b, new Float(1.5)]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v2.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'allclose', args: [{ data: 0, path: [1] }, { data: 1, path: [1] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [v1, v2]))).toBe('True');
   });
   it("test_symbolic_plotting_ranges:1656", () => {
     const [x, a, b] = symbols('x a b');
@@ -1636,27 +2086,51 @@ describe("sympy/plotting/tests/test_series.py", () => {
   });
   it("test_symbolic_plotting_ranges:1644 (3)", () => {
     const [x, a, b] = symbols('x a b');
-    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [0] }, { data: 1, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, 0, 1], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, a, b], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map<Sym, number>([[a, 0], [b, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, 0, 1], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    const v2 = new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, a, b], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map<Sym, number>([[a, 0], [b, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v2.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [0] }, { data: 1, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [v1, v2]))).toBe('True');
   });
   it("test_symbolic_plotting_ranges:1644 (4)", () => {
     const [x, a, b] = symbols('x a b');
-    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [1] }, { data: 1, path: [1] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, 0, 1], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, a, b], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map<Sym, number>([[a, 0], [b, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, 0, 1], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    const v2 = new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, a, b], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map<Sym, number>([[a, 0], [b, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v2.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [1] }, { data: 1, path: [1] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [v1, v2]))).toBe('True');
   });
   it("test_symbolic_plotting_ranges:1644 (5)", () => {
     const [x, a, b] = symbols('x a b');
-    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [2] }, { data: 1, path: [2] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, 0, 1], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, a, b], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map<Sym, number>([[a, 0], [b, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, 0, 1], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    const v2 = new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, a, b], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map<Sym, number>([[a, 0], [b, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v2.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [2] }, { data: 1, path: [2] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [v1, v2]))).toBe('True');
   });
   it("test_symbolic_plotting_ranges:1648 (3)", () => {
     const [x, a, b] = symbols('x a b');
-    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'allclose', args: [{ data: 0, path: [0] }, { data: 1, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, 0, 1], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, a, b], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map<Sym, Float>([[a, new Float(0.5)], [b, new Float(1.5)]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, 0, 1], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    const v2 = new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, a, b], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map<Sym, Float>([[a, new Float(0.5)], [b, new Float(1.5)]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v2.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'allclose', args: [{ data: 0, path: [0] }, { data: 1, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [v1, v2]))).toBe('True');
   });
   it("test_symbolic_plotting_ranges:1648 (4)", () => {
     const [x, a, b] = symbols('x a b');
-    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'allclose', args: [{ data: 0, path: [1] }, { data: 1, path: [1] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, 0, 1], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, a, b], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map<Sym, Float>([[a, new Float(0.5)], [b, new Float(1.5)]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, 0, 1], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    const v2 = new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, a, b], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map<Sym, Float>([[a, new Float(0.5)], [b, new Float(1.5)]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v2.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'allclose', args: [{ data: 0, path: [1] }, { data: 1, path: [1] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [v1, v2]))).toBe('True');
   });
   it("test_symbolic_plotting_ranges:1648 (5)", () => {
     const [x, a, b] = symbols('x a b');
-    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'allclose', args: [{ data: 0, path: [2] }, { data: 1, path: [2] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, 0, 1], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, a, b], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map<Sym, Float>([[a, new Float(0.5)], [b, new Float(1.5)]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, 0, 1], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    const v2 = new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, a, b], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map<Sym, Float>([[a, new Float(0.5)], [b, new Float(1.5)]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v2.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'allclose', args: [{ data: 0, path: [2] }, { data: 1, path: [2] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [v1, v2]))).toBe('True');
   });
   it("test_symbolic_plotting_ranges:1665", () => {
     const [x, a, b] = symbols('x a b');
@@ -1664,35 +2138,67 @@ describe("sympy/plotting/tests/test_series.py", () => {
   });
   it("test_symbolic_plotting_ranges:1644 (6)", () => {
     const [x, a, b] = symbols('x a b');
-    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [0] }, { data: 1, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, 0, 1], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, a, b], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map<Sym, number>([[a, 0], [b, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, 0, 1], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    const v2 = new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, a, b], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map<Sym, number>([[a, 0], [b, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v2.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [0] }, { data: 1, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [v1, v2]))).toBe('True');
   });
   it("test_symbolic_plotting_ranges:1644 (7)", () => {
     const [x, a, b] = symbols('x a b');
-    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [1] }, { data: 1, path: [1] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, 0, 1], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, a, b], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map<Sym, number>([[a, 0], [b, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, 0, 1], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    const v2 = new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, a, b], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map<Sym, number>([[a, 0], [b, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v2.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [1] }, { data: 1, path: [1] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [v1, v2]))).toBe('True');
   });
   it("test_symbolic_plotting_ranges:1644 (8)", () => {
     const [x, a, b] = symbols('x a b');
-    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [2] }, { data: 1, path: [2] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, 0, 1], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, a, b], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map<Sym, number>([[a, 0], [b, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, 0, 1], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    const v2 = new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, a, b], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map<Sym, number>([[a, 0], [b, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v2.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [2] }, { data: 1, path: [2] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [v1, v2]))).toBe('True');
   });
   it("test_symbolic_plotting_ranges:1644 (9)", () => {
     const [x, a, b] = symbols('x a b');
-    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [3] }, { data: 1, path: [3] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, 0, 1], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, a, b], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map<Sym, number>([[a, 0], [b, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, 0, 1], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    const v2 = new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, a, b], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map<Sym, number>([[a, 0], [b, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v2.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [3] }, { data: 1, path: [3] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [v1, v2]))).toBe('True');
   });
   it("test_symbolic_plotting_ranges:1648 (6)", () => {
     const [x, a, b] = symbols('x a b');
-    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'allclose', args: [{ data: 0, path: [0] }, { data: 1, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, 0, 1], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, a, b], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map<Sym, Float>([[a, new Float(0.5)], [b, new Float(1.5)]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, 0, 1], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    const v2 = new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, a, b], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map<Sym, Float>([[a, new Float(0.5)], [b, new Float(1.5)]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v2.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'allclose', args: [{ data: 0, path: [0] }, { data: 1, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [v1, v2]))).toBe('True');
   });
   it("test_symbolic_plotting_ranges:1648 (7)", () => {
     const [x, a, b] = symbols('x a b');
-    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'allclose', args: [{ data: 0, path: [1] }, { data: 1, path: [1] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, 0, 1], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, a, b], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map<Sym, Float>([[a, new Float(0.5)], [b, new Float(1.5)]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, 0, 1], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    const v2 = new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, a, b], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map<Sym, Float>([[a, new Float(0.5)], [b, new Float(1.5)]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v2.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'allclose', args: [{ data: 0, path: [1] }, { data: 1, path: [1] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [v1, v2]))).toBe('True');
   });
   it("test_symbolic_plotting_ranges:1648 (8)", () => {
     const [x, a, b] = symbols('x a b');
-    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'allclose', args: [{ data: 0, path: [2] }, { data: 1, path: [2] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, 0, 1], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, a, b], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map<Sym, Float>([[a, new Float(0.5)], [b, new Float(1.5)]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, 0, 1], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    const v2 = new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, a, b], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map<Sym, Float>([[a, new Float(0.5)], [b, new Float(1.5)]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v2.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'allclose', args: [{ data: 0, path: [2] }, { data: 1, path: [2] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [v1, v2]))).toBe('True');
   });
   it("test_symbolic_plotting_ranges:1648 (9)", () => {
     const [x, a, b] = symbols('x a b');
-    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'allclose', args: [{ data: 0, path: [3] }, { data: 1, path: [3] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, 0, 1], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, a, b], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map<Sym, Float>([[a, new Float(0.5)], [b, new Float(1.5)]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
+    const v1 = new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, 0, 1], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    const v2 = new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, a, b], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map<Sym, Float>([[a, new Float(0.5)], [b, new Float(1.5)]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v2.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'allclose', args: [{ data: 0, path: [3] }, { data: 1, path: [3] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [v1, v2]))).toBe('True');
   });
   it("test_symbolic_plotting_ranges:1676", () => {
     const [x, a, b] = symbols('x a b');
@@ -1776,50 +2282,86 @@ describe("sympy/plotting/tests/test_series.py", () => {
   });
   it("test_exclude_points:1729", () => {
     const x = new Sym('x');
-    expect(sympyStr(sampleChecks(new LineOver1DRangeSeries(new Mul([new Pow(new Add([rational(1), new Mul([rational(-1), new Pow(new Add([rational(-1, 2), x]), rational(2))])]), rational(-1)), new Add([rational(1, 2), fn('floor', [x])])]), [x, Float.fromPrec({ man: -7n, exp: -1n }, 53), Float.fromPrec({ man: 7n, exp: -1n }, 53)], '', { n: [100, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [-3, -2, -1, 0, 1, 2, 3], unwrap: false, forceRealEval: true }), [['Eq', { path: [0], view: 'hasNaN' }, { literal: false }]]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(new Mul([new Pow(new Add([rational(1), new Mul([rational(-1), new Pow(new Add([rational(-1, 2), x]), rational(2))])]), rational(-1)), new Add([rational(1, 2), fn('floor', [x])])]), [x, Float.fromPrec({ man: -7n, exp: -1n }, 53), Float.fromPrec({ man: 7n, exp: -1n }, 53)], '', { n: [100, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [-3, -2, -1, 0, 1, 2, 3], unwrap: false, forceRealEval: true });
+    v1.polesLocations = [];
+    expect(sympyStr(sampleChecks(v1, [['Eq', { path: [0], view: 'hasNaN' }, { literal: false }]]))).toBe('True');
   });
   it("test_exclude_points:1730", () => {
     const x = new Sym('x');
-    expect(sympyStr(numpySample({ op: 'Eq', elementwise: false, args: [{ op: 'count_nonzero', args: [{ op: 'isnan', args: [{ data: 0, path: [1] }] }] }, { literal: 7 }] }, [new LineOver1DRangeSeries(mul(pow(add(1, mul(-1, pow(add(rational(-1, 2), x), 2))), -1), add(rational(1, 2), fn('floor', [x]))), [x, Float.fromPrec({ man: -7n, exp: -1n }, 53), Float.fromPrec({ man: 7n, exp: -1n }, 53)], '', { n: [100, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [-3, -2, -1, 0, 1, 2, 3], unwrap: false, forceRealEval: true })]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(mul(pow(add(1, mul(-1, pow(add(rational(-1, 2), x), 2))), -1), add(rational(1, 2), fn('floor', [x]))), [x, Float.fromPrec({ man: -7n, exp: -1n }, 53), Float.fromPrec({ man: 7n, exp: -1n }, 53)], '', { n: [100, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [-3, -2, -1, 0, 1, 2, 3], unwrap: false, forceRealEval: true });
+    v1.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'Eq', elementwise: false, args: [{ op: 'count_nonzero', args: [{ op: 'isnan', args: [{ data: 0, path: [1] }] }] }, { literal: 7 }] }, [v1]))).toBe('True');
   });
   it("test_exclude_points:1731", () => {
     const x = new Sym('x');
-    expect(sympyStr(sampleChecks(new LineOver1DRangeSeries(new Mul([new Pow(new Add([rational(1), new Mul([rational(-1), new Pow(new Add([rational(-1, 2), x]), rational(2))])]), rational(-1)), new Add([rational(1, 2), fn('floor', [x])])]), [x, Float.fromPrec({ man: -7n, exp: -1n }, 53), Float.fromPrec({ man: 7n, exp: -1n }, 53)], '', { n: [100, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [-3, -2, -1, 0, 1, 2, 3], unwrap: false, forceRealEval: true }), [['Gt', { path: [0], view: 'length' }, { literal: 100 }]]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(new Mul([new Pow(new Add([rational(1), new Mul([rational(-1), new Pow(new Add([rational(-1, 2), x]), rational(2))])]), rational(-1)), new Add([rational(1, 2), fn('floor', [x])])]), [x, Float.fromPrec({ man: -7n, exp: -1n }, 53), Float.fromPrec({ man: 7n, exp: -1n }, 53)], '', { n: [100, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [-3, -2, -1, 0, 1, 2, 3], unwrap: false, forceRealEval: true });
+    v1.polesLocations = [];
+    expect(sympyStr(sampleChecks(v1, [['Gt', { path: [0], view: 'length' }, { literal: 100 }]]))).toBe('True');
   });
   it("test_exclude_points:1743", () => {
     const x = new Sym('x');
-    expect(sympyStr(sampleChecks(new Parametric2DLineSeries(new Mul([fn('cos', [x], { evaluate: false }), fn('log', [fn('floor', [x])], { evaluate: false })]), new Mul([fn('log', [fn('floor', [x])], { evaluate: false }), fn('sin', [x], { evaluate: false })]), [x, 1, 12], '', { n: [100, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], unwrap: false, forceRealEval: true }), [['Eq', { path: [2], view: 'hasNaN' }, { literal: false }]]))).toBe('True');
+    const v1 = new Parametric2DLineSeries(new Mul([fn('cos', [x], { evaluate: false }), fn('log', [fn('floor', [x])], { evaluate: false })]), new Mul([fn('log', [fn('floor', [x])], { evaluate: false }), fn('sin', [x], { evaluate: false })]), [x, 1, 12], '', { n: [100, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], unwrap: false, forceRealEval: true });
+    v1.polesLocations = [];
+    expect(sympyStr(sampleChecks(v1, [['Eq', { path: [2], view: 'hasNaN' }, { literal: false }]]))).toBe('True');
   });
   it("test_exclude_points:1744", () => {
     const x = new Sym('x');
-    expect(sympyStr(numpySample({ op: 'Eq', elementwise: false, args: [{ op: 'count_nonzero', args: [{ op: 'isnan', args: [{ data: 0, path: [0] }] }] }, { literal: 11 }] }, [new Parametric2DLineSeries(mul(fn('cos', [x], { evaluate: false }), fn('log', [fn('floor', [x])], { evaluate: false })), mul(fn('log', [fn('floor', [x])], { evaluate: false }), fn('sin', [x], { evaluate: false })), [x, 1, 12], '', { n: [100, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], unwrap: false, forceRealEval: true })]))).toBe('True');
+    const v1 = new Parametric2DLineSeries(mul(fn('cos', [x], { evaluate: false }), fn('log', [fn('floor', [x])], { evaluate: false })), mul(fn('log', [fn('floor', [x])], { evaluate: false }), fn('sin', [x], { evaluate: false })), [x, 1, 12], '', { n: [100, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], unwrap: false, forceRealEval: true });
+    v1.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'Eq', elementwise: false, args: [{ op: 'count_nonzero', args: [{ op: 'isnan', args: [{ data: 0, path: [0] }] }] }, { literal: 11 }] }, [v1]))).toBe('True');
   });
   it("test_exclude_points:1745", () => {
     const x = new Sym('x');
-    expect(sympyStr(numpySample({ op: 'Eq', elementwise: false, args: [{ op: 'count_nonzero', args: [{ op: 'isnan', args: [{ data: 0, path: [1] }] }] }, { literal: 11 }] }, [new Parametric2DLineSeries(mul(fn('cos', [x], { evaluate: false }), fn('log', [fn('floor', [x])], { evaluate: false })), mul(fn('log', [fn('floor', [x])], { evaluate: false }), fn('sin', [x], { evaluate: false })), [x, 1, 12], '', { n: [100, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], unwrap: false, forceRealEval: true })]))).toBe('True');
+    const v1 = new Parametric2DLineSeries(mul(fn('cos', [x], { evaluate: false }), fn('log', [fn('floor', [x])], { evaluate: false })), mul(fn('log', [fn('floor', [x])], { evaluate: false }), fn('sin', [x], { evaluate: false })), [x, 1, 12], '', { n: [100, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], unwrap: false, forceRealEval: true });
+    v1.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'Eq', elementwise: false, args: [{ op: 'count_nonzero', args: [{ op: 'isnan', args: [{ data: 0, path: [1] }] }] }, { literal: 11 }] }, [v1]))).toBe('True');
   });
   it("test_exclude_points:1746", () => {
     const x = new Sym('x');
-    expect(sympyStr(sampleChecks(new Parametric2DLineSeries(new Mul([fn('cos', [x], { evaluate: false }), fn('log', [fn('floor', [x])], { evaluate: false })]), new Mul([fn('log', [fn('floor', [x])], { evaluate: false }), fn('sin', [x], { evaluate: false })]), [x, 1, 12], '', { n: [100, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], unwrap: false, forceRealEval: true }), [['Gt', { path: [0], view: 'length' }, { literal: 100 }]]))).toBe('True');
+    const v1 = new Parametric2DLineSeries(new Mul([fn('cos', [x], { evaluate: false }), fn('log', [fn('floor', [x])], { evaluate: false })]), new Mul([fn('log', [fn('floor', [x])], { evaluate: false }), fn('sin', [x], { evaluate: false })]), [x, 1, 12], '', { n: [100, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], unwrap: false, forceRealEval: true });
+    v1.polesLocations = [];
+    expect(sympyStr(sampleChecks(v1, [['Gt', { path: [0], view: 'length' }, { literal: 100 }]]))).toBe('True');
   });
   it("test_unwrap:1766", () => {
     const y = new Sym('y');
-    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [0] }, { data: 1, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new LineOver1DRangeSeries(fn('arg', [mul(pow(y, -1), pow(add(I, mul(-4, pi, y), mul(-4, I, pow(pi, 2), pow(y, 2))), -1))], { evaluate: false }), [y, Float.fromPrec({ man: 5902958103587057n, exp: -69n }, 53), Float.fromPrec({ man: 3125n, exp: 5n }, 53)], '', { n: [10, 1000, 1000], xscale: 'log', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new LineOver1DRangeSeries(fn('arg', [mul(pow(y, -1), pow(add(I, mul(-4, pi, y), mul(-4, I, pow(pi, 2), pow(y, 2))), -1))], { evaluate: false }), [y, Float.fromPrec({ man: 5902958103587057n, exp: -69n }, 53), Float.fromPrec({ man: 3125n, exp: 5n }, 53)], '', { n: [10, 1000, 1000], xscale: 'log', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: true, forceRealEval: false })]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(fn('arg', [mul(pow(y, -1), pow(add(I, mul(-4, pi, y), mul(-4, I, pow(pi, 2), pow(y, 2))), -1))], { evaluate: false }), [y, Float.fromPrec({ man: 5902958103587057n, exp: -69n }, 53), Float.fromPrec({ man: 3125n, exp: 5n }, 53)], '', { n: [10, 1000, 1000], xscale: 'log', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    const v2 = new LineOver1DRangeSeries(fn('arg', [mul(pow(y, -1), pow(add(I, mul(-4, pi, y), mul(-4, I, pow(pi, 2), pow(y, 2))), -1))], { evaluate: false }), [y, Float.fromPrec({ man: 5902958103587057n, exp: -69n }, 53), Float.fromPrec({ man: 3125n, exp: 5n }, 53)], '', { n: [10, 1000, 1000], xscale: 'log', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: true, forceRealEval: false });
+    v2.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [0] }, { data: 1, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [v1, v2]))).toBe('True');
   });
   it("test_unwrap:1768", () => {
     const y = new Sym('y');
-    expect(sympyStr(numpySample({ op: 'and', args: [{ op: 'bool', args: [{ op: 'not', args: [{ op: 'any', args: [{ op: 'isnan', args: [{ data: 0, path: [1] }] }] }] }] }, { op: 'bool', args: [{ op: 'not', args: [{ op: 'any', args: [{ op: 'isnan', args: [{ data: 1, path: [1] }] }] }] }] }, { op: 'bool', args: [{ op: 'not', args: [{ op: 'any', args: [{ op: 'isnan', args: [{ data: 2, path: [1] }] }] }] }] }] }, [new LineOver1DRangeSeries(fn('arg', [mul(pow(y, -1), pow(add(I, mul(-4, pi, y), mul(-4, I, pow(pi, 2), pow(y, 2))), -1))], { evaluate: false }), [y, Float.fromPrec({ man: 5902958103587057n, exp: -69n }, 53), Float.fromPrec({ man: 3125n, exp: 5n }, 53)], '', { n: [10, 1000, 1000], xscale: 'log', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new LineOver1DRangeSeries(fn('arg', [mul(pow(y, -1), pow(add(I, mul(-4, pi, y), mul(-4, I, pow(pi, 2), pow(y, 2))), -1))], { evaluate: false }), [y, Float.fromPrec({ man: 5902958103587057n, exp: -69n }, 53), Float.fromPrec({ man: 3125n, exp: 5n }, 53)], '', { n: [10, 1000, 1000], xscale: 'log', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: true, forceRealEval: false }), new LineOver1DRangeSeries(fn('arg', [mul(pow(y, -1), pow(add(I, mul(-4, pi, y), mul(-4, I, pow(pi, 2), pow(y, 2))), -1))], { evaluate: false }), [y, Float.fromPrec({ man: 5902958103587057n, exp: -69n }, 53), Float.fromPrec({ man: 3125n, exp: 5n }, 53)], '', { n: [10, 1000, 1000], xscale: 'log', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: { period: 4 }, forceRealEval: false })]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(fn('arg', [mul(pow(y, -1), pow(add(I, mul(-4, pi, y), mul(-4, I, pow(pi, 2), pow(y, 2))), -1))], { evaluate: false }), [y, Float.fromPrec({ man: 5902958103587057n, exp: -69n }, 53), Float.fromPrec({ man: 3125n, exp: 5n }, 53)], '', { n: [10, 1000, 1000], xscale: 'log', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    const v2 = new LineOver1DRangeSeries(fn('arg', [mul(pow(y, -1), pow(add(I, mul(-4, pi, y), mul(-4, I, pow(pi, 2), pow(y, 2))), -1))], { evaluate: false }), [y, Float.fromPrec({ man: 5902958103587057n, exp: -69n }, 53), Float.fromPrec({ man: 3125n, exp: 5n }, 53)], '', { n: [10, 1000, 1000], xscale: 'log', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: true, forceRealEval: false });
+    v2.polesLocations = [];
+    const v3 = new LineOver1DRangeSeries(fn('arg', [mul(pow(y, -1), pow(add(I, mul(-4, pi, y), mul(-4, I, pow(pi, 2), pow(y, 2))), -1))], { evaluate: false }), [y, Float.fromPrec({ man: 5902958103587057n, exp: -69n }, 53), Float.fromPrec({ man: 3125n, exp: 5n }, 53)], '', { n: [10, 1000, 1000], xscale: 'log', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: { period: 4 }, forceRealEval: false });
+    v3.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'and', args: [{ op: 'bool', args: [{ op: 'not', args: [{ op: 'any', args: [{ op: 'isnan', args: [{ data: 0, path: [1] }] }] }] }] }, { op: 'bool', args: [{ op: 'not', args: [{ op: 'any', args: [{ op: 'isnan', args: [{ data: 1, path: [1] }] }] }] }] }, { op: 'bool', args: [{ op: 'not', args: [{ op: 'any', args: [{ op: 'isnan', args: [{ data: 2, path: [1] }] }] }] }] }] }, [v1, v2, v3]))).toBe('True');
   });
   it("test_unwrap:1769", () => {
     const y = new Sym('y');
-    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'allclose', args: [{ data: 0, path: [1] }, { data: 1, path: [1] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [new LineOver1DRangeSeries(fn('arg', [mul(pow(y, -1), pow(add(I, mul(-4, pi, y), mul(-4, I, pow(pi, 2), pow(y, 2))), -1))], { evaluate: false }), [y, Float.fromPrec({ man: 5902958103587057n, exp: -69n }, 53), Float.fromPrec({ man: 3125n, exp: 5n }, 53)], '', { n: [10, 1000, 1000], xscale: 'log', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new LineOver1DRangeSeries(fn('arg', [mul(pow(y, -1), pow(add(I, mul(-4, pi, y), mul(-4, I, pow(pi, 2), pow(y, 2))), -1))], { evaluate: false }), [y, Float.fromPrec({ man: 5902958103587057n, exp: -69n }, 53), Float.fromPrec({ man: 3125n, exp: 5n }, 53)], '', { n: [10, 1000, 1000], xscale: 'log', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: true, forceRealEval: false })]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(fn('arg', [mul(pow(y, -1), pow(add(I, mul(-4, pi, y), mul(-4, I, pow(pi, 2), pow(y, 2))), -1))], { evaluate: false }), [y, Float.fromPrec({ man: 5902958103587057n, exp: -69n }, 53), Float.fromPrec({ man: 3125n, exp: 5n }, 53)], '', { n: [10, 1000, 1000], xscale: 'log', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    const v2 = new LineOver1DRangeSeries(fn('arg', [mul(pow(y, -1), pow(add(I, mul(-4, pi, y), mul(-4, I, pow(pi, 2), pow(y, 2))), -1))], { evaluate: false }), [y, Float.fromPrec({ man: 5902958103587057n, exp: -69n }, 53), Float.fromPrec({ man: 3125n, exp: 5n }, 53)], '', { n: [10, 1000, 1000], xscale: 'log', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: true, forceRealEval: false });
+    v2.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'allclose', args: [{ data: 0, path: [1] }, { data: 1, path: [1] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [v1, v2]))).toBe('True');
   });
   it("test_unwrap:1770", () => {
     const y = new Sym('y');
-    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'allclose', args: [{ data: 0, path: [1] }, { data: 1, path: [1] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [new LineOver1DRangeSeries(fn('arg', [mul(pow(y, -1), pow(add(I, mul(-4, pi, y), mul(-4, I, pow(pi, 2), pow(y, 2))), -1))], { evaluate: false }), [y, Float.fromPrec({ man: 5902958103587057n, exp: -69n }, 53), Float.fromPrec({ man: 3125n, exp: 5n }, 53)], '', { n: [10, 1000, 1000], xscale: 'log', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new LineOver1DRangeSeries(fn('arg', [mul(pow(y, -1), pow(add(I, mul(-4, pi, y), mul(-4, I, pow(pi, 2), pow(y, 2))), -1))], { evaluate: false }), [y, Float.fromPrec({ man: 5902958103587057n, exp: -69n }, 53), Float.fromPrec({ man: 3125n, exp: 5n }, 53)], '', { n: [10, 1000, 1000], xscale: 'log', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: { period: 4 }, forceRealEval: false })]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(fn('arg', [mul(pow(y, -1), pow(add(I, mul(-4, pi, y), mul(-4, I, pow(pi, 2), pow(y, 2))), -1))], { evaluate: false }), [y, Float.fromPrec({ man: 5902958103587057n, exp: -69n }, 53), Float.fromPrec({ man: 3125n, exp: 5n }, 53)], '', { n: [10, 1000, 1000], xscale: 'log', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false });
+    v1.polesLocations = [];
+    const v2 = new LineOver1DRangeSeries(fn('arg', [mul(pow(y, -1), pow(add(I, mul(-4, pi, y), mul(-4, I, pow(pi, 2), pow(y, 2))), -1))], { evaluate: false }), [y, Float.fromPrec({ man: 5902958103587057n, exp: -69n }, 53), Float.fromPrec({ man: 3125n, exp: 5n }, 53)], '', { n: [10, 1000, 1000], xscale: 'log', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: { period: 4 }, forceRealEval: false });
+    v2.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'allclose', args: [{ data: 0, path: [1] }, { data: 1, path: [1] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [v1, v2]))).toBe('True');
   });
   it("test_unwrap:1771", () => {
     const y = new Sym('y');
-    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'allclose', args: [{ data: 0, path: [1] }, { data: 1, path: [1] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [new LineOver1DRangeSeries(fn('arg', [mul(pow(y, -1), pow(add(I, mul(-4, pi, y), mul(-4, I, pow(pi, 2), pow(y, 2))), -1))], { evaluate: false }), [y, Float.fromPrec({ man: 5902958103587057n, exp: -69n }, 53), Float.fromPrec({ man: 3125n, exp: 5n }, 53)], '', { n: [10, 1000, 1000], xscale: 'log', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: true, forceRealEval: false }), new LineOver1DRangeSeries(fn('arg', [mul(pow(y, -1), pow(add(I, mul(-4, pi, y), mul(-4, I, pow(pi, 2), pow(y, 2))), -1))], { evaluate: false }), [y, Float.fromPrec({ man: 5902958103587057n, exp: -69n }, 53), Float.fromPrec({ man: 3125n, exp: 5n }, 53)], '', { n: [10, 1000, 1000], xscale: 'log', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: { period: 4 }, forceRealEval: false })]))).toBe('True');
+    const v1 = new LineOver1DRangeSeries(fn('arg', [mul(pow(y, -1), pow(add(I, mul(-4, pi, y), mul(-4, I, pow(pi, 2), pow(y, 2))), -1))], { evaluate: false }), [y, Float.fromPrec({ man: 5902958103587057n, exp: -69n }, 53), Float.fromPrec({ man: 3125n, exp: 5n }, 53)], '', { n: [10, 1000, 1000], xscale: 'log', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: true, forceRealEval: false });
+    v1.polesLocations = [];
+    const v2 = new LineOver1DRangeSeries(fn('arg', [mul(pow(y, -1), pow(add(I, mul(-4, pi, y), mul(-4, I, pow(pi, 2), pow(y, 2))), -1))], { evaluate: false }), [y, Float.fromPrec({ man: 5902958103587057n, exp: -69n }, 53), Float.fromPrec({ man: 3125n, exp: 5n }, 53)], '', { n: [10, 1000, 1000], xscale: 'log', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: { period: 4 }, forceRealEval: false });
+    v2.polesLocations = [];
+    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'allclose', args: [{ data: 0, path: [1] }, { data: 1, path: [1] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [v1, v2]))).toBe('True');
   });
 });

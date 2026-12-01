@@ -52,18 +52,18 @@ describe("doctests of sympy.polys.puiseux", () => {
     const x = new Sym('x');
     expect(sympyStr(new PuiseuxRing([x], QQ).fromDict(new Map([[[rational(1, 2)], rational(3)]])))).toBe('3*x**(1/2)');
   });
-  // the printed result differs ([[2, 0], [0, 3]])
-  //   list(p.itermonoms())
-  //   => [(MPQ(2,1), MPQ(0,1)), (MPQ(0,1), MPQ(3,1))]
-  it.todo("list(p.itermonoms())");
+  it("list(p.itermonoms())", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(pyItems(new PuiseuxRing([x, y], QQ).fromDict([[[rational(2), rational(0)], rational(5)], [[rational(0), rational(3)], rational(7)]]).itermonoms()), '[(MPQ(2,1), MPQ(0,1)), (MPQ(0,1), MPQ(3,1))]')).toBe(true);
+  });
   it("p[(2, 0)]", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PuiseuxRing([x, y], QQ).fromDict([[[rational(2), rational(0)], rational(5)], [[rational(0), rational(3)], rational(7)]]).getitem([sympify(2), sympify(0)]))).toBe('5');
   });
-  // the printed result differs ([[[2, 0], 5], [[0, 3], 7]])
-  //   list(p.iterterms())
-  //   => [((MPQ(2,1), MPQ(0,1)), MPQ(5,1)), ((MPQ(0,1), MPQ(3,1)), MPQ(7,1))]
-  it.todo("list(p.iterterms())");
+  it("list(p.iterterms())", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(pyItems(new PuiseuxRing([x, y], QQ).fromDict([[[rational(2), rational(0)], rational(5)], [[rational(0), rational(3)], rational(7)]]).iterterms()), '[((MPQ(2,1), MPQ(0,1)), MPQ(5,1)), ((MPQ(0,1), MPQ(3,1)), MPQ(7,1))]')).toBe(true);
+  });
   it("f", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PuiseuxRing([x, y], QQ).fromDict([[[rational(2), rational(0)], rational(1)]]).add(new PuiseuxRing([x, y], QQ).fromDict([[[rational(0), rational(3)], rational(1)]])))).toBe('y**3 + x**2');

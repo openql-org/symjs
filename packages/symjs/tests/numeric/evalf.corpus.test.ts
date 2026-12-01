@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { allClose, complexClose, isInstanceOf } from '../sympy-checks';
-import { Add, AlgebraicNumber, AppliedFunction, AppliedUndef, CRootOf, CoordSys3D, DefinedFunctionCall, Dummy, E, Eq, Expr, Float, Fn, I, ITE, Idx, IndexedBase, Integral, Lambda, Le, Lt, MPContext, Matrix, MatrixSymbol, Mod, Mul, Pow, PrecisionExhausted, Product, Rational, Reals, Relational, S, SetOp, Sum, Sym, add, assocLegendre, comp, complexAccuracy, derivative, doit, evalf, evalfPrec, evalfRaw, expandLog, finiteSet, fn, getIntegerPart, integral, isAdd, isEven, isInstance, isMul, isPow, lambdastr, lambdify, mul, nan, nfloat, oo, parse, pi, pow, pprintUseUnicode, pureComplex, rational, rebuild, round, scaledZero, simplify, srepr, sstr, subs, symbols, unchanged, xreplace, zoo } from '../../src';
+import { Add, AlgebraicNumber, AppliedFunction, AppliedUndef, CRootOf, CoordSys3D, DefinedFunctionCall, Dummy, E, Eq, Expr, Float, Fn, I, ITE, Idx, IndexedBase, Integral, Lambda, Le, Lt, MPContext, Matrix, MatrixSymbol, Mod, Mul, Pow, PrecisionExhausted, Product, Rational, Reals, Relational, S, SetOp, Sum, Sym, add, assocLegendre, comp, complexAccuracy, derivative, doit, evalf, evalfPrec, evalfRaw, expandLog, fastlog, finiteSet, fn, getIntegerPart, integral, isAdd, isEven, isInstance, isMul, isPow, lambdastr, lambdify, mul, nan, nfloat, oo, parse, pi, piecewise, pow, pprintUseUnicode, pureComplex, rational, rebuild, round, scaledZero, simplify, srepr, sstr, subs, symbols, unchanged, xreplace, zoo } from '../../src';
 import { asInstance, at, pyEquals, pyLen, pyStr, sympyMatches, sympyStr, text } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
@@ -38,10 +38,9 @@ describe("doctests of sympy.core.evalf", () => {
   it("n, (log(n)/log(2)).evalf(2), fastlog((s, m, e, bc))", () => {
     expect(sympyStr(mul(pow(fn('log', [rational(2)], { evaluate: false }), -1), fn('log', [rational(10)], { evaluate: false })).evalf(2, {}))).toBe('3.3');
   });
-  // the arguments do not type-check against the public API
-  //   n, (log(n)/log(2)).evalf(2), fastlog((s, m, e, bc))
-  //   => 4
-  it.todo("n, (log(n)/log(2)).evalf(2), fastlog((s, m, e, bc)) (2)");
+  it("n, (log(n)/log(2)).evalf(2), fastlog((s, m, e, bc)) (2)", () => {
+    expect(sympyStr(fastlog([0, 5n, 1n, 3]))).toBe('4');
+  });
   it("pure_complex(a)", () => {
     expect(sympyStr(pureComplex(rational(2)))).toBe('None');
   });
@@ -169,10 +168,10 @@ describe("doctests of sympy.utilities.lambdify", () => {
     const [w, x, y, z] = symbols('w x y z');
     expect(sympyStr((lambdify([w, x, y, z], add(w, x, y, z)))(1, 2, 3, 4))).toBe('10');
   });
-  // the arguments do not type-check against the public API
-  //   f(0)
-  //   => 0
-  it.todo("f(0)");
+  it("f(0)", () => {
+    const x = new Sym('x');
+    expect(sympyStr((lambdify(x, piecewise([x, Relational(x, rational(1), '<=', { evaluate: false })], [pow(x, -1), true], { evaluate: false }), { modules: 'math' }))(0))).toBe('0');
+  });
   it("g(x + 1)", () => {
     const x = new Sym('x');
     // @ts-expect-error -- the public types reject the call as well
@@ -1865,34 +1864,74 @@ describe("sympy/core/tests/test_evalf.py", () => {
     expect(sympyStr(x.evalf(15, { subs: new Map([[x, zoo]]) }))).toBe('zoo');
   });
   it("test_evalf_with_bounded_error:700", () => {
-    expect(sympyStr(new MPContext(53).mpf({ man: 0n, exp: 0n }).lt(new Float(0.5)))).toBe('True');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(v1.mpf({ man: 0n, exp: 0n }).lt(new Float(0.5)))).toBe('True');
   });
   it("test_evalf_with_bounded_error:700 (2)", () => {
-    expect(sympyStr(new MPContext(53).mpf({ man: 66211841443n, exp: -48n }).lt(new Float(0.0009765625)))).toBe('True');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(v1.mpf({ man: 66211841443n, exp: -48n }).lt(new Float(0.0009765625)))).toBe('True');
   });
   it("test_evalf_with_bounded_error:700 (3)", () => {
-    expect(sympyStr(new MPContext(53).mpf({ man: 2507635293n, exp: -48n }).lt(new Float(0.0009765625)))).toBe('True');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(v1.mpf({ man: 2507635293n, exp: -48n }).lt(new Float(0.0009765625)))).toBe('True');
   });
   it("test_evalf_with_bounded_error:700 (4)", () => {
-    expect(sympyStr(new MPContext(53).mpf({ man: 0n, exp: 0n }).lt(new Float(0.03125)))).toBe('True');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(v1.mpf({ man: 0n, exp: 0n }).lt(new Float(0.03125)))).toBe('True');
   });
   it("test_evalf_with_bounded_error:700 (5)", () => {
-    expect(sympyStr(new MPContext(53).mpf({ man: 0n, exp: 0n }).lt(rational(1, 2)))).toBe('True');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(v1.mpf({ man: 0n, exp: 0n }).lt(rational(1, 2)))).toBe('True');
   });
   it("test_evalf_with_bounded_error:700 (6)", () => {
-    expect(sympyStr(new MPContext(53).mpf({ man: 66211841443n, exp: -48n }).lt(rational(1, 1000)))).toBe('True');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(v1.mpf({ man: 66211841443n, exp: -48n }).lt(rational(1, 1000)))).toBe('True');
   });
   it("test_evalf_with_bounded_error:700 (7)", () => {
-    expect(sympyStr(new MPContext(53).mpf({ man: 2507635293n, exp: -48n }).lt(rational(1, 1000)))).toBe('True');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(v1.mpf({ man: 2507635293n, exp: -48n }).lt(rational(1, 1000)))).toBe('True');
   });
   it("test_evalf_with_bounded_error:700 (8)", () => {
-    expect(sympyStr(new MPContext(53).mpf({ man: 0n, exp: 0n }).lt(rational(1, 1000)))).toBe('True');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(v1.mpf({ man: 0n, exp: 0n }).lt(rational(1, 1000)))).toBe('True');
   });
   it("test_evalf_with_bounded_error:700 (9)", () => {
-    expect(sympyStr(new MPContext(53).mpf({ man: 1n, exp: 0n }).lt(rational(1000)))).toBe('True');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(v1.mpf({ man: 1n, exp: 0n }).lt(rational(1000)))).toBe('True');
   });
   it("test_evalf_with_bounded_error:700 (10)", () => {
-    expect(sympyStr(new MPContext(53).mpf({ man: 127107323n, exp: -69n }).lt(rational(1, 1000000000000)))).toBe('True');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(v1.mpf({ man: 127107323n, exp: -69n }).lt(rational(1, 1000000000000)))).toBe('True');
   });
   // a primitive result that no library call returned
   //   assert evalf(a, 1, {}) == evalf(x, 1, {})
@@ -2048,13 +2087,25 @@ describe("sympy/utilities/tests/test_lambdify.py", () => {
     expect(() => (lambdify(x, fn('sin', [x], { evaluate: false }), { modules: 'math' }))(x)).toThrow(TypeError);
   });
   it("test_mpmath_lambda:217", () => {
-    expect(sympyStr(new MPContext(169).mpf({ man: 83996024463559784043084173193n, exp: -268n }).lt(new Float(1e-51)))).toBe('True');
+    const v1 = new MPContext(169);
+    v1.pretty = false;
+    v1.prec = 169;
+    v1.prec = 169;
+    expect(sympyStr(v1.mpf({ man: 83996024463559784043084173193n, exp: -268n }).lt(new Float(1e-51)))).toBe('True');
   });
   it("test_mpmath_lambda:218", () => {
-    expect(sympyStr(new MPContext(169).mpf({ man: 40461798513027n, exp: -268n }).lt(new Float(1e-67)))).toBe('True');
+    const v1 = new MPContext(169);
+    v1.pretty = false;
+    v1.prec = 169;
+    v1.prec = 169;
+    expect(sympyStr(v1.mpf({ man: 40461798513027n, exp: -268n }).lt(new Float(1e-67)))).toBe('True');
   });
   it("test_mpmath_lambda:219", () => {
-    expect(sympyStr(new MPContext(169).mpf({ man: 1n, exp: -267n }).lt(new Float(1e-80)))).toBe('True');
+    const v1 = new MPContext(169);
+    v1.pretty = false;
+    v1.prec = 169;
+    v1.prec = 169;
+    expect(sympyStr(v1.mpf({ man: 1n, exp: -267n }).lt(new Float(1e-80)))).toBe('True');
   });
   it("test_cmath_sqrt:308", () => {
     const x = new Sym('x');
@@ -2685,10 +2736,18 @@ describe("sympy/utilities/tests/test_lambdify.py", () => {
     expect(sympyStr((lambdify(derivative(new AppliedUndef('f', [x]), [[x, 1]]), new Add([rational(1), derivative(new AppliedUndef('f', [x]), [[x, 1]])]), {}))(rational(41)))).toBe('42');
   });
   it("test_lambdify_Derivative_zeta:1536", () => {
-    expect(sympyStr(new MPContext(53).mpf({ man: 615389662421759n, exp: -75n }).lt(new Float(1e-7)))).toBe('True');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(v1.mpf({ man: 615389662421759n, exp: -75n }).lt(new Float(1e-7)))).toBe('True');
   });
   it("test_lambdify_Derivative_zeta:1542", () => {
-    expect(sympyStr(new MPContext(53).mpf({ man: 4923117023886977n, exp: -78n }).lt(new Float(1e-7)))).toBe('True');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(v1.mpf({ man: 4923117023886977n, exp: -78n }).lt(new Float(1e-7)))).toBe('True');
   });
   // the error class PrintMethodNotImplementedError is not public
   //   raises(PrintMethodNotImplementedError, lambda: lambdify([x], expr1))

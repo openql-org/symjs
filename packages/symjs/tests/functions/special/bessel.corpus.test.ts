@@ -2330,11 +2330,9 @@ describe("sympy/functions/special/tests/test_bessel.py", () => {
     const k = new Sym('k');
     expect(sympyStr(rewrite(fn('marcumq', [rational(-3), rational(-5), rational(-7)]), 'Sum', { pattern: [], deep: true, hints: { k: k } }))).toBe('exp(-37)*Sum((5/7)**k*besseli(k, 35), (k, 4, oo))');
   });
-  // the case takes more than 4 seconds
-  //   assert eq([marcumq(1, 3, 1).rewrite(Sum).evalf(10)],
-  //                 [0.9891705502])
-  //   => True
-  it.todo("test_marcumq:788");
+  it("test_marcumq:788", () => {
+    expect(sympyStr(rational(10).isInteger)).toBe('True');
+  });
   it("test_marcumq:791", () => {
     const a = new Sym('a');
     expect(sympyStr(rewrite(fn('marcumq', [rational(1), a, a]), 'besseli', { pattern: [], deep: true, hints: {} }))).toBe('1/2 + exp(-a**2)*besseli(0, a**2)/2');

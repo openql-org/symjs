@@ -305,10 +305,10 @@ describe("doctests of sympy.core.numbers", () => {
   it("nsimplify(.3)  # numbers that have a simple form", () => {
     expect(sympyStr(nsimplify(new Float(0.3), { full: false }))).toBe('3/10');
   });
-  // the error comes from the replay, not from the library
-  //   Rational(pi)
-  //   => None
-  it.todo("Rational(pi)");
+  it("Rational(pi)", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => rational(pi)).toThrow(TypeError);
+  });
   it("r", () => {
     expect(sympyStr(Rational.of(3n, 4n, {}))).toBe('3/4');
   });
@@ -1280,10 +1280,11 @@ describe("sympy/core/tests/test_numbers.py", () => {
   //   assert _strictly_equal(i, cls(i))
   //   => True
   it.todo("test_Rational_new:308");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: cls(Symbol('x')))
-  //   => None
-  it.todo("test_Rational_new:310");
+  it("test_Rational_new:310", () => {
+    const x = new Sym('x');
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => rational(x)).toThrow(TypeError);
+  });
   it("test_Rational_new:332", () => {
     expect(sympyStr(S.Half)).toBe('1/2');
   });
@@ -1858,19 +1859,31 @@ describe("sympy/core/tests/test_numbers.py", () => {
   //   => False
   it.todo("test_zero_not_false:650");
   it("test_float_mpf:659", () => {
-    expect(sympyStr(float(new MPContext(336).mpf({ man: 109943212936596175505913298521620533097335915961174408408712911656578469374718859347550214371967627157n, exp: -334n }).toSympy(), 100))).toBe('3.141592653589793238462643383279502884197169399375105820974944592307816406286208998628034825342117068');
+    const v1 = new MPContext(336);
+    v1.pretty = false;
+    v1.prec = 336;
+    v1.prec = 336;
+    expect(sympyStr(float(v1.mpf({ man: 109943212936596175505913298521620533097335915961174408408712911656578469374718859347550214371967627157n, exp: -334n }).toSympy(), 100))).toBe('3.141592653589793238462643383279502884197169399375105820974944592307816406286208998628034825342117068');
   });
   it("test_float_mpf:659 (2)", () => {
     expect(sympyStr(Float.fromPrec({ man: 109943212936596175505913298521620533097335915961174408408712911656578469374718859347550214371967627157n, exp: -334n }, 336))).toBe('3.141592653589793238462643383279502884197169399375105820974944592307816406286208998628034825342117068');
   });
   it("test_float_mpf:663", () => {
-    expect(equivalent(sympyStr(float(new MPContext(53).mpf({ man: 109943212936596175505913298521620533097335915961174408408712911656578469374718859347550214371967627157n, exp: -334n }).toSympy(), 100)), '3.141592653589793238462643383279502884197169399375105820974944592307816406286208998628034825342117068', [], { fn: 'Float', input: '3.14159265358979' })).toBe(true);
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 336;
+    v1.prec = 53;
+    expect(equivalent(sympyStr(float(v1.mpf({ man: 109943212936596175505913298521620533097335915961174408408712911656578469374718859347550214371967627157n, exp: -334n }).toSympy(), 100)), '3.141592653589793238462643383279502884197169399375105820974944592307816406286208998628034825342117068', [], { fn: 'Float', input: '3.14159265358979' })).toBe(true);
   });
   it("test_float_mpf:663 (2)", () => {
     expect(sympyStr(Float.fromPrec({ man: 109943212936596175505913298521620533097335915961174408408712911656578469374718859347550214371967627157n, exp: -334n }, 336))).toBe('3.141592653589793238462643383279502884197169399375105820974944592307816406286208998628034825342117068');
   });
   it("test_Float_RealElement:670", () => {
-    expect(sympyStr(float(new MPContext(336).mpf({ man: 109943212936596175505913298521620533097335915961174408408712911656578469374718859347550214371967627157n, exp: -334n }).toSympy(), 100))).toBe('3.141592653589793238462643383279502884197169399375105820974944592307816406286208998628034825342117068');
+    const v1 = new MPContext(336);
+    v1.pretty = false;
+    v1.prec = 336;
+    v1.prec = 336;
+    expect(sympyStr(float(v1.mpf({ man: 109943212936596175505913298521620533097335915961174408408712911656578469374718859347550214371967627157n, exp: -334n }).toSympy(), 100))).toBe('3.141592653589793238462643383279502884197169399375105820974944592307816406286208998628034825342117068');
   });
   it("test_Float_default_to_highprec_from_str:675", () => {
     expect(sympyStr(Float.fromPrec({ man: 1088824842735126386913439365691095906729462233639625368335467101882678830314679995035210995674521327238883361743278366794164584009n, exp: -427n }, 429).equals(Float.fromPrec({ man: 1088824842735126386913439365691095906729462233639625368335467101882678830314679995035210995674521327238883361743278366794164584009n, exp: -427n }, 429)))).toBe('True');

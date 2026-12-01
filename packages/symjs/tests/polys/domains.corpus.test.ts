@@ -8652,7 +8652,11 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     expect(sympyStr(asInstance(CC.dtype(asInstance(at(v1, 0), Float), asInstance(at(v1, 1), Float)), ComplexElement))).toBe('(1.0 + 2.0j)');
   });
   it("test_Domain_convert:717", () => {
-    expect(sympyStr(QQ.convertFrom(new MPContext(53).mpf({ man: 1n, exp: -1n }), RR))).toBe('1/2');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(QQ.convertFrom(v1.mpf({ man: 1n, exp: -1n }), RR))).toBe('1/2');
   });
   it("test_Domain_convert:718", () => {
     expect(equivalent(sympyStr(RR.convertFrom(new PythonMPQ(1n, 2n), QQ)), '0.5', [], { fn: '.convert_from' })).toBe(true);
@@ -8790,25 +8794,43 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     expect(sympyStr(QQ_I.convertFrom(new Add([rational(1), new Mul([rational(2), I])]), EXRAW))).toBe('1 + 2*I');
   });
   it("test_EX_convert:750 (9)", () => {
-    expect(sympyStr(EX.convertFrom(new MPContext(53).mpf({ man: 3n, exp: 0n }), RR))).toBe('EX(3.00000000000000)');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(EX.convertFrom(v1.mpf({ man: 3n, exp: 0n }), RR))).toBe('EX(3.00000000000000)');
   });
   it("test_EX_convert:751 (9)", () => {
     expect(equivalent(sympyStr(RR.convertFrom(new Expression(Float.fromPrec({ man: 3n, exp: 0n }, 53)), EX)), '3.0', [], { fn: '.convert_from' })).toBe(true);
   });
   it("test_EX_convert:750 (10)", () => {
-    expect(sympyStr(EXRAW.convertFrom(new MPContext(53).mpf({ man: 3n, exp: 0n }), RR))).toBe('3.00000000000000');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(EXRAW.convertFrom(v1.mpf({ man: 3n, exp: 0n }), RR))).toBe('3.00000000000000');
   });
   it("test_EX_convert:751 (10)", () => {
     expect(equivalent(sympyStr(RR.convertFrom(Float.fromPrec({ man: 3n, exp: 0n }, 53), EXRAW)), '3.0', [], { fn: '.convert_from' })).toBe(true);
   });
   it("test_EX_convert:750 (11)", () => {
-    expect(sympyStr(EX.convertFrom(new MPContext(53).mpc({ man: 1n, exp: 0n }, { man: 1n, exp: 1n }), CC))).toBe('EX(1.0 + 2.0*I)');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(EX.convertFrom(v1.mpc({ man: 1n, exp: 0n }, { man: 1n, exp: 1n }), CC))).toBe('EX(1.0 + 2.0*I)');
   });
   it("test_EX_convert:751 (11)", () => {
     expect(equivalent(sympyStr(CC.convertFrom(new Expression(new Add([Float.fromPrec({ man: 1n, exp: 0n }, 53), new Mul([Float.fromPrec({ man: 1n, exp: 1n }, 53), I])])), EX)), '(1.0 + 2.0j)', [], { fn: '.convert_from' })).toBe(true);
   });
   it("test_EX_convert:750 (12)", () => {
-    expect(sympyStr(EXRAW.convertFrom(new MPContext(53).mpc({ man: 1n, exp: 0n }, { man: 1n, exp: 1n }), CC))).toBe('1.0 + 2.0*I');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(EXRAW.convertFrom(v1.mpc({ man: 1n, exp: 0n }, { man: 1n, exp: 1n }), CC))).toBe('1.0 + 2.0*I');
   });
   it("test_EX_convert:751 (12)", () => {
     expect(equivalent(sympyStr(CC.convertFrom(new Add([Float.fromPrec({ man: 1n, exp: 0n }, 53), new Mul([Float.fromPrec({ man: 1n, exp: 1n }, 53), I])]), EXRAW)), '(1.0 + 2.0j)', [], { fn: '.convert_from' })).toBe(true);
@@ -9646,22 +9668,46 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     expect(sympyStr(GF(5, true)['new'](rational(3)))).toBe('3 mod 5');
   });
   it("test_RR_double:1079", () => {
-    expect(sympyStr(new MPContext(53).mpf({ man: 7070651414971679n, exp: -51n }).gt(new Float(1e-50)))).toBe('True');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(v1.mpf({ man: 7070651414971679n, exp: -51n }).gt(new Float(1e-50)))).toBe('True');
   });
   it("test_RR_double:1080", () => {
-    expect(sympyStr(new MPContext(53).mpf({ man: 3961408125713217n, exp: -95n }).gt(new Float(1e-50)))).toBe('True');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(v1.mpf({ man: 3961408125713217n, exp: -95n }).gt(new Float(1e-50)))).toBe('True');
   });
   it("test_RR_double:1081", () => {
-    expect(sympyStr(new MPContext(53).mpf({ man: 6338253001141147n, exp: -99n }).gt(new Float(1e-50)))).toBe('True');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(v1.mpf({ man: 6338253001141147n, exp: -99n }).gt(new Float(1e-50)))).toBe('True');
   });
   it("test_RR_double:1082", () => {
-    expect(sympyStr(new MPContext(53).mpf({ man: 2535301200456459n, exp: -101n }).gt(new Float(1e-50)))).toBe('True');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(v1.mpf({ man: 2535301200456459n, exp: -101n }).gt(new Float(1e-50)))).toBe('True');
   });
   it("test_RR_double:1083", () => {
-    expect(sympyStr(new MPContext(53).mpf({ man: 6646139978924579n, exp: -119n }).gt(new Float(1e-50)))).toBe('True');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(v1.mpf({ man: 6646139978924579n, exp: -119n }).gt(new Float(1e-50)))).toBe('True');
   });
   it("test_RR_double:1084", () => {
-    expect(sympyStr(new MPContext(53).mpf({ man: 1225996432692711n, exp: -183n }).gt(new Float(1e-50)))).toBe('True');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(v1.mpf({ man: 1225996432692711n, exp: -183n }).gt(new Float(1e-50)))).toBe('True');
   });
   it("test_RR_Float:1090", () => {
     expect(sympyStr(asInstance(float('1.01'), Float).prec)).toBe('53');
@@ -9670,52 +9716,116 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     expect(sympyStr(asInstance(float('1.0000000000000000000001'), Float).prec)).toBe('80');
   });
   it("test_RR_Float:1092", () => {
-    expect(sympyStr(new MPContext(53).mpf({ man: 45035996273705n, exp: -52n }).gt(new Float(1e-50)))).toBe('True');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(v1.mpf({ man: 45035996273705n, exp: -52n }).gt(new Float(1e-50)))).toBe('True');
   });
   it("test_RR_Float:1093", () => {
-    expect(sympyStr(new MPContext(53).mpf({ man: 0n, exp: 0n }).lt(new Float(1e-50)))).toBe('True');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(v1.mpf({ man: 0n, exp: 0n }).lt(new Float(1e-50)))).toBe('True');
   });
   it("test_RR_Float:1096", () => {
-    expect(sympyStr(new MPContext(80).mpf({ man: 45035996273705n, exp: -52n }).gt(new Float(1e-50)))).toBe('True');
+    const v1 = new MPContext(80);
+    v1.pretty = false;
+    v1.prec = 80;
+    v1.prec = 80;
+    expect(sympyStr(v1.mpf({ man: 45035996273705n, exp: -52n }).gt(new Float(1e-50)))).toBe('True');
   });
   it("test_RR_Float:1097", () => {
-    expect(sympyStr(new MPContext(80).mpf({ man: 15n, exp: -77n }).gt(new Float(1e-50)))).toBe('True');
+    const v1 = new MPContext(80);
+    v1.pretty = false;
+    v1.prec = 80;
+    v1.prec = 80;
+    expect(sympyStr(v1.mpf({ man: 15n, exp: -77n }).gt(new Float(1e-50)))).toBe('True');
   });
   it("test_CC_double:1101", () => {
-    expect(sympyStr(new MPContext(53).mpf({ man: 7070651414971679n, exp: -51n }).gt(new Float(1e-50)))).toBe('True');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(v1.mpf({ man: 7070651414971679n, exp: -51n }).gt(new Float(1e-50)))).toBe('True');
   });
   it("test_CC_double:1102", () => {
-    expect(sympyStr(new MPContext(53).mpf({ man: 3961408125713217n, exp: -95n }).gt(new Float(1e-50)))).toBe('True');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(v1.mpf({ man: 3961408125713217n, exp: -95n }).gt(new Float(1e-50)))).toBe('True');
   });
   it("test_CC_double:1103", () => {
-    expect(sympyStr(new MPContext(53).mpf({ man: 6338253001141147n, exp: -99n }).gt(new Float(1e-50)))).toBe('True');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(v1.mpf({ man: 6338253001141147n, exp: -99n }).gt(new Float(1e-50)))).toBe('True');
   });
   it("test_CC_double:1104", () => {
-    expect(sympyStr(new MPContext(53).mpf({ man: 2535301200456459n, exp: -101n }).gt(new Float(1e-50)))).toBe('True');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(v1.mpf({ man: 2535301200456459n, exp: -101n }).gt(new Float(1e-50)))).toBe('True');
   });
   it("test_CC_double:1105", () => {
-    expect(sympyStr(new MPContext(53).mpf({ man: 6646139978924579n, exp: -119n }).gt(new Float(1e-50)))).toBe('True');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(v1.mpf({ man: 6646139978924579n, exp: -119n }).gt(new Float(1e-50)))).toBe('True');
   });
   it("test_CC_double:1106", () => {
-    expect(sympyStr(new MPContext(53).mpf({ man: 1225996432692711n, exp: -183n }).gt(new Float(1e-50)))).toBe('True');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(v1.mpf({ man: 1225996432692711n, exp: -183n }).gt(new Float(1e-50)))).toBe('True');
   });
   it("test_CC_double:1108", () => {
-    expect(sympyStr(new MPContext(53).mpf({ man: 7070651414971679n, exp: -51n }).gt(new Float(1e-50)))).toBe('True');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(v1.mpf({ man: 7070651414971679n, exp: -51n }).gt(new Float(1e-50)))).toBe('True');
   });
   it("test_CC_double:1109", () => {
-    expect(sympyStr(new MPContext(53).mpf({ man: 3961408125713217n, exp: -95n }).gt(new Float(1e-50)))).toBe('True');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(v1.mpf({ man: 3961408125713217n, exp: -95n }).gt(new Float(1e-50)))).toBe('True');
   });
   it("test_CC_double:1110", () => {
-    expect(sympyStr(new MPContext(53).mpf({ man: 6338253001141147n, exp: -99n }).gt(new Float(1e-50)))).toBe('True');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(v1.mpf({ man: 6338253001141147n, exp: -99n }).gt(new Float(1e-50)))).toBe('True');
   });
   it("test_CC_double:1111", () => {
-    expect(sympyStr(new MPContext(53).mpf({ man: 2535301200456459n, exp: -101n }).gt(new Float(1e-50)))).toBe('True');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(v1.mpf({ man: 2535301200456459n, exp: -101n }).gt(new Float(1e-50)))).toBe('True');
   });
   it("test_CC_double:1112", () => {
-    expect(sympyStr(new MPContext(53).mpf({ man: 6646139978924579n, exp: -119n }).gt(new Float(1e-50)))).toBe('True');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(v1.mpf({ man: 6646139978924579n, exp: -119n }).gt(new Float(1e-50)))).toBe('True');
   });
   it("test_CC_double:1113", () => {
-    expect(sympyStr(new MPContext(53).mpf({ man: 1225996432692711n, exp: -183n }).gt(new Float(1e-50)))).toBe('True');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(v1.mpf({ man: 1225996432692711n, exp: -183n }).gt(new Float(1e-50)))).toBe('True');
   });
   it("test_gaussian_domains:1119", () => {
     expect(sympyStr(ZZ_I.gcd(ZZ_I['new'](rational(5), rational(0)), ZZ_I['new'](rational(2), rational(1))))).toBe('2 + I');
@@ -10446,10 +10556,18 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     expect(sympyStr(QQ.canonicalUnit(new PythonMPQ(-2n, 1n)))).toBe('-1');
   });
   it("test_canonical_unit:1284 (3)", () => {
-    expect(equivalent(sympyStr(RR.canonicalUnit(new MPContext(53).mpf({ man: 1n, exp: 1n }))), '1.0', [], { fn: '.canonical_unit' })).toBe(true);
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(equivalent(sympyStr(RR.canonicalUnit(v1.mpf({ man: 1n, exp: 1n }))), '1.0', [], { fn: '.canonical_unit' })).toBe(true);
   });
   it("test_canonical_unit:1285 (3)", () => {
-    expect(equivalent(sympyStr(RR.canonicalUnit(new MPContext(53).mpf({ man: -1n, exp: 1n }))), '-1.0', [], { fn: '.canonical_unit' })).toBe(true);
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(equivalent(sympyStr(RR.canonicalUnit(v1.mpf({ man: -1n, exp: 1n }))), '-1.0', [], { fn: '.canonical_unit' })).toBe(true);
   });
   it("test_canonical_unit:1289", () => {
     expect(sympyStr(ZZ_I.canonicalUnit(ZZ_I['new'](rational(2), rational(0))))).toBe('1');
@@ -10500,28 +10618,68 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     expect(equivalent(sympyStr(v1['new'](v1.ring.fromExpr(new Add([rational(1), I])), v1.ring.fromExpr(rational(1))).div(v2['new'](v2.ring.fromExpr(new Add([rational(-1), I])), v2.ring.fromExpr(rational(1))))), '(0 + -1*I)/(1 + 0*I)', [x, y], { fn: '.__truediv__', input: '(1 + 1*I)' })).toBe(true);
   });
   it("test_Domain_is_negative:1310", () => {
-    expect(sympyStr(CC.isNegative(new MPContext(53).mpc({ man: 1n, exp: 1n }, { man: 1n, exp: 0n })))).toBe('False');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(CC.isNegative(v1.mpc({ man: 1n, exp: 1n }, { man: 1n, exp: 0n })))).toBe('False');
   });
   it("test_Domain_is_negative:1311", () => {
-    expect(sympyStr(CC.isNegative(new MPContext(53).mpc({ man: 5n, exp: 0n }, { man: 0n, exp: 0n })))).toBe('False');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(CC.isNegative(v1.mpc({ man: 5n, exp: 0n }, { man: 0n, exp: 0n })))).toBe('False');
   });
   it("test_Domain_is_positive:1317", () => {
-    expect(sympyStr(CC.isPositive(new MPContext(53).mpc({ man: 1n, exp: 1n }, { man: 1n, exp: 0n })))).toBe('False');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(CC.isPositive(v1.mpc({ man: 1n, exp: 1n }, { man: 1n, exp: 0n })))).toBe('False');
   });
   it("test_Domain_is_positive:1318", () => {
-    expect(sympyStr(CC.isPositive(new MPContext(53).mpc({ man: 5n, exp: 0n }, { man: 0n, exp: 0n })))).toBe('False');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(CC.isPositive(v1.mpc({ man: 5n, exp: 0n }, { man: 0n, exp: 0n })))).toBe('False');
   });
   it("test_Domain_is_nonnegative:1324", () => {
-    expect(sympyStr(CC.isNonnegative(new MPContext(53).mpc({ man: 1n, exp: 1n }, { man: 1n, exp: 0n })))).toBe('False');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(CC.isNonnegative(v1.mpc({ man: 1n, exp: 1n }, { man: 1n, exp: 0n })))).toBe('False');
   });
   it("test_Domain_is_nonnegative:1325", () => {
-    expect(sympyStr(CC.isNonnegative(new MPContext(53).mpc({ man: 5n, exp: 0n }, { man: 0n, exp: 0n })))).toBe('False');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(CC.isNonnegative(v1.mpc({ man: 5n, exp: 0n }, { man: 0n, exp: 0n })))).toBe('False');
   });
   it("test_Domain_is_nonpositive:1331", () => {
-    expect(sympyStr(CC.isNonpositive(new MPContext(53).mpc({ man: 1n, exp: 1n }, { man: 1n, exp: 0n })))).toBe('False');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(CC.isNonpositive(v1.mpc({ man: 1n, exp: 1n }, { man: 1n, exp: 0n })))).toBe('False');
   });
   it("test_Domain_is_nonpositive:1332", () => {
-    expect(sympyStr(CC.isNonpositive(new MPContext(53).mpc({ man: 5n, exp: 0n }, { man: 0n, exp: 0n })))).toBe('False');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(CC.isNonpositive(v1.mpc({ man: 5n, exp: 0n }, { man: 0n, exp: 0n })))).toBe('False');
   });
   it("test_exponential_domain:1338", () => {
     expect(equivalent(sympyStr(ZZ.polyRing(E).fromSympy(new Pow(E, rational(3)))), 'E**3', [], { fn: '.from_sympy' })).toBe(true);
@@ -10643,58 +10801,149 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     expect(sympyStr(QQ.exsqrt(new PythonMPQ(-16n, 9n)))).toBe('None');
   });
   it("test_exsqrt:1402", () => {
-    expect(sympyStr(RR.isSquare(new MPContext(53).mpf({ man: 25n, exp: -2n })))).toBe('True');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(RR.isSquare(v1.mpf({ man: 25n, exp: -2n })))).toBe('True');
   });
   it("test_exsqrt:1403", () => {
-    expect(equivalent(sympyStr(RR.exsqrt(new MPContext(53).mpf({ man: 25n, exp: -2n }))), '2.5', [], { fn: '.exsqrt' })).toBe(true);
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(equivalent(sympyStr(RR.exsqrt(v1.mpf({ man: 25n, exp: -2n }))), '2.5', [], { fn: '.exsqrt' })).toBe(true);
   });
   it("test_exsqrt:1404", () => {
-    expect(sympyStr(RR.isSquare(new MPContext(53).mpf({ man: 1n, exp: 1n })))).toBe('True');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(RR.isSquare(v1.mpf({ man: 1n, exp: 1n })))).toBe('True');
   });
   it("test_exsqrt:1405", () => {
-    expect(sympyStr(RR.context.almosteq(new MPContext(53).mpf({ man: 6369051672525773n, exp: -52n }), new MPContext(53).mpf({ man: 6369051672525773n, exp: -52n }), { relEps: new Float(1e-15) }))).toBe('True');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    const v2 = new MPContext(53);
+    v2.pretty = false;
+    v2.prec = 53;
+    v2.prec = 53;
+    expect(sympyStr(RR.context.almosteq(v1.mpf({ man: 6369051672525773n, exp: -52n }), v2.mpf({ man: 6369051672525773n, exp: -52n }), { relEps: new Float(1e-15) }))).toBe('True');
   });
   it("test_exsqrt:1406", () => {
-    expect(sympyStr(RR.isSquare(new MPContext(53).mpf({ man: 0n, exp: 0n })))).toBe('True');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(RR.isSquare(v1.mpf({ man: 0n, exp: 0n })))).toBe('True');
   });
   it("test_exsqrt:1407", () => {
-    expect(sympyStr(RR.exsqrt(new MPContext(53).mpf({ man: 0n, exp: 0n })))).toBe('0.0');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(RR.exsqrt(v1.mpf({ man: 0n, exp: 0n })))).toBe('0.0');
   });
   it("test_exsqrt:1408", () => {
-    expect(sympyStr(RR.isSquare(new MPContext(53).mpf({ man: -1n, exp: 0n })))).toBe('False');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(RR.isSquare(v1.mpf({ man: -1n, exp: 0n })))).toBe('False');
   });
   it("test_exsqrt:1409", () => {
-    expect(sympyStr(RR.exsqrt(new MPContext(53).mpf({ man: -1n, exp: 0n })))).toBe('None');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(RR.exsqrt(v1.mpf({ man: -1n, exp: 0n })))).toBe('None');
   });
   it("test_exsqrt:1411", () => {
-    expect(sympyStr(CC.isSquare(new MPContext(53).mpc({ man: 1n, exp: 1n }, { man: 0n, exp: 0n })))).toBe('True');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(CC.isSquare(v1.mpc({ man: 1n, exp: 1n }, { man: 0n, exp: 0n })))).toBe('True');
   });
   it("test_exsqrt:1412", () => {
-    expect(sympyStr(CC.context.almosteq(new MPContext(53).mpc({ man: 6369051672525773n, exp: -52n }, { man: 0n, exp: 0n }), new MPContext(53).mpc({ man: 6369051672525773n, exp: -52n }, { man: 0n, exp: 0n }), { relEps: new Float(1e-15) }))).toBe('True');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    v1.prec = 53;
+    const v2 = new MPContext(53);
+    v2.pretty = false;
+    v2.prec = 53;
+    v2.prec = 53;
+    v2.prec = 53;
+    expect(sympyStr(CC.context.almosteq(v1.mpc({ man: 6369051672525773n, exp: -52n }, { man: 0n, exp: 0n }), v2.mpc({ man: 6369051672525773n, exp: -52n }, { man: 0n, exp: 0n }), { relEps: new Float(1e-15) }))).toBe('True');
   });
   it("test_exsqrt:1413", () => {
-    expect(sympyStr(CC.isSquare(new MPContext(53).mpc({ man: 0n, exp: 0n }, { man: 0n, exp: 0n })))).toBe('True');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(CC.isSquare(v1.mpc({ man: 0n, exp: 0n }, { man: 0n, exp: 0n })))).toBe('True');
   });
   it("test_exsqrt:1414", () => {
-    expect(equivalent(sympyStr(CC.exsqrt(new MPContext(53).mpc({ man: 0n, exp: 0n }, { man: 0n, exp: 0n }))), '(0.0 + 0.0j)', [], { fn: '.exsqrt' })).toBe(true);
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(equivalent(sympyStr(CC.exsqrt(v1.mpc({ man: 0n, exp: 0n }, { man: 0n, exp: 0n }))), '(0.0 + 0.0j)', [], { fn: '.exsqrt' })).toBe(true);
   });
   it("test_exsqrt:1415", () => {
-    expect(sympyStr(CC.isSquare(new MPContext(53).mpc({ man: -1n, exp: 0n }, { man: 0n, exp: 0n })))).toBe('True');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(CC.isSquare(v1.mpc({ man: -1n, exp: 0n }, { man: 0n, exp: 0n })))).toBe('True');
   });
   it("test_exsqrt:1416", () => {
-    expect(equivalent(sympyStr(CC.exsqrt(new MPContext(53).mpc({ man: -1n, exp: 0n }, { man: 0n, exp: 0n }))), '(0.0 + 1.0j)', [], { fn: '.exsqrt' })).toBe(true);
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(equivalent(sympyStr(CC.exsqrt(v1.mpc({ man: -1n, exp: 0n }, { man: 0n, exp: 0n }))), '(0.0 + 1.0j)', [], { fn: '.exsqrt' })).toBe(true);
   });
   it("test_exsqrt:1417", () => {
-    expect(sympyStr(CC.isSquare(new MPContext(53).mpc({ man: 0n, exp: 0n }, { man: 1n, exp: 1n })))).toBe('True');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(CC.isSquare(v1.mpc({ man: 0n, exp: 0n }, { man: 1n, exp: 1n })))).toBe('True');
   });
   it("test_exsqrt:1418", () => {
-    expect(equivalent(sympyStr(CC.exsqrt(new MPContext(53).mpc({ man: 0n, exp: 0n }, { man: 1n, exp: 1n }))), '(1.0 + 1.0j)', [], { fn: '.exsqrt' })).toBe(true);
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(equivalent(sympyStr(CC.exsqrt(v1.mpc({ man: 0n, exp: 0n }, { man: 1n, exp: 1n }))), '(1.0 + 1.0j)', [], { fn: '.exsqrt' })).toBe(true);
   });
   it("test_exsqrt:1419", () => {
-    expect(sympyStr(CC.isSquare(new MPContext(53).mpc({ man: -3n, exp: 0n }, { man: -1n, exp: 2n })))).toBe('True');
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(sympyStr(CC.isSquare(v1.mpc({ man: -3n, exp: 0n }, { man: -1n, exp: 2n })))).toBe('True');
   });
   it("test_exsqrt:1420", () => {
-    expect(equivalent(sympyStr(CC.exsqrt(new MPContext(53).mpc({ man: -3n, exp: 0n }, { man: -1n, exp: 2n }))), '(1.0 - 2.0j)', [], { fn: '.exsqrt' })).toBe(true);
+    const v1 = new MPContext(53);
+    v1.pretty = false;
+    v1.prec = 53;
+    v1.prec = 53;
+    v1.prec = 53;
+    expect(equivalent(sympyStr(CC.exsqrt(v1.mpc({ man: -3n, exp: 0n }, { man: -1n, exp: 2n }))), '(1.0 - 2.0j)', [], { fn: '.exsqrt' })).toBe(true);
   });
   it("test_exsqrt:1423", () => {
     expect(sympyStr(GF(2, true).isSquare(Rational.of(1n)))).toBe('True');

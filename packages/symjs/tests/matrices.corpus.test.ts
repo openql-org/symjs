@@ -1160,22 +1160,18 @@ describe("sympy/matrices/tests/test_interactions.py", () => {
   it("test_indexing_interactions:65", () => {
     expect(sympyStr(asInstance(asInstance(MatMul(new MatrixSymbol('X', rational(3), rational(3)), asInstance(Matrix.of([[rational(1), rational(2), rational(3)], [rational(4), rational(5), rational(6)], [rational(7), rational(8), rational(9)]]), Matrix)), MatMul).at(1, 1), Add))).toBe('2*X[1, 0] + 5*X[1, 1] + 8*X[1, 2]');
   });
-  // a result object that did not come from the library
-  //   assert classof(A, A) == Matrix
-  //   => <class 'sympy.matrices.dense.MutableDenseMatrix'>
-  it.todo("test_classof:73");
-  // a result object that did not come from the library
-  //   assert classof(B, B) == ImmutableMatrix
-  //   => <class 'sympy.matrices.immutable.ImmutableDenseMatrix'>
-  it.todo("test_classof:74");
-  // a result object that did not come from the library
-  //   assert classof(A, B) == ImmutableMatrix
-  //   => <class 'sympy.matrices.immutable.ImmutableDenseMatrix'>
-  it.todo("test_classof:75");
-  // a result object that did not come from the library
-  //   assert classof(B, A) == ImmutableMatrix
-  //   => <class 'sympy.matrices.immutable.ImmutableDenseMatrix'>
-  it.todo("test_classof:76");
+  it("test_classof:73", () => {
+    expect(classof(MutableDenseMatrix.from(Matrix.of([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)], [rational(6), rational(7), rational(8)]])), MutableDenseMatrix.from(Matrix.of([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)], [rational(6), rational(7), rational(8)]]))).prototype === MutableDenseMatrix.prototype).toBe(true);
+  });
+  it("test_classof:74", () => {
+    expect(classof(ImmutableDenseMatrix(Matrix.of([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)], [rational(6), rational(7), rational(8)]])), ImmutableDenseMatrix(Matrix.of([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)], [rational(6), rational(7), rational(8)]]))).prototype === ImmutableDenseMatrix.prototype).toBe(true);
+  });
+  it("test_classof:75", () => {
+    expect(classof(MutableDenseMatrix.from(Matrix.of([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)], [rational(6), rational(7), rational(8)]])), ImmutableDenseMatrix(Matrix.of([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)], [rational(6), rational(7), rational(8)]]))).prototype === ImmutableDenseMatrix.prototype).toBe(true);
+  });
+  it("test_classof:76", () => {
+    expect(classof(ImmutableDenseMatrix(Matrix.of([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)], [rational(6), rational(7), rational(8)]])), MutableDenseMatrix.from(Matrix.of([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)], [rational(6), rational(7), rational(8)]]))).prototype === ImmutableDenseMatrix.prototype).toBe(true);
+  });
   it("test_classof:77", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => classof(asInstance(MutableDenseMatrix.from(asInstance(Matrix.of([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)], [rational(6), rational(7), rational(8)]]), Matrix)), MutableDenseMatrix), new MatrixSymbol('C', rational(3), rational(3)))).toThrow(TypeError);

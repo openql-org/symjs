@@ -16,14 +16,6 @@ describe("doctests of sympy.core.parameters", () => {
     const x = new Sym('x');
     expect(sympyStr(x.add(x))).toBe('2*x');
   });
-  // a Python thread (threading.Thread.start): JavaScript runs the test in one thread
-  //   thread.start()
-  //   => None
-  it.todo("thread.start()");
-  // a Python thread (threading.Thread.join): JavaScript runs the test in one thread
-  //   thread.join()
-  //   => None
-  it.todo("thread.join()");
   it("gp.evaluate (2)", () => {
     expect(sympyStr(globalParameters.evaluate)).toBe('True');
   });
