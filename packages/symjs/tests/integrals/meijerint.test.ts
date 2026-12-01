@@ -188,6 +188,11 @@ describe('helpers', () => {
   });
   it('condsimp evaluates numeric relations and simplifies arguments', () => {
     expect(sstr(condsimp(Lt(sqrt(2), pi)))).toBe('True');
+    // unevaluated relations of pi and 4, pi, 3 are evaluated again (SymPy _eval_cond)
+    const ops = ['Eq', 'Ne', 'Lt', 'Le', 'Gt', 'Ge'] as const;
+    expect(ops.flatMap((op) => [Rational.of(4), pi, Rational.of(3)].map((b) => sstr(condsimp(new Rel(op, pi, b)))))).toEqual([
+      'False', 'True', 'False', 'True', 'False', 'True', 'True', 'False', 'False', 'True', 'True', 'False', 'False', 'False', 'True', 'False', 'True', 'True',
+    ]);
     // a numeric relation the assumptions do not decide: re(exp(I*pi/4)) = sqrt(2)/2
     expect(sstr(condsimp(Lt(parse('re(exp(I*pi/4))'), 0)))).toBe('False');
     expect(sstr(condsimp(Gt(parse('re(exp(I*pi/4))'), 0)))).toBe('True');

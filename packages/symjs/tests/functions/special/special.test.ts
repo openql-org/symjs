@@ -1212,3 +1212,14 @@ describe('LambertW on its other branches', () => {
     expect(String(sj.LambertW(0, 3))).toBe('-oo');
   });
 });
+
+describe('trigonometric integrals of a polar multiple (SymPy TrigonometricIntegral.eval)', () => {
+  it('moves a quarter or half turn into the partner function', () => {
+    const P = (src: string) => String(sj.parse(src, { locals: { exp_polar: sj.expPolar } }));
+    // SymPy 1.14: Chi(x) + I*pi/2, -I*Shi(x), Ci(x) + I*pi, Ci(x) + I*pi/2
+    expect(P('Ci(x*exp_polar(I*pi/2))')).toBe('Chi(x) + I*pi/2');
+    expect(P('Si(x*exp_polar(-I*pi/2))')).toBe('-I*Shi(x)');
+    expect(P('Ci(x*exp_polar(I*pi))')).toBe('Ci(x) + I*pi');
+    expect(P('Chi(x*exp_polar(I*pi/2))')).toBe('Ci(x) + I*pi/2');
+  });
+});
