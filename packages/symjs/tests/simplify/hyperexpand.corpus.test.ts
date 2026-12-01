@@ -5,8 +5,8 @@
 
 import { describe, expect, it } from 'vitest';
 import { hyperexpandNumerically, hyperexpandsWithoutHyper, meijergConfluenceBranches, meijergConfluenceNumerically, meijergExpandNumerically, meijergExpandsWithoutMeijerg } from '../sympy-checks';
-import { Add, Dummy, E, Float, G_Function, Hyper, HyperRep, Hyper_Function, I, Mul, Operator, Pow, RR, Sum, Sym, add, comp, devisePlan, devisePlanMeijer, diff, doit, evalf, fn, gammasimp, hyper, hyperexpand, isInstance, meijerg, mul, pi, rational, reduceOrder, simplify, sub, subs, symbols } from '../../src';
-import { asInstance, pySet, sympyMatches, sympyStr } from '../sympy-str';
+import { Add, Dummy, E, Expr, Float, G_Function, Hyper, HyperRep, Hyper_Function, I, Mul, Operator, Pow, RR, Rational, Sum, Sym, add, comp, devisePlan, devisePlanMeijer, diff, doit, evalf, fn, gammasimp, hyper, hyperexpand, isInstance, meijerg, mul, pi, pow, rational, reduceOrder, simplify, sub, subs, symbols } from '../../src';
+import { asInstance, asItems, asMap, at, pySet, sympyMatches, sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.simplify.hyperexpand", () => {
   it("f.lookup_origin(Hyper_Function((), ())).closed_form", () => {
@@ -18,18 +18,75 @@ describe("doctests of sympy.simplify.hyperexpand", () => {
   it("f.lookup_origin(i).closed_form", () => {
     expect(sympyStr(new HyperRep('sqrts1', [rational(-1, 4), new Dummy('z', {}, 1000000)]))).toBe('HyperRep_sqrts1(-1/4, _z)');
   });
-  // no value
-  //   G_Function(a, b, [2], [y]).compute_buckets()
-  //   => ({0: [3, 2, 1], 1/2: [3/2]}, {y: [y, y + 1, y + 3], 0: [2]}, {0: [2]}, {y: [y]})
-  it.todo("G_Function(a, b, [2], [y]).compute_buckets()");
-  // no value
-  //   Hyper_Function(ap, bq).build_invariants()
-  //   => (1, ((0, 1), (1/3, 1), (1/2, 2)), ((0, 2),))
-  it.todo("Hyper_Function(ap, bq).build_invariants()");
-  // no value
-  //   op.apply(z**7, lambda f: f.diff(z))
-  //   => y*z**7 + 7*z**7 + 42*z**5
-  it.todo("op.apply(z**7, lambda f: f.diff(z))");
+  it("G_Function(a, b, [2], [y]).compute_buckets()", () => {
+    const v1 = symbols('x y z');
+    expect(sympyStr(new G_Function([1, 3, 2, rational(3, 2)], [add(1, at(v1, 1)), at(v1, 1), 2, add(at(v1, 1), 3)], [2], [at(v1, 1)]).computeBuckets(), 't')).toBe('({0: [3, 2, 1], 1/2: [3/2]}, {y: [y, y + 1, y + 3], 0: [2]}, {0: [2]}, {y: [y]})');
+  });
+  it("Hyper_Function(ap, bq).build_invariants()", () => {
+    const v1 = new Hyper_Function([rational(1, 2), rational(1, 3), rational(-1, 2), -2], [1, 2]).buildInvariants();
+    expect(sympyStr([Rational.of(1), [[at(at(at(v1, 1), 0), 0), Rational.of(1)], [at(at(at(v1, 1), 1), 0), Rational.of(1)], [at(at(at(v1, 1), 2), 0), Rational.of(2)]], [[at(at(at(v1, 2), 0), 0), Rational.of(2)]]], 'ttttttt')).toBe('(1, ((0, 1), (1/3, 1), (1/2, 2)), ((0, 2),))');
+  });
+  it("op.apply(z**7, lambda f: f.diff(z))", () => {
+    const v1 = asItems(symbols('x y z'));
+    const v2 = asItems(new G_Function([1, 3, 2, rational(3, 2)], [asInstance(add(1, asInstance(at(v1, 1), Sym)), Add), asInstance(at(v1, 1), Sym), 2, asInstance(add(asInstance(at(v1, 1), Sym), 3), Add)], [2], [asInstance(at(v1, 1), Sym)]).computeBuckets());
+    expect(sympyStr(asInstance(new Operator(asInstance(add(asInstance(pow(asInstance(at(v1, 0), Sym), 2), Pow), asInstance(mul(asInstance(at(v1, 2), Sym), asInstance(at(v1, 0), Sym)), Mul), asInstance(at(asItems(asMap(at(v2, 3)).get(asInstance(at(asItems(asMap(at(v2, 1)).get(asInstance(at(asItems(asMap(at(v2, 3)).get(asInstance(at(asItems(asMap(at(v2, 1)).get(asInstance(at(v1, 1), Sym))), 0), Sym))), 0), Sym))), 0), Sym))), 0), Sym)), Add), asInstance(at(v1, 0), Sym)).apply(asInstance(pow(asInstance(at(v1, 2), Sym), 7), Pow), (p0) => asInstance(diff(p0, asInstance(at(v1, 2), Sym)), Mul)), Add))).toBe('y*z**7 + 7*z**7 + 42*z**5');
+  });
+  it("devise_plan(Hyper_Function((1, 2), ()), Hyper_Function((1, 2), ()), z)", () => {
+    const z = new Sym('z');
+    expect(sympyStr(devisePlan(new Hyper_Function([1, 2], []), new Hyper_Function([1, 2], []), z))).toBe('[]');
+  });
+  it("devise_plan(Hyper_Function((), (1, 2)), Hyper_Function((), (1, 2)), z)", () => {
+    const z = new Sym('z');
+    expect(sympyStr(devisePlan(new Hyper_Function([], [1, 2]), new Hyper_Function([], [1, 2]), z))).toBe('[]');
+  });
+  it("devise_plan(Hyper_Function((2,), ()), Hyper_Function((1,), ()), z)", () => {
+    const z = new Sym('z');
+    expect(sympyStr(devisePlan(new Hyper_Function([2], []), new Hyper_Function([1], []), z))).toBe('[<Increment upper 1.>]');
+  });
+  it("devise_plan(Hyper_Function((), (2,)), Hyper_Function((), (1,)), z)", () => {
+    const z = new Sym('z');
+    expect(sympyStr(devisePlan(new Hyper_Function([], [2]), new Hyper_Function([], [1]), z))).toBe('[<Increment lower index #0 of [], [1].>]');
+  });
+  it("devise_plan(Hyper_Function((1, S.Half), ()),", () => {
+    const z = new Sym('z');
+    expect(sympyStr(devisePlan(new Hyper_Function([1, rational(1, 2)], []), new Hyper_Function([2, rational(3, 2)], []), z))).toBe('[<Decrement upper index #0 of [3/2, 1], [].>, <Decrement upper index #0 of [2, 3/2], [].>]');
+  });
+  it("devise_plan(Hyper_Function((1, 3), ()), Hyper_Function((2, 2), ()), z)", () => {
+    const z = new Sym('z');
+    expect(sympyStr(devisePlan(new Hyper_Function([1, 3], []), new Hyper_Function([2, 2], []), z))).toBe('[<Increment upper 2.>, <Decrement upper index #0 of [2, 2], [].>]');
+  });
+  it("devise_plan(Hyper_Function((1, -1), (2,)), Hyper_Function((3, -2), (4,)), z)", () => {
+    const z = new Sym('z');
+    expect(sympyStr(devisePlan(new Hyper_Function([1, -1], [2]), new Hyper_Function([3, -2], [4]), z))).toBe('[<Decrement lower 3.>, <Decrement lower 4.>, <Decrement upper index #1 of [-1, 2], [4].>, <Decrement upper index #1 of [-1, 3], [4].>, <Increment upper -2.>]');
+  });
+  it("devise_plan_meijer(G_Function([1], [2], [3], [4]),", () => {
+    const z = new Sym('z');
+    expect(sympyStr(devisePlanMeijer(new G_Function([1], [2], [3], [4]), new G_Function([1], [2], [3], [4]), z))).toBe('[]');
+  });
+  it.fails("devise_plan_meijer(G_Function([0], [], [], []),", () => {
+    const z = new Sym('z');
+    expect(sympyStr(devisePlanMeijer(new G_Function([0], [], [], []), new G_Function([1], [], [], []), z))).toBe('[<Increment upper a index #0 of [0], [], [], [].>]');
+  });
+  it.fails("devise_plan_meijer(G_Function([0], [], [], []), (2)", () => {
+    const z = new Sym('z');
+    expect(sympyStr(devisePlanMeijer(new G_Function([0], [], [], []), new G_Function([-1], [], [], []), z))).toBe('[<Decrement upper a=0.>]');
+  });
+  it.fails("devise_plan_meijer(G_Function([], [1], [], []),", () => {
+    const z = new Sym('z');
+    expect(sympyStr(devisePlanMeijer(new G_Function([], [1], [], []), new G_Function([], [2], [], []), z))).toBe('[<Increment lower a index #0 of [], [1], [], [].>]');
+  });
+  it.fails("devise_plan_meijer(G_Function([0], [], [], []), (3)", () => {
+    const z = new Sym('z');
+    expect(sympyStr(devisePlanMeijer(new G_Function([0], [], [], []), new G_Function([2], [], [], []), z))).toBe('[<Increment upper a index #0 of [1], [], [], [].>, <Increment upper a index #0 of [0], [], [], [].>]');
+  });
+  it.fails("devise_plan_meijer(G_Function([0], [], [0], []),", () => {
+    const z = new Sym('z');
+    expect(sympyStr(devisePlanMeijer(new G_Function([0], [], [0], []), new G_Function([-1], [], [1], []), z))).toBe('[<Increment upper b=0.>, <Decrement upper a=0.>]');
+  });
+  it.fails("devise_plan_meijer(G_Function([0], [], [0], []), (2)", () => {
+    const z = new Sym('z');
+    expect(sympyStr(devisePlanMeijer(new G_Function([0], [], [0], []), new G_Function([1], [], [1], []), z))).toBe('[<Increment upper a index #0 of [0], [], [1], [].>, <Increment upper b=0.>]');
+  });
   it("hyperexpand(hyper([], [], z))", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpand(hyper([], [], z, { evaluate: false })))).toBe('exp(z)');
@@ -37,6 +94,15 @@ describe("doctests of sympy.simplify.hyperexpand", () => {
   it("hyperexpand(1 + hyper([1, 1, 1], [], z))", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpand(add(1, hyper([rational(1), rational(1), rational(1)], [], z, { evaluate: false }))))).toBe('hyper((1, 1, 1), (), z) + 1');
+  });
+  it("reduce_order(Hyper_Function((1, 2), (3, 4)))", () => {
+    expect(sympyMatches(reduceOrder(new Hyper_Function([1, 2], [3, 4])), '(Hyper_Function((1, 2), (3, 4)), [])')).toBe(true);
+  });
+  it("reduce_order(Hyper_Function((1,), (1,)))", () => {
+    expect(sympyMatches(reduceOrder(new Hyper_Function([1], [1])), '(Hyper_Function((), ()), [<Reduce order by cancelling upper 1 with lower 1.>])')).toBe(true);
+  });
+  it("reduce_order(Hyper_Function((2, 4), (3, 3)))", () => {
+    expect(sympyMatches(reduceOrder(new Hyper_Function([2, 4], [3, 3])), '(Hyper_Function((2,), (3,)), [<Reduce order by cancelling upper 4 with lower 3.>])')).toBe(true);
   });
   it("reduce_order_meijer(G_Function([3, 4], [5, 6], [3, 4], [1, 2]))[0]", () => {
     expect(sympyStr(new G_Function([4, 3], [5, 6], [3, 4], [2, 1]))).toBe('G_Function((4, 3), (5, 6), (3, 4), (2, 1))');
@@ -49,21 +115,6 @@ describe("doctests of sympy.simplify.hyperexpand", () => {
   });
   it("reduce_order_meijer(G_Function([3, 4], [5, 6], [7, 5], [5, 3]))[0]", () => {
     expect(sympyStr(new G_Function([], [], [], []))).toBe('G_Function((), (), (), ())');
-  });
-  it("devise_plan(Hyper_Function((1, 2), ()), Hyper_Function((1, 2), ()), z)", () => {
-    const z = new Sym('z');
-    expect(sympyStr(devisePlan(new Hyper_Function([1, 2], []), new Hyper_Function([1, 2], []), z))).toBe('[]');
-  });
-  it("devise_plan(Hyper_Function((), (1, 2)), Hyper_Function((), (1, 2)), z)", () => {
-    const z = new Sym('z');
-    expect(sympyStr(devisePlan(new Hyper_Function([], [1, 2]), new Hyper_Function([], [1, 2]), z))).toBe('[]');
-  });
-  it("devise_plan_meijer(G_Function([1], [2], [3], [4]),", () => {
-    const z = new Sym('z');
-    expect(sympyStr(devisePlanMeijer(new G_Function([1], [2], [3], [4]), new G_Function([1], [2], [3], [4]), z))).toBe('[]');
-  });
-  it("reduce_order(Hyper_Function((1, 2), (3, 4)))", () => {
-    expect(sympyMatches(reduceOrder(new Hyper_Function([1, 2], [3, 4])), '(Hyper_Function((1, 2), (3, 4)), [])')).toBe(true);
   });
 });
 
@@ -213,14 +264,16 @@ describe("sympy/simplify/tests/test_hyperexpand.py", () => {
     const z = new Sym('z');
     expect(() => devisePlan(new Hyper_Function([2], []), new Hyper_Function([rational(1, 2)], []), z)).toThrow(RangeError);
   });
-  // a value without provenance ([object Object] Add)
-  //   assert tn(apply_operators(h,
-  //           devise_plan(Hyper_Function((a1 + 1, a2), [b1]),
-  //               Hyper_Function((a1, a2), [b1]), z), op),
-  //           h2, z)
-  //   => True
-  it.todo("test_plan:241");
-  // a value without provenance ([object Object] Add)
+  it("test_plan:241", () => {
+    const z = new Sym('z');
+    const v2 = z;
+    const v3 = add(Float.fromPrec({ man: 5597811523955139n, exp: -51n }, 53), mul(Float.fromPrec({ man: 470889995195267n, exp: -49n }, 53), I));
+    expect(sympyStr(comp(evalf(subs(at(devisePlan(new Hyper_Function([add(add(rational(11, 25), mul(rational(42, 25), I)), 1), add(rational(23, 50), mul(rational(111, 50), I))], [add(rational(9, 25), mul(rational(138, 25), I))]), new Hyper_Function([add(rational(11, 25), mul(rational(42, 25), I)), add(rational(23, 50), mul(rational(111, 50), I))], [add(rational(9, 25), mul(rational(138, 25), I))]), z), 0).apply(hyper([add(rational(11, 25), mul(rational(42, 25), I)), add(rational(23, 50), mul(rational(111, 50), I))], [add(rational(9, 25), mul(rational(138, 25), I))], z), (p0) => {
+      const v1 = z;
+      return mul(z, diff(p0, v1));
+    }), [[v2, v3]])), evalf(subs(hyper([add(add(rational(11, 25), mul(rational(42, 25), I)), 1), add(rational(23, 50), mul(rational(111, 50), I))], [add(rational(9, 25), mul(rational(138, 25), I))], z), [[v2, v3]])), 0.000001))).toBe('True');
+  });
+  // the arguments do not type-check against the public API
   //   assert tn(apply_operators(h,
   //           devise_plan(Hyper_Function((a1 + 1, a2 - 1), [b1]),
   //               Hyper_Function((a1, a2), [b1]), z), op),
@@ -236,10 +289,12 @@ describe("sympy/simplify/tests/test_hyperexpand.py", () => {
   it("test_reduction_operators:274", () => {
     expect(sympyStr(Operator.reduceOrder(rational(1), rational(1, 2)))).toBe('None');
   });
-  // the arguments do not type-check against the public API
-  //   assert tn(ReduceOrder(a2, a2).apply(h, op), h2, z)
-  //   => True
-  it.todo("test_reduction_operators:277");
+  it("test_reduction_operators:277", () => {
+    const z = new Sym('z');
+    const v1 = z;
+    const v2 = asInstance(add(asInstance(Float.fromPrec({ man: 5597811523955139n, exp: -51n }, 53), Float), asInstance(mul(asInstance(Float.fromPrec({ man: 470889995195267n, exp: -49n }, 53), Float), I), Mul)), Add);
+    expect(sympyStr(comp(asInstance(evalf(asInstance(subs(asInstance(asInstance(Operator.reduceOrder(asInstance(add(rational(23, 50), asInstance(mul(rational(111, 50), I), Mul)), Add), asInstance(add(rational(23, 50), asInstance(mul(rational(111, 50), I), Mul)), Add)), Operator).apply(asInstance(hyper([asInstance(add(rational(11, 25), asInstance(mul(rational(42, 25), I), Mul)), Add)], [asInstance(add(rational(9, 25), asInstance(mul(rational(88, 25), I), Mul)), Add)], z), Hyper), (_p0) => { throw new RangeError('not called in the replay'); }), Hyper), [[v1, v2]]), Hyper)), Add), asInstance(evalf(asInstance(subs(asInstance(hyper([asInstance(add(rational(11, 25), asInstance(mul(rational(42, 25), I), Mul)), Add), asInstance(add(rational(23, 50), asInstance(mul(rational(111, 50), I), Mul)), Add)], [asInstance(add(rational(9, 25), asInstance(mul(rational(88, 25), I), Mul)), Add), asInstance(add(rational(23, 50), asInstance(mul(rational(111, 50), I), Mul)), Add)], z), Hyper), [[v1, v2]]), Hyper)), Add), 0.000001))).toBe('True');
+  });
   it("test_reduction_operators:280", () => {
     const z = new Sym('z');
     const v2 = z;
@@ -249,10 +304,15 @@ describe("sympy/simplify/tests/test_hyperexpand.py", () => {
       return asInstance(mul(z, asInstance(diff(p0, v1), Mul)), Mul);
     }), Add), [[v2, v3]]), Add)), Add), asInstance(evalf(asInstance(subs(asInstance(hyper([asInstance(add(rational(11, 25), asInstance(mul(rational(42, 25), I), Mul)), Add), asInstance(add(asInstance(add(rational(23, 50), asInstance(mul(rational(111, 50), I), Mul)), Add), 1), Add)], [asInstance(add(rational(9, 25), asInstance(mul(rational(88, 25), I), Mul)), Add), asInstance(add(rational(23, 50), asInstance(mul(rational(111, 50), I), Mul)), Add)], z), Hyper), [[v2, v3]]), Hyper)), Add), 0.000001))).toBe('True');
   });
-  // the generated test does not reproduce the replay
-  //   assert tn(ReduceOrder(a2 + 4, a2).apply(h, op), h2, z)
-  //   => True
-  it.todo("test_reduction_operators:283");
+  it("test_reduction_operators:283", () => {
+    const z = new Sym('z');
+    const v2 = z;
+    const v3 = asInstance(add(asInstance(Float.fromPrec({ man: 2654927571299395n, exp: -50n }, 53), Float), asInstance(mul(asInstance(Float.fromPrec({ man: 440970700406027n, exp: -49n }, 53), Float), I), Mul)), Add);
+    expect(sympyStr(comp(asInstance(evalf(asInstance(subs(asInstance(asInstance(Operator.reduceOrder(asInstance(add(asInstance(add(rational(23, 50), asInstance(mul(rational(111, 50), I), Mul)), Add), 4), Add), asInstance(add(rational(23, 50), asInstance(mul(rational(111, 50), I), Mul)), Add)), Operator).apply(asInstance(hyper([asInstance(add(rational(11, 25), asInstance(mul(rational(42, 25), I), Mul)), Add)], [asInstance(add(rational(9, 25), asInstance(mul(rational(88, 25), I), Mul)), Add)], z), Hyper), (p0) => {
+      const v1 = z;
+      return asInstance(mul(z, asInstance(diff(p0, v1), Expr)), Mul);
+    }), Add), [[v2, v3]]), Add)), Add), asInstance(evalf(asInstance(subs(asInstance(hyper([asInstance(add(asInstance(add(rational(23, 50), asInstance(mul(rational(111, 50), I), Mul)), Add), 4), Add), asInstance(add(rational(11, 25), asInstance(mul(rational(42, 25), I), Mul)), Add)], [asInstance(add(rational(9, 25), asInstance(mul(rational(88, 25), I), Mul)), Add), asInstance(add(rational(23, 50), asInstance(mul(rational(111, 50), I), Mul)), Add)], z), Hyper), [[v2, v3]]), Hyper)), Add), 0.000001))).toBe('True');
+  });
   it("test_reduction_operators:289", () => {
     expect(sympyMatches(new Hyper_Function([new Add([rational(11, 25), new Mul([rational(42, 25), I])])], [new Add([rational(9, 25), new Mul([rational(88, 25), I])])]).ap, '(11/25 + 42*I/25,)')).toBe(true);
   });

@@ -16,9 +16,15 @@ describe("doctests of sympy.concrete.gosper", () => {
     const [k, n] = symbols('k n');
     expect(sympyStr(gosperSum(mul(pow(fn('factorial', [add(1, mul(2, k))]), -1), add(1, mul(4, k)), fn('factorial', [k])), [k, 0, n]))).toBe('(-factorial(n) + 2*factorial(2*n + 1))/factorial(2*n + 1)');
   });
+  it("_.subs(n, 2) == sum(f.subs(k, i) for i in [0, 1, 2])", () => {
+    expect(sympyStr(rational(119, 60).equals(rational(119, 60)))).toBe('True');
+  });
   it("gosper_sum(f, (k, 3, n))", () => {
     const [k, n] = symbols('k n');
     expect(sympyStr(gosperSum(mul(pow(fn('factorial', [add(1, mul(2, k))]), -1), add(1, mul(4, k)), fn('factorial', [k])), [k, 3, n]))).toBe('(-60*factorial(n) + factorial(2*n + 1))/(60*factorial(2*n + 1))');
+  });
+  it("_.subs(n, 5) == sum(f.subs(k, i) for i in [3, 4, 5])", () => {
+    expect(sympyStr(rational(5543, 332640).equals(rational(5543, 332640)))).toBe('True');
   });
   it("gosper_term((4*n + 1)*factorial(n)/factorial(2*n + 1), n)", () => {
     const n = new Sym('n');

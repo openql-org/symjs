@@ -12,14 +12,14 @@ describe("doctests of sympy.integrals.deltafunctions", () => {
     const [x, y] = symbols('x y');
     expect(sympyMatches(changeMul(mul(x, y, DiracDelta(x), fn('cos', [x], { evaluate: false })), x), '(DiracDelta(x), x*y*cos(x))')).toBe(true);
   });
-  // a primitive result that no library call returned
-  //   change_mul(x*y*DiracDelta(x**2 - 1)*cos(x), x)
-  //   => (None, x*y*cos(x)*DiracDelta(x - 1)/2 + x*y*cos(x)*DiracDelta(x + 1)/2)
-  it.todo("change_mul(x*y*DiracDelta(x**2 - 1)*cos(x), x)");
-  // a primitive result that no library call returned
-  //   change_mul(x*y*DiracDelta(cos(x))*cos(x), x)
-  //   => (None, None)
-  it.todo("change_mul(x*y*DiracDelta(cos(x))*cos(x), x)");
+  it("change_mul(x*y*DiracDelta(x**2 - 1)*cos(x), x)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(changeMul(mul(x, y, DiracDelta(add(-1, pow(x, 2))), fn('cos', [x], { evaluate: false })), x), '(None, x*y*cos(x)*DiracDelta(x - 1)/2 + x*y*cos(x)*DiracDelta(x + 1)/2)')).toBe(true);
+  });
+  it("change_mul(x*y*DiracDelta(cos(x))*cos(x), x)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(changeMul(mul(x, y, DiracDelta(fn('cos', [x], { evaluate: false })), fn('cos', [x], { evaluate: false })), x), '(None, None)')).toBe(true);
+  });
   it("deltaintegrate(x*sin(x)*cos(x)*DiracDelta(x - 1), x)", () => {
     const x = new Sym('x');
     expect(sympyStr(deltaintegrate(mul(x, DiracDelta(add(-1, x)), fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false })), x))).toBe('sin(1)*cos(1)*Heaviside(x - 1)');
@@ -31,14 +31,14 @@ describe("doctests of sympy.integrals.deltafunctions", () => {
 });
 
 describe("sympy/integrals/tests/test_deltafunctions.py", () => {
-  // a primitive result that no library call returned
-  //   assert change_mul(x, x) == (None, None)
-  //   => (None, None)
-  it.todo("test_change_mul:14");
-  // a primitive result that no library call returned
-  //   assert change_mul(x*y, x) == (None, None)
-  //   => (None, None)
-  it.todo("test_change_mul:15");
+  it("test_change_mul:14", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(changeMul(x, x), '(None, None)')).toBe(true);
+  });
+  it("test_change_mul:15", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(changeMul(new Mul([x, y]), x), '(None, None)')).toBe(true);
+  });
   it("test_change_mul:16", () => {
     const [x, y] = symbols('x y');
     expect(sympyMatches(changeMul(new Mul([x, y, DiracDelta(x)]), x), '(DiracDelta(x), x*y)')).toBe(true);

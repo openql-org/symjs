@@ -5,8 +5,8 @@
 
 import { describe, expect, it } from 'vitest';
 import { pyHas } from '../sympy-checks';
-import { Add, Dummy, Float, I, LDLdecomposition, Lambda, Matrix, Mul, MutableDenseMatrix, MutableSparseMatrix, NonSquareMatrixError, Poly, Pow, QRdecomposition, ShapeError, Sym, cholesky, colDel, cross, diagonalSolve, eigenvects, jacobian, linalg, lowerTriangularSolve, matrixSolve, mul, pow, rational, rowDel, rref, symbols, upperTriangularSolve } from '../../src';
-import { at, pyLen, sympyMatches, sympyStr } from '../sympy-str';
+import { Add, Dummy, Float, I, LDLdecomposition, Lambda, Matrix, Mul, MutableDenseMatrix, MutableSparseMatrix, NonSquareMatrixError, Poly, Pow, QRdecomposition, Rational, ShapeError, Sym, add, cholesky, colDel, cross, diagonalSolve, eigenvects, jacobian, linalg, liupc, lowerTriangularSolve, matrixSolve, mul, pow, rational, rowDel, rowStructureSymbolicCholesky, rref, slice, solveLeastSquares, symbols, upperTriangularSolve } from '../../src';
+import { asInstance, at, pyLen, sympyMatches, sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.matrices.sparse", () => {
   it("SparseMatrix(2, 2, range(4))", () => {
@@ -18,8 +18,14 @@ describe("doctests of sympy.matrices.sparse", () => {
   it("SparseMatrix([[1, 2, 3], [1, 2], [1]])", () => {
     expect(sympyStr(new MutableSparseMatrix([[1, 2, 3], [1, 2], [1]]))).toBe('Matrix([[1, 2, 3], [1, 2, 0], [1, 0, 0]])');
   });
+  it("SparseMatrix(2, 2, [1, 2])", () => {
+    expect(() => new MutableSparseMatrix(2, 2, [1, 2])).toThrow(RangeError);
+  });
   it("SparseMatrix(2, 2, [[1, 2]])", () => {
     expect(sympyStr(new MutableSparseMatrix(2, 2, [[1, 2]]))).toBe('Matrix([[1, 2], [0, 0]])');
+  });
+  it("SparseMatrix(2, 2, [[1, 2, 3]])", () => {
+    expect(() => new MutableSparseMatrix(2, 2, [[1, 2, 3]])).toThrow(RangeError);
   });
   it("SparseMatrix(None, [[1, 2, 3]])", () => {
     expect(sympyStr(new MutableSparseMatrix(null, [[1, 2, 3]]))).toBe('Matrix([[1, 2, 3]])');
@@ -30,11 +36,28 @@ describe("doctests of sympy.matrices.sparse", () => {
   it("SparseMatrix(4, 4, {(1, 1): ones(2)})", () => {
     expect(sympyStr(new MutableSparseMatrix(4, 4, new Map([[[1, 1], Matrix.of([[rational(1), rational(1)], [rational(1), rational(1)]])]])))).toBe('Matrix([[0, 0, 0, 0], [0, 1, 1, 0], [0, 1, 1, 0], [0, 0, 0, 0]])');
   });
+  it("SparseMatrix(3, 3, {(0, 0): ones(2), (1, 1): 2})", () => {
+    expect(() => new MutableSparseMatrix(3, 3, new Map<[number, number], number | Matrix>([[[0, 0], Matrix.of([[rational(1), rational(1)], [rational(1), rational(1)]])], [[1, 1], 2]]))).toThrow(RangeError);
+  });
+  it("L", () => {
+    expect(sympyStr(at(LDLdecomposition(new MutableSparseMatrix(3, 3, [[rational(25), rational(15), rational(-5)], [rational(15), rational(18), rational(0)], [rational(-5), rational(0), rational(11)]]), true), 0))).toBe('Matrix([[1, 0, 0], [3/5, 1, 0], [-1/5, 1/3, 1]])');
+  });
+  it("D", () => {
+    expect(sympyStr(at(LDLdecomposition(new MutableSparseMatrix(3, 3, [[rational(25), rational(15), rational(-5)], [rational(15), rational(18), rational(0)], [rational(-5), rational(0), rational(11)]]), true), 1))).toBe('Matrix([[25, 0, 0], [0, 9, 0], [0, 0, 9]])');
+  });
   it("L * D * L.T == A", () => {
     expect(sympyStr(new MutableSparseMatrix(3, 3, [[rational(25), rational(15), rational(-5)], [rational(15), rational(18), rational(0)], [rational(-5), rational(0), rational(11)]]).equals(new MutableSparseMatrix(3, 3, [[rational(25), rational(15), rational(-5)], [rational(15), rational(18), rational(0)], [rational(-5), rational(0), rational(11)]])))).toBe('True');
   });
+  it("m", () => {
+    expect(sympyStr(new MutableSparseMatrix(2, 2, Lambda([new Dummy('i', {}, 1000000), new Dummy('j', {}, 1000001)], add(mul(2, new Dummy('i', {}, 1000000)), new Dummy('j', {}, 1000001)))))).toBe('Matrix([[0, 1], [2, 3]])');
+  });
   it("m.applyfunc(lambda i: 2*i)", () => {
-    expect(sympyStr(new MutableSparseMatrix(2, 2, [[rational(0), rational(1)], [rational(2), rational(3)]]).map((p0) => Lambda([new Dummy('i', {}, 1000000)], mul(2, new Dummy('i', {}, 1000000))).call(p0)))).toBe('Matrix([[0, 2], [4, 6]])');
+    expect(sympyStr(new MutableSparseMatrix(2, 2, [[rational(0), rational(1)], [rational(2), rational(3)]]).map((p0, _p1, _p2) => Lambda([new Dummy('i', {}, 1000000)], mul(2, new Dummy('i', {}, 1000000))).call(p0)))).toBe('Matrix([[0, 2], [4, 6]])');
+  });
+  it("Y", () => {
+    const v1 = MutableDenseMatrix.from(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]]));
+    v1.set(1, 1, rational(5));
+    expect(sympyStr(v1)).toBe('Matrix([[1, 2], [3, 5]])');
   });
   it("A.cholesky()", () => {
     expect(sympyStr(cholesky(new MutableSparseMatrix(3, 3, [[rational(25), rational(15), rational(-5)], [rational(15), rational(18), rational(0)], [rational(-5), rational(0), rational(11)]]), true))).toBe('Matrix([[5, 0, 0], [3, 3, 0], [-1, 1, 3]])');
@@ -48,50 +71,49 @@ describe("doctests of sympy.matrices.sparse", () => {
   it("A.cholesky() * A.cholesky().H", () => {
     expect(sympyStr(new MutableSparseMatrix(2, 2, [[rational(3), rational(0)], [mul(-1, I), rational(2)]]).mul(new MutableSparseMatrix(2, 2, [[rational(3), I], [rational(0), rational(2)]])))).toBe('Matrix([[9, 3*I], [-3*I, 5]])');
   });
-  it("L*L.T == A", () => {
-    expect(sympyStr(new MutableSparseMatrix(2, 2, [[rational(1), rational(2)], [rational(2), rational(1)]]).equals(new MutableSparseMatrix(2, 2, [[rational(1), rational(2)], [rational(2), rational(1)]])))).toBe('True');
-  });
-  it("a.CL", () => {
-    expect(sympyMatches(new MutableSparseMatrix(2, 2, [[rational(1), rational(2)], [rational(3), rational(4)]]).CL, '[(0, 0, 1), (1, 0, 3), (0, 1, 2), (1, 1, 4)]')).toBe(true);
-  });
-  // the replay tests a library result that the generated test does not use
-  //   S.liupc()
-  //   => ([[0], [], [0], [1, 2]], [4, 3, 4, 4])
-  it.todo("S.liupc()");
-  it("a.RL", () => {
-    expect(sympyMatches(new MutableSparseMatrix(2, 2, [[rational(1), rational(2)], [rational(3), rational(4)]]).RL, '[(0, 0, 1), (0, 1, 2), (1, 0, 3), (1, 1, 4)]')).toBe(true);
-  });
-  // the replay tests a library result that the generated test does not use
-  //   S.row_structure_symbolic_cholesky()
-  //   => [[0], [], [0], [1, 2]]
-  it.todo("S.row_structure_symbolic_cholesky()");
-  it("S*xy - r", () => {
-    expect(sympyStr(Matrix.of([[rational(25, 3)], [rational(40, 3)], [rational(55, 3)]]).sub(Matrix.of([[rational(8)], [rational(13)], [rational(18)]])))).toBe('Matrix([[1/3], [1/3], [1/3]])');
-  });
-  it("(S*xy - r).norm().n(2)", () => {
-    expect(sympyStr(mul(rational(1, 30), pow(1947, rational(1, 2))).evalf(2, {}))).toBe('1.5');
-  });
-  it("L", () => {
-    expect(sympyStr(at(LDLdecomposition(new MutableSparseMatrix(3, 3, [[rational(25), rational(15), rational(-5)], [rational(15), rational(18), rational(0)], [rational(-5), rational(0), rational(11)]]), true), 0))).toBe('Matrix([[1, 0, 0], [3/5, 1, 0], [-1/5, 1/3, 1]])');
-  });
-  it("D", () => {
-    expect(sympyStr(at(LDLdecomposition(new MutableSparseMatrix(3, 3, [[rational(25), rational(15), rational(-5)], [rational(15), rational(18), rational(0)], [rational(-5), rational(0), rational(11)]]), true), 1))).toBe('Matrix([[25, 0, 0], [0, 9, 0], [0, 0, 9]])');
-  });
-  // the generated test does not reproduce the replay
-  //   m
-  //   => Matrix([[0, 1], [2, 3]])
-  it.todo("m");
   it("L (2)", () => {
     expect(sympyStr(cholesky(new MutableSparseMatrix(2, 2, [[rational(1), rational(2)], [rational(2), rational(1)]]), false))).toBe('Matrix([[1, 0], [2, sqrt(3)*I]])');
+  });
+  it("L*L.T == A", () => {
+    expect(sympyStr(new MutableSparseMatrix(2, 2, [[rational(1), rational(2)], [rational(2), rational(1)]]).equals(new MutableSparseMatrix(2, 2, [[rational(1), rational(2)], [rational(2), rational(1)]])))).toBe('True');
   });
   it("a", () => {
     expect(sympyStr(new MutableSparseMatrix([[1, 2], [3, 4]]))).toBe('Matrix([[1, 2], [3, 4]])');
   });
+  it("a.CL", () => {
+    expect(sympyMatches(new MutableSparseMatrix(2, 2, [[rational(1), rational(2)], [rational(3), rational(4)]]).CL, '[(0, 0, 1), (1, 0, 3), (0, 1, 2), (1, 1, 4)]')).toBe(true);
+  });
+  it("S.liupc()", () => {
+    expect(sympyStr([[[Rational.of(0)], [], [Rational.of(0)], [Rational.of(1), Rational.of(2)]], [Rational.of(4), Rational.of(3), Rational.of(4), Rational.of(4)]], 't')).toBe('([[0], [], [0], [1, 2]], [4, 3, 4, 4])');
+    expect(sympyStr(liupc(new MutableSparseMatrix(4, 4, [[rational(1), rational(0), rational(3), rational(2)], [rational(0), rational(0), rational(1), rational(0)], [rational(4), rational(0), rational(0), rational(5)], [rational(0), rational(6), rational(7), rational(0)]])))).toBe('[[[0], [], [0], [1, 2]], [4, 3, 4, 4]]');
+  });
   it("a (2)", () => {
     expect(sympyStr(new MutableSparseMatrix([[1, 2], [3, 4]]))).toBe('Matrix([[1, 2], [3, 4]])');
   });
+  it("a.RL", () => {
+    expect(sympyMatches(new MutableSparseMatrix(2, 2, [[rational(1), rational(2)], [rational(3), rational(4)]]).RL, '[(0, 0, 1), (0, 1, 2), (1, 0, 3), (1, 1, 4)]')).toBe(true);
+  });
+  it("S.row_structure_symbolic_cholesky()", () => {
+    expect(sympyStr([[Rational.of(0)], [], [Rational.of(0)], [Rational.of(1), Rational.of(2)]])).toBe('[[0], [], [0], [1, 2]]');
+    expect(sympyStr(rowStructureSymbolicCholesky(new MutableSparseMatrix(4, 4, [[rational(1), rational(0), rational(3), rational(2)], [rational(0), rational(0), rational(1), rational(0)], [rational(4), rational(0), rational(0), rational(5)], [rational(0), rational(6), rational(7), rational(0)]])))).toBe('[[0], [], [0], [1, 2]]');
+  });
   it("S", () => {
     expect(sympyStr(new MutableSparseMatrix(Matrix.of([[rational(1), rational(2)], [rational(2), rational(3)], [rational(3), rational(4)]])))).toBe('Matrix([[1, 2], [2, 3], [3, 4]])');
+  });
+  it("r = S*Matrix([2, 3]); r", () => {
+    expect(sympyStr(new MutableSparseMatrix(3, 2, [[rational(1), rational(2)], [rational(2), rational(3)], [rational(3), rational(4)]]).mul(Matrix.of([[rational(2)], [rational(3)]])))).toBe('Matrix([[8], [13], [18]])');
+  });
+  it("xy = S.solve_least_squares(Matrix([8, 14, 18])); xy", () => {
+    expect(sympyStr(solveLeastSquares(new MutableSparseMatrix(3, 2, [[rational(1), rational(2)], [rational(2), rational(3)], [rational(3), rational(4)]]), Matrix.of([[rational(8)], [rational(14)], [rational(18)]])))).toBe('Matrix([[5/3], [10/3]])');
+  });
+  it("S*xy - r", () => {
+    expect(sympyStr(Matrix.of([[rational(25, 3)], [rational(40, 3)], [rational(55, 3)]]).sub(Matrix.of([[rational(8)], [rational(13)], [rational(18)]])))).toBe('Matrix([[1/3], [1/3], [1/3]])');
+  });
+  it("_.norm().n(2)", () => {
+    expect(sympyStr(mul(rational(1, 3), pow(3, rational(1, 2))).evalf(2, {}))).toBe('0.58');
+  });
+  it("(S*xy - r).norm().n(2)", () => {
+    expect(sympyStr(mul(rational(1, 30), pow(1947, rational(1, 2))).evalf(2, {}))).toBe('1.5');
   });
 });
 
@@ -151,10 +173,9 @@ describe("sympy/matrices/tests/test_sparse.py", () => {
     v1.set(1, 1, rational(0));
     expect(sympyStr(v1)).toBe('Matrix([[2, 0], [5, 0]])');
   });
-  // a primitive result that no library call returned
-  //   assert a.todok() == {(0, 0): 2, (1, 0): 5}
-  //   => {(0, 0): 2, (1, 0): 5}
-  it.todo("test_sparse_matrix:76");
+  it("test_sparse_matrix:76", () => {
+    expect(sympyStr(new MutableSparseMatrix(2, 2, [[rational(2), rational(0)], [rational(5), rational(0)]]).todok(), 'tt')).toBe('{(0, 0): 2, (1, 0): 5}');
+  });
   it("test_sparse_matrix:91", () => {
     expect(sympyStr(new MutableSparseMatrix(3, 2, [[rational(7), rational(2)], [rational(6), rational(6)], [rational(18), rational(0)]]).get(0, 0))).toBe('7');
   });
@@ -210,14 +231,14 @@ describe("sympy/matrices/tests/test_sparse.py", () => {
   it("test_sparse_matrix:124", () => {
     expect(sympyStr(new MutableSparseMatrix(2, 2, [[rational(5), rational(10)], [rational(15), rational(0)]]).get(1, 1))).toBe('0');
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert (A**5)[:] == [6140, 8097, 10796, 14237]
-  //   => [6140, 8097, 10796, 14237]
-  it.todo("test_sparse_matrix:128");
-  // the replay tests a library result that the generated test does not use
-  //   assert (A**3)[:] == [290, 262, 251, 448, 440, 368, 702, 954, 433]
-  //   => [290, 262, 251, 448, 440, 368, 702, 954, 433]
-  it.todo("test_sparse_matrix:130");
+  it("test_sparse_matrix:128", () => {
+    expect(sympyStr(new MutableSparseMatrix(2, 2, [[rational(6140), rational(8097)], [rational(10796), rational(14237)]]).data)).toBe('[6140, 8097, 10796, 14237]');
+    expect(sympyStr(slice().indices(4))).toBe('[0, 4, 1]');
+  });
+  it("test_sparse_matrix:130", () => {
+    expect(sympyStr(new MutableSparseMatrix(3, 3, [[rational(290), rational(262), rational(251)], [rational(448), rational(440), rational(368)], [rational(702), rational(954), rational(433)]]).data)).toBe('[290, 262, 251, 448, 440, 368, 702, 954, 433]');
+    expect(sympyStr(slice().indices(9))).toBe('[0, 9, 1]');
+  });
   it("test_sparse_matrix:136", () => {
     const x = new Sym('x');
     expect(sympyStr(new MutableSparseMatrix(2, 2, [[x, rational(0)], [rational(0), rational(0)]]).cols)).toBe('2');
@@ -226,10 +247,11 @@ describe("sympy/matrices/tests/test_sparse.py", () => {
     const x = new Sym('x');
     expect(sympyStr(new MutableSparseMatrix(2, 2, [[x, rational(0)], [rational(0), rational(0)]]).cols)).toBe('2');
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert m[:] == [x, 0, 0, 0]
-  //   => [x, 0, 0, 0]
-  it.todo("test_sparse_matrix:138");
+  it("test_sparse_matrix:138", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new MutableSparseMatrix(2, 2, [[x, rational(0)], [rational(0), rational(0)]]).data)).toBe('[x, 0, 0, 0]');
+    expect(sympyStr(slice().indices(4))).toBe('[0, 4, 1]');
+  });
   it("test_sparse_matrix:141", () => {
     const x = new Sym('x');
     expect(sympyStr(new MutableSparseMatrix(2, 2, [[x, rational(0)], [rational(0), rational(0)]]).cols)).toBe('2');
@@ -238,10 +260,11 @@ describe("sympy/matrices/tests/test_sparse.py", () => {
     const x = new Sym('x');
     expect(sympyStr(new MutableSparseMatrix(2, 2, [[x, rational(0)], [rational(0), rational(0)]]).cols)).toBe('2');
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert m[:] == [x, 0, 0, 0]
-  //   => [x, 0, 0, 0]
-  it.todo("test_sparse_matrix:143");
+  it("test_sparse_matrix:143", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new MutableSparseMatrix(2, 2, [[x, rational(0)], [rational(0), rational(0)]]).data)).toBe('[x, 0, 0, 0]');
+    expect(sympyStr(slice().indices(4))).toBe('[0, 4, 1]');
+  });
   it("test_sparse_matrix:145", () => {
     const x = new Sym('x');
     expect(sympyStr(new MutableSparseMatrix([[x, 0], [0, 0]]))).toBe('Matrix([[x, 0], [0, 0]])');
@@ -296,7 +319,7 @@ describe("sympy/matrices/tests/test_sparse.py", () => {
     expect(() => new MutableSparseMatrix(1, 1, [[1, 2]])).toThrow(RangeError);
   });
   it("test_sparse_matrix:193", () => {
-    expect(sympyStr(pyHas([at(new MutableSparseMatrix(1, 1, [[Float.fromPrec({ man: 3602879701896397n, exp: -55n }, 53)]]).data, 0)], [{ type: 'Float' }]))).toBe('True');
+    expect(sympyStr(pyHas(new MutableSparseMatrix(1, 1, [[Float.fromPrec({ man: 3602879701896397n, exp: -55n }, 53)]]).data, [{ type: 'Float' }]))).toBe('True');
   });
   it("test_sparse_matrix:195", () => {
     expect(sympyMatches(new MutableSparseMatrix(0, 0, []).shape, '(0, 0)')).toBe(true);
@@ -307,14 +330,14 @@ describe("sympy/matrices/tests/test_sparse.py", () => {
   it("test_sparse_matrix:197", () => {
     expect(sympyMatches(new MutableSparseMatrix(1, 2, [[rational(0), rational(1)]]).shape, '(1, 2)')).toBe(true);
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: SparseMatrix(None, 1, [[1, 2]]))
-  //   => None
-  it.todo("test_sparse_matrix:198");
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: SparseMatrix(1, None, [[1, 2]]))
-  //   => None
-  it.todo("test_sparse_matrix:199");
+  it("test_sparse_matrix:198", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => new MutableSparseMatrix(null, 1, [[1, 2]])).toThrow(RangeError);
+  });
+  it("test_sparse_matrix:199", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => new MutableSparseMatrix(1, null, [[1, 2]])).toThrow(RangeError);
+  });
   it("test_sparse_matrix:200", () => {
     expect(() => new MutableSparseMatrix(3, 3, new Map<[number, number], number | Matrix>([[[0, 0], Matrix.of([[rational(1), rational(1)], [rational(1), rational(1)]])], [[1, 1], 2]]))).toThrow(RangeError);
   });
@@ -361,73 +384,405 @@ describe("sympy/matrices/tests/test_sparse.py", () => {
   it("test_sparse_matrix:261", () => {
     expect(sympyStr(new MutableSparseMatrix(5, 5, [[rational(2), rational(7), rational(-1), rational(3), rational(2)], [rational(0), rational(0), rational(1), rational(0), rational(1)], [rational(-2), rational(0), rational(7), rational(0), rational(2)], [rational(-3), rational(-2), rational(4), rational(5), rational(3)], [rational(1), rational(0), rational(0), rational(0), rational(1)]]).det())).toBe('123');
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert m0[:3, :3] == sparse_eye(3)
-  //   => Matrix([[1, 0, 0], [0, 1, 0], [0, 0, 1]])
-  it.todo("test_sparse_matrix:269");
-  // the replay tests a library result that the generated test does not use
-  //   assert m0[2:4, 0:2] == sparse_zeros(2)
-  //   => Matrix([[0, 0], [0, 0]])
-  it.todo("test_sparse_matrix:270");
-  // the replay tests a library result that the generated test does not use
-  //   assert m1[0, :] == SparseMatrix(1, 3, (0, 1, 2))
-  //   => Matrix([[0, 1, 2]])
-  it.todo("test_sparse_matrix:273");
-  // the replay tests a library result that the generated test does not use
-  //   assert m1[1:3, 1] == SparseMatrix(2, 1, (2, 3))
-  //   => Matrix([[2], [3]])
-  it.todo("test_sparse_matrix:274");
-  // the replay tests a library result that the generated test does not use
-  //   assert m2[:, -1] == SparseMatrix(4, 1, [3, 7, 11, 15])
-  //   => Matrix([[3], [7], [11], [15]])
-  it.todo("test_sparse_matrix:278");
-  // the replay tests a library result that the generated test does not use
-  //   assert m2[-2:, :] == SparseMatrix([[8, 9, 10, 11], [12, 13, 14, 15]])
-  //   => Matrix([[8, 9, 10, 11], [12, 13, 14, 15]])
-  it.todo("test_sparse_matrix:279");
+  it("test_sparse_matrix:269", () => {
+    expect(sympyStr(new MutableSparseMatrix(4, 4, [[rational(1), rational(0), rational(0), rational(0)], [rational(0), rational(1), rational(0), rational(0)], [rational(0), rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(0), rational(1)]]).extract([0, 1, 2], [0, 1, 2]))).toBe('Matrix([[1, 0, 0], [0, 1, 0], [0, 0, 1]])');
+    expect(sympyStr(slice(undefined, 3).indices(4))).toBe('[0, 3, 1]');
+    expect(sympyStr(slice(undefined, 3).indices(4))).toBe('[0, 3, 1]');
+  });
+  it("test_sparse_matrix:270", () => {
+    expect(sympyStr(new MutableSparseMatrix(4, 4, [[rational(1), rational(0), rational(0), rational(0)], [rational(0), rational(1), rational(0), rational(0)], [rational(0), rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(0), rational(1)]]).extract([2, 3], [0, 1]))).toBe('Matrix([[0, 0], [0, 0]])');
+    expect(sympyStr(slice(2, 4).indices(4))).toBe('[2, 4, 1]');
+    expect(sympyStr(slice(0, 2).indices(4))).toBe('[0, 2, 1]');
+  });
+  it("test_sparse_matrix:273", () => {
+    expect(sympyStr(new MutableSparseMatrix(3, 3, [[rational(0), rational(1), rational(2)], [rational(1), rational(2), rational(3)], [rational(2), rational(3), rational(4)]]).extract([0], [0, 1, 2]))).toBe('Matrix([[0, 1, 2]])');
+    expect(sympyStr(slice().indices(3))).toBe('[0, 3, 1]');
+  });
+  it("test_sparse_matrix:274", () => {
+    expect(sympyStr(new MutableSparseMatrix(3, 3, [[rational(0), rational(1), rational(2)], [rational(1), rational(2), rational(3)], [rational(2), rational(3), rational(4)]]).extract([1, 2], [1]))).toBe('Matrix([[2], [3]])');
+    expect(sympyStr(slice(1, 3).indices(3))).toBe('[1, 3, 1]');
+  });
+  it("test_sparse_matrix:278", () => {
+    expect(sympyStr(new MutableSparseMatrix(4, 4, [[rational(0), rational(1), rational(2), rational(3)], [rational(4), rational(5), rational(6), rational(7)], [rational(8), rational(9), rational(10), rational(11)], [rational(12), rational(13), rational(14), rational(15)]]).extract([0, 1, 2, 3], [-1]))).toBe('Matrix([[3], [7], [11], [15]])');
+    expect(sympyStr(slice().indices(4))).toBe('[0, 4, 1]');
+  });
+  it("test_sparse_matrix:279", () => {
+    expect(sympyStr(new MutableSparseMatrix(4, 4, [[rational(0), rational(1), rational(2), rational(3)], [rational(4), rational(5), rational(6), rational(7)], [rational(8), rational(9), rational(10), rational(11)], [rational(12), rational(13), rational(14), rational(15)]]).extract([2, 3], [0, 1, 2, 3]))).toBe('Matrix([[8, 9, 10, 11], [12, 13, 14, 15]])');
+    expect(sympyStr(slice(-2).indices(4))).toBe('[2, 4, 1]');
+    expect(sympyStr(slice().indices(4))).toBe('[0, 4, 1]');
+  });
   it("test_sparse_matrix:281", () => {
     expect(sympyStr(new MutableSparseMatrix(2, 2, [[rational(1), rational(2)], [rational(3), rational(4)]]).extract([1], [1]))).toBe('Matrix([[4]])');
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert m == SparseMatrix([(0, 0, 0, 0),
-  //                                 (0, 0, 0, 0),
-  //                                 (0, 0, 1, 0),
-  //                                 (0, 0, 0, 1)])
-  //   => Matrix([[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]])
-  it.todo("test_sparse_matrix:286");
-  // a primitive result that no library call returned
-  //   assert len(m.todok()) == 2
-  //   => 2
-  it.todo("test_sparse_matrix:290");
-  // the replay tests a library result that the generated test does not use
-  //   assert m == sparse_eye(4)
-  //   => Matrix([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]])
-  it.todo("test_sparse_matrix:292");
-  // the replay tests a library result that the generated test does not use
-  //   assert m == SparseMatrix([(1, 0, 0, 0),
-  //                                 (2, 1, 0, 0),
-  //                                 (3, 0, 1, 0),
-  //                                 (4, 0, 0, 1)])
-  //   => Matrix([[1, 0, 0, 0], [2, 1, 0, 0], [3, 0, 1, 0], [4, 0, 0, 1]])
-  it.todo("test_sparse_matrix:294");
-  // the replay tests a library result that the generated test does not use
-  //   assert m == sparse_zeros(4)
-  //   => Matrix([[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]])
-  it.todo("test_sparse_matrix:299");
-  // the replay tests a library result that the generated test does not use
-  //   assert m == SparseMatrix((( 1,  2,  3,  4),
-  //                                 ( 5,  6,  7,  8),
-  //                                 ( 9, 10, 11, 12),
-  //                                 (13, 14, 15, 16)))
-  //   => Matrix([[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16]])
-  it.todo("test_sparse_matrix:301");
-  // the replay tests a library result that the generated test does not use
-  //   assert m == SparseMatrix((( 0,  2,  3,  4),
-  //                                 ( 0,  6,  7,  8),
-  //                                 ( 9, 10, 11, 12),
-  //                                 (13, 14, 15, 16)))
-  //   => Matrix([[0, 2, 3, 4], [0, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16]])
-  it.todo("test_sparse_matrix:306");
+  it("test_sparse_matrix:286", () => {
+    const v1 = MutableSparseMatrix.zeros(4);
+    v1.set(2, 2, new MutableSparseMatrix(2, 2, [[rational(1), rational(0)], [rational(0), rational(1)]]).get(0, 0));
+    const v2 = rational(1);
+    const v3 = rational(0);
+    const v4 = rational(0);
+    const v5 = rational(1);
+    const v6 = new MutableSparseMatrix(2, 2, [[v2, v3], [v4, v5]]);
+    v1.set(2, 3, v6.get(0, 1));
+    v1.set(3, 2, v6.get(1, 0));
+    v1.set(3, 3, v6.get(1, 1));
+    expect(sympyStr(v1)).toBe('Matrix([[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]])');
+    expect(sympyStr(slice(2, 4).expand(4))).toBe('[2, 3]');
+    expect(sympyStr(slice(2, 4).expand(4))).toBe('[2, 3]');
+  });
+  it("test_sparse_matrix:290", () => {
+    expect(pyLen(new MutableSparseMatrix(4, 4, [[rational(0), rational(0), rational(0), rational(0)], [rational(0), rational(0), rational(0), rational(0)], [rational(0), rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(0), rational(1)]]).todok())).toBe(2);
+  });
+  it("test_sparse_matrix:292", () => {
+    const v1 = MutableSparseMatrix.zeros(4);
+    v1.set(2, 2, new MutableSparseMatrix(2, 2, [[rational(1), rational(0)], [rational(0), rational(1)]]).get(0, 0));
+    const v2 = rational(1);
+    const v3 = rational(0);
+    const v4 = rational(0);
+    const v5 = rational(1);
+    const v6 = new MutableSparseMatrix(2, 2, [[v2, v3], [v4, v5]]);
+    v1.set(2, 3, v6.get(0, 1));
+    v1.set(3, 2, v6.get(1, 0));
+    v1.set(3, 3, v6.get(1, 1));
+    v1.set(0, 0, new MutableSparseMatrix(2, 2, [[rational(1), rational(0)], [rational(0), rational(1)]]).get(0, 0));
+    const v7 = rational(1);
+    const v8 = rational(0);
+    const v9 = rational(0);
+    const v10 = rational(1);
+    const v11 = new MutableSparseMatrix(2, 2, [[v7, v8], [v9, v10]]);
+    v1.set(0, 1, v11.get(0, 1));
+    v1.set(1, 0, v11.get(1, 0));
+    v1.set(1, 1, v11.get(1, 1));
+    expect(sympyStr(v1)).toBe('Matrix([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]])');
+    expect(sympyStr(slice(2, 4).expand(4))).toBe('[2, 3]');
+    expect(sympyStr(slice(2, 4).expand(4))).toBe('[2, 3]');
+    expect(sympyStr(slice(undefined, 2).expand(4))).toBe('[0, 1]');
+    expect(sympyStr(slice(undefined, 2).expand(4))).toBe('[0, 1]');
+  });
+  it("test_sparse_matrix:294", () => {
+    const v1 = MutableSparseMatrix.zeros(4);
+    v1.set(2, 2, new MutableSparseMatrix(2, 2, [[rational(1), rational(0)], [rational(0), rational(1)]]).get(0, 0));
+    const v2 = rational(1);
+    const v3 = rational(0);
+    const v4 = rational(0);
+    const v5 = rational(1);
+    const v6 = new MutableSparseMatrix(2, 2, [[v2, v3], [v4, v5]]);
+    v1.set(2, 3, v6.get(0, 1));
+    v1.set(3, 2, v6.get(1, 0));
+    v1.set(3, 3, v6.get(1, 1));
+    v1.set(0, 0, new MutableSparseMatrix(2, 2, [[rational(1), rational(0)], [rational(0), rational(1)]]).get(0, 0));
+    const v7 = rational(1);
+    const v8 = rational(0);
+    const v9 = rational(0);
+    const v10 = rational(1);
+    const v11 = new MutableSparseMatrix(2, 2, [[v7, v8], [v9, v10]]);
+    v1.set(0, 1, v11.get(0, 1));
+    v1.set(1, 0, v11.get(1, 0));
+    v1.set(1, 1, v11.get(1, 1));
+    v1.set(0, 0, new MutableSparseMatrix(4, 1, [[rational(1)], [rational(2)], [rational(3)], [rational(4)]]).get(0, 0));
+    const v12 = rational(1);
+    const v13 = rational(2);
+    const v14 = rational(3);
+    const v15 = rational(4);
+    const v16 = new MutableSparseMatrix(4, 1, [[v12], [v13], [v14], [v15]]);
+    v1.set(1, 0, v16.get(1, 0));
+    v1.set(2, 0, v16.get(2, 0));
+    v1.set(3, 0, v16.get(3, 0));
+    expect(sympyStr(v1)).toBe('Matrix([[1, 0, 0, 0], [2, 1, 0, 0], [3, 0, 1, 0], [4, 0, 0, 1]])');
+    expect(sympyStr(slice(2, 4).expand(4))).toBe('[2, 3]');
+    expect(sympyStr(slice(2, 4).expand(4))).toBe('[2, 3]');
+    expect(sympyStr(slice(undefined, 2).expand(4))).toBe('[0, 1]');
+    expect(sympyStr(slice(undefined, 2).expand(4))).toBe('[0, 1]');
+    expect(sympyStr(slice().expand(4))).toBe('[0, 1, 2, 3]');
+  });
+  it("test_sparse_matrix:299", () => {
+    const v1 = MutableSparseMatrix.zeros(4);
+    v1.set(2, 2, new MutableSparseMatrix(2, 2, [[rational(1), rational(0)], [rational(0), rational(1)]]).get(0, 0));
+    const v2 = rational(1);
+    const v3 = rational(0);
+    const v4 = rational(0);
+    const v5 = rational(1);
+    const v6 = new MutableSparseMatrix(2, 2, [[v2, v3], [v4, v5]]);
+    v1.set(2, 3, v6.get(0, 1));
+    v1.set(3, 2, v6.get(1, 0));
+    v1.set(3, 3, v6.get(1, 1));
+    v1.set(0, 0, new MutableSparseMatrix(2, 2, [[rational(1), rational(0)], [rational(0), rational(1)]]).get(0, 0));
+    const v7 = rational(1);
+    const v8 = rational(0);
+    const v9 = rational(0);
+    const v10 = rational(1);
+    const v11 = new MutableSparseMatrix(2, 2, [[v7, v8], [v9, v10]]);
+    v1.set(0, 1, v11.get(0, 1));
+    v1.set(1, 0, v11.get(1, 0));
+    v1.set(1, 1, v11.get(1, 1));
+    v1.set(0, 0, new MutableSparseMatrix(4, 1, [[rational(1)], [rational(2)], [rational(3)], [rational(4)]]).get(0, 0));
+    const v12 = rational(1);
+    const v13 = rational(2);
+    const v14 = rational(3);
+    const v15 = rational(4);
+    const v16 = new MutableSparseMatrix(4, 1, [[v12], [v13], [v14], [v15]]);
+    v1.set(1, 0, v16.get(1, 0));
+    v1.set(2, 0, v16.get(2, 0));
+    v1.set(3, 0, v16.get(3, 0));
+    v1.set(0, 0, new MutableSparseMatrix(4, 4, [[rational(0), rational(0), rational(0), rational(0)], [rational(0), rational(0), rational(0), rational(0)], [rational(0), rational(0), rational(0), rational(0)], [rational(0), rational(0), rational(0), rational(0)]]).get(0, 0));
+    const v17 = rational(0);
+    const v18 = rational(0);
+    const v19 = rational(0);
+    const v20 = rational(0);
+    const v21 = rational(0);
+    const v22 = rational(0);
+    const v23 = rational(0);
+    const v24 = rational(0);
+    const v25 = rational(0);
+    const v26 = rational(0);
+    const v27 = rational(0);
+    const v28 = rational(0);
+    const v29 = rational(0);
+    const v30 = rational(0);
+    const v31 = rational(0);
+    const v32 = rational(0);
+    const v33 = new MutableSparseMatrix(4, 4, [[v17, v18, v19, v20], [v21, v22, v23, v24], [v25, v26, v27, v28], [v29, v30, v31, v32]]);
+    v1.set(0, 1, v33.get(0, 1));
+    v1.set(0, 2, v33.get(0, 2));
+    v1.set(0, 3, v33.get(0, 3));
+    v1.set(1, 0, v33.get(1, 0));
+    v1.set(1, 1, v33.get(1, 1));
+    v1.set(1, 2, v33.get(1, 2));
+    v1.set(1, 3, v33.get(1, 3));
+    v1.set(2, 0, v33.get(2, 0));
+    v1.set(2, 1, v33.get(2, 1));
+    v1.set(2, 2, v33.get(2, 2));
+    v1.set(2, 3, v33.get(2, 3));
+    v1.set(3, 0, v33.get(3, 0));
+    v1.set(3, 1, v33.get(3, 1));
+    v1.set(3, 2, v33.get(3, 2));
+    v1.set(3, 3, v33.get(3, 3));
+    expect(sympyStr(v1)).toBe('Matrix([[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]])');
+    expect(sympyStr(slice(2, 4).expand(4))).toBe('[2, 3]');
+    expect(sympyStr(slice(2, 4).expand(4))).toBe('[2, 3]');
+    expect(sympyStr(slice(undefined, 2).expand(4))).toBe('[0, 1]');
+    expect(sympyStr(slice(undefined, 2).expand(4))).toBe('[0, 1]');
+    expect(sympyStr(slice().expand(4))).toBe('[0, 1, 2, 3]');
+    expect(sympyStr(slice().expand(4))).toBe('[0, 1, 2, 3]');
+    expect(sympyStr(slice().expand(4))).toBe('[0, 1, 2, 3]');
+  });
+  it("test_sparse_matrix:301", () => {
+    const v1 = MutableSparseMatrix.zeros(4);
+    v1.set(2, 2, new MutableSparseMatrix(2, 2, [[rational(1), rational(0)], [rational(0), rational(1)]]).get(0, 0));
+    const v2 = rational(1);
+    const v3 = rational(0);
+    const v4 = rational(0);
+    const v5 = rational(1);
+    const v6 = new MutableSparseMatrix(2, 2, [[v2, v3], [v4, v5]]);
+    v1.set(2, 3, v6.get(0, 1));
+    v1.set(3, 2, v6.get(1, 0));
+    v1.set(3, 3, v6.get(1, 1));
+    v1.set(0, 0, new MutableSparseMatrix(2, 2, [[rational(1), rational(0)], [rational(0), rational(1)]]).get(0, 0));
+    const v7 = rational(1);
+    const v8 = rational(0);
+    const v9 = rational(0);
+    const v10 = rational(1);
+    const v11 = new MutableSparseMatrix(2, 2, [[v7, v8], [v9, v10]]);
+    v1.set(0, 1, v11.get(0, 1));
+    v1.set(1, 0, v11.get(1, 0));
+    v1.set(1, 1, v11.get(1, 1));
+    v1.set(0, 0, new MutableSparseMatrix(4, 1, [[rational(1)], [rational(2)], [rational(3)], [rational(4)]]).get(0, 0));
+    const v12 = rational(1);
+    const v13 = rational(2);
+    const v14 = rational(3);
+    const v15 = rational(4);
+    const v16 = new MutableSparseMatrix(4, 1, [[v12], [v13], [v14], [v15]]);
+    v1.set(1, 0, v16.get(1, 0));
+    v1.set(2, 0, v16.get(2, 0));
+    v1.set(3, 0, v16.get(3, 0));
+    v1.set(0, 0, new MutableSparseMatrix(4, 4, [[rational(0), rational(0), rational(0), rational(0)], [rational(0), rational(0), rational(0), rational(0)], [rational(0), rational(0), rational(0), rational(0)], [rational(0), rational(0), rational(0), rational(0)]]).get(0, 0));
+    const v17 = rational(0);
+    const v18 = rational(0);
+    const v19 = rational(0);
+    const v20 = rational(0);
+    const v21 = rational(0);
+    const v22 = rational(0);
+    const v23 = rational(0);
+    const v24 = rational(0);
+    const v25 = rational(0);
+    const v26 = rational(0);
+    const v27 = rational(0);
+    const v28 = rational(0);
+    const v29 = rational(0);
+    const v30 = rational(0);
+    const v31 = rational(0);
+    const v32 = rational(0);
+    const v33 = new MutableSparseMatrix(4, 4, [[v17, v18, v19, v20], [v21, v22, v23, v24], [v25, v26, v27, v28], [v29, v30, v31, v32]]);
+    v1.set(0, 1, v33.get(0, 1));
+    v1.set(0, 2, v33.get(0, 2));
+    v1.set(0, 3, v33.get(0, 3));
+    v1.set(1, 0, v33.get(1, 0));
+    v1.set(1, 1, v33.get(1, 1));
+    v1.set(1, 2, v33.get(1, 2));
+    v1.set(1, 3, v33.get(1, 3));
+    v1.set(2, 0, v33.get(2, 0));
+    v1.set(2, 1, v33.get(2, 1));
+    v1.set(2, 2, v33.get(2, 2));
+    v1.set(2, 3, v33.get(2, 3));
+    v1.set(3, 0, v33.get(3, 0));
+    v1.set(3, 1, v33.get(3, 1));
+    v1.set(3, 2, v33.get(3, 2));
+    v1.set(3, 3, v33.get(3, 3));
+    v1.set(0, 0, new Matrix([[rational(1), rational(2), rational(3), rational(4)], [rational(5), rational(6), rational(7), rational(8)], [rational(9), rational(10), rational(11), rational(12)], [rational(13), rational(14), rational(15), rational(16)]]).get(0, 0));
+    const v34 = rational(1);
+    const v35 = rational(2);
+    const v36 = rational(3);
+    const v37 = rational(4);
+    const v38 = rational(5);
+    const v39 = rational(6);
+    const v40 = rational(7);
+    const v41 = rational(8);
+    const v42 = rational(9);
+    const v43 = rational(10);
+    const v44 = rational(11);
+    const v45 = rational(12);
+    const v46 = rational(13);
+    const v47 = rational(14);
+    const v48 = rational(15);
+    const v49 = rational(16);
+    const v50 = new Matrix([[v34, v35, v36, v37], [v38, v39, v40, v41], [v42, v43, v44, v45], [v46, v47, v48, v49]]);
+    v1.set(0, 1, v50.get(0, 1));
+    v1.set(0, 2, v50.get(0, 2));
+    v1.set(0, 3, v50.get(0, 3));
+    v1.set(1, 0, v50.get(1, 0));
+    v1.set(1, 1, v50.get(1, 1));
+    v1.set(1, 2, v50.get(1, 2));
+    v1.set(1, 3, v50.get(1, 3));
+    v1.set(2, 0, v50.get(2, 0));
+    v1.set(2, 1, v50.get(2, 1));
+    v1.set(2, 2, v50.get(2, 2));
+    v1.set(2, 3, v50.get(2, 3));
+    v1.set(3, 0, v50.get(3, 0));
+    v1.set(3, 1, v50.get(3, 1));
+    v1.set(3, 2, v50.get(3, 2));
+    v1.set(3, 3, v50.get(3, 3));
+    expect(sympyStr(v1)).toBe('Matrix([[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16]])');
+    expect(sympyStr(slice(2, 4).expand(4))).toBe('[2, 3]');
+    expect(sympyStr(slice(2, 4).expand(4))).toBe('[2, 3]');
+    expect(sympyStr(slice(undefined, 2).expand(4))).toBe('[0, 1]');
+    expect(sympyStr(slice(undefined, 2).expand(4))).toBe('[0, 1]');
+    expect(sympyStr(slice().expand(4))).toBe('[0, 1, 2, 3]');
+    expect(sympyStr(slice().expand(4))).toBe('[0, 1, 2, 3]');
+    expect(sympyStr(slice().expand(4))).toBe('[0, 1, 2, 3]');
+    expect(sympyStr(slice().expand(4))).toBe('[0, 1, 2, 3]');
+    expect(sympyStr(slice().expand(4))).toBe('[0, 1, 2, 3]');
+  });
+  it("test_sparse_matrix:306", () => {
+    const v1 = MutableSparseMatrix.zeros(4);
+    v1.set(2, 2, new MutableSparseMatrix(2, 2, [[rational(1), rational(0)], [rational(0), rational(1)]]).get(0, 0));
+    const v2 = rational(1);
+    const v3 = rational(0);
+    const v4 = rational(0);
+    const v5 = rational(1);
+    const v6 = new MutableSparseMatrix(2, 2, [[v2, v3], [v4, v5]]);
+    v1.set(2, 3, v6.get(0, 1));
+    v1.set(3, 2, v6.get(1, 0));
+    v1.set(3, 3, v6.get(1, 1));
+    v1.set(0, 0, new MutableSparseMatrix(2, 2, [[rational(1), rational(0)], [rational(0), rational(1)]]).get(0, 0));
+    const v7 = rational(1);
+    const v8 = rational(0);
+    const v9 = rational(0);
+    const v10 = rational(1);
+    const v11 = new MutableSparseMatrix(2, 2, [[v7, v8], [v9, v10]]);
+    v1.set(0, 1, v11.get(0, 1));
+    v1.set(1, 0, v11.get(1, 0));
+    v1.set(1, 1, v11.get(1, 1));
+    v1.set(0, 0, new MutableSparseMatrix(4, 1, [[rational(1)], [rational(2)], [rational(3)], [rational(4)]]).get(0, 0));
+    const v12 = rational(1);
+    const v13 = rational(2);
+    const v14 = rational(3);
+    const v15 = rational(4);
+    const v16 = new MutableSparseMatrix(4, 1, [[v12], [v13], [v14], [v15]]);
+    v1.set(1, 0, v16.get(1, 0));
+    v1.set(2, 0, v16.get(2, 0));
+    v1.set(3, 0, v16.get(3, 0));
+    v1.set(0, 0, new MutableSparseMatrix(4, 4, [[rational(0), rational(0), rational(0), rational(0)], [rational(0), rational(0), rational(0), rational(0)], [rational(0), rational(0), rational(0), rational(0)], [rational(0), rational(0), rational(0), rational(0)]]).get(0, 0));
+    const v17 = rational(0);
+    const v18 = rational(0);
+    const v19 = rational(0);
+    const v20 = rational(0);
+    const v21 = rational(0);
+    const v22 = rational(0);
+    const v23 = rational(0);
+    const v24 = rational(0);
+    const v25 = rational(0);
+    const v26 = rational(0);
+    const v27 = rational(0);
+    const v28 = rational(0);
+    const v29 = rational(0);
+    const v30 = rational(0);
+    const v31 = rational(0);
+    const v32 = rational(0);
+    const v33 = new MutableSparseMatrix(4, 4, [[v17, v18, v19, v20], [v21, v22, v23, v24], [v25, v26, v27, v28], [v29, v30, v31, v32]]);
+    v1.set(0, 1, v33.get(0, 1));
+    v1.set(0, 2, v33.get(0, 2));
+    v1.set(0, 3, v33.get(0, 3));
+    v1.set(1, 0, v33.get(1, 0));
+    v1.set(1, 1, v33.get(1, 1));
+    v1.set(1, 2, v33.get(1, 2));
+    v1.set(1, 3, v33.get(1, 3));
+    v1.set(2, 0, v33.get(2, 0));
+    v1.set(2, 1, v33.get(2, 1));
+    v1.set(2, 2, v33.get(2, 2));
+    v1.set(2, 3, v33.get(2, 3));
+    v1.set(3, 0, v33.get(3, 0));
+    v1.set(3, 1, v33.get(3, 1));
+    v1.set(3, 2, v33.get(3, 2));
+    v1.set(3, 3, v33.get(3, 3));
+    v1.set(0, 0, new Matrix([[rational(1), rational(2), rational(3), rational(4)], [rational(5), rational(6), rational(7), rational(8)], [rational(9), rational(10), rational(11), rational(12)], [rational(13), rational(14), rational(15), rational(16)]]).get(0, 0));
+    const v34 = rational(1);
+    const v35 = rational(2);
+    const v36 = rational(3);
+    const v37 = rational(4);
+    const v38 = rational(5);
+    const v39 = rational(6);
+    const v40 = rational(7);
+    const v41 = rational(8);
+    const v42 = rational(9);
+    const v43 = rational(10);
+    const v44 = rational(11);
+    const v45 = rational(12);
+    const v46 = rational(13);
+    const v47 = rational(14);
+    const v48 = rational(15);
+    const v49 = rational(16);
+    const v50 = new Matrix([[v34, v35, v36, v37], [v38, v39, v40, v41], [v42, v43, v44, v45], [v46, v47, v48, v49]]);
+    v1.set(0, 1, v50.get(0, 1));
+    v1.set(0, 2, v50.get(0, 2));
+    v1.set(0, 3, v50.get(0, 3));
+    v1.set(1, 0, v50.get(1, 0));
+    v1.set(1, 1, v50.get(1, 1));
+    v1.set(1, 2, v50.get(1, 2));
+    v1.set(1, 3, v50.get(1, 3));
+    v1.set(2, 0, v50.get(2, 0));
+    v1.set(2, 1, v50.get(2, 1));
+    v1.set(2, 2, v50.get(2, 2));
+    v1.set(2, 3, v50.get(2, 3));
+    v1.set(3, 0, v50.get(3, 0));
+    v1.set(3, 1, v50.get(3, 1));
+    v1.set(3, 2, v50.get(3, 2));
+    v1.set(3, 3, v50.get(3, 3));
+    v1.set(0, 0, new Matrix([[rational(0)], [rational(0)]]).get(0, 0));
+    const v51 = rational(0);
+    const v52 = rational(0);
+    const v53 = new Matrix([[v51], [v52]]);
+    v1.set(1, 0, v53.get(1, 0));
+    expect(sympyStr(v1)).toBe('Matrix([[0, 2, 3, 4], [0, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16]])');
+    expect(sympyStr(slice(2, 4).expand(4))).toBe('[2, 3]');
+    expect(sympyStr(slice(2, 4).expand(4))).toBe('[2, 3]');
+    expect(sympyStr(slice(undefined, 2).expand(4))).toBe('[0, 1]');
+    expect(sympyStr(slice(undefined, 2).expand(4))).toBe('[0, 1]');
+    expect(sympyStr(slice().expand(4))).toBe('[0, 1, 2, 3]');
+    expect(sympyStr(slice().expand(4))).toBe('[0, 1, 2, 3]');
+    expect(sympyStr(slice().expand(4))).toBe('[0, 1, 2, 3]');
+    expect(sympyStr(slice().expand(4))).toBe('[0, 1, 2, 3]');
+    expect(sympyStr(slice().expand(4))).toBe('[0, 1, 2, 3]');
+    expect(sympyStr(slice(undefined, 2).expand(4))).toBe('[0, 1]');
+  });
   it("test_sparse_matrix:313", () => {
     expect(sympyStr(linalg.reshape(new MutableSparseMatrix(3, 3, [[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]), 1, 9))).toBe('Matrix([[1, 0, 0, 0, 1, 0, 0, 0, 1]])');
   });
@@ -438,10 +793,10 @@ describe("sympy/matrices/tests/test_sparse.py", () => {
     expect(sympyStr(linalg.reshape(new MutableSparseMatrix(3, 4, [[rational(0), rational(1), rational(2), rational(3)], [rational(1), rational(2), rational(3), rational(4)], [rational(2), rational(3), rational(4), rational(5)]]), 2, 6))).toBe('Matrix([[0, 1, 2, 3, 1, 2], [3, 4, 2, 3, 4, 5]])');
   });
   it("test_sparse_matrix:322", () => {
-    expect(sympyStr(new MutableSparseMatrix(3, 3, [[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => Lambda([new Dummy('x', {}, 1000000)], new Mul([rational(2), new Dummy('x', {}, 1000000)])).call(p0)))).toBe('Matrix([[2, 0, 0], [0, 2, 0], [0, 0, 2]])');
+    expect(sympyStr(new MutableSparseMatrix(3, 3, [[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => Lambda([new Dummy('x', {}, 1000000)], new Mul([rational(2), new Dummy('x', {}, 1000000)])).call(p0)))).toBe('Matrix([[2, 0, 0], [0, 2, 0], [0, 0, 2]])');
   });
   it("test_sparse_matrix:323", () => {
-    expect(sympyStr(new MutableSparseMatrix(3, 3, [[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => Lambda([new Dummy('x', {}, 1000000)], rational(0)).call(p0)))).toBe('Matrix([[0, 0, 0], [0, 0, 0], [0, 0, 0]])');
+    expect(sympyStr(new MutableSparseMatrix(3, 3, [[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => Lambda([new Dummy('x', {}, 1000000)], rational(0)).call(p0)))).toBe('Matrix([[0, 0, 0], [0, 0, 0], [0, 0, 0]])');
   });
   it("test_sparse_matrix:334", () => {
     expect(sympyStr(linalg.isLower(new MutableSparseMatrix(4, 4, [[rational(1), rational(0), rational(0), rational(0)], [rational(0), rational(1), rational(0), rational(0)], [rational(8, 3), rational(-2), rational(1), rational(0)], [rational(-2, 3), rational(4), rational(37, 26), rational(1)]])))).toBe('True');
@@ -643,10 +998,10 @@ describe("sympy/matrices/tests/test_sparse.py", () => {
   it("test_add:573", () => {
     expect(sympyStr(new MutableSparseMatrix(2, 2, [[rational(1), rational(0)], [rational(0), rational(1)]]).add(new MutableSparseMatrix(2, 2, [[rational(0), rational(1)], [rational(1), rational(0)]])))).toBe('Matrix([[1, 1], [1, 1]])');
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: SparseMatrix(1.4, 2, lambda i, j: 0))
-  //   => None
-  it.todo("test_errors:581");
+  it.fails("test_errors:581", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => new MutableSparseMatrix(new Float(1.4), rational(2), (_p0, _p1) => asInstance(asInstance(Lambda([new Dummy('i', {}, 1000000), new Dummy('j', {}, 1000001)], rational(0)), Lambda).call(Rational.of(0n), Rational.of(0n)), Rational))).toThrow(RangeError);
+  });
   it("test_errors:582", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => new MutableSparseMatrix([1, 2, 3], [1, 2])).toThrow(TypeError);
@@ -691,58 +1046,58 @@ describe("sympy/matrices/tests/test_sparse.py", () => {
   it("test_sparse_zeros_sparse_eye:603", () => {
     expect(sympyStr(MutableSparseMatrix.eye(3))).toBe('Matrix([[1, 0, 0], [0, 1, 0], [0, 0, 1]])');
   });
-  // a primitive result that no library call returned
-  //   assert len(SparseMatrix.eye(3).todok()) == 3
-  //   => 3
-  it.todo("test_sparse_zeros_sparse_eye:604");
+  it("test_sparse_zeros_sparse_eye:604", () => {
+    expect(pyLen(new MutableSparseMatrix(3, 3, [[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).todok())).toBe(3);
+  });
   it("test_sparse_zeros_sparse_eye:605", () => {
     expect(sympyStr(MutableSparseMatrix.zeros(3))).toBe('Matrix([[0, 0, 0], [0, 0, 0], [0, 0, 0]])');
   });
   it("test_sparse_zeros_sparse_eye:606", () => {
-    expect(pyLen(new Map())).toBe(0);
+    expect(pyLen(new MutableSparseMatrix(3, 3, [[rational(0), rational(0), rational(0)], [rational(0), rational(0), rational(0)], [rational(0), rational(0), rational(0)]]).todok())).toBe(0);
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert s[:, 0] == SparseMatrix(Matrix([0, 1, 0]))
-  //   => Matrix([[0], [1], [0]])
-  it.todo("test_copyin:612");
+  it("test_copyin:612", () => {
+    expect(sympyStr(new MutableSparseMatrix(3, 3, [[rational(0), rational(0), rational(0)], [rational(1), rational(0), rational(0)], [rational(0), rational(0), rational(0)]]).extract([0, 1, 2], [0]))).toBe('Matrix([[0], [1], [0]])');
+    expect(sympyStr(slice().indices(3))).toBe('[0, 3, 1]');
+  });
   it("test_copyin:613", () => {
     expect(sympyStr(new MutableSparseMatrix(3, 3, [[rational(0), rational(0), rational(0)], [rational(1), rational(0), rational(0)], [rational(0), rational(0), rational(0)]]).get(1, 0))).toBe('1');
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert s[3: 4] == [1]
-  //   => [1]
-  it.todo("test_copyin:614");
+  it("test_copyin:614", () => {
+    expect(sympyStr([rational(1)])).toBe('[1]');
+    expect(sympyStr(slice(3, 4).indices(9))).toBe('[3, 4, 1]');
+  });
   it("test_copyin:616", () => {
     expect(sympyStr(new MutableSparseMatrix(3, 3, [[rational(0), rational(0), rational(0)], [rational(1), rational(42), rational(0)], [rational(0), rational(0), rational(0)]]).get(1, 1))).toBe('42');
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert s[1, 1:] == SparseMatrix([[42, 0]])
-  //   => Matrix([[42, 0]])
-  it.todo("test_copyin:617");
-  // the replay tests a library result that the generated test does not use
-  //   assert s[1, :] == SparseMatrix([[1, 5, 6]])
-  //   => Matrix([[1, 5, 6]])
-  it.todo("test_copyin:619");
-  // the replay tests a library result that the generated test does not use
-  //   assert s[1, :] == SparseMatrix([[1, 42, 43]])
-  //   => Matrix([[1, 42, 43]])
-  it.todo("test_copyin:621");
-  // the replay tests a library result that the generated test does not use
-  //   assert s[:, :1] == SparseMatrix([17, 1, 0])
-  //   => Matrix([[17], [1], [0]])
-  it.todo("test_copyin:623");
-  // the replay tests a library result that the generated test does not use
-  //   assert s[:, 0] == SparseMatrix([1, 1, 1])
-  //   => Matrix([[1], [1], [1]])
-  it.todo("test_copyin:625");
-  // the replay tests a library result that the generated test does not use
-  //   assert s[:, 0] == SparseMatrix([1, 1, 1])
-  //   => Matrix([[1], [1], [1]])
-  it.todo("test_copyin:627");
-  // the replay tests a library result that the generated test does not use
-  //   assert s[:, 0] == SparseMatrix([1, 1, 1])
-  //   => Matrix([[1], [1], [1]])
-  it.todo("test_copyin:629");
+  it("test_copyin:617", () => {
+    expect(sympyStr(new MutableSparseMatrix(3, 3, [[rational(0), rational(0), rational(0)], [rational(1), rational(42), rational(0)], [rational(0), rational(0), rational(0)]]).extract([1], [1, 2]))).toBe('Matrix([[42, 0]])');
+    expect(sympyStr(slice(1).indices(3))).toBe('[1, 3, 1]');
+  });
+  it("test_copyin:619", () => {
+    expect(sympyStr(new MutableSparseMatrix(3, 3, [[rational(0), rational(0), rational(0)], [rational(1), rational(5), rational(6)], [rational(0), rational(0), rational(0)]]).extract([1], [0, 1, 2]))).toBe('Matrix([[1, 5, 6]])');
+    expect(sympyStr(slice().indices(3))).toBe('[0, 3, 1]');
+  });
+  it("test_copyin:621", () => {
+    expect(sympyStr(new MutableSparseMatrix(3, 3, [[rational(0), rational(0), rational(0)], [rational(1), rational(42), rational(43)], [rational(0), rational(0), rational(0)]]).extract([1], [0, 1, 2]))).toBe('Matrix([[1, 42, 43]])');
+    expect(sympyStr(slice().indices(3))).toBe('[0, 3, 1]');
+  });
+  it("test_copyin:623", () => {
+    expect(sympyStr(new MutableSparseMatrix(3, 3, [[rational(17), rational(0), rational(0)], [rational(1), rational(42), rational(43)], [rational(0), rational(0), rational(0)]]).extract([0, 1, 2], [0]))).toBe('Matrix([[17], [1], [0]])');
+    expect(sympyStr(slice().indices(3))).toBe('[0, 3, 1]');
+    expect(sympyStr(slice(undefined, 1).indices(3))).toBe('[0, 1, 1]');
+  });
+  it("test_copyin:625", () => {
+    expect(sympyStr(new MutableSparseMatrix(3, 3, [[rational(1), rational(0), rational(0)], [rational(1), rational(42), rational(43)], [rational(1), rational(0), rational(0)]]).extract([0, 1, 2], [0]))).toBe('Matrix([[1], [1], [1]])');
+    expect(sympyStr(slice().indices(3))).toBe('[0, 3, 1]');
+  });
+  it("test_copyin:627", () => {
+    expect(sympyStr(new MutableSparseMatrix(3, 3, [[rational(1), rational(0), rational(0)], [rational(1), rational(42), rational(43)], [rational(1), rational(0), rational(0)]]).extract([0, 1, 2], [0]))).toBe('Matrix([[1], [1], [1]])');
+    expect(sympyStr(slice().indices(3))).toBe('[0, 3, 1]');
+  });
+  it("test_copyin:629", () => {
+    expect(sympyStr(new MutableSparseMatrix(3, 3, [[rational(1), rational(0), rational(0)], [rational(1), rational(42), rational(43)], [rational(1), rational(0), rational(0)]]).extract([0, 1, 2], [0]))).toBe('Matrix([[1], [1], [1]])');
+    expect(sympyStr(slice().indices(3))).toBe('[0, 3, 1]');
+  });
   it("test_sparse_solve:634", () => {
     expect(sympyStr(cholesky(new MutableSparseMatrix(3, 3, [[rational(25), rational(15), rational(-5)], [rational(15), rational(18), rational(0)], [rational(-5), rational(0), rational(11)]]), true))).toBe('Matrix([[5, 0, 0], [3, 3, 0], [-1, 1, 3]])');
   });

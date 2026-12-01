@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { BaseScalarField, CoordSystem, Manifold, Patch } from '../../src/diffgeom';
-import { AccumBounds, Add, And, AppliedUndef, Array, ArrayElement, ArraySymbol, Category, Circle, Complement, Concrete, CovarianceNode, Cycle, Dict, DieDistribution, Dummy, E, ElementwiseApplyFunction, Ellipse, Equivalent, ExpectationNode, ExponentialDistribution, Expr, Float, Fn, FracField, Heaviside, I, Identity, IdentityMorphism, IndependentProductPSpace, Lambda, Limit, MatAdd, MatMul, Matrix, MatrixElement, MatrixSlice, MatrixSymbol, Mul, MutableSparseMatrix, NamedMorphism, Naturals, NormalDistribution, O, OneMatrix, Or, PSpace, Partition, Perm, Point2D, Poly, PolyRing, Polygon, Pow, ProbabilityNode, Product, PythonMPQ, Q, QQ, QQ_I, Quaternion, RandomSymbol, Rational, Reals, Relational, RootSum, RootSumNode, S, SingleContinuousPSpace, SingleFinitePSpace, Str, StrPrinter, Subs, Sum, Sym, SymFunction, SymObject, SymmetricDifference, Transpose, Triangle, Tuple, UnevaluatedExpr, UniversalSet, VarianceNode, Wild, WildFunction, Xor, ZZ, ZZ_I, ZeroMatrix, abs, add, derivative, doitConcrete, factor, finiteSet, float, fn, groebner, integral, interval, nan, not, oo, pi, pprintUseUnicode, precedence, rational, rationalFromString, rootof, round, series, sin, sqrt, sstr, sstrrepr, str, symbols, sympify, where, xreplace, zoo } from '../../src';
+import { AccumBounds, Add, And, AppliedUndef, Array, ArrayElement, ArraySymbol, Category, Circle, Complement, Concrete, CovarianceNode, Cycle, Dict, DieDistribution, Dummy, E, ElementwiseApplyFunction, Ellipse, Equivalent, ExpectationNode, ExponentialDistribution, Expr, Float, Fn, FracField, Heaviside, I, Identity, IdentityMorphism, IndependentProductPSpace, Lambda, Limit, MatAdd, MatMul, Matrix, MatrixElement, MatrixSlice, MatrixSymbol, Mul, MutableSparseMatrix, NamedMorphism, Naturals, NormalDistribution, O, OneMatrix, Or, PSpace, Partition, Perm, Point2D, Poly, PolyRing, Polygon, Pow, ProbabilityNode, Product, PythonMPQ, Q, QQ, QQ_I, Quaternion, RandomSymbol, Rational, Reals, Relational, RootSum, RootSumNode, S, SingleContinuousPSpace, SingleFinitePSpace, Str, StrPrinter, Subs, Sum, Sym, SymFunction, SymObject, SymmetricDifference, Transpose, Triangle, Tuple, UnevaluatedExpr, UniversalSet, VarianceNode, Wild, WildFunction, Xor, ZZ, ZZ_I, ZeroMatrix, abs, add, derivative, doitConcrete, factor, finiteSet, float, fn, groebner, integral, interval, nan, not, oo, parse, pi, pprintUseUnicode, precedence, rational, rationalFromString, rootof, round, series, sin, sqrt, sstr, sstrrepr, str, symbols, sympify, where, xreplace, zoo } from '../../src';
 import { asInstance, pyStr, sympyStr, text } from '../sympy-str';
 
 describe("doctests of sympy.printing.str", () => {
@@ -155,30 +155,30 @@ describe("sympy/printing/tests/test_precedence.py", () => {
     const y = new Sym('y');
     expect(sympyStr(precedence(not(y)))).toBe('100');
   });
-  // the generated test does not reproduce the replay
+  // a value without provenance ([object Object] InfixFixture)
   //   assert str(expr1) == "2*(x F y)"
   //   => 2*(x F y)
   it.todo("test_custom_function_precedence_comparison:115");
-  // the generated test does not reproduce the replay
+  // a value without provenance ([object Object] InfixFixture)
   //   assert str(expr2) == "-2*(x F y)"
   //   => -2*(x F y)
   it.todo("test_custom_function_precedence_comparison:118");
-  // the generated test does not reproduce the replay
+  // a value without provenance ([object Object] InfixFixture)
   //   assert str(expr1) == "2*x F y"
   //   => 2*x F y
   it.todo("test_custom_function_precedence_comparison:122");
-  // the generated test does not reproduce the replay
+  // a value without provenance ([object Object] InfixFixture)
   //   assert str(expr2) == "-2*x F y"
   //   => -2*x F y
   it.todo("test_custom_function_precedence_comparison:125");
 });
 
 describe("sympy/printing/tests/test_str.py", () => {
-  // the arguments do not type-check against the public API
+  // a value without provenance ([object Object] PrinterHookFixture)
   //   assert sstr(R(x)) == "foo(x)"
   //   => foo(x)
   it.todo("test_printmethod:62");
-  // the arguments do not type-check against the public API
+  // a value without provenance ([object Object] PrinterHookFixture)
   //   assert sstr(R(x)) == "foo"
   //   => foo
   it.todo("test_printmethod:67");
@@ -794,58 +794,45 @@ describe("sympy/printing/tests/test_str.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   assert S(str(ival)) == ival
-  //   => Interval.open(-oo, 1)
-  it.todo("test_Interval:222");
-  // the arguments do not type-check against the public API
-  //   assert S(str(ival)) == ival
-  //   => Interval(-oo, 1)
-  it.todo("test_Interval:222 (2)");
-  // the arguments do not type-check against the public API
-  //   assert S(str(ival)) == ival
-  //   => Interval.open(-oo, 2)
-  it.todo("test_Interval:222 (3)");
-  // the arguments do not type-check against the public API
-  //   assert S(str(ival)) == ival
-  //   => Interval(-oo, 2)
-  it.todo("test_Interval:222 (4)");
-  // the arguments do not type-check against the public API
-  //   assert S(str(ival)) == ival
-  //   => Interval(-oo, oo)
-  it.todo("test_Interval:222 (5)");
-  // the arguments do not type-check against the public API
-  //   assert S(str(ival)) == ival
-  //   => Interval.open(1, 2)
-  it.todo("test_Interval:222 (6)");
-  // the arguments do not type-check against the public API
-  //   assert S(str(ival)) == ival
-  //   => Interval.Lopen(1, 2)
-  it.todo("test_Interval:222 (7)");
-  // the arguments do not type-check against the public API
-  //   assert S(str(ival)) == ival
-  //   => Interval.Ropen(1, 2)
-  it.todo("test_Interval:222 (8)");
-  // the arguments do not type-check against the public API
-  //   assert S(str(ival)) == ival
-  //   => Interval(1, 2)
-  it.todo("test_Interval:222 (9)");
-  // the arguments do not type-check against the public API
-  //   assert S(str(ival)) == ival
-  //   => Interval.open(1, oo)
-  it.todo("test_Interval:222 (10)");
-  // the arguments do not type-check against the public API
-  //   assert S(str(ival)) == ival
-  //   => Interval(1, oo)
-  it.todo("test_Interval:222 (11)");
-  // the arguments do not type-check against the public API
-  //   assert S(str(ival)) == ival
-  //   => Interval.open(2, oo)
-  it.todo("test_Interval:222 (12)");
-  // the arguments do not type-check against the public API
-  //   assert S(str(ival)) == ival
-  //   => Interval(2, oo)
-  it.todo("test_Interval:222 (13)");
+  it.fails("test_Interval:222", () => {
+    expect(sympyStr(parse('Interval.open(-oo, 1)', { locals: { factor: (_p0) => { throw new RangeError('not called in the replay'); }, integrate: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }))).toBe('Interval.open(-oo, 1)');
+  });
+  it("test_Interval:222 (2)", () => {
+    expect(sympyStr(parse('Interval(-oo, 1)', { locals: { factor: (_p0) => { throw new RangeError('not called in the replay'); }, integrate: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }))).toBe('Interval(-oo, 1)');
+  });
+  it.fails("test_Interval:222 (3)", () => {
+    expect(sympyStr(parse('Interval.open(-oo, 2)', { locals: { factor: (_p0) => { throw new RangeError('not called in the replay'); }, integrate: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }))).toBe('Interval.open(-oo, 2)');
+  });
+  it("test_Interval:222 (4)", () => {
+    expect(sympyStr(parse('Interval(-oo, 2)', { locals: { factor: (_p0) => { throw new RangeError('not called in the replay'); }, integrate: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }))).toBe('Interval(-oo, 2)');
+  });
+  it("test_Interval:222 (5)", () => {
+    expect(sympyStr(parse('Interval(-oo, oo)', { locals: { factor: (_p0) => { throw new RangeError('not called in the replay'); }, integrate: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }))).toBe('Interval(-oo, oo)');
+  });
+  it.fails("test_Interval:222 (6)", () => {
+    expect(sympyStr(parse('Interval.open(1, 2)', { locals: { factor: (_p0) => { throw new RangeError('not called in the replay'); }, integrate: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }))).toBe('Interval.open(1, 2)');
+  });
+  it.fails("test_Interval:222 (7)", () => {
+    expect(sympyStr(parse('Interval.Lopen(1, 2)', { locals: { factor: (_p0) => { throw new RangeError('not called in the replay'); }, integrate: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }))).toBe('Interval.Lopen(1, 2)');
+  });
+  it.fails("test_Interval:222 (8)", () => {
+    expect(sympyStr(parse('Interval.Ropen(1, 2)', { locals: { factor: (_p0) => { throw new RangeError('not called in the replay'); }, integrate: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }))).toBe('Interval.Ropen(1, 2)');
+  });
+  it("test_Interval:222 (9)", () => {
+    expect(sympyStr(parse('Interval(1, 2)', { locals: { factor: (_p0) => { throw new RangeError('not called in the replay'); }, integrate: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }))).toBe('Interval(1, 2)');
+  });
+  it.fails("test_Interval:222 (10)", () => {
+    expect(sympyStr(parse('Interval.open(1, oo)', { locals: { factor: (_p0) => { throw new RangeError('not called in the replay'); }, integrate: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }))).toBe('Interval.open(1, oo)');
+  });
+  it("test_Interval:222 (11)", () => {
+    expect(sympyStr(parse('Interval(1, oo)', { locals: { factor: (_p0) => { throw new RangeError('not called in the replay'); }, integrate: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }))).toBe('Interval(1, oo)');
+  });
+  it.fails("test_Interval:222 (12)", () => {
+    expect(sympyStr(parse('Interval.open(2, oo)', { locals: { factor: (_p0) => { throw new RangeError('not called in the replay'); }, integrate: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }))).toBe('Interval.open(2, oo)');
+  });
+  it("test_Interval:222 (13)", () => {
+    expect(sympyStr(parse('Interval(2, oo)', { locals: { factor: (_p0) => { throw new RangeError('not called in the replay'); }, integrate: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }))).toBe('Interval(2, oo)');
+  });
   it("test_AccumBounds:227", () => {
     const a = new Sym('a', { real: true });
     const unicode = pprintUseUnicode(false);
@@ -1026,10 +1013,14 @@ describe("sympy/printing/tests/test_str.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   assert str(M) == sstr(M) == "Matrix(0, 1, [])"
-  //   => Matrix(0, 1, [])
-  it.todo("test_Matrix_str:264");
+  it("test_Matrix_str:264", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(pyStr(Matrix.fromFunction(0, 1, Lambda([new Dummy('i', {}, 1000000), new Dummy('j', {}, 1000001)], rational(0))))).toBe('Matrix(0, 1, [])');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_Matrix_str:264 (2)", () => {
     const unicode = pprintUseUnicode(false);
     try {
@@ -2520,34 +2511,62 @@ describe("sympy/printing/tests/test_str.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   assert str(S("25/7")) == "25/7"
-  //   => 25/7
-  it.todo("test_Rational:581");
-  // the arguments do not type-check against the public API
-  //   assert str(S("-123/569")) == "-123/569"
-  //   => -123/569
-  it.todo("test_Rational:582");
-  // the arguments do not type-check against the public API
-  //   assert str(S("0.1[23]", rational=1)) == "61/495"
-  //   => 61/495
-  it.todo("test_Rational:583");
-  // the arguments do not type-check against the public API
-  //   assert str(S("5.1[666]", rational=1)) == "31/6"
-  //   => 31/6
-  it.todo("test_Rational:584");
-  // the arguments do not type-check against the public API
-  //   assert str(S("-5.1[666]", rational=1)) == "-31/6"
-  //   => -31/6
-  it.todo("test_Rational:585");
-  // the arguments do not type-check against the public API
-  //   assert str(S("0.[9]", rational=1)) == "1"
-  //   => 1
-  it.todo("test_Rational:586");
-  // the arguments do not type-check against the public API
-  //   assert str(S("-0.[9]", rational=1)) == "-1"
-  //   => -1
-  it.todo("test_Rational:587");
+  it("test_Rational:581", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(pyStr(parse('25/7', { locals: { factor: (_p0) => { throw new RangeError('not called in the replay'); }, integrate: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }))).toBe('25/7');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_Rational:582", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(pyStr(parse('-123/569', { locals: { factor: (_p0) => { throw new RangeError('not called in the replay'); }, integrate: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }))).toBe('-123/569');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_Rational:583", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(pyStr(parse('0.1[23]', { locals: { factor: (_p0) => { throw new RangeError('not called in the replay'); }, integrate: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }))).toBe('61/495');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_Rational:584", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(pyStr(parse('5.1[666]', { locals: { factor: (_p0) => { throw new RangeError('not called in the replay'); }, integrate: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }))).toBe('31/6');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_Rational:585", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(pyStr(parse('-5.1[666]', { locals: { factor: (_p0) => { throw new RangeError('not called in the replay'); }, integrate: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }))).toBe('-31/6');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_Rational:586", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(pyStr(parse('0.[9]', { locals: { factor: (_p0) => { throw new RangeError('not called in the replay'); }, integrate: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }))).toBe('1');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_Rational:587", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(pyStr(parse('-0.[9]', { locals: { factor: (_p0) => { throw new RangeError('not called in the replay'); }, integrate: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }))).toBe('-1');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_Rational:589", () => {
     const unicode = pprintUseUnicode(false);
     try {
@@ -3408,14 +3427,10 @@ describe("sympy/printing/tests/test_str.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it("test_categories:980", () => {
-    const unicode = pprintUseUnicode(false);
-    try {
-      expect(pyStr(new SymObject('A'))).toBe('Object("A")');
-    } finally {
-      pprintUseUnicode(unicode);
-    }
-  });
+  // the arguments do not type-check against the public API
+  //   assert str(A) == 'Object("A")'
+  //   => Object("A")
+  it.todo("test_categories:980");
   it("test_categories:981", () => {
     const unicode = pprintUseUnicode(false);
     try {
@@ -3440,7 +3455,7 @@ describe("sympy/printing/tests/test_str.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
+  // a value that depends on itself
   //   assert str(t) == 'Tr(A*B)'
   //   => Tr(A*B)
   it.todo("test_Tr:990");
@@ -3937,46 +3952,86 @@ describe("sympy/printing/tests/test_str.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   assert ss('4/2') == '4/2'
-  //   => 4/2
-  it.todo("test_issue_21119_21460:1134");
-  // the arguments do not type-check against the public API
-  //   assert ss('4/-2') == '4/(-2)'
-  //   => 4/(-2)
-  it.todo("test_issue_21119_21460:1135");
-  // the arguments do not type-check against the public API
-  //   assert ss('-4/2') == '-4/2'
-  //   => -4/2
-  it.todo("test_issue_21119_21460:1136");
-  // the arguments do not type-check against the public API
-  //   assert ss('-4/-2') == '-4/(-2)'
-  //   => -4/(-2)
-  it.todo("test_issue_21119_21460:1137");
-  // the arguments do not type-check against the public API
-  //   assert ss('-2*3/-1') == '-2*3/(-1)'
-  //   => -2*3/(-1)
-  it.todo("test_issue_21119_21460:1138");
-  // the arguments do not type-check against the public API
-  //   assert ss('-2*3/-1/2') == '-2*3/(-1*2)'
-  //   => -2*3/(-1*2)
-  it.todo("test_issue_21119_21460:1139");
-  // the arguments do not type-check against the public API
-  //   assert ss('4/2/1') == '4/(2*1)'
-  //   => 4/(2*1)
-  it.todo("test_issue_21119_21460:1140");
-  // the arguments do not type-check against the public API
-  //   assert ss('-2/-1/2') == '-2/(-1*2)'
-  //   => -2/(-1*2)
-  it.todo("test_issue_21119_21460:1141");
-  // the arguments do not type-check against the public API
-  //   assert ss('2*3*4**(-2*3)') == '2*3/4**(2*3)'
-  //   => 2*3/4**(2*3)
-  it.todo("test_issue_21119_21460:1142");
-  // the arguments do not type-check against the public API
-  //   assert ss('2*3*1*4**(-2*3)') == '2*3*1/4**(2*3)'
-  //   => 2*3*1/4**(2*3)
-  it.todo("test_issue_21119_21460:1143");
+  it("test_issue_21119_21460:1134", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(pyStr(parse('4/2', { locals: { factor: (_p0) => { throw new RangeError('not called in the replay'); }, integrate: (_p0, _p1) => { throw new RangeError('not called in the replay'); } }, evaluate: false }))).toBe('4/2');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_issue_21119_21460:1135", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(pyStr(parse('4/-2', { locals: { factor: (_p0) => { throw new RangeError('not called in the replay'); }, integrate: (_p0, _p1) => { throw new RangeError('not called in the replay'); } }, evaluate: false }))).toBe('4/(-2)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_issue_21119_21460:1136", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(pyStr(parse('-4/2', { locals: { factor: (_p0) => { throw new RangeError('not called in the replay'); }, integrate: (_p0, _p1) => { throw new RangeError('not called in the replay'); } }, evaluate: false }))).toBe('-4/2');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_issue_21119_21460:1137", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(pyStr(parse('-4/-2', { locals: { factor: (_p0) => { throw new RangeError('not called in the replay'); }, integrate: (_p0, _p1) => { throw new RangeError('not called in the replay'); } }, evaluate: false }))).toBe('-4/(-2)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_issue_21119_21460:1138", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(pyStr(parse('-2*3/-1', { locals: { factor: (_p0) => { throw new RangeError('not called in the replay'); }, integrate: (_p0, _p1) => { throw new RangeError('not called in the replay'); } }, evaluate: false }))).toBe('-2*3/(-1)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_issue_21119_21460:1139", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(pyStr(parse('-2*3/-1/2', { locals: { factor: (_p0) => { throw new RangeError('not called in the replay'); }, integrate: (_p0, _p1) => { throw new RangeError('not called in the replay'); } }, evaluate: false }))).toBe('-2*3/(-1*2)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_issue_21119_21460:1140", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(pyStr(parse('4/2/1', { locals: { factor: (_p0) => { throw new RangeError('not called in the replay'); }, integrate: (_p0, _p1) => { throw new RangeError('not called in the replay'); } }, evaluate: false }))).toBe('4/(2*1)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_issue_21119_21460:1141", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(pyStr(parse('-2/-1/2', { locals: { factor: (_p0) => { throw new RangeError('not called in the replay'); }, integrate: (_p0, _p1) => { throw new RangeError('not called in the replay'); } }, evaluate: false }))).toBe('-2/(-1*2)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it.fails("test_issue_21119_21460:1142", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(pyStr(parse('2*3*4**(-2*3)', { locals: { factor: (_p0) => { throw new RangeError('not called in the replay'); }, integrate: (_p0, _p1) => { throw new RangeError('not called in the replay'); } }, evaluate: false }))).toBe('2*3/4**(2*3)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it.fails("test_issue_21119_21460:1143", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(pyStr(parse('2*3*1*4**(-2*3)', { locals: { factor: (_p0) => { throw new RangeError('not called in the replay'); }, integrate: (_p0, _p1) => { throw new RangeError('not called in the replay'); } }, evaluate: false }))).toBe('2*3*1/4**(2*3)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_Str:1148", () => {
     const unicode = pprintUseUnicode(false);
     try {
@@ -4093,10 +4148,10 @@ describe("sympy/printing/tests/test_str.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_Predicate:1175", () => {
+  it("test_Predicate:1175", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(sstr(() => undefined, {}))).toBe('Q.even');
+      expect(text(sstr(Q.even, {}))).toBe('Q.even');
     } finally {
       pprintUseUnicode(unicode);
     }

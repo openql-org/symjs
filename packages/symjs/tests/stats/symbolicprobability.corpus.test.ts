@@ -32,6 +32,10 @@ describe("doctests of sympy.stats.symbolic_probability", () => {
     const sigma = new Sym('sigma', { positive: true });
     expect(sympyStr(rewrite(new CentralMomentNode([new RandomSymbol(X, new SingleContinuousPSpace([X, new NormalDistribution([mu, sigma])])), rational(4)]), 'Integral', { pattern: [], deep: true, hints: {} }))).toBe('Integral(sqrt(2)*(X - Integral(sqrt(2)*X*exp(-(X - mu)**2/(2*sigma**2))/(2*sqrt(pi)*sigma), (X, -oo, oo)))**4*exp(-(X - mu)**2/(2*sigma**2))/(2*sqrt(pi)*sigma), (X, -oo, oo))');
   });
+  it("cexpr", () => {
+    const [X, Y] = symbols('X Y');
+    expect(sympyStr(Covariance(new RandomSymbol(X, new SingleContinuousPSpace([X, new NormalDistribution([rational(3), rational(2)])])), new RandomSymbol(Y, new SingleContinuousPSpace([Y, new NormalDistribution([rational(0), rational(1)])]))))).toBe('Covariance(X, Y)');
+  });
   it("cexpr.evaluate_integral()", () => {
     const [X, Y] = symbols('X Y');
     expect(sympyStr(new CovarianceNode([new RandomSymbol(X, new SingleContinuousPSpace([X, new NormalDistribution([rational(3), rational(2)])])), new RandomSymbol(Y, new SingleContinuousPSpace([Y, new NormalDistribution([rational(0), rational(1)])]))]).evaluateIntegral())).toBe('0');
@@ -155,6 +159,10 @@ describe("doctests of sympy.stats.symbolic_probability", () => {
     const sigma = new Sym('sigma', { positive: true });
     expect(sympyStr(rewrite(new MomentNode([new RandomSymbol(X, new SingleContinuousPSpace([X, new NormalDistribution([mu, sigma])])), rational(3), rational(1)]), 'Integral', { pattern: [], deep: true, hints: {} }))).toBe('Integral(sqrt(2)*(X - 1)**3*exp(-(X - mu)**2/(2*sigma**2))/(2*sqrt(pi)*sigma), (X, -oo, oo))');
   });
+  it("prob", () => {
+    const X = new Sym('X');
+    expect(sympyStr(Probability(Relational(new RandomSymbol(X, new SingleContinuousPSpace([X, new NormalDistribution([rational(0), rational(1)])])), rational(1), '>', { evaluate: false })))).toBe('Probability(X > 1)');
+  });
   it("prob.rewrite(Integral)", () => {
     const X = new Sym('X');
     expect(sympyStr(rewrite(new ProbabilityNode([Relational(new RandomSymbol(X, new SingleContinuousPSpace([X, new NormalDistribution([rational(0), rational(1)])])), rational(1), '>', { evaluate: false })]), 'Integral', { pattern: [], deep: true, hints: {} }))).toBe('Integral(sqrt(2)*exp(-_z**2/2)/(2*sqrt(pi)), (_z, 1, oo))');
@@ -216,14 +224,6 @@ describe("doctests of sympy.stats.symbolic_probability", () => {
     const mu = new Sym('mu', { positive: true });
     const sigma = new Sym('sigma', { positive: true });
     expect(sympyStr(expand(new VarianceNode([add(new RandomSymbol(X, new SingleContinuousPSpace([X, new NormalDistribution([mu, sigma])])), new RandomSymbol(Y, new SingleContinuousPSpace([Y, new NormalDistribution([rational(0), rational(1)])])))]), {}))).toBe('2*Covariance(X, Y) + Variance(X) + Variance(Y)');
-  });
-  it("cexpr", () => {
-    const [X, Y] = symbols('X Y');
-    expect(sympyStr(Covariance(new RandomSymbol(X, new SingleContinuousPSpace([X, new NormalDistribution([rational(3), rational(2)])])), new RandomSymbol(Y, new SingleContinuousPSpace([Y, new NormalDistribution([rational(0), rational(1)])]))))).toBe('Covariance(X, Y)');
-  });
-  it("prob", () => {
-    const X = new Sym('X');
-    expect(sympyStr(Probability(Relational(new RandomSymbol(X, new SingleContinuousPSpace([X, new NormalDistribution([rational(0), rational(1)])])), rational(1), '>', { evaluate: false })))).toBe('Probability(X > 1)');
   });
 });
 

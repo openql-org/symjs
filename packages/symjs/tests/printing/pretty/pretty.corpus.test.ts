@@ -6,8 +6,8 @@
 import { describe, expect, it } from 'vitest';
 import { DiagramGrid } from '../../../src/categories';
 import { BaseScalarField, CoordSystem, Differential, Manifold, Patch, R2R, WedgeProduct } from '../../../src/diffgeom';
-import { Add, Adjoint, And, AppliedUndef, Array, Basic, BasicNode, BlockMatrix, CRootOf, CartesianComplexRegion, Category, Complexes, CompositeMorphism, ConditionSet, ConditionalFiniteDomain, Contains, CoordSys3D, CovarianceNode, Cross, Curl, Cycle, Determinant, Diagram, Dict, DiracDelta, Divergence, Dot, DotProduct, Dummy, E, ElementwiseApplyFunction, EmptySet, Equivalent, ExpectationNode, Expr, Float, FourierSeries, FracField, GF, Gradient, GroebnerBasis, HadamardPower, Heaviside, I, ITE, Identity, IdentityMorphism, ImageSet, ImmutableSparseNDimArray, Implies, Integers, Inverse, KroneckerDelta, KroneckerProduct, Lambda, LambertW, Laplacian, Limit, MatAdd, MatMul, MatPow, Matrix, MatrixElement, MatrixSlice, MatrixSymbol, Mod, Mul, MutableDenseMatrix, MutableDenseNDimArray, MutableSparseNDimArray, NamedMorphism, Nand, Naturals, Naturals0, Nor, NormalDistribution, NotImplementedError, O, OneMatrix, Or, PartialDerivative, Perm, Point2D, PolarComplexRegion, PolyRing, PolynomialRing, PolynomialRingBase, Pow, PrettyTuple, ProbabilityNode, Product, ProductContinuousDomain, ProductSet, QQ, QuotientModule, QuotientRing, RR, RandomSymbol, Range, Rational, Ray2D, Reals, Relational, RootSumNode, S, Segment2D, SeqAddNode, SeqFormula, SeqMulNode, SeqPer, SetExpression, SetOp, SingleContinuousDomain, SingleContinuousPSpace, SingleFiniteDomain, SingularityFunction, SubModule, Subs, Sum, Sym, SymFunction, SymObject, SymmetricDifferenceNode, TensAdd, Tensor, TensorElement, TensorHead, TensorIndex, TensorIndexType, TensorProduct, TensorSymmetry, Trace, Transpose, Tuple, UnevaluatedExpr, UniversalSet, VarianceNode, VectorAdd, VectorMul, Xor, ZZ, ZeroMatrix, bell, center, centerAccent, defineFunction, derivative, finiteSet, fn, fps, homomorphism, hyper, integral, interval, meijerg, mul, not, oo, pi, piecewise, pprintUseUnicode, pretty, rational, rebuild, sstr, str, symbols, sympifyMatrix, xreplace } from '../../../src';
-import { at, text } from '../../sympy-str';
+import { Add, Adjoint, And, AppliedUndef, Array, Basic, BasicNode, BlockMatrix, CRootOf, CartesianComplexRegion, Category, Complexes, CompositeMorphism, ConditionSet, ConditionalFiniteDomain, Contains, CoordSys3D, CovarianceNode, Cross, Curl, Cycle, Determinant, Diagram, Dict, DiracDelta, Divergence, Dot, DotProduct, Dummy, E, ElementwiseApplyFunction, EmptySet, Equivalent, ExpectationNode, Expr, Float, FourierSeries, FracField, GF, Gradient, GroebnerBasis, HadamardPower, Heaviside, I, ITE, Identity, IdentityMorphism, ImageSet, ImmutableSparseNDimArray, Implies, Integers, Inverse, KroneckerDelta, KroneckerProduct, Lambda, LambertW, Laplacian, Limit, MatAdd, MatMul, MatPow, Matrix, MatrixElement, MatrixSlice, MatrixSymbol, Mod, Mul, MutableDenseMatrix, MutableDenseNDimArray, MutableSparseNDimArray, NamedMorphism, Nand, Naturals, Naturals0, Nor, NormalDistribution, NotImplementedError, O, OneMatrix, Or, PartialDerivative, Perm, Point2D, PolarComplexRegion, PolyRing, PolynomialRing, PolynomialRingBase, Pow, PrettyTuple, ProbabilityNode, Product, ProductContinuousDomain, ProductSet, QQ, QuotientModule, QuotientRing, RR, RandomSymbol, Range, Rational, Ray2D, Reals, Relational, RootSumNode, S, Segment2D, SeqAddNode, SeqFormula, SeqMulNode, SeqPer, SetExpression, SetOp, SingleContinuousDomain, SingleContinuousPSpace, SingleFiniteDomain, SingularityFunction, SubModule, Subs, Sum, Sym, SymFunction, SymObject, SymmetricDifferenceNode, TensAdd, Tensor, TensorElement, TensorHead, TensorIndex, TensorIndexType, TensorProduct, TensorSymmetry, Trace, Transpose, Tuple, UnevaluatedExpr, UniversalSet, VarianceNode, VectorAdd, VectorMul, Xor, ZZ, ZeroMatrix, bell, center, centerAccent, defineFunction, derivative, finiteSet, fn, fps, homomorphism, hyper, integral, interval, isCombining, meijerg, mul, not, oo, pi, piecewise, pprintUseUnicode, pretty, rational, rebuild, sstr, str, symbols, sympifyMatrix, xreplace } from '../../../src';
+import { at, sympyStr, text } from '../../sympy-str';
 
 describe("sympy/printing/pretty/tests/test_pretty.py", () => {
   it("test_pretty_ascii_str:277", () => {
@@ -8913,11 +8913,11 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
+  // a value that depends on itself
   //   assert pretty(t) == r'Tr(A*B)'
   //   => Tr(A*B)
   it.todo("test_Tr:6892");
-  // the arguments do not type-check against the public API
+  // a value that depends on itself
   //   assert upretty(t) == 'Tr(A⋅B)'
   //   => Tr(A⋅B)
   it.todo("test_Tr:6893");
@@ -9374,7 +9374,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const [x, y, t] = symbols('x y t');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(VectorMul(new Pow(new Mul([x, new Pow(y, rational(-1))]), t), at(CoordSys3D('e', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 1)), { useUnicode: true, wrapLine: false }))).toBe('\u239b   t\u239e    \n\u239c\u239bx\u239e \u239f j_e\n\u239c\u239c\u2500\u239f \u239f    \n\u239d\u239dy\u23a0 \u23a0    ');
+      expect(text(pretty(VectorMul(new Pow(new Mul([x, new Pow(y, rational(-1))]), t), at(CoordSys3D('e', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseVectors(), 1)), { useUnicode: true, wrapLine: false }))).toBe('\u239b   t\u239e    \n\u239c\u239bx\u239e \u239f j_e\n\u239c\u239c\u2500\u239f \u239f    \n\u239d\u239dy\u23a0 \u23a0    ');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -9383,7 +9383,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const y = new Sym('y');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(VectorMul(new Pow(y, rational(-1)), at(CoordSys3D('e', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 1)), { useUnicode: true, wrapLine: false }))).toBe('\u239b1\u239e    \n\u239c\u2500\u239f j_e\n\u239dy\u23a0    ');
+      expect(text(pretty(VectorMul(new Pow(y, rational(-1)), at(CoordSys3D('e', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseVectors(), 1)), { useUnicode: true, wrapLine: false }))).toBe('\u239b1\u239e    \n\u239c\u2500\u239f j_e\n\u239dy\u23a0    ');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -9433,7 +9433,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
   it("test_vector_expr_pretty_printing:7245", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(new Cross(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 0), VectorAdd(VectorMul(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseScalars(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 0)), VectorMul(rational(3), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseScalars(), 1), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 1)))), { useUnicode: true, wrapLine: false }))).toBe('(i_A)\u00d7((x_A) i_A + (3\u22c5y_A) j_A)');
+      expect(text(pretty(new Cross(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseVectors(), 0), VectorAdd(VectorMul(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseScalars(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseVectors(), 0)), VectorMul(rational(3), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseScalars(), 1), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseVectors(), 1)))), { useUnicode: true, wrapLine: false }))).toBe('(i_A)\u00d7((x_A) i_A + (3\u22c5y_A) j_A)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -9442,7 +9442,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(new Mul([x, new Cross(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 1))]), { useUnicode: true, wrapLine: false }))).toBe('x\u22c5(i_A)\u00d7(j_A)');
+      expect(text(pretty(new Mul([x, new Cross(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseVectors(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseVectors(), 1))]), { useUnicode: true, wrapLine: false }))).toBe('x\u22c5(i_A)\u00d7(j_A)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -9450,7 +9450,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
   it("test_vector_expr_pretty_printing:7248", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(Curl(VectorAdd(VectorMul(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseScalars(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 0)), VectorMul(rational(3), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseScalars(), 1), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 1)))), { useUnicode: true, wrapLine: false }))).toBe('\u2207\u00d7((x_A) i_A + (3\u22c5y_A) j_A)');
+      expect(text(pretty(Curl(VectorAdd(VectorMul(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseScalars(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseVectors(), 0)), VectorMul(rational(3), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseScalars(), 1), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseVectors(), 1)))), { useUnicode: true, wrapLine: false }))).toBe('\u2207\u00d7((x_A) i_A + (3\u22c5y_A) j_A)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -9458,7 +9458,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
   it("test_vector_expr_pretty_printing:7250", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(Divergence(VectorAdd(VectorMul(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseScalars(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 0)), VectorMul(rational(3), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseScalars(), 1), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 1)))), { useUnicode: true, wrapLine: false }))).toBe('\u2207\u22c5((x_A) i_A + (3\u22c5y_A) j_A)');
+      expect(text(pretty(Divergence(VectorAdd(VectorMul(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseScalars(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseVectors(), 0)), VectorMul(rational(3), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseScalars(), 1), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseVectors(), 1)))), { useUnicode: true, wrapLine: false }))).toBe('\u2207\u22c5((x_A) i_A + (3\u22c5y_A) j_A)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -9466,7 +9466,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
   it("test_vector_expr_pretty_printing:7252", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(new Dot(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 0), VectorAdd(VectorMul(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseScalars(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 0)), VectorMul(rational(3), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseScalars(), 1), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 1)))), { useUnicode: true, wrapLine: false }))).toBe('(i_A)\u22c5((x_A) i_A + (3\u22c5y_A) j_A)');
+      expect(text(pretty(new Dot(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseVectors(), 0), VectorAdd(VectorMul(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseScalars(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseVectors(), 0)), VectorMul(rational(3), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseScalars(), 1), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseVectors(), 1)))), { useUnicode: true, wrapLine: false }))).toBe('(i_A)\u22c5((x_A) i_A + (3\u22c5y_A) j_A)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -9474,7 +9474,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
   it("test_vector_expr_pretty_printing:7254", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(Gradient(new Add([new Mul([rational(3), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseScalars(), 1)]), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseScalars(), 0)])), { useUnicode: true, wrapLine: false }))).toBe('\u2207(x_A + 3\u22c5y_A)');
+      expect(text(pretty(Gradient(new Add([new Mul([rational(3), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseScalars(), 1)]), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseScalars(), 0)])), { useUnicode: true, wrapLine: false }))).toBe('\u2207(x_A + 3\u22c5y_A)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -9482,7 +9482,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
   it("test_vector_expr_pretty_printing:7255", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(Laplacian(new Add([new Mul([rational(3), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseScalars(), 1)]), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseScalars(), 0)])), { useUnicode: true, wrapLine: false }))).toBe('\u2206(x_A + 3\u22c5y_A)');
+      expect(text(pretty(Laplacian(new Add([new Mul([rational(3), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseScalars(), 1)]), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseScalars(), 0)])), { useUnicode: true, wrapLine: false }))).toBe('\u2206(x_A + 3\u22c5y_A)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -10409,26 +10409,18 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // no adapter for is_combining
-  //   assert [is_combining(sym) for sym in line] == \
-  //           [False, True, False, False]
-  //   => False
-  it.todo("test_is_combining:7827");
-  // no adapter for is_combining
-  //   assert [is_combining(sym) for sym in line] == \
-  //           [False, True, False, False]
-  //   => True
-  it.todo("test_is_combining:7827 (2)");
-  // no adapter for is_combining
-  //   assert [is_combining(sym) for sym in line] == \
-  //           [False, True, False, False]
-  //   => False
-  it.todo("test_is_combining:7827 (3)");
-  // no adapter for is_combining
-  //   assert [is_combining(sym) for sym in line] == \
-  //           [False, True, False, False]
-  //   => False
-  it.todo("test_is_combining:7827 (4)");
+  it("test_is_combining:7827", () => {
+    expect(sympyStr(isCombining('v'))).toBe('False');
+  });
+  it("test_is_combining:7827 (2)", () => {
+    expect(sympyStr(isCombining('\u0307'))).toBe('True');
+  });
+  it("test_is_combining:7827 (3)", () => {
+    expect(sympyStr(isCombining('_'))).toBe('False');
+  });
+  it("test_is_combining:7827 (4)", () => {
+    expect(sympyStr(isCombining('m'))).toBe('False');
+  });
   it("test_issue_17616:7832", () => {
     const unicode = pprintUseUnicode(false);
     try {
@@ -10651,7 +10643,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
   it("test_center:7969", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(center('1', 2))).toBe('1 ');
+      expect(text(String(center('1', 2)))).toBe('1 ');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -10659,7 +10651,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
   it("test_center:7970", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(center('1', 3))).toBe(' 1 ');
+      expect(text(String(center('1', 3)))).toBe(' 1 ');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -10667,7 +10659,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
   it("test_center:7971", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(center('1', 3, '-'))).toBe('-1-');
+      expect(text(String(center('1', 3, '-')))).toBe('-1-');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -10675,7 +10667,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
   it("test_center:7972", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(center('1', 5, '-'))).toBe('--1--');
+      expect(text(String(center('1', 5, '-')))).toBe('--1--');
     } finally {
       pprintUseUnicode(unicode);
     }

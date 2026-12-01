@@ -11,6 +11,9 @@ describe("doctests of sympy.ntheory.digits", () => {
   it("count_digits(1111339)", () => {
     expect(sympyMatches(countDigits(rational(1111339)), 'defaultdict(<class \'int\'>, {1: 4, 3: 2, 9: 1})')).toBe(true);
   });
+  it("count_digits(_)", () => {
+    expect(sympyMatches(countDigits(rational(250)), 'defaultdict(<class \'int\'>, {2: 1, 5: 1, 0: 1})')).toBe(true);
+  });
   it("count_digits(n, 16)", () => {
     expect(sympyMatches(countDigits(rational(250), rational(16)), 'defaultdict(<class \'int\'>, {15: 1, 10: 1})')).toBe(true);
   });
@@ -28,6 +31,9 @@ describe("doctests of sympy.ntheory.digits", () => {
   });
   it("is_palindromic(88, 8)", () => {
     expect(sympyStr(isPalindromic(rational(88), rational(8)))).toBe('False');
+  });
+  it("0o121, is_palindromic(0o121)", () => {
+    expect(sympyStr(isPalindromic(rational(81)))).toBe('False');
   });
 });
 

@@ -8,6 +8,16 @@ import { ANP, Add, DomainError, EX, ExactQuotientFailed, Expression, Float, Frac
 import { at, pyStr, sympyMatches, sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.polys.densetools", () => {
+  it("P", () => {
+    expect(sympyMatches(at(dmpAlgInject([new ANP([new PythonMPQ(1n, 1n), new PythonMPQ(0n, 1n)], [new PythonMPQ(1n, 1n), new PythonMPQ(0n, 1n), new PythonMPQ(-2n, 1n)], QQ), new ANP([], [new PythonMPQ(1n, 1n), new PythonMPQ(0n, 1n), new PythonMPQ(-2n, 1n)], QQ), new ANP([new PythonMPQ(1n, 1n)], [new PythonMPQ(1n, 1n), new PythonMPQ(0n, 1n), new PythonMPQ(-2n, 1n)], QQ)], 0, QQ.algebraicField(pow(2, rational(1, 2)))), 0), '[[MPQ(1,1), MPQ(0,1), MPQ(0,1)], [MPQ(1,1)]]')).toBe(true);
+  });
+  it("lev", () => {
+    expect(sympyStr(at(dmpAlgInject([new ANP([new PythonMPQ(1n, 1n), new PythonMPQ(0n, 1n)], [new PythonMPQ(1n, 1n), new PythonMPQ(0n, 1n), new PythonMPQ(-2n, 1n)], QQ), new ANP([], [new PythonMPQ(1n, 1n), new PythonMPQ(0n, 1n), new PythonMPQ(-2n, 1n)], QQ), new ANP([new PythonMPQ(1n, 1n)], [new PythonMPQ(1n, 1n), new PythonMPQ(0n, 1n), new PythonMPQ(-2n, 1n)], QQ)], 0, QQ.algebraicField(pow(2, rational(1, 2)))), 1))).toBe('1');
+  });
+  it("dom", () => {
+    expect(sympyStr(QQ)).toBe('QQ');
+    expect(sympyStr(dmpAlgInject([new ANP([new PythonMPQ(1n, 1n), new PythonMPQ(0n, 1n)], [new PythonMPQ(1n, 1n), new PythonMPQ(0n, 1n), new PythonMPQ(-2n, 1n)], QQ), new ANP([], [new PythonMPQ(1n, 1n), new PythonMPQ(0n, 1n), new PythonMPQ(-2n, 1n)], QQ), new ANP([new PythonMPQ(1n, 1n)], [new PythonMPQ(1n, 1n), new PythonMPQ(0n, 1n), new PythonMPQ(-2n, 1n)], QQ)], 0, QQ.algebraicField(pow(2, rational(1, 2)))))).toBe('[[[MPQ(1,1), 0, 0], [MPQ(1,1)]], 1, QQ]');
+  });
   it("R.dmp_clear_denoms(f, convert=False)", () => {
     const [x, y] = symbols('x y');
     expect(sympyMatches(new PolyRing([x, y], QQ, 'lex').dmpClearDenoms(new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(add(1, mul(rational(1, 2), x), mul(rational(1, 3), y)), [])), false), '(6, 3*x + 2*y + 6)')).toBe(true);
@@ -228,17 +238,6 @@ describe("doctests of sympy.polys.densetools", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolyRing([x], ZZ, 'lex').dupTrunc(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(7, mul(2, pow(x, 3)), mul(3, pow(x, 2)), mul(5, x)), [])), 3))).toBe('-x**3 - x + 1');
   });
-  it("P", () => {
-    expect(sympyMatches(at(dmpAlgInject([new ANP([new PythonMPQ(1n, 1n), new PythonMPQ(0n, 1n)], [new PythonMPQ(1n, 1n), new PythonMPQ(0n, 1n), new PythonMPQ(-2n, 1n)], QQ), new ANP([], [new PythonMPQ(1n, 1n), new PythonMPQ(0n, 1n), new PythonMPQ(-2n, 1n)], QQ), new ANP([new PythonMPQ(1n, 1n)], [new PythonMPQ(1n, 1n), new PythonMPQ(0n, 1n), new PythonMPQ(-2n, 1n)], QQ)], 0, QQ.algebraicField(pow(2, rational(1, 2)))), 0), '[[MPQ(1,1), MPQ(0,1), MPQ(0,1)], [MPQ(1,1)]]')).toBe(true);
-  });
-  // a primitive result that no library call returned
-  //   lev
-  //   => 1
-  it.todo("lev");
-  // the replay tests a library result that the generated test does not use
-  //   dom
-  //   => QQ
-  it.todo("dom");
 });
 
 describe("sympy/polys/tests/test_densetools.py", () => {
@@ -1107,7 +1106,7 @@ describe("sympy/polys/tests/test_densetools.py", () => {
     const unicode = pprintUseUnicode(false);
     try {
       const v1 = RR.fracField(x);
-      const v2 = new PolyRing([at(v1.symbols, 0)], RR);
+      const v2 = new PolyRing(v1.symbols, RR);
       const v3 = new FracField([x], RR, 'lex');
       const v4 = new FracField([x], RR, 'lex');
       const v5 = dupClearDenoms([v3['new'](v3.ring.fromExpr(Float.fromPrec({ man: 4777851956178757n, exp: -49n }, 53)), v3.ring.fromExpr(new Add([Float.fromPrec({ man: 1593148368182313n, exp: -49n }, 53), new Mul([Float.fromPrec({ man: 2254304940977973n, exp: -48n }, 53), x])]))), v4['new'](v4.ring.fromExpr(rational(0)), v4.ring.fromExpr(Float.fromPrec({ man: 1n, exp: 0n }, 53)))], v1);

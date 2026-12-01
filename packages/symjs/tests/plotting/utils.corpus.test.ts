@@ -5,27 +5,27 @@
 
 import { describe, expect, it } from 'vitest';
 import { pyHas } from '../sympy-checks';
-import { Add, CoordSys3D, Dummy, FiniteSet, ImageSet, Integers, Matrix, Mul, SetOp, Sym, Vector, VectorMul, add, pi, rational, rebuild, symbols } from '../../src';
+import { Add, CoordSys3D, Dummy, FiniteSet, ImageSet, Integers, Matrix, Mul, SetOp, Sym, Vector, VectorMul, add, parse, pi, rational, rebuild, symbols } from '../../src';
 import { checkArguments, extractSolution } from '../../src/plotting';
 import { at, pyLen, sympyMatches, sympyStr } from '../sympy-str';
 
 describe("sympy/plotting/tests/test_utils.py", () => {
   it("test_plot_sympify:59", () => {
-    const v1 = VectorMul(rational(2), at(CoordSys3D('C', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 0)).add(at(CoordSys3D('C', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 1));
+    const v1 = VectorMul(rational(2), at(CoordSys3D('C', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseVectors(), 0)).add(at(CoordSys3D('C', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseVectors(), 1));
     expect(v1 instanceof Vector).toBe(true);
   });
   it("test_create_ranges:69", () => {
     const x = new Sym('x');
     expect(sympyMatches([x, rational(-10), rational(10)], '(x, -10, 10)')).toBe(true);
   });
-  // the arguments do not type-check against the public API
-  //   assert r[0] != r[1]
-  //   => (x, -10, 10)
-  it.todo("test_create_ranges:77");
-  // the arguments do not type-check against the public API
-  //   assert r[0] != r[1]
-  //   => (y, -10, 10)
-  it.todo("test_create_ranges:92");
+  it("test_create_ranges:77", () => {
+    const [y, x] = symbols('y x');
+    expect(sympyStr([parse('y', { symbols: { y: y, x: x }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), rational(-10), rational(10)])).not.toBe('(x, -10, 10)');
+  });
+  it("test_create_ranges:92", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr([parse('x', { symbols: { x: x, y: y }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), rational(0), rational(1)])).not.toBe('(y, -10, 10)');
+  });
   it("test_create_ranges:95", () => {
     const [y, x] = symbols('y x');
     expect(() => checkArguments([add(y, x)], 1, 1)).toThrow(RangeError);

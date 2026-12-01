@@ -14,6 +14,9 @@ describe("doctests of sympy.ntheory.modular", () => {
   it("crt([12, 6, 17], [3, 4, 2], check=False)", () => {
     expect(sympyMatches(crt([12, 6, 17], [3, 4, 2], { check: false }), '(954, 1224)')).toBe(true);
   });
+  it("crt([12, 6, 17], [3, 4, 2]) is None", () => {
+    expect(sympyStr(crt([12, 6, 17], [3, 4, 2]))).toBe('None');
+  });
   it("crt([3, 6], [2, 5])", () => {
     expect(sympyMatches(crt([3, 6], [2, 5]), '(5, 6)')).toBe(true);
   });
@@ -23,11 +26,24 @@ describe("doctests of sympy.ntheory.modular", () => {
   it("crt2(m, v, mm, e, s)", () => {
     expect(sympyMatches(crt2([99, 97, 95], [49, 76, 65], rational(912285), [9215, 9405, 9603], [62, 24, 12]), '(639985, 912285)')).toBe(true);
   });
+  // the printed result differs ([397042, 912285])
+  //   for v in vs:
+  //       print(crt2(m, v, mm, e, s))
+  //   => (397042, 912285)
+  it.todo("for v in vs:");
+  // the printed result differs ([803206, 912285])
+  //   for v in vs:
+  //       print(crt2(m, v, mm, e, s))
+  //   => (803206, 912285)
+  it.todo("for v in vs: (2)");
   it("crt2([18, 42, 6], [0, 0, 0], mm, e, s)", () => {
     expect(sympyMatches(crt2([18, 42, 6], [0, 0, 0], rational(4536), [252, 108, 756], [0, 2, 0]), '(0, 4536)')).toBe(true);
   });
   it("solve_congruence((2, 3), (3, 5), (2, 7))", () => {
     expect(sympyMatches(solveCongruence([2, 3], [3, 5], [2, 7]), '(23, 105)')).toBe(true);
+  });
+  it("solve_congruence((2, 3), (4, 6)) is None", () => {
+    expect(sympyStr(solveCongruence([2, 3], [4, 6]))).toBe('None');
   });
   it("solve_congruence((2, 3), (5, 6))", () => {
     expect(sympyMatches(solveCongruence([2, 3], [5, 6]), '(5, 6)')).toBe(true);
@@ -44,28 +60,28 @@ describe("doctests of sympy.ntheory.modular", () => {
 });
 
 describe("sympy/ntheory/tests/test_modular.py", () => {
-  // the replay tests a library result that the generated test does not use
+  // the arguments do not type-check against the public API
   //   assert crt(m, v, symmetric)[0] == r
   //   => 0
   it.todo("test_crt:7");
   it("test_crt:9", () => {
     expect(sympyMatches(crt2([2, 3, 5], [0, 0, 0], rational(30), [15, 10, 6], [1, 1, 1], false), '(0, 30)')).toBe(true);
   });
-  // the replay tests a library result that the generated test does not use
+  // the arguments do not type-check against the public API
   //   assert crt(m, v, symmetric)[0] == r
   //   => 1
   it.todo("test_crt:7 (2)");
   it("test_crt:9 (2)", () => {
     expect(sympyMatches(crt2([2, 3, 5], [1, 1, 1], rational(30), [15, 10, 6], [1, 1, 1], false), '(1, 30)')).toBe(true);
   });
-  // a primitive result that no library call returned
+  // the arguments do not type-check against the public API
   //   assert crt(m, v, symmetric)[0] == r
   //   => -1
   it.todo("test_crt:7 (3)");
   it("test_crt:9 (3)", () => {
     expect(sympyMatches(crt2([2, 3, 5], [-1, -1, -1], rational(30), [15, 10, 6], [1, 1, 1], true), '(-1, 30)')).toBe(true);
   });
-  // a primitive result that no library call returned
+  // the arguments do not type-check against the public API
   //   assert crt(m, v, symmetric)[0] == r
   //   => 29
   it.todo("test_crt:7 (4)");

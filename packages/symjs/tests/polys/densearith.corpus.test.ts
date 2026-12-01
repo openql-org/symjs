@@ -44,6 +44,10 @@ describe("doctests of sympy.polys.densearith", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolyRing([x, y], ZZ, 'lex').dmpExquo(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(pow(x, 2), mul(x, y)), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(x, y), []))))).toBe('x');
   });
+  it("R.dmp_exquo(f, h)", () => {
+    const [x, y] = symbols('x y');
+    expect(() => new PolyRing([x, y], ZZ, 'lex').dmpExquo(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(pow(x, 2), mul(x, y)), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(2, mul(2, x)), [])))).toThrow(ExactQuotientFailed);
+  });
   it("R.dmp_exquo_ground(x**2*y + 2*x, QQ(2))", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolyRing([x, y], QQ, 'lex').dmpExquoGround(new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(add(mul(2, x), mul(y, pow(x, 2))), [])), rational(2)))).toBe('1/2*x**2*y + x');
@@ -87,6 +91,10 @@ describe("doctests of sympy.polys.densearith", () => {
   it("R.dmp_pexquo(f, g)", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolyRing([x, y], ZZ, 'lex').dmpPexquo(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(pow(x, 2), mul(x, y)), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(mul(2, x), mul(2, y)), []))))).toBe('2*x');
+  });
+  it("R.dmp_pexquo(f, h)", () => {
+    const [x, y] = symbols('x y');
+    expect(() => new PolyRing([x, y], ZZ, 'lex').dmpPexquo(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(pow(x, 2), mul(x, y)), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(2, mul(2, x)), [])))).toThrow(ExactQuotientFailed);
   });
   it("R.dmp_pow(x*y + 1, 3)", () => {
     const [x, y] = symbols('x y');
@@ -188,6 +196,10 @@ describe("doctests of sympy.polys.densearith", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolyRing([x], ZZ, 'lex').dupExquo(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(-1, pow(x, 2)), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(-1, x), []))))).toBe('x + 1');
   });
+  it("R.dup_exquo(x**2 + 1, 2*x - 4)", () => {
+    const x = new Sym('x');
+    expect(() => new PolyRing([x], ZZ, 'lex').dupExquo(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(1, pow(x, 2)), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(-4, mul(2, x)), [])))).toThrow(ExactQuotientFailed);
+  });
   it("R.dup_exquo_ground(x**2 + 2, QQ(2))", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolyRing([x], QQ, 'lex').dupExquoGround(new PolyRing([x], QQ, 'lex').fromExpr(xreplace(add(2, pow(x, 2)), [])), rational(2)))).toBe('1/2*x**2 + 1');
@@ -235,6 +247,10 @@ describe("doctests of sympy.polys.densearith", () => {
   it("R.dup_pexquo(x**2 - 1, 2*x - 2)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolyRing([x], ZZ, 'lex').dupPexquo(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(-1, pow(x, 2)), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(-2, mul(2, x)), []))))).toBe('2*x + 2');
+  });
+  it("R.dup_pexquo(x**2 + 1, 2*x - 4)", () => {
+    const x = new Sym('x');
+    expect(() => new PolyRing([x], ZZ, 'lex').dupPexquo(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(1, pow(x, 2)), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(-4, mul(2, x)), [])))).toThrow(ExactQuotientFailed);
   });
   it("R.dup_pow(x - 2, 3)", () => {
     const x = new Sym('x');

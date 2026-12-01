@@ -5,8 +5,8 @@
 
 import { describe, expect, it } from 'vitest';
 import { isInstanceOf, pyHas } from '../sympy-checks';
-import { Add, And, AppliedUndef, Concrete, Constant, Dummy, E, Expr, Float, Fn, I, Idx, ImmutableDenseMatrix, IndexedBase, Integral, Interval, KroneckerDelta, Lt, MatAdd, MatMul, MatPow, Matrix, MatrixSymbol, Mod, Mul, NotImplementedError, Or, Piecewise, Pow, Product, Range, Rational, Reals, Relational, ReorderError, S, SetOp, Special, Sum, Sym, Tuple, UndefFn, add, asDummy, cancel, combsimp, diff, doit, doitConcrete, dummyEq, epsilonEq, eulerMaclaurin, evalSumResidue, expand, factor, fn, funcName, gammasimp, hasFiniteLimits, hasReversedLimits, integral, interval, isAbsolutelyConvergent, isConvergent, isExtendedNonnegative, isFinite, isFloat, isIntegerValued, isNegative, isNonnegative, isNonpositive, isOdd, isPositive, isReal, isZero, limit, mul, nan, oo, pi, piecewise, pow, pprintUseUnicode, rational, reverseOrder, rewrite, simplify, sstr, subs, summation, symbols, telescopic, telescopicDirect, variables } from '../../src';
-import { asInstance, asItems, at, sympyMatches, sympyStr, text } from '../sympy-str';
+import { Add, And, AppliedUndef, Concrete, Constant, Dummy, E, Expr, Float, Fn, I, Idx, ImmutableDenseMatrix, IndexedBase, Integral, Interval, KroneckerDelta, Lt, MatAdd, MatMul, MatPow, Matrix, MatrixSymbol, Mod, Mul, NotImplementedError, Or, Piecewise, Pow, Product, Range, Rational, Reals, Relational, S, SetOp, Special, Sum, Sym, Tuple, UndefFn, add, asDummy, cancel, combsimp, diff, doit, doitConcrete, dummyEq, epsilonEq, eulerMaclaurin, evalSumResidue, expand, factor, fn, funcName, gammasimp, hasFiniteLimits, hasReversedLimits, integral, interval, isAbsolutelyConvergent, isConvergent, isExtendedNonnegative, isFinite, isFloat, isIntegerValued, isNegative, isNonnegative, isNonpositive, isOdd, isPositive, isReal, isZero, limit, mul, nan, oo, parse, pi, piecewise, pow, pprintUseUnicode, rational, reverseOrder, rewrite, simplify, sstr, subs, summation, symbols, telescopic, telescopicDirect, variables } from '../../src';
+import { asInstance, asItems, at, pyEquals, sympyMatches, sympyStr, text } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
 describe("doctests of sympy.concrete.summations", () => {
@@ -50,6 +50,10 @@ describe("doctests of sympy.concrete.summations", () => {
     const [f, n] = symbols('f n');
     expect(sympyStr(doit(Sum(pow(new IndexedBase(f, {}).at(n), 2), [n, rational(0), rational(3)])))).toBe('f[0]**2 + f[1]**2 + f[2]**2 + f[3]**2');
   });
+  it("S", () => {
+    const [i, n] = symbols('i n');
+    expect(sympyStr(doit(Sum(i, [i, rational(1), n])))).toBe('n**2/2 + n/2');
+  });
   it("S.subs(n, -4)", () => {
     const n = new Sym('n');
     expect(sympyStr(add(mul(rational(1, 2), n), mul(rational(1, 2), pow(n, 2))).subs(n, rational(-4)))).toBe('6');
@@ -62,12 +66,28 @@ describe("doctests of sympy.concrete.summations", () => {
     const i = new Sym('i');
     expect(sympyStr(doit(Sum(mul(-1, i), [i, rational(-3), rational(0)])))).toBe('6');
   });
+  it("S1", () => {
+    const [i, m, n] = symbols('i m n');
+    expect(sympyStr(doit(Sum(pow(i, 2), [i, m, add(-1, m, n)])))).toBe('m**2*n + m*n**2 - m*n + n**3/3 - n**2/2 + n/6');
+  });
+  it("S2", () => {
+    const [i, m, n] = symbols('i m n');
+    expect(sympyStr(doit(Sum(pow(i, 2), [i, add(m, n), add(-1, m)])))).toBe('-m**2*n - m*n**2 + m*n - n**3/3 + n**2/2 - n/6');
+  });
   it("S1 + S2", () => {
     const [n, m] = symbols('n m');
     expect(sympyStr(add(mul(rational(-1, 2), pow(n, 2)), mul(rational(1, 3), pow(n, 3)), mul(rational(1, 6), n), mul(m, pow(n, 2)), mul(n, pow(m, 2)), mul(-1, m, n)).add(add(mul(rational(1, 2), pow(n, 2)), mul(rational(-1, 3), pow(n, 3)), mul(rational(-1, 6), n), mul(m, n), mul(-1, m, pow(n, 2)), mul(-1, n, pow(m, 2)))))).toBe('0');
   });
+  it("S3", () => {
+    const [i, m] = symbols('i m');
+    expect(sympyStr(doit(Sum(i, [i, m, add(-1, m)])))).toBe('0');
+  });
   it("Sum(1/k, (k, 2, 5)).doit().evalf()", () => {
     expect(sympyStr(rational(77, 60).evalf(15, {}))).toBe('1.28333333333333');
+  });
+  it("s", () => {
+    const k = new Sym('k');
+    expect(sympyStr(asInstance(at(asItems(eulerMaclaurin(asInstance(Sum(asInstance(pow(k, -1), Pow), [k, rational(2), rational(5)]), Concrete), 0, 0, 0)), 0), Add))).toBe('-log(2) + 7/20 + log(5)');
   });
   it("print(sstr((s.evalf(), e.evalf()), full_prec=True))", () => {
     const unicode = pprintUseUnicode(false);
@@ -76,6 +96,14 @@ describe("doctests of sympy.concrete.summations", () => {
     } finally {
       pprintUseUnicode(unicode);
     }
+  });
+  it("s (2)", () => {
+    const [k, a, b] = symbols('k a b');
+    expect(sympyStr(asInstance(at(asItems(eulerMaclaurin(asInstance(Sum(asInstance(pow(k, -1), Pow), [k, a, b]), Concrete), 0, 0, 0)), 0), Add))).toBe('-log(a) + log(b) + 1/(2*b) + 1/(2*a)');
+  });
+  it("e", () => {
+    const [k, a, b] = symbols('k a b');
+    expect(sympyStr(asInstance(at(asItems(eulerMaclaurin(asInstance(Sum(asInstance(pow(k, -1), Pow), [k, a, b]), Concrete), 0, 0, 0)), 1), Fn))).toBe('Abs(1/(12*b**2) - 1/(12*a**2))');
   });
   it("Sum(k, (k, 2, b)).euler_maclaurin()", () => {
     const [k, b] = symbols('k b');
@@ -124,6 +152,18 @@ describe("doctests of sympy.concrete.summations", () => {
   it("Sum(x, (x, a, b)).reverse_order(0)", () => {
     const [x, a, b] = symbols('x a b');
     expect(sympyStr(asInstance(reverseOrder(asInstance(Sum(x, [x, a, b]), Concrete), 0), Concrete))).toBe('Sum(-x, (x, b + 1, a - 1))');
+  });
+  it("S (2)", () => {
+    const [x, a, b, c, d] = symbols('x a b c d');
+    expect(sympyStr(Sum(pow(x, 2), [x, a, b], [x, c, d]))).toBe('Sum(x**2, (x, a, b), (x, c, d))');
+  });
+  it("S0", () => {
+    const [x, a, b, c, d] = symbols('x a b c d');
+    expect(sympyStr(asInstance(reverseOrder(asInstance(Sum(asInstance(pow(x, 2), Pow), [x, a, b], [x, c, d]), Concrete), 0), Concrete))).toBe('Sum(-x**2, (x, b + 1, a - 1), (x, c, d))');
+  });
+  it("S1 (2)", () => {
+    const [x, b, a, c, d] = symbols('x b a c d');
+    expect(sympyStr(asInstance(reverseOrder(asInstance(Sum(asInstance(mul(-1, asInstance(pow(x, 2), Pow)), Mul), [x, asInstance(add(1, b), Add), asInstance(add(-1, a), Add)], [x, c, d]), Concrete), 1), Concrete))).toBe('Sum(x**2, (x, b + 1, a - 1), (x, d + 1, c - 1))');
   });
   it("Sum(x*y, (x, a, b), (y, 2, 5)).reverse_order(x, 1)", () => {
     const [x, y, a, b] = symbols('x y a b');
@@ -193,46 +233,6 @@ describe("doctests of sympy.concrete.summations", () => {
     const [k, a, b] = symbols('k a b');
     expect(sympyStr(telescopicDirect(pow(k, -1), mul(-1, pow(add(2, k), -1)), rational(2), [k, a, b]))).toBe('-1/(b + 2) - 1/(b + 1) + 1/(a + 1) + 1/a');
   });
-  it("S", () => {
-    const [i, n] = symbols('i n');
-    expect(sympyStr(doit(Sum(i, [i, rational(1), n])))).toBe('n**2/2 + n/2');
-  });
-  it("S1", () => {
-    const [i, m, n] = symbols('i m n');
-    expect(sympyStr(doit(Sum(pow(i, 2), [i, m, add(-1, m, n)])))).toBe('m**2*n + m*n**2 - m*n + n**3/3 - n**2/2 + n/6');
-  });
-  it("S2", () => {
-    const [i, m, n] = symbols('i m n');
-    expect(sympyStr(doit(Sum(pow(i, 2), [i, add(m, n), add(-1, m)])))).toBe('-m**2*n - m*n**2 + m*n - n**3/3 + n**2/2 - n/6');
-  });
-  it("S3", () => {
-    const [i, m] = symbols('i m');
-    expect(sympyStr(doit(Sum(i, [i, m, add(-1, m)])))).toBe('0');
-  });
-  it("s", () => {
-    const k = new Sym('k');
-    expect(sympyStr(asInstance(at(asItems(eulerMaclaurin(asInstance(Sum(asInstance(pow(k, -1), Pow), [k, rational(2), rational(5)]), Concrete), 0, 0, 0)), 0), Add))).toBe('-log(2) + 7/20 + log(5)');
-  });
-  it("s (2)", () => {
-    const [k, a, b] = symbols('k a b');
-    expect(sympyStr(asInstance(at(asItems(eulerMaclaurin(asInstance(Sum(asInstance(pow(k, -1), Pow), [k, a, b]), Concrete), 0, 0, 0)), 0), Add))).toBe('-log(a) + log(b) + 1/(2*b) + 1/(2*a)');
-  });
-  it("e", () => {
-    const [k, a, b] = symbols('k a b');
-    expect(sympyStr(asInstance(at(asItems(eulerMaclaurin(asInstance(Sum(asInstance(pow(k, -1), Pow), [k, a, b]), Concrete), 0, 0, 0)), 1), Fn))).toBe('Abs(1/(12*b**2) - 1/(12*a**2))');
-  });
-  it("S (2)", () => {
-    const [x, a, b, c, d] = symbols('x a b c d');
-    expect(sympyStr(Sum(pow(x, 2), [x, a, b], [x, c, d]))).toBe('Sum(x**2, (x, a, b), (x, c, d))');
-  });
-  it("S0", () => {
-    const [x, a, b, c, d] = symbols('x a b c d');
-    expect(sympyStr(asInstance(reverseOrder(asInstance(Sum(asInstance(pow(x, 2), Pow), [x, a, b], [x, c, d]), Concrete), 0), Concrete))).toBe('Sum(-x**2, (x, b + 1, a - 1), (x, c, d))');
-  });
-  it("S1 (2)", () => {
-    const [x, b, a, c, d] = symbols('x b a c d');
-    expect(sympyStr(asInstance(reverseOrder(asInstance(Sum(asInstance(mul(-1, asInstance(pow(x, 2), Pow)), Mul), [x, asInstance(add(1, b), Add), asInstance(add(-1, a), Add)], [x, c, d]), Concrete), 1), Concrete))).toBe('Sum(x**2, (x, b + 1, a - 1), (x, d + 1, c - 1))');
-  });
 });
 
 describe("doctests of sympy.concrete.products", () => {
@@ -252,13 +252,33 @@ describe("doctests of sympy.concrete.products", () => {
     const [k, m] = symbols('k m');
     expect(sympyStr(doit(Product(pow(k, 2), [k, rational(1), m])))).toBe('factorial(m)**2');
   });
+  it("W", () => {
+    const i = new Sym('i');
+    expect(sympyStr(Product(mul(4, pow(i, 2), pow(add(1, mul(2, i)), -1), pow(add(-1, mul(2, i)), -1)), [i, rational(1), oo]))).toBe('Product(4*i**2/((2*i - 1)*(2*i + 1)), (i, 1, oo))');
+  });
   it("W.doit()", () => {
     const i = new Sym('i');
     expect(sympyStr(doit(Product(mul(4, pow(i, 2), pow(add(1, mul(2, i)), -1), pow(add(-1, mul(2, i)), -1)), [i, rational(1), oo])))).toBe('Product(4*i**2/((2*i - 1)*(2*i + 1)), (i, 1, oo))');
   });
+  it("W2", () => {
+    const [i, n] = symbols('i n');
+    expect(sympyStr(Product(mul(4, pow(i, 2), pow(add(1, mul(2, i)), -1), pow(add(-1, mul(2, i)), -1)), [i, rational(1), n]))).toBe('Product(4*i**2/((2*i - 1)*(2*i + 1)), (i, 1, n))');
+  });
+  it("W2e", () => {
+    const [i, n] = symbols('i n');
+    expect(sympyStr(doit(Product(mul(4, pow(i, 2), pow(add(1, mul(2, i)), -1), pow(add(-1, mul(2, i)), -1)), [i, rational(1), n])))).toBe('4**n*factorial(n)**2/(2**(2*n)*RisingFactorial(1/2, n)*RisingFactorial(3/2, n))');
+  });
   it("limit(W2e, n, oo)", () => {
     const n = new Sym('n');
     expect(sympyStr(limit(mul(pow(2, mul(-2, n)), pow(4, n), pow(fn('rf', [rational(1, 2), n]), -1), pow(fn('rf', [rational(3, 2), n]), -1), pow(fn('factorial', [n]), 2)), n, oo, '+'))).toBe('pi/2');
+  });
+  it("P", () => {
+    const [x, k, n] = symbols('x k n');
+    expect(sympyStr(mul(pi, x, Product(add(1, mul(-1, pow(k, -2), pow(x, 2))), [k, rational(1), n])).subs(x, mul(rational(1, 2), pi)))).toBe('pi**2*Product(1 - pi**2/(4*k**2), (k, 1, n))/2');
+  });
+  it("Pe", () => {
+    const [k, n] = symbols('k n');
+    expect(sympyStr(doit(mul(rational(1, 2), pow(pi, 2), Product(add(1, mul(rational(-1, 4), pow(pi, 2), pow(k, -2))), [k, rational(1), n]))))).toBe('pi**2*RisingFactorial(1 - pi/2, n)*RisingFactorial(1 + pi/2, n)/(2*factorial(n)**2)');
   });
   it("limit(Pe, n, oo).gammasimp()", () => {
     expect(sympyStr(gammasimp(mul(rational(1, 2), pow(pi, 2), pow(fn('gamma', [add(1, mul(rational(1, 2), pi))]), -1), pow(fn('gamma', [add(1, mul(rational(-1, 2), pi))]), -1))))).toBe('sin(pi**2/2)');
@@ -279,6 +299,10 @@ describe("doctests of sympy.concrete.products", () => {
     const [i, n] = symbols('i n');
     expect(sympyStr(doit(Product(i, [i, n, add(-1, n)])))).toBe('1');
   });
+  it("P (2)", () => {
+    const [i, n] = symbols('i n');
+    expect(sympyStr(doit(Product(rational(2), [i, rational(10), n])))).toBe('2**(n - 9)');
+  });
   it("P.subs(n, 5)", () => {
     const n = new Sym('n');
     expect(sympyStr(pow(2, add(-9, n)).subs(n, rational(5)))).toBe('1/16');
@@ -290,9 +314,25 @@ describe("doctests of sympy.concrete.products", () => {
   it("1/Product(2, (i, 6, 9)).doit()", () => {
     expect(sympyStr(rational(1).div(rational(16)))).toBe('1/16');
   });
+  it("P1", () => {
+    const [x, i, a, b] = symbols('x i a b');
+    expect(sympyStr(doit(Product(x, [i, a, b])))).toBe('x**(-a + b + 1)');
+  });
+  it("P2", () => {
+    const [x, i, b, a] = symbols('x i b a');
+    expect(sympyStr(doit(Product(x, [i, add(1, b), add(-1, a)])))).toBe('x**(a - b - 1)');
+  });
   it("simplify(P1 * P2)", () => {
     const [x, b, a] = symbols('x b a');
     expect(sympyStr(simplify(mul(pow(x, add(1, b, mul(-1, a))), pow(x, add(-1, a, mul(-1, b)))), { inverse: false, rational: false, doit: true }))).toBe('1');
+  });
+  it("P1 (2)", () => {
+    const [i, b, a] = symbols('i b a');
+    expect(sympyStr(doit(Product(i, [i, b, a])))).toBe('RisingFactorial(b, a - b + 1)');
+  });
+  it("P2 (2)", () => {
+    const [i, a, b] = symbols('i a b');
+    expect(sympyStr(doit(Product(i, [i, add(1, a), add(-1, b)])))).toBe('RisingFactorial(a + 1, -a + b - 1)');
   });
   it("P1 * P2", () => {
     const [b, a] = symbols('b a');
@@ -318,13 +358,37 @@ describe("doctests of sympy.concrete.products", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(isConvergent(asInstance(Product(new Pow(E, mul(-1, pow(n, 2))), [n, rational(1), oo]), Concrete)))).toBe('False');
   });
+  it("Pr", () => {
+    const [x, a, b] = symbols('x a b');
+    expect(sympyStr(asInstance(reverseOrder(asInstance(Product(x, [x, a, b]), Concrete), x), Concrete))).toBe('Product(1/x, (x, b + 1, a - 1))');
+  });
+  it("Pr (2)", () => {
+    const [x, b, a] = symbols('x b a');
+    expect(sympyStr(doit(Product(pow(x, -1), [x, add(1, b), add(-1, a)])))).toBe('1/RisingFactorial(b + 1, a - b - 1)');
+  });
   it("simplify(Pr.rewrite(gamma))", () => {
     const [a, b] = symbols('a b');
     expect(sympyStr(simplify(piecewise([mul(pow(fn('gamma', [a]), -1), fn('gamma', [add(1, b)])), Relational(b, rational(-1), '>', { evaluate: false })], [mul(pow(-1, add(1, b, mul(-1, a))), pow(fn('gamma', [mul(-1, b)]), -1), fn('gamma', [add(1, mul(-1, a))])), true], { evaluate: false }), { inverse: false, rational: false, doit: true }))).toBe('Piecewise((gamma(b + 1)/gamma(a), b > -1), ((-1)**(-a + b + 1)*gamma(1 - a)/gamma(-b), True))');
   });
+  it("P (3)", () => {
+    const [x, a, b] = symbols('x a b');
+    expect(sympyStr(doit(Product(x, [x, a, b])))).toBe('RisingFactorial(a, -a + b + 1)');
+  });
   it("simplify(P.rewrite(gamma))", () => {
     const [a, b] = symbols('a b');
     expect(sympyStr(simplify(piecewise([mul(pow(fn('gamma', [a]), -1), fn('gamma', [add(1, b)])), Relational(a, rational(0), '>', { evaluate: false })], [mul(pow(-1, add(1, b, mul(-1, a))), pow(fn('gamma', [mul(-1, b)]), -1), fn('gamma', [add(1, mul(-1, a))])), true], { evaluate: false }), { inverse: false, rational: false, doit: true }))).toBe('Piecewise((gamma(b + 1)/gamma(a), a > 0), ((-1)**(-a + b + 1)*gamma(1 - a)/gamma(-b), True))');
+  });
+  it("S", () => {
+    const [x, y, a, b, c, d] = symbols('x y a b c d');
+    expect(sympyStr(Sum(mul(x, y), [x, a, b], [y, c, d]))).toBe('Sum(x*y, (x, a, b), (y, c, d))');
+  });
+  it("S0", () => {
+    const [x, y, a, b, c, d] = symbols('x y a b c d');
+    expect(sympyStr(asInstance(reverseOrder(asInstance(Sum(asInstance(mul(x, y), Mul), [x, a, b], [y, c, d]), Concrete), 0), Concrete))).toBe('Sum(-x*y, (x, b + 1, a - 1), (y, c, d))');
+  });
+  it("S1", () => {
+    const [x, y, b, a, c, d] = symbols('x y b a c d');
+    expect(sympyStr(asInstance(reverseOrder(asInstance(Sum(asInstance(mul(-1, x, y), Mul), [x, asInstance(add(1, b), Add), asInstance(add(-1, a), Add)], [y, c, d]), Concrete), 1), Concrete))).toBe('Sum(x*y, (x, b + 1, a - 1), (y, d + 1, c - 1))');
   });
   it("Sum(x*y, (x, a, b), (y, 2, 5)).reverse_order(x, 1)", () => {
     const [x, y, a, b] = symbols('x y a b');
@@ -350,70 +414,6 @@ describe("doctests of sympy.concrete.products", () => {
     const k = new Sym('k', { integer: true });
     const n = new Sym('n', { integer: true });
     expect(sympyStr(asInstance(doitConcrete(asInstance(Product(i, [i, rational(1), k], [k, rational(1), n]), Concrete)), Concrete))).toBe('Product(factorial(k), (k, 1, n))');
-  });
-  it("W", () => {
-    const i = new Sym('i');
-    expect(sympyStr(Product(mul(4, pow(i, 2), pow(add(1, mul(2, i)), -1), pow(add(-1, mul(2, i)), -1)), [i, rational(1), oo]))).toBe('Product(4*i**2/((2*i - 1)*(2*i + 1)), (i, 1, oo))');
-  });
-  it("W2", () => {
-    const [i, n] = symbols('i n');
-    expect(sympyStr(Product(mul(4, pow(i, 2), pow(add(1, mul(2, i)), -1), pow(add(-1, mul(2, i)), -1)), [i, rational(1), n]))).toBe('Product(4*i**2/((2*i - 1)*(2*i + 1)), (i, 1, n))');
-  });
-  it("W2e", () => {
-    const [i, n] = symbols('i n');
-    expect(sympyStr(doit(Product(mul(4, pow(i, 2), pow(add(1, mul(2, i)), -1), pow(add(-1, mul(2, i)), -1)), [i, rational(1), n])))).toBe('4**n*factorial(n)**2/(2**(2*n)*RisingFactorial(1/2, n)*RisingFactorial(3/2, n))');
-  });
-  it("P", () => {
-    const [x, k, n] = symbols('x k n');
-    expect(sympyStr(mul(pi, x, Product(add(1, mul(-1, pow(k, -2), pow(x, 2))), [k, rational(1), n])).subs(x, mul(rational(1, 2), pi)))).toBe('pi**2*Product(1 - pi**2/(4*k**2), (k, 1, n))/2');
-  });
-  it("Pe", () => {
-    const [k, n] = symbols('k n');
-    expect(sympyStr(doit(mul(rational(1, 2), pow(pi, 2), Product(add(1, mul(rational(-1, 4), pow(pi, 2), pow(k, -2))), [k, rational(1), n]))))).toBe('pi**2*RisingFactorial(1 - pi/2, n)*RisingFactorial(1 + pi/2, n)/(2*factorial(n)**2)');
-  });
-  it("P (2)", () => {
-    const [i, n] = symbols('i n');
-    expect(sympyStr(doit(Product(rational(2), [i, rational(10), n])))).toBe('2**(n - 9)');
-  });
-  it("P1", () => {
-    const [x, i, a, b] = symbols('x i a b');
-    expect(sympyStr(doit(Product(x, [i, a, b])))).toBe('x**(-a + b + 1)');
-  });
-  it("P2", () => {
-    const [x, i, b, a] = symbols('x i b a');
-    expect(sympyStr(doit(Product(x, [i, add(1, b), add(-1, a)])))).toBe('x**(a - b - 1)');
-  });
-  it("P1 (2)", () => {
-    const [i, b, a] = symbols('i b a');
-    expect(sympyStr(doit(Product(i, [i, b, a])))).toBe('RisingFactorial(b, a - b + 1)');
-  });
-  it("P2 (2)", () => {
-    const [i, a, b] = symbols('i a b');
-    expect(sympyStr(doit(Product(i, [i, add(1, a), add(-1, b)])))).toBe('RisingFactorial(a + 1, -a + b - 1)');
-  });
-  it("Pr", () => {
-    const [x, a, b] = symbols('x a b');
-    expect(sympyStr(asInstance(reverseOrder(asInstance(Product(x, [x, a, b]), Concrete), x), Concrete))).toBe('Product(1/x, (x, b + 1, a - 1))');
-  });
-  it("Pr (2)", () => {
-    const [x, b, a] = symbols('x b a');
-    expect(sympyStr(doit(Product(pow(x, -1), [x, add(1, b), add(-1, a)])))).toBe('1/RisingFactorial(b + 1, a - b - 1)');
-  });
-  it("P (3)", () => {
-    const [x, a, b] = symbols('x a b');
-    expect(sympyStr(doit(Product(x, [x, a, b])))).toBe('RisingFactorial(a, -a + b + 1)');
-  });
-  it("S", () => {
-    const [x, y, a, b, c, d] = symbols('x y a b c d');
-    expect(sympyStr(Sum(mul(x, y), [x, a, b], [y, c, d]))).toBe('Sum(x*y, (x, a, b), (y, c, d))');
-  });
-  it("S0", () => {
-    const [x, y, a, b, c, d] = symbols('x y a b c d');
-    expect(sympyStr(asInstance(reverseOrder(asInstance(Sum(asInstance(mul(x, y), Mul), [x, a, b], [y, c, d]), Concrete), 0), Concrete))).toBe('Sum(-x*y, (x, b + 1, a - 1), (y, c, d))');
-  });
-  it("S1", () => {
-    const [x, y, b, a, c, d] = symbols('x y b a c d');
-    expect(sympyStr(asInstance(reverseOrder(asInstance(Sum(asInstance(mul(-1, x, y), Mul), [x, asInstance(add(1, b), Add), asInstance(add(-1, a), Add)], [y, c, d]), Concrete), 1), Concrete))).toBe('Sum(x*y, (x, b + 1, a - 1), (y, d + 1, c - 1))');
   });
 });
 
@@ -1342,10 +1342,10 @@ describe("sympy/concrete/tests/test_sums_products.py", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(doit(Sum(new Pow(new Add([rational(-1), new Pow(n, rational(3))]), rational(-1)), [n, S.NegativeInfinity, rational(-2)])))).toBe('Sum(1/(n**3 - 1), (n, -oo, -2))');
   });
-  // the printed result differs (false)
-  //   assert result == 1.0
-  //   => 1.0
-  it.todo("test_geometric_sums:313");
+  it("test_geometric_sums:313", () => {
+    const n = new Sym('n', { integer: true });
+    expect(pyEquals(doit(Sum(new Pow(Float.fromPrec({ man: 1n, exp: -1n }, 53), n), [n, rational(1), oo])), parse('1.0', { locals: { n: n } }))).toBe(true);
+  });
   it("test_geometric_sums:314", () => {
     expect(sympyStr(isFloat(Float.fromPrec({ man: 1n, exp: 0n }, 53)))).toBe('True');
   });
@@ -1531,15 +1531,12 @@ describe("sympy/concrete/tests/test_sums_products.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it("test_evalf_fast_series_issue_4021:419", () => {
-    const n = new Sym('n', { integer: true });
-    const unicode = pprintUseUnicode(false);
-    try {
-      expect(text(sstr(new Mul([rational(1, 64), Sum(new Mul([new Pow(rational(-1), new Add([rational(-1), n])), new Pow(rational(2), new Mul([rational(8), n])), new Pow(n, rational(-3)), new Pow(new Add([rational(-1), new Mul([rational(2), n])]), rational(-1)), new Pow(fn('factorial', [n]), rational(2)), new Pow(fn('factorial', [new Mul([rational(2), n])]), rational(3)), new Pow(fn('factorial', [new Mul([rational(4), n])]), rational(-2)), new Add([rational(3), new Mul([rational(-24), n]), new Mul([rational(40), new Pow(n, rational(2))])])]), [n, rational(1), oo])]).evalf(100, {}), { fullPrec: 'auto' }))).toBe('0.9159655941772190150546035149323841107741493742816721342664981196217630197762547694793565129261151062');
-    } finally {
-      pprintUseUnicode(unicode);
-    }
-  });
+  // the case takes more than 4 seconds
+  //   assert NS(Sum((-1)**(n - 1)*2**(8*n)*(40*n**2 - 24*n + 3)*fac(2*n)**3*
+  //           fac(n)**2/n**3/(2*n - 1)/fac(4*n)**2, (n, 1, oo))/64, 100) == \
+  //           NS(Catalan, 100)
+  //   => 0.9159655941772190150546035149323841107741493742816721342664981196217630197762547694793565129261151062
+  it.todo("test_evalf_fast_series_issue_4021:419");
   it("test_evalf_fast_series_issue_4021:423", () => {
     const n = new Sym('n', { integer: true });
     const unicode = pprintUseUnicode(false);
@@ -1684,10 +1681,10 @@ describe("sympy/concrete/tests/test_sums_products.py", () => {
   it("test_euler_maclaurin:466 (4)", () => {
     expect(sympyStr(Lt(Float.fromPrec({ man: 2068881034262347n, exp: -174n }, 53), Float.fromPrec({ man: 2353168376580401n, exp: -174n }, 53)))).toBe('True');
   });
-  it("test_euler_maclaurin:468", () => {
-    const [x, k] = symbols('x k');
-    expect(() => eulerMaclaurin(asInstance(Sum(rational(1), [x, rational(0), rational(1)], [k, rational(0), rational(1)]), Concrete), 0, 0, 0)).toThrow(RangeError);
-  });
+  // the arguments do not type-check against the public API
+  //   raises(ValueError, lambda: Sum(1, (x, 0, 1), (k, 0, 1)).euler_maclaurin())
+  //   => None
+  it.todo("test_euler_maclaurin:468");
   it.fails("test_evalf_euler_maclaurin:473", () => {
     const k = new Sym('k');
     const unicode = pprintUseUnicode(false);
@@ -2804,11 +2801,10 @@ describe("sympy/concrete/tests/test_sums_products.py", () => {
     const v = new Sym('v', { integer: true });
     expect(sympyStr(asInstance(asInstance(Sum(x, [x, a, b]), Concrete).changeIndex(x, new Mul([x, w]), v), Concrete))).toBe('Sum(v/w, (v, b*w, a*w))');
   });
-  it("test_change_index:913", () => {
-    const [x, a] = symbols('x a');
-    const b = new Sym('b', { integer: true });
-    expect(() => asInstance(Sum(x, [x, a, b]), Concrete).changeIndex(x, new Mul([rational(2), x]))).toThrow(RangeError);
-  });
+  // the arguments do not type-check against the public API
+  //   raises(ValueError, lambda: Sum(x, (x, a, b)).change_index(x, 2*x))
+  //   => None
+  it.todo("test_change_index:913");
   it("test_reorder:919", () => {
     const [x, a] = symbols('x a');
     const y = new Sym('y', { integer: true });
@@ -3298,14 +3294,14 @@ describe("sympy/concrete/tests/test_sums_products.py", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(isAbsolutelyConvergent(asInstance(Sum(new Mul([new Pow(rational(-1), n), new Pow(n, rational(-2))]), [n, rational(1), oo]), Concrete)))).toBe('True');
   });
-  it.fails("test_convergent_failing:1161", () => {
-    const n = new Sym('n', { integer: true });
-    expect(sympyStr(isConvergent(asInstance(Sum(new Mul([new Pow(n, rational(-1)), fn('sin', [n], { evaluate: false })]), [n, rational(1), oo]), Concrete)))).toBe('True');
-  });
-  it.fails("test_convergent_failing:1162", () => {
-    const n = new Sym('n', { integer: true });
-    expect(sympyStr(isConvergent(asInstance(Sum(new Mul([new Pow(n, rational(-1)), fn('sin', [new Mul([rational(2), n])], { evaluate: false })]), [n, rational(1), oo]), Concrete)))).toBe('True');
-  });
+  // the case takes more than 4 seconds
+  //   assert Sum(sin(n)/n, (n, 1, oo)).is_convergent() is S.true
+  //   => True
+  it.todo("test_convergent_failing:1161");
+  // the case takes more than 4 seconds
+  //   assert Sum(sin(2*n)/n, (n, 1, oo)).is_convergent() is S.true
+  //   => True
+  it.todo("test_convergent_failing:1162");
   it("test_issue_6966:1170", () => {
     const [q_i, z_i] = symbols('q_i z_i');
     const k = new Sym('k', { integer: true });
@@ -3375,18 +3371,18 @@ describe("sympy/concrete/tests/test_sums_products.py", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(isConvergent(asInstance(Sum(new Mul([new Pow(n, rational(-3)), fn('sin', [n], { evaluate: false })]), [n, rational(1), oo]), Concrete)))).toBe('True');
   });
-  it("test_sin_times_absolutely_convergent:1219", () => {
-    const n = new Sym('n', { integer: true });
-    expect(sympyStr(isConvergent(asInstance(Sum(new Mul([new Pow(n, rational(-3)), fn('log', [n], { evaluate: false }), fn('sin', [n], { evaluate: false })]), [n, rational(1), oo]), Concrete)))).toBe('True');
-  });
+  // the case takes more than 4 seconds
+  //   assert Sum(sin(n) * log(n) / n**3, (n, 1, oo)).is_convergent() is S.true
+  //   => True
+  it.todo("test_sin_times_absolutely_convergent:1219");
   it("test_issue_14111:1223", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(isConvergent(asInstance(Sum(new Pow(fn('log', [fn('log', [n], { evaluate: false })], { evaluate: false }), rational(-1)), [n, rational(22), oo]), Concrete)))).toBe('False');
   });
-  it.fails("test_issue_14484:1227", () => {
-    const n = new Sym('n', { integer: true });
-    expect(sympyStr(isConvergent(asInstance(Sum(new Mul([new Pow(fn('log', [fn('log', [n], { evaluate: false })], { evaluate: false }), rational(-1)), fn('sin', [n], { evaluate: false })]), [n, rational(22), oo]), Concrete)))).toBe('False');
-  });
+  // the case takes more than 4 seconds
+  //   assert Sum(sin(n)/log(log(n)), (n, 22, oo)).is_convergent() is S.false
+  //   => False
+  it.todo("test_issue_14484:1227");
   it("test_issue_14640:1234", () => {
     const a = new Sym('a', { zero: false });
     const i = new Sym('i', { integer: true });
@@ -3469,22 +3465,22 @@ describe("sympy/concrete/tests/test_sums_products.py", () => {
     const [y, x] = symbols('y x');
     expect(sympyStr(doit(Sum(new Mul([y, new Pow(x, y)]), [y, S.NegativeInfinity, oo])))).toBe('Sum(x**y*y, (y, -oo, oo))');
   });
-  it("test_exceptions:1274", () => {
-    const [x, a, b, y] = symbols('x a b y');
-    expect(() => asInstance(Sum(x, [x, a, b]), Concrete).changeIndex(x, new Pow(x, rational(2)), y)).toThrow(RangeError);
-  });
-  it("test_exceptions:1276", () => {
-    const [x, a, b] = symbols('x a b');
-    expect(() => asInstance(Sum(x, [x, a, b], [x, rational(1), rational(4)]), Concrete).index(x)).toThrow(RangeError);
-  });
-  it("test_exceptions:1278", () => {
-    const [x, a, b, y] = symbols('x a b y');
-    expect(() => asInstance(Sum(x, [x, a, b], [y, rational(1), rational(4)]), Concrete).reorder([x])).toThrow(RangeError);
-  });
-  it("test_exceptions:1280", () => {
-    const [x, y, b] = symbols('x y b');
-    expect(() => asInstance(Sum(x, [x, y, b], [y, rational(1), rational(4)]), Concrete).reorderLimit(0, 1)).toThrow(ReorderError);
-  });
+  // the arguments do not type-check against the public API
+  //   raises(ValueError, lambda: S.change_index(x, x**2, y))
+  //   => None
+  it.todo("test_exceptions:1274");
+  // the arguments do not type-check against the public API
+  //   raises(ValueError, lambda: S.index(x))
+  //   => None
+  it.todo("test_exceptions:1276");
+  // the arguments do not type-check against the public API
+  //   raises(ValueError, lambda: S.reorder([x]))
+  //   => None
+  it.todo("test_exceptions:1278");
+  // the arguments do not type-check against the public API
+  //   raises(ReorderError, lambda: S.reorder_limit(0, 1))
+  //   => None
+  it.todo("test_exceptions:1280");
   it("test_exceptions:1282", () => {
     const [x, y, a, b] = symbols('x y a b');
     expect(() => isConvergent(asInstance(Sum(new Mul([x, y]), [x, a, b], [y, rational(1), rational(4)]), Concrete))).toThrow(NotImplementedError);

@@ -21,6 +21,10 @@ describe("doctests of sympy.functions.special.bsplines", () => {
     const x = new Sym('x');
     expect(sympyStr(bsplineBasis(rational(1), [0, 0, 2, 3, 4], rational(0), x))).toBe('Piecewise((1 - x/2, (x >= 0) & (x <= 2)), (0, True))');
   });
+  it("splines", () => {
+    const x = new Sym('x');
+    expect(sympyStr(bsplineBasisSet(rational(2), [0, 1, 2, 3, 4], x))).toBe('[Piecewise((x**2/2, (x >= 0) & (x <= 1)), (-x**2 + 3*x - 3/2, (x >= 1) & (x <= 2)), (x**2/2 - 3*x + 9/2, (x >= 2) & (x <= 3)), (0, True)), Piecewise((x**2/2 - x + 1/2, (x >= 1) & (x <= 2)), (-x**2 + 5*x - 11/2, (x >= 2) & (x <= 3)), (x**2/2 - 4*x + 8, (x >= 3) & (x <= 4)), (0, True))]');
+  });
   it("interpolating_spline(1, x, [1, 2, 4, 7], [3, 6, 5, 7])", () => {
     const x = new Sym('x');
     expect(sympyStr(interpolatingSpline(rational(1), x, [1, 2, 4, 7], [3, 6, 5, 7]))).toBe('Piecewise((3*x, (x >= 1) & (x <= 2)), (7 - x/2, (x >= 2) & (x <= 4)), (2*x/3 + 7/3, (x >= 4) & (x <= 7)))');
@@ -28,10 +32,6 @@ describe("doctests of sympy.functions.special.bsplines", () => {
   it("interpolating_spline(3, x, [-2, 0, 1, 3, 4], [4, 2, 1, 1, 3])", () => {
     const x = new Sym('x');
     expect(sympyStr(interpolatingSpline(rational(3), x, [-2, 0, 1, 3, 4], [4, 2, 1, 1, 3]))).toBe('Piecewise((7*x**3/117 + 7*x**2/117 - 131*x/117 + 2, (x >= -2) & (x <= 1)), (10*x**3/117 - 2*x**2/117 - 122*x/117 + 77/39, (x >= 1) & (x <= 4)))');
-  });
-  it("splines", () => {
-    const x = new Sym('x');
-    expect(sympyStr(bsplineBasisSet(rational(2), [0, 1, 2, 3, 4], x))).toBe('[Piecewise((x**2/2, (x >= 0) & (x <= 1)), (-x**2 + 3*x - 3/2, (x >= 1) & (x <= 2)), (x**2/2 - 3*x + 9/2, (x >= 2) & (x <= 3)), (0, True)), Piecewise((x**2/2 - x + 1/2, (x >= 1) & (x <= 2)), (-x**2 + 5*x - 11/2, (x >= 2) & (x <= 3)), (x**2/2 - 4*x + 8, (x >= 3) & (x <= 4)), (0, True))]');
   });
 });
 

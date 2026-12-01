@@ -8,6 +8,42 @@ import { Add, HadamardPower, HadamardProduct, Identity, MatAdd, MatMul, Matrix, 
 import { asInstance, asItems, pySet, sympyMatches, sympyStr } from '../../sympy-str';
 
 describe("doctests of sympy.matrices.expressions.hadamard", () => {
+  it("X", () => {
+    expect(sympyStr(HadamardProduct(new MatrixSymbol('A', rational(2), rational(2)), HadamardProduct(new MatrixSymbol('B', rational(2), rational(2)), new MatrixSymbol('C', rational(2), rational(2)))))).toBe('HadamardProduct(A, HadamardProduct(B, C))');
+  });
+  it("canonicalize(X)", () => {
+    expect(sympyStr(canonicalize(HadamardProduct(new MatrixSymbol('A', rational(2), rational(2)), HadamardProduct(new MatrixSymbol('B', rational(2), rational(2)), new MatrixSymbol('C', rational(2), rational(2))))))).toBe('HadamardProduct(A, B, C)');
+  });
+  it("X (2)", () => {
+    expect(sympyStr(HadamardProduct(new MatrixSymbol('A', rational(2), rational(2)), new MatrixSymbol('B', rational(2), rational(2))))).toBe('HadamardProduct(A, B)');
+  });
+  it("Y", () => {
+    expect(sympyStr(HadamardProduct(new MatrixSymbol('B', rational(2), rational(2)), new MatrixSymbol('A', rational(2), rational(2))))).toBe('HadamardProduct(B, A)');
+  });
+  it("canonicalize(X) (2)", () => {
+    expect(sympyStr(canonicalize(HadamardProduct(new MatrixSymbol('A', rational(2), rational(2)), new MatrixSymbol('B', rational(2), rational(2)))))).toBe('HadamardProduct(A, B)');
+  });
+  it("canonicalize(Y)", () => {
+    expect(sympyStr(canonicalize(HadamardProduct(new MatrixSymbol('B', rational(2), rational(2)), new MatrixSymbol('A', rational(2), rational(2)))))).toBe('HadamardProduct(A, B)');
+  });
+  it("X (3)", () => {
+    expect(sympyStr(HadamardProduct(new MatrixSymbol('A', rational(2), rational(2)), OneMatrix(rational(2), rational(2))))).toBe('HadamardProduct(A, 1)');
+  });
+  it("canonicalize(X) (3)", () => {
+    expect(sympyStr(canonicalize(HadamardProduct(new MatrixSymbol('A', rational(2), rational(2)), OneMatrix(rational(2), rational(2)))))).toBe('A');
+  });
+  it("X (4)", () => {
+    expect(sympyStr(HadamardProduct(new MatrixSymbol('A', rational(2), rational(2)), ZeroMatrix(rational(2), rational(2))))).toBe('HadamardProduct(A, 0)');
+  });
+  it("canonicalize(X) (4)", () => {
+    expect(sympyStr(canonicalize(HadamardProduct(new MatrixSymbol('A', rational(2), rational(2)), ZeroMatrix(rational(2), rational(2)))))).toBe('0');
+  });
+  it("X (5)", () => {
+    expect(sympyStr(HadamardProduct(new MatrixSymbol('A', rational(2), rational(2)), new MatrixSymbol('A', rational(2), rational(2)), new MatrixSymbol('A', rational(2), rational(2))))).toBe('HadamardProduct(A, A, A)');
+  });
+  it("canonicalize(X) (5)", () => {
+    expect(sympyStr(canonicalize(HadamardProduct(new MatrixSymbol('A', rational(2), rational(2)), new MatrixSymbol('A', rational(2), rational(2)), new MatrixSymbol('A', rational(2), rational(2)))))).toBe('HadamardPower(A, 3)');
+  });
   it("hadamard_product(A)", () => {
     expect(sympyStr(hadamardProduct(new MatrixSymbol('A', rational(2), rational(3))))).toBe('A');
   });
@@ -16,36 +52,6 @@ describe("doctests of sympy.matrices.expressions.hadamard", () => {
   });
   it("hadamard_product(A, B)[0, 1]", () => {
     expect(sympyStr(asInstance(asInstance(HadamardProduct(new MatrixSymbol('A', rational(2), rational(3)), new MatrixSymbol('B', rational(2), rational(3))), HadamardProduct).at(0, 1), Mul))).toBe('A[0, 1]*B[0, 1]');
-  });
-  it("canonicalize(X)", () => {
-    expect(sympyStr(canonicalize(HadamardProduct(new MatrixSymbol('A', rational(2), rational(2)), HadamardProduct(new MatrixSymbol('B', rational(2), rational(2)), new MatrixSymbol('C', rational(2), rational(2))))))).toBe('HadamardProduct(A, B, C)');
-  });
-  it("canonicalize(X) (2)", () => {
-    expect(sympyStr(canonicalize(HadamardProduct(new MatrixSymbol('A', rational(2), rational(2)), new MatrixSymbol('B', rational(2), rational(2)))))).toBe('HadamardProduct(A, B)');
-  });
-  it("canonicalize(Y)", () => {
-    expect(sympyStr(canonicalize(HadamardProduct(new MatrixSymbol('B', rational(2), rational(2)), new MatrixSymbol('A', rational(2), rational(2)))))).toBe('HadamardProduct(A, B)');
-  });
-  it("canonicalize(X) (3)", () => {
-    expect(sympyStr(canonicalize(HadamardProduct(new MatrixSymbol('A', rational(2), rational(2)), OneMatrix(rational(2), rational(2)))))).toBe('A');
-  });
-  it("canonicalize(X) (4)", () => {
-    expect(sympyStr(canonicalize(HadamardProduct(new MatrixSymbol('A', rational(2), rational(2)), ZeroMatrix(rational(2), rational(2)))))).toBe('0');
-  });
-  it("canonicalize(X) (5)", () => {
-    expect(sympyStr(canonicalize(HadamardProduct(new MatrixSymbol('A', rational(2), rational(2)), new MatrixSymbol('A', rational(2), rational(2)), new MatrixSymbol('A', rational(2), rational(2)))))).toBe('HadamardPower(A, 3)');
-  });
-  it("X", () => {
-    expect(sympyStr(HadamardProduct(new MatrixSymbol('A', rational(2), rational(2)), HadamardProduct(new MatrixSymbol('B', rational(2), rational(2)), new MatrixSymbol('C', rational(2), rational(2)))))).toBe('HadamardProduct(A, HadamardProduct(B, C))');
-  });
-  it("X (2)", () => {
-    expect(sympyStr(HadamardProduct(new MatrixSymbol('A', rational(2), rational(2)), OneMatrix(rational(2), rational(2))))).toBe('HadamardProduct(A, 1)');
-  });
-  it("X (3)", () => {
-    expect(sympyStr(HadamardProduct(new MatrixSymbol('A', rational(2), rational(2)), ZeroMatrix(rational(2), rational(2))))).toBe('HadamardProduct(A, 0)');
-  });
-  it("X (4)", () => {
-    expect(sympyStr(HadamardProduct(new MatrixSymbol('A', rational(2), rational(2)), new MatrixSymbol('A', rational(2), rational(2)), new MatrixSymbol('A', rational(2), rational(2))))).toBe('HadamardProduct(A, A, A)');
   });
 });
 

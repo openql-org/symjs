@@ -8,16 +8,16 @@ import { Add, DixonResultant, IndexedBase, MacaulayResultant, Matrix, Mul, Poly,
 import { pyLen, sympyMatches, sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.polys.multivariate_resultants", () => {
+  it("matrix", () => {
+    const [x, y, alpha] = symbols('x y alpha');
+    expect(sympyStr(new DixonResultant([add(x, y), add(pow(x, 2), pow(y, 3)), add(y, pow(x, 2))], [x, y]).getDixonMatrix(Poly.from(add(mul(pow(new IndexedBase(alpha, {}).at(rational(1)), 2), add(y, mul(-1, x, y))), mul(add(x, mul(-1, x, pow(y, 2))), new IndexedBase(alpha, {}).at(rational(0))), mul(add(pow(y, 2), mul(-1, x, pow(y, 2))), new IndexedBase(alpha, {}).at(rational(1))), mul(pow(new IndexedBase(alpha, {}).at(rational(1)), 2), add(mul(-1, x), mul(-1, y)), new IndexedBase(alpha, {}).at(rational(0))), mul(add(mul(-1, pow(y, 2)), mul(-1, x, y)), new IndexedBase(alpha, {}).at(rational(0)), new IndexedBase(alpha, {}).at(rational(1)))), [new IndexedBase(alpha, {}).at(rational(0)), new IndexedBase(alpha, {}).at(rational(1))], { domain: 'ZZ[x,y]', pure: false })))).toBe('Matrix([[0, 0, -1, 0, -1], [0, -1, 0, -1, 0], [-1, 0, 1, 0, 0], [0, -1, 0, 0, 1], [-1, 0, 0, 1, 0]])');
+  });
   it("matrix.det()", () => {
     expect(sympyStr(Matrix.of([[rational(0), rational(0), rational(-1), rational(0), rational(-1)], [rational(0), rational(-1), rational(0), rational(-1), rational(0)], [rational(-1), rational(0), rational(1), rational(0), rational(0)], [rational(0), rational(-1), rational(0), rational(0), rational(1)], [rational(-1), rational(0), rational(0), rational(1), rational(0)]]).det())).toBe('0');
   });
   it("mac.monomial_set", () => {
     const [a_0, y, a_2, z, a_1, x, b_0, b_1, b_2, c_4, c_1, c_0, c_2, c_3] = symbols('a_0 y a_2 z a_1 x b_0 b_1 b_2 c_4 c_1 c_0 c_2 c_3');
     expect(sympyStr(new MacaulayResultant([add(mul(a_0, y), mul(a_2, z), mul(-1, a_1, x)), add(mul(b_0, pow(y, 2)), mul(b_1, pow(x, 2)), mul(-1, b_2, pow(z, 2))), add(mul(c_4, pow(z, 3)), mul(-1, c_1, pow(x, 3)), mul(c_0, y, pow(z, 2)), mul(c_2, z, pow(x, 2)), mul(-1, c_3, x, pow(z, 2)))], [x, y, z]).monomialSet)).toBe('[x**4, x**3*y, x**3*z, x**2*y**2, x**2*y*z, x**2*z**2, x*y**3, x*y**2*z, x*y*z**2, x*z**3, y**4, y**3*z, y**2*z**2, y*z**3, z**4]');
-  });
-  it("matrix", () => {
-    const [x, y, alpha] = symbols('x y alpha');
-    expect(sympyStr(new DixonResultant([add(x, y), add(pow(x, 2), pow(y, 3)), add(y, pow(x, 2))], [x, y]).getDixonMatrix(Poly.from(add(mul(pow(new IndexedBase(alpha, {}).at(rational(1)), 2), add(y, mul(-1, x, y))), mul(add(x, mul(-1, x, pow(y, 2))), new IndexedBase(alpha, {}).at(rational(0))), mul(add(pow(y, 2), mul(-1, x, pow(y, 2))), new IndexedBase(alpha, {}).at(rational(1))), mul(pow(new IndexedBase(alpha, {}).at(rational(1)), 2), add(mul(-1, x), mul(-1, y)), new IndexedBase(alpha, {}).at(rational(0))), mul(add(mul(-1, pow(y, 2)), mul(-1, x, y)), new IndexedBase(alpha, {}).at(rational(0)), new IndexedBase(alpha, {}).at(rational(1)))), [new IndexedBase(alpha, {}).at(rational(0)), new IndexedBase(alpha, {}).at(rational(1))], { domain: 'ZZ[x,y]', pure: false })))).toBe('Matrix([[0, 0, -1, 0, -1], [0, -1, 0, -1, 0], [-1, 0, 1, 0, 0], [0, -1, 0, 0, 1], [-1, 0, 0, 1, 0]])');
   });
   it("submatrix", () => {
     const [a_0, y, a_2, z, a_1, x, b_0, b_1, b_2, c_4, c_1, c_0, c_2, c_3] = symbols('a_0 y a_2 z a_1 x b_0 b_1 b_2 c_4 c_1 c_0 c_2 c_3');

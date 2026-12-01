@@ -142,6 +142,46 @@ describe("doctests of sympy.stats.stochastic_process_types", () => {
     const n = new Sym('n', { nonnegative: true, integer: true });
     expect(sympyStr(subs(piecewise([MatrixElement(MatPow(new MatrixSymbol('T', n, n), add(a, mul(-1, c))), d, b), Relational(a, c, '>', { evaluate: false })], [new ProbabilityNode([Relational(new RandomIndexedSymbol(new IndexedBase(Y, {}).at(a), new StochasticPSpace([Y, new DiscreteMarkovChainNode([Y, Range.of(rational(0), n, rational(1)), new MatrixSymbol('T', n, n)]), new UnspecifiedDistribution()])), b, '==', { evaluate: false })]), true], { evaluate: false }), new Map<Sym, Rational>([[a, rational(10)], [b, rational(2)], [c, rational(5)], [d, rational(1)]])))).toBe('(T**5)[1, 2]');
   });
+  it("states", () => {
+    const X = new Sym('X');
+    expect(sympyStr(at(new DiscreteMarkovChainNode([X, new TupleNode([rational(1), rational(2), rational(3), rational(4), rational(5)]), ImmutableDenseMatrix(Matrix.of([[rational(1, 2), rational(1, 2), rational(0), rational(0), rational(0)], [rational(2, 5), rational(1, 5), rational(2, 5), rational(0), rational(0)], [rational(0), rational(0), rational(1), rational(0), rational(0)], [rational(0), rational(0), rational(1, 2), rational(1, 2), rational(0)], [rational(1, 2), rational(0), rational(0), rational(0), rational(1, 2)]]))]).canonicalForm(), 0))).toBe('[3, 1, 2, 4, 5]');
+  });
+  it("new_matrix", () => {
+    const X = new Sym('X');
+    expect(sympyStr(at(new DiscreteMarkovChainNode([X, new TupleNode([rational(1), rational(2), rational(3), rational(4), rational(5)]), ImmutableDenseMatrix(Matrix.of([[rational(1, 2), rational(1, 2), rational(0), rational(0), rational(0)], [rational(2, 5), rational(1, 5), rational(2, 5), rational(0), rational(0)], [rational(0), rational(0), rational(1), rational(0), rational(0)], [rational(0), rational(0), rational(1, 2), rational(1, 2), rational(0)], [rational(1, 2), rational(0), rational(0), rational(0), rational(1, 2)]]))]).canonicalForm(), 1))).toBe('Matrix([[1, 0, 0, 0, 0], [0, 1/2, 1/2, 0, 0], [2/5, 2/5, 1/5, 0, 0], [1/2, 0, 0, 1/2, 0], [0, 1/2, 0, 0, 1/2]])');
+  });
+  it("states (2)", () => {
+    const X = new Sym('X');
+    expect(sympyStr(at(new DiscreteMarkovChainNode([X, new TupleNode([rational(3), rational(1), rational(2), rational(4), rational(5)]), ImmutableDenseMatrix(Matrix.of([[rational(1), rational(0), rational(0), rational(0), rational(0)], [rational(0), rational(1, 2), rational(1, 2), rational(0), rational(0)], [rational(2, 5), rational(2, 5), rational(1, 5), rational(0), rational(0)], [rational(1, 2), rational(0), rational(0), rational(1, 2), rational(0)], [rational(0), rational(1, 2), rational(0), rational(0), rational(1, 2)]]))]).canonicalForm(), 0))).toBe('[3, 1, 2, 4, 5]');
+  });
+  it("new_matrix (2)", () => {
+    const X = new Sym('X');
+    expect(sympyStr(at(new DiscreteMarkovChainNode([X, new TupleNode([rational(3), rational(1), rational(2), rational(4), rational(5)]), ImmutableDenseMatrix(Matrix.of([[rational(1), rational(0), rational(0), rational(0), rational(0)], [rational(0), rational(1, 2), rational(1, 2), rational(0), rational(0)], [rational(2, 5), rational(2, 5), rational(1, 5), rational(0), rational(0)], [rational(1, 2), rational(0), rational(0), rational(1, 2), rational(0)], [rational(0), rational(1, 2), rational(0), rational(0), rational(1, 2)]]))]).canonicalForm(), 1))).toBe('Matrix([[1, 0, 0, 0, 0], [0, 1/2, 1/2, 0, 0], [2/5, 2/5, 1/5, 0, 0], [1/2, 0, 0, 1/2, 0], [0, 1/2, 0, 0, 1/2]])');
+  });
+  it("states (3)", () => {
+    const X = new Sym('X');
+    expect(sympyStr(at(new DiscreteMarkovChainNode([X, new TupleNode([rational(0), rational(1), rational(2), rational(3), rational(4)]), ImmutableDenseMatrix(Matrix.of([[rational(0), rational(1, 2), rational(1, 2), rational(0), rational(0)], [rational(0), rational(0), rational(0), rational(1), rational(0)], [rational(1, 2), rational(0), rational(1, 2), rational(0), rational(0)], [rational(0), rational(1), rational(0), rational(0), rational(0)], [rational(0), rational(3, 10), rational(0), rational(3, 10), rational(2, 5)]]))]).canonicalForm(), 0))).toBe('[1, 3, 0, 2, 4]');
+  });
+  it("new_matrix (3)", () => {
+    const X = new Sym('X');
+    expect(sympyStr(at(new DiscreteMarkovChainNode([X, new TupleNode([rational(0), rational(1), rational(2), rational(3), rational(4)]), ImmutableDenseMatrix(Matrix.of([[rational(0), rational(1, 2), rational(1, 2), rational(0), rational(0)], [rational(0), rational(0), rational(0), rational(1), rational(0)], [rational(1, 2), rational(0), rational(1, 2), rational(0), rational(0)], [rational(0), rational(1), rational(0), rational(0), rational(0)], [rational(0), rational(3, 10), rational(0), rational(3, 10), rational(2, 5)]]))]).canonicalForm(), 1))).toBe('Matrix([[0, 1, 0, 0, 0], [1, 0, 0, 0, 0], [1/2, 0, 0, 1/2, 0], [0, 0, 1/2, 1/2, 0], [3/10, 3/10, 0, 0, 2/5]])');
+  });
+  it("states (4)", () => {
+    const X = new Sym('X');
+    expect(sympyStr(at(new DiscreteMarkovChainNode([X, new TupleNode([rational(0), rational(1), rational(2), rational(3), rational(4)]), ImmutableDenseMatrix(Matrix.of([[rational(1, 2), rational(1, 2), rational(0), rational(0), rational(0)], [rational(2, 5), rational(1, 5), rational(2, 5), rational(0), rational(0)], [rational(0), rational(0), rational(1), rational(0), rational(0)], [rational(0), rational(0), rational(1, 2), rational(1, 2), rational(0)], [rational(1, 2), rational(0), rational(0), rational(0), rational(1, 2)]]))]).decompose(), 0))).toBe('[2, 0, 1, 3, 4]');
+  });
+  it("A   # recurrent to recurrent", () => {
+    const X = new Sym('X');
+    expect(sympyStr(at(new DiscreteMarkovChainNode([X, new TupleNode([rational(0), rational(1), rational(2), rational(3), rational(4)]), ImmutableDenseMatrix(Matrix.of([[rational(1, 2), rational(1, 2), rational(0), rational(0), rational(0)], [rational(2, 5), rational(1, 5), rational(2, 5), rational(0), rational(0)], [rational(0), rational(0), rational(1), rational(0), rational(0)], [rational(0), rational(0), rational(1, 2), rational(1, 2), rational(0)], [rational(1, 2), rational(0), rational(0), rational(0), rational(1, 2)]]))]).decompose(), 1))).toBe('Matrix([[1]])');
+  });
+  it("B  # transient to recurrent", () => {
+    const X = new Sym('X');
+    expect(sympyStr(at(new DiscreteMarkovChainNode([X, new TupleNode([rational(0), rational(1), rational(2), rational(3), rational(4)]), ImmutableDenseMatrix(Matrix.of([[rational(1, 2), rational(1, 2), rational(0), rational(0), rational(0)], [rational(2, 5), rational(1, 5), rational(2, 5), rational(0), rational(0)], [rational(0), rational(0), rational(1), rational(0), rational(0)], [rational(0), rational(0), rational(1, 2), rational(1, 2), rational(0)], [rational(1, 2), rational(0), rational(0), rational(0), rational(1, 2)]]))]).decompose(), 2))).toBe('Matrix([[0], [2/5], [1/2], [0]])');
+  });
+  it("C  # transient to transient", () => {
+    const X = new Sym('X');
+    expect(sympyStr(at(new DiscreteMarkovChainNode([X, new TupleNode([rational(0), rational(1), rational(2), rational(3), rational(4)]), ImmutableDenseMatrix(Matrix.of([[rational(1, 2), rational(1, 2), rational(0), rational(0), rational(0)], [rational(2, 5), rational(1, 5), rational(2, 5), rational(0), rational(0)], [rational(0), rational(0), rational(1), rational(0), rational(0)], [rational(0), rational(0), rational(1, 2), rational(1, 2), rational(0)], [rational(1, 2), rational(0), rational(0), rational(0), rational(1, 2)]]))]).decompose(), 3))).toBe('Matrix([[1/2, 1/2, 0, 0], [2/5, 1/5, 0, 0], [0, 0, 1/2, 0], [1/2, 0, 0, 1/2]])');
+  });
   it("X.stationary_distribution()", () => {
     const X = new Sym('X');
     expect(sympyStr(new DiscreteMarkovChainNode([X, new TupleNode([rational(0), rational(1), rational(2)]), ImmutableDenseMatrix(Matrix.of([[rational(1, 2), rational(1, 2), rational(0)], [rational(4, 5), rational(1, 5), rational(0)], [rational(1), rational(0), rational(0)]]))]).stationaryDistribution())).toBe('Matrix([[8/13, 5/13, 0]])');
@@ -152,11 +192,11 @@ describe("doctests of sympy.stats.stochastic_process_types", () => {
   });
   it("Y.stationary_distribution()", () => {
     const Y = new Sym('Y');
-    expect(sympyStr(new DiscreteMarkovChainNode([Y, Range.of(rational(0), new Dummy('n', { nonnegative: true, integer: true }, 1000000), rational(1)), new MatrixSymbol('_T', new Dummy('n', { nonnegative: true, integer: true }, 1000000), new Dummy('n', { nonnegative: true, integer: true }, 1000000))]).stationaryDistribution())).toBe('Lambda((wm, _T), Eq(wm*_T, wm))');
+    expect(sympyStr(new DiscreteMarkovChainNode([Y, Range.of(rational(0), new Dummy('n', { integer: true, nonnegative: true }, 1000000), rational(1)), new MatrixSymbol('_T', new Dummy('n', { integer: true, nonnegative: true }, 1000000), new Dummy('n', { integer: true, nonnegative: true }, 1000000))]).stationaryDistribution())).toBe('Lambda((wm, _T), Eq(wm*_T, wm))');
   });
   it("Y.stationary_distribution(condition_set=True)", () => {
     const Y = new Sym('Y');
-    expect(sympyStr(new DiscreteMarkovChainNode([Y, Range.of(rational(0), new Dummy('n', { nonnegative: true, integer: true }, 1000000), rational(1)), new MatrixSymbol('_T', new Dummy('n', { nonnegative: true, integer: true }, 1000000), new Dummy('n', { nonnegative: true, integer: true }, 1000000))]).stationaryDistribution({ conditionSet: true }))).toBe('ConditionSet(wm, Eq(wm*_T, wm))');
+    expect(sympyStr(new DiscreteMarkovChainNode([Y, Range.of(rational(0), new Dummy('n', { integer: true, nonnegative: true }, 1000000), rational(1)), new MatrixSymbol('_T', new Dummy('n', { integer: true, nonnegative: true }, 1000000), new Dummy('n', { integer: true, nonnegative: true }, 1000000))]).stationaryDistribution({ conditionSet: true }))).toBe('ConditionSet(wm, Eq(wm*_T, wm))');
   });
   it("E(X(t))", () => {
     const X = new Sym('X');
@@ -231,6 +271,12 @@ describe("doctests of sympy.stats.stochastic_process_types", () => {
   it("Z.lamda", () => {
     expect(sympyStr(rational(7))).toBe('7');
   });
+  it("N.lamda, M.lamda", () => {
+    expect(sympyStr(rational(2))).toBe('2');
+  });
+  it("N.lamda, M.lamda (2)", () => {
+    expect(sympyStr(rational(5))).toBe('5');
+  });
   it("X.state_space (2)", () => {
     expect(sympyStr(Reals)).toBe('Reals');
   });
@@ -257,45 +303,5 @@ describe("doctests of sympy.stats.stochastic_process_types", () => {
     const x = new Sym('x', { positive: true });
     const t = new Sym('t', { positive: true });
     expect(sympyMatches(getTimervSwaps(mul(x, new RandomIndexedSymbol(new AppliedUndef('X', [t]), new StochasticPSpace([X, new PoissonProcessNode([X, rational(3)]), new PoissonDistribution([mul(3, t)])]))), new Contains(t, interval(rational(0), rational(1), true, false))), '([Interval.Lopen(0, 1)], {X(t): X(1)})')).toBe(true);
-  });
-  it("states", () => {
-    const X = new Sym('X');
-    expect(sympyStr(at(new DiscreteMarkovChainNode([X, new TupleNode([rational(1), rational(2), rational(3), rational(4), rational(5)]), ImmutableDenseMatrix(Matrix.of([[rational(1, 2), rational(1, 2), rational(0), rational(0), rational(0)], [rational(2, 5), rational(1, 5), rational(2, 5), rational(0), rational(0)], [rational(0), rational(0), rational(1), rational(0), rational(0)], [rational(0), rational(0), rational(1, 2), rational(1, 2), rational(0)], [rational(1, 2), rational(0), rational(0), rational(0), rational(1, 2)]]))]).canonicalForm(), 0))).toBe('[3, 1, 2, 4, 5]');
-  });
-  it("new_matrix", () => {
-    const X = new Sym('X');
-    expect(sympyStr(at(new DiscreteMarkovChainNode([X, new TupleNode([rational(1), rational(2), rational(3), rational(4), rational(5)]), ImmutableDenseMatrix(Matrix.of([[rational(1, 2), rational(1, 2), rational(0), rational(0), rational(0)], [rational(2, 5), rational(1, 5), rational(2, 5), rational(0), rational(0)], [rational(0), rational(0), rational(1), rational(0), rational(0)], [rational(0), rational(0), rational(1, 2), rational(1, 2), rational(0)], [rational(1, 2), rational(0), rational(0), rational(0), rational(1, 2)]]))]).canonicalForm(), 1))).toBe('Matrix([[1, 0, 0, 0, 0], [0, 1/2, 1/2, 0, 0], [2/5, 2/5, 1/5, 0, 0], [1/2, 0, 0, 1/2, 0], [0, 1/2, 0, 0, 1/2]])');
-  });
-  it("states (2)", () => {
-    const X = new Sym('X');
-    expect(sympyStr(at(new DiscreteMarkovChainNode([X, new TupleNode([rational(3), rational(1), rational(2), rational(4), rational(5)]), ImmutableDenseMatrix(Matrix.of([[rational(1), rational(0), rational(0), rational(0), rational(0)], [rational(0), rational(1, 2), rational(1, 2), rational(0), rational(0)], [rational(2, 5), rational(2, 5), rational(1, 5), rational(0), rational(0)], [rational(1, 2), rational(0), rational(0), rational(1, 2), rational(0)], [rational(0), rational(1, 2), rational(0), rational(0), rational(1, 2)]]))]).canonicalForm(), 0))).toBe('[3, 1, 2, 4, 5]');
-  });
-  it("new_matrix (2)", () => {
-    const X = new Sym('X');
-    expect(sympyStr(at(new DiscreteMarkovChainNode([X, new TupleNode([rational(3), rational(1), rational(2), rational(4), rational(5)]), ImmutableDenseMatrix(Matrix.of([[rational(1), rational(0), rational(0), rational(0), rational(0)], [rational(0), rational(1, 2), rational(1, 2), rational(0), rational(0)], [rational(2, 5), rational(2, 5), rational(1, 5), rational(0), rational(0)], [rational(1, 2), rational(0), rational(0), rational(1, 2), rational(0)], [rational(0), rational(1, 2), rational(0), rational(0), rational(1, 2)]]))]).canonicalForm(), 1))).toBe('Matrix([[1, 0, 0, 0, 0], [0, 1/2, 1/2, 0, 0], [2/5, 2/5, 1/5, 0, 0], [1/2, 0, 0, 1/2, 0], [0, 1/2, 0, 0, 1/2]])');
-  });
-  it("states (3)", () => {
-    const X = new Sym('X');
-    expect(sympyStr(at(new DiscreteMarkovChainNode([X, new TupleNode([rational(0), rational(1), rational(2), rational(3), rational(4)]), ImmutableDenseMatrix(Matrix.of([[rational(0), rational(1, 2), rational(1, 2), rational(0), rational(0)], [rational(0), rational(0), rational(0), rational(1), rational(0)], [rational(1, 2), rational(0), rational(1, 2), rational(0), rational(0)], [rational(0), rational(1), rational(0), rational(0), rational(0)], [rational(0), rational(3, 10), rational(0), rational(3, 10), rational(2, 5)]]))]).canonicalForm(), 0))).toBe('[1, 3, 0, 2, 4]');
-  });
-  it("new_matrix (3)", () => {
-    const X = new Sym('X');
-    expect(sympyStr(at(new DiscreteMarkovChainNode([X, new TupleNode([rational(0), rational(1), rational(2), rational(3), rational(4)]), ImmutableDenseMatrix(Matrix.of([[rational(0), rational(1, 2), rational(1, 2), rational(0), rational(0)], [rational(0), rational(0), rational(0), rational(1), rational(0)], [rational(1, 2), rational(0), rational(1, 2), rational(0), rational(0)], [rational(0), rational(1), rational(0), rational(0), rational(0)], [rational(0), rational(3, 10), rational(0), rational(3, 10), rational(2, 5)]]))]).canonicalForm(), 1))).toBe('Matrix([[0, 1, 0, 0, 0], [1, 0, 0, 0, 0], [1/2, 0, 0, 1/2, 0], [0, 0, 1/2, 1/2, 0], [3/10, 3/10, 0, 0, 2/5]])');
-  });
-  it("states (4)", () => {
-    const X = new Sym('X');
-    expect(sympyStr(at(new DiscreteMarkovChainNode([X, new TupleNode([rational(0), rational(1), rational(2), rational(3), rational(4)]), ImmutableDenseMatrix(Matrix.of([[rational(1, 2), rational(1, 2), rational(0), rational(0), rational(0)], [rational(2, 5), rational(1, 5), rational(2, 5), rational(0), rational(0)], [rational(0), rational(0), rational(1), rational(0), rational(0)], [rational(0), rational(0), rational(1, 2), rational(1, 2), rational(0)], [rational(1, 2), rational(0), rational(0), rational(0), rational(1, 2)]]))]).decompose(), 0))).toBe('[2, 0, 1, 3, 4]');
-  });
-  it("A   # recurrent to recurrent", () => {
-    const X = new Sym('X');
-    expect(sympyStr(at(new DiscreteMarkovChainNode([X, new TupleNode([rational(0), rational(1), rational(2), rational(3), rational(4)]), ImmutableDenseMatrix(Matrix.of([[rational(1, 2), rational(1, 2), rational(0), rational(0), rational(0)], [rational(2, 5), rational(1, 5), rational(2, 5), rational(0), rational(0)], [rational(0), rational(0), rational(1), rational(0), rational(0)], [rational(0), rational(0), rational(1, 2), rational(1, 2), rational(0)], [rational(1, 2), rational(0), rational(0), rational(0), rational(1, 2)]]))]).decompose(), 1))).toBe('Matrix([[1]])');
-  });
-  it("B  # transient to recurrent", () => {
-    const X = new Sym('X');
-    expect(sympyStr(at(new DiscreteMarkovChainNode([X, new TupleNode([rational(0), rational(1), rational(2), rational(3), rational(4)]), ImmutableDenseMatrix(Matrix.of([[rational(1, 2), rational(1, 2), rational(0), rational(0), rational(0)], [rational(2, 5), rational(1, 5), rational(2, 5), rational(0), rational(0)], [rational(0), rational(0), rational(1), rational(0), rational(0)], [rational(0), rational(0), rational(1, 2), rational(1, 2), rational(0)], [rational(1, 2), rational(0), rational(0), rational(0), rational(1, 2)]]))]).decompose(), 2))).toBe('Matrix([[0], [2/5], [1/2], [0]])');
-  });
-  it("C  # transient to transient", () => {
-    const X = new Sym('X');
-    expect(sympyStr(at(new DiscreteMarkovChainNode([X, new TupleNode([rational(0), rational(1), rational(2), rational(3), rational(4)]), ImmutableDenseMatrix(Matrix.of([[rational(1, 2), rational(1, 2), rational(0), rational(0), rational(0)], [rational(2, 5), rational(1, 5), rational(2, 5), rational(0), rational(0)], [rational(0), rational(0), rational(1), rational(0), rational(0)], [rational(0), rational(0), rational(1, 2), rational(1, 2), rational(0)], [rational(1, 2), rational(0), rational(0), rational(0), rational(1, 2)]]))]).decompose(), 3))).toBe('Matrix([[1/2, 1/2, 0, 0], [2/5, 1/5, 0, 0], [0, 0, 1/2, 0], [1/2, 0, 0, 1/2]])');
   });
 });

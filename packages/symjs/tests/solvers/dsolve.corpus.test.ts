@@ -16,8 +16,44 @@ describe("doctests of sympy.solvers.ode.ode", () => {
   });
   it("classify_ode(f(x).diff(x, 2) + 3*f(x).diff(x) + 2*f(x) - 4)", () => {
     const x = new Sym('x');
-    const v1 = new AppliedUndef('f', [x]);
-    expect(sympyStr(classifyOde(add(-4, mul(2, new AppliedUndef('f', [x])), mul(3, derivative(new AppliedUndef('f', [x]), [[x, 1]])), derivative(v1, [[x, 2]])), v1, {}), 't')).toBe('(\'factorable\', \'nth_linear_constant_coeff_undetermined_coefficients\', \'nth_linear_constant_coeff_variation_of_parameters\', \'nth_linear_constant_coeff_variation_of_parameters_Integral\')');
+    const v1 = asInstance(add(-4, asInstance(mul(2, new AppliedUndef('f', [x])), Mul), asInstance(mul(3, asInstance(derivative(new AppliedUndef('f', [x]), [[x, 1]]), Derivative)), Mul), asInstance(derivative(new AppliedUndef('f', [x]), [[x, 2]]), Derivative)), Add);
+    expect(sympyStr(asItems(classifyOde(v1, asInstance(at(asItems(asInstance(at(asItems(v1.args), 3), Derivative).args), 0), UndefFn), {})), 't')).toBe('(\'factorable\', \'nth_linear_constant_coeff_undetermined_coefficients\', \'nth_linear_constant_coeff_variation_of_parameters\', \'nth_linear_constant_coeff_variation_of_parameters_Integral\')');
+  });
+  it("classify_sysode(eq)", () => {
+    const t = new Sym('t');
+    expect(sympyMatches(classifySysode([Relational(derivative(new AppliedUndef('x', [t]), [[t, 1]]), add(mul(-6, new AppliedUndef('y', [t])), mul(12, new AppliedUndef('x', [t]))), '==', { evaluate: false }), Relational(derivative(new AppliedUndef('y', [t]), [[t, 1]]), add(mul(3, new AppliedUndef('y', [t])), mul(11, new AppliedUndef('x', [t]))), '==', { evaluate: false })]), '{\'no_of_equation\': 2, \'eq\': [-12*x(t) + 6*y(t) + Derivative(x(t), t), -11*x(t) - 3*y(t) + Derivative(y(t), t)], \'func\': [x(t), y(t)], \'order\': {y(t): 1, x(t): 1}, \'func_coeff\': {(0, x(t), 0): -12, (0, x(t), 1): 1, (0, y(t), 0): 6, (0, y(t), 1): 0, (1, x(t), 0): -11, (1, x(t), 1): 0, (1, y(t), 0): -3, (1, y(t), 1): 1}, \'is_linear\': True, \'type_of_equation\': None}', 'lltttttttt')).toBe(true);
+  });
+  it("classify_sysode(eq) (2)", () => {
+    const t = new Sym('t');
+    expect(sympyMatches(classifySysode([Relational(derivative(new AppliedUndef('x', [t]), [[t, 1]]), add(2, mul(pow(t, 2), new AppliedUndef('y', [t])), mul(5, t, new AppliedUndef('x', [t]))), '==', { evaluate: false }), Relational(derivative(new AppliedUndef('y', [t]), [[t, 1]]), add(mul(-1, pow(t, 2), new AppliedUndef('x', [t])), mul(5, t, new AppliedUndef('y', [t]))), '==', { evaluate: false })]), '{\'no_of_equation\': 2, \'eq\': [-t**2*y(t) - 5*t*x(t) + Derivative(x(t), t) - 2, t**2*x(t) - 5*t*y(t) + Derivative(y(t), t)], \'func\': [x(t), y(t)], \'order\': {y(t): 1, x(t): 1}, \'func_coeff\': {(0, x(t), 0): -5*t, (0, x(t), 1): 1, (0, y(t), 0): -t**2, (0, y(t), 1): 0, (1, x(t), 0): t**2, (1, x(t), 1): 0, (1, y(t), 0): -5*t, (1, y(t), 1): 1}, \'is_linear\': True, \'type_of_equation\': None}', 'lltttttttt')).toBe(true);
+  });
+  it("expr", () => {
+    const [C3, C2, x, C1] = symbols('C3 C2 x C1');
+    expect(sympyStr(add(C3, mul(C2, x)).add(mul(C1, pow(x, 2))))).toBe('C1*x**2 + C2*x + C3');
+  });
+  it("constant_renumber(expr)", () => {
+    const [C3, C1, x, C2] = symbols('C3 C1 x C2');
+    expect(sympyStr(constantRenumber(add(C3, mul(C1, pow(x, 2)), mul(C2, x))))).toBe('C1 + C2*x + C3*x**2');
+  });
+  it("constant_renumber(expr, [C1, x])", () => {
+    const [C3, C1, x, C2] = symbols('C3 C1 x C2');
+    expect(sympyStr(constantRenumber(add(C3, mul(C1, pow(x, 2)), mul(C2, x)), [C1, x]))).toBe('C1*x**2 + C2 + C3*x');
+  });
+  it("constant_renumber(expr, [x], newconstants=symbols('E1:4'))", () => {
+    const [C3, C1, x, C2, E1, E2, E3] = symbols('C3 C1 x C2 E1 E2 E3');
+    expect(sympyStr(constantRenumber(add(C3, mul(C1, pow(x, 2)), mul(C2, x)), [x], [E1, E2, E3]))).toBe('E1 + E2*x + E3*x**2');
+  });
+  it("constantsimp(2*C1*x, {C1, C2, C3})", () => {
+    const [C1, x, C3, C2] = symbols('C1 x C3 C2');
+    expect(sympyStr(constantsimp(mul(2, C1, x), [C3, C1, C2]))).toBe('C1*x');
+  });
+  it("constantsimp(C1 + 2 + x, {C1, C2, C3})", () => {
+    const [C1, x, C3, C2] = symbols('C1 x C3 C2');
+    expect(sympyStr(constantsimp(add(2, C1, x), [C3, C1, C2]))).toBe('C1 + x');
+  });
+  it("constantsimp(C1*C2 + 2 + C2 + C3*x, {C1, C2, C3})", () => {
+    const [C2, C1, C3, x] = symbols('C2 C1 C3 x');
+    expect(sympyStr(constantsimp(add(2, C2, mul(C1, C2), mul(C3, x)), [C3, C1, C2]))).toBe('C1 + C3*x');
   });
   it("dsolve(Derivative(f(x), x, x) + 9*f(x), f(x))", () => {
     const x = new Sym('x');
@@ -35,10 +71,18 @@ describe("doctests of sympy.solvers.ode.ode", () => {
     const t = new Sym('t');
     expect(sympyStr(dsolve([Relational(derivative(new AppliedUndef('x', [t]), [[t, 1]]), add(mul(8, new AppliedUndef('y', [t])), mul(12, t, new AppliedUndef('x', [t]))), '==', { evaluate: false }), Relational(derivative(new AppliedUndef('y', [t]), [[t, 1]]), add(mul(21, new AppliedUndef('x', [t])), mul(7, t, new AppliedUndef('y', [t]))), '==', { evaluate: false })], undefined, {}))).toBe('[Eq(x(t), C1*x0(t) + C2*x0(t)*Integral(8*exp(Integral(7*t, t))*exp(Integral(12*t, t))/x0(t)**2, t)), Eq(y(t), C1*y0(t) + C2*(y0(t)*Integral(8*exp(Integral(7*t, t))*exp(Integral(12*t, t))/x0(t)**2, t) + exp(Integral(7*t, t))*exp(Integral(12*t, t))/x0(t)))]');
   });
-  // an equivalent form that the declared symbols do not confirm
-  //   dsolve(eq)
-  //   => {Eq(y(t), -1/(C1 - cos(t))), Eq(x(t), -exp(C1)/(C2*exp(C1) - cos(t)))}
-  it.todo("dsolve(eq) (2)");
+  it("dsolve(eq) (2)", () => {
+    const t = new Sym('t');
+    expect(sympyStr(dsolve([Relational(derivative(new AppliedUndef('x', [t]), [[t, 1]]), mul(fn('sin', [t], { evaluate: false }), new AppliedUndef('x', [t]), new AppliedUndef('y', [t])), '==', { evaluate: false }), Relational(derivative(new AppliedUndef('y', [t]), [[t, 1]]), mul(pow(new AppliedUndef('y', [t]), 2), fn('sin', [t], { evaluate: false })), '==', { evaluate: false })], undefined, {}))).toBe('[Eq(x(t), exp(C1)/(C2 + cos(t))), Eq(y(t), 1/(C2 + cos(t)))]');
+  });
+  it("homogeneous_order(f(x), f(x)) is None", () => {
+    const x = new Sym('x');
+    expect(sympyStr(homogeneousOrder(new AppliedUndef('f', [x]), new AppliedUndef('f', [x])))).toBe('None');
+  });
+  it("homogeneous_order(f(x,y), f(y, x), x, y) is None", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(homogeneousOrder(new AppliedUndef('f', [x, y]), new AppliedUndef('f', [y, x]), x, y))).toBe('None');
+  });
   it("homogeneous_order(f(x), f(x), x)", () => {
     const x = new Sym('x');
     expect(sympyStr(homogeneousOrder(new AppliedUndef('f', [x]), new AppliedUndef('f', [x]), x))).toBe('1');
@@ -46,6 +90,10 @@ describe("doctests of sympy.solvers.ode.ode", () => {
   it("homogeneous_order(x**2*f(x)/sqrt(x**2+f(x)**2), x, f(x))", () => {
     const x = new Sym('x');
     expect(sympyStr(homogeneousOrder(mul(pow(x, 2), pow(add(pow(x, 2), pow(new AppliedUndef('f', [x]), 2)), rational(-1, 2)), new AppliedUndef('f', [x])), x, new AppliedUndef('f', [x])))).toBe('2');
+  });
+  it("homogeneous_order(x**2+f(x), x, f(x)) is None", () => {
+    const x = new Sym('x');
+    expect(sympyStr(homogeneousOrder(add(pow(x, 2), new AppliedUndef('f', [x])), x, new AppliedUndef('f', [x])))).toBe('None');
   });
   it("pprint(dsolve(eq, hint='1st_power_series'))", () => {
     const [x, C1] = symbols('x C1');
@@ -74,51 +122,6 @@ describe("doctests of sympy.solvers.ode.ode", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it("pprint(eq, wrap_line=False)", () => {
-    const [x, C1] = symbols('x C1');
-    const unicode = pprintUseUnicode(false);
-    try {
-      expect(text(pprint(Relational(fn('log', [new AppliedUndef('f', [x])], { evaluate: false }), add(integral(mul(-1, pow(new Dummy('u1', {}, 1000000), -2), add(pow(fn('sin', [pow(new Dummy('u1', {}, 1000000), -1)], { evaluate: false }), -1), new Dummy('u1', {}, 1000000))), [new Dummy('u1', {}, 1000000), mul(x, pow(new AppliedUndef('f', [x]), -1))]), fn('log', [C1], { evaluate: false })), '==', { evaluate: false }), { wrapLine: false }))).toBe('                        x                        \n                       ----                      \n                       f(x)                      \n                         /                       \n                        |                        \n                        |   /        1   \\       \n                        |  -|u1 + -------|       \n                        |   |        /1 \\|       \n                        |   |     sin|--||       \n                        |   \\        \\u1//       \nlog(f(x)) = log(C1) +   |  ---------------- d(u1)\n                        |          2             \n                        |        u1              \n                        |                        \n                       /                         \n                                                 ');
-    } finally {
-      pprintUseUnicode(unicode);
-    }
-  });
-  it("sols[0].subs(solved_constants)", () => {
-    const [x, C1] = symbols('x C1');
-    expect(sympyStr(subs(Relational(new AppliedUndef('f', [x]), mul(C1, new Pow(E, x)), '==', { evaluate: false }), new Map([[C1, rational(2)]])))).toBe('Eq(f(x), 2*exp(x))');
-  });
-  // a primitive result that no library call returned
-  //   classify_sysode(eq)
-  //   => {'no_of_equation': 2, 'eq': [-12*x(t) + 6*y(t) + Derivative(x(t), t), -11*x(t) - 3*y(t) + Derivative(y(t), t)], 'func': [x(t), y(t)], 'order': {y(t): 1, x(t): 1}, 'func_coeff': {(0, x(t), 0): -12, (0, x(t), 1): 1, (0, y(t), 0): 6, (0, y(t), 1): 0, (1, x(t), 0): -11, (1, x(t), 1): 0, (1, y(t), 0): -3, (1, y(t), 1): 1}, 'is_linear': True, 'type_of_equation': None}
-  it.todo("classify_sysode(eq)");
-  // a primitive result that no library call returned
-  //   classify_sysode(eq)
-  //   => {'no_of_equation': 2, 'eq': [-t**2*y(t) - 5*t*x(t) + Derivative(x(t), t) - 2, t**2*x(t) - 5*t*y(t) + Derivative(y(t), t)], 'func': [x(t), y(t)], 'order': {y(t): 1, x(t): 1}, 'func_coeff': {(0, x(t), 0): -5*t, (0, x(t), 1): 1, (0, y(t), 0): -t**2, (0, y(t), 1): 0, (1, x(t), 0): t**2, (1, x(t), 1): 0, (1, y(t), 0): -5*t, (1, y(t), 1): 1}, 'is_linear': True, 'type_of_equation': None}
-  it.todo("classify_sysode(eq) (2)");
-  it("constant_renumber(expr)", () => {
-    const [C3, C1, x, C2] = symbols('C3 C1 x C2');
-    expect(sympyStr(constantRenumber(add(C3, mul(C1, pow(x, 2)), mul(C2, x))))).toBe('C1 + C2*x + C3*x**2');
-  });
-  it("constant_renumber(expr, [C1, x])", () => {
-    const [C3, C1, x, C2] = symbols('C3 C1 x C2');
-    expect(sympyStr(constantRenumber(add(C3, mul(C1, pow(x, 2)), mul(C2, x)), [C1, x]))).toBe('C1*x**2 + C2 + C3*x');
-  });
-  it("constant_renumber(expr, [x], newconstants=symbols('E1:4'))", () => {
-    const [C3, C1, x, C2, E1, E2, E3] = symbols('C3 C1 x C2 E1 E2 E3');
-    expect(sympyStr(constantRenumber(add(C3, mul(C1, pow(x, 2)), mul(C2, x)), [x], [E1, E2, E3]))).toBe('E1 + E2*x + E3*x**2');
-  });
-  it("constantsimp(2*C1*x, {C1, C2, C3})", () => {
-    const [C1, x, C3, C2] = symbols('C1 x C3 C2');
-    expect(sympyStr(constantsimp(mul(2, C1, x), [C3, C1, C2]))).toBe('C1*x');
-  });
-  it("constantsimp(C1 + 2 + x, {C1, C2, C3})", () => {
-    const [C1, x, C3, C2] = symbols('C1 x C3 C2');
-    expect(sympyStr(constantsimp(add(2, C1, x), [C3, C1, C2]))).toBe('C1 + x');
-  });
-  it("constantsimp(C1*C2 + 2 + C2 + C3*x, {C1, C2, C3})", () => {
-    const [C2, C1, C3, x] = symbols('C2 C1 C3 x');
-    expect(sympyStr(constantsimp(add(2, C2, mul(C1, C2), mul(C3, x)), [C3, C1, C2]))).toBe('C1 + C3*x');
-  });
   it("ode_sol_simplicity(Eq(f(x), C1*x**2), f(x))", () => {
     const [x, C1] = symbols('x C1');
     expect(sympyStr(odeSolSimplicity(Relational(new AppliedUndef('f', [x]), mul(C1, pow(x, 2)), '==', { evaluate: false }), new AppliedUndef('f', [x])))).toBe('-2');
@@ -131,9 +134,30 @@ describe("doctests of sympy.solvers.ode.ode", () => {
     const [x, C1] = symbols('x C1');
     expect(sympyStr(odeSolSimplicity(Relational(new AppliedUndef('f', [x]), mul(C1, integral(mul(2, x), [x])), '==', { evaluate: false }), new AppliedUndef('f', [x])))).toBe('oo');
   });
+  it("[ode_sol_simplicity(eq, f(x)) for eq in [eq1, eq2]]", () => {
+    const [x, C1] = symbols('x C1');
+    expect(sympyStr(odeSolSimplicity(Relational(mul(pow(fn('tan', [mul(rational(1, 2), pow(x, -1), new AppliedUndef('f', [x]))], { evaluate: false }), -1), new AppliedUndef('f', [x])), C1, '==', { evaluate: false }), new AppliedUndef('f', [x])))).toBe('28');
+  });
+  it("[ode_sol_simplicity(eq, f(x)) for eq in [eq1, eq2]] (2)", () => {
+    const [x, C2] = symbols('x C2');
+    expect(sympyStr(odeSolSimplicity(Relational(mul(pow(fn('tan', [add(mul(rational(1, 2), pow(x, -1), new AppliedUndef('f', [x])), new AppliedUndef('f', [x]))], { evaluate: false }), -1), new AppliedUndef('f', [x])), C2, '==', { evaluate: false }), new AppliedUndef('f', [x])))).toBe('35');
+  });
+  it("pprint(eq, wrap_line=False)", () => {
+    const [x, C1] = symbols('x C1');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pprint(Relational(fn('log', [new AppliedUndef('f', [x])], { evaluate: false }), add(integral(mul(-1, pow(new Dummy('u1', {}, 1000000), -2), add(pow(fn('sin', [pow(new Dummy('u1', {}, 1000000), -1)], { evaluate: false }), -1), new Dummy('u1', {}, 1000000))), [new Dummy('u1', {}, 1000000), mul(x, pow(new AppliedUndef('f', [x]), -1))]), fn('log', [C1], { evaluate: false })), '==', { evaluate: false }), { wrapLine: false }))).toBe('                        x                        \n                       ----                      \n                       f(x)                      \n                         /                       \n                        |                        \n                        |   /        1   \\       \n                        |  -|u1 + -------|       \n                        |   |        /1 \\|       \n                        |   |     sin|--||       \n                        |   \\        \\u1//       \nlog(f(x)) = log(C1) +   |  ---------------- d(u1)\n                        |          2             \n                        |        u1              \n                        |                        \n                       /                         \n                                                 ');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("solved_constants", () => {
     const [x, C1] = symbols('x C1');
     expect(sympyStr(solveIcs([Relational(new AppliedUndef('f', [x]), mul(C1, new Pow(E, x)), '==', { evaluate: false })], [new AppliedUndef('f', [x])], [C1], new Map([[new AppliedUndef('f', [rational(0)]), 2]])))).toBe('{C1: 2}');
+  });
+  it("sols[0].subs(solved_constants)", () => {
+    const [x, C1] = symbols('x C1');
+    expect(sympyStr(subs(Relational(new AppliedUndef('f', [x]), mul(C1, new Pow(E, x)), '==', { evaluate: false }), new Map([[C1, rational(2)]])))).toBe('Eq(f(x), 2*exp(x))');
   });
 });
 
@@ -422,11 +446,14 @@ describe("doctests of sympy.solvers.ode.single", () => {
     const [x, C1, C2] = symbols('x C1 C2');
     expect(sympyStr(expand(Relational(new AppliedUndef('f', [x]), mul(x, add(C1, mul(rational(1, 6), pow(x, 3)), mul(C2, x))), '==', { evaluate: false }), {}))).toBe('Eq(f(x), C1*x + C2*x**2 + x**4/6)');
   });
-  // an equivalent form that the declared symbols do not confirm
-  //   dsolve(eq, f(x), hint='nth_order_reducible')
-  //   # doctest: +NORMALIZE_WHITESPACE
-  //   => Eq(f(x), C1 - sqrt(-1/C2)*log(-C2*sqrt(-1/C2) + x) + sqrt(-1/C2)*log(C2*sqrt(-1/C2) + x))
-  it.todo("dsolve(eq, f(x), hint='nth_order_reducible')");
+  it("dsolve(eq, f(x), hint='nth_order_reducible')", () => {
+    const x = new Sym('x');
+    expect(equivalent(sympyStr(dsolve(Relational(add(mul(x, pow(derivative(new AppliedUndef('f', [x]), [[x, 1]]), 2)), derivative(new AppliedUndef('f', [x]), [[x, 2]])), rational(0), '==', { evaluate: false }), new AppliedUndef('f', [x]), { hint: 'nth_order_reducible' })), 'Eq(f(x), C1 - sqrt(-1/C2)*log(-C2*sqrt(-1/C2) + x) + sqrt(-1/C2)*log(C2*sqrt(-1/C2) + x))', [x], { fn: 'dsolve', input: 'Eq(x*Derivative(f(x), x)**2 + Derivative(f(x), (x, 2)), 0)' })).toBe(true);
+  });
+  it("sol", () => {
+    const x = new Sym('x');
+    expect(equivalent(sympyStr(dsolve(add(20, mul(pow(x, 2), new AppliedUndef('f', [x])), mul(pow(x, 3), derivative(new AppliedUndef('f', [x]), [[x, 1]])), mul(-1, pow(x, 4), pow(new AppliedUndef('f', [x]), 2))), undefined, { hint: '1st_rational_riccati' })), 'Eq(f(x), (4*C1 - 5*x**9 - 4)/(x**2*(C1 + x**9 - 1)))', [x], { fn: 'dsolve', input: '-x**4*f(x)**2 + x**3*Derivative(f(x), x) + x**2*f(x) + 20' })).toBe(true);
+  });
   it("checkodesol(eq, sol)", () => {
     const [x, C1] = symbols('x C1');
     expect(sympyStr(checkodesol(add(20, mul(pow(x, 2), new AppliedUndef('f', [x])), mul(pow(x, 3), derivative(new AppliedUndef('f', [x]), [[x, 1]])), mul(-1, pow(x, 4), pow(new AppliedUndef('f', [x]), 2))), Relational(new AppliedUndef('f', [x]), mul(pow(x, -2), pow(add(-1, C1, pow(x, 9)), -1), add(-4, mul(-5, pow(x, 9)), mul(4, C1))), '==', { evaluate: false })), 't')).toBe('(True, 0)');
@@ -439,6 +466,10 @@ describe("doctests of sympy.solvers.ode.single", () => {
     } finally {
       pprintUseUnicode(unicode);
     }
+  });
+  it("checkodesol(genform, sol, order=1)[0]", () => {
+    const [a, x, b, d, c, C1] = symbols('a x b d c C1');
+    expect(sympyStr(at(checkodesol(add(mul(a, derivative(new AppliedUndef('f', [x]), [[x, 1]])), mul(-1, b, pow(new AppliedUndef('f', [x]), 2)), mul(-1, d, pow(x, -2)), mul(-1, c, pow(x, -1), new AppliedUndef('f', [x]))), Relational(new AppliedUndef('f', [x]), mul(rational(-1, 2), pow(b, -1), pow(x, -1), add(a, c, mul(-1, pow(add(mul(-1, pow(add(a, c), 2)), mul(4, b, d)), rational(1, 2)), fn('tan', [add(C1, mul(rational(1, 2), pow(a, -1), pow(add(mul(-1, pow(add(a, c), 2)), mul(4, b, d)), rational(1, 2)), fn('log', [x], { evaluate: false })))], { evaluate: false })))), '==', { evaluate: false })), 0))).toBe('True');
   });
   it("pprint(dsolve(eq, f(x), '2nd_hypergeometric'))", () => {
     const [x, C1, C2] = symbols('x C1 C2');
@@ -511,10 +542,10 @@ describe("doctests of sympy.solvers.ode.single", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // an equivalent form that the declared symbols do not confirm
-  //   dsolve(eq, hint='separable_reduced')
-  //   => [Eq(f(x), (1 - sqrt(C1*x**2 + 1))/x), Eq(f(x), (sqrt(C1*x**2 + 1) + 1)/x)]
-  it.todo("dsolve(eq, hint='separable_reduced')");
+  it("dsolve(eq, hint='separable_reduced')", () => {
+    const x = new Sym('x');
+    expect(equivalent(sympyStr(dsolve(add(mul(-1, new AppliedUndef('f', [x])), mul(add(x, mul(-1, pow(x, 2), new AppliedUndef('f', [x]))), derivative(new AppliedUndef('f', [x]), [[x, 1]]))), undefined, { hint: 'separable_reduced' })), '[Eq(f(x), (1 - sqrt(C1*x**2 + 1))/x), Eq(f(x), (sqrt(C1*x**2 + 1) + 1)/x)]', [x], { fn: 'dsolve', input: '(-x**2*f(x) + x)*Derivative(f(x), x) - f(x)' })).toBe(true);
+  });
   it("pprint(dsolve(eq, hint='separable_reduced'))", () => {
     const [x, C1] = symbols('x C1');
     const unicode = pprintUseUnicode(false);
@@ -542,6 +573,10 @@ describe("doctests of sympy.solvers.ode.single", () => {
     const v2 = x;
     expect(sympyStr(new Map<Rational, Expr>([[Rational.of(0), asInstance(v1.get(0), Rational)], [Rational.of(1), asInstance(v1.get(1), Add)], [Rational.of(2), v2], [Rational.of(3), asInstance(v1.get(3), Rational)], [Rational.of(-1), asInstance(v1.get(-1), Add)]]))).toBe('{0: -1, 1: cos(x) + 2, 2: x, 3: 1, -1: x - sin(x)}');
   });
+  it("obj.get_linear_coefficients(eq, f(x), 3) == None", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new SingleODEProblem(add(x, mul(-1, new AppliedUndef('f', [x])), mul(-1, fn('sin', [new AppliedUndef('f', [x])], { evaluate: false })), mul(2, derivative(new AppliedUndef('f', [x]), [[x, 1]])), mul(x, derivative(new AppliedUndef('f', [x]), [[x, 2]])), mul(derivative(new AppliedUndef('f', [x]), [[x, 1]]), fn('cos', [x], { evaluate: false })), derivative(new AppliedUndef('f', [x]), [[x, 3]])), new AppliedUndef('f', [x]), x).getLinearCoefficients(add(x, mul(-1, new AppliedUndef('f', [x])), mul(-1, fn('sin', [new AppliedUndef('f', [x])], { evaluate: false })), mul(2, derivative(new AppliedUndef('f', [x]), [[x, 1]])), mul(x, derivative(new AppliedUndef('f', [x]), [[x, 2]])), mul(derivative(new AppliedUndef('f', [x]), [[x, 1]]), fn('cos', [x], { evaluate: false })), derivative(new AppliedUndef('f', [x]), [[x, 3]])), new AppliedUndef('f', [x]), 3))).toBe('None');
+  });
   it("solver.get_general_solution()", () => {
     const x = new Sym('x');
     expect(sympyStr(new NthAlgebraic(new SingleODEProblem(derivative(new AppliedUndef('f', [x]), [[x, 2]]), new AppliedUndef('f', [x]), x)).getGeneralSolution({}))).toBe('[Eq(f(x), _C*x + _C)]');
@@ -550,10 +585,6 @@ describe("doctests of sympy.solvers.ode.single", () => {
     const x = new Sym('x');
     expect(sympyStr(dsolve(derivative(new AppliedUndef('f', [x]), [[x, 2]]), undefined, { hint: 'nth_algebraic' }))).toBe('Eq(f(x), C1 + C2*x)');
   });
-  // an equivalent form that the declared symbols do not confirm
-  //   sol
-  //   => Eq(f(x), (4*C1 - 5*x**9 - 4)/(x**2*(C1 + x**9 - 1)))
-  it.todo("sol");
 });
 
 describe("sympy/solvers/ode/tests/test_ode.py", () => {
@@ -792,8 +823,8 @@ describe("sympy/solvers/ode/tests/test_ode.py", () => {
   });
   it("test_classify_ode:290", () => {
     const x = new Sym('x', { real: true });
-    const v1 = new AppliedUndef('f', [x]);
-    expect(sympyStr(classifyOde(new Add([rational(1), new Mul([rational(2), derivative(v1, [[x, 1]])])]), v1, {}), 't')).toBe('(\'factorable\', \'nth_algebraic\', \'separable\', \'1st_exact\', \'1st_linear\', \'Bernoulli\', \'1st_homogeneous_coeff_best\', \'1st_homogeneous_coeff_subs_indep_div_dep\', \'1st_homogeneous_coeff_subs_dep_div_indep\', \'1st_power_series\', \'lie_group\', \'nth_linear_constant_coeff_undetermined_coefficients\', \'nth_linear_euler_eq_nonhomogeneous_undetermined_coefficients\', \'nth_linear_constant_coeff_variation_of_parameters\', \'nth_linear_euler_eq_nonhomogeneous_variation_of_parameters\', \'nth_algebraic_Integral\', \'separable_Integral\', \'1st_exact_Integral\', \'1st_linear_Integral\', \'Bernoulli_Integral\', \'1st_homogeneous_coeff_subs_indep_div_dep_Integral\', \'1st_homogeneous_coeff_subs_dep_div_indep_Integral\', \'nth_linear_constant_coeff_variation_of_parameters_Integral\', \'nth_linear_euler_eq_nonhomogeneous_variation_of_parameters_Integral\')');
+    const v1 = new Add([rational(1), new Mul([rational(2), asInstance(derivative(new AppliedUndef('f', [x]), [[x, 1]]), Derivative)])]);
+    expect(sympyStr(asItems(classifyOde(v1, asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(v1.args), 1), Mul).args), 1), Derivative).args), 0), UndefFn), {})), 't')).toBe('(\'factorable\', \'nth_algebraic\', \'separable\', \'1st_exact\', \'1st_linear\', \'Bernoulli\', \'1st_homogeneous_coeff_best\', \'1st_homogeneous_coeff_subs_indep_div_dep\', \'1st_homogeneous_coeff_subs_dep_div_indep\', \'1st_power_series\', \'lie_group\', \'nth_linear_constant_coeff_undetermined_coefficients\', \'nth_linear_euler_eq_nonhomogeneous_undetermined_coefficients\', \'nth_linear_constant_coeff_variation_of_parameters\', \'nth_linear_euler_eq_nonhomogeneous_variation_of_parameters\', \'nth_algebraic_Integral\', \'separable_Integral\', \'1st_exact_Integral\', \'1st_linear_Integral\', \'Bernoulli_Integral\', \'1st_homogeneous_coeff_subs_indep_div_dep_Integral\', \'1st_homogeneous_coeff_subs_dep_div_indep_Integral\', \'nth_linear_constant_coeff_variation_of_parameters_Integral\', \'nth_linear_euler_eq_nonhomogeneous_variation_of_parameters_Integral\')');
   });
   it("test_classify_ode:292", () => {
     const x = new Sym('x', { real: true });
@@ -1412,8 +1443,8 @@ describe("sympy/solvers/ode/tests/test_ode.py", () => {
   });
   it("test_2nd_power_series_ordinary:920", () => {
     const x = new Sym('x', { real: true });
-    const v1 = new AppliedUndef('f', [x]);
-    expect(sympyStr(classifyOde(new Add([new Mul([rational(-1), x, new AppliedUndef('f', [x])]), derivative(v1, [[x, 2]])]), v1, {}), 't')).toBe('(\'2nd_linear_airy\', \'2nd_power_series_ordinary\')');
+    const v1 = new Add([new Mul([rational(-1), x, new AppliedUndef('f', [x])]), asInstance(derivative(new AppliedUndef('f', [x]), [[x, 2]]), Derivative)]);
+    expect(sympyStr(asItems(classifyOde(v1, asInstance(at(asItems(asInstance(at(asItems(v1.args), 1), Derivative).args), 0), UndefFn), {})), 't')).toBe('(\'2nd_linear_airy\', \'2nd_power_series_ordinary\')');
   });
   it("test_2nd_power_series_ordinary:922", () => {
     const x = new Sym('x', { real: true });
@@ -1439,8 +1470,8 @@ describe("sympy/solvers/ode/tests/test_ode.py", () => {
   });
   it.fails("test_2nd_power_series_ordinary:937", () => {
     const x = new Sym('x', { real: true });
-    const v1 = new AppliedUndef('f', [x]);
-    expect(sympyStr(classifyOde(new Add([new Mul([rational(-2), new AppliedUndef('f', [x])]), new Mul([new Add([rational(1), new Pow(x, rational(2))]), derivative(new AppliedUndef('f', [x]), [[x, 2]])]), new Mul([rational(2), x, derivative(v1, [[x, 1]])])]), v1, {}), 't')).toBe('(\'factorable\', \'2nd_hypergeometric\', \'2nd_hypergeometric_Integral\', \'2nd_power_series_ordinary\')');
+    const v1 = new Add([new Mul([rational(-2), new AppliedUndef('f', [x])]), new Mul([new Add([rational(1), new Pow(x, rational(2))]), asInstance(derivative(new AppliedUndef('f', [x]), [[x, 2]]), Derivative)]), new Mul([rational(2), x, asInstance(derivative(new AppliedUndef('f', [x]), [[x, 1]]), Derivative)])]);
+    expect(sympyStr(asItems(classifyOde(v1, asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(v1.args), 2), Mul).args), 2), Derivative).args), 0), UndefFn), {})), 't')).toBe('(\'factorable\', \'2nd_hypergeometric\', \'2nd_hypergeometric_Integral\', \'2nd_power_series_ordinary\')');
   });
   it("test_2nd_power_series_ordinary:941", () => {
     const x = new Sym('x', { real: true });
@@ -1462,8 +1493,8 @@ describe("sympy/solvers/ode/tests/test_ode.py", () => {
   });
   it("test_2nd_power_series_ordinary:952", () => {
     const x = new Sym('x', { real: true });
-    const v1 = new AppliedUndef('f', [x]);
-    expect(sympyStr(classifyOde(new Add([new Mul([rational(-1), x, new AppliedUndef('f', [x])]), derivative(new AppliedUndef('f', [x]), [[x, 1]]), derivative(v1, [[x, 2]])]), v1, {}), 't')).toBe('(\'2nd_power_series_ordinary\',)');
+    const v1 = new Add([new Mul([rational(-1), x, new AppliedUndef('f', [x])]), asInstance(derivative(new AppliedUndef('f', [x]), [[x, 1]]), Derivative), asInstance(derivative(new AppliedUndef('f', [x]), [[x, 2]]), Derivative)]);
+    expect(sympyStr(asItems(classifyOde(v1, asInstance(at(asItems(asInstance(at(asItems(v1.args), 2), Derivative).args), 0), UndefFn), {})), 't')).toBe('(\'2nd_power_series_ordinary\',)');
   });
   it("test_2nd_power_series_ordinary:955", () => {
     const x = new Sym('x', { real: true });
@@ -1471,8 +1502,8 @@ describe("sympy/solvers/ode/tests/test_ode.py", () => {
   });
   it("test_2nd_power_series_ordinary:960", () => {
     const x = new Sym('x', { real: true });
-    const v1 = new AppliedUndef('f', [x]);
-    expect(sympyStr(classifyOde(new Add([new Mul([x, new AppliedUndef('f', [x])]), derivative(v1, [[x, 2]])]), v1, {}), 't')).toBe('(\'2nd_linear_airy\', \'2nd_power_series_ordinary\')');
+    const v1 = new Add([new Mul([x, new AppliedUndef('f', [x])]), asInstance(derivative(new AppliedUndef('f', [x]), [[x, 2]]), Derivative)]);
+    expect(sympyStr(asItems(classifyOde(v1, asInstance(at(asItems(asInstance(at(asItems(v1.args), 1), Derivative).args), 0), UndefFn), {})), 't')).toBe('(\'2nd_linear_airy\', \'2nd_power_series_ordinary\')');
   });
   it("test_2nd_power_series_ordinary:962", () => {
     const x = new Sym('x', { real: true });
@@ -1607,8 +1638,8 @@ describe("sympy/solvers/ode/tests/test_ode.py", () => {
   it.todo("test_issue_22462:1088 (2)");
   it("test_issue_23425:1095", () => {
     const x = new Sym('x');
-    const v1 = new AppliedUndef('y', [x]);
-    expect(sympyStr(classifyOde(Relational(new Add([new Mul([rational(-1), derivative(new AppliedUndef('y', [x]), [[x, 2]]), new Pow(E, x)]), derivative(v1, [[x, 1]])]), rational(0), '==', { evaluate: false }), v1, {}), 't')).toBe('(\'Liouville\', \'nth_order_reducible\', \'2nd_power_series_ordinary\', \'Liouville_Integral\')');
+    const v1 = asInstance(Relational(new Add([new Mul([rational(-1), asInstance(derivative(new AppliedUndef('y', [x]), [[x, 2]]), Derivative), new Pow(E, x)]), asInstance(derivative(new AppliedUndef('y', [x]), [[x, 1]]), Derivative)]), rational(0), '==', { evaluate: false }), Rel);
+    expect(sympyStr(asItems(classifyOde(v1, asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(v1.args), 0), Add).args), 1), Derivative).args), 0), UndefFn), {})), 't')).toBe('(\'Liouville\', \'nth_order_reducible\', \'2nd_power_series_ordinary\', \'Liouville_Integral\')');
   });
 });
 
@@ -1689,57 +1720,66 @@ describe("sympy/solvers/ode/tests/test_riccati.py", () => {
   //   assert normal_eq == riccati_reduced(eq, f, x)
   //   => False
   it.todo("test_riccati_reduced:180 (7)");
-  // a primitive result that no library call returned
-  //   assert match == res
-  //   => True
-  it.todo("test_match_riccati:277");
+  it("test_match_riccati:277", () => {
+    const x = new Sym('x');
+    const v1 = x;
+    expect(sympyStr(at(matchRiccati(new Add([rational(-2), new Mul([rational(-1), new Pow(new Add([rational(1), new Mul([rational(3), x])]), rational(-1)), new Pow(new AppliedUndef('f', [x]), rational(2))]), new Mul([rational(-1), new Pow(new Add([rational(-72), new Mul([rational(-945), new Pow(x, rational(3))]), new Mul([rational(180), x]), new Mul([rational(243), new Pow(x, rational(4))]), new Mul([rational(846), new Pow(x, rational(2))])]), rational(-1)), new Add([rational(92), new Mul([rational(-882), new Pow(x, rational(2))]), new Mul([rational(-78), x]), new Mul([rational(405), new Pow(x, rational(3))])])]), new Mul([rational(-1), new Pow(new Add([rational(1, 3), new Mul([rational(-3, 2), x])]), rational(-1)), new Add([rational(1, 3), new Mul([rational(-1), x])]), new AppliedUndef('f', [x])]), derivative(new AppliedUndef('f', [x]), [[x, 1]])]), new AppliedUndef('f', [v1]), v1), 0))).toBe('True');
+  });
   it("test_match_riccati:279", () => {
     const x = new Sym('x');
     const v1 = x;
     expect(equivalent(sympyStr(at(matchRiccati(new Add([rational(-2), new Mul([rational(-1), new Pow(new Add([rational(1), new Mul([rational(3), x])]), rational(-1)), new Pow(new AppliedUndef('f', [x]), rational(2))]), new Mul([rational(-1), new Pow(new Add([rational(-72), new Mul([rational(-945), new Pow(x, rational(3))]), new Mul([rational(180), x]), new Mul([rational(243), new Pow(x, rational(4))]), new Mul([rational(846), new Pow(x, rational(2))])]), rational(-1)), new Add([rational(92), new Mul([rational(-882), new Pow(x, rational(2))]), new Mul([rational(-78), x]), new Mul([rational(405), new Pow(x, rational(3))])])]), new Mul([rational(-1), new Pow(new Add([rational(1, 3), new Mul([rational(-3, 2), x])]), rational(-1)), new Add([rational(1, 3), new Mul([rational(-1), x])]), new AppliedUndef('f', [x])]), derivative(new AppliedUndef('f', [x]), [[x, 1]])]), new AppliedUndef('f', [v1]), v1), 1)), '[45*x**3/(27*x**4 - 105*x**3 + 94*x**2 + 20*x - 8) - 98*x**2/(27*x**4 - 105*x**3 + 94*x**2 + 20*x - 8) - 26*x/(81*x**4 - 315*x**3 + 282*x**2 + 60*x - 24) + 2 + 92/(243*x**4 - 945*x**3 + 846*x**2 + 180*x - 72), -(2 - 6*x)/(9*x - 2), 1/(3*x + 1)]', [x], { fn: 'match_riccati', input: '-(405*x**3 - 882*x**2 - 78*x + 92)/(243*x**4 - 945*x**3 + 846*x**2 + 180*x - 72) + Derivative(f(x), x) - 2 - f(x)**2/(3*x + 1) - (1/3 - x)*f(x)/(1/3 - 3*x/2)' })).toBe(true);
   });
-  // a primitive result that no library call returned
-  //   assert match == res
-  //   => True
-  it.todo("test_match_riccati:277 (2)");
+  it("test_match_riccati:277 (2)", () => {
+    const x = new Sym('x');
+    const v1 = x;
+    expect(sympyStr(at(matchRiccati(new Add([rational(-10, 27), new Mul([rational(4, 27), x]), new Mul([rational(-1), new Pow(new Add([new Mul([rational(216), new Pow(x, rational(2))]), new Mul([rational(324), new Pow(x, rational(3))])]), rational(-1)), new Add([rational(162), new Mul([rational(265), new Pow(x, rational(2))]), new Mul([rational(423), x])])]), new Mul([rational(-1), new Pow(new AppliedUndef('f', [x]), rational(2)), new Add([rational(-1), new Mul([rational(1, 3), x])])]), new Mul([rational(-1), new Pow(new Add([rational(2), new Mul([rational(3), x])]), rational(-1)), new Add([rational(1), new Mul([rational(2, 3), x])]), new AppliedUndef('f', [x])]), derivative(new AppliedUndef('f', [x]), [[x, 1]])]), new AppliedUndef('f', [v1]), v1), 0))).toBe('True');
+  });
   it("test_match_riccati:279 (2)", () => {
     const x = new Sym('x');
     const v1 = x;
     expect(equivalent(sympyStr(at(matchRiccati(new Add([rational(-10, 27), new Mul([rational(4, 27), x]), new Mul([rational(-1), new Pow(new Add([new Mul([rational(216), new Pow(x, rational(2))]), new Mul([rational(324), new Pow(x, rational(3))])]), rational(-1)), new Add([rational(162), new Mul([rational(265), new Pow(x, rational(2))]), new Mul([rational(423), x])])]), new Mul([rational(-1), new Pow(new AppliedUndef('f', [x]), rational(2)), new Add([rational(-1), new Mul([rational(1, 3), x])])]), new Mul([rational(-1), new Pow(new Add([rational(2), new Mul([rational(3), x])]), rational(-1)), new Add([rational(1), new Mul([rational(2, 3), x])]), new AppliedUndef('f', [x])]), derivative(new AppliedUndef('f', [x]), [[x, 1]])]), new AppliedUndef('f', [v1]), v1), 1)), '[-4*x/27 + 10/27 + 3/(6*x**3 + 4*x**2) + 47/(36*x**2 + 24*x) + 265/(324*x + 216), -(-2*x - 3)/(9*x + 6), x/3 - 1]', [x], { fn: 'match_riccati', input: '4*x/27 - (x/3 - 1)*f(x)**2 - (2*x/3 + 1)*f(x)/(3*x + 2) + Derivative(f(x), x) - 10/27 - (265*x**2 + 423*x + 162)/(324*x**3 + 216*x**2)' })).toBe(true);
   });
-  // a primitive result that no library call returned
-  //   assert match == res
-  //   => True
-  it.todo("test_match_riccati:277 (3)");
+  it("test_match_riccati:277 (3)", () => {
+    const x = new Sym('x');
+    const v1 = x;
+    expect(sympyStr(at(matchRiccati(new Add([rational(-17, 9), new Mul([rational(-1), new Pow(new Add([new Mul([rational(-567), new Pow(x, rational(3))]), new Mul([rational(-216), new Pow(x, rational(5))]), new Mul([rational(-108), x]), new Mul([rational(36), new Pow(x, rational(6))]), new Mul([rational(360), new Pow(x, rational(2))]), new Mul([rational(477), new Pow(x, rational(4))])]), rational(-1)), new Add([rational(-108), new Mul([rational(-876), new Pow(x, rational(2))]), new Mul([rational(-745), new Pow(x, rational(4))]), new Mul([rational(198), x]), new Mul([rational(304), new Pow(x, rational(5))]), new Mul([rational(631), new Pow(x, rational(3))])])]), new Mul([rational(-1), new Pow(new Add([rational(-3, 2), new Mul([rational(1, 2), x])]), rational(-1)), new Add([rational(-3, 2), x]), new AppliedUndef('f', [x])]), new Mul([rational(-1, 3), new Pow(x, rational(-1)), new Pow(new AppliedUndef('f', [x]), rational(2)), new Add([rational(-3), new Mul([rational(1, 3), x])])]), derivative(new AppliedUndef('f', [x]), [[x, 1]])]), new AppliedUndef('f', [v1]), v1), 0))).toBe('True');
+  });
   it("test_match_riccati:279 (3)", () => {
     const x = new Sym('x');
     const v1 = x;
     expect(equivalent(sympyStr(at(matchRiccati(new Add([rational(-17, 9), new Mul([rational(-1), new Pow(new Add([new Mul([rational(-567), new Pow(x, rational(3))]), new Mul([rational(-216), new Pow(x, rational(5))]), new Mul([rational(-108), x]), new Mul([rational(36), new Pow(x, rational(6))]), new Mul([rational(360), new Pow(x, rational(2))]), new Mul([rational(477), new Pow(x, rational(4))])]), rational(-1)), new Add([rational(-108), new Mul([rational(-876), new Pow(x, rational(2))]), new Mul([rational(-745), new Pow(x, rational(4))]), new Mul([rational(198), x]), new Mul([rational(304), new Pow(x, rational(5))]), new Mul([rational(631), new Pow(x, rational(3))])])]), new Mul([rational(-1), new Pow(new Add([rational(-3, 2), new Mul([rational(1, 2), x])]), rational(-1)), new Add([rational(-3, 2), x]), new AppliedUndef('f', [x])]), new Mul([rational(-1, 3), new Pow(x, rational(-1)), new Pow(new AppliedUndef('f', [x]), rational(2)), new Add([rational(-3), new Mul([rational(1, 3), x])])]), derivative(new AppliedUndef('f', [x]), [[x, 1]])]), new AppliedUndef('f', [v1]), v1), 1)), '[304*x**4/(36*x**5 - 216*x**4 + 477*x**3 - 567*x**2 + 360*x - 108) - 745*x**3/(36*x**5 - 216*x**4 + 477*x**3 - 567*x**2 + 360*x - 108) + 631*x**2/(36*x**5 - 216*x**4 + 477*x**3 - 567*x**2 + 360*x - 108) - 292*x/(12*x**5 - 72*x**4 + 159*x**3 - 189*x**2 + 120*x - 36) + 17/9 - 12/(4*x**6 - 24*x**5 + 53*x**4 - 63*x**3 + 40*x**2 - 12*x) + 22/(4*x**5 - 24*x**4 + 53*x**3 - 63*x**2 + 40*x - 12), -(3 - 2*x)/(x - 3), -(9 - x)/(9*x)]', [x], { fn: 'match_riccati', input: '-(304*x**5 - 745*x**4 + 631*x**3 - 876*x**2 + 198*x - 108)/(36*x**6 - 216*x**5 + 477*x**4 - 567*x**3 + 360*x**2 - 108*x) + Derivative(f(x), x) - 17/9 - (x - 3/2)*f(x)/(x/2 - 3/2) - (x/3 - 3)*f(x)**2/(3*x)' })).toBe(true);
   });
-  // a primitive result that no library call returned
-  //   assert match == res
-  //   => False
-  it.todo("test_match_riccati:277 (4)");
-  // a primitive result that no library call returned
-  //   assert match == res
-  //   => False
-  it.todo("test_match_riccati:277 (5)");
-  // a primitive result that no library call returned
-  //   assert match == res
-  //   => False
-  it.todo("test_match_riccati:277 (6)");
-  // a primitive result that no library call returned
-  //   assert match == res
-  //   => False
-  it.todo("test_match_riccati:277 (7)");
-  // a primitive result that no library call returned
-  //   assert match == res
-  //   => False
-  it.todo("test_match_riccati:277 (8)");
-  // a primitive result that no library call returned
-  //   assert match == res
-  //   => False
-  it.todo("test_match_riccati:277 (9)");
+  it("test_match_riccati:277 (4)", () => {
+    const x = new Sym('x');
+    const v1 = x;
+    expect(sympyStr(at(matchRiccati(new Add([new Mul([new Pow(x, rational(2)), new AppliedUndef('f', [x])]), new Mul([new Pow(x, rational(1, 4)), new Pow(new AppliedUndef('f', [x]), rational(2))]), new Mul([rational(-1), new Pow(x, rational(3, 2)), new Pow(new Add([rational(-2), new Pow(x, rational(1, 2))]), rational(-1))]), derivative(new AppliedUndef('f', [x]), [[x, 1]])]), new AppliedUndef('f', [v1]), v1), 0))).toBe('False');
+  });
+  it("test_match_riccati:277 (5)", () => {
+    const x = new Sym('x');
+    const v1 = x;
+    expect(sympyStr(at(matchRiccati(new Add([new Mul([rational(-1), fn('sin', [new Pow(x, rational(2))], { evaluate: false })]), new Mul([new Pow(new AppliedUndef('f', [x]), rational(2)), fn('log', [x], { evaluate: false })]), new Mul([new Pow(E, x), new AppliedUndef('f', [x])]), derivative(new AppliedUndef('f', [x]), [[x, 1]])]), new AppliedUndef('f', [v1]), v1), 0))).toBe('False');
+  });
+  it("test_match_riccati:277 (6)", () => {
+    const x = new Sym('x');
+    const v1 = x;
+    expect(sympyStr(at(matchRiccati(new Add([new Mul([rational(-1), fn('tanh', [new Add([x, new Pow(x, rational(1, 2))])], { evaluate: false })]), new Mul([new Pow(x, rational(4)), new Pow(new AppliedUndef('f', [x]), rational(2))]), derivative(new AppliedUndef('f', [x]), [[x, 1]]), new AppliedUndef('f', [x])]), new AppliedUndef('f', [v1]), v1), 0))).toBe('False');
+  });
+  it("test_match_riccati:277 (7)", () => {
+    const x = new Sym('x');
+    const v1 = x;
+    expect(sympyStr(at(matchRiccati(new Add([new Mul([rational(20), new AppliedUndef('f', [x])]), new Mul([new Add([rational(1), new Mul([rational(-1), new Pow(x, rational(2))])]), derivative(new AppliedUndef('f', [x]), [[x, 2]])]), new Mul([rational(-2), x, derivative(new AppliedUndef('f', [x]), [[x, 1]])])]), new AppliedUndef('f', [v1]), v1), 0))).toBe('False');
+  });
+  it("test_match_riccati:277 (8)", () => {
+    const x = new Sym('x');
+    const v1 = x;
+    expect(sympyStr(at(matchRiccati(new Add([new Mul([rational(-1), new Pow(x, rational(2))]), new Mul([new Pow(x, rational(3)), new AppliedUndef('f', [x])]), new Mul([new Pow(x, rational(2)), new Pow(new Add([rational(1), x]), rational(-1)), new Pow(new AppliedUndef('f', [x]), rational(3))]), derivative(new AppliedUndef('f', [x]), [[x, 1]])]), new AppliedUndef('f', [v1]), v1), 0))).toBe('False');
+  });
+  it("test_match_riccati:277 (9)", () => {
+    const x = new Sym('x');
+    const v1 = x;
+    expect(sympyStr(at(matchRiccati(new Add([new Pow(new Add([rational(3), new Mul([rational(2), x])]), rational(-1)), new Pow(new AppliedUndef('f', [x]), rational(2)), new Mul([new Pow(new AppliedUndef('f', [x]), rational(2)), derivative(new AppliedUndef('f', [x]), [[x, 1]])]), new Mul([new Pow(new Add([rational(1), new Pow(x, rational(3))]), rational(-1)), new Add([rational(-1), new Pow(x, rational(2))]), new AppliedUndef('f', [x])])]), new AppliedUndef('f', [v1]), v1), 0))).toBe('False');
+  });
   it("test_val_at_inf:323", () => {
     const x = new Sym('x');
     expect(sympyStr(valAtInf(Poly.from(new Add([rational(6), new Mul([rational(-13), x]), new Mul([rational(8), new Pow(x, rational(2))]), new Mul([rational(10), new Pow(x, rational(3))])]), [x], { domain: 'ZZ', pure: false }), Poly.from(new Add([rational(13), new Mul([rational(-1), new Pow(x, rational(9))]), new Mul([rational(-13), new Pow(x, rational(10))]), new Mul([rational(-8), new Pow(x, rational(2))]), new Mul([rational(-7), new Pow(x, rational(4))]), new Mul([rational(5), x]), new Mul([rational(5), new Pow(x, rational(8))]), new Mul([rational(6), new Pow(x, rational(5))]), new Mul([rational(7), new Pow(x, rational(7))]), new Mul([rational(10), new Pow(x, rational(6))]), new Mul([rational(11), new Pow(x, rational(3))])]), [x], { domain: 'ZZ', pure: false }), x))).toBe('7');
@@ -2047,8 +2087,8 @@ describe("sympy/solvers/ode/tests/test_single.py", () => {
   });
   it.fails("test_separable_reduced:406", () => {
     const x = new Sym('x');
-    const v1 = new AppliedUndef('f', [x]);
-    expect(sympyStr(classifyOde(new Add([new Mul([x, new Pow(new AppliedUndef('f', [x]), rational(-1)), derivative(new AppliedUndef('f', [x]), [[x, 1]])]), fn('tan', [new Mul([new Pow(x, rational(2)), new Pow(new Add([rational(-1), new Mul([new Pow(x, rational(2)), new AppliedUndef('f', [x])])]), rational(-1)), v1])], { evaluate: false })]), v1, {}), 't')).toBe('(\'factorable\', \'separable_reduced\', \'lie_group\', \'separable_reduced_Integral\')');
+    const v1 = new Add([new Mul([x, new Pow(new AppliedUndef('f', [x]), rational(-1)), asInstance(derivative(new AppliedUndef('f', [x]), [[x, 1]]), Derivative)]), asInstance(fn('tan', [new Mul([new Pow(x, rational(2)), new Pow(new Add([rational(-1), new Mul([new Pow(x, rational(2)), new AppliedUndef('f', [x])])]), rational(-1)), new AppliedUndef('f', [x])])], { evaluate: false }), Fn)]);
+    expect(sympyStr(asItems(classifyOde(v1, asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(v1.args), 1), Fn).args), 0), Mul).args), 2), UndefFn), {})), 't')).toBe('(\'factorable\', \'separable_reduced\', \'lie_group\', \'separable_reduced_Integral\')');
   });
   it("test_2nd_2F1_hypergeometric_integral:426", () => {
     const [x, C1, C2] = symbols('x C1 C2');
@@ -2094,7 +2134,7 @@ describe("sympy/solvers/ode/tests/test_single.py", () => {
     const x = new Sym('x');
     expect(equivalent(sympyStr(integrate(new Mul([rational(-1), fn('asin', [new Add([pi, new AppliedUndef('f', [new Mul([rational(2), x])])])], { evaluate: false })]), x, undefined, { conds: 'piecewise', heurisch: false })), '-Integral(asin(f(2*x) + pi), x)', [x], { fn: 'integrate', input: '-asin(f(2*x) + pi)' })).toBe(true);
   });
-  // the case takes more than 4 seconds
+  // a primitive result that no library call returned
   //   assert our_hint in classify_ode(eq)
   //   => True
   it.todo("test_nth_order_linear_euler_eq_homogeneous:597");

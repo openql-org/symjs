@@ -8,6 +8,15 @@ import { Float, GrayCode, binToGray, getSubsetFromBitstring, grayToBin, graycode
 import { pyItems, pyLen, sympyStr, text } from '../sympy-str';
 
 describe("doctests of sympy.combinatorics.graycode", () => {
+  it("list(a.generate_gray())", () => {
+    expect(sympyStr(pyItems(new GrayCode(3, { start: '000' }).generateGray()))).toBe('[\'000\', \'001\', \'011\', \'010\', \'110\', \'111\', \'101\', \'100\']');
+  });
+  it("list(a.generate_gray()) (2)", () => {
+    expect(sympyStr(pyItems(new GrayCode(4, { start: '0000' }).generateGray()))).toBe('[\'0000\', \'0001\', \'0011\', \'0010\', \'0110\', \'0111\', \'0101\', \'0100\', \'1100\', \'1101\', \'1111\', \'1110\', \'1010\', \'1011\', \'1001\', \'1000\']');
+  });
+  it("a", () => {
+    expect(sympyStr(new GrayCode(3))).toBe('GrayCode(3)');
+  });
   it("a.n", () => {
     expect(sympyStr(new GrayCode(3, { start: '000' }).n)).toBe('3');
   });
@@ -38,6 +47,15 @@ describe("doctests of sympy.combinatorics.graycode", () => {
       pprintUseUnicode(unicode);
     }
   });
+  it("list(a.generate_gray()) (3)", () => {
+    expect(sympyStr(pyItems(new GrayCode(3, { start: '000' }).generateGray()))).toBe('[\'000\', \'001\', \'011\', \'010\', \'110\', \'111\', \'101\', \'100\']');
+  });
+  it("list(a.generate_gray(start='011'))", () => {
+    expect(sympyStr(pyItems(new GrayCode(3, { start: '000' }).generateGray({ start: '011' })))).toBe('[\'011\', \'010\', \'110\', \'111\', \'101\', \'100\']');
+  });
+  it("list(a.generate_gray(rank=4))", () => {
+    expect(sympyStr(pyItems(new GrayCode(3, { start: '000' }).generateGray({ rank: 4 })))).toBe('[\'110\', \'111\', \'101\', \'100\']');
+  });
   it("a.n (2)", () => {
     expect(sympyStr(new GrayCode(5, { start: '00000' }).n)).toBe('5');
   });
@@ -56,6 +74,9 @@ describe("doctests of sympy.combinatorics.graycode", () => {
     } finally {
       pprintUseUnicode(unicode);
     }
+  });
+  it("list(a.generate_gray()) (4)", () => {
+    expect(sympyStr(pyItems(new GrayCode(3, { start: '000' }).generateGray()))).toBe('[\'000\', \'001\', \'011\', \'010\', \'110\', \'111\', \'101\', \'100\']');
   });
   it("GrayCode(3, start='100').rank", () => {
     expect(sympyStr(new GrayCode(3, { start: '100' }).rank)).toBe('7');
@@ -109,8 +130,11 @@ describe("doctests of sympy.combinatorics.graycode", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it("a", () => {
-    expect(sympyStr(new GrayCode(3))).toBe('GrayCode(3)');
+  it("list(graycode_subsets(['a', 'b', 'c']))", () => {
+    expect(sympyStr(pyItems(graycodeSubsets(['a', 'b', 'c'])))).toBe('[[], [\'c\'], [\'b\', \'c\'], [\'b\'], [\'a\', \'b\'], [\'a\', \'b\', \'c\'], [\'a\', \'c\'], [\'a\']]');
+  });
+  it("list(graycode_subsets(['a', 'b', 'c', 'c']))", () => {
+    expect(sympyStr(pyItems(graycodeSubsets(['a', 'b', 'c', 'c'])))).toBe('[[], [\'c\'], [\'c\', \'c\'], [\'c\'], [\'b\', \'c\'], [\'b\', \'c\', \'c\'], [\'b\', \'c\'], [\'b\'], [\'a\', \'b\'], [\'a\', \'b\', \'c\'], [\'a\', \'b\', \'c\', \'c\'], [\'a\', \'b\', \'c\'], [\'a\', \'c\'], [\'a\', \'c\', \'c\'], [\'a\', \'c\'], [\'a\']]');
   });
 });
 
@@ -258,10 +282,10 @@ describe("sympy/combinatorics/tests/test_graycode.py", () => {
   it("test_graycode:61", () => {
     expect(() => new GrayCode(new Float(2.2))).toThrow(RangeError);
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: GrayCode(2, start=[1, 1, 0]))
-  //   => None
-  it.todo("test_graycode:62");
+  it("test_graycode:62", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => new GrayCode(2, { start: [1, 1, 0] })).toThrow(RangeError);
+  });
   it("test_graycode:63", () => {
     expect(() => new GrayCode(2, { rank: new Float(2.5) })).toThrow(RangeError);
   });

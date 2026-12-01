@@ -24,13 +24,17 @@ describe("doctests of sympy.polys.solvers", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(solveLinSys([new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(add(x, mul(-1, y)), [])), new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(add(-2, x, y), []))], new PolyRing([x, y], QQ, 'lex')))).toBe('{x: 1, y: 1}');
   });
-  it("solve_lin_sys(eqs_ring, ring) (2)", () => {
-    const [x, y, a] = symbols('x y a');
-    expect(sympyStr(solveLinSys([new PolyRing([x, y], ZZ.fracField(a), 'lex').fromExpr(xreplace(add(x, mul(-1, y)), [])), new PolyRing([x, y], ZZ.fracField(a), 'lex').fromExpr(xreplace(add(x, mul(a, y)), []))], new PolyRing([x, y], ZZ.fracField(a), 'lex')))).toBe('{x: 0, y: 0}');
-  });
   it("eqs_ring", () => {
     const [x, y, a] = symbols('x y a');
     expect(sympyStr(at(sympyEqsToRing([add(x, mul(-1, y)), add(x, mul(a, y))], [x, y]), 0))).toBe('[x - y, x + a*y]');
+  });
+  it("ring", () => {
+    const [x, y, a] = symbols('x y a');
+    expect(sympyStr(at(sympyEqsToRing([add(x, mul(-1, y)), add(x, mul(a, y))], [x, y]), 1))).toBe('ZZ(a)[x,y]');
+  });
+  it("solve_lin_sys(eqs_ring, ring) (2)", () => {
+    const [x, y, a] = symbols('x y a');
+    expect(sympyStr(solveLinSys([new PolyRing([x, y], ZZ.fracField(a), 'lex').fromExpr(xreplace(add(x, mul(-1, y)), [])), new PolyRing([x, y], ZZ.fracField(a), 'lex').fromExpr(xreplace(add(x, mul(a, y)), []))], new PolyRing([x, y], ZZ.fracField(a), 'lex')))).toBe('{x: 0, y: 0}');
   });
 });
 

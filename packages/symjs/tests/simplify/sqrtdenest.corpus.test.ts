@@ -18,8 +18,10 @@ describe("doctests of sympy.simplify.sqrtdenest", () => {
     const x = new Sym('x');
     expect(sympyStr(sqrtdenest(pow(add(4, pow(add(1, pow(add(3, x), rational(1, 2))), rational(1, 2)), mul(2, pow(2, rational(1, 2))), mul(2, pow(add(1, pow(add(1, pow(add(3, x), rational(1, 2))), rational(1, 2))), rational(1, 2))), mul(2, pow(2, rational(1, 2)), pow(add(1, pow(add(1, pow(add(3, x), rational(1, 2))), rational(1, 2))), rational(1, 2)))), rational(1, 2))))).toBe('sqrt((sqrt(sqrt(sqrt(x + 3) + 1) + 1) + 1 + sqrt(2))**2)');
   });
-  it("sqrtdenest(sqrt(5 + 2 * sqrt(6)))", () => {
-    expect(sympyStr(sqrtdenest(pow(add(5, mul(2, pow(6, rational(1, 2)))), rational(1, 2))))).toBe('sqrt(2) + sqrt(3)');
+  it("_.subs(x, Symbol('x', positive=True))", () => {
+    const x = new Sym('x');
+    const x_ = new Sym('x', { positive: true });
+    expect(sympyStr(asInstance(asInstance(pow(asInstance(asInstance(pow(asInstance(pow(asInstance(add(1, asInstance(pow(2, rational(1, 2)), Pow), asInstance(pow(asInstance(add(1, asInstance(pow(asInstance(add(1, asInstance(pow(asInstance(add(3, x), Add), rational(1, 2)), Pow)), Add), rational(1, 2)), Pow)), Add), rational(1, 2)), Pow)), Add), 2), Pow), rational(1, 2)), Pow).base, Pow), rational(1, 2)), Pow).subs(x, x_), Add))).toBe('sqrt(sqrt(sqrt(x + 3) + 1) + 1) + 1 + sqrt(2)');
   });
   it("is_algebraic(sqrt(2)*(3/(sqrt(7) + sqrt(5)*sqrt(2))))", () => {
     expect(sympyStr(isAlgebraic(mul(3, pow(2, rational(1, 2)), pow(add(pow(7, rational(1, 2)), pow(10, rational(1, 2))), -1))))).toBe('True');
@@ -35,6 +37,9 @@ describe("doctests of sympy.simplify.sqrtdenest", () => {
   });
   it("sqrt_depth(1 + sqrt(2)*sqrt(1 + sqrt(3)))", () => {
     expect(sympyStr(sqrtDepth(add(1, mul(pow(2, rational(1, 2)), pow(add(1, pow(3, rational(1, 2))), rational(1, 2))))))).toBe('2');
+  });
+  it("sqrtdenest(sqrt(5 + 2 * sqrt(6)))", () => {
+    expect(sympyStr(sqrtdenest(pow(add(5, mul(2, pow(6, rational(1, 2)))), rational(1, 2))))).toBe('sqrt(2) + sqrt(3)');
   });
 });
 

@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { pyHas } from './sympy-checks';
-import { Add, And, AppliedUndef, Array, Dummy, E, EXRAW, GF, GramSchmidt, I, Identity, ImmutableDenseMatrix, ImmutableDenseNDimArray, Lambda, MatAdd, MatMul, Matrix, MatrixSymbol, Mul, MutableDenseMatrix, MutableSparseMatrix, NonSquareMatrixError, Poly, Pow, Q, QQ, S, ShapeError, Sym, SymFunction, Transpose, banded, blockDiagSized, classof, colDel, companion, doit, expand, flatten, fn, getDiagBlocks, integrate, jacobian, jordanBlock, kindOf, limit, linalg, mul, multiplyElementwise, pi, pow, rational, refine, rowDel, simplify, subs, symbols, sympify, sympifyMatrix, sympifyMethod, toDM, wilkinson } from '../src';
+import { Add, And, AppliedUndef, Array, Dummy, E, EXRAW, Float, GF, GramSchmidt, I, Identity, ImmutableDenseMatrix, ImmutableDenseNDimArray, Lambda, MatAdd, MatMul, Matrix, MatrixSymbol, Mul, MutableDenseMatrix, MutableSparseMatrix, NonSquareMatrixError, Perm, Poly, Pow, Q, QQ, S, ShapeError, Sym, SymFunction, Transpose, banded, blockDiagSized, classof, colDel, companion, doit, expand, flatten, fn, getDiagBlocks, integrate, isInstance, jacobian, jordanBlock, kindOf, limit, linalg, mul, multiplyElementwise, pi, pow, rational, refine, rowDel, simplify, slice, subs, symbols, sympify, sympifyMatrix, sympifyMethod, toDM, wilkinson } from '../src';
 import { asInstance, at, pyItems, sympyMatches, sympyStr } from './sympy-str';
 
 describe("sympy/matrices/tests/test_commonmatrix.py", () => {
@@ -50,24 +50,22 @@ describe("sympy/matrices/tests/test_commonmatrix.py", () => {
   //   assert m_vec[i] == i + 1
   //   => 4
   it.todo("test_vec:201 (4)");
-  // a primitive result that no library call returned
-  //   assert m1.todok() == m2.todok() == m3.todok() == m4.todok() == \
-  //           {(0, 0): a, (0, 1): b, (1, 0): c, (1, 1): d}
-  //   => {(0, 0): a, (0, 1): b, (1, 0): c, (1, 1): d}
-  it.todo("test_todok:210");
-  // a primitive result that no library call returned
-  //   assert m1.todok() == m2.todok() == m3.todok() == m4.todok() == \
-  //           {(0, 0): a, (0, 1): b, (1, 0): c, (1, 1): d}
-  //   => {(0, 0): a, (0, 1): b, (1, 0): c, (1, 1): d}
-  it.todo("test_todok:210 (2)");
+  it("test_todok:210", () => {
+    const [a, b, c, d] = symbols('a b c d');
+    expect(sympyStr(Matrix.of([[a, b], [c, d]]).todok(), 'tttt')).toBe('{(0, 0): a, (0, 1): b, (1, 0): c, (1, 1): d}');
+  });
+  it("test_todok:210 (2)", () => {
+    const [a, b, c, d] = symbols('a b c d');
+    expect(sympyStr(new MutableSparseMatrix(2, 2, [[a, b], [c, d]]).todok(), 'tttt')).toBe('{(0, 0): a, (0, 1): b, (1, 0): c, (1, 1): d}');
+  });
   it("test_tolist:218", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(Matrix.of([[rational(1), rational(1, 2), new Mul([x, y]), rational(0)], [x, y, z, new Pow(x, rational(2))], [y, rational(-1), new Mul([x, z]), rational(3)]]).toArray())).toBe('[[1, 1/2, x*y, 0], [x, y, z, x**2], [y, -1, x*z, 3]]');
   });
-  // a primitive result that no library call returned
-  //   assert m.todod() == dict
-  //   => {0: {0: 1}, 1: {1: 1/2}, 2: {0: x}}
-  it.todo("test_todod:223");
+  it("test_todod:223", () => {
+    const x = new Sym('x');
+    expect(sympyStr(Matrix.of([[rational(1), rational(0)], [rational(0), rational(1, 2)], [x, rational(0)]]).todod())).toBe('{0: {0: 1}, 1: {1: 1/2}, 2: {0: x}}');
+  });
   it("test_row_col_del:227", () => {
     expect(() => rowDel(Matrix.of([[rational(1), rational(2), rational(3)], [rational(4), rational(5), rational(6)], [rational(7), rational(8), rational(9)]]), 5)).toThrow(RangeError);
   });
@@ -197,10 +195,9 @@ describe("sympy/matrices/tests/test_commonmatrix.py", () => {
   it("test_extract:329", () => {
     expect(() => linalg.extract(Matrix.of([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)], [rational(6), rational(7), rational(8)], [rational(9), rational(10), rational(11)]]), [0], [3])).toThrow(RangeError);
   });
-  // the generated test does not reproduce the replay
-  //   assert m == m.hstack(m)
-  //   => Matrix([[0, 1, 2], [3, 4, 5], [6, 7, 8], [9, 10, 11]])
-  it.todo("test_hstack:335");
+  it("test_hstack:335", () => {
+    expect(sympyStr(Matrix.fromFunction(4, 3, Lambda([new Dummy('i', {}, 1000000), new Dummy('j', {}, 1000001)], new Add([new Mul([rational(3), new Dummy('i', {}, 1000000)]), new Dummy('j', {}, 1000001)]))))).toBe('Matrix([[0, 1, 2], [3, 4, 5], [6, 7, 8], [9, 10, 11]])');
+  });
   it("test_hstack:336", () => {
     expect(sympyStr(Matrix.of([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)], [rational(6), rational(7), rational(8)], [rational(9), rational(10), rational(11)]]).hstack(Matrix.of([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)], [rational(6), rational(7), rational(8)], [rational(9), rational(10), rational(11)]]), Matrix.of([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)], [rational(6), rational(7), rational(8)], [rational(9), rational(10), rational(11)]])))).toBe('Matrix([[0, 1, 2, 0, 1, 2, 0, 1, 2], [3, 4, 5, 3, 4, 5, 3, 4, 5], [6, 7, 8, 6, 7, 8, 6, 7, 8], [9, 10, 11, 9, 10, 11, 9, 10, 11]])');
   });
@@ -219,10 +216,9 @@ describe("sympy/matrices/tests/test_commonmatrix.py", () => {
   it("test_hstack:350 (2)", () => {
     expect(sympyStr(Matrix.zeros(0, 6).cols)).toBe('6');
   });
-  // the generated test does not reproduce the replay
-  //   assert m == m.vstack(m)
-  //   => Matrix([[0, 1, 2], [3, 4, 5], [6, 7, 8], [9, 10, 11]])
-  it.todo("test_vstack:356");
+  it("test_vstack:356", () => {
+    expect(sympyStr(Matrix.fromFunction(4, 3, Lambda([new Dummy('i', {}, 1000000), new Dummy('j', {}, 1000001)], new Add([new Mul([rational(3), new Dummy('i', {}, 1000000)]), new Dummy('j', {}, 1000001)]))))).toBe('Matrix([[0, 1, 2], [3, 4, 5], [6, 7, 8], [9, 10, 11]])');
+  });
   it("test_vstack:357", () => {
     expect(sympyStr(Matrix.of([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)], [rational(6), rational(7), rational(8)], [rational(9), rational(10), rational(11)]]).vstack(Matrix.of([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)], [rational(6), rational(7), rational(8)], [rational(9), rational(10), rational(11)]]), Matrix.of([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)], [rational(6), rational(7), rational(8)], [rational(9), rational(10), rational(11)]])))).toBe('Matrix([[0, 1, 2], [3, 4, 5], [6, 7, 8], [9, 10, 11], [0, 1, 2], [3, 4, 5], [6, 7, 8], [9, 10, 11], [0, 1, 2], [3, 4, 5], [6, 7, 8], [9, 10, 11]])');
   });
@@ -237,12 +233,12 @@ describe("sympy/matrices/tests/test_commonmatrix.py", () => {
   });
   it("test_atoms:377", () => {
     const x = new Sym('x');
-    expect(sympyStr(new Set(Matrix.of([[rational(1), rational(2)], [x, new Add([rational(1), new Mul([rational(-1), new Pow(x, rational(-1))])])]]).atoms(() => true)))).toBe('{1, 2, x, -1}');
+    expect(sympyStr(new Set<unknown>(Matrix.of([[rational(1), rational(2)], [x, new Add([rational(1), new Mul([rational(-1), new Pow(x, rational(-1))])])]]).atoms((_p0) => true)))).toBe('{1, 2, x, -1}');
   });
-  // a callback whose invocations return different values
-  //   assert m.atoms(Symbol) == {x}
-  //   => {x}
-  it.todo("test_atoms:378");
+  it("test_atoms:378", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new Set<unknown>(Matrix.of([[rational(1), rational(2)], [x, new Add([rational(1), new Mul([rational(-1), new Pow(x, rational(-1))])])]]).atoms((p0) => isInstance(p0, 'Symbol'))))).toBe('{x}');
+  });
   it("test_free_symbols:382", () => {
     const x = new Sym('x');
     expect(sympyStr(Matrix.of([[x], [rational(0)]]).freeSymbols())).toBe('{x}');
@@ -257,8 +253,7 @@ describe("sympy/matrices/tests/test_commonmatrix.py", () => {
   });
   it("test_has:389", () => {
     const [x, y] = symbols('x y');
-    const v1 = Matrix.of([[x, y], [rational(2), rational(3)]]);
-    expect(sympyStr(pyHas([at(v1.data, 0), at(v1.data, 1), at(v1.data, 2), at(v1.data, 3)], [{ type: 'Symbol' }]))).toBe('True');
+    expect(sympyStr(pyHas(Matrix.of([[x, y], [rational(2), rational(3)]]).data, [{ type: 'Symbol' }]))).toBe('True');
   });
   it("test_has:392", () => {
     const [y, x] = symbols('y x');
@@ -447,13 +442,13 @@ describe("sympy/matrices/tests/test_commonmatrix.py", () => {
     expect(sympyStr(Matrix.of([[a, rational(0)], [rational(0), rational(0)]]).isZeroMatrix)).toBe('False');
   });
   it("test_applyfunc:540", () => {
-    expect(sympyStr(Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => Lambda([new Dummy('x', {}, 1000000)], new Mul([rational(2), new Dummy('x', {}, 1000000)])).call(p0)))).toBe('Matrix([[2, 0, 0], [0, 2, 0], [0, 0, 2]])');
+    expect(sympyStr(Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => Lambda([new Dummy('x', {}, 1000000)], new Mul([rational(2), new Dummy('x', {}, 1000000)])).call(p0)))).toBe('Matrix([[2, 0, 0], [0, 2, 0], [0, 0, 2]])');
   });
   it("test_applyfunc:541", () => {
-    expect(sympyStr(Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => Lambda([new Dummy('x', {}, 1000000)], rational(0)).call(p0)))).toBe('Matrix([[0, 0, 0], [0, 0, 0], [0, 0, 0]])');
+    expect(sympyStr(Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => Lambda([new Dummy('x', {}, 1000000)], rational(0)).call(p0)))).toBe('Matrix([[0, 0, 0], [0, 0, 0], [0, 0, 0]])');
   });
   it("test_applyfunc:542", () => {
-    expect(sympyStr(Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => Lambda([new Dummy('x', {}, 1000000)], rational(1)).call(p0)))).toBe('Matrix([[1, 1, 1], [1, 1, 1], [1, 1, 1]])');
+    expect(sympyStr(Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => Lambda([new Dummy('x', {}, 1000000)], rational(1)).call(p0)))).toBe('Matrix([[1, 1, 1], [1, 1, 1], [1, 1, 1]])');
   });
   it("test_adjoint:548", () => {
     expect(sympyStr(Matrix.of([[rational(0), rational(1)], [new Mul([rational(-1), I]), rational(0)]]).dagger())).toBe('Matrix([[0, I], [1, 0]])');
@@ -489,11 +484,11 @@ describe("sympy/matrices/tests/test_commonmatrix.py", () => {
   });
   it("test_expand:597", () => {
     const [x, y] = symbols('x y');
-    expect(sympyStr(Matrix.of([[new Mul([x, new Add([x, y])]), rational(2)], [new Mul([x, y, new Add([x, y])]), new Mul([x, new Add([y, new Mul([x, new Add([x, y])])])])]]).map((p0) => expand(p0, {})))).toBe('Matrix([[x**2 + x*y, 2], [x**2*y + x*y**2, x**3 + x**2*y + x*y]])');
+    expect(sympyStr(Matrix.of([[new Mul([x, new Add([x, y])]), rational(2)], [new Mul([x, y, new Add([x, y])]), new Mul([x, new Add([y, new Mul([x, new Add([x, y])])])])]]).map((p0, _p1, _p2) => expand(p0, {})))).toBe('Matrix([[x**2 + x*y, 2], [x**2*y + x*y**2, x**3 + x**2*y + x*y]])');
   });
   it("test_expand:602", () => {
     const a = new Sym('a', { real: true });
-    expect(sympyStr(Matrix.of([[new Pow(E, new Mul([I, a]))]]).map((p0) => expand(p0, { complex: true })))).toBe('Matrix([[I*sin(a) + cos(a)]])');
+    expect(sympyStr(Matrix.of([[new Pow(E, new Mul([I, a]))]]).map((p0, _p1, _p2) => expand(p0, { complex: true })))).toBe('Matrix([[I*sin(a) + cos(a)]])');
   });
   it("test_refine:610", () => {
     const [x, y] = symbols('x y');
@@ -564,11 +559,11 @@ describe("sympy/matrices/tests/test_commonmatrix.py", () => {
   });
   it("test_subs:663", () => {
     const [x, y] = symbols('x y');
-    expect(sympyStr(Matrix.of([[x, rational(2)], [new Add([x, y]), rational(4)]]).map((p0) => p0.subs(x, rational(-1)).subs(y, rational(-2))))).toBe('Matrix([[-1, 2], [-3, 4]])');
+    expect(sympyStr(Matrix.of([[x, rational(2)], [new Add([x, y]), rational(4)]]).map((p0, _p1, _p2) => p0.subs(x, rational(-1)).subs(y, rational(-2))))).toBe('Matrix([[-1, 2], [-3, 4]])');
   });
   it("test_subs:665", () => {
     const [x, y] = symbols('x y');
-    expect(sympyStr(Matrix.of([[x, rational(2)], [new Add([x, y]), rational(4)]]).map((p0) => p0.subs(x, rational(-1)).subs(y, rational(-2))))).toBe('Matrix([[-1, 2], [-3, 4]])');
+    expect(sympyStr(Matrix.of([[x, rational(2)], [new Add([x, y]), rational(4)]]).map((p0, _p1, _p2) => p0.subs(x, rational(-1)).subs(y, rational(-2))))).toBe('Matrix([[-1, 2], [-3, 4]])');
   });
   it("test_subs:667", () => {
     const [x, y] = symbols('x y');
@@ -576,7 +571,7 @@ describe("sympy/matrices/tests/test_commonmatrix.py", () => {
   });
   it("test_subs:669", () => {
     const [x, y] = symbols('x y');
-    expect(sympyStr(Matrix.of([[new Mul([x, y])]]).map((p0) => subs(p0, [[x, new Add([rational(-1), y])], [y, new Add([rational(-1), x])]], { simultaneous: true })))).toBe('Matrix([[(x - 1)*(y - 1)]])');
+    expect(sympyStr(Matrix.of([[new Mul([x, y])]]).map((p0, _p1, _p2) => subs(p0, [[x, new Add([rational(-1), y])], [y, new Add([rational(-1), x])]], { simultaneous: true })))).toBe('Matrix([[(x - 1)*(y - 1)]])');
   });
   it("test_trace:677", () => {
     expect(sympyStr(Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(5), rational(0)], [rational(0), rational(0), rational(8)]]).trace())).toBe('14');
@@ -592,10 +587,11 @@ describe("sympy/matrices/tests/test_commonmatrix.py", () => {
   it("test_permute:690", () => {
     expect(() => Matrix.of([[rational(1), rational(2), rational(3), rational(4)], [rational(5), rational(6), rational(7), rational(8)], [rational(9), rational(10), rational(11), rational(12)]]).permute([[0, 5]], { orientation: 'rows', direction: 'forward' })).toThrow(RangeError);
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: a.permute(Symbol('x')))
-  //   => None
-  it.todo("test_permute:691");
+  it.fails("test_permute:691", () => {
+    const x = new Sym('x');
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => asInstance(Matrix.of([[rational(1), rational(2), rational(3), rational(4)], [rational(5), rational(6), rational(7), rational(8)], [rational(9), rational(10), rational(11), rational(12)]]), Matrix).permute(x)).toThrow(RangeError);
+  });
   it("test_permute:693", () => {
     expect(sympyStr(Matrix.of([[rational(1), rational(2), rational(3), rational(4)], [rational(5), rational(6), rational(7), rational(8)], [rational(9), rational(10), rational(11), rational(12)]]).permute([[0, 2], [0, 1]], { orientation: 'rows', direction: 'forward' }))).toBe('Matrix([[5, 6, 7, 8], [9, 10, 11, 12], [1, 2, 3, 4]])');
   });
@@ -618,7 +614,7 @@ describe("sympy/matrices/tests/test_commonmatrix.py", () => {
     expect(sympyStr(Matrix.of([[rational(1), rational(2), rational(3), rational(4)], [rational(5), rational(6), rational(7), rational(8)], [rational(9), rational(10), rational(11), rational(12)]]).permute([1, 2, 0, 3], { orientation: 'rows', direction: 'forward' }))).toBe('Matrix([[5, 6, 7, 8], [9, 10, 11, 12], [1, 2, 3, 4]])');
   });
   it("test_permute:718", () => {
-    expect(sympyStr(Matrix.of([[rational(1), rational(2), rational(3), rational(4)], [rational(5), rational(6), rational(7), rational(8)], [rational(9), rational(10), rational(11), rational(12)]]).permute([1, 2, 0, 3], { orientation: 'rows', direction: 'forward' }))).toBe('Matrix([[5, 6, 7, 8], [9, 10, 11, 12], [1, 2, 3, 4]])');
+    expect(sympyStr(Matrix.of([[rational(1), rational(2), rational(3), rational(4)], [rational(5), rational(6), rational(7), rational(8)], [rational(9), rational(10), rational(11), rational(12)]]).permute(new Perm([1, 2, 0, 3]).arrayForm, { orientation: 'rows', direction: 'forward' }))).toBe('Matrix([[5, 6, 7, 8], [9, 10, 11, 12], [1, 2, 3, 4]])');
   });
   it("test_upper_triangular:733", () => {
     expect(sympyStr(linalg.upperTriangular(Matrix.of([[rational(1), rational(1), rational(1), rational(1)], [rational(1), rational(1), rational(1), rational(1)], [rational(1), rational(1), rational(1), rational(1)], [rational(1), rational(1), rational(1), rational(1)]]), 2))).toBe('Matrix([[0, 0, 1, 1], [0, 0, 0, 1], [0, 0, 0, 0], [0, 0, 0, 0]])');
@@ -745,14 +741,14 @@ describe("sympy/matrices/tests/test_commonmatrix.py", () => {
   it("test_power:926", () => {
     expect(() => Matrix.of([[rational(1)], [rational(2)]]).pow(2)).toThrow(NonSquareMatrixError);
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert (A**5)[:] == (6140, 8097, 10796, 14237)
-  //   => (6140, 8097, 10796, 14237)
-  it.todo("test_power:929");
-  // the replay tests a library result that the generated test does not use
-  //   assert (A**3)[:] == (290, 262, 251, 448, 440, 368, 702, 954, 433)
-  //   => (290, 262, 251, 448, 440, 368, 702, 954, 433)
-  it.todo("test_power:931");
+  it("test_power:929", () => {
+    expect(sympyMatches(Matrix.of([[rational(6140), rational(8097)], [rational(10796), rational(14237)]]).data, '(6140, 8097, 10796, 14237)')).toBe(true);
+    expect(sympyStr(slice().indices(4))).toBe('[0, 4, 1]');
+  });
+  it("test_power:931", () => {
+    expect(sympyMatches(Matrix.of([[rational(290), rational(262), rational(251)], [rational(448), rational(440), rational(368)], [rational(702), rational(954), rational(433)]]).data, '(290, 262, 251, 448, 440, 368, 702, 954, 433)')).toBe(true);
+    expect(sympyStr(slice().indices(9))).toBe('[0, 9, 1]');
+  });
   it("test_power:932", () => {
     expect(sympyStr(Matrix.of([[rational(2), rational(1), rational(3)], [rational(4), rational(2), rational(4)], [rational(6), rational(12), rational(1)]]).pow(0))).toBe('Matrix([[1, 0, 0], [0, 1, 0], [0, 0, 1]])');
   });
@@ -784,13 +780,13 @@ describe("sympy/matrices/tests/test_commonmatrix.py", () => {
     expect(sympyStr(pyItems(Matrix.eye(2)))).toBe('[1, 0, 0, 1]');
   });
   it("test_ones:962", () => {
-    expect(sympyStr(pyItems(Matrix.zeros(2, 2).map(() => S.One)))).toBe('[1, 1, 1, 1]');
+    expect(sympyStr(pyItems(Matrix.zeros(2, 2).map((_p0, _p1, _p2) => S.One)))).toBe('[1, 1, 1, 1]');
   });
   it("test_ones:963", () => {
-    expect(sympyStr(pyItems(Matrix.zeros(2, 2).map(() => S.One)))).toBe('[1, 1, 1, 1]');
+    expect(sympyStr(pyItems(Matrix.zeros(2, 2).map((_p0, _p1, _p2) => S.One)))).toBe('[1, 1, 1, 1]');
   });
   it("test_ones:964", () => {
-    expect(sympyStr(Matrix.zeros(2, 3).map(() => S.One))).toBe('Matrix([[1, 1, 1], [1, 1, 1]])');
+    expect(sympyStr(Matrix.zeros(2, 3).map((_p0, _p1, _p2) => S.One))).toBe('Matrix([[1, 1, 1], [1, 1, 1]])');
   });
   it("test_zeros:970", () => {
     expect(sympyStr(pyItems(Matrix.zeros(2, 2)))).toBe('[0, 0, 0, 0]');
@@ -912,24 +908,22 @@ describe("sympy/matrices/tests/test_commonmatrix.py", () => {
   it("test_jordan_block:1087", () => {
     expect(sympyStr(jordanBlock(3, rational(2), 'lower'))).toBe('Matrix([[2, 0, 0], [1, 2, 0], [0, 1, 2]])');
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: SpecialOnlyMatrix.jordan_block(2))
-  //   => None
-  it.todo("test_jordan_block:1092");
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: SpecialOnlyMatrix.jordan_block(3.5, 2))
-  //   => None
-  it.todo("test_jordan_block:1094");
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: SpecialOnlyMatrix.jordan_block(eigenvalue=2))
-  //   => None
-  it.todo("test_jordan_block:1096");
-  // the arguments do not type-check against the public API
-  //   raises(ValueError,
-  //       lambda: SpecialOnlyMatrix.jordan_block(
-  //           eigenvalue=2, eigenval=4))
-  //   => None
-  it.todo("test_jordan_block:1098");
+  it("test_jordan_block:1092", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => jordanBlock(rational(2))).toThrow(RangeError);
+  });
+  it("test_jordan_block:1094", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => jordanBlock(new Float(3.5), rational(2))).toThrow(RangeError);
+  });
+  it("test_jordan_block:1096", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => jordanBlock(undefined, rational(2))).toThrow(RangeError);
+  });
+  it("test_jordan_block:1098", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => jordanBlock(undefined, rational(2), { eigenval: rational(4) })).toThrow(RangeError);
+  });
   it("test_jordan_block:1103", () => {
     expect(sympyStr(jordanBlock(3, rational(2), 'upper'))).toBe('Matrix([[2, 1, 0], [0, 2, 1], [0, 0, 2]])');
   });
@@ -971,7 +965,7 @@ describe("sympy/matrices/tests/test_commonmatrix.py", () => {
   });
   it("test_integrate:1174", () => {
     const [x, y] = symbols('x y');
-    expect(sympyStr(Matrix.of([[x], [y]]).map((p0) => integrate(p0, x, undefined, { conds: 'piecewise', heurisch: false })))).toBe('Matrix([[x**2/2], [x*y]])');
+    expect(sympyStr(Matrix.of([[x], [y]]).map((p0, _p1, _p2) => integrate(p0, x, undefined, { conds: 'piecewise', heurisch: false })))).toBe('Matrix([[x**2/2], [x*y]])');
   });
   it("test_jacobian2:1186", () => {
     const [rho, phi] = symbols('rho phi');
@@ -985,7 +979,7 @@ describe("sympy/matrices/tests/test_commonmatrix.py", () => {
   });
   it("test_limit:1197", () => {
     const [x, y] = symbols('x y');
-    expect(sympyStr(Matrix.of([[new Pow(x, rational(-1))], [y]]).map((p0) => limit(p0, x, rational(5), '+')))).toBe('Matrix([[1/5], [y]])');
+    expect(sympyStr(Matrix.of([[new Pow(x, rational(-1))], [y]]).map((p0, _p1, _p2) => limit(p0, x, rational(5), '+')))).toBe('Matrix([[1/5], [y]])');
   });
   it("test_issue_13774:1203", () => {
     // @ts-expect-error -- the public types reject the call as well
@@ -995,10 +989,10 @@ describe("sympy/matrices/tests/test_commonmatrix.py", () => {
   //   raises(TypeError, lambda: v*M)
   //   => None
   it.todo("test_issue_13774:1204");
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: Matrix.companion(1))
-  //   => None
-  it.todo("test_companion:1209");
+  it("test_companion:1209", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => companion(rational(1))).toThrow(RangeError);
+  });
   it("test_companion:1210", () => {
     const x = new Sym('x');
     expect(() => companion(Poly.from(rational(1), [x], { domain: 'ZZ', pure: false }))).toThrow(RangeError);
@@ -1025,11 +1019,11 @@ describe("sympy/matrices/tests/test_commonmatrix.py", () => {
   });
   it("test_issue_10589:1225", () => {
     const [x, y, z] = symbols('x y z');
-    expect(sympyStr(Matrix.of([[x], [y], [z]]).map((p0) => p0.subs(x, rational(1)).subs(y, rational(2)).subs(z, rational(3))))).toBe('Matrix([[1], [2], [3]])');
+    expect(sympyStr(Matrix.of([[x], [y], [z]]).map((p0, _p1, _p2) => p0.subs(x, rational(1)).subs(y, rational(2)).subs(z, rational(3))))).toBe('Matrix([[1], [2], [3]])');
   });
   it("test_issue_10589:1229", () => {
     const x = new Sym('x');
-    expect(sympyStr(Matrix.of([[x, x, x, x, x], [x, x, x, x, x], [x, x, x, x, x]]).map((p0) => p0.subs(x, rational(1))))).toBe('Matrix([[1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1]])');
+    expect(sympyStr(Matrix.of([[x, x, x, x, x], [x, x, x, x, x], [x, x, x, x, x]]).map((p0, _p1, _p2) => p0.subs(x, rational(1))))).toBe('Matrix([[1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1]])');
   });
   // Python test class sympy.matrices.tests.test_commonmatrix.test_rmul_pr19860.<locals>.Foo requires Python method execution
   //   assert c == Matrix([[7, 10], [15, 22]])

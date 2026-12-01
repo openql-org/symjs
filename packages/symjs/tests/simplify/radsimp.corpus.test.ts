@@ -97,6 +97,14 @@ describe("doctests of sympy.simplify.radsimp", () => {
     const [a, x] = symbols('a x');
     expect(sympyStr(collect(add(1, pow(a, 3), pow(x, 3), mul(3, a), mul(3, x), mul(3, pow(a, 2)), mul(3, pow(x, 2)), mul(3, a, pow(x, 2)), mul(3, x, pow(a, 2)), mul(6, a, x)), x, { distributeOrderTerm: true, func: (p0) => factor(p0, { deep: false, gaussian: false, fraction: true, expand: true, gens: [] }) }))).toBe('x**3 + 3*x**2*(a + 1) + 3*x*(a + 1)**2 + (a + 1)**3');
   });
+  it("collect_abs(abs(x + 1)/abs(x**2 - 1))", () => {
+    const x = new Sym('x');
+    expect(sympyStr(collectAbs(mul(pow(fn('abs', [add(-1, pow(x, 2))], { evaluate: false }), -1), fn('abs', [add(1, x)], { evaluate: false }))))).toBe('Abs((x + 1)/(x**2 - 1))');
+  });
+  it("collect_abs(abs(1/x))", () => {
+    const x = new Sym('x');
+    expect(sympyStr(collectAbs(pow(fn('abs', [x], { evaluate: false }), -1)))).toBe('Abs(1/x)');
+  });
   it("collect_const(sqrt(3) + sqrt(3)*(1 + sqrt(2)))", () => {
     expect(sympyStr(collectConst(add(pow(3, rational(1, 2)), mul(pow(3, rational(1, 2)), add(1, pow(2, rational(1, 2))))), [], { numbers: true }))).toBe('sqrt(3)*(sqrt(2) + 2)');
   });
@@ -125,6 +133,30 @@ describe("doctests of sympy.simplify.radsimp", () => {
   it("collect_const(2*x - 2*y - 2*z, -2)", () => {
     const [y, z, x] = symbols('y z x');
     expect(sympyStr(collectConst(add(mul(-2, y), mul(-2, z), mul(2, x)), [rational(-2)], { numbers: true }))).toBe('2*x - 2*(y + z)');
+  });
+  it("collect_sqrt(a*r2 + b*r2)", () => {
+    const [a, b] = symbols('a b');
+    expect(sympyStr(collectSqrt(add(mul(a, pow(2, rational(1, 2))), mul(b, pow(2, rational(1, 2))))))).toBe('sqrt(2)*(a + b)');
+  });
+  it("collect_sqrt(a*r2 + b*r2 + a*r3 + b*r3)", () => {
+    const [a, b] = symbols('a b');
+    expect(sympyStr(collectSqrt(add(mul(a, pow(2, rational(1, 2))), mul(a, pow(3, rational(1, 2))), mul(b, pow(2, rational(1, 2))), mul(b, pow(3, rational(1, 2))))))).toBe('sqrt(2)*(a + b) + sqrt(3)*(a + b)');
+  });
+  it("collect_sqrt(a*r2 + b*r2 + a*r3 + b*r5)", () => {
+    const [a, b] = symbols('a b');
+    expect(sympyStr(collectSqrt(add(mul(a, pow(2, rational(1, 2))), mul(a, pow(3, rational(1, 2))), mul(b, pow(2, rational(1, 2))), mul(b, pow(5, rational(1, 2))))))).toBe('sqrt(3)*a + sqrt(5)*b + sqrt(2)*(a + b)');
+  });
+  it("collect_sqrt(a*r2 + b*r2 + a*r3 + b*r5, evaluate=False)", () => {
+    const [a, b] = symbols('a b');
+    expect(sympyMatches(collectSqrt(add(mul(a, pow(2, rational(1, 2))), mul(a, pow(3, rational(1, 2))), mul(b, pow(2, rational(1, 2))), mul(b, pow(5, rational(1, 2)))), { evaluate: false }), '((sqrt(3)*a, sqrt(5)*b, sqrt(2)*(a + b)), 3)')).toBe(true);
+  });
+  it("collect_sqrt(a*sqrt(2) + b, evaluate=False)", () => {
+    const [b, a] = symbols('b a');
+    expect(sympyMatches(collectSqrt(add(b, mul(a, pow(2, rational(1, 2)))), { evaluate: false }), '((b, sqrt(2)*a), 1)')).toBe(true);
+  });
+  it("collect_sqrt(a + b, evaluate=False)", () => {
+    const [a, b] = symbols('a b');
+    expect(sympyMatches(collectSqrt(add(a, b), { evaluate: false }), '((a + b,), 0)')).toBe(true);
   });
   it("fraction(x/y)", () => {
     const [x, y] = symbols('x y');
@@ -170,12 +202,24 @@ describe("doctests of sympy.simplify.radsimp", () => {
     const x = new Sym('x');
     expect(sympyStr(fraction(new Mul([rational(2), add(1, x)]), { exact: true }), 't')).toBe('(2*(x + 1), 1)');
   });
+  it("rad_rationalize(sqrt(3), 1 + sqrt(2)/3)", () => {
+    expect(sympyMatches(radRationalize(pow(3, rational(1, 2)), add(1, mul(rational(1, 3), pow(2, rational(1, 2))))), '(-sqrt(3) + sqrt(6)/3, -7/9)')).toBe(true);
+  });
   it("radsimp(1/(2 + sqrt(2)))", () => {
     expect(sympyStr(radsimp(pow(add(2, pow(2, rational(1, 2))), -1), { symbolic: true }))).toBe('(2 - sqrt(2))/2');
   });
   it("radsimp(e)", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(radsimp(mul(pow(add(2, pow(2, rational(1, 2))), -1), add(mul(x, add(2, mul(2, pow(2, rational(1, 2))))), mul(y, add(2, mul(2, pow(2, rational(1, 2))))))), { symbolic: true }))).toBe('sqrt(2)*(x + y)');
+  });
+  it("ans = radsimp(1/(y*r2 + x*r2 + a*r5 + b*r5)); pprint(ans)", () => {
+    const [x, y, a, b] = symbols('x y a b');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pprint(mul(pow(add(mul(-2, pow(x, 2)), mul(-2, pow(y, 2)), mul(5, pow(a, 2)), mul(5, pow(b, 2)), mul(-4, x, y), mul(10, a, b)), -1), add(mul(a, pow(5, rational(1, 2))), mul(b, pow(5, rational(1, 2))), mul(-1, x, pow(2, rational(1, 2))), mul(-1, y, pow(2, rational(1, 2))))), {}))).toBe('    ___       ___       ___       ___     \n  \\/ 5 *a + \\/ 5 *b - \\/ 2 *x - \\/ 2 *y   \n------------------------------------------\n   2               2      2              2\n5*a  + 10*a*b + 5*b  - 2*x  - 4*x*y - 2*y ');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
   });
   it("pprint(factor_terms(signsimp(collect_sqrt(n))/d, radical=True))", () => {
     const [x, y, a, b] = symbols('x y a b');
@@ -205,41 +249,6 @@ describe("doctests of sympy.simplify.radsimp", () => {
   it("rcollect(expr, y)", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(rcollect(mul(pow(add(x, y), -1), add(x, y, mul(x, y), mul(y, pow(x, 2)))), y))).toBe('(x + y*(x**2 + x + 1))/(x + y)');
-  });
-  it("collect_abs(abs(x + 1)/abs(x**2 - 1))", () => {
-    const x = new Sym('x');
-    expect(sympyStr(collectAbs(mul(pow(fn('abs', [add(-1, pow(x, 2))], { evaluate: false }), -1), fn('abs', [add(1, x)], { evaluate: false }))))).toBe('Abs((x + 1)/(x**2 - 1))');
-  });
-  it("collect_abs(abs(1/x))", () => {
-    const x = new Sym('x');
-    expect(sympyStr(collectAbs(pow(fn('abs', [x], { evaluate: false }), -1)))).toBe('Abs(1/x)');
-  });
-  it("collect_sqrt(a*r2 + b*r2)", () => {
-    const [a, b] = symbols('a b');
-    expect(sympyStr(collectSqrt(add(mul(a, pow(2, rational(1, 2))), mul(b, pow(2, rational(1, 2))))))).toBe('sqrt(2)*(a + b)');
-  });
-  it("collect_sqrt(a*r2 + b*r2 + a*r3 + b*r3)", () => {
-    const [a, b] = symbols('a b');
-    expect(sympyStr(collectSqrt(add(mul(a, pow(2, rational(1, 2))), mul(a, pow(3, rational(1, 2))), mul(b, pow(2, rational(1, 2))), mul(b, pow(3, rational(1, 2))))))).toBe('sqrt(2)*(a + b) + sqrt(3)*(a + b)');
-  });
-  it("collect_sqrt(a*r2 + b*r2 + a*r3 + b*r5)", () => {
-    const [a, b] = symbols('a b');
-    expect(sympyStr(collectSqrt(add(mul(a, pow(2, rational(1, 2))), mul(a, pow(3, rational(1, 2))), mul(b, pow(2, rational(1, 2))), mul(b, pow(5, rational(1, 2))))))).toBe('sqrt(3)*a + sqrt(5)*b + sqrt(2)*(a + b)');
-  });
-  it("collect_sqrt(a*r2 + b*r2 + a*r3 + b*r5, evaluate=False)", () => {
-    const [a, b] = symbols('a b');
-    expect(sympyMatches(collectSqrt(add(mul(a, pow(2, rational(1, 2))), mul(a, pow(3, rational(1, 2))), mul(b, pow(2, rational(1, 2))), mul(b, pow(5, rational(1, 2)))), { evaluate: false }), '((sqrt(3)*a, sqrt(5)*b, sqrt(2)*(a + b)), 3)')).toBe(true);
-  });
-  it("collect_sqrt(a*sqrt(2) + b, evaluate=False)", () => {
-    const [b, a] = symbols('b a');
-    expect(sympyMatches(collectSqrt(add(b, mul(a, pow(2, rational(1, 2)))), { evaluate: false }), '((b, sqrt(2)*a), 1)')).toBe(true);
-  });
-  it("collect_sqrt(a + b, evaluate=False)", () => {
-    const [a, b] = symbols('a b');
-    expect(sympyMatches(collectSqrt(add(a, b), { evaluate: false }), '((a + b,), 0)')).toBe(true);
-  });
-  it("rad_rationalize(sqrt(3), 1 + sqrt(2)/3)", () => {
-    expect(sympyMatches(radRationalize(pow(3, rational(1, 2)), add(1, mul(rational(1, 3), pow(2, rational(1, 2))))), '(-sqrt(3) + sqrt(6)/3, -7/9)')).toBe(true);
   });
   it("split_surds(3*sqrt(3) + sqrt(5)/7 + sqrt(6) + sqrt(10) + sqrt(15))", () => {
     expect(sympyMatches(splitSurds(add(pow(6, rational(1, 2)), pow(10, rational(1, 2)), pow(15, rational(1, 2)), mul(3, pow(3, rational(1, 2))), mul(rational(1, 7), pow(5, rational(1, 2))))), '(3, sqrt(2) + sqrt(5) + 3, sqrt(5)/7 + sqrt(10))')).toBe(true);

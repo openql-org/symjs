@@ -8,6 +8,14 @@ import { Add, FreeModule, ModuleElement, ModuleHomomorphism, Mul, PolynomialRing
 import { asInstance, pyEquals, pyStr, sympyStr } from '../../sympy-str';
 
 describe("doctests of sympy.polys.agca.homomorphisms", () => {
+  it("homomorphism(F, F, [[1, 0], [0, 1]])", () => {
+    const x = new Sym('x');
+    expect(sympyStr(homomorphism(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), [[1, 0], [0, 1]]))).toBe('Matrix([                       \n[1, 0], : QQ[x]**2 -> QQ[x]**2\n[0, 1]])                       ');
+  });
+  it("homomorphism(F, F, [[1, 0], [0, 1]]) (2)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(homomorphism(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), [[1, 0], [0, 1]]))).toBe('Matrix([                       \n[1, 0], : QQ[x]**2 -> QQ[x]**2\n[0, 1]])                       ');
+  });
   it("homomorphism(F, F, [[1, 0], [x, 0]]).image() == F.submodule([1, 0])", () => {
     const x = new Sym('x');
     expect(sympyStr(new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([rational(1), rational(0)]), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([x, rational(0)])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).ambient, false).equals(new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([rational(1), rational(0)])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).ambient, false)))).toBe('True');
@@ -52,13 +60,9 @@ describe("doctests of sympy.polys.agca.homomorphisms", () => {
     const x = new Sym('x');
     expect(sympyStr(homomorphism(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), [new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([rational(1), rational(0)]), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([x, rational(0)])]).kernel())).toBe('<[x, -1]>');
   });
-  it("homomorphism(F, F, [[1, 0], [0, 1]])", () => {
+  it("h", () => {
     const x = new Sym('x');
-    expect(sympyStr(homomorphism(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), [[1, 0], [0, 1]]))).toBe('Matrix([                       \n[1, 0], : QQ[x]**2 -> QQ[x]**2\n[0, 1]])                       ');
-  });
-  it("homomorphism(F, F, [[1, 0], [0, 1]]) (2)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(homomorphism(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), [[1, 0], [0, 1]]))).toBe('Matrix([                       \n[1, 0], : QQ[x]**2 -> QQ[x]**2\n[0, 1]])                       ');
+    expect(sympyStr(homomorphism(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), [[1, 0], [x, 0]]))).toBe('Matrix([                       \n[1, x], : QQ[x]**2 -> QQ[x]**2\n[0, 0]])                       ');
   });
   it("h.quotient_codomain(F.submodule([1, 1]))", () => {
     const x = new Sym('x');
@@ -68,13 +72,25 @@ describe("doctests of sympy.polys.agca.homomorphisms", () => {
     const x = new Sym('x');
     expect(sympyStr(homomorphism(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), new QuotientModule(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([rational(1), rational(1)])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).ambient, false)), [new QuotientModule(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([rational(1), rational(1)])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).ambient, false)).convert([rational(1), rational(0)]), new QuotientModule(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([rational(1), rational(1)])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).ambient, false)).convert([rational(0), rational(1)])]).mul(homomorphism(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), [new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([rational(1), rational(0)]), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([x, rational(0)])])))).toBe('Matrix([                                \n[1, x], : QQ[x]**2 -> QQ[x]**2/<[1, 1]>\n[0, 0]])                                ');
   });
+  it("h (2)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(homomorphism(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), [[1, 0], [x, 0]]))).toBe('Matrix([                       \n[1, x], : QQ[x]**2 -> QQ[x]**2\n[0, 0]])                       ');
+  });
   it("h.quotient_domain(F.submodule([-x, 1]))", () => {
     const x = new Sym('x');
     expect(sympyStr(homomorphism(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), [new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([rational(1), rational(0)]), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([x, rational(0)])]).quotientDomain(new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([mul(-1, x), rational(1)])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).ambient, false)))).toBe('Matrix([                                 \n[1, x], : QQ[x]**2/<[-x, 1]> -> QQ[x]**2\n[0, 0]])                                 ');
   });
+  it("h (3)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(homomorphism(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), [[1, 0], [x, 0]]))).toBe('Matrix([                       \n[1, x], : QQ[x]**2 -> QQ[x]**2\n[0, 0]])                       ');
+  });
   it("h.restrict_codomain(F.submodule([1, 0]))", () => {
     const x = new Sym('x');
     expect(sympyStr(homomorphism(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), [new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([rational(1), rational(0)]), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([x, rational(0)])]).restrictCodomain(new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([rational(1), rational(0)])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).ambient, false)))).toBe('Matrix([                       \n[1, x], : QQ[x]**2 -> <[1, 0]>\n[0, 0]])                       ');
+  });
+  it("h (4)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(homomorphism(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), [[1, 0], [x, 0]]))).toBe('Matrix([                       \n[1, x], : QQ[x]**2 -> QQ[x]**2\n[0, 0]])                       ');
   });
   it("h.restrict_domain(F.submodule([1, 0]))", () => {
     const x = new Sym('x');
@@ -88,6 +104,22 @@ describe("doctests of sympy.polys.agca.homomorphisms", () => {
     const x = new Sym('x');
     expect(sympyStr(homomorphism(new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([x, rational(0)]), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([rational(0), x])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).ambient, false), new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([x, rational(0)]), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([rational(0), x])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).ambient, false), [[1, 0], [0, 1]]))).toBe('Matrix([                                       \n[1, 0], : <[x, 0], [0, x]> -> <[x, 0], [0, x]>\n[0, 1]])                                       ');
   });
+  it("h (5)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(homomorphism(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), [[1, x], [pow(x, 2), 0]]))).toBe('Matrix([                       \n[1, x**2], : QQ[x]**2 -> QQ[x]**2\n[x,    0]])                       ');
+  });
+  it("h([1, 0])", () => {
+    const x = new Sym('x');
+    expect(sympyStr(homomorphism(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), [new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([rational(1), x]), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([pow(x, 2), rational(0)])]).apply([1, 0]))).toBe('[1, x]');
+  });
+  it("h([0, 1])", () => {
+    const x = new Sym('x');
+    expect(sympyStr(homomorphism(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), [new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([rational(1), x]), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([pow(x, 2), rational(0)])]).apply([0, 1]))).toBe('[x**2, 0]');
+  });
+  it("h([1, 1])", () => {
+    const x = new Sym('x');
+    expect(sympyStr(homomorphism(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), [new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([rational(1), x]), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([pow(x, 2), rational(0)])]).apply([1, 1]))).toBe('[x**2 + 1, x]');
+  });
   it("homomorphism(S, T, [[1, x], [x**2, 0]])", () => {
     const x = new Sym('x');
     expect(sympyStr(homomorphism(new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([rational(1), rational(0)]), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([rational(0), x])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).ambient, false), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), [[1, x], [pow(x, 2), 0]]))).toBe('Matrix([                               \n[1, x**2], : <[1, 0], [0, x]> -> QQ[x]**2\n[x,    0]])                               ');
@@ -96,25 +128,9 @@ describe("doctests of sympy.polys.agca.homomorphisms", () => {
     const x = new Sym('x');
     expect(sympyStr(homomorphism(new SubModule([new QuotientModule(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([rational(1), rational(0)])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).ambient, false)).convert([rational(1), rational(0)]), new QuotientModule(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([rational(1), rational(0)])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).ambient, false)).convert([rational(0), x])], new QuotientModule(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([rational(1), rational(0)])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).ambient, false)).ambient, false), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), [0, [pow(x, 2), 0]]))).toBe('Matrix([                                                                        \n[0, x**2], : <[1, 0] + <[1, 0]>, [0, x] + <[1, 0]>, [1, 0] + <[1, 0]>> -> QQ[x]**2\n[0,    0]])                                                                        ');
   });
-  it("h", () => {
+  it("homomorphism(S/[(0, x)], T, [0, [x**2, 0]])", () => {
     const x = new Sym('x');
-    expect(sympyStr(homomorphism(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), [[1, 0], [x, 0]]))).toBe('Matrix([                       \n[1, x], : QQ[x]**2 -> QQ[x]**2\n[0, 0]])                       ');
-  });
-  it("h (2)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(homomorphism(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), [[1, 0], [x, 0]]))).toBe('Matrix([                       \n[1, x], : QQ[x]**2 -> QQ[x]**2\n[0, 0]])                       ');
-  });
-  it("h (3)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(homomorphism(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), [[1, 0], [x, 0]]))).toBe('Matrix([                       \n[1, x], : QQ[x]**2 -> QQ[x]**2\n[0, 0]])                       ');
-  });
-  it("h (4)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(homomorphism(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), [[1, 0], [x, 0]]))).toBe('Matrix([                       \n[1, x], : QQ[x]**2 -> QQ[x]**2\n[0, 0]])                       ');
-  });
-  it("h (5)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(homomorphism(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), [[1, x], [pow(x, 2), 0]]))).toBe('Matrix([                       \n[1, x**2], : QQ[x]**2 -> QQ[x]**2\n[x,    0]])                       ');
+    expect(() => homomorphism(new SubModule([new QuotientModule(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([rational(0), x])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).ambient, false)).convert([rational(1), rational(0)]), new QuotientModule(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([rational(0), x])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).ambient, false)).convert([rational(0), x])], new QuotientModule(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([rational(0), x])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).ambient, false)).ambient, false), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), [0, [pow(x, 2), 0]])).toThrow(RangeError);
   });
 });
 
@@ -272,10 +288,11 @@ describe("sympy/polys/agca/tests/test_homomorphisms.py", () => {
     const x = new Sym('x');
     expect(() => homomorphism(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), [new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([rational(1), rational(0)]), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([rational(0), rational(1)]), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([rational(-1), rational(-1)])]).restrictCodomain(new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([rational(1), rational(0)])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).ambient, false))).toThrow(RangeError);
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: h.quotient_codomain(F))
-  //   => None
-  it.todo("test_creation:71");
+  it.fails("test_creation:71", () => {
+    const x = new Sym('x');
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => asInstance(homomorphism(asInstance(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3), FreeModule), asInstance(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), FreeModule), [asInstance(asInstance(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), FreeModule).convert([rational(1), rational(0)]), ModuleElement), asInstance(asInstance(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), FreeModule).convert([rational(0), rational(1)]), ModuleElement), asInstance(asInstance(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), FreeModule).convert([rational(-1), rational(-1)]), ModuleElement)]), ModuleHomomorphism).quotientCodomain(asInstance(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3), FreeModule))).toThrow(RangeError);
+  });
   it("test_creation:75", () => {
     const x = new Sym('x');
     expect(sympyStr(identityHom(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3)))).toBe('Matrix([                       \n[1, 0, 0],                       \n[0, 1, 0], : QQ[x]**3 -> QQ[x]**3\n[0, 0, 1]])                       ');
@@ -311,12 +328,12 @@ describe("sympy/polys/agca/tests/test_homomorphisms.py", () => {
   it("test_creation:90", () => {
     const x = new Sym('x');
     // @ts-expect-error -- the public types reject the call as well
-    expect(() => homomorphism({ container: { convert: (_p0) => undefined }, submodule: () => undefined }, asInstance(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), FreeModule), [[1, 0], [0, 1], [-1, -1]])).toThrow(TypeError);
+    expect(() => homomorphism({ container: { convert: (_p0) => { throw new RangeError('not called in the replay'); } }, submodule: () => { throw new RangeError('not called in the replay'); } }, asInstance(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), FreeModule), [[1, 0], [0, 1], [-1, -1]])).toThrow(TypeError);
   });
   it("test_creation:91", () => {
     const x = new Sym('x');
     // @ts-expect-error -- the public types reject the call as well
-    expect(() => homomorphism(asInstance(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3), FreeModule), { container: { convert: (_p0) => undefined }, submodule: () => undefined }, [[1, 0], [0, 1], [-1, -1]])).toThrow(TypeError);
+    expect(() => homomorphism(asInstance(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3), FreeModule), { container: { convert: (_p0) => { throw new RangeError('not called in the replay'); } }, submodule: () => { throw new RangeError('not called in the replay'); } }, [[1, 0], [0, 1], [-1, -1]])).toThrow(TypeError);
   });
   it("test_creation:92", () => {
     const [x, y] = symbols('x y');

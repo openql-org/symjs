@@ -32,10 +32,16 @@ describe("doctests of sympy.tensor.index_methods", () => {
     const i = new Sym('i', { integer: true });
     expect(sympyStr(new Set([mul(add(mul(new IndexedBase(x, {}).at(Idx(j)), new IndexedBase(A, {}).at(Idx(i), Idx(j))), new IndexedBase(y, {}).at(Idx(i))), new IndexedBase(x, {}).at(Idx(i)))]))).toBe('{(A[i, j]*x[j] + y[i])*x[i]}');
   });
-  // a primitive result that no library call returned
-  //   d[x[i]*(A[i, j]*x[j] + y[i])]
-  //   => [{(j,): {A[i, j]*x[j]}, None: {y[i]}}]
-  it.todo("d[x[i]*(A[i, j]*x[j] + y[i])]");
+  it("d[x[i]*(A[i, j]*x[j] + y[i])]", () => {
+    const [x, A, y] = symbols('x A y');
+    const i = new Sym('i', { integer: true });
+    const j = new Sym('j', { integer: true });
+    const v1 = new IndexedBase(x, {});
+    const v2 = Idx(i);
+    const v3 = Idx(j);
+    const v4 = mul(v1.at(v2), add(mul(new IndexedBase(A, {}).at(v2, v3), v1.at(v3)), new IndexedBase(y, {}).at(v2)));
+    expect(sympyStr(getContractionStructure(v4).get(v4), 'lt')).toBe('[{(j,): {A[i, j]*x[j]}, None: {y[i]}}]');
+  });
   it("d[None] (2)", () => {
     const A = new Sym('A');
     const j = new Sym('j', { integer: true });

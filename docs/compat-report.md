@@ -9,80 +9,80 @@ Fails: translated, the result differs. Todo: not translated yet.
 
 | Category | Rate | Exact rate | Exact | Equivalent | Fails | Todo | Stale |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| abc | 0.00% | 0.00% | 0 | 0 | 0 | 3 | 0 |
-| algebras | 100.00% | 100.00% | 64 | 0 | 0 | 0 | 0 |
-| assumptions | 90.45% | 90.45% | 199 | 0 | 0 | 21 | 0 |
-| calculus | 100.00% | 100.00% | 123 | 0 | 0 | 0 | 0 |
-| categories | 87.27% | 87.27% | 48 | 0 | 0 | 7 | 0 |
-| codegen | 88.89% | 88.89% | 16 | 0 | 0 | 2 | 0 |
-| combinatorics | 96.53% | 96.37% | 584 | 1 | 0 | 21 | 0 |
-| concrete | 100.00% | 98.25% | 168 | 3 | 0 | 0 | 0 |
-| core | 86.60% | 86.60% | 879 | 0 | 0 | 136 | 0 |
-| crypto | 97.50% | 97.50% | 78 | 0 | 0 | 2 | 0 |
-| diffgeom | 93.88% | 91.84% | 90 | 2 | 0 | 6 | 0 |
-| discrete | 100.00% | 100.00% | 58 | 0 | 0 | 0 | 0 |
-| functions | 98.52% | 98.02% | 991 | 5 | 0 | 15 | 0 |
-| geometry | 98.87% | 98.68% | 524 | 1 | 0 | 6 | 0 |
+| abc | 100.00% | 100.00% | 3 | 0 | 0 | 0 | 0 |
+| algebras | 100.00% | 100.00% | 66 | 0 | 0 | 0 | 0 |
+| assumptions | 98.74% | 98.74% | 235 | 0 | 1 | 2 | 0 |
+| calculus | 100.00% | 100.00% | 131 | 0 | 0 | 0 | 0 |
+| categories | 96.97% | 96.97% | 64 | 0 | 0 | 2 | 0 |
+| codegen | 100.00% | 100.00% | 18 | 0 | 0 | 0 | 0 |
+| combinatorics | 98.90% | 98.77% | 805 | 1 | 2 | 7 | 0 |
+| concrete | 98.93% | 97.33% | 182 | 3 | 0 | 2 | 0 |
+| core | 98.10% | 98.02% | 1187 | 1 | 11 | 12 | 0 |
+| crypto | 100.00% | 100.00% | 113 | 0 | 0 | 0 | 0 |
+| diffgeom | 100.00% | 98.06% | 101 | 2 | 0 | 0 | 0 |
+| discrete | 100.00% | 100.00% | 80 | 0 | 0 | 0 | 0 |
+| functions | 100.00% | 99.63% | 1334 | 5 | 0 | 0 | 0 |
+| geometry | 99.82% | 99.65% | 569 | 1 | 1 | 0 | 0 |
 | holonomic | 100.00% | 100.00% | 38 | 0 | 0 | 0 | 0 |
-| integrals | 96.98% | 96.48% | 192 | 1 | 0 | 6 | 0 |
-| liealgebras | 97.67% | 97.67% | 42 | 0 | 0 | 1 | 0 |
-| logic | 92.86% | 92.86% | 195 | 0 | 0 | 15 | 0 |
-| matrices | 96.07% | 96.07% | 1051 | 0 | 0 | 43 | 0 |
-| ntheory | 98.71% | 98.71% | 229 | 0 | 0 | 3 | 0 |
-| parsing | 86.21% | 75.86% | 22 | 3 | 0 | 4 | 0 |
+| integrals | 99.03% | 98.54% | 203 | 1 | 1 | 1 | 0 |
+| liealgebras | 100.00% | 97.73% | 43 | 1 | 0 | 0 | 0 |
+| logic | 100.00% | 100.00% | 232 | 0 | 0 | 0 | 0 |
+| matrices | 98.60% | 98.60% | 1200 | 0 | 4 | 13 | 0 |
+| ntheory | 98.79% | 98.79% | 327 | 0 | 0 | 4 | 0 |
+| parsing | 100.00% | 90.63% | 29 | 3 | 0 | 0 | 0 |
 | plotting | 100.00% | 100.00% | 3 | 0 | 0 | 0 | 0 |
-| polys | 94.08% | 94.02% | 1556 | 1 | 0 | 98 | 0 |
-| printing | 80.00% | 80.00% | 60 | 0 | 0 | 15 | 0 |
-| series | 90.27% | 90.27% | 102 | 0 | 0 | 11 | 0 |
-| sets | 94.86% | 94.86% | 166 | 0 | 0 | 9 | 0 |
-| simplify | 95.44% | 95.44% | 293 | 0 | 0 | 14 | 0 |
-| solvers | 88.72% | 88.27% | 399 | 2 | 0 | 51 | 0 |
-| stats | 97.77% | 95.77% | 430 | 9 | 0 | 10 | 0 |
-| strategies | 37.50% | 37.50% | 3 | 0 | 0 | 5 | 0 |
-| tensor | 93.95% | 93.95% | 264 | 0 | 0 | 17 | 0 |
-| unify | 50.00% | 50.00% | 1 | 0 | 0 | 1 | 0 |
-| utilities | 81.37% | 80.39% | 82 | 1 | 0 | 19 | 0 |
-| vector | 84.94% | 84.94% | 141 | 0 | 0 | 25 | 0 |
-| **all** | **94.16%** | **93.86%** | 9091 | 29 | 0 | 566 | 0 |
+| polys | 99.30% | 98.89% | 1965 | 8 | 4 | 10 | 0 |
+| printing | 98.70% | 98.70% | 76 | 0 | 0 | 1 | 0 |
+| series | 98.45% | 98.45% | 127 | 0 | 0 | 2 | 0 |
+| sets | 100.00% | 100.00% | 197 | 0 | 0 | 0 | 0 |
+| simplify | 98.24% | 98.24% | 335 | 0 | 6 | 0 | 0 |
+| solvers | 99.26% | 98.16% | 534 | 6 | 2 | 2 | 0 |
+| stats | 100.00% | 98.04% | 450 | 9 | 0 | 0 | 0 |
+| strategies | 100.00% | 100.00% | 9 | 0 | 0 | 0 | 0 |
+| tensor | 97.55% | 97.55% | 319 | 0 | 0 | 8 | 0 |
+| unify | 100.00% | 100.00% | 23 | 0 | 0 | 0 | 0 |
+| utilities | 96.59% | 94.63% | 194 | 4 | 1 | 6 | 0 |
+| vector | 100.00% | 99.43% | 175 | 1 | 0 | 0 | 0 |
+| **all** | **99.09%** | **98.69%** | 11367 | 46 | 33 | 72 | 0 |
 
 ## Unit tests
 
 | Category | Rate | Exact rate | Exact | Equivalent | Fails | Todo | Stale |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| algebras | 98.03% | 98.03% | 149 | 0 | 0 | 3 | 0 |
-| assumptions | 98.05% | 97.96% | 2208 | 2 | 17 | 27 | 0 |
-| calculus | 96.24% | 96.06% | 536 | 1 | 6 | 15 | 0 |
+| algebras | 98.68% | 98.68% | 150 | 0 | 0 | 2 | 0 |
+| assumptions | 98.09% | 98.00% | 2209 | 2 | 17 | 26 | 0 |
+| calculus | 98.21% | 98.03% | 547 | 1 | 8 | 2 | 0 |
 | categories | 92.41% | 92.41% | 341 | 0 | 0 | 28 | 0 |
 | codegen | 97.18% | 91.55% | 65 | 4 | 0 | 2 | 0 |
-| combinatorics | 91.24% | 91.24% | 2635 | 0 | 0 | 253 | 0 |
-| concrete | 96.63% | 91.17% | 1002 | 60 | 21 | 16 | 0 |
-| core | 91.97% | 90.61% | 12035 | 180 | 47 | 1020 | 0 |
-| crypto | 99.70% | 99.70% | 2674 | 0 | 0 | 8 | 0 |
-| diffgeom | 91.93% | 89.24% | 199 | 6 | 0 | 18 | 0 |
+| combinatorics | 97.13% | 97.13% | 2805 | 0 | 6 | 77 | 0 |
+| concrete | 96.00% | 90.54% | 995 | 60 | 18 | 26 | 0 |
+| core | 94.87% | 93.44% | 12473 | 191 | 77 | 608 | 0 |
+| crypto | 100.00% | 100.00% | 2682 | 0 | 0 | 0 | 0 |
+| diffgeom | 100.00% | 97.31% | 217 | 6 | 0 | 0 | 0 |
 | discrete | 99.24% | 98.85% | 259 | 1 | 0 | 2 | 0 |
-| functions | 96.98% | 93.00% | 13529 | 579 | 38 | 395 | 6 |
-| geometry | 93.86% | 93.38% | 1383 | 7 | 4 | 87 | 0 |
+| functions | 98.10% | 94.10% | 13688 | 582 | 85 | 192 | 0 |
+| geometry | 96.35% | 95.88% | 1420 | 7 | 5 | 49 | 0 |
 | holonomic | 95.26% | 95.26% | 181 | 0 | 0 | 9 | 0 |
-| integrals | 87.33% | 83.69% | 1975 | 86 | 55 | 244 | 0 |
-| liealgebras | 94.74% | 93.68% | 89 | 1 | 0 | 5 | 0 |
-| logic | 97.46% | 97.46% | 3839 | 0 | 0 | 100 | 0 |
-| matrices | 92.38% | 91.94% | 5358 | 26 | 14 | 430 | 0 |
-| ntheory | 99.20% | 99.20% | 20162 | 0 | 1 | 162 | 0 |
-| parsing | 95.50% | 94.80% | 1075 | 8 | 4 | 47 | 0 |
-| plotting | 49.07% | 48.88% | 500 | 2 | 28 | 493 | 0 |
-| polys | 91.07% | 90.46% | 13693 | 92 | 8 | 1344 | 0 |
-| printing | 96.41% | 96.39% | 3950 | 1 | 8 | 139 | 0 |
-| series | 94.51% | 93.36% | 1855 | 23 | 21 | 86 | 2 |
-| sets | 97.10% | 96.93% | 2209 | 4 | 3 | 63 | 0 |
-| simplify | 97.12% | 96.19% | 3612 | 35 | 19 | 89 | 0 |
-| solvers | 87.39% | 85.97% | 4989 | 82 | 126 | 605 | 1 |
-| stats | 97.77% | 96.56% | 2163 | 27 | 3 | 47 | 0 |
+| integrals | 87.81% | 84.12% | 1987 | 87 | 55 | 233 | 0 |
+| liealgebras | 97.89% | 96.84% | 92 | 1 | 0 | 2 | 0 |
+| logic | 97.51% | 97.51% | 3841 | 0 | 1 | 97 | 0 |
+| matrices | 96.43% | 95.97% | 5593 | 27 | 30 | 178 | 0 |
+| ntheory | 99.62% | 99.62% | 20248 | 0 | 1 | 76 | 0 |
+| parsing | 98.77% | 98.06% | 1112 | 8 | 4 | 10 | 0 |
+| plotting | 88.47% | 87.68% | 897 | 8 | 37 | 81 | 0 |
+| polys | 95.74% | 95.10% | 14408 | 96 | 26 | 620 | 0 |
+| printing | 97.17% | 97.14% | 3981 | 1 | 17 | 99 | 0 |
+| series | 96.43% | 95.02% | 1888 | 28 | 26 | 45 | 0 |
+| sets | 96.62% | 96.45% | 2198 | 4 | 3 | 74 | 0 |
+| simplify | 98.38% | 97.42% | 3658 | 36 | 20 | 41 | 0 |
+| solvers | 93.02% | 91.00% | 5281 | 117 | 150 | 255 | 0 |
+| stats | 98.44% | 97.23% | 2178 | 27 | 8 | 27 | 0 |
 | strategies | 100.00% | 100.00% | 10 | 0 | 0 | 0 | 0 |
-| tensor | 89.32% | 89.24% | 2264 | 2 | 10 | 261 | 0 |
-| unify | 94.23% | 94.23% | 49 | 0 | 1 | 2 | 0 |
-| utilities | 79.47% | 77.99% | 737 | 14 | 69 | 124 | 1 |
-| vector | 82.23% | 82.23% | 634 | 0 | 3 | 134 | 0 |
-| **all** | **94.08%** | **92.99%** | 106359 | 1243 | 506 | 6258 | 10 |
+| tensor | 94.60% | 94.52% | 2398 | 2 | 9 | 128 | 0 |
+| unify | 78.85% | 78.85% | 41 | 0 | 1 | 10 | 0 |
+| utilities | 87.98% | 84.52% | 879 | 36 | 55 | 70 | 0 |
+| vector | 99.22% | 98.70% | 761 | 4 | 3 | 3 | 0 |
+| **all** | **96.74%** | **95.57%** | 109483 | 1336 | 662 | 3072 | 0 |
 
 ## Doctest extraction by example
 
@@ -128,11 +128,11 @@ A site is a line of SymPy's test source with assertions (65828 assertions on 637
 | Sites | Count |
 | --- | ---: |
 | in the test source | 63763 |
-| with extracted cases | 59739 |
+| with extracted cases | 59743 |
 | to extract | 8 |
 | waiting for a symjs API | 15 |
-| out of scope | 4001 |
-| partly omitted | 1933 |
+| out of scope | 3997 |
+| partly omitted | 1926 |
 | unrecorded | 0 |
 
 | Omission reason | To extract | Waiting for a symjs API | Out of scope | Partly omitted |
@@ -142,7 +142,7 @@ A site is a line of SymPy's test source with assertions (65828 assertions on 637
 | unsupported-assertion | 1 | 0 | 16 | 3 |
 | not-exported-api | 0 | 9 | 720 | 69 |
 | private-api | 0 | 0 | 781 | 1069 |
-| python-runtime-api | 0 | 0 | 410 | 51 |
+| python-runtime-api | 0 | 0 | 406 | 44 |
 | non-call-expression | 0 | 0 | 313 | 29 |
 | not-executed | 0 | 0 | 87 | 257 |
 | marked-xfail | 0 | 0 | 86 | 0 |
@@ -237,8 +237,8 @@ A site is a line of SymPy's test source with assertions (65828 assertions on 637
 
 | Out-of-scope group | Sites | Why |
 | --- | ---: | --- |
-| Python builtins and protocols | 1245 | The input is Python code or a Python runtime object that only the Python interpreter can execute |
-| SymPy internals that symjs does not port | 477 | The assertion is about a SymPy-internal object or helper that the port does not have; a public result does not establish it |
+| Python builtins and protocols | 1242 | The input is Python code or a Python runtime object that only the Python interpreter can execute |
+| SymPy internals that symjs does not port | 476 | The assertion is about a SymPy-internal object or helper that the port does not have; a public result does not establish it |
 | Outside the base package | 404 | sympy.physics and sympy.codegen are outside the base package |
 | No SymPy reference | 357 | SymPy 1.14 gives no usable expected value: the call raises or does not finish, the written XFAIL value is mathematically wrong, or the line does not run upstream (the detail says which) |
 | Canonicalization machinery | 114 | A correct expression does not establish the ordering or internal witness requested here |
@@ -316,16 +316,3 @@ A site is a line of SymPy's test source with assertions (65828 assertions on 637
 | Poly as a Matrix element | 1 | Replacing Poly by an expression removes the regression under test |
 | Refine hook mock | 1 | A truthy expression alone does not verify that the mock method ran |
 | Unimplemented Shor gate | 1 | Upstream marks the gate unimplemented |
-
-## Stale cases
-
-- packages/symjs/tests/utilities.corpus.test.ts > sympy/utilities/tests/test_wester.py > test_R19:2010
-- packages/symjs/tests/series/fourier.corpus.test.ts > sympy/series/tests/test_fourier.py > test_FourierSeries__add__sub:136
-- packages/symjs/tests/series/fourier.corpus.test.ts > sympy/series/tests/test_fourier.py > test_FourierSeries__add__sub:138
-- packages/symjs/tests/solvers/solveset.corpus.test.ts > sympy/solvers/tests/test_solveset.py > test_issue_5132_1:2243
-- packages/symjs/tests/functions/special/errorfunctions.corpus.test.ts > sympy/functions/special/tests/test_error_functions.py > test_ei:427
-- packages/symjs/tests/functions/special/errorfunctions.corpus.test.ts > sympy/functions/special/tests/test_error_functions.py > test_expint:480
-- packages/symjs/tests/functions/special/errorfunctions.corpus.test.ts > sympy/functions/special/tests/test_error_functions.py > test_expint:483
-- packages/symjs/tests/functions/special/errorfunctions.corpus.test.ts > sympy/functions/special/tests/test_error_functions.py > test_expint:485
-- packages/symjs/tests/functions/special/zetafunctions.corpus.test.ts > sympy/functions/special/tests/test_zeta_functions.py > test_lerchphi_expansion:215
-- packages/symjs/tests/functions/special/zetafunctions.corpus.test.ts > sympy/functions/special/tests/test_zeta_functions.py > test_lerchphi_expansion:225

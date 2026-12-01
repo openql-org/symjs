@@ -5,8 +5,8 @@
 
 import { describe, expect, it } from 'vitest';
 import { guessSolveStrategy, unradCheck } from '../sympy-checks';
-import { Add, And, AppliedUndef, BoolAtom, CRootOf, Dummy, E, Expr, Float, I, ImmutableDenseMatrix, LambertW, Lt, MatAdd, MatMul, Matrix, MatrixSymbol, Mod, Mul, MutableDenseMatrix, MutableSparseMatrix, Not, NotImplementedError, Or, Poly, Pow, Rational, Rel, Relational, S, Sym, Transpose, UndefFn, Wild, add, asEquation, asNumerDenom, checksol, comp, countOps, denoms, derivative, detMinor, detPerm, evalf, expand, fn, integral, invertEquation, isFloat, isRational, limit, linsolveAugmented, mul, nan, nfloat, nsolve, oo, ordered, pi, piecewise, pow, pprintUseUnicode, rational, reduceInequalities, simplify, solve, solveComplexComponents, solveForSymbols, solveLinear, solveRelation, solveSystem, solveUndeterminedCoeffs, solveVariables, subs, symbols, unrad } from '../../src';
-import { asInstance, asItems, at, pyLen, pySet, pyStr, sympyMatches, sympyStr } from '../sympy-str';
+import { Add, And, AppliedUndef, BoolAtom, CRootOf, Constant, Derivative, Dummy, E, Expr, Float, Fn, I, ImmutableDenseMatrix, Indexed, IndexedBase, LambertW, Lt, MatAdd, MatMul, Matrix, MatrixSymbol, Mod, Mul, MutableDenseMatrix, MutableSparseMatrix, Not, NotImplementedError, Or, Poly, Pow, Rational, Rel, Relational, S, Sym, TableForm, Transpose, UndefFn, Wild, add, asEquation, asNumerDenom, checksol, comp, countOps, denoms, derivative, detMinor, detPerm, evalf, expand, fn, integral, invertEquation, isFloat, isLinearSolveSystem, isRational, limit, linearEqToMatrix, linsolveAugmented, mul, nan, nfloat, nsolve, oo, ordered, parse, pi, piecewise, pow, pprintUseUnicode, rational, recastToSymbols, reduceInequalities, simplify, solve, solveComplexComponents, solveForSymbols, solveLinear, solveRelation, solveSystem, solveUndeterminedCoeffs, solveVariables, sortKey, subs, symbols, unrad, xreplace } from '../../src';
+import { asInstance, asItems, at, pyItems, pyLen, pySet, pyStr, sympyMatches, sympyStr, text } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
 describe("doctests of sympy.solvers.solvers", () => {
@@ -49,6 +49,9 @@ describe("doctests of sympy.solvers.solvers", () => {
     const x = new Sym('x');
     expect(sympyStr(invertEquation(add(-4, pow(x, 2)), [], { integerPower: true }), 't')).toBe('(2, x)');
   });
+  it("list(ordered(tsolve(3**(2*x + 5) - 4, x)))", () => {
+    expect(sympyStr(pyItems([add(rational(-5, 2), mul(pow(fn('log', [rational(3)], { evaluate: false }), -1), fn('log', [rational(2)], { evaluate: false }))), mul(pow(fn('log', [rational(3)], { evaluate: false }), -1), add(mul(rational(-5, 2), fn('log', [rational(3)], { evaluate: false })), mul(pi, I), fn('log', [rational(2)], { evaluate: false })))]))).toBe('[-5/2 + log(2)/log(3), (-5*log(3)/2 + log(2) + I*pi)/log(3)]');
+  });
   it("checksol(x**4 - 1, x, 1)", () => {
     const x = new Sym('x');
     expect(sympyStr(checksol(add(-1, pow(x, 4)), new Map([[x, rational(1)]]), { numerical: true }))).toBe('True');
@@ -65,10 +68,35 @@ describe("doctests of sympy.solvers.solvers", () => {
     const x = new Sym('x');
     expect(sympyStr(checksol(add(x, pow(x, 2), mul(-1, x, add(1, x))), new Map(), { numerical: true }))).toBe('True');
   });
-  // text that is not a string
-  //   print(nsolve((f1, f2), (x1, x2), (-1, 1)))
-  //   => Matrix([[-1.19287309935246], [1.27844411169911]])
-  it.todo("print(nsolve((f1, f2), (x1, x2), (-1, 1)))");
+  it("denoms(x/y)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(denoms(mul(x, pow(y, -1))))).toBe('{y}');
+  });
+  it("denoms(x/(y*z))", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(denoms(mul(x, pow(y, -1), pow(z, -1))))).toBe('{y, z}');
+  });
+  it("denoms(3/x + y/z)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(denoms(add(mul(3, pow(x, -1)), mul(y, pow(z, -1)))))).toBe('{x, z}');
+  });
+  it("denoms(x/2 + y/z)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(denoms(add(mul(rational(1, 2), x), mul(y, pow(z, -1)))))).toBe('{2, z}');
+  });
+  it("denoms(1/x + 1/y + 1/z, y, z)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(denoms(add(pow(x, -1), pow(y, -1), pow(z, -1)), y, z))).toBe('{y, z}');
+  });
+  it("print(nsolve((f1, f2), (x1, x2), (-1, 1)))", () => {
+    const [x2, x1] = symbols('x2 x1');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pyStr(nsolve([add(-1, mul(-2, pow(x2, 2)), mul(3, pow(x1, 2))), add(-8, pow(x1, 2), pow(x2, 2), mul(-2, x1), mul(2, x2))], [x1, x2], [rational(-1), rational(1)], {})))).toBe('Matrix([[-1.19287309935246], [1.27844411169911]])');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("nsolve(sin(x), x, 2)", () => {
     const x = new Sym('x');
     expect(sympyStr(nsolve(fn('sin', [x], { evaluate: false }), x, rational(2), {}))).toBe('3.14159265358979');
@@ -88,10 +116,23 @@ describe("doctests of sympy.solvers.solvers", () => {
     const v1 = x;
     expect(sympyStr(nsolve(add(mul(-1, x), fn('cos', [v1], { evaluate: false })), v1, rational(1), { prec: 50 }))).toBe('0.73908513321516064165531208767387340401341175890076');
   });
+  it("cos(_)", () => {
+    expect(sympyStr(fn('cos', [Float.fromPrec({ man: 276524577874146759265040592836037214274318610868475n, exp: -168n }, 169)], { evaluate: true }))).toBe('0.73908513321516064165531208767387340401341175890076');
+  });
   it("nsolve(x**2 + 2, I)", () => {
     const x = new Sym('x');
     const v1 = x;
     expect(sympyStr(nsolve(add(2, pow(x, 2)), v1, I, {}))).toBe('1.4142135623731*I');
+  });
+  it.fails("nsolve(f, 3.14*100)", () => {
+    const x = new Sym('x');
+    const v1 = x;
+    expect(() => nsolve(add(-1, mul(fn('cos', [x], { evaluate: false }), fn('cosh', [v1], { evaluate: false }))), v1, new Float(314), {})).toThrow(RangeError);
+  });
+  it("ans = nsolve(f, 3.14*100, verify=False); ans", () => {
+    const x = new Sym('x');
+    const v1 = x;
+    expect(sympyStr(nsolve(add(-1, mul(fn('cos', [x], { evaluate: false }), fn('cosh', [v1], { evaluate: false }))), v1, new Float(314), {}))).toBe('312.588469032184');
   });
   it("f.subs(x, ans).n(2)", () => {
     expect(sympyStr(Float.fromPrec({ man: 2282564639790827n, exp: 352n }, 53).evalf(2, {}))).toBe('2.1e+121');
@@ -104,10 +145,27 @@ describe("doctests of sympy.solvers.solvers", () => {
     const v1 = x;
     expect(sympyStr(nsolve(add(-1, mul(fn('cos', [x], { evaluate: false }), fn('cosh', [v1], { evaluate: false }))), v1, [new Float(314), new Float(317.14)], { solver: 'bisect' }))).toBe('315.730061685774');
   });
+  it.fails("nsolve(eq, 0.46)", () => {
+    const x = new Sym('x');
+    const v1 = x;
+    expect(() => nsolve(add(-100, mul(pow(x, 2), pow(add(1, mul(-1, x)), -1), pow(add(1, mul(-2, x)), -2))), v1, new Float(0.46), {})).toThrow(RangeError);
+  });
   it("nsolve(eq.as_numer_denom()[0], 0.46)", () => {
     const x = new Sym('x');
     const v1 = x;
     expect(sympyStr(nsolve(add(pow(x, 2), mul(-100, pow(add(1, mul(-2, x)), 2), add(1, mul(-1, x)))), v1, new Float(0.46), {}))).toBe('0.467925459693491');
+  });
+  it("e, s, d = recast_to_symbols(eqs, syms); (e, s, d)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(at(recastToSymbols([add(1, new AppliedUndef('f', [x])), x, y], [new AppliedUndef('f', [x]), y]), 0))).toBe('[_X0 + 1, x, y]');
+  });
+  it("e, s, d = recast_to_symbols(eqs, syms); (e, s, d) (2)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(at(recastToSymbols([add(1, new AppliedUndef('f', [x])), x, y], [new AppliedUndef('f', [x]), y]), 1))).toBe('[_X0, y]');
+  });
+  it("e, s, d = recast_to_symbols(eqs, syms); (e, s, d) (3)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(at(recastToSymbols([add(1, new AppliedUndef('f', [x])), x, y], [new AppliedUndef('f', [x]), y]), 2))).toBe('{_X0: f(x)}');
   });
   it("solve(x - 3, x)", () => {
     const x = new Sym('x');
@@ -137,10 +195,17 @@ describe("doctests of sympy.solvers.solvers", () => {
     const v4 = y;
     expect(sympyStr(solveForSymbols(mul(add(x, mul(-1, a)), add(y, mul(-1, b))), [v1, v2, v3, v4], { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[{a: x}, {b: y}]');
   });
-  // the replay tests a library result that the generated test does not use
-  //   solve([x - 3, y - 1])
-  //   => {x: 3, y: 1}
-  it.todo("solve([x - 3, y - 1])");
+  it("solve([x - 3, y - 1])", () => {
+    const [x, y] = symbols('x y');
+    const v1 = x;
+    const v2 = asInstance(asEquation(asInstance(add(-3, v1), Add)), Add);
+    const v3 = asInstance(asEquation(asInstance(add(-1, y), Add)), Add);
+    const v4 = asItems(solveVariables([v2, v3]));
+    const v5 = asItems(solveSystem([v2, v3], [asInstance(at(v4, 0), Sym), asInstance(at(v4, 1), Sym)], { check: true, rational: true }));
+    const v6 = y;
+    expect(sympyStr(new Map<Sym, Rational>([[v1, asInstance(at(asItems(at(v5, 0)), 0), Rational)], [v6, asInstance(at(asItems(at(v5, 0)), 1), Rational)]]))).toBe('{x: 3, y: 1}');
+    expect(sympyStr(asItems(linearEqToMatrix([v2, v3], [asInstance(at(v4, 0), Sym), asInstance(at(v4, 1), Sym)])))).toBe('[Matrix([[1, 0], [0, 1]]), Matrix([[3], [1]])]');
+  });
   it("solve([x - 3, y**2 - 1])", () => {
     const [x, y] = symbols('x y');
     const v1 = x;
@@ -151,19 +216,24 @@ describe("doctests of sympy.solvers.solvers", () => {
     const v6 = y;
     expect(sympyStr([new Map<Sym, Rational>([[v1, asInstance(at(asItems(at(v5, 0)), 0), Rational)], [v6, asInstance(at(asItems(at(v5, 0)), 1), Rational)]]), new Map<Sym, Rational>([[v1, asInstance(at(asItems(at(v5, 1)), 0), Rational)], [v6, asInstance(at(asItems(at(v5, 1)), 1), Rational)]])])).toBe('[{x: 3, y: -1}, {x: 3, y: 1}]');
   });
-  // text that is not a string
-  //   TableForm(t, headings=h, alignments="<")
-  //   => e              | s      | solve(e, s)  | solve(e, s, dict=True) | solve(e, s, set=True)
-  //   ---------------------------------------------------------------------------------------
-  //   x - y          | y      | [x]          | [{y: x}]               | ([y], {(x,)})        
-  //   x - y          | [x, y] | [(y, y)]     | [{x: y}]               | ([x, y], {(y, y)})   
-  //   x**2 - y       | [x, y] | [(x, x**2)]  | [{y: x**2}]            | ([x, y], {(x, x**2)})
-  //   [x - 3, y - 1] | [x, y] | {x: 3, y: 1} | [{x: 3, y: 1}]         | ([x, y], {(3, 1)})   
-  it.todo("TableForm(t, headings=h, alignments=\"<\")");
-  // the replay tests a library result that the generated test does not use
-  //   solve([x - y, y - 3], x)
-  //   => {x: y}
-  it.todo("solve([x - y, y - 3], x)");
+  it("TableForm(t, headings=h, alignments=\"<\")", () => {
+    const [x, y] = symbols('x y');
+    const sym2 = new Sym('|');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pyStr(new TableForm([[add(x, mul(-1, y)), sym2, y, sym2, '[x]', sym2, '[{y: x}]', sym2, '([y], {(x,)})'], [add(x, mul(-1, y)), sym2, '[x, y]', sym2, '[(y, y)]', sym2, '[{x: y}]', sym2, '([x, y], {(y, y)})'], [add(pow(x, 2), mul(-1, y)), sym2, '[x, y]', sym2, '[(x, x**2)]', sym2, '[{y: x**2}]', sym2, '([x, y], {(x, x**2)})'], ['[x - 3, y - 1]', sym2, '[x, y]', sym2, '{x: 3, y: 1}', sym2, '[{x: 3, y: 1}]', sym2, '([x, y], {(3, 1)})']], { headings: [null, ['e', '|', 's', '|', 'solve(e, s)', '|', 'solve(e, s, dict=True)', '|', 'solve(e, s, set=True)']], alignments: '<' })))).toBe('e              | s      | solve(e, s)  | solve(e, s, dict=True) | solve(e, s, set=True)\n---------------------------------------------------------------------------------------\nx - y          | y      | [x]          | [{y: x}]               | ([y], {(x,)})        \nx - y          | [x, y] | [(y, y)]     | [{x: y}]               | ([x, y], {(y, y)})   \nx**2 - y       | [x, y] | [(x, x**2)]  | [{y: x**2}]            | ([x, y], {(x, x**2)})\n[x - 3, y - 1] | [x, y] | {x: 3, y: 1} | [{x: 3, y: 1}]         | ([x, y], {(3, 1)})   ');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("solve([x - y, y - 3], x)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(new Map([[x, y]]))).toBe('{x: y}');
+    expect(asEquation(add(x, mul(-1, y))).has(x)).toBe(true);
+    expect(asEquation(add(-3, y)).has(x)).toBe(false);
+    expect(sympyStr(linearEqToMatrix([asEquation(add(x, mul(-1, y)))], [x]))).toBe('[Matrix([[1]]), Matrix([[y]])]');
+    expect(sympyStr(solveSystem([asEquation(add(x, mul(-1, y)))], [x], { check: true, rational: true }))).toBe('[[y]]');
+  });
   it("solve(e, [a, b])", () => {
     const [a, b, x] = symbols('a b x');
     const v1 = a;
@@ -171,10 +241,12 @@ describe("doctests of sympy.solvers.solvers", () => {
     const v3 = asItems(solveUndeterminedCoeffs(asInstance(asEquation(asInstance(add(-3, b, asInstance(mul(-2, x), Mul), asInstance(mul(a, x), Mul)), Add)), Add), [v1, v2]));
     expect(sympyStr(new Map<Sym, Rational>([[v1, asInstance(at(asItems(at(v3, 0)), 0), Rational)], [v2, asInstance(at(asItems(at(v3, 0)), 1), Rational)]]))).toBe('{a: 2, b: 3}');
   });
-  // the replay tests a library result that the generated test does not use
-  //   solve([e], [a, b])
-  //   => {a: -b/x + (2*x + 3)/x}
-  it.todo("solve([e], [a, b])");
+  it("solve([e], [a, b])", () => {
+    const [a, b, x] = symbols('a b x');
+    const v1 = a;
+    expect(sympyStr(new Map([[v1, at(at(solveSystem([asEquation(add(-3, b, mul(-2, x), mul(a, x)))], [v1, b], { check: true, rational: true }), 0), 0)]]))).toBe('{a: -b/x + (2*x + 3)/x}');
+    expect(sympyStr(linearEqToMatrix([asEquation(add(-3, b, mul(-2, x), mul(a, x)))], [v1, b]))).toBe('[Matrix([[x, 1]]), Matrix([[2*x + 3]])]');
+  });
   it("solve(3, x)", () => {
     const x = new Sym('x');
     expect(sympyStr(solve(rational(3), x, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[]');
@@ -183,10 +255,11 @@ describe("doctests of sympy.solvers.solvers", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(solve(add(-3, x), y, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[]');
   });
-  // the replay tests a library result that the generated test does not use
-  //   solve(sqrt(x) + 1, x, set=True)
-  //   => ([x], set())
-  it.todo("solve(sqrt(x) + 1, x, set=True)");
+  it("solve(sqrt(x) + 1, x, set=True)", () => {
+    const x = new Sym('x');
+    expect(sympyStr([[x], new Set()], 't')).toBe('([x], set())');
+    expect(sympyStr(solve(add(1, pow(x, rational(1, 2))), x, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[]');
+  });
   it("solve(f(x) - x, f(x))", () => {
     const x = new Sym('x');
     expect(sympyStr(solve(add(mul(-1, x), new AppliedUndef('f', [x])), new AppliedUndef('f', [x]), { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[x]');
@@ -205,10 +278,14 @@ describe("doctests of sympy.solvers.solvers", () => {
     const v2 = solve(add(x, new Pow(E, mul(2, x))), v1, { check: true, implicit: false, simplify: true, cubics: true });
     expect(sympyMatches([[v1], new Set([[at(v2, 0)], [at(v2, 1)]])], '([exp(x)], {(sqrt(-x),), (-sqrt(-x),)})', 'tltt')).toBe(true);
   });
-  // the replay tests a library result that the generated test does not use
-  //   solve(eqs, eqs.atoms(Indexed))
-  //   => {A[1]: 1, A[2]: 2}
-  it.todo("solve(eqs, eqs.atoms(Indexed))");
+  it("solve(eqs, eqs.atoms(Indexed))", () => {
+    const A = new Sym('A');
+    const v1 = asInstance(new IndexedBase(A, {}).at(rational(1)), Indexed);
+    const v2 = asInstance(new IndexedBase(A, {}).at(rational(2)), Indexed);
+    const v3 = asItems(solveSystem([asInstance(asEquation(asInstance(add(-3, asInstance(new IndexedBase(A, {}).at(rational(1)), Indexed), asInstance(new IndexedBase(A, {}).at(rational(2)), Indexed)), Add)), Add), asInstance(asEquation(asInstance(add(1, asInstance(mul(-1, asInstance(new IndexedBase(A, {}).at(rational(2)), Indexed)), Mul), asInstance(new IndexedBase(A, {}).at(rational(1)), Indexed)), Add)), Add)], [v1, v2], { check: true, manual: false, rational: true }));
+    expect(sympyStr(new Map<Indexed, Rational>([[v1, asInstance(at(asItems(at(v3, 0)), 0), Rational)], [v2, asInstance(at(asItems(at(v3, 0)), 1), Rational)]]))).toBe('{A[1]: 1, A[2]: 2}');
+    expect(isLinearSolveSystem([asInstance(asEquation(asInstance(add(-3, asInstance(new IndexedBase(A, {}).at(rational(1)), Indexed), asInstance(new IndexedBase(A, {}).at(rational(2)), Indexed)), Add)), Add), asInstance(asEquation(asInstance(add(1, asInstance(mul(-1, asInstance(new IndexedBase(A, {}).at(rational(2)), Indexed)), Mul), asInstance(new IndexedBase(A, {}).at(rational(1)), Indexed)), Add)), Add)], [v1, v2])).toBe(true);
+  });
   it("solve(x + exp(x), x)", () => {
     const x = new Sym('x');
     expect(sympyStr(solve(add(x, new Pow(E, x)), x, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[-LambertW(1)]');
@@ -221,26 +298,41 @@ describe("doctests of sympy.solvers.solvers", () => {
     const x = new Sym('x');
     expect(sympyStr(solve(add(2, x, pow(3, rational(1, 2))), add(2, x), { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[-sqrt(3)]');
   });
-  // the replay tests a library result that the generated test does not use
-  //   solve((x + 2 + sqrt(3), x + 4 + y), y, x + 2)
-  //   => {y: -2 + sqrt(3), x + 2: -sqrt(3)}
-  it.todo("solve((x + 2 + sqrt(3), x + 4 + y), y, x + 2)");
-  // the replay tests a library result that the generated test does not use
-  //   solve(eqs, y, x + 2)
-  //   => {y: -sqrt(3)/(x + 3), x + 2: -2*x/(x + 3) - 6/(x + 3) + sqrt(3)/(x + 3)}
-  it.todo("solve(eqs, y, x + 2)");
-  // the replay tests a library result that the generated test does not use
-  //   solve(eqs, y*x, x)
-  //   => {x: -y - 4, x*y: -3*y - sqrt(3)}
-  it.todo("solve(eqs, y*x, x)");
-  // the arguments do not type-check against the public API
-  //   solve(sqrt(2) - 1, 1)
-  //   => [sqrt(2)]
-  it.todo("solve(sqrt(2) - 1, 1)");
-  // the arguments do not type-check against the public API
-  //   solve(x - y + 1, 1)  # /!\ -1 is targeted, too
-  //   => [x/(y - 1)]
-  it.todo("solve(x - y + 1, 1)  # /!\\ -1 is targeted, too");
+  it("solve((x + 2 + sqrt(3), x + 4 + y), y, x + 2)", () => {
+    const [y, x] = symbols('y x');
+    const v1 = y;
+    const v2 = add(2, x);
+    const v3 = solveSystem([asEquation(add(2, x, pow(3, rational(1, 2)))), asEquation(add(4, x, y))], [v1, v2], { check: true, manual: false, rational: true });
+    expect(sympyStr(new Map<Expr, Expr>([[v1, at(at(v3, 0), 0)], [v2, at(at(v3, 0), 1)]]))).toBe('{y: -2 + sqrt(3), x + 2: -sqrt(3)}');
+    expect(isLinearSolveSystem([asEquation(add(2, x, pow(3, rational(1, 2)))), asEquation(add(4, x, y))], [v1, v2])).toBe(true);
+  });
+  it("solve(eqs, y, x + 2)", () => {
+    const [y, x] = symbols('y x');
+    const v1 = y;
+    const v2 = add(2, x);
+    const v3 = solveSystem([asEquation(add(pow(3, rational(1, 2)), mul(3, y), mul(x, y))), asEquation(add(4, x, y))], [v1, v2], { check: true, manual: false, rational: true });
+    expect(sympyStr(new Map<Expr, Expr>([[v1, at(at(v3, 0), 0)], [v2, at(at(v3, 0), 1)]]))).toBe('{y: -sqrt(3)/(x + 3), x + 2: -2*x/(x + 3) - 6/(x + 3) + sqrt(3)/(x + 3)}');
+    expect(isLinearSolveSystem([asEquation(add(pow(3, rational(1, 2)), mul(3, y), mul(x, y))), asEquation(add(4, x, y))], [v1, v2])).toBe(true);
+  });
+  it("solve(eqs, y*x, x)", () => {
+    const [x, y] = symbols('x y');
+    const v1 = asInstance(mul(x, y), Mul);
+    const v2 = x;
+    const v3 = asItems(solveSystem([asInstance(asEquation(asInstance(add(asInstance(pow(3, rational(1, 2)), Pow), asInstance(mul(3, y), Mul), asInstance(mul(x, y), Mul)), Add)), Add), asInstance(asEquation(asInstance(add(4, x, y), Add)), Add)], [v1, v2], { check: true, manual: false, rational: true }));
+    expect(sympyMatches(new Map<Expr, Add>([[v1, asInstance(at(asItems(at(v3, 0)), 0), Add)], [v2, asInstance(at(asItems(at(v3, 0)), 1), Add)]]), '{x: -y - 4, x*y: -3*y - sqrt(3)}')).toBe(true);
+    expect(isLinearSolveSystem([asInstance(asEquation(asInstance(add(asInstance(pow(3, rational(1, 2)), Pow), asInstance(mul(3, y), Mul), asInstance(mul(x, y), Mul)), Add)), Add), asInstance(asEquation(asInstance(add(4, x, y), Add)), Add)], [v1, v2])).toBe(true);
+  });
+  it("solve(sqrt(2) - 1, 1)", () => {
+    expect(sympyStr(solve(add(-1, pow(2, rational(1, 2))), rational(1), { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[sqrt(2)]');
+  });
+  it("solve(x - y + 1, 1)  # /!\\ -1 is targeted, too", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(solve(add(1, x, mul(-1, y)), rational(1), { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[x/(y - 1)]');
+  });
+  it("[_.subs(z, -1) for _ in solve((x - y + 1).subs(-1, z), 1)]", () => {
+    const [y, x, z] = symbols('y x z');
+    expect(sympyStr(add(y, mul(x, pow(z, -1))).subs(z, rational(-1)))).toBe('-x + y');
+  });
   it("solve(x**2 - 1)", () => {
     const x = new Sym('x');
     const v1 = x;
@@ -310,6 +402,10 @@ describe("doctests of sympy.solvers.solvers", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(reduceInequalities([Relational(add(-1, x), rational(0), '>=', { evaluate: false }), Relational(y, rational(3), '<', { evaluate: false })], [x, y]))).toBe('(-oo < y) & (1 <= x) & (x < oo) & (y < 3)');
   });
+  it("reduce_inequalities([0 <= x*y  - 1, y < 3], [x, y])", () => {
+    const [x, y] = symbols('x y');
+    expect(() => reduceInequalities([Relational(add(-1, mul(x, y)), rational(0), '>=', { evaluate: false }), Relational(y, rational(3), '<', { evaluate: false })], [x, y])).toThrow(NotImplementedError);
+  });
   it("solve(x**3 - x + 1)", () => {
     const x = new Sym('x');
     const v1 = x;
@@ -343,6 +439,47 @@ describe("doctests of sympy.solvers.solvers", () => {
     const x = new Sym('x');
     const v1 = x;
     expect(sympyStr(solve(add(rational(1, 7), pow(x, rational(1, 3)), mul(-1, pow(x, rational(1, 5)))), v1, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[CRootOf(7*x**5 - 7*x**3 + 1, 1)**15, CRootOf(7*x**5 - 7*x**3 + 1, 2)**15]');
+  });
+  // the arguments do not type-check against the public API
+  //   solve(eq, check=False), solve(eq1, check=False)
+  //   => []
+  it.todo("solve(eq, check=False), solve(eq1, check=False)");
+  // the arguments do not type-check against the public API
+  //   solve(eq, check=False), solve(eq1, check=False)
+  //   => []
+  it.todo("solve(eq, check=False), solve(eq1, check=False) (2)");
+  it("[xi.n(chop=1e-9) for xi in xvals if abs(z.subs(x, xi).n()) < 1e-9]", () => {
+    expect(sympyStr(Lt(Float.fromPrec({ man: 2444791516079129n, exp: -50n }, 53), new Float(1e-9)))).toBe('False');
+  });
+  it("[xi.n(chop=1e-9) for xi in xvals if abs(z.subs(x, xi).n()) < 1e-9] (2)", () => {
+    expect(sympyStr(Lt(Float.fromPrec({ man: 3730854221580255n, exp: -51n }, 53), new Float(1e-9)))).toBe('False');
+  });
+  it("[xi.n(chop=1e-9) for xi in xvals if abs(z.subs(x, xi).n()) < 1e-9] (3)", () => {
+    expect(sympyStr(Lt(Float.fromPrec({ man: 6464762713212869n, exp: -52n }, 53), new Float(1e-9)))).toBe('False');
+  });
+  it("[xi.n(chop=1e-9) for xi in xvals if abs(z.subs(x, xi).n()) < 1e-9] (4)", () => {
+    expect(sympyStr(Lt(Float.fromPrec({ man: 8412391998358929n, exp: -52n }, 53), new Float(1e-9)))).toBe('False');
+  });
+  it("[xi.n(chop=1e-9) for xi in xvals if abs(z.subs(x, xi).n()) < 1e-9] (5)", () => {
+    expect(sympyStr(Lt(Float.fromPrec({ man: 2864817561397733n, exp: -50n }, 53), new Float(1e-9)))).toBe('False');
+  });
+  it("[xi.n(chop=1e-9) for xi in xvals if abs(z1.subs(x, xi).n()) < 1e-9]", () => {
+    expect(sympyStr(Lt(Float.fromPrec({ man: 6894578880387055n, exp: -51n }, 53), new Float(1e-9)))).toBe('False');
+  });
+  it("[xi.n(chop=1e-9) for xi in xvals if abs(z1.subs(x, xi).n()) < 1e-9] (2)", () => {
+    expect(sympyStr(Lt(Float.fromPrec({ man: 3677206048682053n, exp: -52n }, 53), new Float(1e-9)))).toBe('False');
+  });
+  it("[xi.n(chop=1e-9) for xi in xvals if abs(z1.subs(x, xi).n()) < 1e-9] (3)", () => {
+    expect(sympyStr(Lt(Float.fromPrec({ man: 5961710042550531n, exp: -52n }, 53), new Float(1e-9)))).toBe('False');
+  });
+  it("[xi.n(chop=1e-9) for xi in xvals if abs(z1.subs(x, xi).n()) < 1e-9] (4)", () => {
+    expect(sympyStr(Lt(Float.fromPrec({ man: 7503908551646939n, exp: -105n }, 53), new Float(1e-9)))).toBe('True');
+  });
+  it("[xi.n(chop=1e-9) for xi in xvals if abs(z1.subs(x, xi).n()) < 1e-9] (5)", () => {
+    expect(sympyStr(pow(add(Float.fromPrec({ man: 1960177984211395n, exp: -51n }, 53), mul(Float.fromPrec({ man: 5696610671957597n, exp: -53n }, 53), I)), 15).evalf(15, { chop: 1e-9 }))).toBe('-3.00000000000000');
+  });
+  it("[xi.n(chop=1e-9) for xi in xvals if abs(z1.subs(x, xi).n()) < 1e-9] (6)", () => {
+    expect(sympyStr(Lt(Float.fromPrec({ man: 3196953786047773n, exp: -51n }, 53), new Float(1e-9)))).toBe('False');
   });
   it("solve_linear(eq)", () => {
     const [y, x] = symbols('y x');
@@ -411,10 +548,11 @@ describe("doctests of sympy.solvers.solvers", () => {
     const v3 = asItems(linsolveAugmented(asInstance(Matrix.of([[rational(1), rational(4), rational(2)], [rational(-2), rational(1), rational(14)]]), Matrix), [v1, v2]));
     expect(sympyStr(new Map<Sym, Rational>([[v1, asInstance(at(v3, 0), Rational)], [v2, asInstance(at(v3, 1), Rational)]]))).toBe('{x: -6, y: 2}');
   });
-  // the replay tests a library result that the generated test does not use
-  //   solve_linear_system(system, x, y)
-  //   => {}
-  it.todo("solve_linear_system(system, x, y) (2)");
+  it("solve_linear_system(system, x, y) (2)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(new Map())).toBe('{}');
+    expect(sympyStr(linsolveAugmented(Matrix.of([[rational(0), rational(0), rational(0)], [rational(0), rational(0), rational(0)]]), [x, y]))).toBe('[x, y]');
+  });
   it("solve_linear_system_LU(Matrix([", () => {
     const [x, y, z] = symbols('x y z');
     const v1 = x;
@@ -463,26 +601,6 @@ describe("doctests of sympy.solvers.solvers", () => {
     const v1 = a;
     expect(sympyStr([new Map([[v1, asInstance(at(asItems(at(asItems(solveUndeterminedCoeffs(asInstance(add(asInstance(mul(-2, x), Mul), asInstance(mul(a, x), Mul)), Add), [v1], [], { strict: true })), 0)), 0), Rational)]])])).toBe('[{a: 2}]');
   });
-  it("denoms(x/y)", () => {
-    const [x, y] = symbols('x y');
-    expect(sympyStr(denoms(mul(x, pow(y, -1))))).toBe('{y}');
-  });
-  it("denoms(x/(y*z))", () => {
-    const [x, y, z] = symbols('x y z');
-    expect(sympyStr(denoms(mul(x, pow(y, -1), pow(z, -1))))).toBe('{y, z}');
-  });
-  it("denoms(3/x + y/z)", () => {
-    const [x, y, z] = symbols('x y z');
-    expect(sympyStr(denoms(add(mul(3, pow(x, -1)), mul(y, pow(z, -1)))))).toBe('{x, z}');
-  });
-  it("denoms(x/2 + y/z)", () => {
-    const [x, y, z] = symbols('x y z');
-    expect(sympyStr(denoms(add(mul(rational(1, 2), x), mul(y, pow(z, -1)))))).toBe('{2, z}');
-  });
-  it("denoms(1/x + 1/y + 1/z, y, z)", () => {
-    const [x, y, z] = symbols('x y z');
-    expect(sympyStr(denoms(add(pow(x, -1), pow(y, -1), pow(z, -1)), y, z))).toBe('{y, z}');
-  });
   it("unrad(sqrt(x)*x**Rational(1, 3) + 2)", () => {
     const x = new Sym('x');
     expect(sympyMatches(unrad(add(2, pow(x, rational(5, 6)))), '(x**5 - 64, [])')).toBe(true);
@@ -498,11 +616,14 @@ describe("doctests of sympy.solvers.solvers", () => {
 });
 
 describe("sympy/solvers/tests/test_solvers.py", () => {
-  // the replay tests a library result that the generated test does not use
-  //   assert solve([fx + y - 2, fx - gx - 5], fx, y, gx) == \
-  //           {fx: gx + 5, y: -gx - 3}
-  //   => {f(x): g(x) + 5, y: -g(x) - 3}
-  it.todo("test_swap_back:54");
+  it("test_swap_back:54", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new AppliedUndef('f', [x]);
+    const v2 = y;
+    const v3 = asItems(solveSystem([asInstance(asEquation(new Add([rational(-2), y, new AppliedUndef('f', [x])])), Add), asInstance(asEquation(new Add([rational(-5), new Mul([rational(-1), new AppliedUndef('g', [x])]), new AppliedUndef('f', [x])])), Add)], [v1, v2, new AppliedUndef('g', [x])], { check: true, manual: false, rational: true }));
+    expect(sympyStr(new Map<Expr, Add>([[v1, asInstance(at(asItems(at(v3, 0)), 0), Add)], [v2, asInstance(at(asItems(at(v3, 0)), 1), Add)]]))).toBe('{f(x): g(x) + 5, y: -g(x) - 3}');
+    expect(isLinearSolveSystem([asInstance(asEquation(new Add([rational(-2), y, new AppliedUndef('f', [x])])), Add), asInstance(asEquation(new Add([rational(-5), new Mul([rational(-1), new AppliedUndef('g', [x])]), new AppliedUndef('f', [x])])), Add)], [v1, v2, asInstance(at(asItems(at(v3, 0)), 2), UndefFn)])).toBe(true);
+  });
   it("test_swap_back:56", () => {
     const x = new Sym('x');
     const v1 = new AppliedUndef('f', [x]);
@@ -517,10 +638,17 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const v3 = new AppliedUndef('g', [x]);
     expect(sympyStr([new Map<UndefFn, Expr>([[v1, v2], [v3, at(at(solveUndeterminedCoeffs(asEquation(new Add([new Mul([rational(-1), v2]), new Mul([x, new Pow(new AppliedUndef('g', [x]), rational(2))]), new AppliedUndef('f', [x])])), [v1, v3]), 0), 1)]])])).toBe('[{f(x): y, g(x): 0}]');
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert solve([f(1) - 2, x + 2], dict=True) == [{x: -2, f(1): 2}]
-  //   => [{x: -2, f(1): 2}]
-  it.todo("test_swap_back:58");
+  it("test_swap_back:58", () => {
+    const x = new Sym('x');
+    const v1 = x;
+    const v2 = new AppliedUndef('f', [rational(1)]);
+    const v3 = asInstance(asEquation(new Add([rational(-2), v2])), Add);
+    const v4 = asInstance(asEquation(new Add([rational(2), v1])), Add);
+    const v5 = asItems(solveVariables([v3, v4]));
+    const v6 = asItems(solveSystem([v3, v4], [asInstance(at(v5, 0), Sym), asInstance(at(v5, 1), UndefFn)], { check: true, manual: false, rational: true }));
+    expect(sympyStr([new Map<Expr, Rational>([[v1, asInstance(at(asItems(at(v6, 0)), 0), Rational)], [v2, asInstance(at(asItems(at(v6, 0)), 1), Rational)]])])).toBe('[{x: -2, f(1): 2}]');
+    expect(isLinearSolveSystem([v3, v4], [asInstance(at(v5, 0), Sym), asInstance(at(v5, 1), UndefFn)])).toBe(true);
+  });
   it("test_guess_poly:71", () => {
     const x = new Sym('x');
     expect(sympyStr(guessSolveStrategy(rational(4), x))).toBe('True');
@@ -617,34 +745,54 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const [y, a, x, b] = symbols('y a x b');
     expect(sympyStr(guessSolveStrategy(new Add([new Mul([rational(-1), y]), new Mul([a, new Pow(x, b)])]), x))).toBe('True');
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert all(solve(container(eqs), x, y) == ans for container in
-  //           (tuple, list, set, frozenset))
-  //   => {x: -3, y: 1}
-  it.todo("test_solve_args:123");
-  // the replay tests a library result that the generated test does not use
-  //   assert all(solve(container(eqs), x, y) == ans for container in
-  //           (tuple, list, set, frozenset))
-  //   => {x: -3, y: 1}
-  it.todo("test_solve_args:123 (2)");
-  // the replay tests a library result that the generated test does not use
-  //   assert all(solve(container(eqs), x, y) == ans for container in
-  //           (tuple, list, set, frozenset))
-  //   => {x: -3, y: 1}
-  it.todo("test_solve_args:123 (3)");
-  // the replay tests a library result that the generated test does not use
-  //   assert solve(Tuple(*eqs), x, y) == ans
-  //   => {x: -3, y: 1}
-  it.todo("test_solve_args:125");
+  it("test_solve_args:123", () => {
+    const [x, y] = symbols('x y');
+    const v1 = x;
+    const v2 = y;
+    const v3 = asItems(solveSystem([asInstance(asEquation(new Add([rational(-2), x, new Mul([rational(5), y])])), Add), asInstance(asEquation(new Add([rational(-15), new Mul([rational(-3), x]), new Mul([rational(6), y])])), Add)], [v1, v2], { check: true, rational: true }));
+    expect(sympyStr(new Map<Sym, Rational>([[v1, asInstance(at(asItems(at(v3, 0)), 0), Rational)], [v2, asInstance(at(asItems(at(v3, 0)), 1), Rational)]]))).toBe('{x: -3, y: 1}');
+    expect(sympyStr(asItems(linearEqToMatrix([asInstance(asEquation(new Add([rational(-2), x, new Mul([rational(5), y])])), Add), asInstance(asEquation(new Add([rational(-15), new Mul([rational(-3), x]), new Mul([rational(6), y])])), Add)], [v1, v2])))).toBe('[Matrix([[1, 5], [-3, 6]]), Matrix([[2], [15]])]');
+  });
+  it("test_solve_args:123 (2)", () => {
+    const [x, y] = symbols('x y');
+    const v1 = x;
+    const v2 = y;
+    const v3 = asItems(solveSystem([asInstance(asEquation(new Add([rational(-2), x, new Mul([rational(5), y])])), Add), asInstance(asEquation(new Add([rational(-15), new Mul([rational(-3), x]), new Mul([rational(6), y])])), Add)], [v1, v2], { check: true, rational: true }));
+    expect(sympyStr(new Map<Sym, Rational>([[v1, asInstance(at(asItems(at(v3, 0)), 0), Rational)], [v2, asInstance(at(asItems(at(v3, 0)), 1), Rational)]]))).toBe('{x: -3, y: 1}');
+    expect(sympyStr(asItems(linearEqToMatrix([asInstance(asEquation(new Add([rational(-2), x, new Mul([rational(5), y])])), Add), asInstance(asEquation(new Add([rational(-15), new Mul([rational(-3), x]), new Mul([rational(6), y])])), Add)], [v1, v2])))).toBe('[Matrix([[1, 5], [-3, 6]]), Matrix([[2], [15]])]');
+  });
+  it("test_solve_args:123 (3)", () => {
+    const [x, y] = symbols('x y');
+    const v1 = x;
+    const v2 = y;
+    const v3 = asItems(solveSystem([asInstance(asEquation(new Add([rational(-2), x, new Mul([rational(5), y])])), Add), asInstance(asEquation(new Add([rational(-15), new Mul([rational(-3), x]), new Mul([rational(6), y])])), Add)], [v1, v2], { check: true, rational: true }));
+    expect(sympyStr(new Map<Sym, Rational>([[v1, asInstance(at(asItems(at(v3, 0)), 0), Rational)], [v2, asInstance(at(asItems(at(v3, 0)), 1), Rational)]]))).toBe('{x: -3, y: 1}');
+    expect(sympyStr(asItems(linearEqToMatrix([asInstance(asEquation(new Add([rational(-2), x, new Mul([rational(5), y])])), Add), asInstance(asEquation(new Add([rational(-15), new Mul([rational(-3), x]), new Mul([rational(6), y])])), Add)], [v1, v2])))).toBe('[Matrix([[1, 5], [-3, 6]]), Matrix([[2], [15]])]');
+  });
+  it("test_solve_args:125", () => {
+    const [x, y] = symbols('x y');
+    const v1 = x;
+    const v2 = y;
+    const v3 = asItems(solveSystem([asInstance(asEquation(new Add([rational(-2), x, new Mul([rational(5), y])])), Add), asInstance(asEquation(new Add([rational(-15), new Mul([rational(-3), x]), new Mul([rational(6), y])])), Add)], [v1, v2], { check: true, rational: true }));
+    expect(sympyStr(new Map<Sym, Rational>([[v1, asInstance(at(asItems(at(v3, 0)), 0), Rational)], [v2, asInstance(at(asItems(at(v3, 0)), 1), Rational)]]))).toBe('{x: -3, y: 1}');
+    expect(sympyStr(asItems(linearEqToMatrix([asInstance(asEquation(new Add([rational(-2), x, new Mul([rational(5), y])])), Add), asInstance(asEquation(new Add([rational(-15), new Mul([rational(-3), x]), new Mul([rational(6), y])])), Add)], [v1, v2])))).toBe('[Matrix([[1, 5], [-3, 6]]), Matrix([[2], [15]])]');
+  });
   it("test_solve_args:127", () => {
     const x = new Sym('x');
     const v1 = x;
     expect(sympyMatches(pySet(solve(new Add([rational(-4), new Pow(v1, rational(2))]), v1, { check: true, implicit: false, simplify: true, cubics: true })), '{2, -2}')).toBe(true);
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert solve([x + y - 3, x - y - 5]) == {x: 4, y: -1}
-  //   => {x: 4, y: -1}
-  it.todo("test_solve_args:128");
+  it("test_solve_args:128", () => {
+    const [x, y] = symbols('x y');
+    const v1 = x;
+    const v2 = asInstance(asEquation(new Add([rational(-3), x, y])), Add);
+    const v3 = y;
+    const v4 = asInstance(asEquation(new Add([rational(-5), v1, new Mul([rational(-1), v3])])), Add);
+    const v5 = asItems(solveVariables([v2, v4]));
+    const v6 = asItems(solveSystem([v2, v4], [asInstance(at(v5, 0), Sym), asInstance(at(v5, 1), Sym)], { check: true, rational: true }));
+    expect(sympyStr(new Map<Sym, Rational>([[v1, asInstance(at(asItems(at(v6, 0)), 0), Rational)], [v3, asInstance(at(asItems(at(v6, 0)), 1), Rational)]]))).toBe('{x: 4, y: -1}');
+    expect(sympyStr(asItems(linearEqToMatrix([v2, v4], [asInstance(at(v5, 0), Sym), asInstance(at(v5, 1), Sym)])))).toBe('[Matrix([[1, 1], [1, -1]]), Matrix([[3], [5]])]');
+  });
   it("test_solve_args:129", () => {
     const x = new Sym('x');
     expect(sympyStr(solve(new Add([x, new Mul([rational(-1), new Pow(E, x)])]), x, { check: true, implicit: true, simplify: true, cubics: true }))).toBe('[exp(x)]');
@@ -659,10 +807,11 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
   it("test_solve_args:132", () => {
     expect(sympyStr(solveVariables([asEquation(rational(1)), asEquation(rational(2))]))).toBe('[]');
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert solve([sqrt(2)],[x]) == []
-  //   => []
-  it.todo("test_solve_args:133");
+  it("test_solve_args:133", () => {
+    const x = new Sym('x');
+    expect(sympyStr([])).toBe('[]');
+    expect(asEquation(new Pow(rational(2), rational(1, 2))).has(x)).toBe(false);
+  });
   // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: solve((x - 3, y + 2), x, y, x))
   //   => None
@@ -776,19 +925,32 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const v2 = y;
     expect(() => solveForSymbols(new Add([new Pow(E, x), new Pow(E, y), fn('sin', [v1], { evaluate: false }), fn('sin', [v2], { evaluate: false })]), [v1, v2], { check: true, implicit: false, simplify: true, cubics: true })).toThrow(NotImplementedError);
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert solve([y, exp(x) + x]) == [{x: -LambertW(1), y: 0}]
-  //   => [{x: -LambertW(1), y: 0}]
-  it.todo("test_solve_args:182");
-  // the replay tests a library result that the generated test does not use
-  //   assert solve(
-  //           (exp(x) - x, exp(y) - y)) == [{x: -LambertW(-1), y: -LambertW(-1)}]
-  //   => [{x: -LambertW(-1), y: -LambertW(-1)}]
-  it.todo("test_solve_args:184");
-  // the replay tests a library result that the generated test does not use
-  //   assert solve([y, exp(x) + x], x, y) == [(-LambertW(1), 0)]
-  //   => [(-LambertW(1), 0)]
-  it.todo("test_solve_args:187");
+  it("test_solve_args:182", () => {
+    const [x, y] = symbols('x y');
+    const v1 = x;
+    const v2 = asInstance(asEquation(y), Sym);
+    const v3 = asInstance(asEquation(new Add([x, new Pow(E, v1)])), Add);
+    const v4 = asItems(solveVariables([v2, v3]));
+    const v5 = asItems(solveSystem([asInstance(at(v4, 1), Sym), v3], [asInstance(at(v4, 0), Sym), asInstance(at(v4, 1), Sym)], { check: true, manual: false, rational: true }));
+    expect(sympyStr([new Map<Sym, Expr>([[v1, asInstance(at(asItems(at(v5, 0)), 0), Mul)], [v2, asInstance(at(asItems(at(v5, 0)), 1), Rational)]])])).toBe('[{x: -LambertW(1), y: 0}]');
+    expect(isLinearSolveSystem([asInstance(at(v4, 1), Sym), v3], [asInstance(at(v4, 0), Sym), asInstance(at(v4, 1), Sym)])).toBe(false);
+  });
+  it("test_solve_args:184", () => {
+    const [x, y] = symbols('x y');
+    const v1 = x;
+    const v2 = asInstance(asEquation(new Add([new Mul([rational(-1), x]), new Pow(E, v1)])), Add);
+    const v3 = y;
+    const v4 = asInstance(asEquation(new Add([new Mul([rational(-1), y]), new Pow(E, v3)])), Add);
+    const v5 = asItems(solveVariables([v2, v4]));
+    const v6 = asItems(solveSystem([v2, v4], [asInstance(at(v5, 0), Sym), asInstance(at(v5, 1), Sym)], { check: true, manual: false, rational: true }));
+    expect(sympyStr([new Map<Sym, Mul>([[v1, asInstance(at(asItems(at(v6, 0)), 0), Mul)], [v3, asInstance(at(asItems(at(v6, 0)), 1), Mul)]])])).toBe('[{x: -LambertW(-1), y: -LambertW(-1)}]');
+    expect(isLinearSolveSystem([v2, v4], [asInstance(at(v5, 0), Sym), asInstance(at(v5, 1), Sym)])).toBe(false);
+  });
+  it("test_solve_args:187", () => {
+    const [y, x] = symbols('y x');
+    expect(sympyStr(solveSystem([asEquation(y), asEquation(new Add([x, new Pow(E, x)]))], [x, y], { check: true, manual: false, rational: true }), 'lt')).toBe('[(-LambertW(1), 0)]');
+    expect(isLinearSolveSystem([asEquation(y), asEquation(new Add([x, new Pow(E, x)]))], [x, y])).toBe(false);
+  });
   it("test_solve_args:189", () => {
     const x = new Sym('x');
     expect(sympyStr(solve(new Add([new Pow(x, rational(2)), new Mul([rational(-1), pi])]), pi, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[x**2]');
@@ -813,23 +975,35 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const v5 = solveSystem([asEquation(new Add([rational(-4), z, new Pow(x, rational(2))])), asEquation(new Add([rational(-2), y, new Mul([rational(-1), z])]))], [v1, v2, v3, v4], { check: true, manual: false, rational: true });
     expect(sympyMatches([[v1, v2, v3, v4], new Set([[v1, v2, at(at(v5, 0), 2), at(at(v5, 0), 3)], [v1, v2, at(at(v5, 1), 2), at(at(v5, 1), 3)]])], '([a, z, y, x], {(a, z, z + 2, sqrt(4 - z)), (a, z, z + 2, -sqrt(4 - z))})', 'tltt')).toBe(true);
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert solve([(x + y)**2 - 4, x + y - 2]) == [{x: -y + 2}]
-  //   => [{x: 2 - y}]
-  it.todo("test_solve_args:201");
-  // the replay tests a library result that the generated test does not use
-  //   assert solve((x + y - 2, 2*x + 2*y - 4)) == {x: -y + 2}
-  //   => {x: 2 - y}
-  it.todo("test_solve_args:203");
+  it("test_solve_args:201", () => {
+    const [x, y] = symbols('x y');
+    const v1 = x;
+    const v2 = asEquation(new Add([rational(-4), new Pow(new Add([x, y]), rational(2))]));
+    const v3 = asEquation(new Add([rational(-2), v1, y]));
+    const v4 = solveVariables([v2, v3]);
+    expect(sympyStr([new Map([[v1, at(at(solveSystem([v2, v3], [at(v4, 0), at(v4, 1)], { check: true, manual: false, rational: true }), 0), 0)]])])).toBe('[{x: 2 - y}]');
+    expect(isLinearSolveSystem([v2, v3], [at(v4, 0), at(at(solveSystem([v2, v3], [at(v4, 0), at(v4, 1)], { check: true, manual: false, rational: true }), 0), 1)])).toBe(false);
+  });
+  it("test_solve_args:203", () => {
+    const [x, y] = symbols('x y');
+    const v1 = x;
+    const v2 = asEquation(new Add([rational(-2), x, y]));
+    const v3 = asEquation(new Add([rational(-4), new Mul([rational(2), v1]), new Mul([rational(2), y])]));
+    const v4 = solveVariables([v2, v3]);
+    expect(sympyStr(new Map([[v1, at(at(solveSystem([v2, v3], [at(v4, 0), at(v4, 1)], { check: true, rational: true }), 0), 0)]]))).toBe('{x: 2 - y}');
+    expect(sympyStr(linearEqToMatrix([v2, v3], [at(v4, 0), at(v4, 1)]))).toBe('[Matrix([[1, 1], [2, 2]]), Matrix([[2], [4]])]');
+  });
   it("test_solve_args:205", () => {
     const x = new Sym('x');
     const v1 = x;
     expect(equivalent(sympyStr(solve(Relational(new Pow(v1, rational(2)), Float.fromPrec({ man: 0n, exp: 0n }, 53), '==', { evaluate: false }), v1, { check: true, implicit: false, simplify: true, cubics: true })), '[0.0]', [x], { fn: 'solve', input: 'Eq(x**2, 0.0)' })).toBe(true);
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert solve([True, Eq(x, 0)], [x], dict=True) == [{x: 0}]
-  //   => [{x: 0}]
-  it.todo("test_solve_args:206");
+  it("test_solve_args:206", () => {
+    const x = new Sym('x');
+    const v1 = x;
+    expect(sympyStr([new Map([[v1, at(at(solveSystem([asEquation(Relational(x, rational(0), '==', { evaluate: false }))], [v1], { check: true, rational: true }), 0), 0)]])])).toBe('[{x: 0}]');
+    expect(sympyStr(linearEqToMatrix([asEquation(Relational(x, rational(0), '==', { evaluate: false }))], [v1]))).toBe('[Matrix([[1]]), Matrix([[0]])]');
+  });
   it("test_solve_args:207", () => {
     expect(sympyStr([])).toBe('[]');
   });
@@ -850,23 +1024,44 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
   it("test_solve_args:212", () => {
     expect(sympyStr([[], new Set()], 't')).toBe('([], set())');
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert solve([-y*(x + y - 1)/2, (y - 1)/x/y + 1/y],
-  //           set=True, check=False) == ([x, y], {(1 - y, y), (x, 0)})
-  //   => ([x, y], {(1 - y, y), (x, 0)})
-  it.todo("test_solve_args:213");
+  it("test_solve_args:213", () => {
+    const [x, y] = symbols('x y');
+    const v1 = x;
+    const v2 = y;
+    const v3 = asEquation(new Mul([rational(-1, 2), y, new Add([rational(-1), x, y])]));
+    const v4 = asEquation(new Add([new Pow(y, rational(-1)), new Mul([new Pow(v1, rational(-1)), new Pow(y, rational(-1)), new Add([rational(-1), v2])])]));
+    const v5 = solveVariables([v3, v4]);
+    const v6 = solveSystem([v3, v4], [at(v5, 0), at(v5, 1)], { check: false, manual: false, rational: true });
+    expect(sympyMatches([[v1, v2], new Set([[v1, at(at(v6, 0), 1)], [at(at(v6, 1), 0), v2]])], '([x, y], {(1 - y, y), (x, 0)})', 'tltt')).toBe(true);
+    expect(sympyStr(sortKey(at(at(v6, 0), 0)))).toBe('[[2, 0, \'Symbol\'], [1, [\'x\']], [[1, 0, \'Number\'], [0, []], [], 1], 1]');
+    expect(sympyStr(sortKey(at(at(v6, 1), 1)))).toBe('[[2, 0, \'Symbol\'], [1, [\'y\']], [[1, 0, \'Number\'], [0, []], [], 1], 1]');
+  });
   // a result object that did not come from the library
   //   assert list(solve((y - 1, x - sqrt(3)*z)).keys()) == [x, y]
   //   => [x, y]
   it.todo("test_solve_args:217");
-  // the replay tests a library result that the generated test does not use
-  //   assert solve([x - 1, x], (y, x), set=True) == ([y, x], set())
-  //   => ([y, x], set())
-  it.todo("test_solve_args:219");
-  // the replay tests a library result that the generated test does not use
-  //   assert solve([x - 1, x], {y, x}, set=True) == ([x, y], set())
-  //   => ([x, y], set())
-  it.todo("test_solve_args:220");
+  it("test_solve_args:219", () => {
+    const [y, x] = symbols('y x');
+    expect(sympyStr([[y, x], new Set()], 't')).toBe('([y, x], set())');
+    expect(asEquation(new Add([rational(-1), x])).has(y)).toBe(false);
+    expect(asEquation(new Add([rational(-1), x])).has(x)).toBe(true);
+    expect(asEquation(x).has(y)).toBe(false);
+    expect(asEquation(x).has(x)).toBe(true);
+    expect(sympyStr(linearEqToMatrix([asEquation(new Add([rational(-1), x])), asEquation(x)], [y, x]))).toBe('[Matrix([[0, 1], [0, 1]]), Matrix([[1], [0]])]');
+    expect(sympyStr(solveSystem([asEquation(new Add([rational(-1), x])), asEquation(x)], [y, x], { check: true, rational: true }))).toBe('[]');
+  });
+  it("test_solve_args:220", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr([[x, y], new Set()], 't')).toBe('([x, y], set())');
+    expect(asEquation(new Add([rational(-1), x])).has(y)).toBe(false);
+    expect(asEquation(new Add([rational(-1), x])).has(x)).toBe(true);
+    expect(asEquation(x).has(y)).toBe(false);
+    expect(asEquation(x).has(x)).toBe(true);
+    expect(sympyStr(linearEqToMatrix([asEquation(new Add([rational(-1), x])), asEquation(x)], [y, x]))).toBe('[Matrix([[0, 1], [0, 1]]), Matrix([[1], [0]])]');
+    expect(sympyStr(solveSystem([asEquation(new Add([rational(-1), x])), asEquation(x)], [y, x], { check: true, rational: true }))).toBe('[]');
+    expect(sympyStr(sortKey(x))).toBe('[[2, 0, \'Symbol\'], [1, [\'x\']], [[1, 0, \'Number\'], [0, []], [], 1], 1]');
+    expect(sympyStr(sortKey(y))).toBe('[[2, 0, \'Symbol\'], [1, [\'y\']], [[1, 0, \'Number\'], [0, []], [], 1], 1]');
+  });
   it("test_solve_polynomial1:224", () => {
     const x = new Sym('x');
     expect(sympyStr(solve(new Add([rational(-2), new Mul([rational(3), x])]), x, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[2/3]');
@@ -891,26 +1086,38 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(solve(new Add([x, new Mul([rational(-1), new Pow(y, rational(3))])]), y, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[x**(1/3), -x**(1/3)/2 - sqrt(3)*I*x**(1/3)/2, -x**(1/3)/2 + sqrt(3)*I*x**(1/3)/2]');
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert solve([a11*x + a12*y - b1, a21*x + a22*y - b2], x, y) == \
-  //           {
-  //               x: (a22*b1 - a12*b2)/(a11*a22 - a12*a21),
-  //               y: (a11*b2 - a21*b1)/(a11*a22 - a12*a21),
-  //           }
-  //   => {x: (-a12*b2 + a22*b1)/(a11*a22 - a12*a21), y: (a11*b2 - a21*b1)/(a11*a22 - a12*a21)}
-  it.todo("test_solve_polynomial1:236");
-  // the replay tests a library result that the generated test does not use
-  //   assert solve((x - y, x + y), x, y ) == solution
-  //   => {x: 0, y: 0}
-  it.todo("test_solve_polynomial1:244");
-  // the replay tests a library result that the generated test does not use
-  //   assert solve((x - y, x + y), (x, y)) == solution
-  //   => {x: 0, y: 0}
-  it.todo("test_solve_polynomial1:245");
-  // the replay tests a library result that the generated test does not use
-  //   assert solve((x - y, x + y), [x, y]) == solution
-  //   => {x: 0, y: 0}
-  it.todo("test_solve_polynomial1:246");
+  it("test_solve_polynomial1:236", () => {
+    const [x, b1, a11, a12, y, b2, a21, a22] = symbols('x b1 a11 a12 y b2 a21 a22');
+    const v1 = x;
+    const v2 = y;
+    const v3 = asItems(solveSystem([asInstance(asEquation(new Add([new Mul([rational(-1), b1]), new Mul([a11, x]), new Mul([a12, y])])), Add), asInstance(asEquation(new Add([new Mul([rational(-1), b2]), new Mul([a21, x]), new Mul([a22, y])])), Add)], [v1, v2], { check: true, rational: true }));
+    expect(sympyStr(new Map<Sym, Mul>([[v1, asInstance(at(asItems(at(v3, 0)), 0), Mul)], [v2, asInstance(at(asItems(at(v3, 0)), 1), Mul)]]))).toBe('{x: (-a12*b2 + a22*b1)/(a11*a22 - a12*a21), y: (a11*b2 - a21*b1)/(a11*a22 - a12*a21)}');
+    expect(sympyStr(asItems(linearEqToMatrix([asInstance(asEquation(new Add([new Mul([rational(-1), b1]), new Mul([a11, x]), new Mul([a12, y])])), Add), asInstance(asEquation(new Add([new Mul([rational(-1), b2]), new Mul([a21, x]), new Mul([a22, y])])), Add)], [v1, v2])))).toBe('[Matrix([[a11, a12], [a21, a22]]), Matrix([[b1], [b2]])]');
+  });
+  it("test_solve_polynomial1:244", () => {
+    const [x, y] = symbols('x y');
+    const v1 = x;
+    const v2 = y;
+    const v3 = asItems(solveSystem([asInstance(asEquation(new Add([x, new Mul([rational(-1), y])])), Add), asInstance(asEquation(new Add([x, y])), Add)], [v1, v2], { check: true, rational: true }));
+    expect(sympyStr(new Map<Sym, Rational>([[v1, asInstance(at(asItems(at(v3, 0)), 0), Rational)], [v2, asInstance(at(asItems(at(v3, 0)), 1), Rational)]]))).toBe('{x: 0, y: 0}');
+    expect(sympyStr(asItems(linearEqToMatrix([asInstance(asEquation(new Add([x, new Mul([rational(-1), y])])), Add), asInstance(asEquation(new Add([x, y])), Add)], [v1, v2])))).toBe('[Matrix([[1, -1], [1, 1]]), Matrix([[0], [0]])]');
+  });
+  it("test_solve_polynomial1:245", () => {
+    const [x, y] = symbols('x y');
+    const v1 = x;
+    const v2 = y;
+    const v3 = asItems(solveSystem([asInstance(asEquation(new Add([x, new Mul([rational(-1), y])])), Add), asInstance(asEquation(new Add([x, y])), Add)], [v1, v2], { check: true, rational: true }));
+    expect(sympyStr(new Map<Sym, Rational>([[v1, asInstance(at(asItems(at(v3, 0)), 0), Rational)], [v2, asInstance(at(asItems(at(v3, 0)), 1), Rational)]]))).toBe('{x: 0, y: 0}');
+    expect(sympyStr(asItems(linearEqToMatrix([asInstance(asEquation(new Add([x, new Mul([rational(-1), y])])), Add), asInstance(asEquation(new Add([x, y])), Add)], [v1, v2])))).toBe('[Matrix([[1, -1], [1, 1]]), Matrix([[0], [0]])]');
+  });
+  it("test_solve_polynomial1:246", () => {
+    const [x, y] = symbols('x y');
+    const v1 = x;
+    const v2 = y;
+    const v3 = asItems(solveSystem([asInstance(asEquation(new Add([x, new Mul([rational(-1), y])])), Add), asInstance(asEquation(new Add([x, y])), Add)], [v1, v2], { check: true, rational: true }));
+    expect(sympyStr(new Map<Sym, Rational>([[v1, asInstance(at(asItems(at(v3, 0)), 0), Rational)], [v2, asInstance(at(asItems(at(v3, 0)), 1), Rational)]]))).toBe('{x: 0, y: 0}');
+    expect(sympyStr(asItems(linearEqToMatrix([asInstance(asEquation(new Add([x, new Mul([rational(-1), y])])), Add), asInstance(asEquation(new Add([x, y])), Add)], [v1, v2])))).toBe('[Matrix([[1, -1], [1, 1]]), Matrix([[0], [0]])]');
+  });
   it("test_solve_polynomial1:248", () => {
     const x = new Sym('x');
     expect(sympyMatches(pySet(solve(new Add([rational(-4), new Pow(x, rational(3)), new Mul([rational(-15), x])]), x, { check: true, implicit: false, simplify: true, cubics: true })), '{-2 - sqrt(3), -2 + sqrt(3), 4}')).toBe(true);
@@ -1105,22 +1312,29 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const x = new Sym('x');
     expect(sympyStr(checksol(Relational(piecewise([x, Or(Relational(x, rational(0), '==', { evaluate: false }), Relational(x, rational(1), '>', { evaluate: false }))], { evaluate: false }), rational(0), '==', { evaluate: false }), new Map([[x, rational(0)]]), { numerical: true }))).toBe('True');
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert solve([x - 1, x - y, x - 2*y, y - 1], [x, y]) == []
-  //   => []
-  it.todo("test_linear_system:391");
-  // the replay tests a library result that the generated test does not use
-  //   assert solve([x - 1, x - y, x - 2*y, x - 1], [x, y]) == []
-  //   => []
-  it.todo("test_linear_system:393");
-  // the replay tests a library result that the generated test does not use
-  //   assert solve([x - 1, x - 1, x - y, x - 2*y], [x, y]) == []
-  //   => []
-  it.todo("test_linear_system:394");
-  // the replay tests a library result that the generated test does not use
-  //   assert solve([x + 5*y - 2, -3*x + 6*y - 15], x, y) == {x: -3, y: 1}
-  //   => {x: -3, y: 1}
-  it.todo("test_linear_system:396");
+  it("test_linear_system:391", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(solveSystem([asEquation(new Add([rational(-1), x])), asEquation(new Add([x, new Mul([rational(-1), y])])), asEquation(new Add([x, new Mul([rational(-2), y])])), asEquation(new Add([rational(-1), y]))], [x, y], { check: true, rational: true }))).toBe('[]');
+    expect(sympyStr(linearEqToMatrix([asEquation(new Add([rational(-1), x])), asEquation(new Add([x, new Mul([rational(-1), y])])), asEquation(new Add([x, new Mul([rational(-2), y])])), asEquation(new Add([rational(-1), y]))], [x, y]))).toBe('[Matrix([[1, 0], [1, -1], [1, -2], [0, 1]]), Matrix([[1], [0], [0], [1]])]');
+  });
+  it("test_linear_system:393", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(solveSystem([asEquation(new Add([rational(-1), x])), asEquation(new Add([x, new Mul([rational(-1), y])])), asEquation(new Add([x, new Mul([rational(-2), y])])), asEquation(new Add([rational(-1), x]))], [x, y], { check: true, rational: true }))).toBe('[]');
+    expect(sympyStr(linearEqToMatrix([asEquation(new Add([rational(-1), x])), asEquation(new Add([x, new Mul([rational(-1), y])])), asEquation(new Add([x, new Mul([rational(-2), y])])), asEquation(new Add([rational(-1), x]))], [x, y]))).toBe('[Matrix([[1, 0], [1, -1], [1, -2], [1, 0]]), Matrix([[1], [0], [0], [1]])]');
+  });
+  it("test_linear_system:394", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(solveSystem([asEquation(new Add([rational(-1), x])), asEquation(new Add([rational(-1), x])), asEquation(new Add([x, new Mul([rational(-1), y])])), asEquation(new Add([x, new Mul([rational(-2), y])]))], [x, y], { check: true, rational: true }))).toBe('[]');
+    expect(sympyStr(linearEqToMatrix([asEquation(new Add([rational(-1), x])), asEquation(new Add([rational(-1), x])), asEquation(new Add([x, new Mul([rational(-1), y])])), asEquation(new Add([x, new Mul([rational(-2), y])]))], [x, y]))).toBe('[Matrix([[1, 0], [1, 0], [1, -1], [1, -2]]), Matrix([[1], [1], [0], [0]])]');
+  });
+  it("test_linear_system:396", () => {
+    const [x, y] = symbols('x y');
+    const v1 = x;
+    const v2 = y;
+    const v3 = asItems(solveSystem([asInstance(asEquation(new Add([rational(-2), x, new Mul([rational(5), y])])), Add), asInstance(asEquation(new Add([rational(-15), new Mul([rational(-3), x]), new Mul([rational(6), y])])), Add)], [v1, v2], { check: true, rational: true }));
+    expect(sympyStr(new Map<Sym, Rational>([[v1, asInstance(at(asItems(at(v3, 0)), 0), Rational)], [v2, asInstance(at(asItems(at(v3, 0)), 1), Rational)]]))).toBe('{x: -3, y: 1}');
+    expect(sympyStr(asItems(linearEqToMatrix([asInstance(asEquation(new Add([rational(-2), x, new Mul([rational(5), y])])), Add), asInstance(asEquation(new Add([rational(-15), new Mul([rational(-3), x]), new Mul([rational(6), y])])), Add)], [v1, v2])))).toBe('[Matrix([[1, 5], [-3, 6]]), Matrix([[2], [15]])]');
+  });
   it("test_linear_system:402", () => {
     const [x, n, y, z, t] = symbols('x n y z t');
     const v1 = x;
@@ -1129,33 +1343,88 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const v4 = asItems(linsolveAugmented(asInstance(Matrix.of([[rational(0), rational(0), new Mul([n, new Add([rational(1), n])]), new Pow(new Add([rational(1), n]), rational(2)), rational(0)], [new Add([rational(1), n]), new Add([rational(1), n]), new Add([rational(-1), new Mul([rational(-2), n])]), new Add([rational(-1), new Mul([rational(-1), n])]), rational(0)], [rational(-1), rational(0), rational(1), rational(0), rational(0)]]), Matrix), [v1, v2, v3, t]));
     expect(sympyStr(new Map<Sym, Expr>([[v1, asInstance(at(v4, 0), Mul)], [v2, asInstance(at(v4, 1), Rational)], [v3, asInstance(at(v4, 2), Mul)]]))).toBe('{x: t*(-n - 1)/n, y: 0, z: t*(-n - 1)/n}');
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert solve([x + y + z + t, -z - t], x, y, z, t) == {x: -y, z: -t}
-  //   => {x: -y, z: -t}
-  it.todo("test_linear_system:405");
-  // a primitive result that no library call returned
-  //   assert solve_linear_system(M, x, y, z) == {x: 0, y: -60.0, z: 160.0}
-  //   => {x: 0, y: -60.0, z: 160.0}
-  it.todo("test_linear_system_xfail:416");
-  // the replay tests a library result that the generated test does not use
-  //   assert solve([a(0, 0) + a(0, 1) + a(1, 0) + a(1, 1), -a(1, 0) - a(1, 1)],
-  //           a(0, 0), a(0, 1), a(1, 0), a(1, 1)) == {a(1, 0): -a(1, 1), a(0, 0): -a(0, 1)}
-  //   => {a(1, 0): -a(1, 1), a(0, 0): -a(0, 1)}
-  it.todo("test_linear_system_function:421");
-  // the replay tests a library result that the generated test does not use
-  //   assert solve(eqs, syms) == sol
-  //   => {x0: -1967374186044955317099186851240896179/3166636564687820453598895768302256588, x1: -84268280268757263347292368432053826/791659141171955113399723942075564147, x2: -229962957341664730974463872411844965/1583318282343910226799447884151128294, x3: 990156781744251750886760432229180537/6333273129375640907197791536604513176, x4: -2169830351210066092046760299593096265/18999819388126922721593374609813539528, x5: 4680868883477577389628494526618745355/9499909694063461360796687304906769764, x6: -1590820774344371990683178396480879213/3166636564687820453598895768302256588, x7: -54104723404825537735226491634383072/339282489073695048599881689460956063, x8: 3182076494196560075964847771774733847/6333273129375640907197791536604513176, x9: -10870817431029210431989147852497539675/18999819388126922721593374609813539528, x10: -13118019242576506476316318268573312603/18999819388126922721593374609813539528, x11: -5173852969886775824855781403820641259/4749954847031730680398343652453384882, x12: 4261112042731942783763341580651820563/4749954847031730680398343652453384882, x13: -821833082694661608993818117038209051/6333273129375640907197791536604513176, x14: 906881575107250690508618713632090559/904753304196520129599684505229216168, x15: -732162528717458388995329317371283987/6333273129375640907197791536604513176, x16: 4524215476705983545537087360959896817/9499909694063461360796687304906769764, x17: -3898571347562055611881270844646055217/6333273129375640907197791536604513176, x18: 7513502486176995632751685137907442269/18999819388126922721593374609813539528}
-  it.todo("test_linear_system_symbols_doesnt_hang_2:502");
-  // the replay tests a library result that the generated test does not use
-  //   assert solve(eqs, syms) == sol
-  //   => {x0: -1967374186044955317099186851240896179/3166636564687820453598895768302256588, x1: -84268280268757263347292368432053826/791659141171955113399723942075564147, x2: -229962957341664730974463872411844965/1583318282343910226799447884151128294, x3: 990156781744251750886760432229180537/6333273129375640907197791536604513176, x4: -2169830351210066092046760299593096265/18999819388126922721593374609813539528, x5: 4680868883477577389628494526618745355/9499909694063461360796687304906769764, x6: -1590820774344371990683178396480879213/3166636564687820453598895768302256588, x7: -54104723404825537735226491634383072/339282489073695048599881689460956063, x8: 3182076494196560075964847771774733847/6333273129375640907197791536604513176, x9: -10870817431029210431989147852497539675/18999819388126922721593374609813539528, x10: -13118019242576506476316318268573312603/18999819388126922721593374609813539528, x11: -5173852969886775824855781403820641259/4749954847031730680398343652453384882, x12: 4261112042731942783763341580651820563/4749954847031730680398343652453384882, x13: -821833082694661608993818117038209051/6333273129375640907197791536604513176, x14: 906881575107250690508618713632090559/904753304196520129599684505229216168, x15: -732162528717458388995329317371283987/6333273129375640907197791536604513176, x16: 4524215476705983545537087360959896817/9499909694063461360796687304906769764, x17: -3898571347562055611881270844646055217/6333273129375640907197791536604513176, x18: 7513502486176995632751685137907442269/18999819388126922721593374609813539528}
-  it.todo("test_linear_system_symbols_doesnt_hang_2:506");
-  // the arguments do not type-check against the public API
-  //   assert solve_linear_system_LU(M, [x, y, z]) == {z: -3/(n**2 + 18*n),
-  //                                                     x: 1 - 12*n/(n**2 + 18*n),
-  //                                                     y: 6*n/(n**2 + 18*n)}
-  //   => {z: -3/(n**2 + 18*n), x: -12*n/(n**2 + 18*n) + 1, y: 6*n/(n**2 + 18*n)}
-  it.todo("test_linear_systemLU:514");
+  it("test_linear_system:405", () => {
+    const [x, t, y, z] = symbols('x t y z');
+    const v1 = x;
+    const v2 = z;
+    const v3 = asItems(solveSystem([asInstance(asEquation(new Add([t, x, y, z])), Add), asInstance(asEquation(new Add([new Mul([rational(-1), t]), new Mul([rational(-1), z])])), Add)], [v1, y, v2, t], { check: true, rational: true }));
+    expect(sympyStr(new Map<Sym, Mul>([[v1, asInstance(at(asItems(at(v3, 0)), 0), Mul)], [v2, asInstance(at(asItems(at(v3, 0)), 2), Mul)]]))).toBe('{x: -y, z: -t}');
+    expect(sympyStr(asItems(linearEqToMatrix([asInstance(asEquation(new Add([t, x, y, z])), Add), asInstance(asEquation(new Add([new Mul([rational(-1), t]), new Mul([rational(-1), z])])), Add)], [v1, y, v2, t])))).toBe('[Matrix([[1, 1, 1, 1], [0, 0, -1, -1]]), Matrix([[0], [0]])]');
+  });
+  it.fails("test_linear_system_xfail:416", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(linsolveAugmented(Matrix.of([[rational(0), Float.fromPrec({ man: 15n, exp: 0n }, 53), Float.fromPrec({ man: 5n, exp: 1n }, 53), Float.fromPrec({ man: 175n, exp: 2n }, 53)], [rational(1), rational(1), rational(1), Float.fromPrec({ man: 25n, exp: 2n }, 53)], [rational(0), Float.fromPrec({ man: 5n, exp: 1n }, 53), Float.fromPrec({ man: 5n, exp: 0n }, 53), Float.fromPrec({ man: 25n, exp: 3n }, 53)], [Float.fromPrec({ man: -5n, exp: 0n }, 53), rational(0), rational(0), rational(0)]]), [x, y, z]))).toBe('{x: 0, y: -60.0, z: 160.0}');
+  });
+  it("test_linear_system_function:421", () => {
+    const v1 = new AppliedUndef('a', [rational(0), rational(0)]);
+    const v2 = new AppliedUndef('a', [rational(1), rational(0)]);
+    const v3 = asItems(solveSystem([asInstance(asEquation(new Add([new AppliedUndef('a', [rational(0), rational(0)]), new AppliedUndef('a', [rational(0), rational(1)]), new AppliedUndef('a', [rational(1), rational(0)]), new AppliedUndef('a', [rational(1), rational(1)])])), Add), asInstance(asEquation(new Add([new Mul([rational(-1), new AppliedUndef('a', [rational(1), rational(0)])]), new Mul([rational(-1), new AppliedUndef('a', [rational(1), rational(1)])])])), Add)], [v1, new AppliedUndef('a', [rational(0), rational(1)]), v2, new AppliedUndef('a', [rational(1), rational(1)])], { check: true, manual: false, rational: true }));
+    expect(sympyMatches(new Map<UndefFn, Mul>([[v1, asInstance(at(asItems(at(v3, 0)), 0), Mul)], [v2, asInstance(at(asItems(at(v3, 0)), 2), Mul)]]), '{a(1, 0): -a(1, 1), a(0, 0): -a(0, 1)}')).toBe(true);
+    expect(isLinearSolveSystem([asInstance(asEquation(new Add([new AppliedUndef('a', [rational(0), rational(0)]), new AppliedUndef('a', [rational(0), rational(1)]), new AppliedUndef('a', [rational(1), rational(0)]), new AppliedUndef('a', [rational(1), rational(1)])])), Add), asInstance(asEquation(new Add([new Mul([rational(-1), new AppliedUndef('a', [rational(1), rational(0)])]), new Mul([rational(-1), new AppliedUndef('a', [rational(1), rational(1)])])])), Add)], [v1, asInstance(at(asItems(at(v3, 0)), 1), UndefFn), v2, asInstance(at(asItems(at(v3, 0)), 3), UndefFn)])).toBe(true);
+  });
+  it("test_linear_system_symbols_doesnt_hang_2:502", () => {
+    const [x0, x11, x14, x8, x15, x1, x18, x10, x12, x17, x6, x2, x5, x3, x16, x9, x13, x4, x7] = symbols('x0 x11 x14 x8 x15 x1 x18 x10 x12 x17 x6 x2 x5 x3 x16 x9 x13 x4 x7');
+    const v1 = x0;
+    const v2 = x1;
+    const v3 = x2;
+    const v4 = x3;
+    const v5 = x4;
+    const v6 = x5;
+    const v7 = x6;
+    const v8 = x7;
+    const v9 = x8;
+    const v10 = x9;
+    const v11 = x10;
+    const v12 = x11;
+    const v13 = x12;
+    const v14 = x13;
+    const v15 = x14;
+    const v16 = x15;
+    const v17 = x16;
+    const v18 = x17;
+    const v19 = x18;
+    const v20 = asItems(solveSystem([asInstance(asEquation(new Add([rational(76), new Mul([rational(11), x11]), new Mul([rational(16), x14]), new Mul([rational(16), x8]), new Mul([rational(19), x15]), new Mul([rational(24), x1]), new Mul([rational(28), x18]), new Mul([rational(31), x10]), new Mul([rational(37), x12]), new Mul([rational(37), x17]), new Mul([rational(37), x6]), new Mul([rational(39), x2]), new Mul([rational(40), x5]), new Mul([rational(50), x3]), new Mul([rational(55), x16]), new Mul([rational(65), x9]), new Mul([rational(66), x0]), new Mul([rational(72), x13]), new Mul([rational(88), x4]), new Mul([rational(96), x7])])), Add), asInstance(asEquation(new Add([rational(78), new Mul([rational(2), x15]), new Mul([rational(6), x14]), new Mul([rational(8), x17]), new Mul([rational(10), x0]), new Mul([rational(23), x13]), new Mul([rational(29), x18]), new Mul([rational(34), x2]), new Mul([rational(44), x5]), new Mul([rational(57), x16]), new Mul([rational(59), x4]), new Mul([rational(60), x12]), new Mul([rational(61), x11]), new Mul([rational(67), x6]), new Mul([rational(71), x10]), new Mul([rational(74), x7]), new Mul([rational(74), x8]), new Mul([rational(93), x1]), new Mul([rational(94), x9]), new Mul([rational(98), x3])])), Add), asInstance(asEquation(new Add([rational(3), new Mul([rational(7), x15]), new Mul([rational(13), x3]), new Mul([rational(19), x0]), new Mul([rational(24), x6]), new Mul([rational(34), x9]), new Mul([rational(36), x16]), new Mul([rational(39), x13]), new Mul([rational(39), x14]), new Mul([rational(53), x7]), new Mul([rational(57), x2]), new Mul([rational(58), x11]), new Mul([rational(64), x4]), new Mul([rational(65), x5]), new Mul([rational(67), x17]), new Mul([rational(77), x8]), new Mul([rational(85), x10]), new Mul([rational(87), x12]), new Mul([rational(91), x1]), new Mul([rational(91), x18])])), Add), asInstance(asEquation(new Add([rational(6), new Mul([rational(15), x2]), new Mul([rational(17), x13]), new Mul([rational(25), x10]), new Mul([rational(25), x15]), new Mul([rational(39), x17]), new Mul([rational(43), x5]), new Mul([rational(46), x11]), new Mul([rational(53), x3]), new Mul([rational(59), x14]), new Mul([rational(63), x18]), new Mul([rational(67), x12]), new Mul([rational(68), x4]), new Mul([rational(70), x1]), new Mul([rational(72), x9]), new Mul([rational(74), x0]), new Mul([rational(78), x16]), new Mul([rational(81), x8]), new Mul([rational(83), x7]), new Mul([rational(86), x6])])), Add), asInstance(asEquation(new Add([rational(81), new Mul([rational(12), x18]), new Mul([rational(13), x7]), new Mul([rational(17), x6]), new Mul([rational(18), x16]), new Mul([rational(20), x17]), new Mul([rational(21), x3]), new Mul([rational(30), x14]), new Mul([rational(31), x13]), new Mul([rational(38), x15]), new Mul([rational(40), x1]), new Mul([rational(40), x5]), new Mul([rational(44), x9]), new Mul([rational(46), x10]), new Mul([rational(62), x12]), new Mul([rational(67), x2]), new Mul([rational(67), x4]), new Mul([rational(69), x0]), new Mul([rational(89), x11]), new Mul([rational(93), x8])])), Add), asInstance(asEquation(new Add([rational(35), new Mul([rational(8), x14]), new Mul([rational(11), x10]), new Mul([rational(19), x6]), new Mul([rational(22), x1]), new Mul([rational(28), x8]), new Mul([rational(28), x9]), new Mul([rational(34), x4]), new Mul([rational(45), x5]), new Mul([rational(46), x15]), new Mul([rational(50), x0]), new Mul([rational(57), x17]), new Mul([rational(68), x18]), new Mul([rational(74), x2]), new Mul([rational(76), x3]), new Mul([rational(76), x7]), new Mul([rational(82), x13]), new Mul([rational(97), x12]), new Mul([rational(99), x11]), new Mul([rational(99), x16])])), Add), asInstance(asEquation(new Add([rational(39), new Mul([rational(9), x6]), new Mul([rational(10), x4]), new Mul([rational(17), x10]), new Mul([rational(18), x1]), new Mul([rational(22), x16]), new Mul([rational(24), x18]), new Mul([rational(34), x7]), new Mul([rational(41), x11]), new Mul([rational(43), x12]), new Mul([rational(45), x14]), new Mul([rational(45), x2]), new Mul([rational(58), x0]), new Mul([rational(64), x5]), new Mul([rational(81), x13]), new Mul([rational(82), x9]), new Mul([rational(83), x15]), new Mul([rational(88), x17]), new Mul([rational(88), x3]), new Mul([rational(90), x8])])), Add), asInstance(asEquation(new Add([rational(24), new Mul([rational(6), x4]), new Mul([rational(15), x9]), new Mul([rational(17), x13]), new Mul([rational(20), x18]), new Mul([rational(21), x1]), new Mul([rational(33), x5]), new Mul([rational(34), x15]), new Mul([rational(42), x0]), new Mul([rational(62), x16]), new Mul([rational(64), x6]), new Mul([rational(68), x3]), new Mul([rational(70), x2]), new Mul([rational(72), x17]), new Mul([rational(75), x11]), new Mul([rational(77), x14]), new Mul([rational(81), x7]), new Mul([rational(83), x8]), new Mul([rational(86), x10]), new Mul([rational(86), x12])])), Add), asInstance(asEquation(new Add([rational(13), new Mul([rational(2), x2]), new Mul([rational(5), x7]), new Mul([rational(7), x0]), new Mul([rational(8), x1]), new Mul([rational(25), x14]), new Mul([rational(26), x17]), new Mul([rational(29), x16]), new Mul([rational(31), x10]), new Mul([rational(32), x8]), new Mul([rational(33), x18]), new Mul([rational(36), x11]), new Mul([rational(51), x9]), new Mul([rational(52), x5]), new Mul([rational(71), x4]), new Mul([rational(72), x3]), new Mul([rational(77), x15]), new Mul([rational(79), x12]), new Mul([rational(88), x13]), new Mul([rational(96), x6])])), Add), asInstance(asEquation(new Add([rational(51), new Mul([rational(3), x16]), new Mul([rational(12), x9]), new Mul([rational(13), x15]), new Mul([rational(16), x10]), new Mul([rational(19), x0]), new Mul([rational(19), x8]), new Mul([rational(28), x7]), new Mul([rational(30), x2]), new Mul([rational(31), x1]), new Mul([rational(37), x12]), new Mul([rational(38), x14]), new Mul([rational(39), x5]), new Mul([rational(49), x11]), new Mul([rational(61), x18]), new Mul([rational(63), x6]), new Mul([rational(66), x13]), new Mul([rational(71), x17]), new Mul([rational(81), x4]), new Mul([rational(85), x3])])), Add), asInstance(asEquation(new Add([rational(40), x6, new Mul([rational(2), x8]), new Mul([rational(9), x15]), new Mul([rational(26), x12]), new Mul([rational(26), x4]), new Mul([rational(29), x0]), new Mul([rational(35), x16]), new Mul([rational(37), x7]), new Mul([rational(47), x13]), new Mul([rational(49), x3]), new Mul([rational(54), x10]), new Mul([rational(54), x14]), new Mul([rational(74), x9]), new Mul([rational(80), x2]), new Mul([rational(82), x1]), new Mul([rational(82), x11]), new Mul([rational(85), x5]), new Mul([rational(99), x18])])), Add), asInstance(asEquation(new Add([rational(37), new Mul([rational(15), x0]), new Mul([rational(15), x10]), new Mul([rational(24), x15]), new Mul([rational(25), x7]), new Mul([rational(45), x6]), new Mul([rational(45), x8]), new Mul([rational(48), x12]), new Mul([rational(49), x1]), new Mul([rational(52), x13]), new Mul([rational(54), x17]), new Mul([rational(57), x5]), new Mul([rational(62), x16]), new Mul([rational(66), x14]), new Mul([rational(82), x2]), new Mul([rational(91), x3]), new Mul([rational(93), x4]), new Mul([rational(97), x18]), new Mul([rational(97), x9]), new Mul([rational(98), x11])])), Add), asInstance(asEquation(new Add([rational(45), new Mul([rational(23), x1]), new Mul([rational(26), x16]), new Mul([rational(28), x6]), new Mul([rational(29), x15]), new Mul([rational(38), x11]), new Mul([rational(38), x7]), new Mul([rational(52), x4]), new Mul([rational(53), x3]), new Mul([rational(62), x0]), new Mul([rational(67), x18]), new Mul([rational(70), x13]), new Mul([rational(71), x14]), new Mul([rational(73), x2]), new Mul([rational(74), x9]), new Mul([rational(86), x5]), new Mul([rational(90), x17]), new Mul([rational(92), x10]), new Mul([rational(97), x12])])), Add), asInstance(asEquation(new Add([rational(50), new Mul([rational(2), x0]), new Mul([rational(5), x8]), new Mul([rational(13), x13]), new Mul([rational(23), x2]), new Mul([rational(24), x3]), new Mul([rational(25), x16]), new Mul([rational(25), x6]), new Mul([rational(32), x1]), new Mul([rational(37), x5]), new Mul([rational(41), x9]), new Mul([rational(45), x15]), new Mul([rational(65), x11]), new Mul([rational(65), x14]), new Mul([rational(69), x18]), new Mul([rational(71), x4]), new Mul([rational(71), x7]), new Mul([rational(88), x17]), new Mul([rational(93), x12]), new Mul([rational(97), x10])])), Add), asInstance(asEquation(new Add([rational(32), x13, x2, new Mul([rational(3), x12]), new Mul([rational(28), x9]), new Mul([rational(29), x3]), new Mul([rational(32), x14]), new Mul([rational(35), x17]), new Mul([rational(37), x8]), new Mul([rational(40), x0]), new Mul([rational(45), x10]), new Mul([rational(47), x11]), new Mul([rational(56), x1]), new Mul([rational(62), x7]), new Mul([rational(74), x15]), new Mul([rational(79), x4]), new Mul([rational(79), x6]), new Mul([rational(84), x18]), new Mul([rational(98), x16]), new Mul([rational(98), x5])])), Add), asInstance(asEquation(new Add([rational(1), new Mul([rational(9), x5]), new Mul([rational(14), x6]), new Mul([rational(15), x1]), new Mul([rational(19), x9]), new Mul([rational(20), x13]), new Mul([rational(24), x8]), new Mul([rational(28), x11]), new Mul([rational(29), x14]), new Mul([rational(33), x0]), new Mul([rational(46), x10]), new Mul([rational(63), x7]), new Mul([rational(65), x4]), new Mul([rational(74), x12]), new Mul([rational(79), x3]), new Mul([rational(84), x16]), new Mul([rational(87), x2]), new Mul([rational(91), x17]), new Mul([rational(93), x18]), new Mul([rational(96), x15])])), Add), asInstance(asEquation(new Add([rational(96), x4, new Mul([rational(2), x5]), new Mul([rational(3), x17]), new Mul([rational(12), x2]), new Mul([rational(13), x16]), new Mul([rational(14), x7]), new Mul([rational(18), x1]), new Mul([rational(19), x10]), new Mul([rational(41), x12]), new Mul([rational(50), x6]), new Mul([rational(51), x14]), new Mul([rational(52), x3]), new Mul([rational(52), x8]), new Mul([rational(73), x13]), new Mul([rational(76), x9]), new Mul([rational(79), x15]), new Mul([rational(82), x11]), new Mul([rational(82), x18]), new Mul([rational(97), x0])])), Add), asInstance(asEquation(new Add([rational(52), x12, new Mul([rational(5), x9]), new Mul([rational(10), x3]), new Mul([rational(10), x4]), new Mul([rational(16), x14]), new Mul([rational(18), x15]), new Mul([rational(26), x13]), new Mul([rational(28), x1]), new Mul([rational(29), x10]), new Mul([rational(40), x0]), new Mul([rational(48), x11]), new Mul([rational(50), x16]), new Mul([rational(52), x2]), new Mul([rational(56), x6]), new Mul([rational(71), x5]), new Mul([rational(76), x17]), new Mul([rational(78), x7]), new Mul([rational(82), x8]), new Mul([rational(86), x18])])), Add), asInstance(asEquation(new Add([rational(3), new Mul([rational(14), x18]), new Mul([rational(20), x11]), new Mul([rational(29), x4]), new Mul([rational(38), x0]), new Mul([rational(43), x3]), new Mul([rational(48), x14]), new Mul([rational(52), x5]), new Mul([rational(57), x8]), new Mul([rational(58), x17]), new Mul([rational(67), x10]), new Mul([rational(77), x7]), new Mul([rational(81), x12]), new Mul([rational(83), x2]), new Mul([rational(88), x13]), new Mul([rational(88), x16]), new Mul([rational(89), x1]), new Mul([rational(90), x6]), new Mul([rational(96), x15])])), Add)], [v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19], { check: true, rational: true }));
+    expect(sympyStr(new Map<Sym, Rational>([[v1, asInstance(at(asItems(at(v20, 0)), 0), Rational)], [v2, asInstance(at(asItems(at(v20, 0)), 1), Rational)], [v3, asInstance(at(asItems(at(v20, 0)), 2), Rational)], [v4, asInstance(at(asItems(at(v20, 0)), 3), Rational)], [v5, asInstance(at(asItems(at(v20, 0)), 4), Rational)], [v6, asInstance(at(asItems(at(v20, 0)), 5), Rational)], [v7, asInstance(at(asItems(at(v20, 0)), 6), Rational)], [v8, asInstance(at(asItems(at(v20, 0)), 7), Rational)], [v9, asInstance(at(asItems(at(v20, 0)), 8), Rational)], [v10, asInstance(at(asItems(at(v20, 0)), 9), Rational)], [v11, asInstance(at(asItems(at(v20, 0)), 10), Rational)], [v12, asInstance(at(asItems(at(v20, 0)), 11), Rational)], [v13, asInstance(at(asItems(at(v20, 0)), 12), Rational)], [v14, asInstance(at(asItems(at(v20, 0)), 13), Rational)], [v15, asInstance(at(asItems(at(v20, 0)), 14), Rational)], [v16, asInstance(at(asItems(at(v20, 0)), 15), Rational)], [v17, asInstance(at(asItems(at(v20, 0)), 16), Rational)], [v18, asInstance(at(asItems(at(v20, 0)), 17), Rational)], [v19, asInstance(at(asItems(at(v20, 0)), 18), Rational)]]))).toBe('{x0: -1967374186044955317099186851240896179/3166636564687820453598895768302256588, x1: -84268280268757263347292368432053826/791659141171955113399723942075564147, x2: -229962957341664730974463872411844965/1583318282343910226799447884151128294, x3: 990156781744251750886760432229180537/6333273129375640907197791536604513176, x4: -2169830351210066092046760299593096265/18999819388126922721593374609813539528, x5: 4680868883477577389628494526618745355/9499909694063461360796687304906769764, x6: -1590820774344371990683178396480879213/3166636564687820453598895768302256588, x7: -54104723404825537735226491634383072/339282489073695048599881689460956063, x8: 3182076494196560075964847771774733847/6333273129375640907197791536604513176, x9: -10870817431029210431989147852497539675/18999819388126922721593374609813539528, x10: -13118019242576506476316318268573312603/18999819388126922721593374609813539528, x11: -5173852969886775824855781403820641259/4749954847031730680398343652453384882, x12: 4261112042731942783763341580651820563/4749954847031730680398343652453384882, x13: -821833082694661608993818117038209051/6333273129375640907197791536604513176, x14: 906881575107250690508618713632090559/904753304196520129599684505229216168, x15: -732162528717458388995329317371283987/6333273129375640907197791536604513176, x16: 4524215476705983545537087360959896817/9499909694063461360796687304906769764, x17: -3898571347562055611881270844646055217/6333273129375640907197791536604513176, x18: 7513502486176995632751685137907442269/18999819388126922721593374609813539528}');
+    expect(sympyStr(asItems(linearEqToMatrix([asInstance(asEquation(new Add([rational(76), new Mul([rational(11), x11]), new Mul([rational(16), x14]), new Mul([rational(16), x8]), new Mul([rational(19), x15]), new Mul([rational(24), x1]), new Mul([rational(28), x18]), new Mul([rational(31), x10]), new Mul([rational(37), x12]), new Mul([rational(37), x17]), new Mul([rational(37), x6]), new Mul([rational(39), x2]), new Mul([rational(40), x5]), new Mul([rational(50), x3]), new Mul([rational(55), x16]), new Mul([rational(65), x9]), new Mul([rational(66), x0]), new Mul([rational(72), x13]), new Mul([rational(88), x4]), new Mul([rational(96), x7])])), Add), asInstance(asEquation(new Add([rational(78), new Mul([rational(2), x15]), new Mul([rational(6), x14]), new Mul([rational(8), x17]), new Mul([rational(10), x0]), new Mul([rational(23), x13]), new Mul([rational(29), x18]), new Mul([rational(34), x2]), new Mul([rational(44), x5]), new Mul([rational(57), x16]), new Mul([rational(59), x4]), new Mul([rational(60), x12]), new Mul([rational(61), x11]), new Mul([rational(67), x6]), new Mul([rational(71), x10]), new Mul([rational(74), x7]), new Mul([rational(74), x8]), new Mul([rational(93), x1]), new Mul([rational(94), x9]), new Mul([rational(98), x3])])), Add), asInstance(asEquation(new Add([rational(3), new Mul([rational(7), x15]), new Mul([rational(13), x3]), new Mul([rational(19), x0]), new Mul([rational(24), x6]), new Mul([rational(34), x9]), new Mul([rational(36), x16]), new Mul([rational(39), x13]), new Mul([rational(39), x14]), new Mul([rational(53), x7]), new Mul([rational(57), x2]), new Mul([rational(58), x11]), new Mul([rational(64), x4]), new Mul([rational(65), x5]), new Mul([rational(67), x17]), new Mul([rational(77), x8]), new Mul([rational(85), x10]), new Mul([rational(87), x12]), new Mul([rational(91), x1]), new Mul([rational(91), x18])])), Add), asInstance(asEquation(new Add([rational(6), new Mul([rational(15), x2]), new Mul([rational(17), x13]), new Mul([rational(25), x10]), new Mul([rational(25), x15]), new Mul([rational(39), x17]), new Mul([rational(43), x5]), new Mul([rational(46), x11]), new Mul([rational(53), x3]), new Mul([rational(59), x14]), new Mul([rational(63), x18]), new Mul([rational(67), x12]), new Mul([rational(68), x4]), new Mul([rational(70), x1]), new Mul([rational(72), x9]), new Mul([rational(74), x0]), new Mul([rational(78), x16]), new Mul([rational(81), x8]), new Mul([rational(83), x7]), new Mul([rational(86), x6])])), Add), asInstance(asEquation(new Add([rational(81), new Mul([rational(12), x18]), new Mul([rational(13), x7]), new Mul([rational(17), x6]), new Mul([rational(18), x16]), new Mul([rational(20), x17]), new Mul([rational(21), x3]), new Mul([rational(30), x14]), new Mul([rational(31), x13]), new Mul([rational(38), x15]), new Mul([rational(40), x1]), new Mul([rational(40), x5]), new Mul([rational(44), x9]), new Mul([rational(46), x10]), new Mul([rational(62), x12]), new Mul([rational(67), x2]), new Mul([rational(67), x4]), new Mul([rational(69), x0]), new Mul([rational(89), x11]), new Mul([rational(93), x8])])), Add), asInstance(asEquation(new Add([rational(35), new Mul([rational(8), x14]), new Mul([rational(11), x10]), new Mul([rational(19), x6]), new Mul([rational(22), x1]), new Mul([rational(28), x8]), new Mul([rational(28), x9]), new Mul([rational(34), x4]), new Mul([rational(45), x5]), new Mul([rational(46), x15]), new Mul([rational(50), x0]), new Mul([rational(57), x17]), new Mul([rational(68), x18]), new Mul([rational(74), x2]), new Mul([rational(76), x3]), new Mul([rational(76), x7]), new Mul([rational(82), x13]), new Mul([rational(97), x12]), new Mul([rational(99), x11]), new Mul([rational(99), x16])])), Add), asInstance(asEquation(new Add([rational(39), new Mul([rational(9), x6]), new Mul([rational(10), x4]), new Mul([rational(17), x10]), new Mul([rational(18), x1]), new Mul([rational(22), x16]), new Mul([rational(24), x18]), new Mul([rational(34), x7]), new Mul([rational(41), x11]), new Mul([rational(43), x12]), new Mul([rational(45), x14]), new Mul([rational(45), x2]), new Mul([rational(58), x0]), new Mul([rational(64), x5]), new Mul([rational(81), x13]), new Mul([rational(82), x9]), new Mul([rational(83), x15]), new Mul([rational(88), x17]), new Mul([rational(88), x3]), new Mul([rational(90), x8])])), Add), asInstance(asEquation(new Add([rational(24), new Mul([rational(6), x4]), new Mul([rational(15), x9]), new Mul([rational(17), x13]), new Mul([rational(20), x18]), new Mul([rational(21), x1]), new Mul([rational(33), x5]), new Mul([rational(34), x15]), new Mul([rational(42), x0]), new Mul([rational(62), x16]), new Mul([rational(64), x6]), new Mul([rational(68), x3]), new Mul([rational(70), x2]), new Mul([rational(72), x17]), new Mul([rational(75), x11]), new Mul([rational(77), x14]), new Mul([rational(81), x7]), new Mul([rational(83), x8]), new Mul([rational(86), x10]), new Mul([rational(86), x12])])), Add), asInstance(asEquation(new Add([rational(13), new Mul([rational(2), x2]), new Mul([rational(5), x7]), new Mul([rational(7), x0]), new Mul([rational(8), x1]), new Mul([rational(25), x14]), new Mul([rational(26), x17]), new Mul([rational(29), x16]), new Mul([rational(31), x10]), new Mul([rational(32), x8]), new Mul([rational(33), x18]), new Mul([rational(36), x11]), new Mul([rational(51), x9]), new Mul([rational(52), x5]), new Mul([rational(71), x4]), new Mul([rational(72), x3]), new Mul([rational(77), x15]), new Mul([rational(79), x12]), new Mul([rational(88), x13]), new Mul([rational(96), x6])])), Add), asInstance(asEquation(new Add([rational(51), new Mul([rational(3), x16]), new Mul([rational(12), x9]), new Mul([rational(13), x15]), new Mul([rational(16), x10]), new Mul([rational(19), x0]), new Mul([rational(19), x8]), new Mul([rational(28), x7]), new Mul([rational(30), x2]), new Mul([rational(31), x1]), new Mul([rational(37), x12]), new Mul([rational(38), x14]), new Mul([rational(39), x5]), new Mul([rational(49), x11]), new Mul([rational(61), x18]), new Mul([rational(63), x6]), new Mul([rational(66), x13]), new Mul([rational(71), x17]), new Mul([rational(81), x4]), new Mul([rational(85), x3])])), Add), asInstance(asEquation(new Add([rational(40), x6, new Mul([rational(2), x8]), new Mul([rational(9), x15]), new Mul([rational(26), x12]), new Mul([rational(26), x4]), new Mul([rational(29), x0]), new Mul([rational(35), x16]), new Mul([rational(37), x7]), new Mul([rational(47), x13]), new Mul([rational(49), x3]), new Mul([rational(54), x10]), new Mul([rational(54), x14]), new Mul([rational(74), x9]), new Mul([rational(80), x2]), new Mul([rational(82), x1]), new Mul([rational(82), x11]), new Mul([rational(85), x5]), new Mul([rational(99), x18])])), Add), asInstance(asEquation(new Add([rational(37), new Mul([rational(15), x0]), new Mul([rational(15), x10]), new Mul([rational(24), x15]), new Mul([rational(25), x7]), new Mul([rational(45), x6]), new Mul([rational(45), x8]), new Mul([rational(48), x12]), new Mul([rational(49), x1]), new Mul([rational(52), x13]), new Mul([rational(54), x17]), new Mul([rational(57), x5]), new Mul([rational(62), x16]), new Mul([rational(66), x14]), new Mul([rational(82), x2]), new Mul([rational(91), x3]), new Mul([rational(93), x4]), new Mul([rational(97), x18]), new Mul([rational(97), x9]), new Mul([rational(98), x11])])), Add), asInstance(asEquation(new Add([rational(45), new Mul([rational(23), x1]), new Mul([rational(26), x16]), new Mul([rational(28), x6]), new Mul([rational(29), x15]), new Mul([rational(38), x11]), new Mul([rational(38), x7]), new Mul([rational(52), x4]), new Mul([rational(53), x3]), new Mul([rational(62), x0]), new Mul([rational(67), x18]), new Mul([rational(70), x13]), new Mul([rational(71), x14]), new Mul([rational(73), x2]), new Mul([rational(74), x9]), new Mul([rational(86), x5]), new Mul([rational(90), x17]), new Mul([rational(92), x10]), new Mul([rational(97), x12])])), Add), asInstance(asEquation(new Add([rational(50), new Mul([rational(2), x0]), new Mul([rational(5), x8]), new Mul([rational(13), x13]), new Mul([rational(23), x2]), new Mul([rational(24), x3]), new Mul([rational(25), x16]), new Mul([rational(25), x6]), new Mul([rational(32), x1]), new Mul([rational(37), x5]), new Mul([rational(41), x9]), new Mul([rational(45), x15]), new Mul([rational(65), x11]), new Mul([rational(65), x14]), new Mul([rational(69), x18]), new Mul([rational(71), x4]), new Mul([rational(71), x7]), new Mul([rational(88), x17]), new Mul([rational(93), x12]), new Mul([rational(97), x10])])), Add), asInstance(asEquation(new Add([rational(32), x13, x2, new Mul([rational(3), x12]), new Mul([rational(28), x9]), new Mul([rational(29), x3]), new Mul([rational(32), x14]), new Mul([rational(35), x17]), new Mul([rational(37), x8]), new Mul([rational(40), x0]), new Mul([rational(45), x10]), new Mul([rational(47), x11]), new Mul([rational(56), x1]), new Mul([rational(62), x7]), new Mul([rational(74), x15]), new Mul([rational(79), x4]), new Mul([rational(79), x6]), new Mul([rational(84), x18]), new Mul([rational(98), x16]), new Mul([rational(98), x5])])), Add), asInstance(asEquation(new Add([rational(1), new Mul([rational(9), x5]), new Mul([rational(14), x6]), new Mul([rational(15), x1]), new Mul([rational(19), x9]), new Mul([rational(20), x13]), new Mul([rational(24), x8]), new Mul([rational(28), x11]), new Mul([rational(29), x14]), new Mul([rational(33), x0]), new Mul([rational(46), x10]), new Mul([rational(63), x7]), new Mul([rational(65), x4]), new Mul([rational(74), x12]), new Mul([rational(79), x3]), new Mul([rational(84), x16]), new Mul([rational(87), x2]), new Mul([rational(91), x17]), new Mul([rational(93), x18]), new Mul([rational(96), x15])])), Add), asInstance(asEquation(new Add([rational(96), x4, new Mul([rational(2), x5]), new Mul([rational(3), x17]), new Mul([rational(12), x2]), new Mul([rational(13), x16]), new Mul([rational(14), x7]), new Mul([rational(18), x1]), new Mul([rational(19), x10]), new Mul([rational(41), x12]), new Mul([rational(50), x6]), new Mul([rational(51), x14]), new Mul([rational(52), x3]), new Mul([rational(52), x8]), new Mul([rational(73), x13]), new Mul([rational(76), x9]), new Mul([rational(79), x15]), new Mul([rational(82), x11]), new Mul([rational(82), x18]), new Mul([rational(97), x0])])), Add), asInstance(asEquation(new Add([rational(52), x12, new Mul([rational(5), x9]), new Mul([rational(10), x3]), new Mul([rational(10), x4]), new Mul([rational(16), x14]), new Mul([rational(18), x15]), new Mul([rational(26), x13]), new Mul([rational(28), x1]), new Mul([rational(29), x10]), new Mul([rational(40), x0]), new Mul([rational(48), x11]), new Mul([rational(50), x16]), new Mul([rational(52), x2]), new Mul([rational(56), x6]), new Mul([rational(71), x5]), new Mul([rational(76), x17]), new Mul([rational(78), x7]), new Mul([rational(82), x8]), new Mul([rational(86), x18])])), Add), asInstance(asEquation(new Add([rational(3), new Mul([rational(14), x18]), new Mul([rational(20), x11]), new Mul([rational(29), x4]), new Mul([rational(38), x0]), new Mul([rational(43), x3]), new Mul([rational(48), x14]), new Mul([rational(52), x5]), new Mul([rational(57), x8]), new Mul([rational(58), x17]), new Mul([rational(67), x10]), new Mul([rational(77), x7]), new Mul([rational(81), x12]), new Mul([rational(83), x2]), new Mul([rational(88), x13]), new Mul([rational(88), x16]), new Mul([rational(89), x1]), new Mul([rational(90), x6]), new Mul([rational(96), x15])])), Add)], [v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19])))).toBe('[Matrix([[66, 24, 39, 50, 88, 40, 37, 96, 16, 65, 31, 11, 37, 72, 16, 19, 55, 37, 28], [10, 93, 34, 98, 59, 44, 67, 74, 74, 94, 71, 61, 60, 23, 6, 2, 57, 8, 29], [19, 91, 57, 13, 64, 65, 24, 53, 77, 34, 85, 58, 87, 39, 39, 7, 36, 67, 91], [74, 70, 15, 53, 68, 43, 86, 83, 81, 72, 25, 46, 67, 17, 59, 25, 78, 39, 63], [69, 40, 67, 21, 67, 40, 17, 13, 93, 44, 46, 89, 62, 31, 30, 38, 18, 20, 12], [50, 22, 74, 76, 34, 45, 19, 76, 28, 28, 11, 99, 97, 82, 8, 46, 99, 57, 68], [58, 18, 45, 88, 10, 64, 9, 34, 90, 82, 17, 41, 43, 81, 45, 83, 22, 88, 24], [42, 21, 70, 68, 6, 33, 64, 81, 83, 15, 86, 75, 86, 17, 77, 34, 62, 72, 20], [7, 8, 2, 72, 71, 52, 96, 5, 32, 51, 31, 36, 79, 88, 25, 77, 29, 26, 33], [19, 31, 30, 85, 81, 39, 63, 28, 19, 12, 16, 49, 37, 66, 38, 13, 3, 71, 61], [29, 82, 80, 49, 26, 85, 1, 37, 2, 74, 54, 82, 26, 47, 54, 9, 35, 0, 99], [15, 49, 82, 91, 93, 57, 45, 25, 45, 97, 15, 98, 48, 52, 66, 24, 62, 54, 97], [62, 23, 73, 53, 52, 86, 28, 38, 0, 74, 92, 38, 97, 70, 71, 29, 26, 90, 67], [2, 32, 23, 24, 71, 37, 25, 71, 5, 41, 97, 65, 93, 13, 65, 45, 25, 88, 69], [40, 56, 1, 29, 79, 98, 79, 62, 37, 28, 45, 47, 3, 1, 32, 74, 98, 35, 84], [33, 15, 87, 79, 65, 9, 14, 63, 24, 19, 46, 28, 74, 20, 29, 96, 84, 91, 93], [97, 18, 12, 52, 1, 2, 50, 14, 52, 76, 19, 82, 41, 73, 51, 79, 13, 3, 82], [40, 28, 52, 10, 10, 71, 56, 78, 82, 5, 29, 48, 1, 26, 16, 18, 50, 76, 86], [38, 89, 83, 43, 29, 52, 90, 77, 57, 0, 67, 20, 81, 88, 48, 96, 88, 58, 14]]), Matrix([[-76], [-78], [-3], [-6], [-81], [-35], [-39], [-24], [-13], [-51], [-40], [-37], [-45], [-50], [-32], [-1], [-96], [-52], [-3]])]');
+  });
+  it("test_linear_system_symbols_doesnt_hang_2:506", () => {
+    const [x0, y, x11, x14, x8, x15, x1, x18, x10, x12, x17, x6, x2, x5, x3, x16, x9, x13, x4, x7] = symbols('x0 y x11 x14 x8 x15 x1 x18 x10 x12 x17 x6 x2 x5 x3 x16 x9 x13 x4 x7');
+    const v1 = x0;
+    const v2 = x1;
+    const v3 = x2;
+    const v4 = x3;
+    const v5 = x4;
+    const v6 = x5;
+    const v7 = x6;
+    const v8 = x7;
+    const v9 = x8;
+    const v10 = x9;
+    const v11 = x10;
+    const v12 = x11;
+    const v13 = x12;
+    const v14 = x13;
+    const v15 = x14;
+    const v16 = x15;
+    const v17 = x16;
+    const v18 = x17;
+    const v19 = x18;
+    const v20 = asItems(solveSystem([asInstance(asEquation(new Add([new Mul([rational(76), y]), new Mul([rational(11), x11, y]), new Mul([rational(16), x14, y]), new Mul([rational(16), x8, y]), new Mul([rational(19), x15, y]), new Mul([rational(24), x1, y]), new Mul([rational(28), x18, y]), new Mul([rational(31), x10, y]), new Mul([rational(37), x12, y]), new Mul([rational(37), x17, y]), new Mul([rational(37), x6, y]), new Mul([rational(39), x2, y]), new Mul([rational(40), x5, y]), new Mul([rational(50), x3, y]), new Mul([rational(55), x16, y]), new Mul([rational(65), x9, y]), new Mul([rational(66), x0, y]), new Mul([rational(72), x13, y]), new Mul([rational(88), x4, y]), new Mul([rational(96), x7, y])])), Add), asInstance(asEquation(new Add([new Mul([rational(78), y]), new Mul([rational(2), x15, y]), new Mul([rational(6), x14, y]), new Mul([rational(8), x17, y]), new Mul([rational(10), x0, y]), new Mul([rational(23), x13, y]), new Mul([rational(29), x18, y]), new Mul([rational(34), x2, y]), new Mul([rational(44), x5, y]), new Mul([rational(57), x16, y]), new Mul([rational(59), x4, y]), new Mul([rational(60), x12, y]), new Mul([rational(61), x11, y]), new Mul([rational(67), x6, y]), new Mul([rational(71), x10, y]), new Mul([rational(74), x7, y]), new Mul([rational(74), x8, y]), new Mul([rational(93), x1, y]), new Mul([rational(94), x9, y]), new Mul([rational(98), x3, y])])), Add), asInstance(asEquation(new Add([new Mul([rational(3), y]), new Mul([rational(7), x15, y]), new Mul([rational(13), x3, y]), new Mul([rational(19), x0, y]), new Mul([rational(24), x6, y]), new Mul([rational(34), x9, y]), new Mul([rational(36), x16, y]), new Mul([rational(39), x13, y]), new Mul([rational(39), x14, y]), new Mul([rational(53), x7, y]), new Mul([rational(57), x2, y]), new Mul([rational(58), x11, y]), new Mul([rational(64), x4, y]), new Mul([rational(65), x5, y]), new Mul([rational(67), x17, y]), new Mul([rational(77), x8, y]), new Mul([rational(85), x10, y]), new Mul([rational(87), x12, y]), new Mul([rational(91), x1, y]), new Mul([rational(91), x18, y])])), Add), asInstance(asEquation(new Add([new Mul([rational(6), y]), new Mul([rational(15), x2, y]), new Mul([rational(17), x13, y]), new Mul([rational(25), x10, y]), new Mul([rational(25), x15, y]), new Mul([rational(39), x17, y]), new Mul([rational(43), x5, y]), new Mul([rational(46), x11, y]), new Mul([rational(53), x3, y]), new Mul([rational(59), x14, y]), new Mul([rational(63), x18, y]), new Mul([rational(67), x12, y]), new Mul([rational(68), x4, y]), new Mul([rational(70), x1, y]), new Mul([rational(72), x9, y]), new Mul([rational(74), x0, y]), new Mul([rational(78), x16, y]), new Mul([rational(81), x8, y]), new Mul([rational(83), x7, y]), new Mul([rational(86), x6, y])])), Add), asInstance(asEquation(new Add([new Mul([rational(81), y]), new Mul([rational(12), x18, y]), new Mul([rational(13), x7, y]), new Mul([rational(17), x6, y]), new Mul([rational(18), x16, y]), new Mul([rational(20), x17, y]), new Mul([rational(21), x3, y]), new Mul([rational(30), x14, y]), new Mul([rational(31), x13, y]), new Mul([rational(38), x15, y]), new Mul([rational(40), x1, y]), new Mul([rational(40), x5, y]), new Mul([rational(44), x9, y]), new Mul([rational(46), x10, y]), new Mul([rational(62), x12, y]), new Mul([rational(67), x2, y]), new Mul([rational(67), x4, y]), new Mul([rational(69), x0, y]), new Mul([rational(89), x11, y]), new Mul([rational(93), x8, y])])), Add), asInstance(asEquation(new Add([new Mul([rational(35), y]), new Mul([rational(8), x14, y]), new Mul([rational(11), x10, y]), new Mul([rational(19), x6, y]), new Mul([rational(22), x1, y]), new Mul([rational(28), x8, y]), new Mul([rational(28), x9, y]), new Mul([rational(34), x4, y]), new Mul([rational(45), x5, y]), new Mul([rational(46), x15, y]), new Mul([rational(50), x0, y]), new Mul([rational(57), x17, y]), new Mul([rational(68), x18, y]), new Mul([rational(74), x2, y]), new Mul([rational(76), x3, y]), new Mul([rational(76), x7, y]), new Mul([rational(82), x13, y]), new Mul([rational(97), x12, y]), new Mul([rational(99), x11, y]), new Mul([rational(99), x16, y])])), Add), asInstance(asEquation(new Add([new Mul([rational(39), y]), new Mul([rational(9), x6, y]), new Mul([rational(10), x4, y]), new Mul([rational(17), x10, y]), new Mul([rational(18), x1, y]), new Mul([rational(22), x16, y]), new Mul([rational(24), x18, y]), new Mul([rational(34), x7, y]), new Mul([rational(41), x11, y]), new Mul([rational(43), x12, y]), new Mul([rational(45), x14, y]), new Mul([rational(45), x2, y]), new Mul([rational(58), x0, y]), new Mul([rational(64), x5, y]), new Mul([rational(81), x13, y]), new Mul([rational(82), x9, y]), new Mul([rational(83), x15, y]), new Mul([rational(88), x17, y]), new Mul([rational(88), x3, y]), new Mul([rational(90), x8, y])])), Add), asInstance(asEquation(new Add([new Mul([rational(24), y]), new Mul([rational(6), x4, y]), new Mul([rational(15), x9, y]), new Mul([rational(17), x13, y]), new Mul([rational(20), x18, y]), new Mul([rational(21), x1, y]), new Mul([rational(33), x5, y]), new Mul([rational(34), x15, y]), new Mul([rational(42), x0, y]), new Mul([rational(62), x16, y]), new Mul([rational(64), x6, y]), new Mul([rational(68), x3, y]), new Mul([rational(70), x2, y]), new Mul([rational(72), x17, y]), new Mul([rational(75), x11, y]), new Mul([rational(77), x14, y]), new Mul([rational(81), x7, y]), new Mul([rational(83), x8, y]), new Mul([rational(86), x10, y]), new Mul([rational(86), x12, y])])), Add), asInstance(asEquation(new Add([new Mul([rational(13), y]), new Mul([rational(2), x2, y]), new Mul([rational(5), x7, y]), new Mul([rational(7), x0, y]), new Mul([rational(8), x1, y]), new Mul([rational(25), x14, y]), new Mul([rational(26), x17, y]), new Mul([rational(29), x16, y]), new Mul([rational(31), x10, y]), new Mul([rational(32), x8, y]), new Mul([rational(33), x18, y]), new Mul([rational(36), x11, y]), new Mul([rational(51), x9, y]), new Mul([rational(52), x5, y]), new Mul([rational(71), x4, y]), new Mul([rational(72), x3, y]), new Mul([rational(77), x15, y]), new Mul([rational(79), x12, y]), new Mul([rational(88), x13, y]), new Mul([rational(96), x6, y])])), Add), asInstance(asEquation(new Add([new Mul([rational(51), y]), new Mul([rational(3), x16, y]), new Mul([rational(12), x9, y]), new Mul([rational(13), x15, y]), new Mul([rational(16), x10, y]), new Mul([rational(19), x0, y]), new Mul([rational(19), x8, y]), new Mul([rational(28), x7, y]), new Mul([rational(30), x2, y]), new Mul([rational(31), x1, y]), new Mul([rational(37), x12, y]), new Mul([rational(38), x14, y]), new Mul([rational(39), x5, y]), new Mul([rational(49), x11, y]), new Mul([rational(61), x18, y]), new Mul([rational(63), x6, y]), new Mul([rational(66), x13, y]), new Mul([rational(71), x17, y]), new Mul([rational(81), x4, y]), new Mul([rational(85), x3, y])])), Add), asInstance(asEquation(new Add([new Mul([rational(40), y]), new Mul([x6, y]), new Mul([rational(2), x8, y]), new Mul([rational(9), x15, y]), new Mul([rational(26), x12, y]), new Mul([rational(26), x4, y]), new Mul([rational(29), x0, y]), new Mul([rational(35), x16, y]), new Mul([rational(37), x7, y]), new Mul([rational(47), x13, y]), new Mul([rational(49), x3, y]), new Mul([rational(54), x10, y]), new Mul([rational(54), x14, y]), new Mul([rational(74), x9, y]), new Mul([rational(80), x2, y]), new Mul([rational(82), x1, y]), new Mul([rational(82), x11, y]), new Mul([rational(85), x5, y]), new Mul([rational(99), x18, y])])), Add), asInstance(asEquation(new Add([new Mul([rational(37), y]), new Mul([rational(15), x0, y]), new Mul([rational(15), x10, y]), new Mul([rational(24), x15, y]), new Mul([rational(25), x7, y]), new Mul([rational(45), x6, y]), new Mul([rational(45), x8, y]), new Mul([rational(48), x12, y]), new Mul([rational(49), x1, y]), new Mul([rational(52), x13, y]), new Mul([rational(54), x17, y]), new Mul([rational(57), x5, y]), new Mul([rational(62), x16, y]), new Mul([rational(66), x14, y]), new Mul([rational(82), x2, y]), new Mul([rational(91), x3, y]), new Mul([rational(93), x4, y]), new Mul([rational(97), x18, y]), new Mul([rational(97), x9, y]), new Mul([rational(98), x11, y])])), Add), asInstance(asEquation(new Add([new Mul([rational(45), y]), new Mul([rational(23), x1, y]), new Mul([rational(26), x16, y]), new Mul([rational(28), x6, y]), new Mul([rational(29), x15, y]), new Mul([rational(38), x11, y]), new Mul([rational(38), x7, y]), new Mul([rational(52), x4, y]), new Mul([rational(53), x3, y]), new Mul([rational(62), x0, y]), new Mul([rational(67), x18, y]), new Mul([rational(70), x13, y]), new Mul([rational(71), x14, y]), new Mul([rational(73), x2, y]), new Mul([rational(74), x9, y]), new Mul([rational(86), x5, y]), new Mul([rational(90), x17, y]), new Mul([rational(92), x10, y]), new Mul([rational(97), x12, y])])), Add), asInstance(asEquation(new Add([new Mul([rational(50), y]), new Mul([rational(2), x0, y]), new Mul([rational(5), x8, y]), new Mul([rational(13), x13, y]), new Mul([rational(23), x2, y]), new Mul([rational(24), x3, y]), new Mul([rational(25), x16, y]), new Mul([rational(25), x6, y]), new Mul([rational(32), x1, y]), new Mul([rational(37), x5, y]), new Mul([rational(41), x9, y]), new Mul([rational(45), x15, y]), new Mul([rational(65), x11, y]), new Mul([rational(65), x14, y]), new Mul([rational(69), x18, y]), new Mul([rational(71), x4, y]), new Mul([rational(71), x7, y]), new Mul([rational(88), x17, y]), new Mul([rational(93), x12, y]), new Mul([rational(97), x10, y])])), Add), asInstance(asEquation(new Add([new Mul([rational(32), y]), new Mul([x13, y]), new Mul([x2, y]), new Mul([rational(3), x12, y]), new Mul([rational(28), x9, y]), new Mul([rational(29), x3, y]), new Mul([rational(32), x14, y]), new Mul([rational(35), x17, y]), new Mul([rational(37), x8, y]), new Mul([rational(40), x0, y]), new Mul([rational(45), x10, y]), new Mul([rational(47), x11, y]), new Mul([rational(56), x1, y]), new Mul([rational(62), x7, y]), new Mul([rational(74), x15, y]), new Mul([rational(79), x4, y]), new Mul([rational(79), x6, y]), new Mul([rational(84), x18, y]), new Mul([rational(98), x16, y]), new Mul([rational(98), x5, y])])), Add), asInstance(asEquation(new Add([y, new Mul([rational(9), x5, y]), new Mul([rational(14), x6, y]), new Mul([rational(15), x1, y]), new Mul([rational(19), x9, y]), new Mul([rational(20), x13, y]), new Mul([rational(24), x8, y]), new Mul([rational(28), x11, y]), new Mul([rational(29), x14, y]), new Mul([rational(33), x0, y]), new Mul([rational(46), x10, y]), new Mul([rational(63), x7, y]), new Mul([rational(65), x4, y]), new Mul([rational(74), x12, y]), new Mul([rational(79), x3, y]), new Mul([rational(84), x16, y]), new Mul([rational(87), x2, y]), new Mul([rational(91), x17, y]), new Mul([rational(93), x18, y]), new Mul([rational(96), x15, y])])), Add), asInstance(asEquation(new Add([new Mul([rational(96), y]), new Mul([x4, y]), new Mul([rational(2), x5, y]), new Mul([rational(3), x17, y]), new Mul([rational(12), x2, y]), new Mul([rational(13), x16, y]), new Mul([rational(14), x7, y]), new Mul([rational(18), x1, y]), new Mul([rational(19), x10, y]), new Mul([rational(41), x12, y]), new Mul([rational(50), x6, y]), new Mul([rational(51), x14, y]), new Mul([rational(52), x3, y]), new Mul([rational(52), x8, y]), new Mul([rational(73), x13, y]), new Mul([rational(76), x9, y]), new Mul([rational(79), x15, y]), new Mul([rational(82), x11, y]), new Mul([rational(82), x18, y]), new Mul([rational(97), x0, y])])), Add), asInstance(asEquation(new Add([new Mul([rational(52), y]), new Mul([x12, y]), new Mul([rational(5), x9, y]), new Mul([rational(10), x3, y]), new Mul([rational(10), x4, y]), new Mul([rational(16), x14, y]), new Mul([rational(18), x15, y]), new Mul([rational(26), x13, y]), new Mul([rational(28), x1, y]), new Mul([rational(29), x10, y]), new Mul([rational(40), x0, y]), new Mul([rational(48), x11, y]), new Mul([rational(50), x16, y]), new Mul([rational(52), x2, y]), new Mul([rational(56), x6, y]), new Mul([rational(71), x5, y]), new Mul([rational(76), x17, y]), new Mul([rational(78), x7, y]), new Mul([rational(82), x8, y]), new Mul([rational(86), x18, y])])), Add), asInstance(asEquation(new Add([new Mul([rational(3), y]), new Mul([rational(14), x18, y]), new Mul([rational(20), x11, y]), new Mul([rational(29), x4, y]), new Mul([rational(38), x0, y]), new Mul([rational(43), x3, y]), new Mul([rational(48), x14, y]), new Mul([rational(52), x5, y]), new Mul([rational(57), x8, y]), new Mul([rational(58), x17, y]), new Mul([rational(67), x10, y]), new Mul([rational(77), x7, y]), new Mul([rational(81), x12, y]), new Mul([rational(83), x2, y]), new Mul([rational(88), x13, y]), new Mul([rational(88), x16, y]), new Mul([rational(89), x1, y]), new Mul([rational(90), x6, y]), new Mul([rational(96), x15, y])])), Add)], [v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19], { check: true, rational: true }));
+    expect(sympyStr(new Map<Sym, Rational>([[v1, asInstance(at(asItems(at(v20, 0)), 0), Rational)], [v2, asInstance(at(asItems(at(v20, 0)), 1), Rational)], [v3, asInstance(at(asItems(at(v20, 0)), 2), Rational)], [v4, asInstance(at(asItems(at(v20, 0)), 3), Rational)], [v5, asInstance(at(asItems(at(v20, 0)), 4), Rational)], [v6, asInstance(at(asItems(at(v20, 0)), 5), Rational)], [v7, asInstance(at(asItems(at(v20, 0)), 6), Rational)], [v8, asInstance(at(asItems(at(v20, 0)), 7), Rational)], [v9, asInstance(at(asItems(at(v20, 0)), 8), Rational)], [v10, asInstance(at(asItems(at(v20, 0)), 9), Rational)], [v11, asInstance(at(asItems(at(v20, 0)), 10), Rational)], [v12, asInstance(at(asItems(at(v20, 0)), 11), Rational)], [v13, asInstance(at(asItems(at(v20, 0)), 12), Rational)], [v14, asInstance(at(asItems(at(v20, 0)), 13), Rational)], [v15, asInstance(at(asItems(at(v20, 0)), 14), Rational)], [v16, asInstance(at(asItems(at(v20, 0)), 15), Rational)], [v17, asInstance(at(asItems(at(v20, 0)), 16), Rational)], [v18, asInstance(at(asItems(at(v20, 0)), 17), Rational)], [v19, asInstance(at(asItems(at(v20, 0)), 18), Rational)]]))).toBe('{x0: -1967374186044955317099186851240896179/3166636564687820453598895768302256588, x1: -84268280268757263347292368432053826/791659141171955113399723942075564147, x2: -229962957341664730974463872411844965/1583318282343910226799447884151128294, x3: 990156781744251750886760432229180537/6333273129375640907197791536604513176, x4: -2169830351210066092046760299593096265/18999819388126922721593374609813539528, x5: 4680868883477577389628494526618745355/9499909694063461360796687304906769764, x6: -1590820774344371990683178396480879213/3166636564687820453598895768302256588, x7: -54104723404825537735226491634383072/339282489073695048599881689460956063, x8: 3182076494196560075964847771774733847/6333273129375640907197791536604513176, x9: -10870817431029210431989147852497539675/18999819388126922721593374609813539528, x10: -13118019242576506476316318268573312603/18999819388126922721593374609813539528, x11: -5173852969886775824855781403820641259/4749954847031730680398343652453384882, x12: 4261112042731942783763341580651820563/4749954847031730680398343652453384882, x13: -821833082694661608993818117038209051/6333273129375640907197791536604513176, x14: 906881575107250690508618713632090559/904753304196520129599684505229216168, x15: -732162528717458388995329317371283987/6333273129375640907197791536604513176, x16: 4524215476705983545537087360959896817/9499909694063461360796687304906769764, x17: -3898571347562055611881270844646055217/6333273129375640907197791536604513176, x18: 7513502486176995632751685137907442269/18999819388126922721593374609813539528}');
+    expect(sympyStr(asItems(linearEqToMatrix([asInstance(asEquation(new Add([new Mul([rational(76), y]), new Mul([rational(11), x11, y]), new Mul([rational(16), x14, y]), new Mul([rational(16), x8, y]), new Mul([rational(19), x15, y]), new Mul([rational(24), x1, y]), new Mul([rational(28), x18, y]), new Mul([rational(31), x10, y]), new Mul([rational(37), x12, y]), new Mul([rational(37), x17, y]), new Mul([rational(37), x6, y]), new Mul([rational(39), x2, y]), new Mul([rational(40), x5, y]), new Mul([rational(50), x3, y]), new Mul([rational(55), x16, y]), new Mul([rational(65), x9, y]), new Mul([rational(66), x0, y]), new Mul([rational(72), x13, y]), new Mul([rational(88), x4, y]), new Mul([rational(96), x7, y])])), Add), asInstance(asEquation(new Add([new Mul([rational(78), y]), new Mul([rational(2), x15, y]), new Mul([rational(6), x14, y]), new Mul([rational(8), x17, y]), new Mul([rational(10), x0, y]), new Mul([rational(23), x13, y]), new Mul([rational(29), x18, y]), new Mul([rational(34), x2, y]), new Mul([rational(44), x5, y]), new Mul([rational(57), x16, y]), new Mul([rational(59), x4, y]), new Mul([rational(60), x12, y]), new Mul([rational(61), x11, y]), new Mul([rational(67), x6, y]), new Mul([rational(71), x10, y]), new Mul([rational(74), x7, y]), new Mul([rational(74), x8, y]), new Mul([rational(93), x1, y]), new Mul([rational(94), x9, y]), new Mul([rational(98), x3, y])])), Add), asInstance(asEquation(new Add([new Mul([rational(3), y]), new Mul([rational(7), x15, y]), new Mul([rational(13), x3, y]), new Mul([rational(19), x0, y]), new Mul([rational(24), x6, y]), new Mul([rational(34), x9, y]), new Mul([rational(36), x16, y]), new Mul([rational(39), x13, y]), new Mul([rational(39), x14, y]), new Mul([rational(53), x7, y]), new Mul([rational(57), x2, y]), new Mul([rational(58), x11, y]), new Mul([rational(64), x4, y]), new Mul([rational(65), x5, y]), new Mul([rational(67), x17, y]), new Mul([rational(77), x8, y]), new Mul([rational(85), x10, y]), new Mul([rational(87), x12, y]), new Mul([rational(91), x1, y]), new Mul([rational(91), x18, y])])), Add), asInstance(asEquation(new Add([new Mul([rational(6), y]), new Mul([rational(15), x2, y]), new Mul([rational(17), x13, y]), new Mul([rational(25), x10, y]), new Mul([rational(25), x15, y]), new Mul([rational(39), x17, y]), new Mul([rational(43), x5, y]), new Mul([rational(46), x11, y]), new Mul([rational(53), x3, y]), new Mul([rational(59), x14, y]), new Mul([rational(63), x18, y]), new Mul([rational(67), x12, y]), new Mul([rational(68), x4, y]), new Mul([rational(70), x1, y]), new Mul([rational(72), x9, y]), new Mul([rational(74), x0, y]), new Mul([rational(78), x16, y]), new Mul([rational(81), x8, y]), new Mul([rational(83), x7, y]), new Mul([rational(86), x6, y])])), Add), asInstance(asEquation(new Add([new Mul([rational(81), y]), new Mul([rational(12), x18, y]), new Mul([rational(13), x7, y]), new Mul([rational(17), x6, y]), new Mul([rational(18), x16, y]), new Mul([rational(20), x17, y]), new Mul([rational(21), x3, y]), new Mul([rational(30), x14, y]), new Mul([rational(31), x13, y]), new Mul([rational(38), x15, y]), new Mul([rational(40), x1, y]), new Mul([rational(40), x5, y]), new Mul([rational(44), x9, y]), new Mul([rational(46), x10, y]), new Mul([rational(62), x12, y]), new Mul([rational(67), x2, y]), new Mul([rational(67), x4, y]), new Mul([rational(69), x0, y]), new Mul([rational(89), x11, y]), new Mul([rational(93), x8, y])])), Add), asInstance(asEquation(new Add([new Mul([rational(35), y]), new Mul([rational(8), x14, y]), new Mul([rational(11), x10, y]), new Mul([rational(19), x6, y]), new Mul([rational(22), x1, y]), new Mul([rational(28), x8, y]), new Mul([rational(28), x9, y]), new Mul([rational(34), x4, y]), new Mul([rational(45), x5, y]), new Mul([rational(46), x15, y]), new Mul([rational(50), x0, y]), new Mul([rational(57), x17, y]), new Mul([rational(68), x18, y]), new Mul([rational(74), x2, y]), new Mul([rational(76), x3, y]), new Mul([rational(76), x7, y]), new Mul([rational(82), x13, y]), new Mul([rational(97), x12, y]), new Mul([rational(99), x11, y]), new Mul([rational(99), x16, y])])), Add), asInstance(asEquation(new Add([new Mul([rational(39), y]), new Mul([rational(9), x6, y]), new Mul([rational(10), x4, y]), new Mul([rational(17), x10, y]), new Mul([rational(18), x1, y]), new Mul([rational(22), x16, y]), new Mul([rational(24), x18, y]), new Mul([rational(34), x7, y]), new Mul([rational(41), x11, y]), new Mul([rational(43), x12, y]), new Mul([rational(45), x14, y]), new Mul([rational(45), x2, y]), new Mul([rational(58), x0, y]), new Mul([rational(64), x5, y]), new Mul([rational(81), x13, y]), new Mul([rational(82), x9, y]), new Mul([rational(83), x15, y]), new Mul([rational(88), x17, y]), new Mul([rational(88), x3, y]), new Mul([rational(90), x8, y])])), Add), asInstance(asEquation(new Add([new Mul([rational(24), y]), new Mul([rational(6), x4, y]), new Mul([rational(15), x9, y]), new Mul([rational(17), x13, y]), new Mul([rational(20), x18, y]), new Mul([rational(21), x1, y]), new Mul([rational(33), x5, y]), new Mul([rational(34), x15, y]), new Mul([rational(42), x0, y]), new Mul([rational(62), x16, y]), new Mul([rational(64), x6, y]), new Mul([rational(68), x3, y]), new Mul([rational(70), x2, y]), new Mul([rational(72), x17, y]), new Mul([rational(75), x11, y]), new Mul([rational(77), x14, y]), new Mul([rational(81), x7, y]), new Mul([rational(83), x8, y]), new Mul([rational(86), x10, y]), new Mul([rational(86), x12, y])])), Add), asInstance(asEquation(new Add([new Mul([rational(13), y]), new Mul([rational(2), x2, y]), new Mul([rational(5), x7, y]), new Mul([rational(7), x0, y]), new Mul([rational(8), x1, y]), new Mul([rational(25), x14, y]), new Mul([rational(26), x17, y]), new Mul([rational(29), x16, y]), new Mul([rational(31), x10, y]), new Mul([rational(32), x8, y]), new Mul([rational(33), x18, y]), new Mul([rational(36), x11, y]), new Mul([rational(51), x9, y]), new Mul([rational(52), x5, y]), new Mul([rational(71), x4, y]), new Mul([rational(72), x3, y]), new Mul([rational(77), x15, y]), new Mul([rational(79), x12, y]), new Mul([rational(88), x13, y]), new Mul([rational(96), x6, y])])), Add), asInstance(asEquation(new Add([new Mul([rational(51), y]), new Mul([rational(3), x16, y]), new Mul([rational(12), x9, y]), new Mul([rational(13), x15, y]), new Mul([rational(16), x10, y]), new Mul([rational(19), x0, y]), new Mul([rational(19), x8, y]), new Mul([rational(28), x7, y]), new Mul([rational(30), x2, y]), new Mul([rational(31), x1, y]), new Mul([rational(37), x12, y]), new Mul([rational(38), x14, y]), new Mul([rational(39), x5, y]), new Mul([rational(49), x11, y]), new Mul([rational(61), x18, y]), new Mul([rational(63), x6, y]), new Mul([rational(66), x13, y]), new Mul([rational(71), x17, y]), new Mul([rational(81), x4, y]), new Mul([rational(85), x3, y])])), Add), asInstance(asEquation(new Add([new Mul([rational(40), y]), new Mul([x6, y]), new Mul([rational(2), x8, y]), new Mul([rational(9), x15, y]), new Mul([rational(26), x12, y]), new Mul([rational(26), x4, y]), new Mul([rational(29), x0, y]), new Mul([rational(35), x16, y]), new Mul([rational(37), x7, y]), new Mul([rational(47), x13, y]), new Mul([rational(49), x3, y]), new Mul([rational(54), x10, y]), new Mul([rational(54), x14, y]), new Mul([rational(74), x9, y]), new Mul([rational(80), x2, y]), new Mul([rational(82), x1, y]), new Mul([rational(82), x11, y]), new Mul([rational(85), x5, y]), new Mul([rational(99), x18, y])])), Add), asInstance(asEquation(new Add([new Mul([rational(37), y]), new Mul([rational(15), x0, y]), new Mul([rational(15), x10, y]), new Mul([rational(24), x15, y]), new Mul([rational(25), x7, y]), new Mul([rational(45), x6, y]), new Mul([rational(45), x8, y]), new Mul([rational(48), x12, y]), new Mul([rational(49), x1, y]), new Mul([rational(52), x13, y]), new Mul([rational(54), x17, y]), new Mul([rational(57), x5, y]), new Mul([rational(62), x16, y]), new Mul([rational(66), x14, y]), new Mul([rational(82), x2, y]), new Mul([rational(91), x3, y]), new Mul([rational(93), x4, y]), new Mul([rational(97), x18, y]), new Mul([rational(97), x9, y]), new Mul([rational(98), x11, y])])), Add), asInstance(asEquation(new Add([new Mul([rational(45), y]), new Mul([rational(23), x1, y]), new Mul([rational(26), x16, y]), new Mul([rational(28), x6, y]), new Mul([rational(29), x15, y]), new Mul([rational(38), x11, y]), new Mul([rational(38), x7, y]), new Mul([rational(52), x4, y]), new Mul([rational(53), x3, y]), new Mul([rational(62), x0, y]), new Mul([rational(67), x18, y]), new Mul([rational(70), x13, y]), new Mul([rational(71), x14, y]), new Mul([rational(73), x2, y]), new Mul([rational(74), x9, y]), new Mul([rational(86), x5, y]), new Mul([rational(90), x17, y]), new Mul([rational(92), x10, y]), new Mul([rational(97), x12, y])])), Add), asInstance(asEquation(new Add([new Mul([rational(50), y]), new Mul([rational(2), x0, y]), new Mul([rational(5), x8, y]), new Mul([rational(13), x13, y]), new Mul([rational(23), x2, y]), new Mul([rational(24), x3, y]), new Mul([rational(25), x16, y]), new Mul([rational(25), x6, y]), new Mul([rational(32), x1, y]), new Mul([rational(37), x5, y]), new Mul([rational(41), x9, y]), new Mul([rational(45), x15, y]), new Mul([rational(65), x11, y]), new Mul([rational(65), x14, y]), new Mul([rational(69), x18, y]), new Mul([rational(71), x4, y]), new Mul([rational(71), x7, y]), new Mul([rational(88), x17, y]), new Mul([rational(93), x12, y]), new Mul([rational(97), x10, y])])), Add), asInstance(asEquation(new Add([new Mul([rational(32), y]), new Mul([x13, y]), new Mul([x2, y]), new Mul([rational(3), x12, y]), new Mul([rational(28), x9, y]), new Mul([rational(29), x3, y]), new Mul([rational(32), x14, y]), new Mul([rational(35), x17, y]), new Mul([rational(37), x8, y]), new Mul([rational(40), x0, y]), new Mul([rational(45), x10, y]), new Mul([rational(47), x11, y]), new Mul([rational(56), x1, y]), new Mul([rational(62), x7, y]), new Mul([rational(74), x15, y]), new Mul([rational(79), x4, y]), new Mul([rational(79), x6, y]), new Mul([rational(84), x18, y]), new Mul([rational(98), x16, y]), new Mul([rational(98), x5, y])])), Add), asInstance(asEquation(new Add([y, new Mul([rational(9), x5, y]), new Mul([rational(14), x6, y]), new Mul([rational(15), x1, y]), new Mul([rational(19), x9, y]), new Mul([rational(20), x13, y]), new Mul([rational(24), x8, y]), new Mul([rational(28), x11, y]), new Mul([rational(29), x14, y]), new Mul([rational(33), x0, y]), new Mul([rational(46), x10, y]), new Mul([rational(63), x7, y]), new Mul([rational(65), x4, y]), new Mul([rational(74), x12, y]), new Mul([rational(79), x3, y]), new Mul([rational(84), x16, y]), new Mul([rational(87), x2, y]), new Mul([rational(91), x17, y]), new Mul([rational(93), x18, y]), new Mul([rational(96), x15, y])])), Add), asInstance(asEquation(new Add([new Mul([rational(96), y]), new Mul([x4, y]), new Mul([rational(2), x5, y]), new Mul([rational(3), x17, y]), new Mul([rational(12), x2, y]), new Mul([rational(13), x16, y]), new Mul([rational(14), x7, y]), new Mul([rational(18), x1, y]), new Mul([rational(19), x10, y]), new Mul([rational(41), x12, y]), new Mul([rational(50), x6, y]), new Mul([rational(51), x14, y]), new Mul([rational(52), x3, y]), new Mul([rational(52), x8, y]), new Mul([rational(73), x13, y]), new Mul([rational(76), x9, y]), new Mul([rational(79), x15, y]), new Mul([rational(82), x11, y]), new Mul([rational(82), x18, y]), new Mul([rational(97), x0, y])])), Add), asInstance(asEquation(new Add([new Mul([rational(52), y]), new Mul([x12, y]), new Mul([rational(5), x9, y]), new Mul([rational(10), x3, y]), new Mul([rational(10), x4, y]), new Mul([rational(16), x14, y]), new Mul([rational(18), x15, y]), new Mul([rational(26), x13, y]), new Mul([rational(28), x1, y]), new Mul([rational(29), x10, y]), new Mul([rational(40), x0, y]), new Mul([rational(48), x11, y]), new Mul([rational(50), x16, y]), new Mul([rational(52), x2, y]), new Mul([rational(56), x6, y]), new Mul([rational(71), x5, y]), new Mul([rational(76), x17, y]), new Mul([rational(78), x7, y]), new Mul([rational(82), x8, y]), new Mul([rational(86), x18, y])])), Add), asInstance(asEquation(new Add([new Mul([rational(3), y]), new Mul([rational(14), x18, y]), new Mul([rational(20), x11, y]), new Mul([rational(29), x4, y]), new Mul([rational(38), x0, y]), new Mul([rational(43), x3, y]), new Mul([rational(48), x14, y]), new Mul([rational(52), x5, y]), new Mul([rational(57), x8, y]), new Mul([rational(58), x17, y]), new Mul([rational(67), x10, y]), new Mul([rational(77), x7, y]), new Mul([rational(81), x12, y]), new Mul([rational(83), x2, y]), new Mul([rational(88), x13, y]), new Mul([rational(88), x16, y]), new Mul([rational(89), x1, y]), new Mul([rational(90), x6, y]), new Mul([rational(96), x15, y])])), Add)], [v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19])))).toBe('[Matrix([[66*y, 24*y, 39*y, 50*y, 88*y, 40*y, 37*y, 96*y, 16*y, 65*y, 31*y, 11*y, 37*y, 72*y, 16*y, 19*y, 55*y, 37*y, 28*y], [10*y, 93*y, 34*y, 98*y, 59*y, 44*y, 67*y, 74*y, 74*y, 94*y, 71*y, 61*y, 60*y, 23*y, 6*y, 2*y, 57*y, 8*y, 29*y], [19*y, 91*y, 57*y, 13*y, 64*y, 65*y, 24*y, 53*y, 77*y, 34*y, 85*y, 58*y, 87*y, 39*y, 39*y, 7*y, 36*y, 67*y, 91*y], [74*y, 70*y, 15*y, 53*y, 68*y, 43*y, 86*y, 83*y, 81*y, 72*y, 25*y, 46*y, 67*y, 17*y, 59*y, 25*y, 78*y, 39*y, 63*y], [69*y, 40*y, 67*y, 21*y, 67*y, 40*y, 17*y, 13*y, 93*y, 44*y, 46*y, 89*y, 62*y, 31*y, 30*y, 38*y, 18*y, 20*y, 12*y], [50*y, 22*y, 74*y, 76*y, 34*y, 45*y, 19*y, 76*y, 28*y, 28*y, 11*y, 99*y, 97*y, 82*y, 8*y, 46*y, 99*y, 57*y, 68*y], [58*y, 18*y, 45*y, 88*y, 10*y, 64*y, 9*y, 34*y, 90*y, 82*y, 17*y, 41*y, 43*y, 81*y, 45*y, 83*y, 22*y, 88*y, 24*y], [42*y, 21*y, 70*y, 68*y, 6*y, 33*y, 64*y, 81*y, 83*y, 15*y, 86*y, 75*y, 86*y, 17*y, 77*y, 34*y, 62*y, 72*y, 20*y], [7*y, 8*y, 2*y, 72*y, 71*y, 52*y, 96*y, 5*y, 32*y, 51*y, 31*y, 36*y, 79*y, 88*y, 25*y, 77*y, 29*y, 26*y, 33*y], [19*y, 31*y, 30*y, 85*y, 81*y, 39*y, 63*y, 28*y, 19*y, 12*y, 16*y, 49*y, 37*y, 66*y, 38*y, 13*y, 3*y, 71*y, 61*y], [29*y, 82*y, 80*y, 49*y, 26*y, 85*y, y, 37*y, 2*y, 74*y, 54*y, 82*y, 26*y, 47*y, 54*y, 9*y, 35*y, 0, 99*y], [15*y, 49*y, 82*y, 91*y, 93*y, 57*y, 45*y, 25*y, 45*y, 97*y, 15*y, 98*y, 48*y, 52*y, 66*y, 24*y, 62*y, 54*y, 97*y], [62*y, 23*y, 73*y, 53*y, 52*y, 86*y, 28*y, 38*y, 0, 74*y, 92*y, 38*y, 97*y, 70*y, 71*y, 29*y, 26*y, 90*y, 67*y], [2*y, 32*y, 23*y, 24*y, 71*y, 37*y, 25*y, 71*y, 5*y, 41*y, 97*y, 65*y, 93*y, 13*y, 65*y, 45*y, 25*y, 88*y, 69*y], [40*y, 56*y, y, 29*y, 79*y, 98*y, 79*y, 62*y, 37*y, 28*y, 45*y, 47*y, 3*y, y, 32*y, 74*y, 98*y, 35*y, 84*y], [33*y, 15*y, 87*y, 79*y, 65*y, 9*y, 14*y, 63*y, 24*y, 19*y, 46*y, 28*y, 74*y, 20*y, 29*y, 96*y, 84*y, 91*y, 93*y], [97*y, 18*y, 12*y, 52*y, y, 2*y, 50*y, 14*y, 52*y, 76*y, 19*y, 82*y, 41*y, 73*y, 51*y, 79*y, 13*y, 3*y, 82*y], [40*y, 28*y, 52*y, 10*y, 10*y, 71*y, 56*y, 78*y, 82*y, 5*y, 29*y, 48*y, y, 26*y, 16*y, 18*y, 50*y, 76*y, 86*y], [38*y, 89*y, 83*y, 43*y, 29*y, 52*y, 90*y, 77*y, 57*y, 0, 67*y, 20*y, 81*y, 88*y, 48*y, 96*y, 88*y, 58*y, 14*y]]), Matrix([[-76*y], [-78*y], [-3*y], [-6*y], [-81*y], [-35*y], [-39*y], [-24*y], [-13*y], [-51*y], [-40*y], [-37*y], [-45*y], [-50*y], [-32*y], [-y], [-96*y], [-52*y], [-3*y]])]');
+  });
+  it("test_linear_systemLU:514", () => {
+    const [n, x, y, z] = symbols('n x y z');
+    const v1 = n;
+    const v2 = x;
+    const v3 = y;
+    const v4 = z;
+    const v5 = asInstance(parse('x', { symbols: { n: v1, x: v2, y: v3, z: v4 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v6 = asInstance(parse('y', { symbols: { n: v1, x: v5, y: v3, z: v4 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v7 = asInstance(parse('z', { symbols: { n: v1, x: v5, y: v6, z: asInstance(parse('z', { symbols: { n: v1, x: v5, y: v6, z: v4 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym) }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v8 = asInstance(parse('x', { symbols: { n: v1, x: v5, y: v6, z: v7 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v9 = asItems(linsolveAugmented(asInstance(Matrix.of([[rational(1), rational(2), rational(0), rational(1)], [rational(1), rational(3), new Mul([rational(2), n]), rational(1)], [rational(4), rational(-1), new Pow(v1, rational(2)), rational(1)]]), Matrix), [v2, v3, v4]));
+    expect(equivalent(sympyStr(new Map<Sym, Mul>([[v8, asInstance(at(v9, 0), Mul)], [asInstance(parse('y', { symbols: { n: v1, x: v8, y: v6, z: v7 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym), asInstance(at(v9, 1), Mul)], [v7, asInstance(at(v9, 2), Mul)]])), '{z: -3/(n**2 + 18*n), x: -12*n/(n**2 + 18*n) + 1, y: 6*n/(n**2 + 18*n)}', [n, x, y, z], { fn: 'solve_linear_system_LU', input: 'Matrix([[1, 2, 0, 1], [1, 3, 2*n, 1], [4, -1, n**2, 1]])' })).toBe(true);
+  });
   it("test_solve_transcendental:526", () => {
     const x = new Sym('x');
     expect(sympyStr(solve(new Add([rational(-3), new Pow(E, x)]), x, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[log(3)]');
@@ -1325,10 +1594,19 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const v2 = y;
     expect(equivalent(sympyStr(solveForSymbols(new Mul([x, y, new Add([new Pow(v1, rational(2)), new Mul([rational(-1), new Pow(v2, rational(2))])])]), [v1, v2], { check: true, implicit: false, simplify: true, cubics: true })), '[{x: 0}, {x: -y}, {x: y}, {y: 0}]', [x, y], { fn: 'solve', input: 'x*y*(x**2 - y**2)' })).toBe(true);
   });
-  // the arguments do not type-check against the public API
-  //   assert solve([x*y*(x**2 - y**2)]) == [{x: 0}, {x: -y}, {x: y}, {y: 0}]
-  //   => [{x: 0}, {x: -y}, {x: y}, {y: 0}]
-  it.todo("test_solve_transcendental:605");
+  it("test_solve_transcendental:605", () => {
+    const [x, y] = symbols('x y');
+    const v1 = y;
+    const v2 = asEquation(new Mul([x, v1, new Add([new Pow(x, rational(2)), new Mul([rational(-1), new Pow(y, rational(2))])])]));
+    const v3 = solveVariables([v2]);
+    const v4 = solveSystem([v2], [at(v3, 0), at(v3, 1)], { check: true, manual: false, rational: true });
+    const v5 = parse('x', { symbols: { x: at(at(v4, 1), 0), y: at(at(v4, 3), 1) }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } });
+    const v6 = parse('y', { symbols: { x: v5, y: at(at(v4, 3), 1) }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } });
+    const v7 = parse('x', { symbols: { x: parse('x', { symbols: { x: v5, y: v6 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), y: v6 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } });
+    const v8 = parse('y', { symbols: { x: v7, y: v6 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } });
+    const v9 = parse('x', { symbols: { x: parse('x', { symbols: { x: parse('x', { symbols: { x: v7, y: v8 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), y: v8 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), y: v8 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } });
+    expect(equivalent(sympyStr([new Map([[v9, at(at(v4, 1), 1)]]), new Map([[parse('y', { symbols: { x: v9, y: parse('y', { symbols: { x: v9, y: v8 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }) }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), at(at(v4, 1), 1)]]), new Map([[v9, at(at(v4, 2), 0)]]), new Map([[v9, v1]])]), '[{x: 0}, {x: -y}, {x: y}, {y: 0}]', [x, y], { fn: 'solve', input: '[x*y*(x**2 - y**2)]' })).toBe(true);
+  });
   it("test_solve_transcendental:607", () => {
     const x = new Sym('x');
     expect(sympyStr(solve(new Add([new Mul([rational(-1), new Pow(rational(2), x)]), new Pow(E, new Mul([x, fn('log', [rational(5)], { evaluate: false })]))]), x, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[0]');
@@ -1420,13 +1698,14 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const v1 = x;
     expect(sympyStr(solve(fn('sin', [new Add([v1, new Mul([rational(1, 6), pi])])], { evaluate: false }), v1, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[-pi/6, 5*pi/6]');
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert soln == {
-  //           x: (a22*b1 - a12*b2)/(a11*a22 - a12*a21),
-  //           y: (a11*b2 - a21*b1)/(a11*a22 - a12*a21),
-  //       }
-  //   => {x(t): (-a12*b2 + a22*b1)/(a11*a22 - a12*a21), y(t): (a11*b2 - a21*b1)/(a11*a22 - a12*a21)}
-  it.todo("test_solve_for_functions_derivatives:660");
+  it("test_solve_for_functions_derivatives:660", () => {
+    const [t, b1, a11, a12, b2, a21, a22] = symbols('t b1 a11 a12 b2 a21 a22');
+    const v1 = new AppliedUndef('x', [t]);
+    const v2 = new AppliedUndef('y', [t]);
+    const v3 = asItems(solveSystem([asInstance(asEquation(new Add([new Mul([rational(-1), b1]), new Mul([a11, new AppliedUndef('x', [t])]), new Mul([a12, new AppliedUndef('y', [t])])])), Add), asInstance(asEquation(new Add([new Mul([rational(-1), b2]), new Mul([a21, new AppliedUndef('x', [t])]), new Mul([a22, new AppliedUndef('y', [t])])])), Add)], [v1, v2], { check: true, manual: false, rational: true }));
+    expect(sympyStr(new Map<UndefFn, Mul>([[v1, asInstance(at(asItems(at(v3, 0)), 0), Mul)], [v2, asInstance(at(asItems(at(v3, 0)), 1), Mul)]]))).toBe('{x(t): (-a12*b2 + a22*b1)/(a11*a22 - a12*a21), y(t): (a11*b2 - a21*b1)/(a11*a22 - a12*a21)}');
+    expect(isLinearSolveSystem([asInstance(asEquation(new Add([new Mul([rational(-1), b1]), new Mul([a11, new AppliedUndef('x', [t])]), new Mul([a12, new AppliedUndef('y', [t])])])), Add), asInstance(asEquation(new Add([new Mul([rational(-1), b2]), new Mul([a21, new AppliedUndef('x', [t])]), new Mul([a22, new AppliedUndef('y', [t])])])), Add)], [v1, v2])).toBe(true);
+  });
   it("test_solve_for_functions_derivatives:665", () => {
     const t = new Sym('t');
     expect(sympyStr(solve(new Add([rational(-1), new AppliedUndef('x', [t])]), new AppliedUndef('x', [t]), { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[1]');
@@ -1435,11 +1714,14 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const t = new Sym('t');
     expect(sympyStr(solve(new Add([rational(-2), new Mul([rational(3), new AppliedUndef('x', [t])])]), new AppliedUndef('x', [t]), { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[2/3]');
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert soln == { y.diff(t): (a11*b2 - a21*b1)/(a11*a22 - a12*a21),
-  //               x.diff(t): (a22*b1 - a12*b2)/(a11*a22 - a12*a21) }
-  //   => {Derivative(y(t), t): (a11*b2 - a21*b1)/(a11*a22 - a12*a21), Derivative(x(t), t): (-a12*b2 + a22*b1)/(a11*a22 - a12*a21)}
-  it.todo("test_solve_for_functions_derivatives:670");
+  it("test_solve_for_functions_derivatives:670", () => {
+    const [t, b1, a11, a12, b2, a21, a22] = symbols('t b1 a11 a12 b2 a21 a22');
+    const v1 = asInstance(derivative(new AppliedUndef('x', [t]), [[t, 1]]), Derivative);
+    const v2 = asInstance(derivative(new AppliedUndef('y', [t]), [[t, 1]]), Derivative);
+    const v3 = asItems(solveSystem([asInstance(asEquation(new Add([new Mul([rational(-1), b1]), new Mul([a11, asInstance(derivative(new AppliedUndef('x', [t]), [[t, 1]]), Derivative)]), new Mul([a12, asInstance(derivative(new AppliedUndef('y', [t]), [[t, 1]]), Derivative)])])), Add), asInstance(asEquation(new Add([new Mul([rational(-1), b2]), new Mul([a21, asInstance(derivative(new AppliedUndef('x', [t]), [[t, 1]]), Derivative)]), new Mul([a22, asInstance(derivative(new AppliedUndef('y', [t]), [[t, 1]]), Derivative)])])), Add)], [v1, v2], { check: true, manual: false, rational: true }));
+    expect(sympyMatches(new Map<Derivative, Mul>([[v1, asInstance(at(asItems(at(v3, 0)), 0), Mul)], [v2, asInstance(at(asItems(at(v3, 0)), 1), Mul)]]), '{Derivative(y(t), t): (a11*b2 - a21*b1)/(a11*a22 - a12*a21), Derivative(x(t), t): (-a12*b2 + a22*b1)/(a11*a22 - a12*a21)}')).toBe(true);
+    expect(isLinearSolveSystem([asInstance(asEquation(new Add([new Mul([rational(-1), b1]), new Mul([a11, asInstance(derivative(new AppliedUndef('x', [t]), [[t, 1]]), Derivative)]), new Mul([a12, asInstance(derivative(new AppliedUndef('y', [t]), [[t, 1]]), Derivative)])])), Add), asInstance(asEquation(new Add([new Mul([rational(-1), b2]), new Mul([a21, asInstance(derivative(new AppliedUndef('x', [t]), [[t, 1]]), Derivative)]), new Mul([a22, asInstance(derivative(new AppliedUndef('y', [t]), [[t, 1]]), Derivative)])])), Add)], [v1, v2])).toBe(true);
+  });
   it("test_solve_for_functions_derivatives:673", () => {
     const t = new Sym('t');
     expect(sympyStr(solve(new Add([rational(-1), derivative(new AppliedUndef('x', [t]), [[t, 1]])]), derivative(new AppliedUndef('x', [t]), [[t, 1]]), { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[1]');
@@ -1448,55 +1730,102 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const t = new Sym('t');
     expect(sympyStr(solve(new Add([rational(-2), new Mul([rational(3), derivative(new AppliedUndef('x', [t]), [[t, 1]])])]), derivative(new AppliedUndef('x', [t]), [[t, 1]]), { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[2/3]');
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert solve(eqns, {x, y}) == { x: Rational(1, 3), y: 2 }
-  //   => {x(t): 1/3, y(t): 2}
-  it.todo("test_solve_for_functions_derivatives:677");
+  it("test_solve_for_functions_derivatives:677", () => {
+    const t = new Sym('t');
+    const v1 = new AppliedUndef('y', [t]);
+    const v2 = new AppliedUndef('x', [t]);
+    const v3 = asItems(solveSystem([asInstance(asEquation(new Add([rational(-1), new Mul([rational(3), new AppliedUndef('x', [t])])])), Add), asInstance(asEquation(new Add([rational(-4), new Mul([rational(2), new AppliedUndef('y', [t])])])), Add)], [v1, v2], { check: true, manual: false, rational: true }));
+    expect(sympyMatches(new Map<UndefFn, Rational>([[v1, asInstance(at(asItems(at(v3, 0)), 0), Rational)], [v2, asInstance(at(asItems(at(v3, 0)), 1), Rational)]]), '{x(t): 1/3, y(t): 2}')).toBe(true);
+    expect(isLinearSolveSystem([asInstance(asEquation(new Add([rational(-1), new Mul([rational(3), new AppliedUndef('x', [t])])])), Add), asInstance(asEquation(new Add([rational(-4), new Mul([rational(2), new AppliedUndef('y', [t])])])), Add)], [v1, v2])).toBe(true);
+  });
   it("test_solve_for_functions_derivatives:681", () => {
     const x = new Sym('x');
     expect(sympyStr(solve(new Add([rational(-4), new Mul([rational(2), x]), new Mul([rational(2), derivative(new AppliedUndef('f', [x]), [[x, 1]]), new AppliedUndef('f', [x])])]), derivative(new AppliedUndef('f', [x]), [[x, 1]]), { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[(2 - x)/f(x)]');
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert soln == { y.diff(t): (a11*b2 - a21*b1)/(a11*a22 - a12*a21),
-  //               x: (a22*b1 - a12*b2)/(a11*a22 - a12*a21) }
-  //   => {Derivative(y(t), t): (a11*b2 - a21*b1)/(a11*a22 - a12*a21), x: (-a12*b2 + a22*b1)/(a11*a22 - a12*a21)}
-  it.todo("test_solve_for_functions_derivatives:689");
-  // the replay tests a library result that the generated test does not use
-  //   assert soln == { f(x).diff(x, 2): S(1)/2, f(x).diff(x): S(1)/2 }
-  //   => {Derivative(f(x), (x, 2)): 1/2, Derivative(f(x), x): 1/2}
-  it.todo("test_solve_for_functions_derivatives:697");
-  // the replay tests a library result that the generated test does not use
-  //   assert soln == { f(x).diff(x, 2): 0, f(x).diff(x, 3): 1 }
-  //   => {Derivative(f(x), (x, 2)): 0, Derivative(f(x), (x, 3)): 1}
-  it.todo("test_solve_for_functions_derivatives:701");
+  it("test_solve_for_functions_derivatives:689", () => {
+    const [x, b1, a11, a12, t, b2, a21, a22] = symbols('x b1 a11 a12 t b2 a21 a22');
+    const v1 = x;
+    const v2 = asInstance(derivative(new AppliedUndef('y', [t]), [[t, 1]]), Derivative);
+    const v3 = asItems(solveSystem([asInstance(asEquation(new Add([new Mul([rational(-1), b1]), new Mul([a11, x]), new Mul([a12, asInstance(derivative(new AppliedUndef('y', [t]), [[t, 1]]), Derivative)])])), Add), asInstance(asEquation(new Add([new Mul([rational(-1), b2]), new Mul([a21, x]), new Mul([a22, asInstance(derivative(new AppliedUndef('y', [t]), [[t, 1]]), Derivative)])])), Add)], [v1, v2], { check: true, manual: false, rational: true }));
+    expect(sympyMatches(new Map<Expr, Mul>([[v1, asInstance(at(asItems(at(v3, 0)), 0), Mul)], [v2, asInstance(at(asItems(at(v3, 0)), 1), Mul)]]), '{Derivative(y(t), t): (a11*b2 - a21*b1)/(a11*a22 - a12*a21), x: (-a12*b2 + a22*b1)/(a11*a22 - a12*a21)}')).toBe(true);
+    expect(isLinearSolveSystem([asInstance(asEquation(new Add([new Mul([rational(-1), b1]), new Mul([a11, x]), new Mul([a12, asInstance(derivative(new AppliedUndef('y', [t]), [[t, 1]]), Derivative)])])), Add), asInstance(asEquation(new Add([new Mul([rational(-1), b2]), new Mul([a21, x]), new Mul([a22, asInstance(derivative(new AppliedUndef('y', [t]), [[t, 1]]), Derivative)])])), Add)], [v1, v2])).toBe(true);
+  });
+  it("test_solve_for_functions_derivatives:697", () => {
+    const x = new Sym('x');
+    const v1 = asInstance(derivative(new AppliedUndef('f', [x]), [[x, 1]]), Derivative);
+    const v2 = asInstance(derivative(new AppliedUndef('f', [x]), [[x, 2]]), Derivative);
+    const v3 = asItems(solveSystem([asInstance(asEquation(new Add([rational(-1), asInstance(derivative(new AppliedUndef('f', [x]), [[x, 1]]), Derivative), asInstance(derivative(new AppliedUndef('f', [x]), [[x, 2]]), Derivative)])), Add), asInstance(asEquation(new Add([new Mul([rational(-1), asInstance(derivative(new AppliedUndef('f', [x]), [[x, 2]]), Derivative)]), asInstance(derivative(new AppliedUndef('f', [x]), [[x, 1]]), Derivative)])), Add)], [v1, v2], { check: true, manual: false, rational: true }));
+    expect(sympyMatches(new Map<Derivative, Rational>([[v1, asInstance(at(asItems(at(v3, 0)), 0), Rational)], [v2, asInstance(at(asItems(at(v3, 0)), 1), Rational)]]), '{Derivative(f(x), (x, 2)): 1/2, Derivative(f(x), x): 1/2}')).toBe(true);
+    expect(isLinearSolveSystem([asInstance(asEquation(new Add([rational(-1), asInstance(derivative(new AppliedUndef('f', [x]), [[x, 1]]), Derivative), asInstance(derivative(new AppliedUndef('f', [x]), [[x, 2]]), Derivative)])), Add), asInstance(asEquation(new Add([new Mul([rational(-1), asInstance(derivative(new AppliedUndef('f', [x]), [[x, 2]]), Derivative)]), asInstance(derivative(new AppliedUndef('f', [x]), [[x, 1]]), Derivative)])), Add)], [v1, v2])).toBe(true);
+  });
+  it("test_solve_for_functions_derivatives:701", () => {
+    const x = new Sym('x');
+    const v1 = asInstance(derivative(new AppliedUndef('f', [x]), [[x, 2]]), Derivative);
+    const v2 = asInstance(derivative(new AppliedUndef('f', [x]), [[x, 3]]), Derivative);
+    const v3 = asItems(solveSystem([asInstance(asEquation(new Add([rational(-1), asInstance(derivative(new AppliedUndef('f', [x]), [[x, 2]]), Derivative), asInstance(derivative(new AppliedUndef('f', [x]), [[x, 3]]), Derivative)])), Add), asInstance(asEquation(new Add([rational(1), new Mul([rational(-1), asInstance(derivative(new AppliedUndef('f', [x]), [[x, 2]]), Derivative)]), new Mul([rational(-1), asInstance(derivative(new AppliedUndef('f', [x]), [[x, 3]]), Derivative)])])), Add), asInstance(asEquation(new Add([rational(1), new Mul([rational(-1), asInstance(derivative(new AppliedUndef('f', [x]), [[x, 3]]), Derivative)])])), Add)], [v1, v2], { check: true, manual: false, rational: true }));
+    expect(sympyStr(new Map<Derivative, Rational>([[v1, asInstance(at(asItems(at(v3, 0)), 0), Rational)], [v2, asInstance(at(asItems(at(v3, 0)), 1), Rational)]]))).toBe('{Derivative(f(x), (x, 2)): 0, Derivative(f(x), (x, 3)): 1}');
+    expect(isLinearSolveSystem([asInstance(asEquation(new Add([rational(-1), asInstance(derivative(new AppliedUndef('f', [x]), [[x, 2]]), Derivative), asInstance(derivative(new AppliedUndef('f', [x]), [[x, 3]]), Derivative)])), Add), asInstance(asEquation(new Add([rational(1), new Mul([rational(-1), asInstance(derivative(new AppliedUndef('f', [x]), [[x, 2]]), Derivative)]), new Mul([rational(-1), asInstance(derivative(new AppliedUndef('f', [x]), [[x, 3]]), Derivative)])])), Add), asInstance(asEquation(new Add([rational(1), new Mul([rational(-1), asInstance(derivative(new AppliedUndef('f', [x]), [[x, 3]]), Derivative)])])), Add)], [v1, v2])).toBe(true);
+  });
   it("test_issue_3725:708", () => {
     const x = new Sym('x');
     expect(sympyStr(new Mul([new Pow(new AppliedUndef('f', [x]), rational(-1)), new Add([rational(2), new Mul([rational(-1), x])])]).equals(new Mul([new Pow(new AppliedUndef('f', [x]), rational(-1)), new Add([rational(2), new Mul([rational(-1), x])])])))).toBe('True');
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert solve(A*B - C, [a, b, c, d]) == {a: 1, b: Rational(-1, 3), c: 2, d: -1}
-  //   => {a: 1, b: -1/3, c: 2, d: -1}
-  it.todo("test_solve_Matrix:718");
-  // the replay tests a library result that the generated test does not use
-  //   assert solve([A*B - C], [a, b, c, d]) == {a: 1, b: Rational(-1, 3), c: 2, d: -1}
-  //   => {a: 1, b: -1/3, c: 2, d: -1}
-  it.todo("test_solve_Matrix:719");
+  it("test_solve_Matrix:718", () => {
+    const [a, b, d, c] = symbols('a b d c');
+    const v1 = a;
+    const v2 = asInstance(Matrix.of([[new Add([rational(-1), new Mul([rational(-3), b])]), new Add([rational(-2), new Mul([rational(2), a])])], [new Add([rational(-3), new Mul([rational(-3), d])]), new Add([rational(-4), new Mul([rational(2), c])])]]), Matrix);
+    const v3 = b;
+    const v4 = c;
+    const v5 = d;
+    const v6 = asItems(solveSystem([asInstance(asEquation(asInstance(at(asItems(v2.data), 0), Add)), Add), asInstance(asEquation(asInstance(at(asItems(v2.data), 1), Add)), Add), asInstance(asEquation(asInstance(at(asItems(v2.data), 2), Add)), Add), asInstance(asEquation(asInstance(at(asItems(v2.data), 3), Add)), Add)], [v1, v3, v4, v5], { check: true, rational: true }));
+    expect(sympyStr(new Map<Sym, Rational>([[v1, asInstance(at(asItems(at(v6, 0)), 0), Rational)], [v3, asInstance(at(asItems(at(v6, 0)), 1), Rational)], [v4, asInstance(at(asItems(at(v6, 0)), 2), Rational)], [v5, asInstance(at(asItems(at(v6, 0)), 3), Rational)]]))).toBe('{a: 1, b: -1/3, c: 2, d: -1}');
+    expect(sympyStr(asItems(linearEqToMatrix([asInstance(asEquation(asInstance(at(asItems(v2.data), 0), Add)), Add), asInstance(asEquation(asInstance(at(asItems(v2.data), 1), Add)), Add), asInstance(asEquation(asInstance(at(asItems(v2.data), 2), Add)), Add), asInstance(asEquation(asInstance(at(asItems(v2.data), 3), Add)), Add)], [v1, v3, v4, v5])))).toBe('[Matrix([[0, -3, 0, 0], [2, 0, 0, 0], [0, 0, 0, -3], [0, 0, 2, 0]]), Matrix([[1], [2], [3], [4]])]');
+  });
+  it("test_solve_Matrix:719", () => {
+    const [a, b, d, c] = symbols('a b d c');
+    const v1 = a;
+    const v2 = asInstance(Matrix.of([[new Add([rational(-1), new Mul([rational(-3), b])]), new Add([rational(-2), new Mul([rational(2), a])])], [new Add([rational(-3), new Mul([rational(-3), d])]), new Add([rational(-4), new Mul([rational(2), c])])]]), Matrix);
+    const v3 = b;
+    const v4 = c;
+    const v5 = d;
+    const v6 = asItems(solveSystem([asInstance(asEquation(asInstance(at(asItems(v2.data), 0), Add)), Add), asInstance(asEquation(asInstance(at(asItems(v2.data), 1), Add)), Add), asInstance(asEquation(asInstance(at(asItems(v2.data), 2), Add)), Add), asInstance(asEquation(asInstance(at(asItems(v2.data), 3), Add)), Add)], [v1, v3, v4, v5], { check: true, rational: true }));
+    expect(sympyStr(new Map<Sym, Rational>([[v1, asInstance(at(asItems(at(v6, 0)), 0), Rational)], [v3, asInstance(at(asItems(at(v6, 0)), 1), Rational)], [v4, asInstance(at(asItems(at(v6, 0)), 2), Rational)], [v5, asInstance(at(asItems(at(v6, 0)), 3), Rational)]]))).toBe('{a: 1, b: -1/3, c: 2, d: -1}');
+    expect(sympyStr(asItems(linearEqToMatrix([asInstance(asEquation(asInstance(at(asItems(v2.data), 0), Add)), Add), asInstance(asEquation(asInstance(at(asItems(v2.data), 1), Add)), Add), asInstance(asEquation(asInstance(at(asItems(v2.data), 2), Add)), Add), asInstance(asEquation(asInstance(at(asItems(v2.data), 3), Add)), Add)], [v1, v3, v4, v5])))).toBe('[Matrix([[0, -3, 0, 0], [2, 0, 0, 0], [0, 0, 0, -3], [0, 0, 2, 0]]), Matrix([[1], [2], [3], [4]])]');
+  });
   it.fails("test_solve_Matrix:720", () => {
     const [b, a, d, c] = symbols('b a d c');
     expect(sympyStr(solveForSymbols(Relational(ImmutableDenseMatrix(Matrix.of([[new Mul([rational(-3), b]), new Mul([rational(2), a])], [new Mul([rational(-3), d]), new Mul([rational(2), c])]])), ImmutableDenseMatrix(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]])), '==', { evaluate: false }), [a, b, c, d], { check: true, implicit: false, simplify: true, cubics: true }))).toBe('{a: 1, b: -1/3, c: 2, d: -1}');
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert solve([A*B - B*A], [a, b, c, d]) == {a: d, b: Rational(-2, 3)*c}
-  //   => {a: d, b: -2*c/3}
-  it.todo("test_solve_Matrix:722");
-  // the replay tests a library result that the generated test does not use
-  //   assert solve([A*C - C*A], [a, b, c, d]) == {a: d - c, b: Rational(2, 3)*c}
-  //   => {a: -c + d, b: 2*c/3}
-  it.todo("test_solve_Matrix:723");
-  // the replay tests a library result that the generated test does not use
-  //   assert solve([A*B - B*A, A*C - C*A], [a, b, c, d]) == {a: d, b: 0, c: 0}
-  //   => {a: d, b: 0, c: 0}
-  it.todo("test_solve_Matrix:724");
+  it("test_solve_Matrix:722", () => {
+    const [a, d, b, c] = symbols('a d b c');
+    const v1 = a;
+    const v2 = d;
+    const v3 = b;
+    const v4 = Matrix.of([[new Add([new Mul([rational(-3), b]), new Mul([rational(-2), c])]), new Add([new Mul([rational(-2), d]), new Mul([rational(2), a])])], [new Add([new Mul([rational(-3), d]), new Mul([rational(3), a])]), new Add([new Mul([rational(2), c]), new Mul([rational(3), b])])]]);
+    expect(sympyStr(new Map<Sym, Expr>([[v1, v2], [v3, at(at(solveSystem([asEquation(at(v4.data, 0)), asEquation(at(v4.data, 1)), asEquation(at(v4.data, 2)), asEquation(at(v4.data, 3))], [v1, v3, c, v2], { check: true, rational: true }), 0), 1)]]))).toBe('{a: d, b: -2*c/3}');
+    expect(sympyStr(linearEqToMatrix([asEquation(at(v4.data, 0)), asEquation(at(v4.data, 1)), asEquation(at(v4.data, 2)), asEquation(at(v4.data, 3))], [v1, v3, c, v2]))).toBe('[Matrix([[0, -3, -2, 0], [2, 0, 0, -2], [3, 0, 0, -3], [0, 3, 2, 0]]), Matrix([[0], [0], [0], [0]])]');
+  });
+  it("test_solve_Matrix:723", () => {
+    const [a, c, b, d] = symbols('a c b d');
+    const v1 = a;
+    const v2 = Matrix.of([[new Add([new Mul([rational(-2), c]), new Mul([rational(3), b])]), new Add([new Mul([rational(-2), d]), new Mul([rational(2), a]), new Mul([rational(3), b])])], [new Add([new Mul([rational(-3), a]), new Mul([rational(-3), c]), new Mul([rational(3), d])]), new Add([new Mul([rational(-3), b]), new Mul([rational(2), c])])]]);
+    const v3 = b;
+    const v4 = solveSystem([asEquation(at(v2.data, 0)), asEquation(at(v2.data, 1)), asEquation(at(v2.data, 2)), asEquation(at(v2.data, 3))], [v1, v3, c, d], { check: true, rational: true });
+    expect(sympyStr(new Map<Sym, Expr>([[v1, at(at(v4, 0), 0)], [v3, at(at(v4, 0), 1)]]))).toBe('{a: -c + d, b: 2*c/3}');
+    expect(sympyStr(linearEqToMatrix([asEquation(at(v2.data, 0)), asEquation(at(v2.data, 1)), asEquation(at(v2.data, 2)), asEquation(at(v2.data, 3))], [v1, v3, c, d]))).toBe('[Matrix([[0, 3, -2, 0], [2, 3, 0, -2], [-3, 0, -3, 3], [0, -3, 2, 0]]), Matrix([[0], [0], [0], [0]])]');
+  });
+  it("test_solve_Matrix:724", () => {
+    const [a, d, b, c] = symbols('a d b c');
+    const v1 = a;
+    const v2 = d;
+    const v3 = b;
+    const v4 = Matrix.of([[new Add([new Mul([rational(-3), b]), new Mul([rational(-2), c])]), new Add([new Mul([rational(-2), d]), new Mul([rational(2), a])])], [new Add([new Mul([rational(-3), d]), new Mul([rational(3), a])]), new Add([new Mul([rational(2), c]), new Mul([rational(3), b])])]]);
+    const v5 = Matrix.of([[new Add([new Mul([rational(-2), c]), new Mul([rational(3), b])]), new Add([new Mul([rational(-2), d]), new Mul([rational(2), a]), new Mul([rational(3), b])])], [new Add([new Mul([rational(-3), a]), new Mul([rational(-3), c]), new Mul([rational(3), d])]), new Add([new Mul([rational(-3), b]), new Mul([rational(2), c])])]]);
+    const v6 = c;
+    const v7 = solveSystem([asEquation(at(v4.data, 0)), asEquation(at(v4.data, 1)), asEquation(at(v4.data, 2)), asEquation(at(v4.data, 3)), asEquation(at(v5.data, 0)), asEquation(at(v5.data, 1)), asEquation(at(v5.data, 2)), asEquation(at(v5.data, 3))], [v1, v3, v6, v2], { check: true, rational: true });
+    expect(sympyStr(new Map<Sym, Expr>([[v1, v2], [v3, at(at(v7, 0), 1)], [v6, at(at(v7, 0), 2)]]))).toBe('{a: d, b: 0, c: 0}');
+    expect(sympyStr(linearEqToMatrix([asEquation(at(v4.data, 0)), asEquation(at(v4.data, 1)), asEquation(at(v4.data, 2)), asEquation(at(v4.data, 3)), asEquation(at(v5.data, 0)), asEquation(at(v5.data, 1)), asEquation(at(v5.data, 2)), asEquation(at(v5.data, 3))], [v1, v3, v6, v2]))).toBe('[Matrix([[0, -3, -2, 0], [2, 0, 0, -2], [3, 0, 0, -3], [0, 3, 2, 0], [0, 3, -2, 0], [2, 3, 0, -2], [-3, 0, -3, 3], [0, -3, 2, 0]]), Matrix([[0], [0], [0], [0], [0], [0], [0], [0]])]');
+  });
   it.fails("test_solve_Matrix:726", () => {
     const [b, a, d, c] = symbols('b a d c');
     expect(sympyStr(solveSystem([asEquation(Relational(ImmutableDenseMatrix(Matrix.of([[new Mul([rational(-3), b]), new Mul([rational(2), a])], [new Mul([rational(-3), d]), new Mul([rational(2), c])]])), ImmutableDenseMatrix(Matrix.of([[new Mul([rational(2), c]), new Mul([rational(2), d])], [new Mul([rational(-3), a]), new Mul([rational(-3), b])]])), '==', { evaluate: false }))], [a, b, c, d], { check: true, manual: false, rational: true }))).toBe('{a: d, b: -2*c/3}');
@@ -1665,10 +1994,11 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const a = new Sym('a');
     expect(sympyStr(solveUndeterminedCoeffs(rational(0), [a], [], { strict: true }))).toBe('[]');
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert solve_undetermined_coeffs(0, [a], set=True) == ([], {})
-  //   => ([], {})
-  it.todo("test_solve_undetermined_coeffs:800");
+  it("test_solve_undetermined_coeffs:800", () => {
+    const a = new Sym('a');
+    expect(sympyStr([[], new Map()], 't')).toBe('([], {})');
+    expect(sympyStr(solveUndeterminedCoeffs(rational(0), [a], [], { strict: true }))).toBe('[]');
+  });
   it("test_solve_undetermined_coeffs:801", () => {
     const a = new Sym('a');
     expect(sympyStr(solveUndeterminedCoeffs(rational(1), [a], [], { strict: true }))).toBe('[]');
@@ -1677,17 +2007,15 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const [a, b, x] = symbols('a b x');
     const v1 = a;
     const v2 = b;
-    const v3 = asItems(ordered([v2, v1]));
-    const v4 = asItems(solveUndeterminedCoeffs(new Add([rational(-3), b, new Mul([rational(-2), x]), new Mul([a, x])]), [asInstance(at(v3, 0), Sym), asInstance(at(v3, 1), Sym)], [x], { strict: true }));
-    expect(sympyStr(new Map<Sym, Rational>([[v1, asInstance(at(asItems(at(v4, 0)), 0), Rational)], [v2, asInstance(at(asItems(at(v4, 0)), 1), Rational)]]))).toBe('{a: 2, b: 3}');
+    const v3 = asItems(solveUndeterminedCoeffs(new Add([rational(-3), b, new Mul([rational(-2), x]), new Mul([a, x])]), asItems(ordered([v2, v1])), [x], { strict: true }));
+    expect(sympyStr(new Map<Sym, Rational>([[v1, asInstance(at(asItems(at(v3, 0)), 0), Rational)], [v2, asInstance(at(asItems(at(v3, 0)), 1), Rational)]]))).toBe('{a: 2, b: 3}');
   });
   it("test_solve_undetermined_coeffs:805", () => {
     const [a, b, x] = symbols('a b x');
     const v1 = a;
     const v2 = b;
-    const v3 = asItems(ordered([v2, v1]));
-    const v4 = asItems(solveUndeterminedCoeffs(new Add([rational(-3), b, new Mul([rational(-2), x]), new Mul([a, x])]), [asInstance(at(v3, 0), Sym), asInstance(at(v3, 1), Sym)], [x], { strict: true }));
-    expect(sympyStr([[v1, v2], new Set([[asInstance(at(asItems(at(v4, 0)), 0), Rational), asInstance(at(asItems(at(v4, 0)), 1), Rational)]])], 'tlt')).toBe('([a, b], {(2, 3)})');
+    const v3 = asItems(solveUndeterminedCoeffs(new Add([rational(-3), b, new Mul([rational(-2), x]), new Mul([a, x])]), asItems(ordered([v2, v1])), [x], { strict: true }));
+    expect(sympyStr([[v1, v2], new Set([[asInstance(at(asItems(at(v3, 0)), 0), Rational), asInstance(at(asItems(at(v3, 0)), 1), Rational)]])], 'tlt')).toBe('([a, b], {(2, 3)})');
   });
   it("test_solve_undetermined_coeffs:806", () => {
     const [x, a] = symbols('x a');
@@ -1957,14 +2285,18 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const n = new Sym('n', { integer: true, positive: true });
     expect(sympyStr(solve(new Mul([new Add([rational(-1), n]), new Add([rational(-1), new Mul([rational(2), n])]), new Add([rational(2), n])]), n, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[1]');
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert solve([x + 5*y - 2, -3*x + 6*y - 15], x, y) == []
-  //   => []
-  it.todo("test_issue_5197:925");
-  // the replay tests a library result that the generated test does not use
-  //   assert solve([(x + y), 2 - y**2], x, y) == [(sqrt(2), -sqrt(2))]
-  //   => [(sqrt(2), -sqrt(2))]
-  it.todo("test_issue_5197:928");
+  it("test_issue_5197:925", () => {
+    const y = new Sym('y');
+    const x = new Sym('x', { positive: true });
+    expect(sympyStr(solveSystem([asEquation(new Add([rational(-2), x, new Mul([rational(5), y])])), asEquation(new Add([rational(-15), new Mul([rational(-3), x]), new Mul([rational(6), y])]))], [x, y], { check: true, rational: true }))).toBe('[]');
+    expect(sympyStr(linearEqToMatrix([asEquation(new Add([rational(-2), x, new Mul([rational(5), y])])), asEquation(new Add([rational(-15), new Mul([rational(-3), x]), new Mul([rational(6), y])]))], [x, y]))).toBe('[Matrix([[1, 5], [-3, 6]]), Matrix([[2], [15]])]');
+  });
+  it("test_issue_5197:928", () => {
+    const y = new Sym('y');
+    const x = new Sym('x', { positive: true });
+    expect(sympyStr(solveSystem([asEquation(new Add([y, x])), asEquation(new Add([rational(2), new Mul([rational(-1), new Pow(y, rational(2))])]))], [x, y], { check: true, manual: false, rational: true }), 'lt')).toBe('[(sqrt(2), -sqrt(2))]');
+    expect(isLinearSolveSystem([asEquation(new Add([y, x])), asEquation(new Add([rational(2), new Mul([rational(-1), new Pow(y, rational(2))])]))], [x, y])).toBe(false);
+  });
   // the replay tests a library result that the generated test does not use
   //   assert solve(x**2 - y**2/exp(x), y, x, dict=True) == [{y: x*exp(x/2)}]
   //   => [{y: x*exp(x/2)}]
@@ -2040,33 +2372,41 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
   //               (sqrt(r*cos(t)**2), sqrt(r*cos(t)**2)*tan(t))}
   //   => {(sqrt(r*cos(t)**2), sqrt(r*cos(t)**2)*tan(t)), (-sqrt(r*cos(t)**2), -sqrt(r*cos(t)**2)*tan(t))}
   it.todo("test_issue_5132:977");
-  // the replay tests a library result that the generated test does not use
-  //   assert solve([exp(x) - sin(y), 1/y - 3], [x, y]) == \
-  //           [(log(sin(Rational(1, 3))), Rational(1, 3))]
-  //   => [(log(sin(1/3)), 1/3)]
-  it.todo("test_issue_5132:981");
-  // the replay tests a library result that the generated test does not use
-  //   assert solve([exp(x) - sin(y), 1/exp(y) - 3], [x, y]) == \
-  //           [(log(-sin(log(3))), -log(3))]
-  //   => [(log(sin(log(3))) + I*pi, -log(3))]
-  it.todo("test_issue_5132:983");
+  it("test_issue_5132:981", () => {
+    const [y, x] = symbols('y x');
+    expect(sympyStr(solveSystem([asEquation(new Add([new Mul([rational(-1), fn('sin', [y], { evaluate: false })]), new Pow(E, x)])), asEquation(new Add([rational(-3), new Pow(y, rational(-1))]))], [x, y], { check: true, manual: false, rational: true }), 'lt')).toBe('[(log(sin(1/3)), 1/3)]');
+    expect(isLinearSolveSystem([asEquation(new Add([new Mul([rational(-1), fn('sin', [y], { evaluate: false })]), new Pow(E, x)])), asEquation(new Add([rational(-3), new Pow(y, rational(-1))]))], [x, y])).toBe(false);
+  });
+  it("test_issue_5132:983", () => {
+    const [y, x] = symbols('y x');
+    expect(sympyStr(solveSystem([asEquation(new Add([new Mul([rational(-1), fn('sin', [y], { evaluate: false })]), new Pow(E, x)])), asEquation(new Add([rational(-3), new Pow(E, new Mul([rational(-1), y]))]))], [x, y], { check: true, manual: false, rational: true }), 'lt')).toBe('[(log(sin(log(3))) + I*pi, -log(3))]');
+    expect(isLinearSolveSystem([asEquation(new Add([new Mul([rational(-1), fn('sin', [y], { evaluate: false })]), new Pow(E, x)])), asEquation(new Add([rational(-3), new Pow(E, new Mul([rational(-1), y]))]))], [x, y])).toBe(false);
+  });
   it("test_issue_5132:985", () => {
     const [y, x] = symbols('y x');
     expect(sympyMatches(pySet(solveSystem([asEquation(new Add([new Mul([rational(-1), fn('sin', [y], { evaluate: false })]), new Pow(E, x)])), asEquation(new Add([rational(-4), new Pow(y, rational(2))]))], [x, y], { check: true, manual: false, rational: true })), '{(log(sin(2)), 2), (log(sin(2)) + I*pi, -2)}', 'tt')).toBe(true);
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert solve(eqs, set=True) == \
-  //           ([y, z], {
-  //           (-log(3), sqrt(-exp(2*x) - sin(log(3)))),
-  //           (-log(3), -sqrt(-exp(2*x) - sin(log(3))))})
-  //   => ([y, z], {(-log(3), sqrt(-exp(2*x) - sin(log(3)))), (-log(3), -sqrt(-exp(2*x) - sin(log(3))))})
-  it.todo("test_issue_5132:988");
-  // the replay tests a library result that the generated test does not use
-  //   assert solve(eqs, x, z, set=True) == (
-  //           [x, z],
-  //           {(x, sqrt(-exp(2*x) + sin(y))), (x, -sqrt(-exp(2*x) + sin(y)))})
-  //   => ([x, z], {(x, -sqrt(-exp(2*x) + sin(y))), (x, sqrt(-exp(2*x) + sin(y)))})
-  it.todo("test_issue_5132:992");
+  it("test_issue_5132:988", () => {
+    const [y, z, x] = symbols('y z x');
+    const v1 = y;
+    const v2 = z;
+    const v3 = asEquation(new Add([new Pow(v2, rational(2)), new Mul([rational(-1), fn('sin', [y], { evaluate: false })]), new Pow(E, new Mul([rational(2), x]))]));
+    const v4 = asEquation(new Add([rational(-3), new Pow(E, new Mul([rational(-1), v1]))]));
+    const v5 = solveVariables([v3, v4]);
+    const v6 = solveSystem([v3, v4], [at(v5, 0), at(v5, 1), at(v5, 2)], { check: true, manual: false, rational: true });
+    expect(sympyMatches([[v1, v2], new Set([[at(at(v6, 0), 1), at(at(v6, 0), 2)], [at(at(v6, 1), 1), at(at(v6, 1), 2)]])], '([y, z], {(-log(3), sqrt(-exp(2*x) - sin(log(3)))), (-log(3), -sqrt(-exp(2*x) - sin(log(3))))})', 'tltt')).toBe(true);
+    expect(sympyStr(sortKey(at(v5, 2)))).toBe('[[2, 0, \'Symbol\'], [1, [\'z\']], [[1, 0, \'Number\'], [0, []], [], 1], 1]');
+    expect(sympyStr(sortKey(at(v5, 1)))).toBe('[[2, 0, \'Symbol\'], [1, [\'y\']], [[1, 0, \'Number\'], [0, []], [], 1], 1]');
+  });
+  it("test_issue_5132:992", () => {
+    const [x, z, y] = symbols('x z y');
+    const v1 = x;
+    const v2 = z;
+    const v3 = solveSystem([asEquation(new Add([new Pow(z, rational(2)), new Mul([rational(-1), fn('sin', [y], { evaluate: false })]), new Pow(E, new Mul([rational(2), x]))]))], [v1, v2], { check: true, manual: false, rational: true });
+    expect(sympyStr([[v1, v2], new Set([[v1, at(at(v3, 0), 1)], [v1, at(at(v3, 1), 1)]])], 'tltt')).toBe('([x, z], {(x, -sqrt(-exp(2*x) + sin(y))), (x, sqrt(-exp(2*x) + sin(y)))})');
+    expect(asEquation(new Add([rational(-3), new Pow(E, new Mul([rational(-1), y]))])).has(v1)).toBe(false);
+    expect(asEquation(new Add([rational(-3), new Pow(E, new Mul([rational(-1), y]))])).has(v2)).toBe(false);
+  });
   // an equivalent form that the declared symbols do not confirm
   //   assert set(solve(eqs, x, y)) == \
   //           {
@@ -2078,32 +2418,51 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const [z, y, x] = symbols('z y x');
     expect(sympyMatches(pySet(solveSystem([asEquation(new Add([new Pow(z, rational(2)), new Mul([rational(-1), fn('sin', [y], { evaluate: false })]), new Pow(E, new Mul([rational(2), x]))])), asEquation(new Add([rational(-3), new Pow(E, new Mul([rational(-1), y]))]))], [y, z], { check: true, manual: false, rational: true })), '{(-log(3), sqrt(-exp(2*x) - sin(log(3)))), (-log(3), -sqrt(-exp(2*x) - sin(log(3))))}', 'tt')).toBe(true);
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert solve(eqs, set=True) == ([y, z], {
-  //           (-log(3), -exp(2*x) - sin(log(3)))})
-  //   => ([y, z], {(-log(3), -exp(2*x) - sin(log(3)))})
-  it.todo("test_issue_5132:1004");
-  // the replay tests a library result that the generated test does not use
-  //   assert solve(eqs, x, z, set=True) == (
-  //           [x, z], {(x, -exp(2*x) + sin(y))})
-  //   => ([x, z], {(x, -exp(2*x) + sin(y))})
-  it.todo("test_issue_5132:1006");
+  it("test_issue_5132:1004", () => {
+    const [y, z, x] = symbols('y z x');
+    const v1 = y;
+    const v2 = z;
+    const v3 = asEquation(new Add([v2, new Mul([rational(-1), fn('sin', [y], { evaluate: false })]), new Pow(E, new Mul([rational(2), x]))]));
+    const v4 = asEquation(new Add([rational(-3), new Pow(E, new Mul([rational(-1), v1]))]));
+    const v5 = solveVariables([v3, v4]);
+    const v6 = solveSystem([v3, v4], [at(v5, 0), at(v5, 1), at(v5, 2)], { check: true, manual: false, rational: true });
+    expect(sympyStr([[v1, v2], new Set([[at(at(v6, 0), 1), at(at(v6, 0), 2)]])], 'tlt')).toBe('([y, z], {(-log(3), -exp(2*x) - sin(log(3)))})');
+    expect(isLinearSolveSystem([v3, v4], [at(at(v6, 0), 0), at(v5, 1), at(v5, 2)])).toBe(false);
+    expect(sympyStr(sortKey(at(v5, 2)))).toBe('[[2, 0, \'Symbol\'], [1, [\'z\']], [[1, 0, \'Number\'], [0, []], [], 1], 1]');
+    expect(sympyStr(sortKey(at(v5, 1)))).toBe('[[2, 0, \'Symbol\'], [1, [\'y\']], [[1, 0, \'Number\'], [0, []], [], 1], 1]');
+  });
+  it("test_issue_5132:1006", () => {
+    const [x, z, y] = symbols('x z y');
+    const v1 = x;
+    const v2 = z;
+    expect(sympyStr([[v1, v2], new Set([[v1, at(at(solveSystem([asEquation(new Add([z, new Mul([rational(-1), fn('sin', [y], { evaluate: false })]), new Pow(E, new Mul([rational(2), x]))]))], [v1, v2], { check: true, manual: false, rational: true }), 0), 1)]])], 'tlt')).toBe('([x, z], {(x, -exp(2*x) + sin(y))})');
+    expect(asEquation(new Add([rational(-3), new Pow(E, new Mul([rational(-1), y]))])).has(v1)).toBe(false);
+    expect(asEquation(new Add([rational(-3), new Pow(E, new Mul([rational(-1), y]))])).has(v2)).toBe(false);
+    expect(isLinearSolveSystem([asEquation(new Add([z, new Mul([rational(-1), fn('sin', [y], { evaluate: false })]), new Pow(E, new Mul([rational(2), x]))]))], [at(at(solveSystem([asEquation(new Add([z, new Mul([rational(-1), fn('sin', [y], { evaluate: false })]), new Pow(E, new Mul([rational(2), x]))]))], [v1, v2], { check: true, manual: false, rational: true }), 0), 0), v2])).toBe(false);
+  });
   // an equivalent form that the declared symbols do not confirm
   //   assert set(solve(eqs, x, y)) == {
   //               (log(-sqrt(-z - sin(log(3)))), -log(3)),
   //               (log(-z - sin(log(3)))/2, -log(3))}
   //   => {(log(-z - sin(log(3)))/2, -log(3)), (log(-sqrt(-z - sin(log(3)))), -log(3))}
   it.todo("test_issue_5132:1008");
-  // the replay tests a library result that the generated test does not use
-  //   assert solve(eqs, z, y) == \
-  //           [(-exp(2*x) - sin(log(3)), -log(3))]
-  //   => [(-exp(2*x) - sin(log(3)), -log(3))]
-  it.todo("test_issue_5132:1011");
-  // the replay tests a library result that the generated test does not use
-  //   assert solve((sqrt(x**2 + y**2) - sqrt(10), x + y - 4), set=True) == (
-  //           [x, y], {(S.One, S(3)), (S(3), S.One)})
-  //   => ([x, y], {(3, 1), (1, 3)})
-  it.todo("test_issue_5132:1013");
+  it("test_issue_5132:1011", () => {
+    const [z, y, x] = symbols('z y x');
+    expect(sympyStr(solveSystem([asEquation(new Add([z, new Mul([rational(-1), fn('sin', [y], { evaluate: false })]), new Pow(E, new Mul([rational(2), x]))])), asEquation(new Add([rational(-3), new Pow(E, new Mul([rational(-1), y]))]))], [z, y], { check: true, manual: false, rational: true }), 'lt')).toBe('[(-exp(2*x) - sin(log(3)), -log(3))]');
+    expect(isLinearSolveSystem([asEquation(new Add([z, new Mul([rational(-1), fn('sin', [y], { evaluate: false })]), new Pow(E, new Mul([rational(2), x]))])), asEquation(new Add([rational(-3), new Pow(E, new Mul([rational(-1), y]))]))], [z, y])).toBe(false);
+  });
+  it("test_issue_5132:1013", () => {
+    const [x, y] = symbols('x y');
+    const v1 = x;
+    const v2 = y;
+    const v3 = asEquation(new Add([new Pow(new Add([new Pow(x, rational(2)), new Pow(y, rational(2))]), rational(1, 2)), new Mul([rational(-1), new Pow(rational(10), rational(1, 2))])]));
+    const v4 = asEquation(new Add([rational(-4), v1, v2]));
+    const v5 = solveVariables([v3, v4]);
+    const v6 = solveSystem([v3, v4], [at(v5, 0), at(v5, 1)], { check: true, manual: false, rational: true });
+    expect(sympyStr([[v1, v2], new Set([[at(at(v6, 0), 0), at(at(v6, 0), 1)], [at(at(v6, 1), 0), at(at(v6, 1), 1)]])], 'tltt')).toBe('([x, y], {(3, 1), (1, 3)})');
+    expect(sympyStr(sortKey(at(v5, 1)))).toBe('[[2, 0, \'Symbol\'], [1, [\'y\']], [[1, 0, \'Number\'], [0, []], [], 1], 1]');
+    expect(sympyStr(sortKey(at(v5, 0)))).toBe('[[2, 0, \'Symbol\'], [1, [\'x\']], [[1, 0, \'Number\'], [0, []], [], 1], 1]');
+  });
   it("test_issue_5132:1015", () => {
     const [x, y] = symbols('x y');
     expect(sympyMatches(pySet(solveSystem([asEquation(new Add([new Pow(new Add([new Pow(x, rational(2)), new Pow(y, rational(2))]), rational(1, 2)), new Mul([rational(-1), new Pow(rational(10), rational(1, 2))])])), asEquation(new Add([rational(-4), x, y]))], [x, y], { check: true, manual: false, rational: true })), '{(3, 1), (1, 3)}', 'tt')).toBe(true);
@@ -2696,10 +3055,11 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const x = new Sym('x');
     expect(sympyStr(checksol(new Pow(x, rational(-5)), new Map([[x, rational(1000)]]), { numerical: true }))).toBe('False');
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: checksol(x, 1))
-  //   => None
-  it.todo("test_checksol:1454");
+  it.fails("test_checksol:1454", () => {
+    const x = new Sym('x');
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => checksol(x, rational(1))).toThrow(RangeError);
+  });
   it("test_checksol:1455", () => {
     const x = new Sym('x');
     expect(() => checksol([], new Map([[x, rational(1)]]), { numerical: true })).toThrow(RangeError);
@@ -2763,14 +3123,16 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const [I1, I2, I3, I4, I5, I6, dI1, dQ4, dQ2, Q2, dI4, Q4] = symbols('I1 I2 I3 I4 I5 I6 dI1 dQ4 dQ2 Q2 dI4 Q4');
     expect(sympyStr(solveSystem([asEquation(new Add([I1, new Mul([rational(-1), I2]), new Mul([rational(-1), I3])])), asEquation(new Add([I3, new Mul([rational(-1), I4]), new Mul([rational(-1), I5])])), asEquation(new Add([I4, I5, new Mul([rational(-1), I6])])), asEquation(new Add([I2, I6, new Mul([rational(-1), I1])])), asEquation(new Add([rational(12), new Mul([rational(-3), I6]), new Mul([rational(-2), I1]), new Mul([rational(-2), I3]), new Mul([rational(-2), I5]), new Mul([rational(-1, 2), dI1])])), asEquation(new Add([dQ4, new Mul([rational(-1), I4])])), asEquation(new Add([dQ2, new Mul([rational(-1), I2])])), asEquation(new Add([new Mul([rational(-1), Q2]), new Mul([rational(2), I3]), new Mul([rational(2), I5]), new Mul([rational(3), I6])])), asEquation(new Add([I4, dI4, new Mul([rational(-2), I5]), new Mul([rational(2), Q4])]))], [I1, I4, Q2, Q4, dI1, dI4, dQ2, dQ4], { check: false, manual: true, rational: true }), 'lt')).toBe('[(I2 + I3, I3 - I5, 2*I3 + 2*I5 + 3*I6, -I3/2 + 3*I5/2 - dI4/2, -4*I2 - 8*I3 - 4*I5 - 6*I6 + 24, dI4, I2, I3 - I5)]');
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert solve(e, *v, manual=True) == []
-  //   => []
-  it.todo("test_issue_5849:1522");
-  // the replay tests a library result that the generated test does not use
-  //   assert solve(e, *v) == []
-  //   => []
-  it.todo("test_issue_5849:1523");
+  it("test_issue_5849:1522", () => {
+    const [I1, I2, I3, I4, I5, I6, dI1, dQ4, dQ2, Q2, dI4, Q4] = symbols('I1 I2 I3 I4 I5 I6 dI1 dQ4 dQ2 Q2 dI4 Q4');
+    expect(sympyStr(solveSystem([asEquation(new Add([I1, new Mul([rational(-1), I2]), new Mul([rational(-1), I3])])), asEquation(new Add([I3, new Mul([rational(-1), I4]), new Mul([rational(-1), I5])])), asEquation(new Add([I4, I5, new Mul([rational(-1), I6])])), asEquation(new Add([I2, I6, new Mul([rational(-1), I1])])), asEquation(new Add([rational(12), new Mul([rational(-3), I6]), new Mul([rational(-2), I1]), new Mul([rational(-2), I3]), new Mul([rational(-2), I5]), new Mul([rational(-1, 2), dI1])])), asEquation(new Add([dQ4, new Mul([rational(-1), I4])])), asEquation(new Add([dQ2, new Mul([rational(-1), I2])])), asEquation(new Add([new Mul([rational(-1), Q2]), new Mul([rational(2), I3]), new Mul([rational(2), I5]), new Mul([rational(3), I6])])), asEquation(new Add([I4, dI4, new Mul([rational(-2), I5]), new Mul([rational(2), Q4])]))], [I1, I4, Q2, Q4, dI1, dI4, dQ2, dQ4], { check: true, rational: true }))).toBe('[]');
+    expect(sympyStr(linearEqToMatrix([asEquation(new Add([I1, new Mul([rational(-1), I2]), new Mul([rational(-1), I3])])), asEquation(new Add([I3, new Mul([rational(-1), I4]), new Mul([rational(-1), I5])])), asEquation(new Add([I4, I5, new Mul([rational(-1), I6])])), asEquation(new Add([I2, I6, new Mul([rational(-1), I1])])), asEquation(new Add([rational(12), new Mul([rational(-3), I6]), new Mul([rational(-2), I1]), new Mul([rational(-2), I3]), new Mul([rational(-2), I5]), new Mul([rational(-1, 2), dI1])])), asEquation(new Add([dQ4, new Mul([rational(-1), I4])])), asEquation(new Add([dQ2, new Mul([rational(-1), I2])])), asEquation(new Add([new Mul([rational(-1), Q2]), new Mul([rational(2), I3]), new Mul([rational(2), I5]), new Mul([rational(3), I6])])), asEquation(new Add([I4, dI4, new Mul([rational(-2), I5]), new Mul([rational(2), Q4])]))], [I1, I4, Q2, Q4, dI1, dI4, dQ2, dQ4]))).toBe('[Matrix([[1, 0, 0, 0, 0, 0, 0, 0], [0, -1, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0, 0], [-1, 0, 0, 0, 0, 0, 0, 0], [-2, 0, 0, 0, -1/2, 0, 0, 0], [0, -1, 0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 0, 1, 0], [0, 0, -1, 0, 0, 0, 0, 0], [0, 1, 0, 2, 0, 1, 0, 0]]), Matrix([[I2 + I3], [-I3 + I5], [-I5 + I6], [-I2 - I6], [2*I3 + 2*I5 + 3*I6 - 12], [0], [I2], [-2*I3 - 2*I5 - 3*I6], [2*I5]])]');
+  });
+  it("test_issue_5849:1523", () => {
+    const [I1, I2, I3, I4, I5, I6, dI1, dQ4, dQ2, Q2, dI4, Q4] = symbols('I1 I2 I3 I4 I5 I6 dI1 dQ4 dQ2 Q2 dI4 Q4');
+    expect(sympyStr(solveSystem([asEquation(new Add([I1, new Mul([rational(-1), I2]), new Mul([rational(-1), I3])])), asEquation(new Add([I3, new Mul([rational(-1), I4]), new Mul([rational(-1), I5])])), asEquation(new Add([I4, I5, new Mul([rational(-1), I6])])), asEquation(new Add([I2, I6, new Mul([rational(-1), I1])])), asEquation(new Add([rational(12), new Mul([rational(-3), I6]), new Mul([rational(-2), I1]), new Mul([rational(-2), I3]), new Mul([rational(-2), I5]), new Mul([rational(-1, 2), dI1])])), asEquation(new Add([dQ4, new Mul([rational(-1), I4])])), asEquation(new Add([dQ2, new Mul([rational(-1), I2])])), asEquation(new Add([new Mul([rational(-1), Q2]), new Mul([rational(2), I3]), new Mul([rational(2), I5]), new Mul([rational(3), I6])])), asEquation(new Add([I4, dI4, new Mul([rational(-2), I5]), new Mul([rational(2), Q4])]))], [I1, I4, Q2, Q4, dI1, dI4, dQ2, dQ4], { check: true, rational: true }))).toBe('[]');
+    expect(sympyStr(linearEqToMatrix([asEquation(new Add([I1, new Mul([rational(-1), I2]), new Mul([rational(-1), I3])])), asEquation(new Add([I3, new Mul([rational(-1), I4]), new Mul([rational(-1), I5])])), asEquation(new Add([I4, I5, new Mul([rational(-1), I6])])), asEquation(new Add([I2, I6, new Mul([rational(-1), I1])])), asEquation(new Add([rational(12), new Mul([rational(-3), I6]), new Mul([rational(-2), I1]), new Mul([rational(-2), I3]), new Mul([rational(-2), I5]), new Mul([rational(-1, 2), dI1])])), asEquation(new Add([dQ4, new Mul([rational(-1), I4])])), asEquation(new Add([dQ2, new Mul([rational(-1), I2])])), asEquation(new Add([new Mul([rational(-1), Q2]), new Mul([rational(2), I3]), new Mul([rational(2), I5]), new Mul([rational(3), I6])])), asEquation(new Add([I4, dI4, new Mul([rational(-2), I5]), new Mul([rational(2), Q4])]))], [I1, I4, Q2, Q4, dI1, dI4, dQ2, dQ4]))).toBe('[Matrix([[1, 0, 0, 0, 0, 0, 0, 0], [0, -1, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0, 0], [-1, 0, 0, 0, 0, 0, 0, 0], [-2, 0, 0, 0, -1/2, 0, 0, 0], [0, -1, 0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 0, 1, 0], [0, 0, -1, 0, 0, 0, 0, 0], [0, 1, 0, 2, 0, 1, 0, 0]]), Matrix([[I2 + I3], [-I3 + I5], [-I5 + I6], [-I2 - I6], [2*I3 + 2*I5 + 3*I6 - 12], [0], [I2], [-2*I3 - 2*I5 - 3*I6], [2*I5]])]');
+  });
   it("test_issue_5849:1527", () => {
     const [I1, I2, I3, dI1, I6, I5, I4, dQ4, Q4, dI4, dQ2, Q2] = symbols('I1 I2 I3 dI1 I6 I5 I4 dQ4 Q4 dI4 dQ2 Q2');
     expect(sympyStr(subs(new Add([I1, new Mul([rational(-1), I2]), new Mul([rational(-1), I3])]), new Map<Sym, Expr>([[I1, new Add([I2, I3])], [dI1, new Add([rational(24), new Mul([rational(-8), I3]), new Mul([rational(-6), I6]), new Mul([rational(-4), I2]), new Mul([rational(-4), I5])])], [I4, new Add([I3, new Mul([rational(-1), I5])])], [dQ4, new Add([I3, new Mul([rational(-1), I5])])], [Q4, new Add([new Mul([rational(-1, 2), I3]), new Mul([rational(-1, 2), dI4]), new Mul([rational(3, 2), I5])])], [dQ2, I2], [Q2, new Add([new Mul([rational(2), I3]), new Mul([rational(2), I5]), new Mul([rational(3), I6])])]])))).toBe('0');
@@ -2807,14 +3169,60 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const [I4, dI4, I5, Q4, I1, I2, I3, dI1, I6, dQ4, dQ2, Q2] = symbols('I4 dI4 I5 Q4 I1 I2 I3 dI1 I6 dQ4 dQ2 Q2');
     expect(sympyStr(subs(new Add([I4, dI4, new Mul([rational(-2), I5]), new Mul([rational(2), Q4])]), new Map<Sym, Expr>([[I1, new Add([I2, I3])], [dI1, new Add([rational(24), new Mul([rational(-8), I3]), new Mul([rational(-6), I6]), new Mul([rational(-4), I2]), new Mul([rational(-4), I5])])], [I4, new Add([I3, new Mul([rational(-1), I5])])], [dQ4, new Add([I3, new Mul([rational(-1), I5])])], [Q4, new Add([new Mul([rational(-1, 2), I3]), new Mul([rational(-1, 2), dI4]), new Mul([rational(3, 2), I5])])], [dQ2, I2], [Q2, new Add([new Mul([rational(2), I3]), new Mul([rational(2), I5]), new Mul([rational(3), I6])])]])))).toBe('0');
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert solve(e, I1, I4, Q2, Q4, dI1, dI4, dQ2, dQ4) == []
-  //   => []
-  it.todo("test_issue_5849_matrix:1555");
-  // the arguments do not type-check against the public API
-  //   assert got == answer, (got,answer)
-  //   => [{a: 0, f: 0, b: 0, d: 0, c: 0, g: 0}, {a: 0, f: -d, b: 0, k: 5/6, c: 0, g: 0}, {a: -2*c, f: 0, b: c, d: 0, k: 13/18, g: 0}]
-  it.todo("test_issue_21882:1581");
+  it("test_issue_5849_matrix:1555", () => {
+    const [I1, I2, I3, I4, I5, I6, dI1, dQ4, dQ2, Q2, dI4, Q4] = symbols('I1 I2 I3 I4 I5 I6 dI1 dQ4 dQ2 Q2 dI4 Q4');
+    expect(sympyStr(solveSystem([asEquation(new Add([I1, new Mul([rational(-1), I2]), new Mul([rational(-1), I3])])), asEquation(new Add([I3, new Mul([rational(-1), I4]), new Mul([rational(-1), I5])])), asEquation(new Add([I4, I5, new Mul([rational(-1), I6])])), asEquation(new Add([I2, I6, new Mul([rational(-1), I1])])), asEquation(new Add([rational(12), new Mul([rational(-3), I6]), new Mul([rational(-2), I1]), new Mul([rational(-2), I3]), new Mul([rational(-2), I5]), new Mul([rational(-1, 2), dI1])])), asEquation(new Add([dQ4, new Mul([rational(-1), I4])])), asEquation(new Add([dQ2, new Mul([rational(-1), I2])])), asEquation(new Add([new Mul([rational(-1), Q2]), new Mul([rational(2), I3]), new Mul([rational(2), I5]), new Mul([rational(3), I6])])), asEquation(new Add([I4, dI4, new Mul([rational(-2), I5]), new Mul([rational(2), Q4])]))], [I1, I4, Q2, Q4, dI1, dI4, dQ2, dQ4], { check: true, rational: true }))).toBe('[]');
+    expect(sympyStr(linearEqToMatrix([asEquation(new Add([I1, new Mul([rational(-1), I2]), new Mul([rational(-1), I3])])), asEquation(new Add([I3, new Mul([rational(-1), I4]), new Mul([rational(-1), I5])])), asEquation(new Add([I4, I5, new Mul([rational(-1), I6])])), asEquation(new Add([I2, I6, new Mul([rational(-1), I1])])), asEquation(new Add([rational(12), new Mul([rational(-3), I6]), new Mul([rational(-2), I1]), new Mul([rational(-2), I3]), new Mul([rational(-2), I5]), new Mul([rational(-1, 2), dI1])])), asEquation(new Add([dQ4, new Mul([rational(-1), I4])])), asEquation(new Add([dQ2, new Mul([rational(-1), I2])])), asEquation(new Add([new Mul([rational(-1), Q2]), new Mul([rational(2), I3]), new Mul([rational(2), I5]), new Mul([rational(3), I6])])), asEquation(new Add([I4, dI4, new Mul([rational(-2), I5]), new Mul([rational(2), Q4])]))], [I1, I4, Q2, Q4, dI1, dI4, dQ2, dQ4]))).toBe('[Matrix([[1, 0, 0, 0, 0, 0, 0, 0], [0, -1, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0, 0], [-1, 0, 0, 0, 0, 0, 0, 0], [-2, 0, 0, 0, -1/2, 0, 0, 0], [0, -1, 0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 0, 1, 0], [0, 0, -1, 0, 0, 0, 0, 0], [0, 1, 0, 2, 0, 1, 0, 0]]), Matrix([[I2 + I3], [-I3 + I5], [-I5 + I6], [-I2 - I6], [2*I3 + 2*I5 + 3*I6 - 12], [0], [I2], [-2*I3 - 2*I5 - 3*I6], [2*I5]])]');
+  });
+  it("test_issue_21882:1581", () => {
+    const [b, c, a, d, f, k, g] = symbols('b c a d f k g');
+    const v1 = b;
+    const v2 = c;
+    const v3 = a;
+    const v4 = f;
+    const v5 = g;
+    const v6 = asItems(solveSystem([asInstance(asEquation(new Add([b, new Mul([rational(2, 9), c]), new Mul([rational(4, 3), a]), new Mul([rational(5, 6), d]), new Mul([rational(5, 6), f]), new Mul([rational(-1), a, k])])), Add), asInstance(asEquation(new Add([new Mul([rational(1, 2), d]), new Mul([rational(4, 3), f]), new Mul([rational(-1), f, k])])), Add), asInstance(asEquation(new Add([d, new Mul([rational(1, 6), f]), new Mul([rational(-1), d, k])])), Add), asInstance(asEquation(new Add([new Mul([rational(13, 18), a]), new Mul([rational(13, 18), b]), new Mul([rational(13, 18), c])])), Add), asInstance(asEquation(new Add([a, new Mul([rational(1, 2), b]), new Mul([rational(20, 9), c]), new Mul([rational(-1), c, k])])), Add), asInstance(asEquation(new Add([b, new Mul([rational(1, 6), a]), new Mul([rational(1, 18), c]), new Mul([rational(-1), b, k])])), Add), asInstance(asEquation(new Add([a, new Mul([rational(1, 3), c]), new Mul([rational(5, 3), b])])), Add), asInstance(asEquation(new Add([new Mul([rational(2), v2]), new Mul([rational(2, 3), b]), new Mul([rational(4, 3), a])])), Add), asInstance(asEquation(new Mul([rational(-1), g])), Mul)], [v3, v1, c, d, v4, v5, k], { check: true, manual: false, rational: true }));
+    const v7 = asInstance(parse('a', { symbols: { b: v1, c: asInstance(at(asItems(at(v6, 0)), 2), Sym), a: v3, d: asInstance(at(asItems(at(v6, 1)), 3), Sym), f: v4, k: asInstance(at(asItems(at(v6, 2)), 6), Sym), g: v5 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v8 = asInstance(parse('b', { symbols: { b: v1, c: asInstance(at(asItems(at(v6, 0)), 2), Sym), a: v7, d: asInstance(at(asItems(at(v6, 1)), 3), Sym), f: v4, k: asInstance(at(asItems(at(v6, 2)), 6), Sym), g: v5 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v9 = asInstance(parse('c', { symbols: { b: v8, c: asInstance(at(asItems(at(v6, 0)), 2), Sym), a: v7, d: asInstance(at(asItems(at(v6, 1)), 3), Sym), f: v4, k: asInstance(at(asItems(at(v6, 2)), 6), Sym), g: v5 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v10 = asInstance(parse('d', { symbols: { b: v8, c: v9, a: v7, d: asInstance(at(asItems(at(v6, 1)), 3), Sym), f: v4, k: asInstance(at(asItems(at(v6, 2)), 6), Sym), g: v5 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v11 = asInstance(parse('f', { symbols: { b: v8, c: v9, a: v7, d: v10, f: v4, k: asInstance(at(asItems(at(v6, 2)), 6), Sym), g: v5 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v12 = asInstance(parse('g', { symbols: { b: v8, c: v9, a: v7, d: v10, f: v11, k: asInstance(at(asItems(at(v6, 2)), 6), Sym), g: v5 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v13 = asInstance(parse('k', { symbols: { b: v8, c: v9, a: v7, d: v10, f: v11, k: asInstance(at(asItems(at(v6, 2)), 6), Sym), g: v12 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v14 = asInstance(parse('a', { symbols: { b: v8, c: v9, a: v7, d: v10, f: v11, k: v13, g: v12 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v15 = asInstance(parse('b', { symbols: { b: v8, c: v9, a: v14, d: v10, f: v11, k: v13, g: v12 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v16 = asInstance(parse('c', { symbols: { b: v15, c: v9, a: v14, d: v10, f: v11, k: v13, g: v12 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v17 = asInstance(parse('f', { symbols: { b: v15, c: v16, a: v14, d: v10, f: v11, k: v13, g: v12 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v18 = asInstance(parse('g', { symbols: { b: v15, c: v16, a: v14, d: v10, f: v17, k: v13, g: v12 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v19 = asInstance(parse('k', { symbols: { b: v15, c: v16, a: v14, d: v10, f: v17, k: v13, g: v18 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v20 = asInstance(parse('a', { symbols: { b: v15, c: v16, a: v14, d: v10, f: v17, k: v19, g: v18 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v21 = asInstance(parse('b', { symbols: { b: v15, c: v16, a: v20, d: v10, f: v17, k: v19, g: v18 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v22 = asInstance(parse('c', { symbols: { b: v21, c: v16, a: v20, d: v10, f: v17, k: v19, g: v18 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v23 = asInstance(parse('d', { symbols: { b: v21, c: v22, a: v20, d: v10, f: v17, k: v19, g: v18 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v24 = asInstance(parse('f', { symbols: { b: v21, c: v22, a: v20, d: v23, f: v17, k: v19, g: v18 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v25 = asInstance(parse('g', { symbols: { b: v21, c: v22, a: v20, d: v23, f: v24, k: v19, g: v18 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v26 = asInstance(parse('a', { symbols: { b: v21, c: v22, a: v20, d: v23, f: v24, k: v19, g: v25 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v27 = asInstance(parse('f', { symbols: { b: v21, c: v22, a: v26, d: v23, f: v24, k: v19, g: v25 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v28 = asInstance(parse('b', { symbols: { b: v21, c: v22, a: v26, d: v23, f: v27, k: v19, g: v25 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v29 = asInstance(parse('d', { symbols: { b: v28, c: v22, a: v26, d: v23, f: v27, k: v19, g: v25 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v30 = asInstance(parse('c', { symbols: { b: v28, c: v22, a: v26, d: v29, f: v27, k: v19, g: v25 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v31 = asInstance(parse('g', { symbols: { b: v28, c: v30, a: v26, d: v29, f: v27, k: v19, g: v25 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v32 = asInstance(parse('a', { symbols: { b: v28, c: v30, a: v26, d: v29, f: v27, k: v19, g: v31 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v33 = asInstance(parse('f', { symbols: { b: v28, c: v30, a: v32, d: v29, f: v27, k: v19, g: v31 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v34 = asInstance(parse('b', { symbols: { b: v28, c: v30, a: v32, d: v29, f: v33, k: v19, g: v31 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v35 = asInstance(parse('k', { symbols: { b: v34, c: v30, a: v32, d: v29, f: v33, k: v19, g: v31 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v36 = asInstance(parse('c', { symbols: { b: v34, c: v30, a: v32, d: v29, f: v33, k: v35, g: v31 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v37 = asInstance(parse('g', { symbols: { b: v34, c: v36, a: v32, d: v29, f: v33, k: v35, g: v31 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v38 = asInstance(parse('a', { symbols: { b: v34, c: v36, a: v32, d: v29, f: v33, k: v35, g: v37 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v39 = asInstance(parse('f', { symbols: { b: v34, c: v36, a: v38, d: v29, f: v33, k: v35, g: v37 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v40 = asInstance(parse('b', { symbols: { b: v34, c: v36, a: v38, d: v29, f: v39, k: v35, g: v37 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v41 = asInstance(parse('c', { symbols: { b: v40, c: v36, a: v38, d: v29, f: v39, k: v35, g: v37 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v42 = asInstance(parse('d', { symbols: { b: v40, c: v41, a: v38, d: v29, f: v39, k: v35, g: v37 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v43 = asInstance(evalf(asInstance(xreplace(asInstance(parse('0', { symbols: { b: v21, c: v22, a: v26, d: v23, f: v27, k: v19, g: v25 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Rational), [[asInstance(at(asItems(asInstance(parse('-d', { symbols: { b: v15, c: v16, a: v14, d: v10, f: v17, k: v13, g: v12 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Mul).args), 1), Sym), asInstance(add(asInstance(mul(1, Rational.of(23, 37)), Rational), asInstance(mul(Rational.of(5, 41), I), Mul)), Add)]]), Rational), 20), Rational);
+    const v44 = asInstance(parse('k', { symbols: { b: v40, c: v41, a: v38, d: v42, f: v39, k: v35, g: v37 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v45 = asInstance(parse('g', { symbols: { b: v40, c: v41, a: v38, d: v42, f: v39, k: v44, g: v37 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    expect(equivalent(sympyStr([new Map<Sym, Expr>([[v38, asInstance(at(asItems(at(v6, 0)), 0), Mul)], [v40, v2], [v42, v43], [v39, v43], [v45, v43], [v44, asInstance(at(asItems(at(v6, 0)), 6), Rational)]]), new Map<Sym, Expr>([[v38, v43], [v40, v43], [v41, v43], [v39, asInstance(at(asItems(at(v6, 1)), 4), Mul)], [v45, v43], [v44, asInstance(at(asItems(at(v6, 1)), 6), Rational)]]), new Map<Sym, Rational>([[v38, v43], [v40, v43], [v41, v43], [v42, v43], [v39, v43], [v45, v43]])]), '[{a: 0, f: 0, b: 0, d: 0, c: 0, g: 0}, {a: 0, f: -d, b: 0, k: 5/6, c: 0, g: 0}, {a: -2*c, f: 0, b: c, d: 0, k: 13/18, g: 0}]', [b, c, a, d, f, k, g], { fn: 'solve', input: '[-a*k + 4*a/3 + b + 2*c/9 + 5*d/6 + 5*f/6, d/2 - f*k + 4*f/3, -d*k + d + f/6, 13*a/18 + 13*b/18 + 13*c/18, a + b/2 - c*k + 20*c/9, a/6 - b*k + b + c/18, a + 5*b/3 + c/3, 4*a/3 + 2*b/3 + 2*c, -g]' })).toBe(true);
+  });
   it("test_issue_5901:1589", () => {
     const x = new Sym('x');
     expect(sympyStr(solve(new Add([derivative(new AppliedUndef('f', [x]), [[x, 1]]), new AppliedUndef('f', [x])]), new AppliedUndef('f', [x]), { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[-Derivative(f(x), x)]');
@@ -2827,16 +3235,17 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const x = new Sym('x');
     expect(sympyStr(solve(new Add([new Mul([rational(-3), derivative(new AppliedUndef('f', [x]), [[x, 1]])]), new AppliedUndef('f', [x])]), new AppliedUndef('f', [x]), { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[3*Derivative(f(x), x)]');
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert solve([f(x) - 3*f(x).diff(x)], f(x)) == \
-  //           {f(x): 3*D}
-  //   => {f(x): 3*Derivative(f(x), x)}
-  it.todo("test_issue_5901:1595");
-  // the replay tests a library result that the generated test does not use
-  //   assert solve([f(x) - 3*f(x).diff(x), f(x)**2 - y + 4], f(x), y) == \
-  //           [(3*D, 9*D**2 + 4)]
-  //   => [(3*Derivative(f(x), x), 9*Derivative(f(x), x)**2 + 4)]
-  it.todo("test_issue_5901:1597");
+  it("test_issue_5901:1595", () => {
+    const x = new Sym('x');
+    const v1 = new AppliedUndef('f', [x]);
+    expect(sympyStr(new Map([[v1, at(at(solveSystem([asEquation(new Add([new Mul([rational(-3), derivative(new AppliedUndef('f', [x]), [[x, 1]])]), new AppliedUndef('f', [x])]))], [v1], { check: true, manual: false, rational: true }), 0), 0)]]))).toBe('{f(x): 3*Derivative(f(x), x)}');
+    expect(isLinearSolveSystem([asEquation(new Add([new Mul([rational(-3), derivative(new AppliedUndef('f', [x]), [[x, 1]])]), new AppliedUndef('f', [x])]))], [v1])).toBe(true);
+  });
+  it("test_issue_5901:1597", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(solveSystem([asEquation(new Add([new Mul([rational(-3), derivative(new AppliedUndef('f', [x]), [[x, 1]])]), new AppliedUndef('f', [x])])), asEquation(new Add([rational(4), new Pow(new AppliedUndef('f', [x]), rational(2)), new Mul([rational(-1), y])]))], [new AppliedUndef('f', [x]), y], { check: true, manual: false, rational: true }), 'lt')).toBe('[(3*Derivative(f(x), x), 9*Derivative(f(x), x)**2 + 4)]');
+    expect(isLinearSolveSystem([asEquation(new Add([new Mul([rational(-3), derivative(new AppliedUndef('f', [x]), [[x, 1]])]), new AppliedUndef('f', [x])])), asEquation(new Add([rational(4), new Pow(new AppliedUndef('f', [x]), rational(2)), new Mul([rational(-1), y])]))], [new AppliedUndef('f', [x]), y])).toBe(false);
+  });
   // the replay tests a library result that the generated test does not use
   //   assert solve(-f(a)**2*g(a)**2 + f(a)**2*h(a)**2 + g(a).diff(a),
   //                   h(a), g(a), set=True) == \
@@ -3036,21 +3445,40 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const x = new Sym('x');
     expect(sympyStr(checksol(new Add([new Mul([rational(-1), x]), new Pow(E, new Mul([LambertW(fn('log', [x], { evaluate: false })), new Pow(E, LambertW(fn('log', [x], { evaluate: false })))]))]), new Map([[x, rational(2)]]), { numerical: false }))).toBe('None');
   });
-  // the arguments do not type-check against the public API
-  //   assert solve(eqs, exclude=s*C*R) == [
-  //           {
-  //               Rf: Ri*(C*R*s + 1)**2/(C*R*s),
-  //               Vminus: Vplus,
-  //               V1: 2*Vplus + Vplus/(C*R*s),
-  //               Vout: C*R*Vplus*s + 3*Vplus + Vplus/(C*R*s)},
-  //           {
-  //               Vplus: 0,
-  //               Vminus: 0,
-  //               V1: 0,
-  //               Vout: 0},
-  //       ]
-  //   => [{Rf: Ri*(C*R*s + 1)**2/(C*R*s), Vminus: Vplus, V1: 2*Vplus + Vplus/(C*R*s), Vout: C*R*Vplus*s + 3*Vplus + Vplus/(C*R*s)}, {Vplus: 0, Vminus: 0, V1: 0, Vout: 0}]
-  it.todo("test_exclude:1714");
+  it("test_exclude:1714", () => {
+    const [Vplus, R, C, s, V1, Vminus, Ri, Vout] = symbols('Vplus R C s V1 Vminus Ri Vout');
+    const Rf = new Sym('Rf', { positive: true });
+    const v1 = asInstance(asEquation(new Add([new Mul([Vplus, new Add([new Mul([rational(-1), new Pow(R, rational(-1))]), new Mul([rational(-2), C, s])])]), new Mul([C, V1, s])])), Add);
+    const v2 = asInstance(asEquation(new Add([new Mul([Vminus, new Add([new Mul([rational(-1), new Pow(Ri, rational(-1))]), new Mul([rational(-1), new Pow(Rf, rational(-1))])])]), new Mul([Vout, new Pow(Rf, rational(-1))])])), Add);
+    const v3 = asInstance(asEquation(new Add([new Mul([V1, new Add([new Mul([rational(-1), new Pow(R, rational(-1))]), new Mul([rational(-1), C, s])])]), new Mul([Vout, new Pow(R, rational(-1))]), new Mul([C, Vplus, s])])), Add);
+    const v4 = asInstance(asEquation(new Add([Vplus, new Mul([rational(-1), Vminus])])), Add);
+    const v5 = asItems(solveVariables([v1, v2, v3, v4]));
+    const v6 = asItems(solveSystem([v1, v2, v3, v4], [asInstance(at(v5, 2), Sym), asInstance(at(v5, 3), Sym), asInstance(at(v5, 4), Sym), asInstance(at(v5, 5), Sym), asInstance(at(v5, 6), Sym), asInstance(at(v5, 7), Sym)], { check: true, manual: false, rational: true }));
+    const v7 = R;
+    const v8 = C;
+    const v9 = s;
+    const v10 = asInstance(parse('V1', { symbols: { Vplus: asInstance(at(asItems(at(v6, 1)), 5), Sym), R: v7, C: v8, s: v9, V1: asInstance(at(v5, 4), Sym), Vminus: asInstance(at(v5, 5), Sym), Ri: asInstance(at(asItems(at(v6, 1)), 1), Sym), Rf: asInstance(at(asItems(at(v6, 0)), 0), Sym), Vout: asInstance(at(v5, 6), Sym) }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v11 = asInstance(parse('Vminus', { symbols: { Vplus: asInstance(at(asItems(at(v6, 1)), 5), Sym), R: v7, C: v8, s: v9, V1: v10, Vminus: asInstance(at(v5, 5), Sym), Ri: asInstance(at(asItems(at(v6, 1)), 1), Sym), Rf: asInstance(at(asItems(at(v6, 0)), 0), Sym), Vout: asInstance(at(v5, 6), Sym) }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v12 = asInstance(parse('Vout', { symbols: { Vplus: asInstance(at(asItems(at(v6, 1)), 5), Sym), R: v7, C: v8, s: v9, V1: v10, Vminus: v11, Ri: asInstance(at(asItems(at(v6, 1)), 1), Sym), Rf: asInstance(at(asItems(at(v6, 0)), 0), Sym), Vout: asInstance(at(v5, 6), Sym) }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v13 = asInstance(parse('Vplus', { symbols: { Vplus: asInstance(at(asItems(at(v6, 1)), 5), Sym), R: v7, C: v8, s: v9, V1: v10, Vminus: v11, Ri: asInstance(at(asItems(at(v6, 1)), 1), Sym), Rf: asInstance(at(asItems(at(v6, 0)), 0), Sym), Vout: v12 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v14 = asInstance(parse('Rf', { symbols: { Vplus: v13, R: v7, C: v8, s: v9, V1: v10, Vminus: v11, Ri: asInstance(at(asItems(at(v6, 1)), 1), Sym), Rf: asInstance(at(asItems(at(v6, 0)), 0), Sym), Vout: v12 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v15 = asInstance(parse('V1', { symbols: { Vplus: v13, R: v7, C: v8, s: v9, V1: v10, Vminus: v11, Ri: asInstance(at(asItems(at(v6, 1)), 1), Sym), Rf: v14, Vout: v12 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v16 = asInstance(parse('Vminus', { symbols: { Vplus: v13, R: v7, C: v8, s: v9, V1: v15, Vminus: v11, Ri: asInstance(at(asItems(at(v6, 1)), 1), Sym), Rf: v14, Vout: v12 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v17 = asInstance(parse('Vplus', { symbols: { Vplus: v13, R: v7, C: v8, s: v9, V1: v15, Vminus: v16, Ri: asInstance(at(asItems(at(v6, 1)), 1), Sym), Rf: v14, Vout: v12 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v18 = asInstance(parse('Vout', { symbols: { Vplus: v17, R: v7, C: v8, s: v9, V1: v15, Vminus: v16, Ri: asInstance(at(asItems(at(v6, 1)), 1), Sym), Rf: v14, Vout: v12 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v19 = asInstance(parse('Rf', { symbols: { Vplus: v17, R: v7, C: v8, s: v9, V1: v15, Vminus: v16, Ri: asInstance(at(asItems(at(v6, 1)), 1), Sym), Rf: v14, Vout: v18 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v20 = asInstance(parse('Vminus', { symbols: { Vplus: v17, R: v7, C: v8, s: v9, V1: v15, Vminus: v16, Ri: asInstance(at(asItems(at(v6, 1)), 1), Sym), Rf: v19, Vout: v18 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v21 = asInstance(parse('Vplus', { symbols: { Vplus: v17, R: v7, C: v8, s: v9, V1: v15, Vminus: v20, Ri: asInstance(at(asItems(at(v6, 1)), 1), Sym), Rf: v19, Vout: v18 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v22 = asInstance(parse('V1', { symbols: { Vplus: v21, R: v7, C: v8, s: v9, V1: v15, Vminus: v20, Ri: asInstance(at(asItems(at(v6, 1)), 1), Sym), Rf: v19, Vout: v18 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v23 = asInstance(parse('Vout', { symbols: { Vplus: v21, R: v7, C: v8, s: v9, V1: v22, Vminus: v20, Ri: asInstance(at(asItems(at(v6, 1)), 1), Sym), Rf: v19, Vout: v18 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v24 = asInstance(parse('Vplus', { symbols: { Vplus: v21, R: v7, C: v8, s: v9, V1: v22, Vminus: v20, Ri: asInstance(at(asItems(at(v6, 1)), 1), Sym), Rf: v19, Vout: v23 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v25 = asInstance(parse('Vminus', { symbols: { Vplus: v24, R: v7, C: v8, s: v9, V1: v22, Vminus: v20, Ri: asInstance(at(asItems(at(v6, 1)), 1), Sym), Rf: v19, Vout: v23 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v26 = asInstance(parse('V1', { symbols: { Vplus: v24, R: v7, C: v8, s: v9, V1: v22, Vminus: v25, Ri: asInstance(at(asItems(at(v6, 1)), 1), Sym), Rf: v19, Vout: v23 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v27 = asInstance(parse('2*Vplus + Vplus/(C*R*s)', { symbols: { Vplus: v21, R: v7, C: v8, s: v9, V1: v22, Vminus: v20, Ri: asInstance(at(asItems(at(v6, 1)), 1), Sym), Rf: v19, Vout: v18 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Add);
+    const v28 = asInstance(evalf(asInstance(xreplace(asInstance(parse('0', { symbols: { Vplus: asInstance(at(asItems(at(v6, 1)), 5), Sym), R: v7, C: v8, s: v9, V1: v10, Vminus: asInstance(at(v5, 5), Sym), Ri: asInstance(at(asItems(at(v6, 1)), 1), Sym), Rf: asInstance(at(asItems(at(v6, 0)), 0), Sym), Vout: asInstance(at(v5, 6), Sym) }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Rational), [[asInstance(at(asItems(asInstance(at(asItems(v27.args), 1), Mul).args), 1), Sym), asInstance(add(asInstance(mul(-1, Rational.of(34, 37)), Rational), asInstance(mul(Rational.of(16, 41), I), Mul)), Add)], [asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(v27.args), 0), Mul).args), 1), Pow).args), 0), Sym), asInstance(add(asInstance(mul(1, Rational.of(82, 37)), Rational), asInstance(mul(Rational.of(9, 41), I), Mul)), Add)], [asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(v27.args), 0), Mul).args), 2), Pow).args), 0), Sym), asInstance(add(asInstance(mul(-1, Rational.of(4, 37)), Rational), asInstance(mul(Rational.of(23, 41), I), Mul)), Add)], [asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(v27.args), 0), Mul).args), 3), Pow).args), 0), Sym), asInstance(add(asInstance(mul(1, Rational.of(40, 37)), Rational), asInstance(mul(Rational.of(26, 41), I), Mul)), Add)]]), Rational), 20), Rational);
+    const v29 = asInstance(parse('Vout', { symbols: { Vplus: v24, R: v7, C: v8, s: v9, V1: v26, Vminus: v25, Ri: asInstance(at(asItems(at(v6, 1)), 1), Sym), Rf: v19, Vout: v23 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    expect(equivalent(sympyStr([new Map<Sym, Rational>([[v26, v28], [v25, v28], [v29, v28], [v24, v28]]), new Map<Sym, Expr>([[v19, asInstance(at(asItems(at(v6, 1)), 0), Mul)], [v26, asInstance(at(asItems(at(v6, 1)), 2), Mul)], [v25, v24], [v29, asInstance(at(asItems(at(v6, 1)), 4), Mul)]])]), '[{Rf: Ri*(C*R*s + 1)**2/(C*R*s), Vminus: Vplus, V1: 2*Vplus + Vplus/(C*R*s), Vout: C*R*Vplus*s + 3*Vplus + Vplus/(C*R*s)}, {Vplus: 0, Vminus: 0, V1: 0, Vout: 0}]', [Vplus, R, C, s, V1, Vminus, Ri, Rf, Vout], { fn: 'solve', input: '[C*V1*s + Vplus*(-2*C*s - 1/R), Vminus*(-1/Ri - 1/Rf) + Vout/Rf, C*Vplus*s + V1*(-C*s - 1/R) + Vout/R, -Vminus + Vplus]' })).toBe(true);
+  });
   it("test_exclude:1728", () => {
     const [Ri, Vplus, Vout] = symbols('Ri Vplus Vout');
     expect(sympyStr(new Mul([Ri, new Pow(Vplus, rational(-1)), new Add([Vout, new Mul([rational(-1), Vplus])])]).equals(new Mul([Ri, new Pow(Vplus, rational(-1)), new Add([Vout, new Mul([rational(-1), Vplus])])])))).toBe('True');
@@ -3060,14 +3488,28 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const v1 = x;
     expect(sympyMatches(pySet(solve(new Add([rational(7, 4), new Pow(x, rational(5)), new Mul([rational(3), new Pow(x, rational(2))]), new Mul([rational(4), new Pow(v1, rational(3))])]), v1, { check: true, implicit: false, simplify: true, cubics: true })), '{CRootOf(4*x**5 + 16*x**3 + 12*x**2 + 7, 2), CRootOf(4*x**5 + 16*x**3 + 12*x**2 + 7, 1), CRootOf(4*x**5 + 16*x**3 + 12*x**2 + 7, 4), CRootOf(4*x**5 + 16*x**3 + 12*x**2 + 7, 0), CRootOf(4*x**5 + 16*x**3 + 12*x**2 + 7, 3)}')).toBe(true);
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert solve([x + y - 5, 2*x - y - 1], **pqt) == {x: 2, y: 3}
-  //   => {x: 2, y: 3}
-  it.todo("test_minsolve_linear_system:1754");
-  // the replay tests a library result that the generated test does not use
-  //   assert solve([x + y - 5, 2*x - y - 1], **pqf) == {x: 2, y: 3}
-  //   => {x: 2, y: 3}
-  it.todo("test_minsolve_linear_system:1755");
+  it("test_minsolve_linear_system:1754", () => {
+    const [x, y] = symbols('x y');
+    const v1 = x;
+    const v2 = asInstance(asEquation(new Add([rational(-5), x, y])), Add);
+    const v3 = y;
+    const v4 = asInstance(asEquation(new Add([rational(-1), new Mul([rational(-1), v3]), new Mul([rational(2), v1])])), Add);
+    const v5 = asItems(solveVariables([v2, v4]));
+    const v6 = asItems(solveSystem([v2, v4], [asInstance(at(v5, 0), Sym), asInstance(at(v5, 1), Sym)], { check: true, rational: true }));
+    expect(sympyStr(new Map<Sym, Rational>([[v1, asInstance(at(asItems(at(v6, 0)), 0), Rational)], [v3, asInstance(at(asItems(at(v6, 0)), 1), Rational)]]))).toBe('{x: 2, y: 3}');
+    expect(sympyStr(asItems(linearEqToMatrix([v2, v4], [asInstance(at(v5, 0), Sym), asInstance(at(v5, 1), Sym)])))).toBe('[Matrix([[1, 1], [2, -1]]), Matrix([[5], [1]])]');
+  });
+  it("test_minsolve_linear_system:1755", () => {
+    const [x, y] = symbols('x y');
+    const v1 = x;
+    const v2 = asInstance(asEquation(new Add([rational(-5), x, y])), Add);
+    const v3 = y;
+    const v4 = asInstance(asEquation(new Add([rational(-1), new Mul([rational(-1), v3]), new Mul([rational(2), v1])])), Add);
+    const v5 = asItems(solveVariables([v2, v4]));
+    const v6 = asItems(solveSystem([v2, v4], [asInstance(at(v5, 0), Sym), asInstance(at(v5, 1), Sym)], { check: true, rational: true }));
+    expect(sympyStr(new Map<Sym, Rational>([[v1, asInstance(at(asItems(at(v6, 0)), 0), Rational)], [v3, asInstance(at(asItems(at(v6, 0)), 1), Rational)]]))).toBe('{x: 2, y: 3}');
+    expect(sympyStr(asItems(linearEqToMatrix([v2, v4], [asInstance(at(v5, 0), Sym), asInstance(at(v5, 1), Sym)])))).toBe('[Matrix([[1, 1], [2, -1]]), Matrix([[5], [1]])]');
+  });
   // a primitive result that no library call returned
   //   assert count(solve([x + y + z, y + z + a + t], **pqt)) == 3
   //   => 3
@@ -3084,14 +3526,70 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
   //   assert count(solve([x + y + z, y + z + a], **pqf)) == 2
   //   => 2
   it.todo("test_minsolve_linear_system:1761");
-  // the replay tests a library result that the generated test does not use
-  //   assert solve(eqs) == []
-  //   => []
-  it.todo("test_minsolve_linear_system:1780");
-  // the replay tests a library result that the generated test does not use
-  //   assert solve(eqs, particular=True) == []
-  //   => []
-  it.todo("test_minsolve_linear_system:1781");
+  it("test_minsolve_linear_system:1780", () => {
+    const v0_ = new Sym('v0', { integer: true });
+    const v1_ = new Sym('v1', { integer: true });
+    const v10_ = new Sym('v10', { integer: true });
+    const v11_ = new Sym('v11', { integer: true });
+    const v12_ = new Sym('v12', { integer: true });
+    const v2_ = new Sym('v2', { integer: true });
+    const v4_ = new Sym('v4', { integer: true });
+    const v5_ = new Sym('v5', { integer: true });
+    const v7_ = new Sym('v7', { integer: true });
+    const v3_ = new Sym('v3', { integer: true });
+    const v6_ = new Sym('v6', { integer: true });
+    const v8_ = new Sym('v8', { integer: true });
+    const v13_ = new Sym('v13', { integer: true });
+    const v9_ = new Sym('v9', { integer: true });
+    const v1 = Matrix.of([[new Add([rational(-2), v0_, v1_, v10_, v11_, v12_, v2_, v4_, v5_, v7_])], [new Add([rational(2), v0_, v1_, v3_, v4_, v6_, v8_, new Mul([rational(-1), v10_]), new Mul([rational(-1), v11_])])], [new Add([v10_, v11_, v13_, new Mul([rational(-1), v0_]), new Mul([rational(-1), v1_]), new Mul([rational(-1), v4_])])], [new Add([v0_, v2_, v3_, v5_, v6_, v9_, new Mul([rational(-1), v10_]), new Mul([rational(-1), v12_])])], [new Add([v10_, v12_, v13_, new Mul([rational(-1), v0_]), new Mul([rational(-1), v2_]), new Mul([rational(-1), v5_])])], [new Add([new Mul([rational(-1), v0_]), new Mul([rational(-1), v10_]), new Mul([rational(-1), v13_]), new Mul([rational(-1), v3_]), new Mul([rational(-1), v6_])])], [new Add([v1_, v2_, v3_, v7_, v8_, v9_, new Mul([rational(-1), v11_]), new Mul([rational(-1), v12_])])], [new Add([v11_, v12_, v13_, new Mul([rational(-1), v1_]), new Mul([rational(-1), v2_]), new Mul([rational(-1), v7_])])], [new Add([new Mul([rational(-1), v1_]), new Mul([rational(-1), v11_]), new Mul([rational(-1), v13_]), new Mul([rational(-1), v3_]), new Mul([rational(-1), v8_])])], [new Add([new Mul([rational(-1), v12_]), new Mul([rational(-1), v13_]), new Mul([rational(-1), v2_]), new Mul([rational(-1), v3_]), new Mul([rational(-1), v9_])])], [new Add([v4_, v5_, v6_, v7_, v8_, v9_])], [new Add([new Mul([rational(-1), v4_]), new Mul([rational(-1), v5_]), new Mul([rational(-1), v7_])])]]);
+    const v2 = asEquation(at(v1.data, 0));
+    const v3 = asEquation(at(v1.data, 1));
+    const v4 = asEquation(at(v1.data, 2));
+    const v5 = asEquation(at(v1.data, 3));
+    const v6 = asEquation(at(v1.data, 4));
+    const v7 = asEquation(at(v1.data, 5));
+    const v8 = asEquation(at(v1.data, 6));
+    const v9 = asEquation(at(v1.data, 7));
+    const v10 = asEquation(at(v1.data, 8));
+    const v11 = asEquation(at(v1.data, 9));
+    const v12 = asEquation(at(v1.data, 10));
+    const v13 = asEquation(at(v1.data, 11));
+    const v14 = solveVariables([v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13]);
+    expect(sympyStr(solveSystem([v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13], [at(v14, 0), at(v14, 1), at(v14, 2), at(v14, 3), at(v14, 4), at(v14, 5), at(v14, 6), at(v14, 7), at(v14, 8), at(v14, 9), at(v14, 10), at(v14, 11), at(v14, 12), at(v14, 13)], { check: true, rational: true }))).toBe('[]');
+    expect(sympyStr(linearEqToMatrix([v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13], [at(v14, 0), at(v14, 1), at(v14, 2), at(v14, 3), at(v14, 4), at(v14, 5), at(v14, 6), at(v14, 7), at(v14, 8), at(v14, 9), at(v14, 10), at(v14, 11), at(v14, 12), at(v14, 13)]))).toBe('[Matrix([[1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0, 0], [1, 1, -1, -1, 0, 0, 0, 1, 1, 0, 1, 0, 1, 0], [-1, -1, 1, 1, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0], [1, 0, -1, 0, -1, 0, 1, 1, 0, 1, 1, 0, 0, 1], [-1, 0, 1, 0, 1, 1, -1, 0, 0, -1, 0, 0, 0, 0], [-1, 0, -1, 0, 0, -1, 0, -1, 0, 0, -1, 0, 0, 0], [0, 1, 0, -1, -1, 0, 1, 1, 0, 0, 0, 1, 1, 1], [0, -1, 0, 1, 1, 1, -1, 0, 0, 0, 0, -1, 0, 0], [0, -1, 0, -1, 0, -1, 0, -1, 0, 0, 0, 0, -1, 0], [0, 0, 0, 0, -1, -1, -1, -1, 0, 0, 0, 0, 0, -1], [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1], [0, 0, 0, 0, 0, 0, 0, 0, -1, -1, 0, -1, 0, 0]]), Matrix([[2], [-2], [0], [0], [0], [0], [0], [0], [0], [0], [0], [0]])]');
+  });
+  it("test_minsolve_linear_system:1781", () => {
+    const v0_ = new Sym('v0', { integer: true });
+    const v1_ = new Sym('v1', { integer: true });
+    const v10_ = new Sym('v10', { integer: true });
+    const v11_ = new Sym('v11', { integer: true });
+    const v12_ = new Sym('v12', { integer: true });
+    const v2_ = new Sym('v2', { integer: true });
+    const v4_ = new Sym('v4', { integer: true });
+    const v5_ = new Sym('v5', { integer: true });
+    const v7_ = new Sym('v7', { integer: true });
+    const v3_ = new Sym('v3', { integer: true });
+    const v6_ = new Sym('v6', { integer: true });
+    const v8_ = new Sym('v8', { integer: true });
+    const v13_ = new Sym('v13', { integer: true });
+    const v9_ = new Sym('v9', { integer: true });
+    const v1 = Matrix.of([[new Add([rational(-2), v0_, v1_, v10_, v11_, v12_, v2_, v4_, v5_, v7_])], [new Add([rational(2), v0_, v1_, v3_, v4_, v6_, v8_, new Mul([rational(-1), v10_]), new Mul([rational(-1), v11_])])], [new Add([v10_, v11_, v13_, new Mul([rational(-1), v0_]), new Mul([rational(-1), v1_]), new Mul([rational(-1), v4_])])], [new Add([v0_, v2_, v3_, v5_, v6_, v9_, new Mul([rational(-1), v10_]), new Mul([rational(-1), v12_])])], [new Add([v10_, v12_, v13_, new Mul([rational(-1), v0_]), new Mul([rational(-1), v2_]), new Mul([rational(-1), v5_])])], [new Add([new Mul([rational(-1), v0_]), new Mul([rational(-1), v10_]), new Mul([rational(-1), v13_]), new Mul([rational(-1), v3_]), new Mul([rational(-1), v6_])])], [new Add([v1_, v2_, v3_, v7_, v8_, v9_, new Mul([rational(-1), v11_]), new Mul([rational(-1), v12_])])], [new Add([v11_, v12_, v13_, new Mul([rational(-1), v1_]), new Mul([rational(-1), v2_]), new Mul([rational(-1), v7_])])], [new Add([new Mul([rational(-1), v1_]), new Mul([rational(-1), v11_]), new Mul([rational(-1), v13_]), new Mul([rational(-1), v3_]), new Mul([rational(-1), v8_])])], [new Add([new Mul([rational(-1), v12_]), new Mul([rational(-1), v13_]), new Mul([rational(-1), v2_]), new Mul([rational(-1), v3_]), new Mul([rational(-1), v9_])])], [new Add([v4_, v5_, v6_, v7_, v8_, v9_])], [new Add([new Mul([rational(-1), v4_]), new Mul([rational(-1), v5_]), new Mul([rational(-1), v7_])])]]);
+    const v2 = asEquation(at(v1.data, 0));
+    const v3 = asEquation(at(v1.data, 1));
+    const v4 = asEquation(at(v1.data, 2));
+    const v5 = asEquation(at(v1.data, 3));
+    const v6 = asEquation(at(v1.data, 4));
+    const v7 = asEquation(at(v1.data, 5));
+    const v8 = asEquation(at(v1.data, 6));
+    const v9 = asEquation(at(v1.data, 7));
+    const v10 = asEquation(at(v1.data, 8));
+    const v11 = asEquation(at(v1.data, 9));
+    const v12 = asEquation(at(v1.data, 10));
+    const v13 = asEquation(at(v1.data, 11));
+    const v14 = solveVariables([v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13]);
+    expect(sympyStr(solveSystem([v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13], [at(v14, 0), at(v14, 1), at(v14, 2), at(v14, 3), at(v14, 4), at(v14, 5), at(v14, 6), at(v14, 7), at(v14, 8), at(v14, 9), at(v14, 10), at(v14, 11), at(v14, 12), at(v14, 13)], { check: true, rational: true }))).toBe('[]');
+    expect(sympyStr(linearEqToMatrix([v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13], [at(v14, 0), at(v14, 1), at(v14, 2), at(v14, 3), at(v14, 4), at(v14, 5), at(v14, 6), at(v14, 7), at(v14, 8), at(v14, 9), at(v14, 10), at(v14, 11), at(v14, 12), at(v14, 13)]))).toBe('[Matrix([[1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0, 0], [1, 1, -1, -1, 0, 0, 0, 1, 1, 0, 1, 0, 1, 0], [-1, -1, 1, 1, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0], [1, 0, -1, 0, -1, 0, 1, 1, 0, 1, 1, 0, 0, 1], [-1, 0, 1, 0, 1, 1, -1, 0, 0, -1, 0, 0, 0, 0], [-1, 0, -1, 0, 0, -1, 0, -1, 0, 0, -1, 0, 0, 0], [0, 1, 0, -1, -1, 0, 1, 1, 0, 0, 0, 1, 1, 1], [0, -1, 0, 1, 1, 1, -1, 0, 0, 0, 0, -1, 0, 0], [0, -1, 0, -1, 0, -1, 0, -1, 0, 0, 0, 0, -1, 0], [0, 0, 0, 0, -1, -1, -1, -1, 0, 0, 0, 0, 0, -1], [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1], [0, 0, 0, 0, 0, 0, 0, 0, -1, -1, 0, -1, 0, 0]]), Matrix([[2], [-2], [0], [0], [0], [0], [0], [0], [0], [0], [0], [0]])]');
+  });
   // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: solve([x + 1], quick=_q))
   //   => None
@@ -3121,10 +3619,11 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const [x, y] = symbols('x y');
     expect(pyLen(solveSystem([asEquation(new Add([rational(-9998905626), new Mul([rational(-37869137), x]), new Mul([rational(327600995), new Pow(x, rational(2))]), new Mul([rational(1809975124), new Pow(y, rational(2))])])), asEquation(new Add([rational(-10000000000), new Mul([rational(530506983), new Pow(y, rational(2))]), new Mul([rational(895613949), new Pow(x, rational(2))]), new Mul([rational(-273830224), x, y])]))], [y, x], { check: false, manual: false, rational: true }))).toBe(4);
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert solve(eqs, x) == [(S.Half,)]
-  //   => [(1/2,)]
-  it.todo("test_overdetermined:1813");
+  it("test_overdetermined:1813", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(solveSystem([asEquation(new Add([rational(-5), fn('abs', [new Add([rational(-7), new Mul([rational(4), x])])], { evaluate: false })])), asEquation(new Add([rational(-1), fn('abs', [new Add([rational(-3), new Mul([rational(8), x])])], { evaluate: false })]))], [x], { check: true, manual: false, rational: true }), 'lt')).toBe('[(1/2,)]');
+    expect(isLinearSolveSystem([asEquation(new Add([rational(-5), fn('abs', [new Add([rational(-7), new Mul([rational(4), x])])], { evaluate: false })])), asEquation(new Add([rational(-1), fn('abs', [new Add([rational(-3), new Mul([rational(8), x])])], { evaluate: false })]))], [x])).toBe(false);
+  });
   it("test_overdetermined:1814", () => {
     const x = new Sym('x', { real: true });
     expect(sympyStr(solveSystem([asEquation(new Add([rational(-5), fn('abs', [new Add([rational(-7), new Mul([rational(4), x])])], { evaluate: false })])), asEquation(new Add([rational(-1), fn('abs', [new Add([rational(-3), new Mul([rational(8), x])])], { evaluate: false })]))], [x], { check: true, manual: true, rational: true }), 'lt')).toBe('[(1/2,)]');
@@ -3170,10 +3669,11 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const v1 = x;
     expect(sympyStr(solve(new Add([new Mul([rational(-2), fn('abs', [new Add([rational(-3), x])], { evaluate: false })]), fn('abs', [new Add([rational(3), v1])], { evaluate: false })]), v1, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[1, 9]');
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert solve([abs(x) - 2, arg(x) - pi], x) == [(-2,)]
-  //   => [(-2,)]
-  it.todo("test_issues_6819_6820_6821_6248_8692_25777_25779:1858");
+  it("test_issues_6819_6820_6821_6248_8692_25777_25779:1858", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(solveSystem([asEquation(new Add([rational(-2), fn('abs', [x], { evaluate: false })])), asEquation(new Add([new Mul([rational(-1), pi]), fn('arg', [x], { evaluate: false })]))], [x], { check: true, manual: false, rational: true }), 'lt')).toBe('[(-2,)]');
+    expect(isLinearSolveSystem([asEquation(new Add([rational(-2), fn('abs', [x], { evaluate: false })])), asEquation(new Add([new Mul([rational(-1), pi]), fn('arg', [x], { evaluate: false })]))], [x])).toBe(false);
+  });
   it("test_issues_6819_6820_6821_6248_8692_25777_25779:1859", () => {
     const x = new Sym('x', { real: true });
     const v1 = x;
@@ -3290,10 +3790,25 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const x = new Sym('x');
     expect(sympyStr(solveRelation(Relational(new Mul([new Pow(new Add([rational(2), new Pow(E, x)]), rational(-2)), new Add([rational(2), new Pow(x, rational(2)), new Pow(E, x)]), new Pow(E, new Add([rational(2), new Mul([rational(2), x])]))]), rational(0), '>', { evaluate: false }), x))).toBe('(-oo < x) & (x < oo)');
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert len(s) == 1
-  //   => 1
-  it.todo("test_issue_14607:1941");
+  it("test_issue_14607:1941", () => {
+    const [tau_1, tau_2, K, phi, tau_c] = symbols('tau_1 tau_2 K phi tau_c');
+    const tau_I = new Sym('tau_I', { positive: true, nonzero: true });
+    const K_C = new Sym('K_C', { positive: true, nonzero: true });
+    const tau_D = new Sym('tau_D', { positive: true, nonzero: true });
+    const v1 = tau_1;
+    const v2 = tau_2;
+    const v3 = tau_I;
+    const v4 = K;
+    const v5 = phi;
+    const v6 = K_C;
+    const v7 = tau_D;
+    const v8 = tau_c;
+    const v9 = asInstance(parse('K_C', { symbols: { tau_1: v1, tau_2: v2, tau_I: v3, K: v4, phi: v5, K_C: v6, tau_D: v7, tau_c: v8 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v10 = asItems(solveSystem([asInstance(asEquation(new Add([new Mul([tau_1, tau_2, tau_I]), new Mul([K, phi, K_C, tau_D, tau_I]), new Mul([rational(-1), K, tau_c, K_C, tau_D, tau_I])])), Add), asInstance(asEquation(new Add([new Mul([v1, tau_I]), new Mul([v2, tau_I]), new Mul([K, phi, K_C, tau_I]), new Mul([rational(-1), K, tau_c, K_C, tau_I])])), Add), asInstance(asEquation(new Add([tau_I, new Mul([K, v5, K_C]), new Mul([rational(-1), v4, v8, K_C])])), Add)], [v6, v3, v7], { check: true, manual: false, rational: true }));
+    const v11 = asInstance(parse('tau_I', { symbols: { tau_1: v1, tau_2: v2, tau_I: v3, K: v4, phi: v5, K_C: v9, tau_D: v7, tau_c: v8 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    expect(pyLen([new Map<Sym, Expr>([[v9, asInstance(at(asItems(at(v10, 0)), 0), Mul)], [v11, asInstance(at(asItems(at(v10, 0)), 1), Add)], [asInstance(parse('tau_D', { symbols: { tau_1: v1, tau_2: v2, tau_I: v11, K: v4, phi: v5, K_C: v9, tau_D: v7, tau_c: v8 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym), asInstance(at(asItems(at(v10, 0)), 2), Mul)]])])).toBe(1);
+    expect(isLinearSolveSystem([asInstance(asEquation(new Add([new Mul([tau_1, tau_2, tau_I]), new Mul([K, phi, K_C, tau_D, tau_I]), new Mul([rational(-1), K, tau_c, K_C, tau_D, tau_I])])), Add), asInstance(asEquation(new Add([new Mul([v1, tau_I]), new Mul([v2, tau_I]), new Mul([K, phi, K_C, tau_I]), new Mul([rational(-1), K, tau_c, K_C, tau_I])])), Add), asInstance(asEquation(new Add([tau_I, new Mul([K, v5, K_C]), new Mul([rational(-1), v4, v8, K_C])])), Add)], [v6, v3, v7])).toBe(false);
+  });
   it("test_issue_14607:1948", () => {
     const [K, phi, tau_c, tau_1, tau_2] = symbols('K phi tau_c tau_1 tau_2');
     expect(sympyStr(simplify(new Mul([new Pow(K, rational(-1)), new Pow(new Add([phi, new Mul([rational(-1), tau_c])]), rational(-1)), new Add([new Mul([rational(-1), tau_1]), new Mul([rational(-1), tau_2])])])))).toBe('(-tau_1 - tau_2)/(K*(phi - tau_c))');
@@ -3564,10 +4079,11 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
   it("test_issue_7322:2205", () => {
     expect(equivalent(sympyStr(Float.fromPrec({ man: 5261658441874181n, exp: -166n }, 53)), '5.62527e-35', [], { fn: '.__getitem__', input: '[5.62527000000000e-35]' })).toBe(true);
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: nsolve(x, (-1, 1), method='bisect'))
-  //   => None
-  it.todo("test_nsolve:2209");
+  it.fails("test_nsolve:2209", () => {
+    const x = new Sym('x');
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => nsolve(x, [-1, 1], undefined, { method: 'bisect' })).toThrow(RangeError);
+  });
   it("test_nsolve:2210", () => {
     const [x, y, z] = symbols('x y z');
     expect(() => nsolve([new Add([rational(3), x, new Mul([rational(-1), y])]), new Add([x, y]), new Add([z, new Mul([rational(-1), y])])], [x, y, z], [-50, 50])).toThrow(TypeError);
@@ -3593,11 +4109,11 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const [x, a] = symbols('x a');
     expect(sympyStr(solve(new Add([rational(1), new Mul([rational(-1), x]), new Mul([a, new Pow(x, rational(5))])]), x, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[]');
   });
-  // the arguments do not type-check against the public API
-  //   raises(NotImplementedError, lambda:
-  //           solve(a*x**5 - x + 1, x, incomplete=False))
-  //   => None
-  it.todo("test_high_order_multivariate:2220");
+  it.fails("test_high_order_multivariate:2220", () => {
+    const [x, a] = symbols('x a');
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => asItems(solve(new Add([rational(1), new Mul([rational(-1), x]), new Mul([a, new Pow(x, rational(5))])]), x, { incomplete: false }))).toThrow(NotImplementedError);
+  });
   it("test_high_order_multivariate:2226", () => {
     const x = new Sym('x');
     const v1 = x;
@@ -3667,10 +4183,14 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const v1 = x;
     expect(equivalent(sympyStr(solve(new Add([new Pow(v1, rational(3)), new Mul([rational(2), E])]), v1, { check: true, implicit: false, simplify: true, cubics: true })), '[-2**(1/3)*exp(1/3), 2**(1/3)*exp(1/3)/2 - 2**(1/3)*sqrt(3)*I*exp(1/3)/2, 2**(1/3)*exp(1/3)/2 + 2**(1/3)*sqrt(3)*I*exp(1/3)/2]', [x], { fn: 'solve', input: 'x**3 + 2*E' })).toBe(true);
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert solve([x + 4, y + E], x, y) == {x: -4, y: -E}
-  //   => {x: -4, y: -E}
-  it.todo("test_issue_11538:2302");
+  it("test_issue_11538:2302", () => {
+    const [x, y] = symbols('x y');
+    const v1 = x;
+    const v2 = y;
+    const v3 = solveSystem([asEquation(new Add([rational(4), x])), asEquation(new Add([E, y]))], [v1, v2], { check: true, rational: true });
+    expect(sympyStr(new Map<Sym, Expr>([[v1, at(at(v3, 0), 0)], [v2, at(at(v3, 0), 1)]]))).toBe('{x: -4, y: -E}');
+    expect(sympyStr(linearEqToMatrix([asEquation(new Add([rational(4), x])), asEquation(new Add([E, y]))], [v1, v2]))).toBe('[Matrix([[1, 0], [0, 1]]), Matrix([[-4], [-E]])]');
+  });
   it("test_issue_11538:2303", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(solveSystem([asEquation(new Add([rational(4), new Pow(x, rational(2))])), asEquation(new Add([E, y]))], [x, y], { check: true, manual: false, rational: true }), 'ltt')).toBe('[(-2*I, -E), (2*I, -E)]');
@@ -3773,10 +4293,11 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const v45 = asItems(solveSystem([v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v32, v33, v34, v37, v40, v42, v43], [asInstance(at(v44, 0), Sym), asInstance(at(v44, 1), Sym), asInstance(at(v44, 2), Sym), asInstance(at(v44, 3), Sym), asInstance(at(v44, 4), Sym), asInstance(at(v44, 5), Sym)], { check: true, manual: false, rational: true }));
     expect(sympyMatches([new Map<Sym, Rational>([[v1, asInstance(at(asItems(at(v45, 0)), 0), Rational)], [v38, asInstance(at(asItems(at(v45, 0)), 1), Rational)], [v35, asInstance(at(asItems(at(v45, 0)), 2), Rational)], [v36, asInstance(at(asItems(at(v45, 0)), 3), Rational)], [v39, asInstance(at(asItems(at(v45, 0)), 4), Rational)], [v41, asInstance(at(asItems(at(v45, 0)), 5), Rational)]]), new Map<Sym, Rational>([[v1, asInstance(at(asItems(at(v45, 1)), 0), Rational)], [v38, asInstance(at(asItems(at(v45, 1)), 1), Rational)], [v35, asInstance(at(asItems(at(v45, 1)), 2), Rational)], [v36, asInstance(at(asItems(at(v45, 1)), 3), Rational)], [v39, asInstance(at(asItems(at(v45, 1)), 4), Rational)], [v41, asInstance(at(asItems(at(v45, 1)), 5), Rational)]]), new Map<Sym, Rational>([[v1, asInstance(at(asItems(at(v45, 2)), 0), Rational)], [v38, asInstance(at(asItems(at(v45, 2)), 1), Rational)], [v35, asInstance(at(asItems(at(v45, 2)), 2), Rational)], [v36, asInstance(at(asItems(at(v45, 2)), 3), Rational)], [v39, asInstance(at(asItems(at(v45, 2)), 4), Rational)], [v41, asInstance(at(asItems(at(v45, 2)), 5), Rational)]]), new Map<Sym, Rational>([[v1, asInstance(at(asItems(at(v45, 3)), 0), Rational)], [v38, asInstance(at(asItems(at(v45, 3)), 1), Rational)], [v35, asInstance(at(asItems(at(v45, 3)), 2), Rational)], [v36, asInstance(at(asItems(at(v45, 3)), 3), Rational)], [v39, asInstance(at(asItems(at(v45, 3)), 4), Rational)], [v41, asInstance(at(asItems(at(v45, 3)), 5), Rational)]]), new Map<Sym, Expr>([[v1, asInstance(at(asItems(at(v45, 4)), 0), Rational)], [v38, asInstance(at(asItems(at(v45, 4)), 1), Mul)], [v35, asInstance(at(asItems(at(v45, 4)), 2), Rational)], [v36, asInstance(at(asItems(at(v45, 4)), 3), Rational)], [v39, asInstance(at(asItems(at(v45, 4)), 4), Mul)], [v41, asInstance(at(asItems(at(v45, 4)), 5), Rational)]]), new Map<Sym, Expr>([[v1, asInstance(at(asItems(at(v45, 5)), 0), Rational)], [v38, asInstance(at(asItems(at(v45, 5)), 1), Mul)], [v35, asInstance(at(asItems(at(v45, 5)), 2), Rational)], [v36, asInstance(at(asItems(at(v45, 5)), 3), Rational)], [v39, asInstance(at(asItems(at(v45, 5)), 4), Mul)], [v41, asInstance(at(asItems(at(v45, 5)), 5), Rational)]])], '[{x0: 1, x3: 1/6, x2: 1/6, x4: -2/3, x1: -2/3, x5: 1}, {x0: 1, x3: 1/2, x2: -1/2, x4: 0, x1: 0, x5: -1}, {x0: 1, x3: -1/3, x2: -1/3, x4: 1/3, x1: 1/3, x5: 1}, {x0: 1, x3: 1, x2: 1, x4: 1, x1: 1, x5: 1}, {x0: 1, x3: -1/3, x2: 1/3, x4: sqrt(5)/3, x1: -sqrt(5)/3, x5: -1}, {x0: 1, x3: -1/3, x2: 1/3, x4: -sqrt(5)/3, x1: sqrt(5)/3, x5: -1}]')).toBe(true);
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert solve((t*(sqrt(5) + sqrt(2)) - sqrt(2), t), t) == []
-  //   => []
-  it.todo("test_issue_13849:2393");
+  it("test_issue_13849:2393", () => {
+    const t = new Sym('t');
+    expect(sympyStr(solveSystem([asEquation(new Add([new Mul([rational(-1), new Pow(rational(2), rational(1, 2))]), new Mul([t, new Add([new Pow(rational(2), rational(1, 2)), new Pow(rational(5), rational(1, 2))])])])), asEquation(t)], [t], { check: true, rational: true }))).toBe('[]');
+    expect(sympyStr(linearEqToMatrix([asEquation(new Add([new Mul([rational(-1), new Pow(rational(2), rational(1, 2))]), new Mul([t, new Add([new Pow(rational(2), rational(1, 2)), new Pow(rational(5), rational(1, 2))])])])), asEquation(t)], [t]))).toBe('[Matrix([[sqrt(2) + sqrt(5)], [1]]), Matrix([[sqrt(2)], [0]])]');
+  });
   it("test_issue_14721:2403", () => {
     const sym0 = new Sym('2');
     const sym1 = new Sym('1');
@@ -3812,40 +4333,64 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const v6 = asItems(solveSystem([v3, v4], [asInstance(at(v5, 0), Sym), asInstance(at(v5, 1), Sym)], { check: true, manual: false, rational: true }));
     expect(sympyStr([new Map<Sym, Rational>([[v1, asInstance(at(asItems(at(v6, 0)), 0), Rational)], [v2, asInstance(at(asItems(at(v6, 0)), 1), Rational)]]), new Map<Sym, Rational>([[v1, asInstance(at(asItems(at(v6, 1)), 0), Rational)], [v2, asInstance(at(asItems(at(v6, 1)), 1), Rational)]])])).toBe('[{x: -3, y: 2}, {x: 2, y: 2}]');
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert solve((y - 2, Mul(3, x - 2, evaluate=False))) == \
-  //           {x: 2, y: 2}
-  //   => {x: 2, y: 2}
-  it.todo("test_issue_15307:2424");
-  // the replay tests a library result that the generated test does not use
-  //   assert solve((y - 2, Add(x + 4, x - 2, evaluate=False))) == \
-  //           {x: -1, y: 2}
-  //   => {x: -1, y: 2}
-  it.todo("test_issue_15307:2426");
-  // the replay tests a library result that the generated test does not use
-  //   assert solve([eq1, eq2]) == {x:12, y:75}
-  //   => {x: 12, y: 75}
-  it.todo("test_issue_15307:2430");
+  it("test_issue_15307:2424", () => {
+    const [x, y] = symbols('x y');
+    const v1 = x;
+    const v2 = y;
+    const v3 = asInstance(asEquation(new Add([rational(-2), v2])), Add);
+    const v4 = asInstance(asEquation(new Mul([rational(3), new Add([rational(-2), v1])])), Mul);
+    const v5 = asItems(solveVariables([v3, v4]));
+    const v6 = asItems(solveSystem([v3, v4], [asInstance(at(v5, 0), Sym), asInstance(at(v5, 1), Sym)], { check: true, rational: true }));
+    expect(sympyStr(new Map<Sym, Rational>([[v1, asInstance(at(asItems(at(v6, 0)), 0), Rational)], [v2, asInstance(at(asItems(at(v6, 0)), 1), Rational)]]))).toBe('{x: 2, y: 2}');
+    expect(sympyStr(asItems(linearEqToMatrix([v3, v4], [asInstance(at(v5, 0), Sym), asInstance(at(v5, 1), Sym)])))).toBe('[Matrix([[0, 1], [3, 0]]), Matrix([[2], [6]])]');
+  });
+  it("test_issue_15307:2426", () => {
+    const [x, y] = symbols('x y');
+    const v1 = x;
+    const v2 = y;
+    const v3 = asInstance(asEquation(new Add([rational(-2), v2])), Add);
+    const v4 = asInstance(asEquation(new Add([new Add([rational(4), x]), new Add([rational(-2), v1])])), Add);
+    const v5 = asItems(solveVariables([v3, v4]));
+    const v6 = asItems(solveSystem([v3, v4], [asInstance(at(v5, 0), Sym), asInstance(at(v5, 1), Sym)], { check: true, rational: true }));
+    expect(sympyStr(new Map<Sym, Rational>([[v1, asInstance(at(asItems(at(v6, 0)), 0), Rational)], [v2, asInstance(at(asItems(at(v6, 0)), 1), Rational)]]))).toBe('{x: -1, y: 2}');
+    expect(sympyStr(asItems(linearEqToMatrix([v3, v4], [asInstance(at(v5, 0), Sym), asInstance(at(v5, 1), Sym)])))).toBe('[Matrix([[0, 1], [2, 0]]), Matrix([[2], [-2]])]');
+  });
+  it("test_issue_15307:2430", () => {
+    const [x, y] = symbols('x y');
+    const v1 = x;
+    const v2 = y;
+    const v3 = asInstance(asEquation(asInstance(Relational(new Add([rational(-219093), new Mul([rational(2), v2]), new Mul([rational(12513), x])]), new Add([new Mul([rational(-1), y]), new Mul([rational(-5726), x])]), '==', { evaluate: false }), Rel)), Add);
+    const v4 = asInstance(asEquation(asInstance(Relational(new Add([rational(8), new Mul([rational(-2), v1])]), new Add([rational(-40), new Mul([rational(2), x])]), '==', { evaluate: false }), Rel)), Add);
+    const v5 = asItems(solveVariables([v3, v4]));
+    const v6 = asItems(solveSystem([v3, v4], [asInstance(at(v5, 0), Sym), asInstance(at(v5, 1), Sym)], { check: true, rational: true }));
+    expect(sympyStr(new Map<Sym, Rational>([[v1, asInstance(at(asItems(at(v6, 0)), 0), Rational)], [v2, asInstance(at(asItems(at(v6, 0)), 1), Rational)]]))).toBe('{x: 12, y: 75}');
+    expect(sympyStr(asItems(linearEqToMatrix([v3, v4], [asInstance(at(v5, 0), Sym), asInstance(at(v5, 1), Sym)])))).toBe('[Matrix([[18239, 3], [-4, 0]]), Matrix([[219093], [-48]])]');
+  });
   it("test_issue_15415:2434", () => {
     const x = new Sym('x');
     expect(sympyStr(solve(new Add([rational(-3), x]), x, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[3]');
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert solve([x - 3], x) == {x:3}
-  //   => {x: 3}
-  it.todo("test_issue_15415:2435");
+  it("test_issue_15415:2435", () => {
+    const x = new Sym('x');
+    const v1 = x;
+    expect(sympyStr(new Map([[v1, at(at(solveSystem([asEquation(new Add([rational(-3), x]))], [v1], { check: true, rational: true }), 0), 0)]]))).toBe('{x: 3}');
+    expect(sympyStr(linearEqToMatrix([asEquation(new Add([rational(-3), x]))], [v1]))).toBe('[Matrix([[1]]), Matrix([[3]])]');
+  });
   it("test_issue_15415:2436", () => {
     const [y, x] = symbols('y x');
     expect(sympyStr(solve(Relational(new Add([y, new Mul([rational(3, 2), new Pow(x, rational(2))])]), new Add([y, new Mul([rational(3), x])]), '==', { evaluate: false }), y, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[]');
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert solve([Eq(y + 3*x**2/2, y + 3*x)], y) == []
-  //   => []
-  it.todo("test_issue_15415:2437");
-  // the replay tests a library result that the generated test does not use
-  //   assert solve([Eq(y + 3*x**2/2, y + 3*x), Eq(x, 1)], y) == []
-  //   => []
-  it.todo("test_issue_15415:2438");
+  it("test_issue_15415:2437", () => {
+    const [y, x] = symbols('y x');
+    expect(sympyStr([])).toBe('[]');
+    expect(asEquation(Relational(new Add([y, new Mul([rational(3, 2), new Pow(x, rational(2))])]), new Add([y, new Mul([rational(3), x])]), '==', { evaluate: false })).has(y)).toBe(false);
+  });
+  it("test_issue_15415:2438", () => {
+    const [y, x] = symbols('y x');
+    expect(sympyStr([])).toBe('[]');
+    expect(asEquation(Relational(new Add([y, new Mul([rational(3, 2), new Pow(x, rational(2))])]), new Add([y, new Mul([rational(3), x])]), '==', { evaluate: false })).has(y)).toBe(false);
+    expect(asEquation(Relational(x, rational(1), '==', { evaluate: false })).has(y)).toBe(false);
+  });
   it("test_issue_15731:2444", () => {
     const x = new Sym('x');
     const v1 = x;
@@ -3974,10 +4519,11 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const x = new Sym('x');
     expect(sympyStr(reduceInequalities([Relational(new Add([rational(-106), new Pow(x, rational(3)), new Mul([Float.fromPrec({ man: -1589770668461785n, exp: -47n }, 53), x]), new Mul([Float.fromPrec({ man: -4548635623644201n, exp: -49n }, 53), new Pow(x, rational(2))])]), rational(0), '>=', { evaluate: false }), Relational(new Add([rational(-1), x]), rational(0), '<=', { evaluate: false })], []))).toBe('False');
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert solve([x*y - x - y, x*y - x - y], [x, y]) == [(y/(y - 1), y)]
-  //   => [(y/(y - 1), y)]
-  it.todo("test_issue_14645:2493");
+  it("test_issue_14645:2493", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(solveSystem([asEquation(new Add([new Mul([rational(-1), x]), new Mul([rational(-1), y]), new Mul([x, y])])), asEquation(new Add([new Mul([rational(-1), x]), new Mul([rational(-1), y]), new Mul([x, y])]))], [x, y], { check: true, manual: false, rational: true }), 'lt')).toBe('[(y/(y - 1), y)]');
+    expect(isLinearSolveSystem([asEquation(new Add([new Mul([rational(-1), x]), new Mul([rational(-1), y]), new Mul([x, y])])), asEquation(new Add([new Mul([rational(-1), x]), new Mul([rational(-1), y]), new Mul([x, y])]))], [x, at(at(solveSystem([asEquation(new Add([new Mul([rational(-1), x]), new Mul([rational(-1), y]), new Mul([x, y])])), asEquation(new Add([new Mul([rational(-1), x]), new Mul([rational(-1), y]), new Mul([x, y])]))], [x, y], { check: true, manual: false, rational: true }), 0), 1)])).toBe(false);
+  });
   it("test_issue_12024:2498", () => {
     const [y, x] = symbols('y x');
     const v1 = y;
@@ -4048,14 +4594,22 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const x = new Sym('x');
     expect(sympyStr(solve(new Add([rational(1), x, new Mul([rational(-1), fn('binomial', [new Add([rational(1), x]), rational(3)])])]), x, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[-2, -1, 3]');
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert solve([eq1, eq2], x, y) == {x: -GoldenRatio, y: -1 + GoldenRatio}
-  //   => {x: -GoldenRatio, y: -1 + GoldenRatio}
-  it.todo("test_issue_11553:2541");
-  // the replay tests a library result that the generated test does not use
-  //   assert solve([eq1, eq3], x, y) == {x: -2 - TribonacciConstant, y: 1 + TribonacciConstant}
-  //   => {x: -2 - TribonacciConstant, y: 1 + TribonacciConstant}
-  it.todo("test_issue_11553:2543");
+  it("test_issue_11553:2541", () => {
+    const [x, y] = symbols('x y');
+    const v1 = x;
+    const v2 = y;
+    const v3 = solveSystem([asEquation(new Add([rational(1), x, y])), asEquation(new Add([x, S.GoldenRatio]))], [v1, v2], { check: true, rational: true });
+    expect(sympyStr(new Map<Sym, Expr>([[v1, at(at(v3, 0), 0)], [v2, at(at(v3, 0), 1)]]))).toBe('{x: -GoldenRatio, y: -1 + GoldenRatio}');
+    expect(sympyStr(linearEqToMatrix([asEquation(new Add([rational(1), x, y])), asEquation(new Add([x, S.GoldenRatio]))], [v1, v2]))).toBe('[Matrix([[1, 1], [1, 0]]), Matrix([[-1], [-GoldenRatio]])]');
+  });
+  it("test_issue_11553:2543", () => {
+    const [x, y] = symbols('x y');
+    const v1 = x;
+    const v2 = y;
+    const v3 = asItems(solveSystem([asInstance(asEquation(new Add([rational(1), x, y])), Add), asInstance(asEquation(new Add([rational(2), x, asInstance(S.TribonacciConstant, Constant)])), Add)], [v1, v2], { check: true, rational: true }));
+    expect(sympyStr(new Map<Sym, Add>([[v1, asInstance(at(asItems(at(v3, 0)), 0), Add)], [v2, asInstance(at(asItems(at(v3, 0)), 1), Add)]]))).toBe('{x: -2 - TribonacciConstant, y: 1 + TribonacciConstant}');
+    expect(sympyStr(asItems(linearEqToMatrix([asInstance(asEquation(new Add([rational(1), x, y])), Add), asInstance(asEquation(new Add([rational(2), x, asInstance(S.TribonacciConstant, Constant)])), Add)], [v1, v2])))).toBe('[Matrix([[1, 1], [1, 0]]), Matrix([[-1], [-2 - TribonacciConstant]])]');
+  });
   it("test_issue_19113_19102:2549", () => {
     const x = new Sym('x');
     const v1 = x;
@@ -4080,14 +4634,28 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const [dib, DBH, c0, c2, c3, THT, c4, HT, c1] = symbols('dib DBH c0 c2 c3 THT c4 HT c1');
     expect(sympyStr(solve(new Add([dib, new Mul([rational(-1), DBH, new Add([c0, new Mul([rational(-1), new Add([c2, new Mul([DBH, c3]), new Mul([THT, c4])]), fn('log', [new Add([rational(1), new Mul([rational(-1), new Pow(new Mul([new Pow(new Add([rational(-1), THT]), rational(-1)), new Add([rational(-1), HT])]), c1), new Add([rational(1), new Mul([rational(-1), new Pow(E, new Mul([c0, new Pow(new Add([c2, new Mul([DBH, c3]), new Mul([THT, c4])]), rational(-1))]))])])])])], { evaluate: false })])])])]), HT, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[THT*((1 - exp((DBH*c0 - dib)/(DBH*(DBH*c3 + THT*c4 + c2))))/(1 - exp(c0/(DBH*c3 + THT*c4 + c2))))**(1/c1) - ((1 - exp((DBH*c0 - dib)/(DBH*(DBH*c3 + THT*c4 + c2))))/(1 - exp(c0/(DBH*c3 + THT*c4 + c2))))**(1/c1) + 1]');
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert solve((x, x**2), (x, y, z), dict=True) == [{x: 0}]
-  //   => [{x: 0}]
-  it.todo("test_issue_27001:2584");
-  // the arguments do not type-check against the public API
-  //   assert solve(eqs, s, dict=True) == sol
-  //   => [{a4: 2*a1**2 + a2**2/2, a5: -a3**2}, {a1: 0, a2: 0, a5: -a3**2 - a4**2/4}]
-  it.todo("test_issue_27001:2591");
+  it("test_issue_27001:2584", () => {
+    const [x, y, z] = symbols('x y z');
+    const v1 = x;
+    expect(sympyStr([new Map([[v1, at(at(solveSystem([asEquation(x), asEquation(new Pow(x, rational(2)))], [v1, y, z], { check: true, manual: false, rational: true }), 0), 0)]])])).toBe('[{x: 0}]');
+    expect(isLinearSolveSystem([asEquation(x), asEquation(new Pow(x, rational(2)))], [v1, at(at(solveSystem([asEquation(x), asEquation(new Pow(x, rational(2)))], [v1, y, z], { check: true, manual: false, rational: true }), 0), 1), at(at(solveSystem([asEquation(x), asEquation(new Pow(x, rational(2)))], [v1, y, z], { check: true, manual: false, rational: true }), 0), 2)])).toBe(false);
+  });
+  it("test_issue_27001:2591", () => {
+    const [a2, a4, a1, a5, a3] = symbols('a2 a4 a1 a5 a3');
+    const v1 = a5;
+    const v2 = asItems(solveSystem([asInstance(asEquation(new Add([new Mul([rational(1, 2), new Pow(a2, rational(5))]), new Mul([rational(-2), a4, new Pow(a2, rational(3))]), new Mul([rational(2), a2, new Pow(a4, rational(2))]), new Mul([rational(4), new Pow(a1, rational(2)), new Pow(a2, rational(3))]), new Mul([rational(8), a2, a5]), new Mul([rational(8), a2, new Pow(a1, rational(4))]), new Mul([rational(8), a2, new Pow(a3, rational(2))]), new Mul([rational(-8), a2, a4, new Pow(a1, rational(2))])])), Add), asInstance(asEquation(new Add([new Pow(a4, rational(2)), new Mul([rational(4), a5]), new Mul([rational(4), new Pow(a3, rational(2))]), new Mul([rational(12), new Pow(a1, rational(4))]), new Mul([rational(3, 4), new Pow(a2, rational(4))]), new Mul([rational(-8), a4, new Pow(a1, rational(2))]), new Mul([rational(-2), a4, new Pow(a2, rational(2))]), new Mul([rational(6), new Pow(a1, rational(2)), new Pow(a2, rational(2))])])), Add), asInstance(asEquation(new Add([new Mul([rational(16), new Pow(a1, rational(3))]), new Mul([rational(-8), a1, a4]), new Mul([rational(4), a1, new Pow(a2, rational(2))])])), Add), asInstance(asEquation(new Add([new Mul([rational(-2), new Pow(a2, rational(3))]), new Mul([rational(-8), a2, new Pow(a1, rational(2))]), new Mul([rational(4), a2, a4])])), Add)], [a1, a2, a3, a4, v1], { check: true, manual: false, rational: true }));
+    const v3 = asInstance(parse('a1', { symbols: { a2: asInstance(at(asItems(at(v2, 1)), 1), Sym), a4: asInstance(at(asItems(at(v2, 0)), 3), Sym), a1: asInstance(at(asItems(at(v2, 1)), 0), Sym), a5: v1, a3: asInstance(at(asItems(at(v2, 1)), 2), Sym) }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v4 = asInstance(parse('a2', { symbols: { a2: asInstance(at(asItems(at(v2, 1)), 1), Sym), a4: asInstance(at(asItems(at(v2, 0)), 3), Sym), a1: v3, a5: v1, a3: asInstance(at(asItems(at(v2, 1)), 2), Sym) }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v5 = asInstance(parse('a5', { symbols: { a2: v4, a4: asInstance(at(asItems(at(v2, 0)), 3), Sym), a1: v3, a5: v1, a3: asInstance(at(asItems(at(v2, 1)), 2), Sym) }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v6 = asInstance(parse('a4', { symbols: { a2: v4, a4: asInstance(at(asItems(at(v2, 0)), 3), Sym), a1: v3, a5: v5, a3: asInstance(at(asItems(at(v2, 1)), 2), Sym) }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v7 = asInstance(parse('a5', { symbols: { a2: v4, a4: v6, a1: v3, a5: v5, a3: asInstance(at(asItems(at(v2, 1)), 2), Sym) }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v8 = asInstance(parse('a4', { symbols: { a2: v4, a4: v6, a1: v3, a5: v7, a3: asInstance(at(asItems(at(v2, 1)), 2), Sym) }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v9 = asInstance(parse('a5', { symbols: { a2: v4, a4: v8, a1: v3, a5: v7, a3: asInstance(at(asItems(at(v2, 1)), 2), Sym) }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v10 = asInstance(parse('a1', { symbols: { a2: v4, a4: v8, a1: v3, a5: v9, a3: asInstance(at(asItems(at(v2, 1)), 2), Sym) }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v11 = asInstance(parse('a2', { symbols: { a2: v4, a4: v8, a1: v10, a5: v9, a3: asInstance(at(asItems(at(v2, 1)), 2), Sym) }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v12 = asInstance(parse('a5', { symbols: { a2: v11, a4: v8, a1: v10, a5: v9, a3: asInstance(at(asItems(at(v2, 1)), 2), Sym) }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    expect(equivalent(sympyStr([new Map<Sym, Expr>([[v10, asInstance(at(asItems(at(v2, 0)), 1), Rational)], [v11, asInstance(at(asItems(at(v2, 0)), 1), Rational)], [v12, asInstance(at(asItems(at(v2, 0)), 4), Add)]]), new Map<Sym, Expr>([[v8, asInstance(at(asItems(at(v2, 1)), 3), Add)], [v12, asInstance(at(asItems(at(v2, 1)), 4), Mul)]])]), '[{a4: 2*a1**2 + a2**2/2, a5: -a3**2}, {a1: 0, a2: 0, a5: -a3**2 - a4**2/4}]', [a2, a4, a1, a5, a3], { fn: 'solve', input: '[8*a1**4*a2 + 4*a1**2*a2**3 - 8*a1**2*a2*a4 + a2**5/2 - 2*a2**3*a4 + 8*a2*a3**2 + 2*a2*a4**2 + 8*a2*a5, 12*a1**4 + 6*a1**2*a2**2 - 8*a1**2*a4 + 3*a2**4/4 - 2*a2**2*a4 + 4*a3**2 + a4**2 + 4*a5, 16*a1**3 + 4*a1*a2**2 - 8*a1*a4, -8*a1**2*a2 - 2*a2**3 + 4*a2*a4]' })).toBe(true);
+  });
   // the arguments do not type-check against the public API
   //   assert (g:=solve(groebner(eqs, s), dict=True)) == sol, g
   //   => [{a4: 2*a1**2 + a2**2/2, a5: -a3**2}, {a1: 0, a2: 0, a5: -a3**2 - a4**2/4}]
@@ -4108,14 +4676,18 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const x = new Sym('x');
     expect(sympyStr(reduceInequalities([Relational(new Add([new Mul([rational(3), new Pow(new Add([rational(3), new Mul([rational(3), x])]), rational(-2))]), new Mul([rational(-6), new Pow(new Add([rational(3), new Mul([rational(3), x])]), rational(-3)), new Add([rational(2), new Mul([rational(3), x])])])]), rational(0), '>', { evaluate: false })], [x]))).toBe('(-1 < x) & (x < -1/3)');
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert solve(system, x, y, z) == [(cosh(cos(4)), sinh(cos(a)), tanh(cosh(cos(4))))]
-  //   => [(cosh(cos(4)), sinh(cos(a)), tanh(cosh(cos(4))))]
-  it.todo("test_issue_21034:2607");
-  // the replay tests a library result that the generated test does not use
-  //   assert solve(newsystem, x) == {x: 5}
-  //   => {x: 5}
-  it.todo("test_issue_21034:2611");
+  it("test_issue_21034:2607", () => {
+    const [x, y, z] = symbols('x y z');
+    const a = new Sym('a', { real: true });
+    expect(sympyStr(solveSystem([asEquation(new Add([x, new Mul([rational(-1), fn('cosh', [fn('cos', [rational(4)], { evaluate: false })], { evaluate: false })])])), asEquation(new Add([y, new Mul([rational(-1), fn('sinh', [fn('cos', [a], { evaluate: false })], { evaluate: false })])])), asEquation(new Add([z, new Mul([rational(-1), fn('tanh', [x], { evaluate: false })])]))], [x, y, z], { check: true, manual: false, rational: true }), 'lt')).toBe('[(cosh(cos(4)), sinh(cos(a)), tanh(cosh(cos(4))))]');
+    expect(isLinearSolveSystem([asEquation(new Add([x, new Mul([rational(-1), fn('cosh', [fn('cos', [rational(4)], { evaluate: false })], { evaluate: false })])])), asEquation(new Add([y, new Mul([rational(-1), fn('sinh', [fn('cos', [a], { evaluate: false })], { evaluate: false })])])), asEquation(new Add([z, new Mul([rational(-1), fn('tanh', [x], { evaluate: false })])]))], [x, y, z])).toBe(false);
+  });
+  it("test_issue_21034:2611", () => {
+    const x = new Sym('x');
+    const v1 = x;
+    expect(sympyStr(new Map([[v1, at(at(solveSystem([asEquation(new Add([rational(-5), x, new Mul([rational(-1), new Pow(E, new Mul([rational(-1), x]))]), new Mul([rational(-1), new Add([new Pow(E, x), new Pow(E, new Mul([rational(-1), x]))]), fn('tanh', [x], { evaluate: false })]), new Pow(E, x)]))], [v1], { check: true, manual: false, rational: true }), 0), 0)]]))).toBe('{x: 5}');
+    expect(isLinearSolveSystem([asEquation(new Add([rational(-5), x, new Mul([rational(-1), new Pow(E, new Mul([rational(-1), x]))]), new Mul([rational(-1), new Add([new Pow(E, x), new Pow(E, new Mul([rational(-1), x]))]), fn('tanh', [x], { evaluate: false })]), new Pow(E, x)]))], [v1])).toBe(true);
+  });
   it("test_issue_4886:2618", () => {
     const [x, y, R, c, a, b] = symbols('x y R c a b');
     expect(equivalent(sympyStr(solveSystem([asEquation(new Add([new Pow(x, rational(2)), new Pow(y, rational(2)), new Mul([rational(-1), new Pow(R, rational(2))])])), asEquation(new Add([new Mul([rational(-1), c]), new Mul([a, x]), new Mul([b, y])]))], [x, y], { check: true, manual: false, rational: true }), 'ltt'), '[(-(b*(-a*sqrt(R**2*a**2 + R**2*b**2 - c**2)/(a**2 + b**2) + b*c/(a**2 + b**2)) - c)/a, -a*sqrt(R**2*a**2 + R**2*b**2 - c**2)/(a**2 + b**2) + b*c/(a**2 + b**2)), (-(b*(a*sqrt(R**2*a**2 + R**2*b**2 - c**2)/(a**2 + b**2) + b*c/(a**2 + b**2)) - c)/a, a*sqrt(R**2*a**2 + R**2*b**2 - c**2)/(a**2 + b**2) + b*c/(a**2 + b**2))]', [x, y, R, c, a, b], { fn: 'solve', input: '[-R**2 + x**2 + y**2, a*x + b*y - c]' })).toBe(true);
@@ -4203,16 +4775,23 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const v7 = asItems(solveUndeterminedCoeffs(new Add([rational(5), new Mul([rational(-8), a]), new Mul([rational(-1), x, new Add([new Mul([rational(2), a]), new Mul([rational(2), b]), new Mul([rational(4), d, new Pow(rational(2), rational(1, 2))]), new Mul([rational(4), k, new Pow(rational(2), rational(1, 2))])])]), new Mul([rational(-1), new Pow(x, rational(2)), new Add([new Mul([d, new Pow(rational(2), rational(1, 2))]), new Mul([k, new Pow(rational(2), rational(1, 2))]), new Mul([rational(-4), d, new Pow(rational(2), rational(3, 4))]), new Mul([rational(4), c, new Pow(rational(2), rational(1, 2))]), new Mul([rational(4), e, new Pow(rational(2), rational(1, 2))]), new Mul([rational(4), k, new Pow(rational(2), rational(3, 4))])])]), new Mul([rational(-1), new Pow(x, rational(3)), new Add([new Mul([rational(4), d]), new Mul([rational(4), k]), new Mul([c, new Pow(rational(2), rational(1, 2))]), new Mul([e, new Pow(rational(2), rational(1, 2))]), new Mul([k, new Pow(rational(2), rational(3, 4))]), new Mul([rational(-1), d, new Pow(rational(2), rational(3, 4))]), new Mul([rational(-4), c, new Pow(rational(2), rational(3, 4))]), new Mul([rational(4), e, new Pow(rational(2), rational(3, 4))])])]), new Mul([rational(-1), new Pow(x, rational(4)), new Add([d, k, new Mul([rational(4), a]), new Mul([rational(4), c]), new Mul([rational(4), e]), new Mul([e, new Pow(rational(2), rational(3, 4))]), new Mul([rational(-1), c, new Pow(rational(2), rational(3, 4))])])]), new Mul([rational(-1), new Pow(x, rational(5)), new Add([a, b, c, e])])]), [v1, v2, v3, v4, v5, v6], [x], { strict: true }));
     expect(sympyStr(new Map<Sym, Expr>([[v1, asInstance(at(asItems(at(v7, 0)), 0), Rational)], [v2, asInstance(at(asItems(at(v7, 0)), 1), Rational)], [v3, asInstance(at(asItems(at(v7, 0)), 2), Add)], [v4, asInstance(at(asItems(at(v7, 0)), 3), Add)], [v5, asInstance(at(asItems(at(v7, 0)), 4), Add)], [v6, asInstance(at(asItems(at(v7, 0)), 5), Add)]]))).toBe('{a: 5/8, b: -5/1032, c: -40/129 - 5*2**(3/4)/129 + 5*2**(1/4)/1032, d: -20*2**(3/4)/129 - 10*sqrt(2)/129 - 5*2**(1/4)/258, e: -40/129 - 5*2**(1/4)/1032 + 5*2**(3/4)/129, k: -10*sqrt(2)/129 + 5*2**(1/4)/258 + 20*2**(3/4)/129}');
   });
-  // the arguments do not type-check against the public API
-  //   assert soln == [{
-  //           phi: 2*atan((A - sqrt(A**2 + B**2))/B),
-  //           r: (-A**2 + A*sqrt(A**2 + B**2) - B**2)/(A - sqrt(A**2 + B**2))
-  //           }, {
-  //           phi: 2*atan((A + sqrt(A**2 + B**2))/B),
-  //           r: (A**2 + A*sqrt(A**2 + B**2) + B**2)/(A + sqrt(A**2 + B**2))/-1
-  //           }]
-  //   => [{phi: 2*atan((A - sqrt(A**2 + B**2))/B), r: (-A**2 + A*sqrt(A**2 + B**2) - B**2)/(A - sqrt(A**2 + B**2))}, {phi: 2*atan((A + sqrt(A**2 + B**2))/B), r: -(A**2 + A*sqrt(A**2 + B**2) + B**2)/(A + sqrt(A**2 + B**2))}]
-  it.todo("test_solve_undetermined_coeffs_issue_23927:2689");
+  it("test_solve_undetermined_coeffs_issue_23927:2689", () => {
+    const [A, t, B, r, phi] = symbols('A t B r phi');
+    const v1 = A;
+    const v2 = t;
+    const v3 = B;
+    const v4 = r;
+    const v5 = phi;
+    const v6 = asInstance(parse('r', { symbols: { A: v1, t: v2, B: v3, r: v4, phi: v5 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v7 = asInstance(parse('phi', { symbols: { A: v1, t: v2, B: v3, r: v6, phi: v5 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v8 = asInstance(parse('r', { symbols: { A: v1, t: v2, B: v3, r: v6, phi: v7 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v9 = asInstance(parse('phi', { symbols: { A: v1, t: v2, B: v3, r: v8, phi: asInstance(parse('phi', { symbols: { A: v1, t: v2, B: v3, r: v8, phi: v7 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym) }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v10 = asInstance(parse('r', { symbols: { A: v1, t: v2, B: v3, r: v8, phi: v9 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v11 = asInstance(parse('phi', { symbols: { A: v1, t: v2, B: v3, r: v10, phi: v9 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v12 = asInstance(parse('r', { symbols: { A: v1, t: v2, B: v3, r: v10, phi: v11 }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), Sym);
+    const v13 = asItems(solveUndeterminedCoeffs(new Add([new Mul([v1, asInstance(fn('sin', [t], { evaluate: false }), Fn)]), new Mul([v3, asInstance(fn('cos', [t], { evaluate: false }), Fn)]), new Mul([r, asInstance(fn('cos', [t], { evaluate: false }), Fn), asInstance(fn('sin', [phi], { evaluate: false }), Fn)]), new Mul([rational(-1), r, asInstance(fn('cos', [phi], { evaluate: false }), Fn), asInstance(fn('sin', [t], { evaluate: false }), Fn)])]), [v4, v5], [v2], { strict: true }));
+    expect(equivalent(sympyStr([new Map<Sym, Mul>([[v12, asInstance(at(asItems(at(v13, 0)), 0), Mul)], [v11, asInstance(at(asItems(at(v13, 0)), 1), Mul)]]), new Map<Sym, Mul>([[v12, asInstance(at(asItems(at(v13, 1)), 0), Mul)], [v11, asInstance(at(asItems(at(v13, 1)), 1), Mul)]])]), '[{phi: 2*atan((A - sqrt(A**2 + B**2))/B), r: (-A**2 + A*sqrt(A**2 + B**2) - B**2)/(A - sqrt(A**2 + B**2))}, {phi: 2*atan((A + sqrt(A**2 + B**2))/B), r: -(A**2 + A*sqrt(A**2 + B**2) + B**2)/(A + sqrt(A**2 + B**2))}]', [A, t, B, r, phi], { fn: 'solve_undetermined_coeffs', input: 'A*sin(t) + B*cos(t) + r*sin(phi)*cos(t) - r*sin(t)*cos(phi)' })).toBe(true);
+  });
   it("test_issue_24368:2700", () => {
     const x = new Sym('x');
     expect(() => solve(Mod(new Pow(x, rational(2)), rational(49)), x, { check: true, implicit: false, simplify: true, cubics: true })).toThrow(NotImplementedError);

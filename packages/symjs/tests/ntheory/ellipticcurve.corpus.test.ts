@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { EllipticCurve, EllipticCurvePoint, rational } from '../../src';
-import { pyLen, sympyMatches, sympyStr } from '../sympy-str';
+import { asInstance, pyLen, sympyMatches, sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.ntheory.elliptic_curve", () => {
   it("e2.characteristic", () => {
@@ -17,14 +17,32 @@ describe("doctests of sympy.ntheory.elliptic_curve", () => {
   it("e1.j_invariant", () => {
     expect(sympyStr(new EllipticCurve(rational(-2), rational(0), rational(0), rational(1), rational(1), 0).jInvariant)).toBe('1404928/389');
   });
+  it("e1.minimal()", () => {
+    expect(sympyStr(new EllipticCurve(rational(-10), rational(-20), rational(0), rational(-1), rational(1), 0).minimal())).toBe('Poly(-x**3 + 13392*x*z**2 + y**2*z + 1080432*z**3, x, y, z, domain=\'QQ\')');
+  });
   it("e2.order", () => {
     expect(sympyStr(new EllipticCurve(rational(1), rational(0), rational(0), rational(0), rational(0), 19).order)).toBe('19');
   });
   it("e2.points()", () => {
     expect(sympyMatches(new EllipticCurve(rational(1), rational(1), rational(1), rational(1), rational(1), 5).points(), '{(4, 0), (3, 1), (2, 0), (1, 4), (3, 0), (0, 2), (2, 2)}')).toBe(true);
   });
+  it("p1 + p2", () => {
+    expect(sympyStr(new EllipticCurvePoint(rational(0), rational(-4), rational(1), new EllipticCurve(rational(-17), rational(16), rational(0), rational(0), rational(0), 0)).add(new EllipticCurvePoint(rational(1), rational(0), rational(1), new EllipticCurve(rational(-17), rational(16), rational(0), rational(0), rational(0), 0))))).toBe('(15, -56)');
+  });
+  it("e3(1, -3) * 3", () => {
+    expect(sympyStr(asInstance(new EllipticCurvePoint(rational(1), rational(-3), rational(1), new EllipticCurve(rational(-1), rational(9), rational(0), rational(0), rational(0), 0)).mul(3), EllipticCurvePoint))).toBe('(664/169, 17811/2197)');
+  });
   it("(e3(1, -3) * 3).order()", () => {
     expect(sympyStr(new EllipticCurvePoint(rational(664, 169), rational(17811, 2197), rational(1), new EllipticCurve(rational(-1), rational(9), rational(0), rational(0), rational(0), 0)).order())).toBe('oo');
+  });
+  it("p+q", () => {
+    expect(sympyStr(new EllipticCurvePoint(rational(-1), rational(1), rational(1), new EllipticCurve(rational(-2), rational(0), rational(0), rational(1), rational(1), 0)).add(new EllipticCurvePoint(rational(0), rational(-1), rational(1), new EllipticCurve(rational(-2), rational(0), rational(0), rational(1), rational(1), 0))))).toBe('(4, 8)');
+  });
+  it("p-q", () => {
+    expect(sympyStr(new EllipticCurvePoint(rational(-1), rational(1), rational(1), new EllipticCurve(rational(-2), rational(0), rational(0), rational(1), rational(1), 0)).sub(new EllipticCurvePoint(rational(0), rational(-1), rational(1), new EllipticCurve(rational(-2), rational(0), rational(0), rational(1), rational(1), 0))))).toBe('(1, 0)');
+  });
+  it("3*p-5*q", () => {
+    expect(sympyStr(new EllipticCurvePoint(rational(26, 361), rational(-5720, 6859), rational(1), new EllipticCurve(rational(-2), rational(0), rational(0), rational(1), rational(1), 0)).sub(new EllipticCurvePoint(rational(-2739, 1444), rational(22161, 54872), rational(1), new EllipticCurve(rational(-2), rational(0), rational(0), rational(1), rational(1), 0))))).toBe('(328/361, -2800/6859)');
   });
 });
 

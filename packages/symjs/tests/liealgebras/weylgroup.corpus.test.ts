@@ -23,6 +23,9 @@ describe("doctests of sympy.liealgebras.weyl_group", () => {
   it("c.generators()", () => {
     expect(sympyStr(new WeylGroup(CartanType('F4')).generators())).toBe('[\'r1\', \'r2\', \'r3\', \'r4\']');
   });
+  it("c.group_order()", () => {
+    expect(equivalent(sympyStr(new WeylGroup(CartanType('D4')).groupOrder()), '192.0', [], { fn: '.group_order' })).toBe(true);
+  });
   it("f.matrix_form('r2*r3')", () => {
     expect(sympyStr(new WeylGroup(CartanType('F4')).matrixForm('r2*r3'))).toBe('Matrix([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, -1], [0, 0, 1, 0]])');
   });

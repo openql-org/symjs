@@ -59,17 +59,17 @@ describe("doctests of sympy.concrete.expr_with_limits", () => {
   });
   it("Sum(x, (x, 1, N)).has_reversed_limits", () => {
     const x = new Sym('x');
-    const N = new Sym('N', { positive: true, integer: true });
+    const N = new Sym('N', { integer: true, positive: true });
     expect(sympyStr(hasReversedLimits(asInstance(Sum(x, [x, rational(1), N]), Concrete)))).toBe('False');
   });
   it("Product(x, (x, 2, N)).has_reversed_limits", () => {
     const x = new Sym('x');
-    const N = new Sym('N', { positive: true, integer: true });
+    const N = new Sym('N', { integer: true, positive: true });
     expect(sympyStr(hasReversedLimits(asInstance(Product(x, [x, rational(2), N]), Concrete)))).toBe('None');
   });
   it("Product(x, (x, 2, N)).subs(N, N + 2).has_reversed_limits", () => {
     const x = new Sym('x');
-    const N = new Sym('N', { positive: true, integer: true });
+    const N = new Sym('N', { integer: true, positive: true });
     expect(sympyStr(hasReversedLimits(asInstance(Product(x, [x, rational(2), asInstance(add(2, N), Add)]), Concrete)))).toBe('False');
   });
   it("Integral(x**i, (i, 1, 3)).limits", () => {

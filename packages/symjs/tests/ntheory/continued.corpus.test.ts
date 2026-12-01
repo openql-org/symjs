@@ -11,6 +11,18 @@ describe("doctests of sympy.ntheory.continued_fraction", () => {
   it("continued_fraction((1 + 2*sqrt(3))/5)", () => {
     expect(sympyStr(continuedFraction(add(rational(1, 5), mul(rational(2, 5), pow(3, rational(1, 2))))))).toBe('[0, 1, [8, 3, 34, 3]]');
   });
+  it("list(continued_fraction_convergents([0, 2, 1, 2]))", () => {
+    expect(sympyStr(pyItems(continuedFractionConvergents([0, 2, 1, 2])))).toBe('[0, 1/2, 1/3, 3/8]');
+  });
+  it("list(continued_fraction_convergents([1, S('1/2'), -7, S('1/4')]))", () => {
+    expect(sympyStr(pyItems(continuedFractionConvergents([1, rational(1, 2), -7, rational(1, 4)])))).toBe('[1, 3, 19/5, 7]');
+  });
+  it("list(continued_fraction_iterator(Rational(3, 8)))", () => {
+    expect(sympyStr(pyItems(continuedFractionIterator(rational(3, 8))))).toBe('[0, 2, 1, 2]');
+  });
+  it("list(continued_fraction_iterator(Rational(-3, 8)))", () => {
+    expect(sympyStr(pyItems(continuedFractionIterator(rational(-3, 8))))).toBe('[-1, 1, 1, 1, 2]');
+  });
   it("continued_fraction_periodic(3, 2, 7)", () => {
     expect(sympyStr(continuedFractionPeriodic(rational(3), rational(2), rational(7)))).toBe('[2, [1, 4, 1, 1]]');
   });

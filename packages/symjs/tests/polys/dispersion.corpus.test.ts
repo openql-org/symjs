@@ -8,31 +8,83 @@ import { Add, Mul, Poly, Pow, Sym, add, dispersion, dispersionset, mul, pow, rat
 import { pySorted, sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.polys.dispersion", () => {
+  it("sorted(dispersionset(fp))", () => {
+    const x = new Sym('x');
+    const v1 = Poly.from(add(-9, pow(x, 2)), [x], { domain: 'ZZ', pure: false });
+    expect(sympyStr(pySorted(dispersionset(v1, v1)))).toBe('[0, 6]');
+  });
   it("dispersion(fp)", () => {
     const x = new Sym('x');
     const v1 = Poly.from(add(-9, pow(x, 2)), [x], { domain: 'ZZ', pure: false });
     expect(sympyStr(dispersion(v1, v1))).toBe('6');
   });
+  it("sorted(dispersionset(fp, gp))", () => {
+    const x = new Sym('x');
+    expect(sympyStr(pySorted(dispersionset(Poly.from(add(1, pow(x, 4), mul(-3, pow(x, 2))), [x], { domain: 'ZZ', pure: false }), Poly.from(add(55, pow(x, 4), mul(-90, x), mul(-12, pow(x, 3)), mul(51, pow(x, 2))), [x], { domain: 'ZZ', pure: false }))))).toBe('[2, 3, 4]');
+  });
   it("dispersion(fp, gp)", () => {
     const x = new Sym('x');
     expect(sympyStr(dispersion(Poly.from(add(1, pow(x, 4), mul(-3, pow(x, 2))), [x], { domain: 'ZZ', pure: false }), Poly.from(add(55, pow(x, 4), mul(-90, x), mul(-12, pow(x, 3)), mul(51, pow(x, 2))), [x], { domain: 'ZZ', pure: false })))).toBe('4');
   });
+  it("sorted(dispersionset(gp, fp))", () => {
+    const x = new Sym('x');
+    expect(sympyStr(pySorted(dispersionset(Poly.from(add(55, pow(x, 4), mul(-90, x), mul(-12, pow(x, 3)), mul(51, pow(x, 2))), [x], { domain: 'ZZ', pure: false }), Poly.from(add(1, pow(x, 4), mul(-3, pow(x, 2))), [x], { domain: 'ZZ', pure: false }))))).toBe('[]');
+  });
   it("dispersion(gp, fp)", () => {
     const x = new Sym('x');
     expect(sympyStr(dispersion(Poly.from(add(55, pow(x, 4), mul(-90, x), mul(-12, pow(x, 3)), mul(51, pow(x, 2))), [x], { domain: 'ZZ', pure: false }), Poly.from(add(1, pow(x, 4), mul(-3, pow(x, 2))), [x], { domain: 'ZZ', pure: false })))).toBe('-oo');
+  });
+  it("sorted(dispersionset(fp, gp)) (2)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(pySorted(dispersionset(Poly.from(add(-1, pow(x, 2), mul(x, pow(5, rational(1, 2)))), [x], { domain: 'QQ<sqrt(5)>', pure: false }), Poly.from(add(pow(5, rational(1, 2)), pow(x, 2), mul(x, add(2, pow(5, rational(1, 2))))), [x], { domain: 'QQ<sqrt(5)>', pure: false }))))).toBe('[2]');
+  });
+  it("sorted(dispersionset(gp, fp)) (2)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(pySorted(dispersionset(Poly.from(add(pow(5, rational(1, 2)), pow(x, 2), mul(x, add(2, pow(5, rational(1, 2))))), [x], { domain: 'QQ<sqrt(5)>', pure: false }), Poly.from(add(-1, pow(x, 2), mul(x, pow(5, rational(1, 2)))), [x], { domain: 'QQ<sqrt(5)>', pure: false }))))).toBe('[1, 4]');
+  });
+  it("sorted(dispersionset(fp)) (2)", () => {
+    const [x, a] = symbols('x a');
+    const v1 = Poly.from(add(mul(4, pow(x, 4)), mul(x, add(pow(a, 2), mul(2, a))), mul(pow(x, 2), add(4, pow(a, 2), mul(6, a))), mul(pow(x, 3), add(8, mul(4, a)))), [x], { domain: 'ZZ[a]', pure: false });
+    expect(sympyStr(pySorted(dispersionset(v1, v1)))).toBe('[0, 1]');
+  });
+  it("sorted(dispersionset(fp)) (3)", () => {
+    const x = new Sym('x');
+    const v1 = Poly.from(add(-9, pow(x, 2)), [x], { domain: 'ZZ', pure: false });
+    expect(sympyStr(pySorted(dispersionset(v1, v1)))).toBe('[0, 6]');
   });
   it("dispersion(fp) (2)", () => {
     const x = new Sym('x');
     const v1 = Poly.from(add(-9, pow(x, 2)), [x], { domain: 'ZZ', pure: false });
     expect(sympyStr(dispersion(v1, v1))).toBe('6');
   });
+  it("sorted(dispersionset(fp, gp)) (3)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(pySorted(dispersionset(Poly.from(add(1, pow(x, 4), mul(-3, pow(x, 2))), [x], { domain: 'ZZ', pure: false }), Poly.from(add(55, pow(x, 4), mul(-90, x), mul(-12, pow(x, 3)), mul(51, pow(x, 2))), [x], { domain: 'ZZ', pure: false }))))).toBe('[2, 3, 4]');
+  });
   it("dispersion(fp, gp) (2)", () => {
     const x = new Sym('x');
     expect(sympyStr(dispersion(Poly.from(add(1, pow(x, 4), mul(-3, pow(x, 2))), [x], { domain: 'ZZ', pure: false }), Poly.from(add(55, pow(x, 4), mul(-90, x), mul(-12, pow(x, 3)), mul(51, pow(x, 2))), [x], { domain: 'ZZ', pure: false })))).toBe('4');
   });
+  it("sorted(dispersionset(gp, fp)) (3)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(pySorted(dispersionset(Poly.from(add(55, pow(x, 4), mul(-90, x), mul(-12, pow(x, 3)), mul(51, pow(x, 2))), [x], { domain: 'ZZ', pure: false }), Poly.from(add(1, pow(x, 4), mul(-3, pow(x, 2))), [x], { domain: 'ZZ', pure: false }))))).toBe('[]');
+  });
   it("dispersion(gp, fp) (2)", () => {
     const x = new Sym('x');
     expect(sympyStr(dispersion(Poly.from(add(55, pow(x, 4), mul(-90, x), mul(-12, pow(x, 3)), mul(51, pow(x, 2))), [x], { domain: 'ZZ', pure: false }), Poly.from(add(1, pow(x, 4), mul(-3, pow(x, 2))), [x], { domain: 'ZZ', pure: false })))).toBe('-oo');
+  });
+  it("sorted(dispersionset(fp, gp)) (4)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(pySorted(dispersionset(Poly.from(add(-1, pow(x, 2), mul(x, pow(5, rational(1, 2)))), [x], { domain: 'QQ<sqrt(5)>', pure: false }), Poly.from(add(pow(5, rational(1, 2)), pow(x, 2), mul(x, add(2, pow(5, rational(1, 2))))), [x], { domain: 'QQ<sqrt(5)>', pure: false }))))).toBe('[2]');
+  });
+  it("sorted(dispersionset(gp, fp)) (4)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(pySorted(dispersionset(Poly.from(add(pow(5, rational(1, 2)), pow(x, 2), mul(x, add(2, pow(5, rational(1, 2))))), [x], { domain: 'QQ<sqrt(5)>', pure: false }), Poly.from(add(-1, pow(x, 2), mul(x, pow(5, rational(1, 2)))), [x], { domain: 'QQ<sqrt(5)>', pure: false }))))).toBe('[1, 4]');
+  });
+  it("sorted(dispersionset(fp)) (4)", () => {
+    const [x, a] = symbols('x a');
+    const v1 = Poly.from(add(mul(4, pow(x, 4)), mul(x, add(pow(a, 2), mul(2, a))), mul(pow(x, 2), add(4, pow(a, 2), mul(6, a))), mul(pow(x, 3), add(8, mul(4, a)))), [x], { domain: 'ZZ[a]', pure: false });
+    expect(sympyStr(pySorted(dispersionset(v1, v1)))).toBe('[0, 1]');
   });
 });
 

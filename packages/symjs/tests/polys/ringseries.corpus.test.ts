@@ -45,9 +45,25 @@ describe("doctests of sympy.polys.ring_series", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PuiseuxRing([x, y], QQ).fromDict([[[rational(0), rational(0)], rational(1)], [[rational(2), rational(0)], rational(-1, 2)], [[rational(2), rational(1)], rational(-1)], [[rational(2), rational(2)], rational(-1, 2)]]).truediv(new PuiseuxRing([x, y], QQ).fromDict([[[rational(7, 5), rational(0)], rational(1)]])))).toBe('x**(-7/5) + -1/2*x**(3/5) + -1*x**(3/5)*y + -1/2*x**(3/5)*y**2');
   });
+  it("c", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(at(rsCosSin(new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(add(x, mul(x, y)), [])), new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(x, [])), rational(4)), 0))).toBe('-1/2*x**2*y**2 - x**2*y - 1/2*x**2 + 1');
+  });
+  it("s", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(at(rsCosSin(new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(add(x, mul(x, y)), [])), new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(x, [])), rational(4)), 1))).toBe('-1/6*x**3*y**3 - 1/2*x**3*y**2 - 1/2*x**3*y - 1/6*x**3 + x*y + x');
+  });
   it("rs_cosh(x + x*y, x, 4)", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(rsCosh(new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(add(x, mul(x, y)), [])), new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(x, [])), rational(4)))).toBe('1/2*x**2*y**2 + x**2*y + 1/2*x**2 + 1');
+  });
+  it("c (2)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(at(rsCoshSinh(new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(add(x, mul(x, y)), [])), new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(x, [])), rational(4)), 0))).toBe('1/2*x**2*y**2 + x**2*y + 1/2*x**2 + 1');
+  });
+  it("s (2)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(at(rsCoshSinh(new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(add(x, mul(x, y)), [])), new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(x, [])), rational(4)), 1))).toBe('1/6*x**3*y**3 + 1/2*x**3*y**2 + 1/2*x**3*y + 1/6*x**3 + x*y + x');
   });
   it("rs_cot(x, x, 6)", () => {
     const [x, y] = symbols('x y');
@@ -119,8 +135,7 @@ describe("doctests of sympy.polys.ring_series", () => {
   });
   it("series.as_expr() (2)", () => {
     const a = new Sym('a');
-    const v1 = new PolyRing([new Pow(E, add(pow(a, rational(1, 3)), pow(a, rational(2, 5)))), a], QQ, 'lex');
-    expect(sympyStr(new PuiseuxRing([at(v1.symbols, 0), at(v1.symbols, 1)], QQ).fromExpr(xreplace(add(1, pow(a, rational(1, 3)), pow(a, rational(2, 5)), pow(a, rational(11, 15)), mul(rational(1, 2), pow(a, rational(2, 3))), mul(rational(1, 2), pow(a, rational(4, 5)))), [])).asExpr())).toBe('a**(11/15) + a**(4/5)/2 + a**(2/5) + a**(2/3)/2 + a**(1/3) + 1');
+    expect(sympyStr(new PuiseuxRing(new PolyRing([new Pow(E, add(pow(a, rational(1, 3)), pow(a, rational(2, 5)))), a], QQ, 'lex').symbols, QQ).fromExpr(xreplace(add(1, pow(a, rational(1, 3)), pow(a, rational(2, 5)), pow(a, rational(11, 15)), mul(rational(1, 2), pow(a, rational(2, 3))), mul(rational(1, 2), pow(a, rational(4, 5)))), [])).asExpr())).toBe('a**(11/15) + a**(4/5)/2 + a**(2/5) + a**(2/3)/2 + a**(1/3) + 1');
   });
   it("rs_series_from_list(p, c, x, 4)", () => {
     const x = new Sym('x');
@@ -145,6 +160,10 @@ describe("doctests of sympy.polys.ring_series", () => {
   it("rs_series_inversion(x + x**2, x, 4)", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(rsSeriesInversion(new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(add(x, pow(x, 2)), [])), new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(x, [])), rational(4)))).toBe('x**3 - x**2 + x - 1 + x**(-1)');
+  });
+  it("p1 = rs_series_reversion(p, x, 3, y); p1", () => {
+    const [x, y, a, b] = symbols('x y a b');
+    expect(sympyStr(rsSeriesReversion(new PolyRing([x, y, a, b], QQ, 'lex').fromExpr(xreplace(add(x, mul(-1, pow(x, 2)), mul(-2, b, pow(x, 2)), mul(2, a, b, pow(x, 2))), [])), new PolyRing([x, y, a, b], QQ, 'lex').fromExpr(xreplace(x, [])), rational(3), new PolyRing([x, y, a, b], QQ, 'lex').fromExpr(xreplace(y, []))))).toBe('-2*y**2*a*b + 2*y**2*b + y**2 + y');
   });
   it("rs_trunc(p.compose(x, p1), y, 3)", () => {
     const [x, y, a, b] = symbols('x y a b');
@@ -197,22 +216,6 @@ describe("doctests of sympy.polys.ring_series", () => {
   it("rs_trunc(p, x, 10)", () => {
     const x = new Sym('x');
     expect(sympyStr(rsTrunc(new PolyRing([x], QQ, 'lex').fromExpr(xreplace(add(1, x, pow(x, 5), pow(x, 10)), [])), new PolyRing([x], QQ, 'lex').fromExpr(xreplace(x, [])), rational(10)))).toBe('x**5 + x + 1');
-  });
-  it("c", () => {
-    const [x, y] = symbols('x y');
-    expect(sympyStr(at(rsCosSin(new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(add(x, mul(x, y)), [])), new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(x, [])), rational(4)), 0))).toBe('-1/2*x**2*y**2 - x**2*y - 1/2*x**2 + 1');
-  });
-  it("s", () => {
-    const [x, y] = symbols('x y');
-    expect(sympyStr(at(rsCosSin(new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(add(x, mul(x, y)), [])), new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(x, [])), rational(4)), 1))).toBe('-1/6*x**3*y**3 - 1/2*x**3*y**2 - 1/2*x**3*y - 1/6*x**3 + x*y + x');
-  });
-  it("c (2)", () => {
-    const [x, y] = symbols('x y');
-    expect(sympyStr(at(rsCoshSinh(new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(add(x, mul(x, y)), [])), new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(x, [])), rational(4)), 0))).toBe('1/2*x**2*y**2 + x**2*y + 1/2*x**2 + 1');
-  });
-  it("s (2)", () => {
-    const [x, y] = symbols('x y');
-    expect(sympyStr(at(rsCoshSinh(new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(add(x, mul(x, y)), [])), new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(x, [])), rational(4)), 1))).toBe('1/6*x**3*y**3 + 1/2*x**3*y**2 + 1/2*x**3*y + 1/6*x**3 + x*y + x');
   });
 });
 
@@ -917,23 +920,19 @@ describe("sympy/polys/tests/test_ring_series.py", () => {
   });
   it("test_rs_series:772", () => {
     const a = new Sym('a');
-    const v1 = new PolyRing([fn('tan', [new Add([a, new Pow(a, rational(2, 3)), new Pow(a, rational(2, 5))])], { evaluate: false }), a], QQ, 'lex');
-    expect(sympyStr(new PuiseuxRing([at(v1.symbols, 0), at(v1.symbols, 1)], QQ).fromExpr(xreplace(new Add([a, new Pow(a, rational(2, 3)), new Pow(a, rational(2, 5)), new Pow(a, rational(9, 5)), new Pow(a, rational(22, 15)), new Pow(a, rational(26, 15)), new Mul([rational(1, 3), new Pow(a, rational(6, 5))])]), [])).asExpr())).toBe('a**(26/15) + a**(22/15) + a**(9/5) + a**(6/5)/3 + a**(2/5) + a**(2/3) + a');
+    expect(sympyStr(new PuiseuxRing(new PolyRing([fn('tan', [new Add([a, new Pow(a, rational(2, 3)), new Pow(a, rational(2, 5))])], { evaluate: false }), a], QQ, 'lex').symbols, QQ).fromExpr(xreplace(new Add([a, new Pow(a, rational(2, 3)), new Pow(a, rational(2, 5)), new Pow(a, rational(9, 5)), new Pow(a, rational(22, 15)), new Pow(a, rational(26, 15)), new Mul([rational(1, 3), new Pow(a, rational(6, 5))])]), [])).asExpr())).toBe('a**(26/15) + a**(22/15) + a**(9/5) + a**(6/5)/3 + a**(2/5) + a**(2/3) + a');
   });
   it("test_rs_series:776", () => {
     const a = new Sym('a');
-    const v1 = new PolyRing([new Pow(E, new Add([a, new Pow(a, rational(2, 3)), new Pow(a, rational(2, 5))])), a], QQ, 'lex');
-    expect(sympyStr(new PuiseuxRing([at(v1.symbols, 0), at(v1.symbols, 1)], QQ).fromExpr(xreplace(new Add([rational(1), new Pow(a, rational(2, 3)), new Pow(a, rational(2, 5)), new Mul([rational(1, 2), new Pow(a, rational(4, 5))])]), [])).asExpr())).toBe('a**(4/5)/2 + a**(2/5) + a**(2/3) + 1');
+    expect(sympyStr(new PuiseuxRing(new PolyRing([new Pow(E, new Add([a, new Pow(a, rational(2, 3)), new Pow(a, rational(2, 5))])), a], QQ, 'lex').symbols, QQ).fromExpr(xreplace(new Add([rational(1), new Pow(a, rational(2, 3)), new Pow(a, rational(2, 5)), new Mul([rational(1, 2), new Pow(a, rational(4, 5))])]), [])).asExpr())).toBe('a**(4/5)/2 + a**(2/5) + a**(2/3) + 1');
   });
   it("test_rs_series:779", () => {
     const a = new Sym('a');
-    const v1 = new PolyRing([a, fn('sin', [new Add([a, new Pow(a, rational(2, 3)), new Pow(a, rational(2, 5))])], { evaluate: false })], QQ, 'lex');
-    expect(sympyStr(new PuiseuxRing([at(v1.symbols, 0), at(v1.symbols, 1)], QQ).fromExpr(xreplace(new Add([a, new Pow(a, rational(2, 3)), new Pow(a, rational(2, 5)), new Mul([rational(-1, 2), new Pow(a, rational(9, 5))]), new Mul([rational(-1, 2), new Pow(a, rational(22, 15))]), new Mul([rational(-1, 2), new Pow(a, rational(26, 15))]), new Mul([rational(-1, 6), new Pow(a, rational(6, 5))])]), [])).asExpr())).toBe('-a**(26/15)/2 - a**(22/15)/2 - a**(9/5)/2 - a**(6/5)/6 + a**(2/5) + a**(2/3) + a');
+    expect(sympyStr(new PuiseuxRing(new PolyRing([a, fn('sin', [new Add([a, new Pow(a, rational(2, 3)), new Pow(a, rational(2, 5))])], { evaluate: false })], QQ, 'lex').symbols, QQ).fromExpr(xreplace(new Add([a, new Pow(a, rational(2, 3)), new Pow(a, rational(2, 5)), new Mul([rational(-1, 2), new Pow(a, rational(9, 5))]), new Mul([rational(-1, 2), new Pow(a, rational(22, 15))]), new Mul([rational(-1, 2), new Pow(a, rational(26, 15))]), new Mul([rational(-1, 6), new Pow(a, rational(6, 5))])]), [])).asExpr())).toBe('-a**(26/15)/2 - a**(22/15)/2 - a**(9/5)/2 - a**(6/5)/6 + a**(2/5) + a**(2/3) + a');
   });
   it("test_rs_series:783", () => {
     const a = new Sym('a');
-    const v1 = new PolyRing([fn('cos', [new Add([a, new Pow(a, rational(2, 3)), new Pow(a, rational(2, 5))])], { evaluate: false }), a], QQ, 'lex');
-    expect(sympyStr(new PuiseuxRing([at(v1.symbols, 0), at(v1.symbols, 1)], QQ).fromExpr(xreplace(new Add([rational(1), new Mul([rational(-1), new Pow(a, rational(5, 3))]), new Mul([rational(-1), new Pow(a, rational(7, 5))]), new Mul([rational(-1), new Pow(a, rational(16, 15))]), new Mul([rational(-1, 2), new Pow(a, rational(4, 3))]), new Mul([rational(-1, 2), new Pow(a, rational(4, 5))]), new Mul([rational(1, 6), new Pow(a, rational(28, 15))]), new Mul([rational(1, 24), new Pow(a, rational(8, 5))])]), [])).asExpr())).toBe('a**(28/15)/6 - a**(16/15) + a**(8/5)/24 - a**(7/5) - a**(4/5)/2 - a**(5/3) - a**(4/3)/2 + 1');
+    expect(sympyStr(new PuiseuxRing(new PolyRing([fn('cos', [new Add([a, new Pow(a, rational(2, 3)), new Pow(a, rational(2, 5))])], { evaluate: false }), a], QQ, 'lex').symbols, QQ).fromExpr(xreplace(new Add([rational(1), new Mul([rational(-1), new Pow(a, rational(5, 3))]), new Mul([rational(-1), new Pow(a, rational(7, 5))]), new Mul([rational(-1), new Pow(a, rational(16, 15))]), new Mul([rational(-1, 2), new Pow(a, rational(4, 3))]), new Mul([rational(-1, 2), new Pow(a, rational(4, 5))]), new Mul([rational(1, 6), new Pow(a, rational(28, 15))]), new Mul([rational(1, 24), new Pow(a, rational(8, 5))])]), [])).asExpr())).toBe('a**(28/15)/6 - a**(16/15) + a**(8/5)/24 - a**(7/5) - a**(4/5)/2 - a**(5/3) - a**(4/3)/2 + 1');
   });
   it("test_rs_series:786", () => {
     const a = new Sym('a');
@@ -993,7 +992,6 @@ describe("sympy/polys/tests/test_ring_series.py", () => {
   });
   it("test_issue:830", () => {
     const [a, b] = symbols('a b');
-    const v1 = new PolyRing([a, fn('sin', [new Pow(a, rational(3, 7))], { evaluate: false }), new Pow(E, new Pow(b, rational(6, 7))), b, new Pow(E, new Add([a, new Pow(b, rational(6, 7))]))], QQ, 'lex');
-    expect(sympyStr(new PuiseuxRing([at(v1.symbols, 0), at(v1.symbols, 1), at(v1.symbols, 2), at(v1.symbols, 3), at(v1.symbols, 4)], QQ).fromExpr(xreplace(new Add([new Mul([new Pow(a, rational(3, 7)), new Pow(E, new Pow(b, rational(6, 7)))]), new Mul([new Pow(a, rational(10, 7)), new Pow(E, new Pow(b, rational(6, 7)))]), new Mul([rational(-1, 6), new Pow(a, rational(9, 7)), new Pow(E, new Pow(b, rational(6, 7)))])]), [])).asExpr())).toBe('a**(10/7)*exp(b**(6/7)) - a**(9/7)*exp(b**(6/7))/6 + a**(3/7)*exp(b**(6/7))');
+    expect(sympyStr(new PuiseuxRing(new PolyRing([a, fn('sin', [new Pow(a, rational(3, 7))], { evaluate: false }), new Pow(E, new Pow(b, rational(6, 7))), b, new Pow(E, new Add([a, new Pow(b, rational(6, 7))]))], QQ, 'lex').symbols, QQ).fromExpr(xreplace(new Add([new Mul([new Pow(a, rational(3, 7)), new Pow(E, new Pow(b, rational(6, 7)))]), new Mul([new Pow(a, rational(10, 7)), new Pow(E, new Pow(b, rational(6, 7)))]), new Mul([rational(-1, 6), new Pow(a, rational(9, 7)), new Pow(E, new Pow(b, rational(6, 7)))])]), [])).asExpr())).toBe('a**(10/7)*exp(b**(6/7)) - a**(9/7)*exp(b**(6/7))/6 + a**(3/7)*exp(b**(6/7))');
   });
 });

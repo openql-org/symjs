@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { pyHas } from '../../sympy-checks';
-import { Add, AppliedUndef, Dummy, E, Fn, FourierTransform, Heaviside, I, IntegralTransformError, InverseFourierTransform, LaplaceTransform, MellinTransform, Mul, Pow, S, Sym, add, cosineTransform, expand, expandComplex, expandTrig, factor, fn, fourierTransform, gammasimp, hankelTransform, integral, inverseCosineTransform, inverseFourierTransform, inverseHankelTransform, inverseMellinTransform, inverseSineTransform, meijerg, mellinTransform, mul, oo, pi, pow, pprintUseUnicode, rational, rewrite, simplify, sineTransform, symbols } from '../../../src';
+import { Add, AppliedUndef, Dummy, E, Fn, FourierTransform, Heaviside, I, IntegralTransformError, InverseFourierTransform, LaplaceTransform, MellinTransform, Mul, Pow, S, Special, Sym, add, cosineTransform, expand, expandComplex, expandTrig, factor, fn, fourierTransform, gammasimp, hankelTransform, integral, inverseCosineTransform, inverseFourierTransform, inverseHankelTransform, inverseMellinTransform, inverseSineTransform, meijerg, mellinTransform, mul, oo, pi, pow, powsimp, pprintUseUnicode, rational, replace, rewrite, simplify, sineTransform, symbols } from '../../../src';
 import { asInstance, pyStr, sympyMatches, sympyStr } from '../../sympy-str';
 import { equivalent } from '../../sympy-equivalent';
 
@@ -26,9 +26,17 @@ describe("doctests of sympy.integrals.transforms", () => {
     const [x, k] = symbols('x k');
     expect(sympyMatches(fourierTransform(new Pow(E, mul(-1, pow(x, 2))), x, k, { noconds: false }), '(sqrt(pi)*exp(-pi**2*k**2), True)')).toBe(true);
   });
+  it("ht", () => {
+    const [r, m, k, nu] = symbols('r m k nu');
+    expect(sympyStr(hankelTransform(pow(r, mul(-1, m)), r, k, nu))).toBe('2*k**(m - 2)*gamma(-m/2 + nu/2 + 1)/(2**m*gamma(m/2 + nu/2))');
+  });
   it("inverse_hankel_transform(ht, k, r, nu)", () => {
     const [m, k, nu, r] = symbols('m k nu r');
     expect(sympyStr(inverseHankelTransform(mul(2, pow(2, mul(-1, m)), pow(k, add(-2, m)), pow(fn('gamma', [add(mul(rational(1, 2), m), mul(rational(1, 2), nu))]), -1), fn('gamma', [add(1, mul(rational(1, 2), nu), mul(rational(-1, 2), m))])), k, r, nu))).toBe('r**(-m)');
+  });
+  it("ht (2)", () => {
+    const [a, r, k] = symbols('a r k');
+    expect(sympyStr(hankelTransform(new Pow(E, mul(-1, a, r)), r, k, rational(0)))).toBe('a/(k**3*(a**2/k**2 + 1)**(3/2))');
   });
   it("inverse_hankel_transform(ht, k, r, 0)", () => {
     const [a, k, r] = symbols('a k r');
@@ -50,9 +58,17 @@ describe("doctests of sympy.integrals.transforms", () => {
     const [k, x] = symbols('k x');
     expect(sympyMatches(inverseFourierTransform(mul(pow(pi, rational(1, 2)), new Pow(E, mul(-1, pow(pi, 2), pow(k, 2)))), k, x, { noconds: false }), '(exp(-x**2), True)')).toBe(true);
   });
+  it("ht (3)", () => {
+    const [r, m, k, nu] = symbols('r m k nu');
+    expect(sympyStr(hankelTransform(pow(r, mul(-1, m)), r, k, nu))).toBe('2*k**(m - 2)*gamma(-m/2 + nu/2 + 1)/(2**m*gamma(m/2 + nu/2))');
+  });
   it("inverse_hankel_transform(ht, k, r, nu) (2)", () => {
     const [m, k, nu, r] = symbols('m k nu r');
     expect(sympyStr(inverseHankelTransform(mul(2, pow(2, mul(-1, m)), pow(k, add(-2, m)), pow(fn('gamma', [add(mul(rational(1, 2), m), mul(rational(1, 2), nu))]), -1), fn('gamma', [add(1, mul(rational(1, 2), nu), mul(rational(-1, 2), m))])), k, r, nu))).toBe('r**(-m)');
+  });
+  it("ht (4)", () => {
+    const [a, r, k] = symbols('a r k');
+    expect(sympyStr(hankelTransform(new Pow(E, mul(-1, a, r)), r, k, rational(0)))).toBe('a/(k**3*(a**2/k**2 + 1)**(3/2))');
   });
   it("inverse_hankel_transform(ht, k, r, 0) (2)", () => {
     const [a, k, r] = symbols('a k r');
@@ -93,22 +109,6 @@ describe("doctests of sympy.integrals.transforms", () => {
   it("sine_transform(x**(-a), x, k)", () => {
     const [x, a, k] = symbols('x a k');
     expect(sympyStr(sineTransform(pow(x, mul(-1, a)), x, k))).toBe('2**(1/2 - a)*k**(a - 1)*gamma(1 - a/2)/gamma(a/2 + 1/2)');
-  });
-  it("ht", () => {
-    const [r, m, k, nu] = symbols('r m k nu');
-    expect(sympyStr(hankelTransform(pow(r, mul(-1, m)), r, k, nu))).toBe('2*k**(m - 2)*gamma(-m/2 + nu/2 + 1)/(2**m*gamma(m/2 + nu/2))');
-  });
-  it("ht (2)", () => {
-    const [a, r, k] = symbols('a r k');
-    expect(sympyStr(hankelTransform(new Pow(E, mul(-1, a, r)), r, k, rational(0)))).toBe('a/(k**3*(a**2/k**2 + 1)**(3/2))');
-  });
-  it("ht (3)", () => {
-    const [r, m, k, nu] = symbols('r m k nu');
-    expect(sympyStr(hankelTransform(pow(r, mul(-1, m)), r, k, nu))).toBe('2*k**(m - 2)*gamma(-m/2 + nu/2 + 1)/(2**m*gamma(m/2 + nu/2))');
-  });
-  it("ht (4)", () => {
-    const [a, r, k] = symbols('a r k');
-    expect(sympyStr(hankelTransform(new Pow(E, mul(-1, a, r)), r, k, rational(0)))).toBe('a/(k**3*(a**2/k**2 + 1)**(3/2))');
   });
 });
 
@@ -437,27 +437,22 @@ describe("sympy/integrals/tests/test_transforms.py", () => {
     const nu = new Sym('nu', { real: true });
     expect(sympyStr(inverseMellinTransform(new Pow(new Add([s, nu]), rational(-1)), s, x, [undefined, oo], {}))).toBe('x**nu*Heaviside(1 - x)');
   });
-  // the arguments do not type-check against the public API
-  //   assert simp_pows(IMT(gamma(beta)*gamma(s)/gamma(s + beta), s, x, (0, oo))) \
-  //           == (1 - x)**(beta - 1)*Heaviside(1 - x)
-  //   => (1 - x)**(beta - 1)*Heaviside(1 - x)
-  it.todo("test_inverse_mellin_transform:352");
-  // the arguments do not type-check against the public API
-  //   assert simp_pows(IMT(gamma(beta)*gamma(1 - beta - s)/gamma(1 - s),
-  //                            s, x, (-oo, None))) \
-  //           == (x - 1)**(beta - 1)*Heaviside(x - 1)
-  //   => (x - 1)**(beta - 1)*Heaviside(x - 1)
-  it.todo("test_inverse_mellin_transform:354");
-  // the arguments do not type-check against the public API
-  //   assert simp_pows(IMT(gamma(s)*gamma(rho - s)/gamma(rho), s, x, (0, None))) \
-  //           == (1/(x + 1))**rho
-  //   => (1/(x + 1))**rho
-  it.todo("test_inverse_mellin_transform:357");
-  // the arguments do not type-check against the public API
-  //   assert powsimp(expand_mul(expr, deep=False)).replace(exp_polar, exp).simplify() \
-  //           == (-d**c + x**c)/(-d + x)
-  //   => (-d**c + x**c)/(-d + x)
-  it.todo("test_inverse_mellin_transform:362");
+  it("test_inverse_mellin_transform:352", () => {
+    const [beta, s, x] = symbols('beta s x');
+    expect(sympyStr(asInstance(replace(asInstance(simplify(asInstance(powsimp(asInstance(expand(asInstance(inverseMellinTransform(new Mul([new Pow(asInstance(fn('gamma', [new Add([beta, s])]), Fn), rational(-1)), asInstance(fn('gamma', [beta]), Fn), asInstance(fn('gamma', [s]), Fn)]), s, x, [0, oo]), Mul), { deep: false, mul: true, power_exp: false, power_base: false, basic: false, multinomial: false, log: false }), Mul), { force: true }), Mul)), Mul), { fn: 'exp_polar' }, { fn: 'exp' }, { apply: (_p0, _p1) => { throw new RangeError('not called in the replay'); } }), Mul))).toBe('(1 - x)**(beta - 1)*Heaviside(1 - x)');
+  });
+  it("test_inverse_mellin_transform:354", () => {
+    const [s, beta, x] = symbols('s beta x');
+    expect(sympyStr(asInstance(replace(asInstance(simplify(asInstance(powsimp(asInstance(expand(asInstance(inverseMellinTransform(new Mul([new Pow(asInstance(fn('gamma', [new Add([rational(1), new Mul([rational(-1), s])])]), Fn), rational(-1)), asInstance(fn('gamma', [beta]), Fn), asInstance(fn('gamma', [new Add([rational(1), new Mul([rational(-1), beta]), new Mul([rational(-1), s])])]), Fn)]), s, x, [asInstance(S.NegativeInfinity, Special), undefined], {}), Mul), { deep: false, mul: true, power_exp: false, power_base: false, basic: false, multinomial: false, log: false }), Mul), { force: true }), Mul)), Mul), { fn: 'exp_polar' }, { fn: 'exp' }, { apply: (_p0, _p1) => { throw new RangeError('not called in the replay'); } }), Mul))).toBe('(x - 1)**(beta - 1)*Heaviside(x - 1)');
+  });
+  it("test_inverse_mellin_transform:357", () => {
+    const [rho, s, x] = symbols('rho s x');
+    expect(sympyStr(asInstance(replace(asInstance(simplify(asInstance(powsimp(asInstance(expand(asInstance(inverseMellinTransform(new Mul([new Pow(asInstance(fn('gamma', [rho]), Fn), rational(-1)), asInstance(fn('gamma', [s]), Fn), asInstance(fn('gamma', [new Add([rho, new Mul([rational(-1), s])])]), Fn)]), s, x, [rational(0), undefined], {}), Pow), { deep: false, mul: true, power_exp: false, power_base: false, basic: false, multinomial: false, log: false }), Pow), { force: true }), Pow)), Pow), { fn: 'exp_polar' }, { fn: 'exp' }, { apply: (_p0, _p1) => { throw new RangeError('not called in the replay'); } }), Pow))).toBe('(1/(x + 1))**rho');
+  });
+  it("test_inverse_mellin_transform:362", () => {
+    const [d, c, x] = symbols('d c x');
+    expect(sympyStr(asInstance(simplify(asInstance(replace(new Add([new Mul([new Pow(pi, rational(-1)), new Pow(d, new Add([rational(-1), c])), new Pow(new Add([rational(1), new Mul([rational(-1), x, new Pow(d, rational(-1))])]), rational(-1)), asInstance(fn('gamma', [c]), Fn), asInstance(fn('gamma', [new Add([rational(1), new Mul([rational(-1), c])])]), Fn), asInstance(fn('sin', [new Mul([pi, c])], { evaluate: false }), Fn)]), new Mul([new Pow(pi, rational(-1)), new Pow(d, rational(-1)), new Pow(x, c), new Pow(new Add([rational(1), new Mul([rational(-1), x, new Pow(d, rational(-1))])]), rational(-1)), asInstance(fn('gamma', [new Mul([rational(-1), c])]), Fn), asInstance(fn('gamma', [new Add([rational(1), c])]), Fn), asInstance(fn('sin', [new Mul([pi, c])], { evaluate: false }), Fn)])]), { fn: 'exp_polar' }, { fn: 'exp' }, { apply: (_p0, _p1) => { throw new RangeError('not called in the replay'); } }), Add)), Mul))).toBe('(-d**c + x**c)/(-d + x)');
+  });
   it("test_inverse_mellin_transform:365", () => {
     const [c, x] = symbols('c x');
     expect(sympyStr(simplify(new Mul([rational(-1, 2), c, new Pow(rational(2), new Mul([rational(-1), c])), new Pow(pi, rational(-1, 2)), new Pow(new Add([rational(1), new Pow(new Add([rational(1), x]), rational(1, 2))]), c), new Pow(fn('gamma', [new Add([rational(1), new Mul([rational(-1), c])])]), rational(-1)), fn('gamma', [new Mul([rational(-1, 2), c])]), fn('gamma', [new Add([rational(1, 2), new Mul([rational(-1, 2), c])])])]), { inverse: false, rational: false, doit: true }))).toBe('(sqrt(x + 1) + 1)**c');

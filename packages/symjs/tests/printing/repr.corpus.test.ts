@@ -8,7 +8,7 @@ import { Add, AlgebraicNumber, AppliedUndef, Complexes, Cycle, Dummy, E, Ellipse
 import { sympyStr, text } from '../sympy-str';
 
 describe("sympy/printing/tests/test_repr.py", () => {
-  // the arguments do not type-check against the public API
+  // a value without provenance ([object Object] PrinterHookFixture)
   //   assert srepr(R(x)) == "foo(Symbol('x'))"
   //   => foo(Symbol('x'))
   it.todo("test_printmethod:57");
@@ -853,10 +853,14 @@ describe("sympy/printing/tests/test_repr.py", () => {
     const [y, x] = symbols('y x');
     expect(['{Symbol(\'x\'), Symbol(\'y\')}', '{Symbol(\'y\'), Symbol(\'x\')}'].includes(srepr(new Set([y, x]), {}))).toBe(true);
   });
-  // the arguments do not type-check against the public API
-  //   assert srepr(expr, **kwargs) == string
-  //   => Q.even
-  it.todo("test_Predicate:49");
+  it("test_Predicate:49", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(srepr(Q.even, {}))).toBe('Q.even');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_AppliedPredicate:49", () => {
     const z = new Sym('z');
     const unicode = pprintUseUnicode(false);

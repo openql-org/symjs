@@ -7,6 +7,21 @@ import { describe, expect, it } from 'vitest';
 import { alternating, cyclic, dihedral, symmetric } from '../../src';
 import { pyItems, sympyStr } from '../sympy-str';
 
+describe("doctests of sympy.combinatorics.generators", () => {
+  it("list(alternating(3))", () => {
+    expect(sympyStr(pyItems(alternating(3)))).toBe('[Permutation(2), Permutation(0, 1, 2), Permutation(0, 2, 1)]');
+  });
+  it("list(cyclic(5))", () => {
+    expect(sympyStr(pyItems(cyclic(5)))).toBe('[Permutation(4), Permutation(0, 1, 2, 3, 4), Permutation(0, 2, 4, 1, 3), Permutation(0, 3, 1, 4, 2), Permutation(0, 4, 3, 2, 1)]');
+  });
+  it("list(dihedral(3))", () => {
+    expect(sympyStr(pyItems(dihedral(3)))).toBe('[Permutation(2), Permutation(0, 2), Permutation(0, 1, 2), Permutation(1, 2), Permutation(0, 2, 1), Permutation(2)(0, 1)]');
+  });
+  it("list(symmetric(3))", () => {
+    expect(sympyStr(pyItems(symmetric(3)))).toBe('[Permutation(2), Permutation(1, 2), Permutation(2)(0, 1), Permutation(0, 1, 2), Permutation(0, 2, 1), Permutation(0, 2)]');
+  });
+});
+
 describe("sympy/combinatorics/tests/test_generators.py", () => {
   it("test_generators:8", () => {
     expect(sympyStr(pyItems(cyclic(6)))).toBe('[Permutation(5), Permutation(0, 1, 2, 3, 4, 5), Permutation(0, 2, 4)(1, 3, 5), Permutation(0, 3)(1, 4)(2, 5), Permutation(0, 4, 2)(1, 5, 3), Permutation(0, 5, 4, 3, 2, 1)]');

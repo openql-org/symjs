@@ -37,34 +37,6 @@ describe("doctests of sympy.discrete.convolutions", () => {
     const [u, v, w, x, y, z] = symbols('u v w x y z');
     expect(sympyStr(convolution([u, v, w], [x, y, z], { subset: true, cycle: 3 }))).toBe('[u*x + v*z + w*y, u*y + v*x, u*z + w*x]');
   });
-  it("covering_product([u, v], [x, y])", () => {
-    const [u, v, x, y] = symbols('u v x y');
-    expect(sympyStr(coveringProduct([u, v], [x, y]))).toBe('[u*x, u*y + v*x + v*y]');
-  });
-  it("covering_product([u, v, x], [y, z])", () => {
-    const [u, v, x, y, z] = symbols('u v x y z');
-    expect(sympyStr(coveringProduct([u, v, x], [y, z]))).toBe('[u*y, u*z + v*y + v*z, x*y, x*z]');
-  });
-  it("covering_product([1, S(2)/3], [3, 4 + 5*I])", () => {
-    expect(sympyStr(coveringProduct([1, rational(2, 3)], [3, add(4, mul(5, I))]))).toBe('[3, 26/3 + 25*I/3]');
-  });
-  it("covering_product([1, 3, S(5)/7], [7, 8])", () => {
-    expect(sympyStr(coveringProduct([1, 3, rational(5, 7)], [7, 8]))).toBe('[7, 53, 5, 40/7]');
-  });
-  it("intersecting_product([u, v], [x, y])", () => {
-    const [u, v, x, y] = symbols('u v x y');
-    expect(sympyStr(intersectingProduct([u, v], [x, y]))).toBe('[u*x + u*y + v*x, v*y]');
-  });
-  it("intersecting_product([u, v, x], [y, z])", () => {
-    const [u, v, x, y, z] = symbols('u v x y z');
-    expect(sympyStr(intersectingProduct([u, v, x], [y, z]))).toBe('[u*y + u*z + v*y + x*y + x*z, v*z, 0, 0]');
-  });
-  it("intersecting_product([1, S(2)/3], [3, 4 + 5*I])", () => {
-    expect(sympyStr(intersectingProduct([1, rational(2, 3)], [3, add(4, mul(5, I))]))).toBe('[9 + 5*I, 8/3 + 10*I/3]');
-  });
-  it("intersecting_product([1, 3, S(5)/7], [7, 8])", () => {
-    expect(sympyStr(intersectingProduct([1, 3, rational(5, 7)], [7, 8]))).toBe('[327/7, 24, 0, 0]');
-  });
   it("convolution_fft([2, 3], [4, 5])", () => {
     expect(sympyStr(convolutionFft([2, 3], [4, 5]))).toBe('[8, 22, 15]');
   });
@@ -115,6 +87,34 @@ describe("doctests of sympy.discrete.convolutions", () => {
   });
   it("convolution_subset([1, 3, S(5)/7], [7])", () => {
     expect(sympyStr(convolutionSubset([1, 3, rational(5, 7)], [7]))).toBe('[7, 21, 5, 0]');
+  });
+  it("covering_product([u, v], [x, y])", () => {
+    const [u, v, x, y] = symbols('u v x y');
+    expect(sympyStr(coveringProduct([u, v], [x, y]))).toBe('[u*x, u*y + v*x + v*y]');
+  });
+  it("covering_product([u, v, x], [y, z])", () => {
+    const [u, v, x, y, z] = symbols('u v x y z');
+    expect(sympyStr(coveringProduct([u, v, x], [y, z]))).toBe('[u*y, u*z + v*y + v*z, x*y, x*z]');
+  });
+  it("covering_product([1, S(2)/3], [3, 4 + 5*I])", () => {
+    expect(sympyStr(coveringProduct([1, rational(2, 3)], [3, add(4, mul(5, I))]))).toBe('[3, 26/3 + 25*I/3]');
+  });
+  it("covering_product([1, 3, S(5)/7], [7, 8])", () => {
+    expect(sympyStr(coveringProduct([1, 3, rational(5, 7)], [7, 8]))).toBe('[7, 53, 5, 40/7]');
+  });
+  it("intersecting_product([u, v], [x, y])", () => {
+    const [u, v, x, y] = symbols('u v x y');
+    expect(sympyStr(intersectingProduct([u, v], [x, y]))).toBe('[u*x + u*y + v*x, v*y]');
+  });
+  it("intersecting_product([u, v, x], [y, z])", () => {
+    const [u, v, x, y, z] = symbols('u v x y z');
+    expect(sympyStr(intersectingProduct([u, v, x], [y, z]))).toBe('[u*y + u*z + v*y + x*y + x*z, v*z, 0, 0]');
+  });
+  it("intersecting_product([1, S(2)/3], [3, 4 + 5*I])", () => {
+    expect(sympyStr(intersectingProduct([1, rational(2, 3)], [3, add(4, mul(5, I))]))).toBe('[9 + 5*I, 8/3 + 10*I/3]');
+  });
+  it("intersecting_product([1, 3, S(5)/7], [7, 8])", () => {
+    expect(sympyStr(intersectingProduct([1, 3, rational(5, 7)], [7, 8]))).toBe('[327/7, 24, 0, 0]');
   });
 });
 

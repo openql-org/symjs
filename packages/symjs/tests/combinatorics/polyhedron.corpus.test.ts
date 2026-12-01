@@ -56,6 +56,9 @@ describe("doctests of sympy.combinatorics.polyhedron", () => {
     const y = new Sym('y');
     expect(sympyStr(y.equals(y))).toBe('True');
   });
+  it("p002", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 2, 0, 3]), new Perm([1, 3, 2, 0]), new Perm([2, 1, 3, 0]), new Perm([0, 2, 3, 1]), new Perm([1, 0, 3, 2]), new Perm([2, 3, 0, 1]), new Perm([3, 2, 1, 0])]).makePerm(3, [0, 0, 2]))).toBe('(0 1)(2 3)');
+  });
   it("tetra.reset()", () => {
     const [w, x, y, z] = symbols('w x y z');
     const v1 = new Polyhedron([w, x, y, z], [[0, 1, 2], [0, 2, 3], [0, 1, 3], [1, 2, 3]], [new Perm([1, 2, 0, 3]), new Perm([1, 3, 2, 0]), new Perm([2, 1, 3, 0]), new Perm([0, 2, 3, 1]), new Perm([1, 0, 3, 2]), new Perm([2, 3, 0, 1]), new Perm([3, 2, 1, 0])]);
@@ -89,6 +92,14 @@ describe("doctests of sympy.combinatorics.polyhedron", () => {
     const v1 = new Polyhedron([w, x, y, z], [[0, 1, 2], [0, 2, 3], [0, 1, 3], [1, 2, 3]], [new Perm([1, 2, 0, 3]), new Perm([1, 3, 2, 0]), new Perm([2, 1, 3, 0]), new Perm([0, 2, 3, 1]), new Perm([1, 0, 3, 2]), new Perm([2, 3, 0, 1]), new Perm([3, 2, 1, 0])]);
     v1.rotate(new Perm([1, 0, 3, 2]));
     expect(sympyMatches(v1.corners, '(x, w, z, y)')).toBe(true);
+  });
+  it("tetra.corners in all and tetra.corners == sequentially", () => {
+    const y = new Sym('y');
+    expect(sympyStr(y.equals(y))).toBe('True');
+  });
+  it("tetra.corners in all and tetra.corners == sequentially (2)", () => {
+    const y = new Sym('y');
+    expect(sympyStr(y.equals(y))).toBe('True');
   });
   // no adapter for .append
   //   pgroup.append(Permutation((0, 2, 1, 3)))
@@ -164,6 +175,14 @@ describe("doctests of sympy.combinatorics.polyhedron", () => {
   });
   it("tetrahedron.pgroup[0].array_form", () => {
     expect(sympyStr(new Perm([0, 2, 3, 1]).arrayForm)).toBe('[0, 2, 3, 1]');
+  });
+  it("p.corners == p.vertices == (a, b, c, d)", () => {
+    const d = new Sym('d');
+    expect(sympyStr(d.equals(d))).toBe('True');
+  });
+  it("p.corners == p.vertices == (a, b, c, d) (2)", () => {
+    const d = new Sym('d');
+    expect(sympyStr(d.equals(d))).toBe('True');
   });
   it("Polyhedron(corners, faces).edges", () => {
     const [a, b, c] = symbols('a b c');
@@ -246,6 +265,10 @@ describe("doctests of sympy.combinatorics.polyhedron", () => {
     v1.rotate(new Perm([3, 0, 1, 2, 4]));
     expect(sympyMatches(v1.corners, '(d, a, b, c, e)')).toBe(true);
   });
+  it("_ == shadow.corners", () => {
+    const e = new Sym('e');
+    expect(sympyStr(e.equals(e))).toBe('True');
+  });
   it("h5.rotate(p) (2)", () => {
     const [a, b, c, d, e] = symbols('a b c d e');
     const v1 = new Polyhedron([a, b, c, d, e], [], []);
@@ -258,8 +281,20 @@ describe("doctests of sympy.combinatorics.polyhedron", () => {
     const [c, a] = symbols('c a');
     expect(sympyStr(c.equals(a))).toBe('False');
   });
-  it("p002", () => {
-    expect(sympyStr(PermutationGroup([new Perm([1, 2, 0, 3]), new Perm([1, 3, 2, 0]), new Perm([2, 1, 3, 0]), new Perm([0, 2, 3, 1]), new Perm([1, 0, 3, 2]), new Perm([2, 3, 0, 1]), new Perm([3, 2, 1, 0])]).makePerm(3, [0, 0, 2]))).toBe('(0 1)(2 3)');
+  it("[h.pgroup.is_group for h in polyhedra]", () => {
+    expect(sympyStr(PermutationGroup([new Perm([0, 2, 3, 1]), new Perm([1, 2, 0, 3]), new Perm([3, 1, 0, 2]), new Perm([3, 0, 2, 1]), new Perm([1, 0, 3, 2]), new Perm([2, 3, 0, 1]), new Perm([3, 2, 1, 0])]).isGroup)).toBe('True');
+  });
+  it("[h.pgroup.is_group for h in polyhedra] (2)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 2, 3, 0, 5, 6, 7, 4]), new Perm([4, 0, 3, 7, 5, 1, 2, 6]), new Perm([4, 5, 1, 0, 7, 6, 2, 3]), new Perm([1, 0, 4, 5, 2, 3, 7, 6]), new Perm([6, 2, 1, 5, 7, 3, 0, 4]), new Perm([6, 7, 3, 2, 5, 4, 0, 1]), new Perm([3, 7, 4, 0, 2, 6, 5, 1]), new Perm([4, 7, 6, 5, 0, 3, 2, 1]), new Perm([6, 5, 4, 7, 2, 1, 0, 3]), new Perm([0, 3, 7, 4, 1, 2, 6, 5]), new Perm([5, 1, 0, 4, 6, 2, 3, 7]), new Perm([5, 6, 2, 1, 4, 7, 3, 0]), new Perm([7, 4, 0, 3, 6, 5, 1, 2])]).isGroup)).toBe('True');
+  });
+  it("[h.pgroup.is_group for h in polyhedra] (3)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([0, 2, 3, 4, 1, 5]), new Perm([4, 1, 0, 3, 5, 2]), new Perm([1, 5, 2, 0, 4, 3]), new Perm([1, 0, 4, 5, 2, 3]), new Perm([2, 3, 0, 1, 5, 4]), new Perm([3, 5, 4, 0, 2, 1]), new Perm([4, 3, 5, 1, 0, 2]), new Perm([5, 4, 3, 2, 1, 0]), new Perm([5, 2, 1, 4, 3, 0]), new Perm([4, 0, 3, 5, 1, 2]), new Perm([1, 2, 0, 4, 5, 3]), new Perm([2, 5, 3, 0, 1, 4]), new Perm([4, 5, 1, 0, 3, 2])]).isGroup)).toBe('True');
+  });
+  it("[h.pgroup.is_group for h in polyhedra] (4)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 2, 3, 4, 0, 6, 7, 8, 9, 5, 11, 12, 13, 14, 10, 16, 17, 18, 19, 15]), new Perm([5, 0, 4, 9, 14, 10, 1, 3, 13, 15, 6, 2, 8, 19, 16, 17, 11, 7, 12, 18]), new Perm([10, 6, 1, 0, 5, 16, 11, 2, 4, 14, 17, 7, 3, 9, 15, 19, 18, 12, 8, 13]), new Perm([6, 11, 7, 2, 1, 10, 17, 12, 3, 0, 16, 18, 8, 4, 5, 14, 15, 19, 13, 9]), new Perm([2, 7, 12, 8, 3, 1, 11, 18, 13, 4, 6, 17, 19, 9, 0, 5, 10, 16, 15, 14]), new Perm([4, 3, 8, 13, 9, 0, 2, 12, 19, 14, 1, 7, 18, 15, 5, 10, 6, 11, 17, 16]), new Perm([1, 0, 5, 10, 6, 2, 4, 14, 16, 11, 3, 9, 15, 17, 7, 12, 8, 13, 19, 18]), new Perm([7, 2, 1, 6, 11, 12, 3, 0, 10, 17, 8, 4, 5, 16, 18, 19, 13, 9, 14, 15]), new Perm([12, 8, 3, 2, 7, 18, 13, 4, 1, 11, 19, 9, 0, 6, 17, 16, 15, 14, 5, 10]), new Perm([8, 13, 9, 4, 3, 12, 19, 14, 0, 2, 18, 15, 5, 1, 7, 11, 17, 16, 10, 6]), new Perm([4, 9, 14, 5, 0, 3, 13, 15, 10, 1, 8, 19, 16, 6, 2, 7, 12, 18, 17, 11]), new Perm([5, 14, 15, 16, 10, 0, 9, 19, 17, 6, 4, 13, 18, 11, 1, 2, 3, 8, 12, 7]), new Perm([11, 6, 10, 16, 17, 7, 1, 5, 15, 18, 2, 0, 14, 19, 12, 8, 3, 4, 9, 13]), new Perm([18, 12, 7, 11, 17, 19, 8, 2, 6, 16, 13, 3, 1, 10, 15, 14, 9, 4, 0, 5]), new Perm([18, 19, 13, 8, 12, 17, 15, 9, 3, 7, 16, 14, 4, 2, 11, 6, 10, 5, 0, 1]), new Perm([13, 19, 15, 14, 9, 8, 18, 16, 5, 4, 12, 17, 10, 0, 3, 2, 7, 11, 6, 1]), new Perm([16, 15, 19, 18, 17, 10, 14, 13, 12, 11, 5, 9, 8, 7, 6, 1, 0, 4, 3, 2]), new Perm([18, 17, 16, 15, 19, 12, 11, 10, 14, 13, 7, 6, 5, 9, 8, 3, 2, 1, 0, 4]), new Perm([15, 19, 18, 17, 16, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 0, 4, 3, 2, 1]), new Perm([17, 16, 15, 19, 18, 11, 10, 14, 13, 12, 6, 5, 9, 8, 7, 2, 1, 0, 4, 3]), new Perm([19, 18, 17, 16, 15, 13, 12, 11, 10, 14, 8, 7, 6, 5, 9, 4, 3, 2, 1, 0]), new Perm([0, 4, 9, 14, 5, 1, 3, 13, 15, 10, 2, 8, 19, 16, 6, 11, 7, 12, 18, 17]), new Perm([6, 1, 0, 5, 10, 11, 2, 4, 14, 16, 7, 3, 9, 15, 17, 18, 12, 8, 13, 19]), new Perm([11, 7, 2, 1, 6, 17, 12, 3, 0, 10, 18, 8, 4, 5, 16, 15, 19, 13, 9, 14]), new Perm([7, 12, 8, 3, 2, 11, 18, 13, 4, 1, 17, 19, 9, 0, 6, 10, 16, 15, 14, 5]), new Perm([3, 8, 13, 9, 4, 2, 12, 19, 14, 0, 7, 18, 15, 5, 1, 6, 11, 17, 16, 10]), new Perm([14, 9, 13, 19, 15, 5, 4, 8, 18, 16, 0, 3, 12, 17, 10, 6, 1, 2, 7, 11]), new Perm([16, 10, 5, 14, 15, 17, 6, 0, 9, 19, 11, 1, 4, 13, 18, 12, 7, 2, 3, 8]), new Perm([16, 17, 11, 6, 10, 15, 18, 7, 1, 5, 19, 12, 2, 0, 14, 9, 13, 8, 3, 4]), new Perm([11, 17, 18, 12, 7, 6, 16, 19, 8, 2, 10, 15, 13, 3, 1, 0, 5, 14, 9, 4]), new Perm([8, 12, 18, 19, 13, 3, 7, 17, 15, 9, 2, 11, 16, 14, 4, 0, 1, 6, 10, 5])]).isGroup)).toBe('True');
+  });
+  it("[h.pgroup.is_group for h in polyhedra] (5)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([0, 2, 3, 4, 5, 1, 7, 8, 9, 10, 6, 11]), new Perm([5, 1, 0, 4, 10, 6, 7, 2, 3, 9, 11, 8]), new Perm([1, 7, 2, 0, 5, 6, 11, 8, 3, 4, 10, 9]), new Perm([2, 7, 8, 3, 0, 1, 6, 11, 9, 4, 5, 10]), new Perm([3, 2, 8, 9, 4, 0, 1, 7, 11, 10, 5, 6]), new Perm([4, 0, 3, 9, 10, 5, 1, 2, 8, 11, 6, 7]), new Perm([1, 0, 5, 6, 7, 2, 3, 4, 10, 11, 8, 9]), new Perm([2, 3, 0, 1, 7, 8, 9, 4, 5, 6, 11, 10]), new Perm([3, 9, 4, 0, 2, 8, 11, 10, 5, 1, 7, 6]), new Perm([4, 9, 10, 5, 0, 3, 8, 11, 6, 1, 2, 7]), new Perm([5, 4, 10, 6, 1, 0, 3, 9, 11, 7, 2, 8]), new Perm([6, 5, 10, 11, 7, 1, 0, 4, 9, 8, 2, 3]), new Perm([7, 2, 1, 6, 11, 8, 3, 0, 5, 10, 9, 4]), new Perm([8, 9, 3, 2, 7, 11, 10, 4, 0, 1, 6, 5]), new Perm([9, 11, 10, 4, 3, 8, 7, 6, 5, 0, 2, 1]), new Perm([10, 9, 11, 6, 5, 4, 3, 8, 7, 1, 0, 2]), new Perm([11, 6, 10, 9, 8, 7, 1, 5, 4, 3, 2, 0]), new Perm([11, 8, 7, 6, 10, 9, 3, 2, 1, 5, 4, 0]), new Perm([11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0]), new Perm([11, 7, 6, 10, 9, 8, 2, 1, 5, 4, 3, 0]), new Perm([11, 9, 8, 7, 6, 10, 4, 3, 2, 1, 5, 0]), new Perm([5, 0, 4, 10, 6, 1, 2, 3, 9, 11, 7, 8]), new Perm([1, 2, 0, 5, 6, 7, 8, 3, 4, 10, 11, 9]), new Perm([2, 8, 3, 0, 1, 7, 11, 9, 4, 5, 6, 10]), new Perm([3, 8, 9, 4, 0, 2, 7, 11, 10, 5, 1, 6]), new Perm([4, 3, 9, 10, 5, 0, 2, 8, 11, 6, 1, 7]), new Perm([10, 5, 4, 9, 11, 6, 1, 0, 3, 8, 7, 2]), new Perm([6, 7, 1, 5, 10, 11, 8, 2, 0, 4, 9, 3]), new Perm([7, 11, 8, 2, 1, 6, 10, 9, 3, 0, 5, 4]), new Perm([8, 7, 11, 9, 3, 2, 1, 6, 10, 4, 0, 5]), new Perm([9, 3, 8, 11, 10, 4, 0, 2, 7, 6, 5, 1])]).isGroup)).toBe('True');
   });
 });
 

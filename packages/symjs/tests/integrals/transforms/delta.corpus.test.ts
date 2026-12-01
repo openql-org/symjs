@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { isInstanceOf } from '../../sympy-checks';
-import { Add, AppliedFunction, AppliedUndef, ArgumentIndexError, DefinedFunctionCall, DiracDelta, Expr, Float, Heaviside, I, Mul, Pow, S, SingularityFunction, Sym, add, adjoint, asLeadingTerm, derivative, diff, expand, fdiff, fn, isSimple, mul, nan, nseries, pi, pow, rational, rewrite, series, signsimp, subs, symbols, sympify, transpose, unchanged } from '../../../src';
+import { Add, AppliedFunction, AppliedUndef, ArgumentIndexError, DefinedFunctionCall, DiracDelta, Expr, Float, Heaviside, I, Mul, Pow, S, SingularityFunction, Sym, add, adjoint, asLeadingTerm, derivative, diff, expand, fdiff, fn, isSimple, mul, nan, nseries, pi, pow, rational, replace, rewrite, series, signsimp, subs, symbols, sympify, transpose, unchanged } from '../../../src';
 import { asInstance, asItems, sympyStr } from '../../sympy-str';
 import { equivalent } from '../../sympy-equivalent';
 
@@ -155,10 +155,10 @@ describe("doctests of sympy.functions.special.delta_functions", () => {
   it("Heaviside(0, nan)", () => {
     expect(sympyStr(Heaviside(rational(0), nan))).toBe('nan');
   });
-  // the arguments do not type-check against the public API
-  //   (Heaviside(x) + 1).replace(Heaviside(x), Heaviside(x, 1))
-  //   => Heaviside(x, 1) + 1
-  it.todo("(Heaviside(x) + 1).replace(Heaviside(x), Heaviside(x, 1))");
+  it("(Heaviside(x) + 1).replace(Heaviside(x), Heaviside(x, 1))", () => {
+    const x = new Sym('x');
+    expect(sympyStr(replace(add(1, Heaviside(x, rational(1, 2))), Heaviside(x, rational(1, 2)), Heaviside(x, rational(1))))).toBe('Heaviside(x, 1) + 1');
+  });
   it("Heaviside(x).rewrite(Piecewise)", () => {
     const x = new Sym('x');
     expect(sympyStr(rewrite(Heaviside(x, rational(1, 2)), 'Piecewise', { pattern: [], deep: true, hints: {} }))).toBe('Piecewise((0, x < 0), (1/2, Eq(x, 0)), (1, True))');

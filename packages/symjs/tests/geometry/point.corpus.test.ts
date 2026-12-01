@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, Basic, Float, GeometryEntity, I, Line2D, Line3D, Matrix, Mul, Plane, Point, Point2D, Point3D, Pow, Rational, Sym, isFloat, mul, pi, rational, symbols } from '../../src';
-import { asInstance, at, sympyMatches, sympyStr } from '../sympy-str';
+import { asInstance, asItems, at, sympyMatches, sympyStr } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
 describe("doctests of sympy.geometry.point", () => {
@@ -52,6 +52,9 @@ describe("doctests of sympy.geometry.point", () => {
   it("Point(1, 2)*11/10", () => {
     expect(sympyStr(Point2D(rational(11), rational(22), { evaluate: false }).div(10))).toBe('Point2D(11/10, 11/5)');
   });
+  it("p1", () => {
+    expect(sympyStr(Point(rational(1, 2), rational(3, 2)))).toBe('Point2D(1/2, 3/2)');
+  });
   it("p1.evalf()", () => {
     expect(sympyStr(Point2D(rational(1, 2), rational(3, 2), { evaluate: false }).evalf(15, {}))).toBe('Point2D(0.5, 1.5)');
   });
@@ -90,6 +93,15 @@ describe("doctests of sympy.geometry.point", () => {
   it("Point.is_collinear(p1, p2, p3, p5)", () => {
     expect(sympyStr(Point3D.areCollinear(Point2D(rational(0), rational(0), { evaluate: false }), Point2D(rational(1), rational(1), { evaluate: false }), Point2D(rational(2), rational(2), { evaluate: false }), Point2D(rational(1), rational(2), { evaluate: false })))).toBe('False');
   });
+  it("p1.is_concyclic() == p1.is_concyclic(p2, p3, p4) == True", () => {
+    expect(sympyStr(Point2D(rational(1), rational(0), { evaluate: false }).isConcyclic())).toBe('True');
+  });
+  it("p1.is_concyclic() == p1.is_concyclic(p2, p3, p4) == True (2)", () => {
+    expect(sympyStr(Point2D(rational(1), rational(0), { evaluate: false }).isConcyclic([0, 1], [-1, 0], [0, -1]))).toBe('True');
+  });
+  it("p1.is_concyclic() == p1.is_concyclic(p2, p3, p4) == True (3)", () => {
+    expect(sympyStr(Point2D(rational(1), rational(0), { evaluate: false }).isConcyclic([0, 1], [-1, 0], [0, -1]))).toBe('True');
+  });
   it("p.is_concyclic(p1, p2, p3)", () => {
     expect(sympyStr(Point2D(rational(1), rational(1), { evaluate: false }).isConcyclic(Point2D(rational(1), rational(0), { evaluate: false }), [0, 1], [-1, 0]))).toBe('False');
   });
@@ -101,6 +113,9 @@ describe("doctests of sympy.geometry.point", () => {
   });
   it("a.orthogonal_direction", () => {
     expect(sympyStr(Point3D(rational(1), rational(2), rational(3), { evaluate: false }).orthogonalDirection)).toBe('Point3D(-2, 1, 0)');
+  });
+  it("Line(b, b.origin).is_perpendicular(Line(a, a.origin))", () => {
+    expect(sympyStr(Line3D(Point3D(rational(-2), rational(1), rational(0), { evaluate: false }), Point3D(rational(0), rational(0), rational(0), { evaluate: false })).isPerpendicular(Line3D(Point3D(rational(1), rational(2), rational(3), { evaluate: false }), Point3D(rational(0), rational(0), rational(0), { evaluate: false }))))).toBe('True');
   });
   it("Line(p, a).is_perpendicular(Line(p, b))", () => {
     expect(sympyStr(Line2D(Point2D(rational(24, 29), rational(60, 29), { evaluate: false }), Point2D(rational(1), rational(2), { evaluate: false })).isPerpendicular(Line2D(Point2D(rational(24, 29), rational(60, 29), { evaluate: false }), Point2D(rational(2), rational(5), { evaluate: false }))))).toBe('True');
@@ -218,9 +233,6 @@ describe("doctests of sympy.geometry.point", () => {
   });
   it("p.z", () => {
     expect(sympyStr(rational(1))).toBe('1');
-  });
-  it("p1", () => {
-    expect(sympyStr(Point(rational(1, 2), rational(3, 2)))).toBe('Point2D(1/2, 3/2)');
   });
 });
 
@@ -390,128 +402,475 @@ describe("sympy/geometry/tests/test_point.py", () => {
     const v1 = asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D);
     const v2 = asInstance(v1.sub(v1), Point2D);
     expect(sympyStr(asInstance(v2.dot(v2), Rational).isZero)).toBe('True');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(v1), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(v1), Point2D).args), 0), Mul).args), 0), Rational).has(I)).toBe(false);
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(v1), Point2D).args), 0), Mul).args), 1), Sym).has(I)).toBe(false);
+    expect(sympyStr(asItems(asInstance(asInstance(at(asItems(asInstance(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(v1), Point2D).dot(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(v1), Point2D)), Mul).args), 1), Pow).base, Sym).innerFreeSymbols()))).toBe('[]');
   });
   it("test_point:95", () => {
     const x = new Sym('x', { positive: true });
     const v1 = asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D);
     const v2 = asInstance(v1.sub(v1), Point2D);
     expect(sympyStr(asInstance(v2.dot(v2), Rational).isZero)).toBe('True');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(v1), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), new Mul([rational(-1), x]), { evaluate: false }), Point2D).sub(v1), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(v1), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(v1), Point2D).args), 0), Mul).args), 0), Rational).has(I)).toBe(false);
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(v1), Point2D).args), 0), Mul).args), 1), Sym).has(I)).toBe(false);
+    expect(sympyStr(asItems(asInstance(asInstance(at(asItems(asInstance(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(v1), Point2D).dot(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(v1), Point2D)), Mul).args), 1), Pow).base, Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(v1), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(v1), Point2D).args), 0), Mul).args), 0), Rational).has(I)).toBe(false);
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(v1), Point2D).args), 0), Mul).args), 1), Sym).has(I)).toBe(false);
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(v1), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), new Mul([rational(-1), x]), { evaluate: false }), Point2D).sub(v1), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), new Mul([rational(-1), x]), { evaluate: false }), Point2D).sub(v1), Point2D).args), 0), Mul).args), 0), Rational).has(I)).toBe(false);
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), new Mul([rational(-1), x]), { evaluate: false }), Point2D).sub(v1), Point2D).args), 0), Mul).args), 1), Sym).has(I)).toBe(false);
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), new Mul([rational(-1), x]), { evaluate: false }), Point2D).sub(v1), Point2D).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(v1), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(v1), Point2D).args), 0), Mul).args), 1), Sym).has(I)).toBe(false);
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(v1), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), new Mul([rational(-1), x]), { evaluate: false }), Point2D).sub(v1), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), new Mul([rational(-1), x]), { evaluate: false }), Point2D).sub(v1), Point2D).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), new Mul([rational(-1), x]), { evaluate: false }), Point2D).sub(v1), Point2D).args), 1), Mul).args), 1), Sym).has(I)).toBe(false);
   });
-  // a primitive result that no library call returned
-  //   assert Point.is_concyclic(*pts) is False
-  //   => False
-  it.todo("test_point:97");
+  it("test_point:97", () => {
+    const x = new Sym('x', { positive: true });
+    const v1 = asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D);
+    expect(sympyStr(asInstance(asInstance(at(asItems(asInstance(v1.dot(v1), Mul).args), 1), Pow).base, Sym).has(I))).toBe('False');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 0), Rational).has(I)).toBe(false);
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).has(I)).toBe(false);
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).has(I)).toBe(false);
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+  });
   it("test_point:97 (2)", () => {
     const x = new Sym('x', { positive: true });
-    const v1 = asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D);
-    expect(sympyStr(asInstance(v1.dot(v1), Rational).isOne)).toBe('False');
+    const v1 = asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D);
+    expect(sympyStr(asInstance(asInstance(at(asItems(asInstance(v1.dot(v1), Mul).args), 1), Pow).base, Sym).isNumber)).toBe('False');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 0), Rational).has(I)).toBe(false);
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).has(I)).toBe(false);
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).has(I)).toBe(false);
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).has(I)).toBe(false);
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
   });
-  // a primitive result that no library call returned
-  //   assert Point.is_concyclic(*pts) is False
-  //   => False
-  it.todo("test_point:97 (3)");
+  it("test_point:97 (3)", () => {
+    const x = new Sym('x', { positive: true });
+    const v1 = asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D);
+    expect(sympyStr(asInstance(asInstance(at(asItems(asInstance(v1.dot(v1), Mul).args), 1), Pow).base, Sym).has(I))).toBe('False');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 0), Rational).has(I)).toBe(false);
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).has(I)).toBe(false);
+  });
   it("test_point:97 (4)", () => {
     const x = new Sym('x', { positive: true });
-    const v1 = asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D);
-    expect(sympyStr(asInstance(v1.dot(v1), Rational).isOne)).toBe('False');
+    const v1 = asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D);
+    expect(sympyStr(asInstance(asInstance(at(asItems(asInstance(v1.dot(v1), Mul).args), 1), Pow).base, Sym).has(I))).toBe('False');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 0), Rational).has(I)).toBe(false);
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).has(I)).toBe(false);
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D).args), 1), Sym).has(I)).toBe(false);
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
   });
   it("test_point:97 (5)", () => {
     const x = new Sym('x', { positive: true });
-    const v1 = asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D);
-    expect(sympyStr(asInstance(v1.dot(v1), Rational).isOne)).toBe('False');
+    const v1 = asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D);
+    expect(sympyStr(asInstance(asInstance(at(asItems(asInstance(v1.dot(v1), Mul).args), 1), Pow).base, Sym).isNumber)).toBe('False');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 0), Rational).has(I)).toBe(false);
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).has(I)).toBe(false);
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).has(I)).toBe(false);
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).has(I)).toBe(false);
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
   });
   it("test_point:97 (6)", () => {
     const x = new Sym('x', { positive: true });
-    const v1 = asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D);
-    expect(sympyStr(asInstance(v1.dot(v1), Rational).isOne)).toBe('False');
+    const v1 = asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D);
+    expect(sympyStr(asInstance(asInstance(at(asItems(asInstance(v1.dot(v1), Mul).args), 1), Pow).base, Sym).has(I))).toBe('False');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 0), Rational).has(I)).toBe(false);
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).has(I)).toBe(false);
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D).args), 1), Sym).has(I)).toBe(false);
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D)), Point2D).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
   });
-  // a primitive result that no library call returned
-  //   assert Point.is_concyclic(*pts) is False
-  //   => False
-  it.todo("test_point:97 (7)");
-  // a primitive result that no library call returned
-  //   assert Point.is_concyclic(*pts) is False
-  //   => False
-  it.todo("test_point:97 (8)");
-  // a primitive result that no library call returned
-  //   assert Point.is_concyclic(*pts) is False
-  //   => False
-  it.todo("test_point:97 (9)");
-  // a primitive result that no library call returned
-  //   assert Point.is_concyclic(*pts) is False
-  //   => False
-  it.todo("test_point:97 (10)");
-  // a primitive result that no library call returned
-  //   assert Point.is_concyclic(*pts) is False
-  //   => False
-  it.todo("test_point:97 (11)");
-  // a primitive result that no library call returned
+  it("test_point:97 (7)", () => {
+    const x = new Sym('x', { positive: true });
+    const v1 = asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D);
+    expect(sympyStr(asInstance(asInstance(at(asItems(asInstance(v1.dot(v1), Mul).args), 1), Pow).base, Sym).has(I))).toBe('False');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(asInstance(at(asItems(asInstance(asInstance(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).dot(asInstance(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D)), Mul).args), 1), Pow).base, Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).dot(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D)), Add).args), 0), Pow).args), 0), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).dot(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D)), Add).args), 1), Pow).args), 0), Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(at(asItems(asInstance(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).dot(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D)), Add).args), 1), Pow).base, Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(at(asItems(asInstance(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).dot(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D)), Add).args), 1), Pow).base, Add).args), 1), Mul).args), 1), Sym).has(I)).toBe(false);
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(at(asItems(asInstance(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).dot(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D)), Add).args), 1), Pow).base, Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+  });
+  it("test_point:97 (8)", () => {
+    const x = new Sym('x', { positive: true });
+    expect(sympyStr(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Mul).args), 1), Sym).isNumber)).toBe('False');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(asInstance(at(asItems(asInstance(asInstance(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).dot(asInstance(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D)), Mul).args), 1), Pow).base, Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).dot(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D)), Add).args), 0), Pow).args), 0), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).dot(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D)), Add).args), 1), Pow).args), 0), Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+  });
+  it("test_point:97 (9)", () => {
+    const x = new Sym('x', { positive: true });
+    const v1 = asInstance(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D);
+    expect(sympyStr(asInstance(asInstance(at(asItems(asInstance(v1.dot(v1), Mul).args), 1), Pow).base, Sym).has(I))).toBe('False');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 0), Rational).has(I)).toBe(false);
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).has(I)).toBe(false);
+    expect(sympyStr(asItems(asInstance(asInstance(at(asItems(asInstance(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).dot(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D)), Mul).args), 1), Pow).base, Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).dot(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D)), Add).args), 0), Pow).args), 0), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).dot(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D)), Add).args), 1), Pow).args), 0), Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(at(asItems(asInstance(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).dot(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D)), Add).args), 1), Pow).base, Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(at(asItems(asInstance(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).dot(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D)), Add).args), 1), Pow).base, Add).args), 1), Mul).args), 1), Sym).has(I)).toBe(false);
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(at(asItems(asInstance(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).dot(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D)), Add).args), 1), Pow).base, Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(at(asItems(asInstance(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).dot(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D)), Add).args), 1), Pow).base, Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(at(asItems(asInstance(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).dot(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D)), Add).args), 1), Pow).base, Add).args), 1), Mul).args), 1), Sym).has(I)).toBe(false);
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(at(asItems(asInstance(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).dot(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D)), Add).args), 1), Pow).base, Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(at(asItems(asInstance(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).dot(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D)), Add).args), 1), Pow).base, Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(asInstance(at(asItems(asInstance(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).dot(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D)), Add).args), 0), Pow).base, Sym).innerFreeSymbols()))).toBe('[]');
+  });
+  it("test_point:97 (10)", () => {
+    const x = new Sym('x', { positive: true });
+    expect(sympyStr(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Mul).args), 1), Sym).isNumber)).toBe('False');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 0), Rational).has(I)).toBe(false);
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).has(I)).toBe(false);
+    expect(sympyStr(asItems(asInstance(asInstance(at(asItems(asInstance(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).dot(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D)), Mul).args), 1), Pow).base, Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).dot(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D)), Add).args), 0), Pow).args), 0), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).dot(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D)), Add).args), 1), Pow).args), 0), Add).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(asInstance(at(asItems(asInstance(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).dot(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D)), Add).args), 0), Pow).base, Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(asInstance(at(asItems(asInstance(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).dot(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D)), Mul).args), 1), Pow).base, Sym).innerFreeSymbols()))).toBe('[]');
+  });
+  it("test_point:97 (11)", () => {
+    const x = new Sym('x', { positive: true });
+    const v1 = asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D);
+    expect(sympyStr(asInstance(asInstance(at(asItems(asInstance(v1.dot(v1), Add).args), 0), Pow).base, Sym).isNumber)).toBe('False');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Sym).has(I)).toBe(false);
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Mul).args), 0), Rational).has(I)).toBe(false);
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 0), Rational).has(I)).toBe(false);
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).has(I)).toBe(false);
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).dot(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D)), Mul).args), 1), Pow).args), 0), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Mul).args), 1), Sym).has(I)).toBe(false);
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(asInstance(at(asItems(asInstance(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).dot(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D)), Mul).args), 1), Pow).base, Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Mul).args), 1), Sym).has(I)).toBe(false);
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D)), Point2D).args), 1), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+  });
+  // the replay tests a library result that the generated test does not use
   //   assert Point.is_concyclic(*pts) is False
   //   => False
   it.todo("test_point:97 (12)");
-  // a primitive result that no library call returned
-  //   assert Point.is_concyclic(*pts) is False
-  //   => False
-  it.todo("test_point:97 (13)");
-  // a primitive result that no library call returned
-  //   assert Point.is_concyclic(*pts) is False
-  //   => False
-  it.todo("test_point:97 (14)");
-  // a primitive result that no library call returned
-  //   assert Point.is_concyclic(*pts) is False
-  //   => False
-  it.todo("test_point:97 (15)");
-  // a primitive result that no library call returned
-  //   assert Point.is_concyclic(*pts) is False
-  //   => False
-  it.todo("test_point:97 (16)");
-  // a primitive result that no library call returned
-  //   assert Point.is_concyclic(*pts) is False
-  //   => False
-  it.todo("test_point:97 (17)");
-  // a primitive result that no library call returned
+  it("test_point:97 (13)", () => {
+    const x = new Sym('x', { positive: true });
+    const v1 = asInstance(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D);
+    expect(sympyStr(asInstance(asInstance(at(asItems(asInstance(v1.dot(v1), Mul).args), 1), Pow).base, Sym).has(I))).toBe('False');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 0), Rational).has(I)).toBe(false);
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).has(I)).toBe(false);
+  });
+  it("test_point:97 (14)", () => {
+    const x = new Sym('x', { positive: true });
+    const v1 = asInstance(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D);
+    expect(sympyStr(asInstance(asInstance(at(asItems(asInstance(v1.dot(v1), Mul).args), 1), Pow).base, Sym).has(I))).toBe('False');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 0), Rational).has(I)).toBe(false);
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).has(I)).toBe(false);
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 1), Sym).has(I)).toBe(false);
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+  });
+  it("test_point:97 (15)", () => {
+    const x = new Sym('x', { positive: true });
+    const v1 = asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D);
+    expect(sympyStr(asInstance(asInstance(at(asItems(asInstance(v1.dot(v1), Mul).args), 1), Pow).base, Sym).has(I))).toBe('False');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 0), Rational).has(I)).toBe(false);
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).has(I)).toBe(false);
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 0), Rational).has(I)).toBe(false);
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).has(I)).toBe(false);
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).has(I)).toBe(false);
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).has(I)).toBe(false);
+  });
+  it("test_point:97 (16)", () => {
+    const x = new Sym('x', { positive: true });
+    expect(sympyStr(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).has(I))).toBe('False');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(asInstance(at(asItems(asInstance(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).dot(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D)), Mul).args), 1), Pow).base, Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 0), Rational).has(I)).toBe(false);
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).has(I)).toBe(false);
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(asInstance(at(asItems(asInstance(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).dot(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D)), Mul).args), 1), Pow).base, Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).has(I)).toBe(false);
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+  });
+  it("test_point:97 (17)", () => {
+    const x = new Sym('x', { positive: true });
+    const v1 = asInstance(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D);
+    expect(sympyStr(asInstance(asInstance(at(asItems(asInstance(at(asItems(asInstance(v1.dot(v1), Add).args), 1), Mul).args), 1), Pow).base, Sym).has(I))).toBe('False');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 0), Rational).has(I)).toBe(false);
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).has(I)).toBe(false);
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 1), Sym).has(I)).toBe(false);
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 1), Sym).has(I)).toBe(false);
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D)), Point2D).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+  });
+  // the replay tests a library result that the generated test does not use
   //   assert Point.is_concyclic(*pts) is False
   //   => False
   it.todo("test_point:97 (18)");
   it("test_point:97 (19)", () => {
     const x = new Sym('x', { positive: true });
-    const v1 = asInstance(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D);
-    expect(sympyStr(asInstance(v1.dot(v1), Rational).isOne)).toBe('False');
+    const v1 = asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D);
+    expect(sympyStr(asInstance(asInstance(at(asItems(asInstance(v1.dot(v1), Add).args), 0), Pow).base, Sym).isNumber)).toBe('False');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 0), Rational).has(I)).toBe(false);
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).has(I)).toBe(false);
   });
   it("test_point:97 (20)", () => {
     const x = new Sym('x', { positive: true });
-    const v1 = asInstance(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D);
-    expect(sympyStr(asInstance(v1.dot(v1), Rational).isOne)).toBe('False');
+    const v1 = asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D);
+    expect(sympyStr(asInstance(asInstance(at(asItems(asInstance(at(asItems(asInstance(v1.dot(v1), Add).args), 1), Mul).args), 1), Pow).base, Sym).has(I))).toBe('False');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 0), Rational).has(I)).toBe(false);
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).has(I)).toBe(false);
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).dot(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D)), Add).args), 0), Pow).args), 0), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).dot(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D)), Add).args), 1), Pow).args), 0), Add).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(at(asItems(asInstance(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).dot(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D)), Add).args), 1), Pow).base, Add).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(asInstance(at(asItems(asInstance(asInstance(at(asItems(asInstance(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).dot(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D)), Add).args), 1), Pow).base, Add).args), 1), Sym).has(I)).toBe(false);
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(at(asItems(asInstance(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).dot(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D)), Add).args), 1), Pow).base, Add).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(at(asItems(asInstance(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).dot(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D)), Add).args), 1), Pow).base, Add).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(asInstance(at(asItems(asInstance(asInstance(at(asItems(asInstance(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).dot(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D)), Add).args), 1), Pow).base, Add).args), 1), Sym).has(I)).toBe(false);
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(at(asItems(asInstance(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).dot(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D)), Add).args), 1), Pow).base, Add).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
   });
   it("test_point:97 (21)", () => {
     const x = new Sym('x', { positive: true });
-    const v1 = asInstance(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D);
-    expect(sympyStr(asInstance(v1.dot(v1), Rational).isOne)).toBe('False');
+    const v1 = asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D);
+    expect(sympyStr(asInstance(asInstance(at(asItems(asInstance(v1.dot(v1), Add).args), 0), Pow).base, Sym).isNumber)).toBe('False');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 0), Rational).has(I)).toBe(false);
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).has(I)).toBe(false);
   });
-  // a primitive result that no library call returned
-  //   assert Point.is_concyclic(*pts) is False
-  //   => False
-  it.todo("test_point:97 (22)");
+  it("test_point:97 (22)", () => {
+    const x = new Sym('x', { positive: true });
+    const v1 = asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D);
+    expect(sympyStr(asInstance(asInstance(at(asItems(asInstance(v1.dot(v1), Add).args), 0), Pow).base, Sym).isNumber)).toBe('False');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 0), Rational).has(I)).toBe(false);
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).has(I)).toBe(false);
+  });
   it("test_point:97 (23)", () => {
     const x = new Sym('x', { positive: true });
-    const v1 = asInstance(asInstance(Point2D(x, rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D);
-    expect(sympyStr(asInstance(v1.dot(v1), Rational).isOne)).toBe('False');
+    const v1 = asInstance(asInstance(Point2D(new Mul([rational(-1), x]), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D);
+    expect(sympyStr(asInstance(asInstance(at(asItems(asInstance(at(asItems(asInstance(v1.dot(v1), Add).args), 1), Mul).args), 1), Pow).base, Sym).has(I))).toBe('False');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 0), Rational).has(I)).toBe(false);
+    expect(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 0), Mul).args), 1), Sym).has(I)).toBe(false);
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).args), 1), Add).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).dot(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D)), Add).args), 0), Pow).args), 0), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(at(asItems(asInstance(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).dot(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D)), Add).args), 1), Pow).args), 0), Add).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(at(asItems(asInstance(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).dot(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D)), Add).args), 1), Pow).base, Add).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(asInstance(at(asItems(asInstance(asInstance(at(asItems(asInstance(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).dot(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D)), Add).args), 1), Pow).base, Add).args), 1), Sym).has(I)).toBe(false);
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(at(asItems(asInstance(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).dot(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D)), Add).args), 1), Pow).base, Add).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(at(asItems(asInstance(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).dot(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D)), Add).args), 1), Pow).base, Add).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
+    expect(asInstance(at(asItems(asInstance(asInstance(at(asItems(asInstance(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).dot(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D)), Add).args), 1), Pow).base, Add).args), 1), Sym).has(I)).toBe(false);
+    expect(sympyStr(asItems(asInstance(at(asItems(asInstance(asInstance(at(asItems(asInstance(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D).dot(asInstance(asInstance(Point2D(rational(0), x, { evaluate: false }), Point2D).sub(asInstance(Point2D(x, rational(5), { evaluate: false }), Point2D)), Point2D)), Add).args), 1), Pow).base, Add).args), 1), Sym).innerFreeSymbols()))).toBe('[]');
   });
-  // a primitive result that no library call returned
+  // the replay tests a library result that the generated test does not use
   //   assert Point.is_concyclic(*pts) is False
   //   => False
   it.todo("test_point:97 (24)");
   it("test_point:98", () => {
-    const v1 = asInstance(asInstance(Point2D(rational(2), rational(2), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(1), rational(1), { evaluate: false }), Point2D)), Point2D);
-    expect(sympyStr(asInstance(v1.dot(v1), Rational).isOne)).toBe('False');
+    expect(sympyStr(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(3), rational(3), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(1), rational(1), { evaluate: false }), Point2D)), Point2D).args), 0), Rational).isOne)).toBe('False');
   });
   it("test_point:99", () => {
     expect(sympyStr(Point2D(rational(0), rational(0), { evaluate: false }).isConcyclic([1, 1], [2, 2], [2, 1]))).toBe('False');
   });
-  // a primitive result that no library call returned
-  //   assert Point.is_concyclic(Point(0, 0, 0, 0), Point(1, 0, 0, 0), Point(1, 1, 0, 0), Point(1, 1, 1, 0)) is False
-  //   => False
-  it.todo("test_point:100");
+  it("test_point:100", () => {
+    expect(sympyStr(asInstance(at(asItems(asInstance(asInstance(Point(rational(1), rational(0), rational(0), rational(0), { evaluate: false }), Point).sub(asInstance(Point(rational(0), rational(0), rational(0), rational(0), { evaluate: false }), Point)), Point).args), 3), Rational).isOne)).toBe('False');
+  });
   it("test_point:102", () => {
     const x1 = new Sym('x1', { real: true });
     const x2 = new Sym('x2', { real: true });
@@ -530,12 +889,11 @@ describe("sympy/geometry/tests/test_point.py", () => {
     expect(sympyStr(Point2D(x1, x2, { evaluate: false }).isScalarMultiple(Point2D(y1, y2, { evaluate: false })))).toBe('False');
   });
   it("test_point:105", () => {
-    expect(sympyStr(asInstance(asInstance(Point2D(rational(1), rational(1), { evaluate: false }), Point2D).coordinate(1), Rational).isOne)).toBe('True');
+    expect(sympyStr(asInstance(at(asItems(asInstance(Point2D(rational(1), rational(1), { evaluate: false }), Point2D).args), 1), Rational).isOne)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert Point.is_scalar_multiple(Point(0, 0), (0, -1))
-  //   => True
-  it.todo("test_point:106");
+  it("test_point:106", () => {
+    expect(sympyStr(asInstance(at(asItems(asInstance(Point2D(rational(0), rational(0), { evaluate: false }), Point2D).args), 1), Rational).isZero)).toBe('True');
+  });
   // the error comes from the replay, not from the library
   //   raises(Undecidable, lambda: Point.is_scalar_multiple(Point(sympify("x1%y1"), sympify("x2%y2")), Point(0, 1)))
   //   => None
@@ -642,10 +1000,10 @@ describe("sympy/geometry/tests/test_point.py", () => {
   it("test_point:155", () => {
     expect(sympyStr(Point2D(rational(1), rational(1), { evaluate: false }).translate(1, 1))).toBe('Point2D(2, 2)');
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: p3.transform(p3))
-  //   => None
-  it.todo("test_point:158");
+  it("test_point:158", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => asInstance(Point2D(rational(0), rational(0), { evaluate: false }), Point2D).transform(asInstance(Point2D(rational(0), rational(0), { evaluate: false }), Point2D))).toThrow(RangeError);
+  });
   it("test_point:159", () => {
     expect(() => Point2D(rational(1), rational(1), { evaluate: false }).transform(Matrix.of([[rational(1), rational(0)], [rational(0), rational(1)]]))).toThrow(RangeError);
   });
@@ -892,10 +1250,10 @@ describe("sympy/geometry/tests/test_point.py", () => {
   it("test_point3D:294", () => {
     expect(sympyStr(Point3D(rational(1), rational(1), rational(1), { evaluate: false }).transform(Matrix.of([[rational(1), rational(0), rational(0), rational(1)], [rational(0), rational(1), rational(0), rational(1)], [rational(0), rational(0), rational(1), rational(1)], [rational(0), rational(0), rational(0), rational(1)]])))).toBe('Point3D(2, 2, 2)');
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: p.transform(p))
-  //   => None
-  it.todo("test_point3D:295");
+  it("test_point3D:295", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => asInstance(Point3D(rational(1), rational(1), rational(1), { evaluate: false }), Point3D).transform(asInstance(Point3D(rational(1), rational(1), rational(1), { evaluate: false }), Point3D))).toThrow(RangeError);
+  });
   it("test_point3D:296", () => {
     expect(() => Point3D(rational(1), rational(1), rational(1), { evaluate: false }).transform(Matrix.of([[rational(1), rational(0)], [rational(0), rational(1)]]))).toThrow(RangeError);
   });
@@ -963,8 +1321,7 @@ describe("sympy/geometry/tests/test_point.py", () => {
     expect(sympyStr(asInstance(v2.dot(v2), Rational).isZero)).toBe('True');
   });
   it("test_concyclic_doctest_bug:361", () => {
-    const v1 = asInstance(asInstance(Point2D(rational(1), rational(0), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(-1), rational(0), { evaluate: false }), Point2D)), Point2D);
-    expect(sympyStr(asInstance(v1.dot(v1), Rational).isOne)).toBe('False');
+    expect(sympyStr(asInstance(at(asItems(asInstance(asInstance(Point2D(rational(-1), rational(2), { evaluate: false }), Point2D).sub(asInstance(Point2D(rational(-1), rational(0), { evaluate: false }), Point2D)), Point2D).args), 1), Rational).isOne)).toBe('False');
   });
   it("test_arguments:417", () => {
     const x = new Sym('x');
@@ -998,10 +1355,10 @@ describe("sympy/geometry/tests/test_point.py", () => {
   it("test_arguments:435", () => {
     expect(() => Point(1, 1, { dim: 3, onMorph: 'error' })).toThrow(RangeError);
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: Point(1, 1, dim=3, on_morph='unknown'))
-  //   => None
-  it.todo("test_arguments:437");
+  it("test_arguments:437", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => Point(1, 1, { dim: 3, onMorph: 'unknown' })).toThrow(RangeError);
+  });
   it("test_arguments:439", () => {
     expect(() => Point(Basic(), Basic())).toThrow(TypeError);
   });

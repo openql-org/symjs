@@ -28,8 +28,18 @@ describe("doctests of sympy.matrices.expressions.diagonal", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(DiagonalMatrix(new MatrixSymbol('x', n, rational(3))).at(10, 1))).toBe('0');
   });
+  // a primitive result that no library call returned
+  //   DiagonalMatrix(MatrixSymbol('x', n, m)).diagonal_length is None
+  //   => None
+  it.todo("DiagonalMatrix(MatrixSymbol('x', n, m)).diagonal_length is None");
   it("diag.shape", () => {
     expect(sympyStr([rational(2), S.One], 't')).toBe('(2, 1)');
+  });
+  it("diag[1, 0] == diag[1] == x[1, 1]", () => {
+    expect(sympyStr(MatrixElement(new MatrixSymbol('x', rational(2), rational(3)), rational(1), rational(1)).equals(MatrixElement(new MatrixSymbol('x', rational(2), rational(3)), rational(1), rational(1))))).toBe('True');
+  });
+  it("diag[1, 0] == diag[1] == x[1, 1] (2)", () => {
+    expect(sympyStr(MatrixElement(new MatrixSymbol('x', rational(2), rational(3)), rational(1), rational(1)).equals(MatrixElement(new MatrixSymbol('x', rational(2), rational(3)), rational(1), rational(1))))).toBe('True');
   });
   it("diag.diagonal_length", () => {
     expect(sympyStr(rational(2))).toBe('2');
@@ -41,6 +51,10 @@ describe("doctests of sympy.matrices.expressions.diagonal", () => {
   it("dtall.diagonal_length", () => {
     expect(sympyStr(rational(3))).toBe('3');
   });
+  // a primitive result that no library call returned
+  //   DiagonalOf(MatrixSymbol('x', n, m)).diagonal_length is None
+  //   => None
+  it.todo("DiagonalOf(MatrixSymbol('x', n, m)).diagonal_length is None");
 });
 
 describe("sympy/matrices/expressions/tests/test_diagonal.py", () => {

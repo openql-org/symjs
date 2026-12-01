@@ -26,44 +26,16 @@ describe("doctests of sympy.polys.partfrac", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(doit(new RootSumNode([add(1, pow(new Dummy('w', {}, 1000000), 2), new Dummy('w', {}, 1000000)), Lambda([new Dummy('a', {}, 1000001)], mul(pow(add(x, mul(-1, new Dummy('a', {}, 1000001))), -1), add(mul(rational(-1, 3), y), mul(rational(-2, 3), y, new Dummy('a', {}, 1000001))))), new Dummy('w', {}, 1000000)], true)))).toBe('(-y/3 - 2*y*(-1/2 - sqrt(3)*I/2)/3)/(x + 1/2 + sqrt(3)*I/2) + (-y/3 - 2*y*(-1/2 + sqrt(3)*I/2)/3)/(x + 1/2 - sqrt(3)*I/2)');
   });
-  it("assemble_partfrac_list(pfd)", () => {
-    const x = new Sym('x');
-    const v1 = asInstance(Poly.from(asInstance(add(-1, new Dummy('w', {}, 1000000)), Add), [new Dummy('w', {}, 1000000)], { domain: 'ZZ', pure: false }), Poly);
-    expect(sympyStr(asInstance(assemblePartfracList([rational(1), asInstance(Poly.from(asInstance(add(4, asInstance(mul(2, x), Mul)), Add), [x], { domain: 'ZZ', pure: false }), Poly), [[asInstance(v1.asExpr(), Add), asInstance(Lambda([new Dummy('a', {}, 1000001)], rational(4)), Lambda), asInstance(Lambda([new Dummy('a', {}, 1000001)], asInstance(add(x, asInstance(mul(-1, new Dummy('a', {}, 1000001)), Mul)), Add)), Lambda), 1]], asInstance(at(asItems(v1.gens), 0), Dummy)]), Add))).toBe('2*x + 4 + 4/(x - 1)');
-  });
-  it("assemble_partfrac_list(pfd) (2)", () => {
-    const x = new Sym('x');
-    const v1 = asInstance(Poly.from(asInstance(add(-2, new Dummy('w', {}, 1000000)), Add), [new Dummy('w', {}, 1000000)], { domain: 'ZZ', pure: false }), Poly);
-    expect(sympyStr(asInstance(assemblePartfracList([rational(-1), asInstance(Poly.from(rational(2, 3), [x], { domain: 'QQ', pure: false }), Poly), [[asInstance(v1.asExpr(), Add), asInstance(Lambda([new Dummy('a', {}, 1000001)], rational(2)), Lambda), asInstance(Lambda([new Dummy('a', {}, 1000001)], asInstance(add(x, asInstance(mul(-1, new Dummy('a', {}, 1000001)), Mul)), Add)), Lambda), 1]], asInstance(at(asItems(v1.gens), 0), Dummy)]), Add))).toBe('-2/3 - 2/(x - 2)');
-  });
-  it("assemble_partfrac_list(pfd) (3)", () => {
-    const [x, t] = symbols('x t');
-    const v1 = asInstance(Poly.from(asInstance(add(t, asInstance(pow(new Dummy('w', {}, 1000000), 2), Pow), new Dummy('w', {}, 1000000)), Add), [new Dummy('w', {}, 1000000)], { domain: 'ZZ[t]', pure: false }), Poly);
-    expect(sympyStr(asInstance(assemblePartfracList([rational(1), asInstance(Poly.from(rational(0), [x], { domain: 'ZZ[t]', pure: false }), Poly), [[asInstance(v1.asExpr(), Add), asInstance(Lambda([new Dummy('a', {}, 1000001)], asInstance(add(asInstance(mul(-1, t, asInstance(pow(asInstance(add(-1, asInstance(mul(4, t), Mul)), Add), -1), Pow)), Mul), asInstance(mul(-2, t, asInstance(pow(asInstance(add(-1, asInstance(mul(4, t), Mul)), Add), -1), Pow), new Dummy('a', {}, 1000001)), Mul)), Add)), Lambda), asInstance(Lambda([new Dummy('a', {}, 1000001)], asInstance(add(x, asInstance(mul(-1, new Dummy('a', {}, 1000001)), Mul)), Add)), Lambda), 1]], asInstance(at(asItems(v1.gens), 0), Dummy)]), RootSumNode))).toBe('RootSum(_w**2 + _w + t, Lambda(_a, (-2*_a*t/(4*t - 1) - t/(4*t - 1))/(-_a + x)))');
-  });
-  it("assemble_partfrac_list(pfd) (4)", () => {
-    const x = new Sym('x');
-    const v1 = asInstance(Poly.from(asInstance(add(1, new Dummy('w', {}, 1000000)), Add), [new Dummy('w', {}, 1000000)], { domain: 'ZZ', pure: false }), Poly);
-    expect(sympyStr(asInstance(assemblePartfracList([rational(1), asInstance(Poly.from(rational(0), [x], { domain: 'ZZ', pure: false }), Poly), [[asInstance(asInstance(Poly.from(asInstance(add(-2, new Dummy('w', {}, 1000000)), Add), [new Dummy('w', {}, 1000000)], { domain: 'ZZ', pure: false }), Poly).asExpr(), Add), asInstance(Lambda([new Dummy('a', {}, 1000001)], rational(4)), Lambda), asInstance(Lambda([new Dummy('a', {}, 1000001)], asInstance(add(x, asInstance(mul(-1, new Dummy('a', {}, 1000001)), Mul)), Add)), Lambda), 1], [asInstance(asInstance(Poly.from(asInstance(add(-1, asInstance(pow(new Dummy('w', {}, 1000000), 2), Pow)), Add), [new Dummy('w', {}, 1000000)], { domain: 'ZZ', pure: false }), Poly).asExpr(), Add), asInstance(Lambda([new Dummy('a', {}, 1000001)], asInstance(add(-6, asInstance(mul(-3, new Dummy('a', {}, 1000001)), Mul)), Add)), Lambda), asInstance(Lambda([new Dummy('a', {}, 1000001)], asInstance(add(x, asInstance(mul(-1, new Dummy('a', {}, 1000001)), Mul)), Add)), Lambda), 2], [asInstance(v1.asExpr(), Add), asInstance(Lambda([new Dummy('a', {}, 1000001)], rational(-4)), Lambda), asInstance(Lambda([new Dummy('a', {}, 1000001)], asInstance(add(x, asInstance(mul(-1, new Dummy('a', {}, 1000001)), Mul)), Add)), Lambda), 1]], asInstance(at(asItems(v1.gens), 0), Dummy)]), Add))).toBe('-4/(x + 1) - 3/(x + 1)**2 - 9/(x - 1)**2 + 4/(x - 2)');
-  });
-  it("assemble_partfrac_list(pfd) (5)", () => {
-    const x = new Sym('x');
-    const v1 = asInstance(Poly.from(asInstance(add(1, new Dummy('w', {}, 1000000)), Add), [new Dummy('w', {}, 1000000)], { domain: 'ZZ', pure: false }), Poly);
-    expect(sympyStr(asInstance(assemblePartfracList([rational(1), asInstance(Poly.from(rational(0), [x], { domain: 'ZZ', pure: false }), Poly), [[asInstance(asInstance(Poly.from(asInstance(add(-2, new Dummy('w', {}, 1000000)), Add), [new Dummy('w', {}, 1000000)], { domain: 'ZZ', pure: false }), Poly).asExpr(), Add), asInstance(Lambda([new Dummy('a', {}, 1000001)], rational(4)), Lambda), asInstance(Lambda([new Dummy('a', {}, 1000001)], asInstance(add(x, asInstance(mul(-1, new Dummy('a', {}, 1000001)), Mul)), Add)), Lambda), 1], [asInstance(asInstance(Poly.from(asInstance(add(-1, asInstance(pow(new Dummy('w', {}, 1000000), 2), Pow)), Add), [new Dummy('w', {}, 1000000)], { domain: 'ZZ', pure: false }), Poly).asExpr(), Add), asInstance(Lambda([new Dummy('a', {}, 1000001)], asInstance(add(-6, asInstance(mul(-3, new Dummy('a', {}, 1000001)), Mul)), Add)), Lambda), asInstance(Lambda([new Dummy('a', {}, 1000001)], asInstance(add(x, asInstance(mul(-1, new Dummy('a', {}, 1000001)), Mul)), Add)), Lambda), 2], [asInstance(v1.asExpr(), Add), asInstance(Lambda([new Dummy('a', {}, 1000001)], rational(-4)), Lambda), asInstance(Lambda([new Dummy('a', {}, 1000001)], asInstance(add(x, asInstance(mul(-1, new Dummy('a', {}, 1000001)), Mul)), Add)), Lambda), 1]], asInstance(at(asItems(v1.gens), 0), Dummy)]), Add))).toBe('-4/(x + 1) - 3/(x + 1)**2 - 9/(x - 1)**2 + 4/(x - 2)');
-  });
-  it("pfda.doit()", () => {
-    const x = new Sym('x');
-    expect(sympyStr(doit(mul(rational(1, 2), new RootSumNode([add(-2, pow(new Dummy('w', {}, 1000000), 2)), Lambda([new Dummy('a', {}, 1000001)], mul(pow(add(x, mul(-1, new Dummy('a', {}, 1000001))), -1), new Dummy('a', {}, 1000001))), new Dummy('w', {}, 1000000)], true))))).toBe('-sqrt(2)/(2*(x + sqrt(2))) + sqrt(2)/(2*(x - sqrt(2)))');
-  });
-  it("assemble_partfrac_list(pfd) (6)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(assemblePartfracList([rational(1), Poly.from(rational(0), [x], { domain: 'ZZ', pure: false }), [[[pow(2, rational(1, 2)), mul(-1, pow(2, rational(1, 2)))], Lambda([new Dummy('a', {}, 1000000)], mul(rational(1, 2), new Dummy('a', {}, 1000000))), Lambda([new Dummy('a', {}, 1000000)], add(x, mul(-1, new Dummy('a', {}, 1000000)))), 1]], new Dummy('w')]))).toBe('-sqrt(2)/(2*(x + sqrt(2))) + sqrt(2)/(2*(x - sqrt(2)))');
-  });
   it("pfd", () => {
     const x = new Sym('x');
     const v1 = x;
     const v2 = asItems(apartList(asInstance(mul(asInstance(pow(asInstance(add(1, asInstance(pow(x, 2), Pow), asInstance(mul(-2, x), Mul)), Add), -1), Pow), asInstance(add(asInstance(mul(-2, x), Mul), asInstance(mul(2, asInstance(pow(x, 3), Pow)), Mul)), Add)), Mul), v1));
     expect(sympyStr([asInstance(at(v2, 0), Rational), asInstance(at(v2, 1), Poly), [[asInstance(Poly.from(asInstance(xreplace(asInstance(at(asItems(at(asItems(at(v2, 2)), 0)), 0), Add), [[asInstance(at(v2, 3), Dummy), asInstance(at(v2, 3), Dummy)]]), Add), [asInstance(at(v2, 3), Dummy)]), Poly), asInstance(at(asItems(at(asItems(at(v2, 2)), 0)), 1), Lambda), asInstance(at(asItems(at(asItems(at(v2, 2)), 0)), 2), Lambda), Rational.of(1)]]], 'tlt')).toBe('(1, Poly(2*x + 4, x, domain=\'ZZ\'), [(Poly(_w - 1, _w, domain=\'ZZ\'), Lambda(_a, 4), Lambda(_a, -_a + x), 1)])');
+  });
+  it("assemble_partfrac_list(pfd)", () => {
+    const x = new Sym('x');
+    const v1 = asInstance(Poly.from(asInstance(add(-1, new Dummy('w', {}, 1000000)), Add), [new Dummy('w', {}, 1000000)], { domain: 'ZZ', pure: false }), Poly);
+    expect(sympyStr(asInstance(assemblePartfracList([rational(1), asInstance(Poly.from(asInstance(add(4, asInstance(mul(2, x), Mul)), Add), [x], { domain: 'ZZ', pure: false }), Poly), [[asInstance(v1.asExpr(), Add), asInstance(Lambda([new Dummy('a', {}, 1000001)], rational(4)), Lambda), asInstance(Lambda([new Dummy('a', {}, 1000001)], asInstance(add(x, asInstance(mul(-1, new Dummy('a', {}, 1000001)), Mul)), Add)), Lambda), 1]], asInstance(at(asItems(v1.gens), 0), Dummy)]), Add))).toBe('2*x + 4 + 4/(x - 1)');
   });
   it("pfd (2)", () => {
     const x = new Sym('x');
@@ -71,10 +43,20 @@ describe("doctests of sympy.polys.partfrac", () => {
     const v2 = asItems(apartList(asInstance(mul(asInstance(pow(asInstance(add(asInstance(mul(-6, x), Mul), asInstance(mul(3, v1), Mul)), Add), -1), Pow), asInstance(add(asInstance(mul(-2, x), Mul), asInstance(mul(-2, asInstance(pow(x, 2), Pow)), Mul)), Add)), Mul), asInstance(v1.base, Sym)));
     expect(sympyStr([asInstance(at(v2, 0), Rational), asInstance(at(v2, 1), Poly), [[asInstance(Poly.from(asInstance(xreplace(asInstance(at(asItems(at(asItems(at(v2, 2)), 0)), 0), Add), [[asInstance(at(v2, 3), Dummy), asInstance(at(v2, 3), Dummy)]]), Add), [asInstance(at(v2, 3), Dummy)]), Poly), asInstance(at(asItems(at(asItems(at(v2, 2)), 0)), 1), Lambda), asInstance(at(asItems(at(asItems(at(v2, 2)), 0)), 2), Lambda), Rational.of(1)]]], 'tlt')).toBe('(-1, Poly(2/3, x, domain=\'QQ\'), [(Poly(_w - 2, _w, domain=\'ZZ\'), Lambda(_a, 2), Lambda(_a, -_a + x), 1)])');
   });
+  it("assemble_partfrac_list(pfd) (2)", () => {
+    const x = new Sym('x');
+    const v1 = asInstance(Poly.from(asInstance(add(-2, new Dummy('w', {}, 1000000)), Add), [new Dummy('w', {}, 1000000)], { domain: 'ZZ', pure: false }), Poly);
+    expect(sympyStr(asInstance(assemblePartfracList([rational(-1), asInstance(Poly.from(rational(2, 3), [x], { domain: 'QQ', pure: false }), Poly), [[asInstance(v1.asExpr(), Add), asInstance(Lambda([new Dummy('a', {}, 1000001)], rational(2)), Lambda), asInstance(Lambda([new Dummy('a', {}, 1000001)], asInstance(add(x, asInstance(mul(-1, new Dummy('a', {}, 1000001)), Mul)), Add)), Lambda), 1]], asInstance(at(asItems(v1.gens), 0), Dummy)]), Add))).toBe('-2/3 - 2/(x - 2)');
+  });
   it("pfd (3)", () => {
     const [t, x] = symbols('t x');
     const v1 = asItems(apartList(asInstance(mul(t, asInstance(pow(asInstance(add(t, x, asInstance(pow(x, 2), Pow)), Add), -1), Pow)), Mul), x));
     expect(sympyMatches([asInstance(at(v1, 0), Rational), asInstance(at(v1, 1), Poly), [[asInstance(Poly.from(asInstance(xreplace(asInstance(at(asItems(at(asItems(at(v1, 2)), 0)), 0), Add), [[asInstance(at(v1, 3), Dummy), asInstance(at(v1, 3), Dummy)]]), Add), [asInstance(at(v1, 3), Dummy)]), Poly), asInstance(at(asItems(at(asItems(at(v1, 2)), 0)), 1), Lambda), asInstance(at(asItems(at(asItems(at(v1, 2)), 0)), 2), Lambda), Rational.of(1)]]], '(1, Poly(0, x, domain=\'ZZ[t]\'), [(Poly(_w**2 + _w + t, _w, domain=\'ZZ[t]\'), Lambda(_a, -2*_a*t/(4*t - 1) - t/(4*t - 1)), Lambda(_a, -_a + x), 1)])', 'tlt')).toBe(true);
+  });
+  it("assemble_partfrac_list(pfd) (3)", () => {
+    const [x, t] = symbols('x t');
+    const v1 = asInstance(Poly.from(asInstance(add(t, asInstance(pow(new Dummy('w', {}, 1000000), 2), Pow), new Dummy('w', {}, 1000000)), Add), [new Dummy('w', {}, 1000000)], { domain: 'ZZ[t]', pure: false }), Poly);
+    expect(sympyStr(asInstance(assemblePartfracList([rational(1), asInstance(Poly.from(rational(0), [x], { domain: 'ZZ[t]', pure: false }), Poly), [[asInstance(v1.asExpr(), Add), asInstance(Lambda([new Dummy('a', {}, 1000001)], asInstance(add(asInstance(mul(-1, t, asInstance(pow(asInstance(add(-1, asInstance(mul(4, t), Mul)), Add), -1), Pow)), Mul), asInstance(mul(-2, t, asInstance(pow(asInstance(add(-1, asInstance(mul(4, t), Mul)), Add), -1), Pow), new Dummy('a', {}, 1000001)), Mul)), Add)), Lambda), asInstance(Lambda([new Dummy('a', {}, 1000001)], asInstance(add(x, asInstance(mul(-1, new Dummy('a', {}, 1000001)), Mul)), Add)), Lambda), 1]], asInstance(at(asItems(v1.gens), 0), Dummy)]), RootSumNode))).toBe('RootSum(_w**2 + _w + t, Lambda(_a, (-2*_a*t/(4*t - 1) - t/(4*t - 1))/(-_a + x)))');
   });
   it("pfd (4)", () => {
     const x = new Sym('x');
@@ -82,11 +64,21 @@ describe("doctests of sympy.polys.partfrac", () => {
     const v2 = asItems(apartList(asInstance(mul(36, asInstance(pow(asInstance(add(-2, x, asInstance(pow(x, 5), Pow), asInstance(mul(-2, asInstance(pow(x, 3), Pow)), Mul), asInstance(mul(-2, asInstance(pow(x, 4), Pow)), Mul), asInstance(mul(4, asInstance(pow(x, 2), Pow)), Mul)), Add), -1), Pow)), Mul), v1));
     expect(sympyStr([asInstance(at(v2, 0), Rational), asInstance(at(v2, 1), Poly), [[asInstance(Poly.from(asInstance(xreplace(asInstance(at(asItems(at(asItems(at(v2, 2)), 0)), 0), Add), [[asInstance(at(v2, 3), Dummy), asInstance(at(v2, 3), Dummy)]]), Add), [asInstance(at(v2, 3), Dummy)]), Poly), asInstance(at(asItems(at(asItems(at(v2, 2)), 0)), 1), Lambda), asInstance(at(asItems(at(asItems(at(v2, 2)), 0)), 2), Lambda), Rational.of(1)], [asInstance(Poly.from(asInstance(xreplace(asInstance(at(asItems(at(asItems(at(v2, 2)), 1)), 0), Add), [[asInstance(at(v2, 3), Dummy), asInstance(at(v2, 3), Dummy)]]), Add), [asInstance(at(v2, 3), Dummy)]), Poly), asInstance(at(asItems(at(asItems(at(v2, 2)), 1)), 1), Lambda), asInstance(at(asItems(at(asItems(at(v2, 2)), 1)), 2), Lambda), Rational.of(2)], [asInstance(Poly.from(asInstance(xreplace(asInstance(at(asItems(at(asItems(at(v2, 2)), 2)), 0), Add), [[asInstance(at(v2, 3), Dummy), asInstance(at(v2, 3), Dummy)]]), Add), [asInstance(at(v2, 3), Dummy)]), Poly), asInstance(at(asItems(at(asItems(at(v2, 2)), 2)), 1), Lambda), asInstance(at(asItems(at(asItems(at(v2, 2)), 2)), 2), Lambda), Rational.of(1)]]], 'tlttt')).toBe('(1, Poly(0, x, domain=\'ZZ\'), [(Poly(_w - 2, _w, domain=\'ZZ\'), Lambda(_a, 4), Lambda(_a, -_a + x), 1), (Poly(_w**2 - 1, _w, domain=\'ZZ\'), Lambda(_a, -3*_a - 6), Lambda(_a, -_a + x), 2), (Poly(_w + 1, _w, domain=\'ZZ\'), Lambda(_a, -4), Lambda(_a, -_a + x), 1)])');
   });
+  it("assemble_partfrac_list(pfd) (4)", () => {
+    const x = new Sym('x');
+    const v1 = asInstance(Poly.from(asInstance(add(1, new Dummy('w', {}, 1000000)), Add), [new Dummy('w', {}, 1000000)], { domain: 'ZZ', pure: false }), Poly);
+    expect(sympyStr(asInstance(assemblePartfracList([rational(1), asInstance(Poly.from(rational(0), [x], { domain: 'ZZ', pure: false }), Poly), [[asInstance(asInstance(Poly.from(asInstance(add(-2, new Dummy('w', {}, 1000000)), Add), [new Dummy('w', {}, 1000000)], { domain: 'ZZ', pure: false }), Poly).asExpr(), Add), asInstance(Lambda([new Dummy('a', {}, 1000001)], rational(4)), Lambda), asInstance(Lambda([new Dummy('a', {}, 1000001)], asInstance(add(x, asInstance(mul(-1, new Dummy('a', {}, 1000001)), Mul)), Add)), Lambda), 1], [asInstance(asInstance(Poly.from(asInstance(add(-1, asInstance(pow(new Dummy('w', {}, 1000000), 2), Pow)), Add), [new Dummy('w', {}, 1000000)], { domain: 'ZZ', pure: false }), Poly).asExpr(), Add), asInstance(Lambda([new Dummy('a', {}, 1000001)], asInstance(add(-6, asInstance(mul(-3, new Dummy('a', {}, 1000001)), Mul)), Add)), Lambda), asInstance(Lambda([new Dummy('a', {}, 1000001)], asInstance(add(x, asInstance(mul(-1, new Dummy('a', {}, 1000001)), Mul)), Add)), Lambda), 2], [asInstance(v1.asExpr(), Add), asInstance(Lambda([new Dummy('a', {}, 1000001)], rational(-4)), Lambda), asInstance(Lambda([new Dummy('a', {}, 1000001)], asInstance(add(x, asInstance(mul(-1, new Dummy('a', {}, 1000001)), Mul)), Add)), Lambda), 1]], asInstance(at(asItems(v1.gens), 0), Dummy)]), Add))).toBe('-4/(x + 1) - 3/(x + 1)**2 - 9/(x - 1)**2 + 4/(x - 2)');
+  });
   it("pfd (5)", () => {
     const x = new Sym('x');
     const v1 = x;
     const v2 = asItems(apartList(asInstance(mul(36, asInstance(pow(asInstance(add(-2, x, asInstance(pow(x, 5), Pow), asInstance(mul(-2, asInstance(pow(x, 3), Pow)), Mul), asInstance(mul(-2, asInstance(pow(x, 4), Pow)), Mul), asInstance(mul(4, asInstance(pow(x, 2), Pow)), Mul)), Add), -1), Pow)), Mul), v1));
     expect(sympyStr([asInstance(at(v2, 0), Rational), asInstance(at(v2, 1), Poly), [[asInstance(Poly.from(asInstance(xreplace(asInstance(at(asItems(at(asItems(at(v2, 2)), 0)), 0), Add), [[asInstance(at(v2, 3), Dummy), asInstance(at(v2, 3), Dummy)]]), Add), [asInstance(at(v2, 3), Dummy)]), Poly), asInstance(at(asItems(at(asItems(at(v2, 2)), 0)), 1), Lambda), asInstance(at(asItems(at(asItems(at(v2, 2)), 0)), 2), Lambda), Rational.of(1)], [asInstance(Poly.from(asInstance(xreplace(asInstance(at(asItems(at(asItems(at(v2, 2)), 1)), 0), Add), [[asInstance(at(v2, 3), Dummy), asInstance(at(v2, 3), Dummy)]]), Add), [asInstance(at(v2, 3), Dummy)]), Poly), asInstance(at(asItems(at(asItems(at(v2, 2)), 1)), 1), Lambda), asInstance(at(asItems(at(asItems(at(v2, 2)), 1)), 2), Lambda), Rational.of(2)], [asInstance(Poly.from(asInstance(xreplace(asInstance(at(asItems(at(asItems(at(v2, 2)), 2)), 0), Add), [[asInstance(at(v2, 3), Dummy), asInstance(at(v2, 3), Dummy)]]), Add), [asInstance(at(v2, 3), Dummy)]), Poly), asInstance(at(asItems(at(asItems(at(v2, 2)), 2)), 1), Lambda), asInstance(at(asItems(at(asItems(at(v2, 2)), 2)), 2), Lambda), Rational.of(1)]]], 'tlttt')).toBe('(1, Poly(0, x, domain=\'ZZ\'), [(Poly(_w - 2, _w, domain=\'ZZ\'), Lambda(_a, 4), Lambda(_a, -_a + x), 1), (Poly(_w**2 - 1, _w, domain=\'ZZ\'), Lambda(_a, -3*_a - 6), Lambda(_a, -_a + x), 2), (Poly(_w + 1, _w, domain=\'ZZ\'), Lambda(_a, -4), Lambda(_a, -_a + x), 1)])');
+  });
+  it("assemble_partfrac_list(pfd) (5)", () => {
+    const x = new Sym('x');
+    const v1 = asInstance(Poly.from(asInstance(add(1, new Dummy('w', {}, 1000000)), Add), [new Dummy('w', {}, 1000000)], { domain: 'ZZ', pure: false }), Poly);
+    expect(sympyStr(asInstance(assemblePartfracList([rational(1), asInstance(Poly.from(rational(0), [x], { domain: 'ZZ', pure: false }), Poly), [[asInstance(asInstance(Poly.from(asInstance(add(-2, new Dummy('w', {}, 1000000)), Add), [new Dummy('w', {}, 1000000)], { domain: 'ZZ', pure: false }), Poly).asExpr(), Add), asInstance(Lambda([new Dummy('a', {}, 1000001)], rational(4)), Lambda), asInstance(Lambda([new Dummy('a', {}, 1000001)], asInstance(add(x, asInstance(mul(-1, new Dummy('a', {}, 1000001)), Mul)), Add)), Lambda), 1], [asInstance(asInstance(Poly.from(asInstance(add(-1, asInstance(pow(new Dummy('w', {}, 1000000), 2), Pow)), Add), [new Dummy('w', {}, 1000000)], { domain: 'ZZ', pure: false }), Poly).asExpr(), Add), asInstance(Lambda([new Dummy('a', {}, 1000001)], asInstance(add(-6, asInstance(mul(-3, new Dummy('a', {}, 1000001)), Mul)), Add)), Lambda), asInstance(Lambda([new Dummy('a', {}, 1000001)], asInstance(add(x, asInstance(mul(-1, new Dummy('a', {}, 1000001)), Mul)), Add)), Lambda), 2], [asInstance(v1.asExpr(), Add), asInstance(Lambda([new Dummy('a', {}, 1000001)], rational(-4)), Lambda), asInstance(Lambda([new Dummy('a', {}, 1000001)], asInstance(add(x, asInstance(mul(-1, new Dummy('a', {}, 1000001)), Mul)), Add)), Lambda), 1]], asInstance(at(asItems(v1.gens), 0), Dummy)]), Add))).toBe('-4/(x + 1) - 3/(x + 1)**2 - 9/(x - 1)**2 + 4/(x - 2)');
   });
   it("pfd (6)", () => {
     const x = new Sym('x');
@@ -98,6 +90,14 @@ describe("doctests of sympy.polys.partfrac", () => {
     const x = new Sym('x');
     const v1 = asInstance(Poly.from(asInstance(add(-2, asInstance(pow(new Dummy('w', {}, 1000000), 2), Pow)), Add), [new Dummy('w', {}, 1000000)], { domain: 'ZZ', pure: false }), Poly);
     expect(sympyStr(asInstance(assemblePartfracList([rational(1), asInstance(Poly.from(rational(0), [x], { domain: 'ZZ', pure: false }), Poly), [[asInstance(v1.asExpr(), Add), asInstance(Lambda([new Dummy('a', {}, 1000001)], asInstance(mul(rational(1, 2), new Dummy('a', {}, 1000001)), Mul)), Lambda), asInstance(Lambda([new Dummy('a', {}, 1000001)], asInstance(add(x, asInstance(mul(-1, new Dummy('a', {}, 1000001)), Mul)), Add)), Lambda), 1]], asInstance(at(asItems(v1.gens), 0), Dummy)]), Mul))).toBe('RootSum(_w**2 - 2, Lambda(_a, _a/(-_a + x)))/2');
+  });
+  it("pfda.doit()", () => {
+    const x = new Sym('x');
+    expect(sympyStr(doit(mul(rational(1, 2), new RootSumNode([add(-2, pow(new Dummy('w', {}, 1000000), 2)), Lambda([new Dummy('a', {}, 1000001)], mul(pow(add(x, mul(-1, new Dummy('a', {}, 1000001))), -1), new Dummy('a', {}, 1000001))), new Dummy('w', {}, 1000000)], true))))).toBe('-sqrt(2)/(2*(x + sqrt(2))) + sqrt(2)/(2*(x - sqrt(2)))');
+  });
+  it("assemble_partfrac_list(pfd) (6)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(assemblePartfracList([rational(1), Poly.from(rational(0), [x], { domain: 'ZZ', pure: false }), [[[pow(2, rational(1, 2)), mul(-1, pow(2, rational(1, 2)))], Lambda([new Dummy('a', {}, 1000000)], mul(rational(1, 2), new Dummy('a', {}, 1000000))), Lambda([new Dummy('a', {}, 1000000)], add(x, mul(-1, new Dummy('a', {}, 1000000)))), 1]], new Dummy('w')]))).toBe('-sqrt(2)/(2*(x + sqrt(2))) + sqrt(2)/(2*(x - sqrt(2)))');
   });
 });
 
@@ -169,7 +169,7 @@ describe("sympy/polys/tests/test_partfrac.py", () => {
   });
   it("test_apart_matrix:67", () => {
     const x = new Sym('x');
-    expect(sympyStr(Matrix.of([[new Mul([new Pow(x, rational(-1)), new Pow(new Add([rational(1), x]), rational(-1))]), new Pow(new Add([rational(1), x]), rational(-2))], [new Mul([new Pow(x, rational(-1)), new Pow(new Add([rational(2), x]), rational(-1))]), new Mul([new Pow(new Add([rational(1), x]), rational(-1)), new Pow(new Add([rational(2), x]), rational(-1))])]]).map((p0) => apart(p0, undefined, { full: false })))).toBe('Matrix([[-1/(x + 1) + 1/x, (x + 1)**(-2)], [-1/(2*(x + 2)) + 1/(2*x), -1/(x + 2) + 1/(x + 1)]])');
+    expect(sympyStr(Matrix.of([[new Mul([new Pow(x, rational(-1)), new Pow(new Add([rational(1), x]), rational(-1))]), new Pow(new Add([rational(1), x]), rational(-2))], [new Mul([new Pow(x, rational(-1)), new Pow(new Add([rational(2), x]), rational(-1))]), new Mul([new Pow(new Add([rational(1), x]), rational(-1)), new Pow(new Add([rational(2), x]), rational(-1))])]]).map((p0, _p1, _p2) => apart(p0, undefined, { full: false })))).toBe('Matrix([[-1/(x + 1) + 1/x, (x + 1)**(-2)], [-1/(2*(x + 2)) + 1/(2*x), -1/(x + 2) + 1/(x + 1)]])');
   });
   it("test_apart_symbolic:79", () => {
     const [x, c, b, a] = symbols('x c b a');

@@ -53,7 +53,7 @@ describe("doctests of sympy.functions.elementary.complexes", () => {
     expect(sympyStr(fn('arg', [fn('arg', [fn('arg', [fn('arg', [x], { evaluate: false })], { evaluate: false })], { evaluate: false })], { evaluate: true }))).toBe('nan');
   });
   it("arg(arg(arg(real)))", () => {
-    expect(sympyStr(fn('arg', [fn('arg', [fn('arg', [new Dummy('Dummy_1373', { real: true }, 1000000)], { evaluate: false })], { evaluate: false })], { evaluate: true }))).toBe('nan');
+    expect(sympyStr(fn('arg', [fn('arg', [fn('arg', [new Dummy('Dummy_1897', { real: true }, 1000000)], { evaluate: false })], { evaluate: false })], { evaluate: true }))).toBe('nan');
   });
   it("conjugate(2)", () => {
     expect(sympyStr(fn('conjugate', [rational(2)], { evaluate: true }))).toBe('2');
@@ -186,6 +186,9 @@ describe("doctests of sympy.functions.elementary.complexes", () => {
   it("sign(1 + I)", () => {
     expect(sympyStr(fn('sign', [add(1, I)], { evaluate: true }))).toBe('sign(1 + I)');
   });
+  it("_.evalf()", () => {
+    expect(sympyStr(fn('sign', [add(1, I)]).evalf(15, {}))).toBe('0.707106781186548 + 0.707106781186548*I');
+  });
   it("transpose(A)", () => {
     expect(sympyStr(transpose(new MatrixSymbol('A', rational(25), rational(9))))).toBe('A.T');
   });
@@ -194,6 +197,9 @@ describe("doctests of sympy.functions.elementary.complexes", () => {
   });
   it("transpose(A*B)", () => {
     expect(sympyStr(transpose(MatMul(new MatrixSymbol('A', rational(25), rational(9)), new MatrixSymbol('B', rational(9), rational(22)))))).toBe('B.T*A.T');
+  });
+  it("M", () => {
+    expect(sympyStr(Matrix.of([[rational(4), rational(5)], [rational(2), rational(1)], [rational(90), rational(12)]]))).toBe('Matrix([[4, 5], [2, 1], [90, 12]])');
   });
   it("transpose(M)", () => {
     expect(sympyStr(Matrix.of([[rational(4), rational(5)], [rational(2), rational(1)], [rational(90), rational(12)]]).transpose())).toBe('Matrix([[4, 2, 90], [5, 1, 12]])');
@@ -209,9 +215,6 @@ describe("doctests of sympy.functions.elementary.complexes", () => {
   });
   it("unpolarify(sin(polar_lift(I + 7)))", () => {
     expect(sympyStr(unpolarify(fn('sin', [fn('polar_lift', [add(7, I)])], { evaluate: false })))).toBe('sin(7 + I)');
-  });
-  it("M", () => {
-    expect(sympyStr(Matrix.of([[rational(4), rational(5)], [rational(2), rational(1)], [rational(90), rational(12)]]))).toBe('Matrix([[4, 5], [2, 1], [90, 12]])');
   });
 });
 

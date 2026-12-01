@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { DiagramGrid } from '../../src/categories';
 import { BaseScalarField, CoordSystem, Differential, Manifold, Patch, R2R, WedgeProduct } from '../../src/diffgeom';
-import { AccumBounds, Add, Adjoint, AlgebraicField, AlgebraicNumber, And, AppliedPermutation, AppliedUndef, Array, ArrayElement, ArraySymbol, BlockMatrix, CRootOf, CartesianComplexRegion, Category, Complexes, CompositeMorphism, ConditionSet, ConditionalFiniteDomain, Contains, CoordSys3D, CosineTransform, CovarianceNode, Cross, Curl, Cycle, DFT, Determinant, Diagram, Dict, DiracDelta, Divergence, DomainMatrix, Dot, DotProduct, Dummy, E, ElementwiseApplyFunction, EmptySet, Equivalent, ExpectationNode, Expr, Float, FourierSeries, FourierTransform, FracField, Gradient, HadamardPower, HadamardProduct, Heaviside, I, IDFT, Identity, IdentityMorphism, Idx, ImageSet, ImmutableSparseNDimArray, Implies, IndexedBase, Integers, Inverse, InverseCosineTransform, InverseFourierTransform, InverseLaplaceTransform, InverseMellinTransform, InverseSineTransform, KroneckerDelta, KroneckerProduct, Lambda, LambertW, LaplaceTransform, Laplacian, LatexPrinter, LeviCivita, Limit, MatAdd, MatMul, MatPow, Matrix, MatrixElement, MatrixSlice, MatrixSymbol, MellinTransform, Mod, Mul, MutableDenseNDimArray, MutableSparseNDimArray, NamedMorphism, Naturals, Naturals0, NormalDistribution, O, OmegaPower, OneMatrix, Or, Ordinal, PartialDerivative, Perm, PermutationMatrix, PolarComplexRegion, Poly, PolyRing, PolynomialRingBase, Pow, PowerBasis, PowerBasisElement, PowerSet, PrimeIdeal, ProbabilityNode, Product, ProductContinuousDomain, ProductSet, QQ, Quaternion, QuotientModule, QuotientRing, RandomSymbol, Range, Rational, Rationals, Reals, Relational, RootSumNode, S, SeqAddNode, SeqFormula, SeqMulNode, SeqPer, SetExpression, SetOp, SineTransform, SingleContinuousDomain, SingleContinuousPSpace, SingleFiniteDomain, SingularityFunction, Str, SubModule, Submodule, Subs, Sum, Sym, SymFunction, SymObject, SymmetricDifferenceNode, TensAdd, Tensor, TensorElement, TensorHead, TensorIndex, TensorIndexType, TensorProduct, TensorSymmetry, Trace, Transpose, Tuple, UnevaluatedExpr, UniversalSet, VarianceNode, VectorAdd, VectorMul, Wild, Xor, ZZ, ZeroMatrix, add, bell, defineFunction, derivative, finiteSet, fn, fps, frac, homomorphism, hyper, integral, interval, jn, latex, makeModElt, meijerg, mul, multilineLatex, not, oo, pi, piecewise, pow, pprintUseUnicode, rational, rebuild, str, symbols, sympifyMatrix, toCol, translate, xreplace, yn } from '../../src';
+import { AccumBounds, Add, Adjoint, AlgebraicField, AlgebraicNumber, And, AppliedPermutation, AppliedUndef, Array, ArrayElement, ArraySymbol, BlockMatrix, CRootOf, CartesianComplexRegion, Category, Complexes, CompositeMorphism, ConditionSet, ConditionalFiniteDomain, Contains, CoordSys3D, CosineTransform, CovarianceNode, Cross, Curl, Cycle, DFT, Determinant, Diagram, Dict, DiracDelta, Divergence, DomainMatrix, Dot, DotProduct, Dummy, E, ElementwiseApplyFunction, EmptySet, Equivalent, ExpectationNode, Expr, FiniteSet, Float, FourierSeries, FourierTransform, FracField, Gradient, HadamardPower, HadamardProduct, Heaviside, I, IDFT, Identity, IdentityMorphism, Idx, ImageSet, ImmutableSparseNDimArray, Implies, IndexedBase, Integers, Inverse, InverseCosineTransform, InverseFourierTransform, InverseLaplaceTransform, InverseMellinTransform, InverseSineTransform, KroneckerDelta, KroneckerProduct, Lambda, LambertW, LaplaceTransform, Laplacian, LatexPrinter, LeviCivita, Limit, MatAdd, MatMul, MatPow, Matrix, MatrixElement, MatrixSlice, MatrixSymbol, MellinTransform, Mod, Mul, MutableDenseNDimArray, MutableSparseNDimArray, NamedMorphism, Naturals, Naturals0, NormalDistribution, O, OmegaPower, OneMatrix, Or, Ordinal, PartialDerivative, Perm, PermutationMatrix, PolarComplexRegion, Poly, PolyRing, PolynomialRingBase, Pow, PowerBasis, PowerBasisElement, PowerSet, PrimeIdeal, ProbabilityNode, Product, ProductContinuousDomain, ProductSet, QQ, Quaternion, QuotientModule, QuotientRing, RandomSymbol, Range, Rational, Rationals, Reals, Relational, RootSumNode, S, SeqAddNode, SeqFormula, SeqMulNode, SeqPer, SetExpression, SetOp, SineTransform, SingleContinuousDomain, SingleContinuousPSpace, SingleFiniteDomain, SingularityFunction, Str, SubModule, Submodule, Subs, Sum, Sym, SymFunction, SymObject, SymmetricDifferenceNode, TensAdd, Tensor, TensorElement, TensorHead, TensorIndex, TensorIndexType, TensorProduct, TensorSymmetry, Trace, Transpose, Tuple, TupleNode, UnevaluatedExpr, UniversalSet, VarianceNode, VectorAdd, VectorMul, Wild, Xor, ZZ, ZeroMatrix, add, bell, defineFunction, derivative, finiteSet, fn, fps, frac, homomorphism, hyper, integral, interval, jn, latex, makeModElt, meijerg, mul, multilineLatex, not, oo, pi, piecewise, pow, pprintUseUnicode, rational, rebuild, str, symbols, sympifyMatrix, toCol, translate, xreplace, yn } from '../../src';
 import { asInstance, at, pyStr, text } from '../sympy-str';
 
 describe("doctests of sympy.printing.latex", () => {
@@ -284,7 +284,7 @@ describe("doctests of sympy.printing.latex", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
+  // the LaTeX of a Python class object (<class 'int'>): JavaScript has no Python classes
   //   print(latex(int))
   //   => \mathtt{\text{<class 'int'>}}
   it.todo("print(latex(int))");
@@ -343,11 +343,11 @@ describe("doctests of sympy.printing.latex", () => {
 });
 
 describe("sympy/printing/tests/test_latex.py", () => {
-  // the arguments do not type-check against the public API
+  // a value without provenance ([object Object] PrinterHookFixture)
   //   assert latex(R(x)) == r"foo(x)"
   //   => foo(x)
   it.todo("test_printmethod:110");
-  // the arguments do not type-check against the public API
+  // a value without provenance ([object Object] PrinterHookFixture)
   //   assert latex(R(x)) == r"foo"
   //   => foo
   it.todo("test_printmethod:115");
@@ -984,7 +984,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const zeta = new Sym('zeta');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(new PrimeIdeal(new Submodule(new PowerBasis(new AlgebraicField(QQ, new AlgebraicNumber(zeta, [1, 0], { minpoly: asInstance(Poly.from(new Add([rational(1), new Pow(new Dummy('x', {}, 1000000), rational(2)), new Pow(new Dummy('x', {}, 1000000), rational(3)), new Pow(new Dummy('x', {}, 1000000), rational(4)), new Dummy('x', {}, 1000000)]), [new Dummy('x', {}, 1000000)], { domain: 'QQ', pure: true }), Poly), alias: 'zeta' }))), new DomainMatrix([[asInstance(ZZ.fromSympy(rational(1)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational)], [asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(1)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational)], [asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(1)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational)], [asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(1)), Rational)]], [4, 4], ZZ, { fmt: 'sparse' }), 1n), 19n, asInstance(makeModElt(new PowerBasis(new AlgebraicField(QQ, new AlgebraicNumber(zeta, [1, 0], { minpoly: asInstance(Poly.from(new Add([rational(1), new Pow(new Dummy('x', {}, 1000000), rational(2)), new Pow(new Dummy('x', {}, 1000000), rational(3)), new Pow(new Dummy('x', {}, 1000000), rational(4)), new Dummy('x', {}, 1000000)]), [new Dummy('x', {}, 1000000)], { domain: 'QQ', pure: true }), Poly), alias: 'zeta' }))), asInstance(toCol([1n, 5n, 1n, 0n]), DomainMatrix), 1n), PowerBasisElement), 2, 1), {}))).toBe('\\left(19, \\zeta^{2} + 5 \\zeta + 1\\right)');
+      expect(text(String(latex(new PrimeIdeal(new Submodule(new PowerBasis(new AlgebraicField(QQ, new AlgebraicNumber(zeta, [1, 0], { minpoly: asInstance(Poly.from(new Add([rational(1), new Pow(new Dummy('x', {}, 1000000), rational(2)), new Pow(new Dummy('x', {}, 1000000), rational(3)), new Pow(new Dummy('x', {}, 1000000), rational(4)), new Dummy('x', {}, 1000000)]), [new Dummy('x', {}, 1000000)], { domain: 'QQ', pure: true }), Poly), alias: 'zeta' }))), new DomainMatrix([[asInstance(ZZ.fromSympy(rational(1)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational)], [asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(1)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational)], [asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(1)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational)], [asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(1)), Rational)]], [4, 4], ZZ, { fmt: 'sparse' }), 1n), 19n, asInstance(makeModElt(new PowerBasis(new AlgebraicField(QQ, new AlgebraicNumber(zeta, [1, 0], { minpoly: asInstance(Poly.from(new Add([rational(1), new Pow(new Dummy('x', {}, 1000000), rational(2)), new Pow(new Dummy('x', {}, 1000000), rational(3)), new Pow(new Dummy('x', {}, 1000000), rational(4)), new Dummy('x', {}, 1000000)]), [new Dummy('x', {}, 1000000)], { domain: 'QQ', pure: true }), Poly), alias: 'zeta' }))), asInstance(toCol([1n, 5n, 1n, 0n]), DomainMatrix), 1n), PowerBasisElement), 2, 1), {})))).toBe('\\left(19, \\zeta^{2} + 5 \\zeta + 1\\right)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -993,7 +993,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const zeta = new Sym('zeta');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(new PrimeIdeal(new Submodule(new PowerBasis(new AlgebraicField(QQ, new AlgebraicNumber(zeta, [1, 0], { minpoly: asInstance(Poly.from(new Add([rational(1), new Pow(new Dummy('x', {}, 1000000), rational(2)), new Pow(new Dummy('x', {}, 1000000), rational(3)), new Pow(new Dummy('x', {}, 1000000), rational(4)), new Dummy('x', {}, 1000000)]), [new Dummy('x', {}, 1000000)], { domain: 'QQ', pure: true }), Poly), alias: 'zeta' }))), new DomainMatrix([[asInstance(ZZ.fromSympy(rational(1)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational)], [asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(1)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational)], [asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(1)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational)], [asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(1)), Rational)]], [4, 4], ZZ, { fmt: 'sparse' }), 1n), 19n, asInstance(makeModElt(new PowerBasis(new AlgebraicField(QQ, new AlgebraicNumber(zeta, [1, 0], { minpoly: asInstance(Poly.from(new Add([rational(1), new Pow(new Dummy('x', {}, 1000000), rational(2)), new Pow(new Dummy('x', {}, 1000000), rational(3)), new Pow(new Dummy('x', {}, 1000000), rational(4)), new Dummy('x', {}, 1000000)]), [new Dummy('x', {}, 1000000)], { domain: 'QQ', pure: true }), Poly), alias: 'zeta' }))), asInstance(toCol([1n, 5n, 1n, 0n]), DomainMatrix), 1n), PowerBasisElement), 2, 1), { order: 'old' }))).toBe('\\left(19, 1 + 5 \\zeta + \\zeta^{2}\\right)');
+      expect(text(String(latex(new PrimeIdeal(new Submodule(new PowerBasis(new AlgebraicField(QQ, new AlgebraicNumber(zeta, [1, 0], { minpoly: asInstance(Poly.from(new Add([rational(1), new Pow(new Dummy('x', {}, 1000000), rational(2)), new Pow(new Dummy('x', {}, 1000000), rational(3)), new Pow(new Dummy('x', {}, 1000000), rational(4)), new Dummy('x', {}, 1000000)]), [new Dummy('x', {}, 1000000)], { domain: 'QQ', pure: true }), Poly), alias: 'zeta' }))), new DomainMatrix([[asInstance(ZZ.fromSympy(rational(1)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational)], [asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(1)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational)], [asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(1)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational)], [asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(1)), Rational)]], [4, 4], ZZ, { fmt: 'sparse' }), 1n), 19n, asInstance(makeModElt(new PowerBasis(new AlgebraicField(QQ, new AlgebraicNumber(zeta, [1, 0], { minpoly: asInstance(Poly.from(new Add([rational(1), new Pow(new Dummy('x', {}, 1000000), rational(2)), new Pow(new Dummy('x', {}, 1000000), rational(3)), new Pow(new Dummy('x', {}, 1000000), rational(4)), new Dummy('x', {}, 1000000)]), [new Dummy('x', {}, 1000000)], { domain: 'QQ', pure: true }), Poly), alias: 'zeta' }))), asInstance(toCol([1n, 5n, 1n, 0n]), DomainMatrix), 1n), PowerBasisElement), 2, 1), { order: 'old' })))).toBe('\\left(19, 1 + 5 \\zeta + \\zeta^{2}\\right)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1002,7 +1002,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const zeta = new Sym('zeta');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(new PrimeIdeal(new Submodule(new PowerBasis(new AlgebraicField(QQ, new AlgebraicNumber(zeta, [1, 0], { minpoly: asInstance(Poly.from(new Add([rational(1), new Pow(new Dummy('x', {}, 1000000), rational(2)), new Pow(new Dummy('x', {}, 1000000), rational(3)), new Pow(new Dummy('x', {}, 1000000), rational(4)), new Dummy('x', {}, 1000000)]), [new Dummy('x', {}, 1000000)], { domain: 'QQ', pure: true }), Poly), alias: 'zeta' }))), new DomainMatrix([[asInstance(ZZ.fromSympy(rational(1)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational)], [asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(1)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational)], [asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(1)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational)], [asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(1)), Rational)]], [4, 4], ZZ, { fmt: 'sparse' }), 1n), 7n, asInstance(makeModElt(new PowerBasis(new AlgebraicField(QQ, new AlgebraicNumber(zeta, [1, 0], { minpoly: asInstance(Poly.from(new Add([rational(1), new Pow(new Dummy('x', {}, 1000000), rational(2)), new Pow(new Dummy('x', {}, 1000000), rational(3)), new Pow(new Dummy('x', {}, 1000000), rational(4)), new Dummy('x', {}, 1000000)]), [new Dummy('x', {}, 1000000)], { domain: 'QQ', pure: true }), Poly), alias: 'zeta' }))), asInstance(toCol([0n, 0n, 0n, 0n]), DomainMatrix), 1n), PowerBasisElement), 4, 1), {}))).toBe('\\left(7\\right)');
+      expect(text(String(latex(new PrimeIdeal(new Submodule(new PowerBasis(new AlgebraicField(QQ, new AlgebraicNumber(zeta, [1, 0], { minpoly: asInstance(Poly.from(new Add([rational(1), new Pow(new Dummy('x', {}, 1000000), rational(2)), new Pow(new Dummy('x', {}, 1000000), rational(3)), new Pow(new Dummy('x', {}, 1000000), rational(4)), new Dummy('x', {}, 1000000)]), [new Dummy('x', {}, 1000000)], { domain: 'QQ', pure: true }), Poly), alias: 'zeta' }))), new DomainMatrix([[asInstance(ZZ.fromSympy(rational(1)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational)], [asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(1)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational)], [asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(1)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational)], [asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(1)), Rational)]], [4, 4], ZZ, { fmt: 'sparse' }), 1n), 7n, asInstance(makeModElt(new PowerBasis(new AlgebraicField(QQ, new AlgebraicNumber(zeta, [1, 0], { minpoly: asInstance(Poly.from(new Add([rational(1), new Pow(new Dummy('x', {}, 1000000), rational(2)), new Pow(new Dummy('x', {}, 1000000), rational(3)), new Pow(new Dummy('x', {}, 1000000), rational(4)), new Dummy('x', {}, 1000000)]), [new Dummy('x', {}, 1000000)], { domain: 'QQ', pure: true }), Poly), alias: 'zeta' }))), asInstance(toCol([0n, 0n, 0n, 0n]), DomainMatrix), 1n), PowerBasisElement), 4, 1), {})))).toBe('\\left(7\\right)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1615,7 +1615,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
   it("test_latex_vector_expressions:358", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(new Cross(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 0), VectorAdd(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 2), VectorMul(rational(3), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseScalars(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 1)))), {}))).toBe('\\mathbf{\\hat{i}_{A}} \\times \\left(\\left(3 \\mathbf{{x}_{A}}\\right)\\mathbf{\\hat{j}_{A}} + \\mathbf{\\hat{k}_{A}}\\right)');
+      expect(text(latex(new Cross(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseVectors(), 0), VectorAdd(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseVectors(), 2), VectorMul(rational(3), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseScalars(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseVectors(), 1)))), {}))).toBe('\\mathbf{\\hat{i}_{A}} \\times \\left(\\left(3 \\mathbf{{x}_{A}}\\right)\\mathbf{\\hat{j}_{A}} + \\mathbf{\\hat{k}_{A}}\\right)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1623,7 +1623,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
   it("test_latex_vector_expressions:360", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(new Cross(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 1)), {}))).toBe('\\mathbf{\\hat{i}_{A}} \\times \\mathbf{\\hat{j}_{A}}');
+      expect(text(latex(new Cross(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseVectors(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseVectors(), 1)), {}))).toBe('\\mathbf{\\hat{i}_{A}} \\times \\mathbf{\\hat{j}_{A}}');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1632,7 +1632,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(new Mul([x, new Cross(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 1))]), {}))).toBe('x \\left(\\mathbf{\\hat{i}_{A}} \\times \\mathbf{\\hat{j}_{A}}\\right)');
+      expect(text(latex(new Mul([x, new Cross(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseVectors(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseVectors(), 1))]), {}))).toBe('x \\left(\\mathbf{\\hat{i}_{A}} \\times \\mathbf{\\hat{j}_{A}}\\right)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1641,7 +1641,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(new Mul([rational(-1), new Cross(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 1), VectorMul(x, at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 0)))]), {}))).toBe('- \\mathbf{\\hat{j}_{A}} \\times \\left(\\left(x\\right)\\mathbf{\\hat{i}_{A}}\\right)');
+      expect(text(latex(new Mul([rational(-1), new Cross(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseVectors(), 1), VectorMul(x, at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseVectors(), 0)))]), {}))).toBe('- \\mathbf{\\hat{j}_{A}} \\times \\left(\\left(x\\right)\\mathbf{\\hat{i}_{A}}\\right)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1649,7 +1649,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
   it("test_latex_vector_expressions:367", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(Curl(VectorMul(rational(3), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseScalars(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 1))), {}))).toBe('\\nabla\\times \\left(\\left(3 \\mathbf{{x}_{A}}\\right)\\mathbf{\\hat{j}_{A}}\\right)');
+      expect(text(latex(Curl(VectorMul(rational(3), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseScalars(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseVectors(), 1))), {}))).toBe('\\nabla\\times \\left(\\left(3 \\mathbf{{x}_{A}}\\right)\\mathbf{\\hat{j}_{A}}\\right)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1657,7 +1657,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
   it("test_latex_vector_expressions:369", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(Curl(VectorAdd(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 0), VectorMul(rational(3), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseScalars(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 1)))), {}))).toBe('\\nabla\\times \\left(\\mathbf{\\hat{i}_{A}} + \\left(3 \\mathbf{{x}_{A}}\\right)\\mathbf{\\hat{j}_{A}}\\right)');
+      expect(text(latex(Curl(VectorAdd(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseVectors(), 0), VectorMul(rational(3), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseScalars(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseVectors(), 1)))), {}))).toBe('\\nabla\\times \\left(\\mathbf{\\hat{i}_{A}} + \\left(3 \\mathbf{{x}_{A}}\\right)\\mathbf{\\hat{j}_{A}}\\right)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1666,7 +1666,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(Curl(VectorMul(rational(3), x, at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseScalars(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 1))), {}))).toBe('\\nabla\\times \\left(\\left(3 \\mathbf{{x}_{A}} x\\right)\\mathbf{\\hat{j}_{A}}\\right)');
+      expect(text(latex(Curl(VectorMul(rational(3), x, at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseScalars(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseVectors(), 1))), {}))).toBe('\\nabla\\times \\left(\\left(3 \\mathbf{{x}_{A}} x\\right)\\mathbf{\\hat{j}_{A}}\\right)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1675,7 +1675,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(new Mul([x, Curl(VectorMul(rational(3), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseScalars(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 1)))]), {}))).toBe('x \\left(\\nabla\\times \\left(\\left(3 \\mathbf{{x}_{A}}\\right)\\mathbf{\\hat{j}_{A}}\\right)\\right)');
+      expect(text(latex(new Mul([x, Curl(VectorMul(rational(3), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseScalars(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseVectors(), 1)))]), {}))).toBe('x \\left(\\nabla\\times \\left(\\left(3 \\mathbf{{x}_{A}}\\right)\\mathbf{\\hat{j}_{A}}\\right)\\right)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1683,7 +1683,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
   it("test_latex_vector_expressions:376", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(Divergence(VectorAdd(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 0), VectorMul(rational(3), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseScalars(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 1)))), {}))).toBe('\\nabla\\cdot \\left(\\mathbf{\\hat{i}_{A}} + \\left(3 \\mathbf{{x}_{A}}\\right)\\mathbf{\\hat{j}_{A}}\\right)');
+      expect(text(latex(Divergence(VectorAdd(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseVectors(), 0), VectorMul(rational(3), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseScalars(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseVectors(), 1)))), {}))).toBe('\\nabla\\cdot \\left(\\mathbf{\\hat{i}_{A}} + \\left(3 \\mathbf{{x}_{A}}\\right)\\mathbf{\\hat{j}_{A}}\\right)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1691,7 +1691,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
   it("test_latex_vector_expressions:378", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(Divergence(VectorMul(rational(3), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseScalars(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 1))), {}))).toBe('\\nabla\\cdot \\left(\\left(3 \\mathbf{{x}_{A}}\\right)\\mathbf{\\hat{j}_{A}}\\right)');
+      expect(text(latex(Divergence(VectorMul(rational(3), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseScalars(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseVectors(), 1))), {}))).toBe('\\nabla\\cdot \\left(\\left(3 \\mathbf{{x}_{A}}\\right)\\mathbf{\\hat{j}_{A}}\\right)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1700,7 +1700,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(new Mul([x, Divergence(VectorMul(rational(3), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseScalars(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 1)))]), {}))).toBe('x \\left(\\nabla\\cdot \\left(\\left(3 \\mathbf{{x}_{A}}\\right)\\mathbf{\\hat{j}_{A}}\\right)\\right)');
+      expect(text(latex(new Mul([x, Divergence(VectorMul(rational(3), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseScalars(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseVectors(), 1)))]), {}))).toBe('x \\left(\\nabla\\cdot \\left(\\left(3 \\mathbf{{x}_{A}}\\right)\\mathbf{\\hat{j}_{A}}\\right)\\right)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1708,7 +1708,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
   it("test_latex_vector_expressions:383", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(new Dot(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 0), VectorAdd(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 2), VectorMul(rational(3), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseScalars(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 1)))), {}))).toBe('\\mathbf{\\hat{i}_{A}} \\cdot \\left(\\left(3 \\mathbf{{x}_{A}}\\right)\\mathbf{\\hat{j}_{A}} + \\mathbf{\\hat{k}_{A}}\\right)');
+      expect(text(latex(new Dot(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseVectors(), 0), VectorAdd(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseVectors(), 2), VectorMul(rational(3), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseScalars(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseVectors(), 1)))), {}))).toBe('\\mathbf{\\hat{i}_{A}} \\cdot \\left(\\left(3 \\mathbf{{x}_{A}}\\right)\\mathbf{\\hat{j}_{A}} + \\mathbf{\\hat{k}_{A}}\\right)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1716,7 +1716,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
   it("test_latex_vector_expressions:385", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(new Dot(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 1)), {}))).toBe('\\mathbf{\\hat{i}_{A}} \\cdot \\mathbf{\\hat{j}_{A}}');
+      expect(text(latex(new Dot(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseVectors(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseVectors(), 1)), {}))).toBe('\\mathbf{\\hat{i}_{A}} \\cdot \\mathbf{\\hat{j}_{A}}');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1725,7 +1725,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(new Dot(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 1), VectorMul(x, at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 0))), {}))).toBe('\\mathbf{\\hat{j}_{A}} \\cdot \\left(\\left(x\\right)\\mathbf{\\hat{i}_{A}}\\right)');
+      expect(text(latex(new Dot(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseVectors(), 1), VectorMul(x, at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseVectors(), 0))), {}))).toBe('\\mathbf{\\hat{j}_{A}} \\cdot \\left(\\left(x\\right)\\mathbf{\\hat{i}_{A}}\\right)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1734,7 +1734,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(new Mul([x, new Dot(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 1))]), {}))).toBe('x \\left(\\mathbf{\\hat{i}_{A}} \\cdot \\mathbf{\\hat{j}_{A}}\\right)');
+      expect(text(latex(new Mul([x, new Dot(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseVectors(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseVectors(), 1))]), {}))).toBe('x \\left(\\mathbf{\\hat{i}_{A}} \\cdot \\mathbf{\\hat{j}_{A}}\\right)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1742,7 +1742,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
   it("test_latex_vector_expressions:392", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(Gradient(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseScalars(), 0)), {}))).toBe('\\nabla \\mathbf{{x}_{A}}');
+      expect(text(latex(Gradient(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseScalars(), 0)), {}))).toBe('\\nabla \\mathbf{{x}_{A}}');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1750,7 +1750,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
   it("test_latex_vector_expressions:393", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(Gradient(new Add([new Mul([rational(3), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseScalars(), 1)]), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseScalars(), 0)])), {}))).toBe('\\nabla \\left(\\mathbf{{x}_{A}} + 3 \\mathbf{{y}_{A}}\\right)');
+      expect(text(latex(Gradient(new Add([new Mul([rational(3), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseScalars(), 1)]), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseScalars(), 0)])), {}))).toBe('\\nabla \\left(\\mathbf{{x}_{A}} + 3 \\mathbf{{y}_{A}}\\right)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1759,7 +1759,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(new Mul([x, Gradient(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseScalars(), 0))]), {}))).toBe('x \\left(\\nabla \\mathbf{{x}_{A}}\\right)');
+      expect(text(latex(new Mul([x, Gradient(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseScalars(), 0))]), {}))).toBe('x \\left(\\nabla \\mathbf{{x}_{A}}\\right)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1768,7 +1768,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(Gradient(new Mul([x, at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseScalars(), 0)])), {}))).toBe('\\nabla \\left(\\mathbf{{x}_{A}} x\\right)');
+      expect(text(latex(Gradient(new Mul([x, at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseScalars(), 0)])), {}))).toBe('\\nabla \\left(\\mathbf{{x}_{A}} x\\right)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1776,7 +1776,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
   it("test_latex_vector_expressions:398", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(Laplacian(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseScalars(), 0)), {}))).toBe('\\Delta \\mathbf{{x}_{A}}');
+      expect(text(latex(Laplacian(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseScalars(), 0)), {}))).toBe('\\Delta \\mathbf{{x}_{A}}');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1784,7 +1784,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
   it("test_latex_vector_expressions:399", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(Laplacian(new Add([new Mul([rational(3), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseScalars(), 1)]), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseScalars(), 0)])), {}))).toBe('\\Delta \\left(\\mathbf{{x}_{A}} + 3 \\mathbf{{y}_{A}}\\right)');
+      expect(text(latex(Laplacian(new Add([new Mul([rational(3), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseScalars(), 1)]), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseScalars(), 0)])), {}))).toBe('\\Delta \\left(\\mathbf{{x}_{A}} + 3 \\mathbf{{y}_{A}}\\right)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1793,7 +1793,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(new Mul([x, Laplacian(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseScalars(), 0))]), {}))).toBe('x \\left(\\Delta \\mathbf{{x}_{A}}\\right)');
+      expect(text(latex(new Mul([x, Laplacian(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseScalars(), 0))]), {}))).toBe('x \\left(\\Delta \\mathbf{{x}_{A}}\\right)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1802,7 +1802,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(Laplacian(new Mul([x, at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseScalars(), 0)])), {}))).toBe('\\Delta \\left(\\mathbf{{x}_{A}} x\\right)');
+      expect(text(latex(Laplacian(new Mul([x, at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0, _p1, _p2) => rebuild(p0)) }).baseScalars(), 0)])), {}))).toBe('\\Delta \\left(\\mathbf{{x}_{A}} x\\right)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -6344,10 +6344,11 @@ describe("sympy/printing/tests/test_latex.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: latex(expr, mode='foo'))
-  //   => None
-  it.todo("test_mode:1515");
+  it("test_mode:1515", () => {
+    const [x, y] = symbols('x y');
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => latex(new Add([x, y]), { mode: 'foo' })).toThrow(RangeError);
+  });
   it("test_latex_mathieu:1519", () => {
     const [x, y, z] = symbols('x y z');
     const unicode = pprintUseUnicode(false);
@@ -8161,7 +8162,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
+  // a value without provenance ([object Object] SerializedRandomDomain)
   //   assert latex(RandomDomain(FiniteSet(x), FiniteSet(1, 2))) == \
   //           r'\text{Domain: }\left\{x\right\} \in \left\{1, 2\right\}'
   //   => \text{Domain: }\left\{x\right\} \in \left\{1, 2\right\}
@@ -8434,7 +8435,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
   //   assert latex(R.one) == r"{1} + {\left\langle {x^{2} + 1} \right\rangle}"
   //   => {1} + {\left\langle {x^{2} + 1} \right\rangle}
   it.todo("test_QuotientRing:2075");
-  // the arguments do not type-check against the public API
+  // a value that depends on itself
   //   assert latex(t) == r'\operatorname{tr}\left(A B\right)'
   //   => \operatorname{tr}\left(A B\right)
   it.todo("test_Tr:2082");
@@ -10948,10 +10949,11 @@ describe("sympy/printing/tests/test_latex.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: multiline_latex(f, expr, environment="foo"))
-  //   => None
-  it.todo("test_multiline_latex:2871");
+  it.fails("test_multiline_latex:2871", () => {
+    const [f, a, e, c, b, d] = symbols('f a e c b d');
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => multilineLatex(f, new Add([new Mul([rational(-1), a]), new Mul([rational(-5), e]), new Mul([rational(-3), c]), new Mul([rational(2), b]), new Mul([rational(4), d])]), { environment: 'foo' })).toThrow(RangeError);
+  });
   it("test_issue_15353:2878", () => {
     const [x, a] = symbols('x a');
     const unicode = pprintUseUnicode(false);
@@ -11447,18 +11449,18 @@ describe("sympy/printing/tests/test_latex.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: latex([1,2.3,4.5], decimal_separator='non_existing_decimal_separator_in_list'))
-  //   => None
-  it.todo("test_latex_decimal_separator:3082");
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: latex(FiniteSet(1,2.3,4.5), decimal_separator='non_existing_decimal_separator_in_set'))
-  //   => None
-  it.todo("test_latex_decimal_separator:3083");
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: latex((1,2.3,4.5), decimal_separator='non_existing_decimal_separator_in_tuple'))
-  //   => None
-  it.todo("test_latex_decimal_separator:3084");
+  it("test_latex_decimal_separator:3082", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => latex([rational(1), new Float(2.3), new Float(4.5)], { decimalSeparator: 'non_existing_decimal_separator_in_list' })).toThrow(RangeError);
+  });
+  it("test_latex_decimal_separator:3083", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => latex(asInstance(finiteSet(asInstance(Float.fromPrec({ man: 2589569785738035n, exp: -50n }, 53), Float), asInstance(Float.fromPrec({ man: 9n, exp: -1n }, 53), Float), rational(1)), FiniteSet), { decimalSeparator: 'non_existing_decimal_separator_in_set' })).toThrow(RangeError);
+  });
+  it("test_latex_decimal_separator:3084", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => latex(asInstance(Tuple(rational(1), new Float(2.3), new Float(4.5)), TupleNode), { decimalSeparator: 'non_existing_decimal_separator_in_tuple' })).toThrow(RangeError);
+  });
   it("test_Str:3088", () => {
     const unicode = pprintUseUnicode(false);
     try {

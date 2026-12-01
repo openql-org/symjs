@@ -13,13 +13,25 @@ describe("doctests of sympy.concrete.expr_with_intlimits", () => {
     const [x, a, b] = symbols('x a b');
     expect(sympyStr(doit(Sum(x, [x, a, b])))).toBe('-a**2/2 + a/2 + b**2/2 + b/2');
   });
+  it("Sn", () => {
+    const [x, a, b, y] = symbols('x a b y');
+    expect(sympyStr(asInstance(asInstance(Sum(x, [x, a, b]), Concrete).changeIndex(x, asInstance(add(1, x), Add), y), Concrete))).toBe('Sum(y - 1, (y, a + 1, b + 1))');
+  });
   it("Sn.doit()", () => {
     const [y, a, b] = symbols('y a b');
     expect(sympyStr(doit(Sum(add(-1, y), [y, add(1, a), add(1, b)])))).toBe('-a**2/2 + a/2 + b**2/2 + b/2');
   });
+  it("Sn (2)", () => {
+    const [x, a, b, y] = symbols('x a b y');
+    expect(sympyStr(asInstance(asInstance(Sum(x, [x, a, b]), Concrete).changeIndex(x, asInstance(mul(-1, x), Mul), y), Concrete))).toBe('Sum(-y, (y, -b, -a))');
+  });
   it("Sn.doit() (2)", () => {
     const [y, b, a] = symbols('y b a');
     expect(sympyStr(doit(Sum(mul(-1, y), [y, mul(-1, b), mul(-1, a)])))).toBe('-a**2/2 + a/2 + b**2/2 + b/2');
+  });
+  it("Sn (3)", () => {
+    const [x, a, b, u] = symbols('x a b u');
+    expect(sympyStr(asInstance(asInstance(Sum(x, [x, a, b]), Concrete).changeIndex(x, asInstance(add(u, x), Add)), Concrete))).toBe('Sum(-u + x, (x, a + u, b + u))');
   });
   it("Sn.doit() (3)", () => {
     const [x, u, a, b] = symbols('x u a b');
@@ -29,6 +41,10 @@ describe("doctests of sympy.concrete.expr_with_intlimits", () => {
     const [u, a, b] = symbols('u a b');
     expect(sympyStr(simplify(add(u, mul(rational(1, 2), a), mul(rational(1, 2), b), mul(rational(1, 2), pow(b, 2)), mul(rational(-1, 2), pow(a, 2)), mul(b, u), mul(-1, a, u), mul(-1, u, add(1, b, mul(-1, a)))), { inverse: false, rational: false, doit: true }))).toBe('-a**2/2 + a/2 + b**2/2 + b/2');
   });
+  it("Sn (4)", () => {
+    const [x, a, b, u, y] = symbols('x a b u y');
+    expect(sympyStr(asInstance(asInstance(Sum(x, [x, a, b]), Concrete).changeIndex(x, asInstance(add(asInstance(mul(-1, u), Mul), asInstance(mul(-1, x), Mul)), Add), y), Concrete))).toBe('Sum(-u - y, (y, -b - u, -a - u))');
+  });
   it("Sn.doit() (4)", () => {
     const [u, y, b, a] = symbols('u y b a');
     expect(equivalent(sympyStr(doit(Sum(add(mul(-1, u), mul(-1, y)), [y, add(mul(-1, b), mul(-1, u)), add(mul(-1, a), mul(-1, u))]))), '-a**2/2 - a*u + a/2 + b**2/2 + b*u + b/2 - u*(-a + b + 1) + u', [u, y, b, a], { fn: '.doit', input: 'Sum(-u - y, (y, -b - u, -a - u))' })).toBe(true);
@@ -36,6 +52,22 @@ describe("doctests of sympy.concrete.expr_with_intlimits", () => {
   it("simplify(Sn.doit()) (2)", () => {
     const [u, a, b] = symbols('u a b');
     expect(sympyStr(simplify(add(u, mul(rational(1, 2), a), mul(rational(1, 2), b), mul(rational(1, 2), pow(b, 2)), mul(rational(-1, 2), pow(a, 2)), mul(b, u), mul(-1, a, u), mul(-1, u, add(1, b, mul(-1, a)))), { inverse: false, rational: false, doit: true }))).toBe('-a**2/2 + a/2 + b**2/2 + b/2');
+  });
+  it("P", () => {
+    const [i, j, a, b, c, d] = symbols('i j a b c d');
+    expect(sympyStr(Product(mul(i, pow(j, 2)), [i, a, b], [j, c, d]))).toBe('Product(i*j**2, (i, a, b), (j, c, d))');
+  });
+  it("P2", () => {
+    const [i, j, a, b, c, d, k] = symbols('i j a b c d k');
+    expect(sympyStr(asInstance(asInstance(Product(asInstance(mul(i, asInstance(pow(j, 2), Pow)), Mul), [i, a, b], [j, c, d]), Concrete).changeIndex(i, asInstance(add(3, i), Add), k), Concrete))).toBe('Product(j**2*(k - 3), (k, a + 3, b + 3), (j, c, d))');
+  });
+  it("P3", () => {
+    const [j, k, a, b, c, d, l] = symbols('j k a b c d l');
+    expect(sympyStr(asInstance(asInstance(Product(asInstance(mul(asInstance(pow(j, 2), Pow), asInstance(add(-3, k), Add)), Mul), [k, asInstance(add(3, a), Add), asInstance(add(3, b), Add)], [j, c, d]), Concrete).changeIndex(j, asInstance(mul(-1, j), Mul), l), Concrete))).toBe('Product(l**2*(k - 3), (k, a + 3, b + 3), (l, -d, -c))');
+  });
+  it("Sn (5)", () => {
+    const [x, a, b, v, u, y] = symbols('x a b v u y');
+    expect(sympyStr(asInstance(asInstance(Sum(x, [x, a, b]), Concrete).changeIndex(x, asInstance(add(v, asInstance(mul(u, x), Mul)), Add), y), Concrete))).toBe('Sum((-v + y)/u, (y, b*u + v, a*u + v))');
   });
   it("Sn.doit() (5)", () => {
     const [u, y, v, b, a] = symbols('u y v b a');
@@ -55,29 +87,29 @@ describe("doctests of sympy.concrete.expr_with_intlimits", () => {
   });
   it("Product(m, (m, 1, M)).has_empty_sequence", () => {
     const m = new Sym('m');
-    const M = new Sym('M', { positive: true, integer: true });
+    const M = new Sym('M', { integer: true, positive: true });
     expect(sympyStr(asInstance(Product(m, [m, rational(1), M]), Concrete).hasEmptySequence)).toBe('False');
   });
   it("Product(m, (m, 2, M)).has_empty_sequence", () => {
     const m = new Sym('m');
-    const M = new Sym('M', { positive: true, integer: true });
+    const M = new Sym('M', { integer: true, positive: true });
     expect(sympyStr(asInstance(Product(m, [m, rational(2), M]), Concrete).hasEmptySequence)).toBe('None');
   });
   it("Product(m, (m, M + 1, M)).has_empty_sequence", () => {
     const m = new Sym('m');
-    const M = new Sym('M', { positive: true, integer: true });
+    const M = new Sym('M', { integer: true, positive: true });
     expect(sympyStr(asInstance(Product(m, [m, asInstance(add(1, M), Add), M]), Concrete).hasEmptySequence)).toBe('True');
   });
   it("Sum(m, (m, N, M)).has_empty_sequence", () => {
     const m = new Sym('m');
-    const N = new Sym('N', { positive: true, integer: true });
-    const M = new Sym('M', { positive: true, integer: true });
+    const N = new Sym('N', { integer: true, positive: true });
+    const M = new Sym('M', { integer: true, positive: true });
     expect(sympyStr(asInstance(Sum(m, [m, N, M]), Concrete).hasEmptySequence)).toBe('None');
   });
   it("Sum(m, (m, N, M)).has_empty_sequence (2)", () => {
     const m = new Sym('m');
-    const N = new Sym('N', { negative: true, integer: true });
-    const M = new Sym('M', { positive: true, integer: true });
+    const N = new Sym('N', { integer: true, negative: true });
+    const M = new Sym('M', { integer: true, positive: true });
     expect(sympyStr(asInstance(Sum(m, [m, N, M]), Concrete).hasEmptySequence)).toBe('False');
   });
   it("Sum(x*y, (x, a, b), (y, c, d)).index(x)", () => {
@@ -131,37 +163,5 @@ describe("doctests of sympy.concrete.expr_with_intlimits", () => {
   it("Product(x*y*z, (x, a, b), (y, c, d), (z, e, f)).reorder_limit(0, 2)", () => {
     const [x, y, z, a, b, c, d, e, f] = symbols('x y z a b c d e f');
     expect(sympyStr(asInstance(asInstance(Product(asInstance(mul(x, y, z), Mul), [x, a, b], [y, c, d], [z, e, f]), Concrete).reorderLimit(0, 2), Concrete))).toBe('Product(x*y*z, (z, e, f), (y, c, d), (x, a, b))');
-  });
-  it("Sn", () => {
-    const [x, a, b, y] = symbols('x a b y');
-    expect(sympyStr(asInstance(asInstance(Sum(x, [x, a, b]), Concrete).changeIndex(x, asInstance(add(1, x), Add), y), Concrete))).toBe('Sum(y - 1, (y, a + 1, b + 1))');
-  });
-  it("Sn (2)", () => {
-    const [x, a, b, y] = symbols('x a b y');
-    expect(sympyStr(asInstance(asInstance(Sum(x, [x, a, b]), Concrete).changeIndex(x, asInstance(mul(-1, x), Mul), y), Concrete))).toBe('Sum(-y, (y, -b, -a))');
-  });
-  it("Sn (3)", () => {
-    const [x, a, b, u] = symbols('x a b u');
-    expect(sympyStr(asInstance(asInstance(Sum(x, [x, a, b]), Concrete).changeIndex(x, asInstance(add(u, x), Add)), Concrete))).toBe('Sum(-u + x, (x, a + u, b + u))');
-  });
-  it("Sn (4)", () => {
-    const [x, a, b, u, y] = symbols('x a b u y');
-    expect(sympyStr(asInstance(asInstance(Sum(x, [x, a, b]), Concrete).changeIndex(x, asInstance(add(asInstance(mul(-1, u), Mul), asInstance(mul(-1, x), Mul)), Add), y), Concrete))).toBe('Sum(-u - y, (y, -b - u, -a - u))');
-  });
-  it("P", () => {
-    const [i, j, a, b, c, d] = symbols('i j a b c d');
-    expect(sympyStr(Product(mul(i, pow(j, 2)), [i, a, b], [j, c, d]))).toBe('Product(i*j**2, (i, a, b), (j, c, d))');
-  });
-  it("P2", () => {
-    const [i, j, a, b, c, d, k] = symbols('i j a b c d k');
-    expect(sympyStr(asInstance(asInstance(Product(asInstance(mul(i, asInstance(pow(j, 2), Pow)), Mul), [i, a, b], [j, c, d]), Concrete).changeIndex(i, asInstance(add(3, i), Add), k), Concrete))).toBe('Product(j**2*(k - 3), (k, a + 3, b + 3), (j, c, d))');
-  });
-  it("P3", () => {
-    const [j, k, a, b, c, d, l] = symbols('j k a b c d l');
-    expect(sympyStr(asInstance(asInstance(Product(asInstance(mul(asInstance(pow(j, 2), Pow), asInstance(add(-3, k), Add)), Mul), [k, asInstance(add(3, a), Add), asInstance(add(3, b), Add)], [j, c, d]), Concrete).changeIndex(j, asInstance(mul(-1, j), Mul), l), Concrete))).toBe('Product(l**2*(k - 3), (k, a + 3, b + 3), (l, -d, -c))');
-  });
-  it("Sn (5)", () => {
-    const [x, a, b, v, u, y] = symbols('x a b v u y');
-    expect(sympyStr(asInstance(asInstance(Sum(x, [x, a, b]), Concrete).changeIndex(x, asInstance(add(v, asInstance(mul(u, x), Mul)), Add), y), Concrete))).toBe('Sum((-v + y)/u, (y, b*u + v, a*u + v))');
   });
 });

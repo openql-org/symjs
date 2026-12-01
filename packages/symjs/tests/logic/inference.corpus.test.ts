@@ -100,17 +100,6 @@ describe("doctests of sympy.logic.inference", () => {
     v1.tell(Or(x, y));
     expect(sympyStr(v1.clauses)).toBe('[y, x | y]');
   });
-  it("satisfiable(A & ~B)", () => {
-    const [A, B] = symbols('A B');
-    expect(sympyStr(satisfiable(And(A, not(B))))).toBe('{A: True, B: False}');
-  });
-  it("satisfiable(A & ~A)", () => {
-    const A = new Sym('A');
-    expect(sympyStr(satisfiable(And(A, not(A))))).toBe('False');
-  });
-  it("satisfiable(True)", () => {
-    expect(sympyStr(satisfiable(true))).toBe('{True: True}');
-  });
   it("entails(A, [A >> B, B >> C])", () => {
     const [A, B, C] = symbols('A B C');
     expect(sympyStr(entails(A, [Implies(A, B), Implies(B, C)]))).toBe('False');
@@ -175,6 +164,31 @@ describe("doctests of sympy.logic.inference", () => {
     const [A, B] = symbols('A B');
     expect(sympyStr(plTrue(And(A, B, Or(not(A), not(B))), new Map([[A, S['true']]]), true))).toBe('False');
   });
+  it("satisfiable(A & ~B)", () => {
+    const [A, B] = symbols('A B');
+    expect(sympyStr(satisfiable(And(A, not(B))))).toBe('{A: True, B: False}');
+  });
+  it("satisfiable(A & ~A)", () => {
+    const A = new Sym('A');
+    expect(sympyStr(satisfiable(And(A, not(A))))).toBe('False');
+  });
+  it("satisfiable(True)", () => {
+    expect(sympyStr(satisfiable(true))).toBe('{True: True}');
+  });
+  it("next(satisfiable(A & ~A, all_models=True))", () => {
+    const A = new Sym('A');
+    expect(sympyStr(satisfiable(And(A, not(A)), { allModels: true }).next().value)).toBe('False');
+  });
+  it("next(models)", () => {
+    const [B, A] = symbols('B A');
+    expect(sympyMatches(satisfiable(And(B, Implies(A, B)), { allModels: true }).next().value, '{B: True, A: False}')).toBe(true);
+  });
+  it("next(models) (2)", () => {
+    const [B, A] = symbols('B A');
+    const v1 = satisfiable(And(B, Implies(A, B)), { allModels: true });
+    v1.next();
+    expect(sympyMatches(v1.next().value, '{B: True, A: True}')).toBe(true);
+  });
   it("valid(A | ~A)", () => {
     const A = new Sym('A');
     expect(sympyStr(valid(Or(A, not(A))))).toBe('True');
@@ -196,10 +210,10 @@ describe("sympy/logic/tests/test_inference.py", () => {
     const A = new Sym('A');
     expect(sympyStr(literalSymbol(A))).toBe('A');
   });
-  // the generated test does not reproduce the replay
-  //   assert literal_symbol(~A) is A
-  //   => A
-  it.todo("test_literal:29");
+  it("test_literal:29", () => {
+    const A = new Sym('A');
+    expect(sympyStr(literalSymbol(not(A)))).toBe('A');
+  });
   it("test_find_pure_symbol:34", () => {
     const A = new Sym('A');
     expect(sympyStr(findPureSymbol([A], [A]), 't')).toBe('(A, True)');
@@ -721,43 +735,43 @@ describe("sympy/logic/tests/test_inference.py", () => {
     const [A, B] = symbols('A B');
     expect(sympyStr(pyItems(satisfiable(Equivalent(A, B), { allModels: true })))).toBe('[{A: False, B: False}, {A: True, B: True}]');
   });
-  // a primitive result that no library call returned
+  // the printed result differs (false)
   //   assert next(result)
   //   => True
   it.todo("test_satisfiable_all_models:323");
-  // a primitive result that no library call returned
+  // the printed result differs (false)
   //   assert next(result)
   //   => True
   it.todo("test_satisfiable_all_models:323 (2)");
-  // a primitive result that no library call returned
+  // the printed result differs (false)
   //   assert next(result)
   //   => True
   it.todo("test_satisfiable_all_models:323 (3)");
-  // a primitive result that no library call returned
+  // the printed result differs (false)
   //   assert next(result)
   //   => True
   it.todo("test_satisfiable_all_models:323 (4)");
-  // a primitive result that no library call returned
+  // the printed result differs (false)
   //   assert next(result)
   //   => True
   it.todo("test_satisfiable_all_models:323 (5)");
-  // a primitive result that no library call returned
+  // the printed result differs (false)
   //   assert next(result)
   //   => True
   it.todo("test_satisfiable_all_models:323 (6)");
-  // a primitive result that no library call returned
+  // the printed result differs (false)
   //   assert next(result)
   //   => True
   it.todo("test_satisfiable_all_models:323 (7)");
-  // a primitive result that no library call returned
+  // the printed result differs (false)
   //   assert next(result)
   //   => True
   it.todo("test_satisfiable_all_models:323 (8)");
-  // a primitive result that no library call returned
+  // the printed result differs (false)
   //   assert next(result)
   //   => True
   it.todo("test_satisfiable_all_models:323 (9)");
-  // a primitive result that no library call returned
+  // the printed result differs (false)
   //   assert next(result)
   //   => True
   it.todo("test_satisfiable_all_models:323 (10)");

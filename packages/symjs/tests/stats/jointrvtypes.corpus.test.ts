@@ -86,7 +86,7 @@ describe("doctests of sympy.stats.joint_rv_types", () => {
     expect(sympyStr(Lambda([new IndexedBase(X, {}).at(rational(0))], mul(rational(1, 2), pow(pi, rational(-1, 2)), new Pow(E, mul(rational(-1, 4), pow(add(-3, new IndexedBase(X, {}).at(rational(0))), 2))))).call(y))).toBe('exp(-(y - 3)**2/4)/(2*sqrt(pi))');
   });
   it("density(X)(obs)", () => {
-    const n = new Sym('n', { positive: true, integer: true });
+    const n = new Sym('n', { integer: true, positive: true });
     expect(sympyStr(new MultivariateNormalDistribution([new MatrixSymbol('mu', n, rational(1)), new MatrixSymbol('Sg', n, n)]).call(new MatrixSymbol('obs', n, rational(1))))).toBe('(exp(((1/2)*mu.T - (1/2)*obs.T)*Sg**(-1)*(-mu + obs))/sqrt((2*pi)**n*Determinant(Sg)))[0, 0]');
   });
   it("density(X)(1, 2) (3)", () => {

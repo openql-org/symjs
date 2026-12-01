@@ -143,30 +143,35 @@ describe("sympy/solvers/tests/test_recurr.py", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(asInstance(at(asItems(rsolveRatio([new Mul([rational(-1), n]), new Add([rational(2), n])], n, n)), 0), Mul))).not.toBe('None');
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert rsolve_poly(c, q, n) == p
-  //   => n
-  it.todo("test_rsolve_bulk:102");
+  it("test_rsolve_bulk:102", () => {
+    const n = new Sym('n', { integer: true });
+    expect(sympyStr(n)).toBe('n');
+    expect(sympyStr(rsolvePoly([rational(-2), rational(1)], new Add([rational(1), new Mul([rational(-1), n])]), n))).toBe('[n, []]');
+  });
   it("test_rsolve_bulk:105", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(expand(n, {}))).toBe('n');
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert rsolve_poly(c, q, n) == p
-  //   => n
-  it.todo("test_rsolve_bulk:102 (2)");
-  // the replay tests a library result that the generated test does not use
-  //   assert rsolve_poly(c, q, n) == p
-  //   => n
-  it.todo("test_rsolve_bulk:102 (3)");
-  // the replay tests a library result that the generated test does not use
-  //   assert rsolve_poly(c, q, n) == p
-  //   => n
-  it.todo("test_rsolve_bulk:102 (4)");
-  // the replay tests a library result that the generated test does not use
-  //   assert rsolve_poly(c, q, n) == p
-  //   => n
-  it.todo("test_rsolve_bulk:102 (5)");
+  it("test_rsolve_bulk:102 (2)", () => {
+    const n = new Sym('n', { integer: true });
+    expect(sympyStr(n)).toBe('n');
+    expect(sympyStr(rsolvePoly([rational(-2), rational(-1), rational(1)], new Add([rational(1), new Mul([rational(-2), n])]), n))).toBe('[n, []]');
+  });
+  it("test_rsolve_bulk:102 (3)", () => {
+    const n = new Sym('n', { integer: true });
+    expect(sympyStr(n)).toBe('n');
+    expect(sympyStr(rsolvePoly([rational(-1), rational(1), rational(1), rational(-1), rational(1)], new Add([rational(4), n]), n))).toBe('[n, []]');
+  });
+  it("test_rsolve_bulk:102 (4)", () => {
+    const n = new Sym('n', { integer: true });
+    expect(sympyStr(n)).toBe('n');
+    expect(sympyStr(rsolvePoly([new Mul([rational(-1), n]), rational(1)], new Add([rational(1), n, new Mul([rational(-1), new Pow(n, rational(2))])]), n))).toBe('[n, []]');
+  });
+  it("test_rsolve_bulk:102 (5)", () => {
+    const n = new Sym('n', { integer: true });
+    expect(sympyStr(n)).toBe('n');
+    expect(sympyStr(rsolvePoly([new Add([rational(12), new Pow(n, rational(2)), new Mul([rational(-1), n])]), rational(1)], new Add([rational(1), n, new Mul([n, new Add([rational(12), new Pow(n, rational(2)), new Mul([rational(-1), n])])])]), n))).toBe('[n, []]');
+  });
   it("test_rsolve_bulk:102 (6)", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(asInstance(at(asItems(rsolvePoly([rational(-2), rational(1)], new Mul([rational(-1), n]), n)), 0), Add))).toBe('n + 1');
@@ -311,10 +316,11 @@ describe("sympy/solvers/tests/test_recurr.py", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(asInstance(at(asItems(rsolvePoly([new Add([rational(12), new Pow(n, rational(2)), new Mul([rational(-1), n])]), rational(1)], new Add([rational(27), new Mul([rational(-52), new Pow(new Add([rational(1), n]), rational(5))]), new Mul([rational(-3), new Pow(new Add([rational(1), n]), rational(3))]), new Mul([rational(12), new Pow(new Add([rational(1), n]), rational(4))]), new Mul([rational(27), n]), new Mul([rational(52), new Pow(new Add([rational(1), n]), rational(2))]), new Mul([new Add([rational(12), new Pow(n, rational(2)), new Mul([rational(-1), n])]), new Add([new Mul([rational(-52), new Pow(n, rational(5))]), new Mul([rational(-3), new Pow(n, rational(3))]), new Mul([rational(12), new Pow(n, rational(4))]), new Mul([rational(27), n]), new Mul([rational(52), new Pow(n, rational(2))])])])]), n)), 0), Add))).toBe('-52*n**5 + 12*n**4 - 3*n**3 + 52*n**2 + 27*n');
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert rsolve_hyper([n**2 - n + 12, 1], n*(n**2 - n + 12) + n + 1, n) == n
-  //   => n
-  it.todo("test_rsolve_0_sol_homogeneous:111");
+  it("test_rsolve_0_sol_homogeneous:111", () => {
+    const n = new Sym('n', { integer: true });
+    expect(sympyStr(n)).toBe('n');
+    expect(sympyStr(rsolveHyper([new Add([rational(12), new Pow(n, rational(2)), new Mul([rational(-1), n])]), rational(1)], new Add([rational(1), n, new Mul([n, new Add([rational(12), new Pow(n, rational(2)), new Mul([rational(-1), n])])])]), n))).toBe('[n, []]');
+  });
   it("test_rsolve:119", () => {
     const [C0, C1] = symbols('C0 C1');
     const n = new Sym('n', { integer: true });

@@ -22,6 +22,10 @@ describe("doctests of sympy.series.sequences", () => {
     const n = new Sym('n');
     expect(sympyStr(RecursiveSeq(add(new AppliedUndef('y', [add(-1, n)]), new AppliedUndef('y', [add(-2, n)])), new AppliedUndef('y', [n]), n, [rational(0), rational(1)], rational(0)).coeff(rational(3)))).toBe('2');
   });
+  it("fib[:6] # supports slicing", () => {
+    const n = new Sym('n');
+    expect(sympyStr(RecursiveSeq(add(new AppliedUndef('y', [add(-1, n)]), new AppliedUndef('y', [add(-2, n)])), new AppliedUndef('y', [n]), n, [rational(0), rational(1)], rational(0)).slice(undefined, 6))).toBe('[0, 1, 1, 2, 3, 5]');
+  });
   it("fib.recurrence # inspect recurrence", () => {
     const n = new Sym('n');
     expect(sympyStr(asInstance(asInstance(RecursiveSeq(asInstance(add(new AppliedUndef('y', [asInstance(add(-1, n), Add)]), new AppliedUndef('y', [asInstance(add(-2, n), Add)])), Add), new AppliedUndef('y', [n]), n, [rational(0), rational(1)], rational(0)), RecursiveSeqNode).recurrence, Rel))).toBe('Eq(y(n), y(n - 2) + y(n - 1))');
@@ -133,6 +137,14 @@ describe("doctests of sympy.series.sequences", () => {
     const n = new Sym('n');
     expect(sympyStr(SeqFormula(pow(n, 2), [n, rational(0), rational(5)]).coeff(rational(3)))).toBe('9');
   });
+  it("s[:]", () => {
+    const n = new Sym('n');
+    expect(sympyStr(SeqFormula(pow(n, 2), [n, rational(0), rational(5)]).slice())).toBe('[0, 1, 4, 9, 16, 25]');
+  });
+  it("SeqFormula(n**2, (-oo, 0))[0:6]", () => {
+    const n = new Sym('n');
+    expect(sympyStr(SeqFormula(pow(n, 2), [n, S.NegativeInfinity, rational(0)]).slice(0, 6))).toBe('[0, 1, 4, 9, 16, 25]');
+  });
   it("SeqMul(SeqPer((1, 2), (n, 0, oo)), EmptySequence)", () => {
     const n = new Sym('n');
     expect(sympyStr(SeqMul(SeqPer([rational(1), rational(2)], [n, rational(0), oo]), EmptySequence))).toBe('EmptySequence');
@@ -157,6 +169,16 @@ describe("doctests of sympy.series.sequences", () => {
   });
   it("s.coeff(3) (2)", () => {
     expect(sympyStr(SeqPer([rational(1), rational(2), rational(3)], [new Dummy('k', {}, 1000000), rational(0), rational(5)]).coeff(rational(3)))).toBe('1');
+  });
+  it("s[:] (2)", () => {
+    expect(sympyStr(SeqPer([rational(1), rational(2), rational(3)], [new Dummy('k', {}, 1000000), rational(0), rational(5)]).slice())).toBe('[1, 2, 3, 1, 2, 3]');
+  });
+  it("SeqPer((1, 2, 3), (-oo, 0))[0:6]", () => {
+    expect(sympyStr(SeqPer([rational(1), rational(2), rational(3)], [new Dummy('k', {}, 1000000), S.NegativeInfinity, rational(0)]).slice(0, 6))).toBe('[1, 2, 3, 1, 2, 3]');
+  });
+  it("SeqPer((k, k**2, k**3), (k, 0, oo))[0:6]", () => {
+    const k = new Sym('k');
+    expect(sympyStr(SeqPer([k, pow(k, 2), pow(k, 3)], [k, rational(0), oo]).slice(0, 6))).toBe('[0, 1, 8, 3, 16, 125]');
   });
   it("sequence(n**2, (n, 0, 5))", () => {
     const n = new Sym('n');
@@ -243,18 +265,19 @@ describe("sympy/series/tests/test_sequences.py", () => {
     const [n, x] = symbols('n x');
     expect(sympyStr(SeqPer([rational(1), n, rational(3)], [x, S.NegativeInfinity, rational(0)]).slice(0, 6))).toBe('[1, n, 3, 1, n, 3]');
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: SeqPer((1, 2, 3), (0, 1, 2)))
-  //   => None
-  it.todo("test_SeqPer:61");
+  it("test_SeqPer:61", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => SeqPer([1, 2, 3], [0, 1, 2])).toThrow(RangeError);
+  });
   it("test_SeqPer:62", () => {
     const x = new Sym('x');
     expect(() => SeqPer([1, 2, 3], [x, S.NegativeInfinity, oo])).toThrow(RangeError);
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: SeqPer(n**2, (0, oo)))
-  //   => None
-  it.todo("test_SeqPer:63");
+  it.fails("test_SeqPer:63", () => {
+    const n = new Sym('n');
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => SeqPer(new Pow(n, rational(2)), [0, oo])).toThrow(RangeError);
+  });
   it("test_SeqPer:65", () => {
     const [n, m] = symbols('n m');
     expect(sympyStr(SeqPer([n, new Pow(n, rational(2)), new Pow(n, rational(3))], [m, rational(0), oo]).slice(undefined, 6))).toBe('[n, n**2, n**3, n, n**2, n**3]');
@@ -304,10 +327,11 @@ describe("sympy/series/tests/test_sequences.py", () => {
     const [m, n, x] = symbols('m n x');
     expect(sympyStr(SeqFormula(new Mul([m, new Pow(n, rational(2))]), [n, rational(0), oo]).subs(m, x))).toBe('SeqFormula(n**2*x, (n, 0, oo))');
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: SeqFormula(n**2, (0, 1, 2)))
-  //   => None
-  it.todo("test_SeqFormula:88");
+  it("test_SeqFormula:88", () => {
+    const n = new Sym('n');
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => SeqFormula(new Pow(n, rational(2)), [0, 1, 2])).toThrow(RangeError);
+  });
   it("test_SeqFormula:89", () => {
     const n = new Sym('n');
     expect(() => SeqFormula(new Pow(n, rational(2)), [n, S.NegativeInfinity, oo])).toThrow(RangeError);

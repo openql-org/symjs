@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, Dummy, Eijk, KroneckerDelta, LeviCivita, Mul, Pow, Rational, Sym, Tuple, add, adjoint, doit, fn, indicesContainEqualInformation, isAboveFermi, isBelowFermi, isIntegerValued, isOnlyAboveFermi, isOnlyBelowFermi, killableIndex, preferredIndex, rational, rewrite, subs, symbol, symbols, transpose } from '../../../src';
-import { sympyStr } from '../../sympy-str';
+import { at, sympyStr } from '../../sympy-str';
 
 describe("doctests of sympy.functions.special.tensor_functions", () => {
   it("KroneckerDelta(1, 2)", () => {
@@ -381,8 +381,8 @@ describe("sympy/functions/special/tests/test_tensor_functions.py", () => {
     expect(sympyStr(KroneckerDelta(i, j, Tuple(rational(0), i)).args, 't')).toBe('(i, j, (0, i))');
   });
   it("test_kronecker_delta:69", () => {
-    const [j, i] = symbols('j i');
-    expect(sympyStr([new Mul([rational(-1), j]), i], 't')).toBe('(-j, i)');
+    const [i, j] = symbols('i j');
+    expect(sympyStr(at(KroneckerDelta(i, j, Tuple(new Mul([rational(-1), j]), i)).args, 2).args, 't')).toBe('(-j, i)');
   });
   it("test_kronecker_delta:72", () => {
     const [i, j] = symbols('i j');

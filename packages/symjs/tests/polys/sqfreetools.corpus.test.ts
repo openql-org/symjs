@@ -15,6 +15,16 @@ describe("doctests of sympy.polys.sqfreetools", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(Poly.from(add(x, y, pow(2, rational(1, 2))), [x, y], { domain: 'QQ<sqrt(2)>', pure: false }).norm())).toBe('Poly(x**2 + 2*x*y + y**2 - 2, x, y, domain=\'QQ\')');
   });
+  it("pa", () => {
+    expect(sympyStr(minimalPolynomial(pow(2, rational(1, 2)), undefined, { compose: true, polys: false }))).toBe('_x**2 - 2');
+  });
+  it("rs", () => {
+    expect(sympyStr(roots(Poly.from(add(-2, pow(new Dummy('x', {}, 1000000), 2)), []), { skipQuintic: true, cubics: true, quartics: true, quintics: false, strict: false, trig: false, multiple: true }))).toBe('[sqrt(2), -sqrt(2)]');
+  });
+  it("n", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(mul(1, add(x, y, pow(2, rational(1, 2))), add(x, y, mul(-1, pow(2, rational(1, 2))))))).toBe('(x + y - sqrt(2))*(x + y + sqrt(2))');
+  });
   it("expand(n)", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(expand(mul(add(x, y, pow(2, rational(1, 2))), add(x, y, mul(-1, pow(2, rational(1, 2))))), {}))).toBe('x**2 + 2*x*y + y**2 - 2');
@@ -34,6 +44,10 @@ describe("doctests of sympy.polys.sqfreetools", () => {
   it("R.dmp_sqf_list_include(f, all=True)", () => {
     const [x, y] = symbols('x y');
     expect(sympyMatches(new PolyRing([x, y], ZZ, 'lex').dmpSqfListInclude(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(pow(x, 5), mul(pow(x, 3), pow(y, 2)), mul(2, y, pow(x, 4))), [])), true), '[(1, 1), (x + y, 2), (x, 3)]')).toBe(true);
+  });
+  it("s", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(at(new PolyRing([x, y], QQ.algebraicField(I), 'lex').dmpSqfNorm(new PolyRing([x, y], QQ.algebraicField(I), 'lex').fromExpr(xreplace(add(pow(y, 2), mul(x, y)), []))), 0))).toBe('[0, 1]');
   });
   it("g == x*y - I*x + y**2 - 2*I*y - 1", () => {
     const [x, y] = symbols('x y');
@@ -87,6 +101,10 @@ describe("doctests of sympy.polys.sqfreetools", () => {
     const x = new Sym('x');
     expect(sympyMatches(new PolyRing([x], ZZ, 'lex').dupSqfListInclude(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(16, mul(2, pow(x, 5)), mul(16, pow(x, 4)), mul(50, pow(x, 3)), mul(56, x), mul(76, pow(x, 2))), [])), true), '[(2, 1), (x + 1, 2), (x + 2, 3)]')).toBe(true);
   });
+  it("s == 1", () => {
+    const x = new Sym('x');
+    expect(sympyStr(at(new PolyRing([x], QQ.algebraicField(pow(3, rational(1, 2))), 'lex').dupSqfNorm(new PolyRing([x], QQ.algebraicField(pow(3, rational(1, 2))), 'lex').fromExpr(xreplace(add(-1, pow(x, 2)), []))), 0))).toBe('1');
+  });
   it("g == x**2 - 2*sqrt(3)*x + 2", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolyRing([x], QQ.algebraicField(pow(3, rational(1, 2))), 'lex').fromExpr(xreplace(add(2, pow(x, 2), mul(-2, x, pow(3, rational(1, 2)))), [])).equals(new PolyRing([x], QQ.algebraicField(pow(3, rational(1, 2))), 'lex').fromExpr(xreplace(add(2, pow(x, 2), mul(-2, x, pow(3, rational(1, 2)))), []))))).toBe('True');
@@ -118,20 +136,6 @@ describe("doctests of sympy.polys.sqfreetools", () => {
   it("R.dup_sqf_part(x**3 - 3*x - 2)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolyRing([x], ZZ, 'lex').dupSqfPart(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(-2, pow(x, 3), mul(-3, x)), []))))).toBe('x**2 - x - 2');
-  });
-  it("pa", () => {
-    expect(sympyStr(minimalPolynomial(pow(2, rational(1, 2)), undefined, { compose: true, polys: false }))).toBe('_x**2 - 2');
-  });
-  it("rs", () => {
-    expect(sympyStr(roots(Poly.from(add(-2, pow(new Dummy('x', {}, 1000000), 2)), []), { skipQuintic: true, cubics: true, quartics: true, quintics: false, strict: false, trig: false, multiple: true }))).toBe('[sqrt(2), -sqrt(2)]');
-  });
-  it("n", () => {
-    const [x, y] = symbols('x y');
-    expect(sympyStr(mul(1, add(x, y, pow(2, rational(1, 2))), add(x, y, mul(-1, pow(2, rational(1, 2))))))).toBe('(x + y - sqrt(2))*(x + y + sqrt(2))');
-  });
-  it("s", () => {
-    const [x, y] = symbols('x y');
-    expect(sympyStr(at(new PolyRing([x, y], QQ.algebraicField(I), 'lex').dmpSqfNorm(new PolyRing([x, y], QQ.algebraicField(I), 'lex').fromExpr(xreplace(add(pow(y, 2), mul(x, y)), []))), 0))).toBe('[0, 1]');
   });
 });
 

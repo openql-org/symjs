@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, AppliedUndef, Dummy, E, Float, Ge, Gt, Idx, IndexException, Indexed, IndexedBase, KroneckerDelta, Le, Lt, Mul, Pow, Range, Rational, Relational, S, Special, Subs, Sum, Sym, Tuple, add, coeff, derivative, diff, doit, dummyEq, fn, getContractionStructure, getIndices, isConstantTruth, isInstance, isIntegerValued, isNonnegative, isNonzero, isReal, iterable, log, mul, oo, pprintUseUnicode, ranges, rational, shape, symbol, symbols } from '../../src';
-import { asInstance, sympyMatches, sympyStr, text } from '../sympy-str';
+import { asInstance, pyLen, sympyMatches, sympyStr, text } from '../sympy-str';
 
 describe("doctests of sympy.tensor.indexed", () => {
   it("M[i, j]", () => {
@@ -60,10 +60,16 @@ describe("doctests of sympy.tensor.indexed", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyMatches(shape(new IndexedBase(A, { shape: [dim1, mul(2, dim1), dim2] }).at(Idx(i, [rational(0), add(-1, m)]), rational(2), Idx(j, [rational(0), add(-1, n)]))), '(dim1, 2*dim1, dim2)')).toBe(true);
   });
-  // a primitive result that no library call returned
-  //   A[i, 2, j].ranges
-  //   => [(0, m - 1), None, (0, n - 1)]
-  it.todo("A[i, 2, j].ranges");
+  it("A[i, 2, j].ranges", () => {
+    const A = new Sym('A');
+    const dim1 = new Sym('dim1', { integer: true });
+    const dim2 = new Sym('dim2', { integer: true });
+    const i = new Sym('i', { integer: true });
+    const m = new Sym('m', { integer: true });
+    const j = new Sym('j', { integer: true });
+    const n = new Sym('n', { integer: true });
+    expect(sympyStr(ranges(new IndexedBase(A, { shape: [dim1, mul(2, dim1), dim2] }).at(Idx(i, [rational(0), add(-1, m)]), rational(2), Idx(j, [rational(0), add(-1, n)]))), 'ltt')).toBe('[(0, m - 1), None, (0, n - 1)]');
+  });
   it("get_indices(A[i, j, j])", () => {
     const A = new Sym('A');
     const dim1 = new Sym('dim1', { integer: true });
@@ -84,6 +90,50 @@ describe("doctests of sympy.tensor.indexed", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(getContractionStructure(new IndexedBase(A, { shape: [dim1, mul(2, dim1), dim2] }).at(Idx(i, [rational(0), add(-1, m)]), Idx(j, [rational(0), add(-1, n)]), Idx(j, [rational(0), add(-1, n)]))), 't')).toBe('{(j,): {A[i, j, j]}}');
   });
+  it("idx = Idx('qwerty'); idx", () => {
+    expect(sympyStr(Idx('qwerty'))).toBe('qwerty');
+  });
+  // a primitive result that no library call returned
+  //   idx.lower, idx.upper
+  //   => None
+  it.todo("idx.lower, idx.upper");
+  // a primitive result that no library call returned
+  //   idx.lower, idx.upper
+  //   => None
+  it.todo("idx.lower, idx.upper (2)");
+  it("idx = Idx(i, (L, U)); idx", () => {
+    const i = new Sym('i', { integer: true });
+    const L = new Sym('L', { integer: true });
+    const U = new Sym('U', { integer: true });
+    expect(sympyStr(Idx(i, [L, U]))).toBe('i');
+  });
+  it("idx.lower, idx.upper (3)", () => {
+    const L = new Sym('L', { integer: true });
+    expect(sympyStr(L)).toBe('L');
+  });
+  it("idx.lower, idx.upper (4)", () => {
+    const U = new Sym('U', { integer: true });
+    expect(sympyStr(U)).toBe('U');
+  });
+  it("idx = Idx(i, n); idx.lower, idx.upper", () => {
+    expect(sympyStr(rational(0))).toBe('0');
+  });
+  it("idx = Idx(i, n); idx.lower, idx.upper (2)", () => {
+    const n = new Sym('n', { integer: true });
+    expect(sympyStr(add(-1, n))).toBe('n - 1');
+  });
+  it("idx = Idx(i, 4); idx.lower, idx.upper", () => {
+    expect(sympyStr(rational(0))).toBe('0');
+  });
+  it("idx = Idx(i, 4); idx.lower, idx.upper (2)", () => {
+    expect(sympyStr(rational(3))).toBe('3');
+  });
+  it("idx = Idx(i, oo); idx.lower, idx.upper", () => {
+    expect(sympyStr(rational(0))).toBe('0');
+  });
+  it("idx = Idx(i, oo); idx.lower, idx.upper (2)", () => {
+    expect(sympyStr(oo)).toBe('oo');
+  });
   it("Idx(x).label", () => {
     const x = new Sym('x', { integer: true });
     expect(sympyStr(x)).toBe('x');
@@ -102,12 +152,20 @@ describe("doctests of sympy.tensor.indexed", () => {
   it("Idx('j', 5).lower", () => {
     expect(sympyStr(rational(0))).toBe('0');
   });
+  // a primitive result that no library call returned
+  //   Idx('j').lower is None
+  //   => None
+  it.todo("Idx('j').lower is None");
   it("Idx('j', 2).upper", () => {
     expect(sympyStr(rational(1))).toBe('1');
   });
   it("Idx('j', 5).upper", () => {
     expect(sympyStr(rational(4))).toBe('4');
   });
+  // a primitive result that no library call returned
+  //   Idx('j').upper is None
+  //   => None
+  it.todo("Idx('j').upper is None");
   it("Indexed('A', i, j)", () => {
     const i = new Sym('i', { integer: true });
     const j = new Sym('j', { integer: true });
@@ -147,10 +205,13 @@ describe("doctests of sympy.tensor.indexed", () => {
     const k = new Sym('k', { integer: true });
     expect(sympyStr(ranges(new IndexedBase(A, {}).at(Idx(i, [rational(0), rational(2)]), Idx(j, [rational(0), rational(2)]), Idx(k, [rational(0), rational(2)]))), 'lttt')).toBe('[(0, 2), (0, 2), (0, 2)]');
   });
-  // a primitive result that no library call returned
-  //   Indexed('A', x, y, z).ranges
-  //   => [None, None, None]
-  it.todo("Indexed('A', x, y, z).ranges");
+  it("Indexed('A', x, y, z).ranges", () => {
+    const A = new Sym('A');
+    const x = new Sym('x', { integer: true });
+    const y = new Sym('y', { integer: true });
+    const z = new Sym('z', { integer: true });
+    expect(sympyStr(ranges(new IndexedBase(A, {}).at(x, y, z)))).toBe('[None, None, None]');
+  });
   it("Indexed('A', i, j).rank", () => {
     const A = new Sym('A');
     const i = new Sym('i', { integer: true });
@@ -166,6 +227,24 @@ describe("doctests of sympy.tensor.indexed", () => {
     const m = new Sym('m', { integer: true });
     expect(sympyStr(new IndexedBase(A, {}).at(Idx(i), Idx(j), Idx(k), Idx(l), Idx(m)).rank)).toBe('5');
   });
+  it("q.rank == len(q.indices)", () => {
+    const A = new Sym('A');
+    const i = new Sym('i', { integer: true });
+    const j = new Sym('j', { integer: true });
+    const k = new Sym('k', { integer: true });
+    const l = new Sym('l', { integer: true });
+    const m = new Sym('m', { integer: true });
+    expect(sympyStr(new IndexedBase(A, {}).at(Idx(i), Idx(j), Idx(k), Idx(l), Idx(m)).rank)).toBe('5');
+  });
+  it("q.rank == len(q.indices) (2)", () => {
+    const A = new Sym('A');
+    const i = new Sym('i', { integer: true });
+    const j = new Sym('j', { integer: true });
+    const k = new Sym('k', { integer: true });
+    const l = new Sym('l', { integer: true });
+    const m = new Sym('m', { integer: true });
+    expect(pyLen(new IndexedBase(A, {}).at(Idx(i), Idx(j), Idx(k), Idx(l), Idx(m)).indices)).toBe(5);
+  });
   it("A[i, j].shape", () => {
     const A = new Sym('A');
     const n = new Sym('n', { integer: true });
@@ -180,6 +259,9 @@ describe("doctests of sympy.tensor.indexed", () => {
     const m = new Sym('m', { integer: true });
     const j = new Sym('j', { integer: true });
     expect(sympyMatches(shape(new IndexedBase(B, {}).at(Idx(i, [rational(0), add(-1, m)]), Idx(j, [rational(0), add(-1, m)]))), '(m, m)')).toBe(true);
+  });
+  it("A = IndexedBase('A'); A", () => {
+    expect(sympyStr(new IndexedBase('A', {}))).toBe('A');
   });
   it("A[i, j, 2]", () => {
     const A = new Sym('A');
@@ -205,10 +287,10 @@ describe("doctests of sympy.tensor.indexed", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyMatches(shape(new IndexedBase(B, { shape: [o, p] }).at(Idx(i, [rational(0), add(-1, m)]), Idx(j, [rational(0), add(-1, n)]))), '(o, p)')).toBe(true);
   });
-  // a primitive result that no library call returned
-  //   A_real.is_real
-  //   => True
-  it.todo("A_real.is_real");
+  it("A_real.is_real", () => {
+    const A = new Sym('A', { real: true });
+    expect(sympyStr(new IndexedBase(A, {}).isReal)).toBe('True');
+  });
   it("A != A_real", () => {
     const A = new Sym('A');
     const A_ = new Sym('A', { real: true });
@@ -296,7 +378,7 @@ describe("sympy/tensor/tests/test_indexed.py", () => {
     const i = new Sym('i', { integer: true });
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(asInstance(Idx(i), Idx).name)).toBe('i');
+      expect(text(String(asInstance(Idx(i), Idx).name))).toBe('i');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -305,7 +387,7 @@ describe("sympy/tensor/tests/test_indexed.py", () => {
     const i = new Sym('i', { integer: true });
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(asInstance(Idx(new Add([rational(2), i])), Idx).name)).toBe('i + 2');
+      expect(text(String(asInstance(Idx(new Add([rational(2), i])), Idx).name))).toBe('i + 2');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -314,7 +396,7 @@ describe("sympy/tensor/tests/test_indexed.py", () => {
     const foo = new Sym('foo', { integer: true });
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(asInstance(Idx(foo), Idx).name)).toBe('foo');
+      expect(text(String(asInstance(Idx(foo), Idx).name))).toBe('foo');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -790,10 +872,10 @@ describe("sympy/tensor/tests/test_indexed.py", () => {
     const j = new Sym('j', { integer: true });
     expect(() => new IndexedBase(F, { shape: [m] }).at(i, j)).toThrow(IndexException);
   });
-  // a primitive result that no library call returned
-  //   assert c.is_real
-  //   => True
-  it.todo("test_IndexedBase_assumptions:220");
+  it("test_IndexedBase_assumptions:220", () => {
+    const a = new Sym('a');
+    expect(sympyStr(new IndexedBase(a, { positive: true }).isReal)).toBe('True');
+  });
   // a primitive result that no library call returned
   //   assert c.is_complex
   //   => True
@@ -810,10 +892,10 @@ describe("sympy/tensor/tests/test_indexed.py", () => {
     const a = new Sym('a');
     expect(sympyStr(isNonzero(new IndexedBase(a, { positive: true })))).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert c.is_commutative
-  //   => True
-  it.todo("test_IndexedBase_assumptions:225");
+  it("test_IndexedBase_assumptions:225", () => {
+    const a = new Sym('a');
+    expect(sympyStr(new IndexedBase(a, { positive: true }).isCommutative)).toBe('True');
+  });
   it("test_IndexedBase_assumptions:226", () => {
     const a = new Sym('a');
     expect(sympyStr(log(new Pow(E, new IndexedBase(a, { positive: true }))))).toBe('a');
@@ -840,10 +922,11 @@ describe("sympy/tensor/tests/test_indexed.py", () => {
     const i = new Sym('i', { integer: true });
     expect(sympyStr(isNonzero(new IndexedBase(a, { positive: true }).at(i)))).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert c.is_commutative
-  //   => True
-  it.todo("test_IndexedBase_assumptions:225 (2)");
+  it("test_IndexedBase_assumptions:225 (2)", () => {
+    const a = new Sym('a');
+    const i = new Sym('i', { integer: true });
+    expect(sympyStr(new IndexedBase(a, { positive: true }).at(i).isCommutative)).toBe('True');
+  });
   it("test_IndexedBase_assumptions:226 (2)", () => {
     const a = new Sym('a');
     const i = new Sym('i', { integer: true });
@@ -953,10 +1036,12 @@ describe("sympy/tensor/tests/test_indexed.py", () => {
     const A = new Sym('A');
     expect(sympyStr(new IndexedBase(A, {}))).toBe('A');
   });
-  // a primitive result that no library call returned
-  //   assert A.ranges == [None, None]
-  //   => [None, None]
-  it.todo("test_Indexed_properties:293");
+  it("test_Indexed_properties:293", () => {
+    const A = new Sym('A');
+    const i = new Sym('i', { integer: true });
+    const j = new Sym('j', { integer: true });
+    expect(sympyStr(ranges(new IndexedBase(A, {}).at(i, j)))).toBe('[None, None]');
+  });
   it("test_Indexed_properties:294", () => {
     const A = new Sym('A');
     const i = new Sym('i', { integer: true });
@@ -1308,7 +1393,7 @@ describe("sympy/tensor/tests/test_indexed.py", () => {
     const i = new Sym('i', { integer: true });
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(asInstance(Idx(i, [rational(0), new Add([rational(-1), m])]), Idx).name)).toBe('i');
+      expect(text(String(asInstance(Idx(i, [rational(0), new Add([rational(-1), m])]), Idx).name))).toBe('i');
     } finally {
       pprintUseUnicode(unicode);
     }

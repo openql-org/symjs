@@ -140,6 +140,9 @@ describe("doctests of sympy.categories.baseclasses", () => {
   it("f.domain", () => {
     expect(sympyStr(new SymObject('A'))).toBe('Object("A")');
   });
+  it("f", () => {
+    expect(sympyStr(NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'))).toBe('NamedMorphism(Object("A"), Object("B"), "f")');
+  });
   it("f.name", () => {
     const unicode = pprintUseUnicode(false);
     try {
@@ -155,9 +158,6 @@ describe("doctests of sympy.categories.baseclasses", () => {
     } finally {
       pprintUseUnicode(unicode);
     }
-  });
-  it("f", () => {
-    expect(sympyStr(NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'))).toBe('NamedMorphism(Object("A"), Object("B"), "f")');
   });
 });
 
@@ -286,7 +286,7 @@ describe("sympy/categories/tests/test_baseclasses.py", () => {
   it("test_morphisms:83", () => {
     expect(() => NamedMorphism(new SymObject('A'), new SymObject('B'), '')).toThrow(RangeError);
   });
-  // the arguments do not type-check against the public API
+  // the generated test does not reproduce the replay
   //   raises(NotImplementedError, lambda: Morphism(A, B))
   //   => None
   it.todo("test_morphisms:84");
@@ -358,10 +358,10 @@ describe("sympy/categories/tests/test_baseclasses.py", () => {
     expect(sympyStr(finiteSet(unique))).toBe('{unique}');
   });
   it("test_diagram:158", () => {
-    expect(sympyStr(NamedMorphism(new SymObject('A'), new SymObject('B'), 'f').equals(NamedMorphism(new SymObject('A'), new SymObject('B'), 'f')))).toBe('True');
+    expect(sympyStr(Dict([[CompositeMorphism([NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), NamedMorphism(new SymObject('B'), new SymObject('C'), 'g')]), EmptySet], [IdentityMorphism(new SymObject('A')), EmptySet], [IdentityMorphism(new SymObject('C')), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [IdentityMorphism(new SymObject('B')), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet]]).containsKey(NamedMorphism(new SymObject('A'), new SymObject('B'), 'f')))).toBe('True');
   });
   it("test_diagram:159", () => {
-    expect(sympyStr(NamedMorphism(new SymObject('B'), new SymObject('C'), 'g').equals(NamedMorphism(new SymObject('B'), new SymObject('C'), 'g')))).toBe('True');
+    expect(sympyStr(Dict([[CompositeMorphism([NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), NamedMorphism(new SymObject('B'), new SymObject('C'), 'g')]), EmptySet], [IdentityMorphism(new SymObject('A')), EmptySet], [IdentityMorphism(new SymObject('C')), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [IdentityMorphism(new SymObject('B')), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet]]).containsKey(NamedMorphism(new SymObject('B'), new SymObject('C'), 'g')))).toBe('True');
   });
   it("test_diagram:165", () => {
     const unique = new Sym('unique');

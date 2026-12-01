@@ -5,10 +5,18 @@
 
 import { describe, expect, it } from 'vitest';
 import { isInstanceOf } from '../sympy-checks';
-import { ANFform, Add, And, BoolAtom, BoolOp, BooleanAtom, CNF, Contains, Dummy, Equivalent, Exclusive, Expr, ITE, Implies, Integers, Literal, LogicGate, Lt, Mul, Nand, Nor, Not, NotImplementedError, Or, POSform, Pow, Q, Rational, Rel, Relational, S, SOPform, Special, Sym, UndefFn, Wild, Xnor, Xor, abs, add, anfCoeffs, asBoolean, asSet, boolMap, boolMaxterm, boolMinterm, boolMonomial, booleanEquals, conjuncts, diff, disjuncts, distributeAndOverOr, distributeOrOverAnd, distributeXorOverAnd, eliminateImplications, expand, fn, funcName, gateinputcount, isAnf, isCnf, isDnf, isLiteral, isNnf, not, oo, rational, refine, rewrite, simplify, simplifyLogic, subs, symbols, termToInteger, toAnf, toCnf, toDnf, toNnf, truthTable, xreplace } from '../../src';
+import { ANFform, Add, And, BoolAtom, BoolOp, BooleanAtom, CNF, Contains, Dummy, Equivalent, Exclusive, Expr, ITE, Implies, Integers, Literal, LogicGate, Lt, Mul, Nand, Nor, Not, NotImplementedError, Or, POSform, Pow, Q, Rational, Rel, Relational, S, SOPform, Special, Sym, UndefFn, Wild, Xnor, Xor, abs, add, anfCoeffs, asBoolean, asSet, boolMap, boolMaxterm, boolMinterm, boolMonomial, booleanEquals, conjuncts, diff, disjuncts, distributeAndOverOr, distributeOrOverAnd, distributeXorOverAnd, eliminateImplications, expand, fn, funcName, gateinputcount, isAnf, isCnf, isDnf, isLiteral, isNnf, nan, not, oo, parse, rational, refine, rewrite, simplify, simplifyLogic, subs, symbols, termToInteger, toAnf, toCnf, toDnf, toIntRepr, toNnf, truthTable, xreplace } from '../../src';
 import { asInstance, pyItems, pySet, sympyMatches, sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.logic.boolalg", () => {
+  it("ANFform([x], [1, 0])", () => {
+    const x = new Sym('x');
+    expect(sympyStr(ANFform([x], [1, 0]))).toBe('x ^ True');
+  });
+  it("ANFform([x, y], [0, 1, 1, 1])", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(ANFform([x, y], [0, 1, 1, 1]))).toBe('x ^ y ^ (x & y)');
+  });
   it("x & y", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(And(x, y))).toBe('x & y');
@@ -73,6 +81,15 @@ describe("doctests of sympy.logic.boolalg", () => {
     const x = new Sym('x');
     expect(sympyStr(Equivalent(x, x))).toBe('True');
   });
+  it("Exclusive(False, False, False)", () => {
+    expect(sympyStr(Exclusive(false, false, false))).toBe('True');
+  });
+  it("Exclusive(False, True, False)", () => {
+    expect(sympyStr(Exclusive(false, true, false))).toBe('True');
+  });
+  it("Exclusive(False, True, True)", () => {
+    expect(sympyStr(Exclusive(false, true, true))).toBe('False');
+  });
   it("ITE(True, False, True)", () => {
     expect(sympyStr(ITE(true, false, true))).toBe('False');
   });
@@ -94,6 +111,10 @@ describe("doctests of sympy.logic.boolalg", () => {
   it("ITE(x, y, y)", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(ITE(x, y, y))).toBe('y');
+  });
+  it("ITE(True, [], ())", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => ITE(true, [], [])).toThrow(TypeError);
   });
   it("Implies(True, False)", () => {
     expect(sympyStr(Implies(true, false))).toBe('False');
@@ -215,6 +236,18 @@ describe("doctests of sympy.logic.boolalg", () => {
     const [w, x, y, z] = symbols('w x y z');
     expect(sympyStr(SOPform([w, x, y, z], [4, 7, 11, [1, 1, 1, 1]], [new Map<Sym, number>([[w, 0], [x, 0], [y, 0]]), 5]))).toBe('(w & y & z) | (~w & ~y) | (x & z & ~w)');
   });
+  it("Xnor(True, False)", () => {
+    expect(sympyStr(Xnor(true, false))).toBe('False');
+  });
+  it("Xnor(True, True)", () => {
+    expect(sympyStr(Xnor(true, true))).toBe('True');
+  });
+  it("Xnor(True, False, True, True, False)", () => {
+    expect(sympyStr(Xnor(true, false, true, true, false))).toBe('False');
+  });
+  it("Xnor(True, False, True, False)", () => {
+    expect(sympyStr(Xnor(true, false, true, false))).toBe('True');
+  });
   it("Xor(True, False)", () => {
     expect(sympyStr(Xor(S['true'], S['false']))).toBe('True');
   });
@@ -235,6 +268,29 @@ describe("doctests of sympy.logic.boolalg", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(Xor(x, y).subs(y, rational(0)))).toBe('x');
   });
+  it("coeffs", () => {
+    expect(sympyStr(anfCoeffs([0, 1, 1, 0, 0, 1, 0, 1]))).toBe('[0, 1, 1, 0, 0, 0, 1, 0]');
+  });
+  it("polynomial", () => {
+    const [c, b, a] = symbols('c b a');
+    expect(sympyStr(Xor(c, b, And(a, b)))).toBe('b ^ c ^ (a & b)');
+  });
+  it("as_Boolean(0) is false", () => {
+    expect(sympyStr(asBoolean(rational(0)))).toBe('False');
+  });
+  it("as_Boolean(1) is true", () => {
+    expect(sympyStr(asBoolean(rational(1)))).toBe('True');
+  });
+  it("as_Boolean(x)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(asBoolean(x))).toBe('x');
+  });
+  it("as_Boolean(2)", () => {
+    expect(() => asBoolean(rational(2))).toThrow(TypeError);
+  });
+  it("as_Boolean(nan)", () => {
+    expect(() => asBoolean(nan)).toThrow(TypeError);
+  });
   it("bool_map(function1, function2)", () => {
     const [y, z, a, b] = symbols('y z a b');
     expect(sympyMatches(boolMap(And(y, not(z)), And(a, not(b))), '(y & ~z, {y: a, z: b})')).toBe(true);
@@ -246,71 +302,6 @@ describe("doctests of sympy.logic.boolalg", () => {
   it("bool_map(eq, eq.subs(c, x))", () => {
     const [c, d, a, b, x] = symbols('c d a b x');
     expect(sympyMatches(boolMap(And(c, d, Xor(a, b)), And(d, x, Xor(a, b))), '(c & d & (a | b) & (~a | ~b), {c: d, d: x, a: a, b: b})')).toBe(true);
-  });
-  it("simplify_logic(b)", () => {
-    const [z, x, y] = symbols('z x y');
-    expect(sympyStr(simplifyLogic(Or(And(z, not(x), not(y)), And(not(x), not(y), not(z)))))).toBe('~x & ~y');
-  });
-  it("simplify_logic(x | y, dontcare=y)", () => {
-    const [x, y] = symbols('x y');
-    expect(sympyStr(simplifyLogic(Or(x, y), undefined, undefined, undefined, y))).toBe('x');
-  });
-  it("to_cnf(~(A | B) | D)", () => {
-    const [D, A, B] = symbols('D A B');
-    expect(sympyStr(toCnf(Or(D, not(Or(A, B)))))).toBe('(D | ~A) & (D | ~B)');
-  });
-  it("to_cnf((A | B) & (A | ~A), True)", () => {
-    const [A, B] = symbols('A B');
-    expect(sympyStr(toCnf(And(Or(A, B), Or(A, not(A))), true))).toBe('A | B');
-  });
-  it("to_dnf(B & (A | C))", () => {
-    const [B, A, C] = symbols('B A C');
-    expect(sympyStr(toDnf(And(B, Or(A, C))))).toBe('(A & B) | (B & C)');
-  });
-  it("to_dnf((A & B) | (A & ~B) | (B & C) | (~B & C), True)", () => {
-    const [A, B, C] = symbols('A B C');
-    expect(sympyStr(toDnf(Or(And(A, B), And(B, C), And(A, not(B)), And(C, not(B))), true))).toBe('A | C');
-  });
-  it("to_nnf(Not((~A & ~B) | (C & D)))", () => {
-    const [C, D, A, B] = symbols('C D A B');
-    expect(sympyStr(toNnf(not(Or(And(C, D), And(not(A), not(B))))))).toBe('(A | B) & (~C | ~D)');
-  });
-  it("to_nnf(Equivalent(A >> B, B >> A))", () => {
-    const [A, B] = symbols('A B');
-    expect(sympyStr(toNnf(Equivalent(Implies(A, B), Implies(B, A))))).toBe('(A | ~B | (A & ~B)) & (B | ~A | (B & ~A))');
-  });
-  it("ANFform([x], [1, 0])", () => {
-    const x = new Sym('x');
-    expect(sympyStr(ANFform([x], [1, 0]))).toBe('x ^ True');
-  });
-  it("ANFform([x, y], [0, 1, 1, 1])", () => {
-    const [x, y] = symbols('x y');
-    expect(sympyStr(ANFform([x, y], [0, 1, 1, 1]))).toBe('x ^ y ^ (x & y)');
-  });
-  it("Exclusive(False, False, False)", () => {
-    expect(sympyStr(Exclusive(false, false, false))).toBe('True');
-  });
-  it("Exclusive(False, True, False)", () => {
-    expect(sympyStr(Exclusive(false, true, false))).toBe('True');
-  });
-  it("Exclusive(False, True, True)", () => {
-    expect(sympyStr(Exclusive(false, true, true))).toBe('False');
-  });
-  it("Xnor(True, False)", () => {
-    expect(sympyStr(Xnor(true, false))).toBe('False');
-  });
-  it("Xnor(True, True)", () => {
-    expect(sympyStr(Xnor(true, true))).toBe('True');
-  });
-  it("Xnor(True, False, True, True, False)", () => {
-    expect(sympyStr(Xnor(true, false, true, true, false))).toBe('False');
-  });
-  it("Xnor(True, False, True, False)", () => {
-    expect(sympyStr(Xnor(true, false, true, false))).toBe('True');
-  });
-  it("as_Boolean(x)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(asBoolean(x))).toBe('x');
   });
   it("bool_maxterm([1, 0, 1], [x, y, z])", () => {
     const [x, y, z] = symbols('x y z');
@@ -335,6 +326,22 @@ describe("doctests of sympy.logic.boolalg", () => {
   it("bool_monomial(6, [x, y, z])", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(boolMonomial(6, [x, y, z]))).toBe('x & y');
+  });
+  it("conjuncts(A & B)", () => {
+    const [A, B] = symbols('A B');
+    expect(sympyStr(conjuncts(And(A, B)), 'f')).toBe('frozenset({A, B})');
+  });
+  it("conjuncts(A | B)", () => {
+    const [A, B] = symbols('A B');
+    expect(sympyStr(conjuncts(Or(A, B)), 'f')).toBe('frozenset({A | B})');
+  });
+  it("disjuncts(A | B)", () => {
+    const [A, B] = symbols('A B');
+    expect(sympyStr(disjuncts(Or(A, B)), 'f')).toBe('frozenset({A, B})');
+  });
+  it("disjuncts(A & B)", () => {
+    const [A, B] = symbols('A B');
+    expect(sympyStr(disjuncts(And(A, B)), 'f')).toBe('frozenset({A & B})');
   });
   it("distribute_and_over_or(Or(A, And(Not(B), Not(C))))", () => {
     const [A, B, C] = symbols('A B C');
@@ -471,6 +478,14 @@ describe("doctests of sympy.logic.boolalg", () => {
     const [A, B] = symbols('A B');
     expect(sympyStr(isNnf(And(Implies(A, B), Implies(B, A))))).toBe('False');
   });
+  it("simplify_logic(b)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(simplifyLogic(Or(And(z, not(x), not(y)), And(not(x), not(y), not(z)))))).toBe('~x & ~y');
+  });
+  it("simplify_logic(x | y, dontcare=y)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(simplifyLogic(Or(x, y), undefined, undefined, undefined, y))).toBe('x');
+  });
   it("term_to_integer([1, 0, 0])", () => {
     expect(sympyStr(termToInteger([1, 0, 0]))).toBe('4');
   });
@@ -489,8 +504,41 @@ describe("doctests of sympy.logic.boolalg", () => {
     const [A, B, C] = symbols('A B C');
     expect(sympyStr(toAnf(Implies(not(A), Equivalent(B, C)), false))).toBe('True ^ ~A ^ (~A & (Equivalent(B, C)))');
   });
-  it("coeffs", () => {
-    expect(sympyStr(anfCoeffs([0, 1, 1, 0, 0, 1, 0, 1]))).toBe('[0, 1, 1, 0, 0, 0, 1, 0]');
+  it("to_cnf(~(A | B) | D)", () => {
+    const [D, A, B] = symbols('D A B');
+    expect(sympyStr(toCnf(Or(D, not(Or(A, B)))))).toBe('(D | ~A) & (D | ~B)');
+  });
+  it("to_cnf((A | B) & (A | ~A), True)", () => {
+    const [A, B] = symbols('A B');
+    expect(sympyStr(toCnf(And(Or(A, B), Or(A, not(A))), true))).toBe('A | B');
+  });
+  it("to_dnf(B & (A | C))", () => {
+    const [B, A, C] = symbols('B A C');
+    expect(sympyStr(toDnf(And(B, Or(A, C))))).toBe('(A & B) | (B & C)');
+  });
+  it("to_dnf((A & B) | (A & ~B) | (B & C) | (~B & C), True)", () => {
+    const [A, B, C] = symbols('A B C');
+    expect(sympyStr(toDnf(Or(And(A, B), And(B, C), And(A, not(B)), And(C, not(B))), true))).toBe('A | C');
+  });
+  it("to_int_repr([x | y, y], [x, y]) == [{1, 2}, {2}]", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(toIntRepr([Or(x, y), y], [x, y]))).toBe('[{1, 2}, {2}]');
+  });
+  it("to_nnf(Not((~A & ~B) | (C & D)))", () => {
+    const [C, D, A, B] = symbols('C D A B');
+    expect(sympyStr(toNnf(not(Or(And(C, D), And(not(A), not(B))))))).toBe('(A | B) & (~C | ~D)');
+  });
+  it("to_nnf(Equivalent(A >> B, B >> A))", () => {
+    const [A, B] = symbols('A B');
+    expect(sympyStr(toNnf(Equivalent(Implies(A, B), Implies(B, A))))).toBe('(A | ~B | (A & ~B)) & (B | ~A | (B & ~A))');
+  });
+  it("list(table)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(pyItems(truthTable(Or(x, y), [x, y])), 'ltltltlt')).toBe('[([0, 0], False), ([0, 1], True), ([1, 0], True), ([1, 1], True)]');
+  });
+  it("values", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(pyItems(truthTable(Implies(x, y), [y, x], false)))).toBe('[True, False, True, True]');
   });
 });
 
@@ -1434,39 +1482,39 @@ describe("sympy/logic/tests/test_boolalg.py", () => {
   });
   it("test_conjuncts:468", () => {
     const [A, B, C] = symbols('A B C');
-    expect(sympyMatches(new Set(conjuncts(And(A, B, C))), '{C, A, B}')).toBe(true);
+    expect(sympyMatches(new Set<unknown>(conjuncts(And(A, B, C))), '{C, A, B}')).toBe(true);
   });
   it("test_conjuncts:469", () => {
     const [C, A, B] = symbols('C A B');
-    expect(sympyStr(new Set(conjuncts(And(C, Or(A, B)))))).toBe('{C, A | B}');
+    expect(sympyStr(new Set<unknown>(conjuncts(And(C, Or(A, B)))))).toBe('{C, A | B}');
   });
   it("test_conjuncts:470", () => {
     const A = new Sym('A');
-    expect(sympyStr(new Set(conjuncts(A)))).toBe('{A}');
+    expect(sympyStr(new Set<unknown>(conjuncts(A)))).toBe('{A}');
   });
   it("test_conjuncts:471", () => {
-    expect(sympyStr(new Set(conjuncts(S['true'])))).toBe('{True}');
+    expect(sympyStr(new Set<unknown>(conjuncts(S['true'])))).toBe('{True}');
   });
   it("test_conjuncts:472", () => {
-    expect(sympyStr(new Set(conjuncts(S['false'])))).toBe('{False}');
+    expect(sympyStr(new Set<unknown>(conjuncts(S['false'])))).toBe('{False}');
   });
   it("test_disjuncts:476", () => {
     const [A, B, C] = symbols('A B C');
-    expect(sympyMatches(new Set(disjuncts(Or(A, B, C))), '{C, A, B}')).toBe(true);
+    expect(sympyMatches(new Set<unknown>(disjuncts(Or(A, B, C))), '{C, A, B}')).toBe(true);
   });
   it("test_disjuncts:477", () => {
     const [C, A, B] = symbols('C A B');
-    expect(sympyStr(new Set(disjuncts(And(C, Or(A, B)))))).toBe('{C & (A | B)}');
+    expect(sympyStr(new Set<unknown>(disjuncts(And(C, Or(A, B)))))).toBe('{C & (A | B)}');
   });
   it("test_disjuncts:478", () => {
     const A = new Sym('A');
-    expect(sympyStr(new Set(disjuncts(A)))).toBe('{A}');
+    expect(sympyStr(new Set<unknown>(disjuncts(A)))).toBe('{A}');
   });
   it("test_disjuncts:479", () => {
-    expect(sympyStr(new Set(disjuncts(S['true'])))).toBe('{True}');
+    expect(sympyStr(new Set<unknown>(disjuncts(S['true'])))).toBe('{True}');
   });
   it("test_disjuncts:480", () => {
-    expect(sympyStr(new Set(disjuncts(S['false'])))).toBe('{False}');
+    expect(sympyStr(new Set<unknown>(disjuncts(S['false'])))).toBe('{False}');
   });
   it("test_distribute:484", () => {
     const [C, A, B] = symbols('C A B');
@@ -2538,17 +2586,17 @@ describe("sympy/logic/tests/test_boolalg.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(pyItems(truthTable(Implies(x, y), [x, y], false)))).toBe('[True, True, False, True]');
   });
-  // the printed result differs ([[[0, 0], False], [[0, 1], False], [[1, )
-  //   assert list(truth_table(And(x, y), [x, y])) == \
-  //              [([0, 0], False), ([0, 1], False), ([1, 0], False), ([1, 1], True)]
-  //   => [([0, 0], False), ([0, 1], False), ([1, 0], False), ([1, 1], True)]
-  it.todo("test_truth_table:956");
+  it("test_truth_table:956", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(pyItems(truthTable(And(x, y), [x, y])), 'ltltltlt')).toBe('[([0, 0], False), ([0, 1], False), ([1, 0], False), ([1, 1], True)]');
+  });
   // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: -t)
   //   => None
   it.todo("test_issue_8571:963");
   it("test_issue_8571:964", () => {
-    expect(() => abs(S['true'])).toThrow(TypeError);
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => abs(true)).toThrow(TypeError);
   });
   // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o + t)
@@ -2699,7 +2747,8 @@ describe("sympy/logic/tests/test_boolalg.py", () => {
   //   => None
   it.todo("test_issue_8571:963 (2)");
   it("test_issue_8571:964 (2)", () => {
-    expect(() => abs(S['false'])).toThrow(TypeError);
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => abs(false)).toThrow(TypeError);
   });
   // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o + t)
@@ -2880,10 +2929,10 @@ describe("sympy/logic/tests/test_boolalg.py", () => {
   it("test_as_Boolean:997 (2)", () => {
     expect(sympyStr(asBoolean(rational(0)))).toBe('False');
   });
-  // the arguments do not type-check against the public API
-  //   assert all(as_Boolean(i) is S.false for i in (False, S.false, 0, z))
-  //   => False
-  it.todo("test_as_Boolean:997 (3)");
+  it.fails("test_as_Boolean:997 (3)", () => {
+    const z = new Sym('z', { zero: true });
+    expect(sympyStr(parse('z', { symbols: { z: asBoolean(z) }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }))).toBe('False');
+  });
   it("test_as_Boolean:998", () => {
     const x = new Sym('x');
     expect(sympyStr(asBoolean(x))).toBe('x');

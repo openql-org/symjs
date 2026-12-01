@@ -33,10 +33,10 @@ describe("doctests of sympy.matrices.expressions.sets", () => {
 });
 
 describe("sympy/matrices/expressions/tests/test_companion.py", () => {
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: CompanionMatrix(1))
-  //   => None
-  it.todo("test_creation:12");
+  it("test_creation:12", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => CompanionMatrix(rational(1))).toThrow(RangeError);
+  });
   it("test_creation:13", () => {
     const x = new Sym('x');
     expect(() => CompanionMatrix(Poly.from(rational(1), [x], { domain: 'ZZ', pure: false }))).toThrow(RangeError);

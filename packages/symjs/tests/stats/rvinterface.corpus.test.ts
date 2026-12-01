@@ -22,17 +22,17 @@ describe("doctests of sympy.stats.rv_interface", () => {
   });
   it("correlation(X, X)", () => {
     const X = new Sym('X');
-    const lambda = new Sym('lambda', { real: true, positive: true });
+    const lambda = new Sym('lambda', { positive: true, real: true });
     expect(sympyStr(correlation(new RandomSymbol(X, new SingleContinuousPSpace([X, new ExponentialDistribution([lambda])])), new RandomSymbol(X, new SingleContinuousPSpace([X, new ExponentialDistribution([lambda])]))))).toBe('1');
   });
   it("correlation(X, Y)", () => {
     const [X, Y] = symbols('X Y');
-    const lambda = new Sym('lambda', { real: true, positive: true });
+    const lambda = new Sym('lambda', { positive: true, real: true });
     expect(sympyStr(correlation(new RandomSymbol(X, new SingleContinuousPSpace([X, new ExponentialDistribution([lambda])])), new RandomSymbol(Y, new SingleContinuousPSpace([Y, new ExponentialDistribution([lambda])]))))).toBe('0');
   });
   it("correlation(X, Y + rate*X)", () => {
     const [X, Y] = symbols('X Y');
-    const lambda = new Sym('lambda', { real: true, positive: true });
+    const lambda = new Sym('lambda', { positive: true, real: true });
     expect(equivalent(sympyStr(correlation(new RandomSymbol(X, new SingleContinuousPSpace([X, new ExponentialDistribution([lambda])])), add(mul(lambda, new RandomSymbol(X, new SingleContinuousPSpace([X, new ExponentialDistribution([lambda])]))), new RandomSymbol(Y, new SingleContinuousPSpace([Y, new ExponentialDistribution([lambda])]))))), '1/sqrt(1 + lambda**(-2))', [X, lambda, Y], { fn: 'correlation', input: 'X' })).toBe(true);
   });
   it("coskewness(X, Y, Y)", () => {
@@ -60,17 +60,17 @@ describe("doctests of sympy.stats.rv_interface", () => {
   });
   it("covariance(X, X)", () => {
     const X = new Sym('X');
-    const lambda = new Sym('lambda', { real: true, positive: true });
+    const lambda = new Sym('lambda', { positive: true, real: true });
     expect(sympyStr(covariance(new RandomSymbol(X, new SingleContinuousPSpace([X, new ExponentialDistribution([lambda])])), new RandomSymbol(X, new SingleContinuousPSpace([X, new ExponentialDistribution([lambda])]))))).toBe('lambda**(-2)');
   });
   it("covariance(X, Y)", () => {
     const [X, Y] = symbols('X Y');
-    const lambda = new Sym('lambda', { real: true, positive: true });
+    const lambda = new Sym('lambda', { positive: true, real: true });
     expect(sympyStr(covariance(new RandomSymbol(X, new SingleContinuousPSpace([X, new ExponentialDistribution([lambda])])), new RandomSymbol(Y, new SingleContinuousPSpace([Y, new ExponentialDistribution([lambda])]))))).toBe('0');
   });
   it("covariance(X, Y + rate*X)", () => {
     const [X, Y] = symbols('X Y');
-    const lambda = new Sym('lambda', { real: true, positive: true });
+    const lambda = new Sym('lambda', { positive: true, real: true });
     expect(sympyStr(covariance(new RandomSymbol(X, new SingleContinuousPSpace([X, new ExponentialDistribution([lambda])])), add(mul(lambda, new RandomSymbol(X, new SingleContinuousPSpace([X, new ExponentialDistribution([lambda])]))), new RandomSymbol(Y, new SingleContinuousPSpace([Y, new ExponentialDistribution([lambda])])))))).toBe('1/lambda');
   });
   it("entropy(X)", () => {
@@ -103,7 +103,7 @@ describe("doctests of sympy.stats.rv_interface", () => {
   });
   it("kurtosis(Y)", () => {
     const Y = new Sym('Y');
-    const lamda = new Sym('lamda', { real: true, positive: true });
+    const lamda = new Sym('lamda', { positive: true, real: true });
     expect(sympyStr(kurtosis(new RandomSymbol(Y, new SingleContinuousPSpace([Y, new ExponentialDistribution([lamda])]))))).toBe('9');
   });
   it("median(N)", () => {
@@ -135,7 +135,7 @@ describe("doctests of sympy.stats.rv_interface", () => {
   });
   it("skewness(Y)", () => {
     const Y = new Sym('Y');
-    const lambda = new Sym('lambda', { real: true, positive: true });
+    const lambda = new Sym('lambda', { positive: true, real: true });
     expect(sympyStr(skewness(new RandomSymbol(Y, new SingleContinuousPSpace([Y, new ExponentialDistribution([lambda])]))))).toBe('2');
   });
   it("smoment(Y, 4)", () => {

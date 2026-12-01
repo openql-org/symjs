@@ -20,6 +20,10 @@ describe("doctests of sympy.geometry.curve", () => {
     const t = new Sym('t');
     expect(sympyStr(t)).toBe('t');
   });
+  it("C = Curve((t, interpolate([1, 4, 9, 16], t)), (t, 0, 1)); C", () => {
+    const t = new Sym('t');
+    expect(sympyStr(Curve([t, pow(t, 2)], [t, 0, 1]))).toBe('Curve((t, t**2), (t, 0, 1))');
+  });
   it("C.subs(t, 4)", () => {
     const t = new Sym('t');
     expect(sympyStr(Curve([t, pow(t, 2)], [t, rational(0), rational(1)]).subs(t, rational(4)))).toBe('Point2D(4, 16)');
@@ -160,10 +164,11 @@ describe("sympy/geometry/tests/test_curve.py", () => {
     const s = new Sym('s');
     expect(sympyStr(Line2D(Point2D(rational(7), rational(6), { evaluate: false }), Point2D(rational(5), rational(9), { evaluate: false })).arbitraryPoint(s))).toBe('Point2D(7 - 2*s, 3*s + 6)');
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: Curve((s), (s, 1, 2)))
-  //   => None
-  it.todo("test_curve:48");
+  it("test_curve:48", () => {
+    const s = new Sym('s');
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => Curve(s, [s, 1, 2])).toThrow(RangeError);
+  });
   it("test_curve:49", () => {
     const x = new Sym('x', { real: true });
     expect(() => Curve([x, new Mul([rational(2), x])], [1, x])).toThrow(RangeError);

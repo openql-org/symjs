@@ -8,14 +8,22 @@ import { GF, Poly, Sym, add, cancel, factor, gcd, mul, pow, rational } from '../
 import { sympyStr } from '../../sympy-str';
 
 describe("doctests of sympy.polys.domains.finitefield", () => {
-  // a result object that did not come from the library
-  //   p.domain
-  //   => ZZ
-  it.todo("p.domain");
-  // a result object that did not come from the library
-  //   p2.domain
-  //   => GF(2)
-  it.todo("p2.domain");
+  it("p", () => {
+    const x = new Sym('x');
+    expect(sympyStr(Poly.fromExpr(add(1, pow(x, 2)), [], {}))).toBe('Poly(x**2 + 1, x, domain=\'ZZ\')');
+  });
+  it("p.domain", () => {
+    const x = new Sym('x');
+    expect(sympyStr(Poly.from(add(1, pow(x, 2)), [x], { domain: 'ZZ', pure: false }).getDomain())).toBe('ZZ');
+  });
+  it("p2", () => {
+    const x = new Sym('x');
+    expect(sympyStr(Poly.fromExpr(add(1, pow(x, 2)), [], { modulus: 2n }))).toBe('Poly(x**2 + 1, x, modulus=2)');
+  });
+  it("p2.domain", () => {
+    const x = new Sym('x');
+    expect(sympyStr(Poly.from(add(1, pow(x, 2)), [x], { modulus: 2n, symmetric: true, pure: false }).getDomain())).toBe('GF(2)');
+  });
   it("factor(x**2 + 1)", () => {
     const x = new Sym('x');
     expect(sympyStr(factor(add(1, pow(x, 2)), { deep: false, gaussian: false, fraction: true, expand: true, gens: [] }))).toBe('x**2 + 1');
@@ -48,24 +56,25 @@ describe("doctests of sympy.polys.domains.finitefield", () => {
     const x = new Sym('x');
     expect(sympyStr(gcd(add(1, pow(x, 2)), add(1, x), { domain: GF(2, true) }))).toBe('x + 1');
   });
+  it("K", () => {
+    expect(sympyStr(GF(rational(5)))).toBe('GF(5)');
+  });
+  it("x", () => {
+    expect(sympyStr(GF(5, true)['new'](rational(3)))).toBe('3 mod 5');
+  });
+  it("y", () => {
+    expect(sympyStr(GF(5, true)['new'](rational(2)))).toBe('2 mod 5');
+  });
   it("x * y", () => {
     expect(sympyStr(GF(5n, true)['new'](3n).mul(GF(5n, true)['new'](2n)))).toBe('1 mod 5');
   });
   it("x / y", () => {
     expect(sympyStr(GF(5n, true)['new'](3n).div(GF(5n, true)['new'](2n)))).toBe('4 mod 5');
   });
+  it("z", () => {
+    expect(sympyStr(GF(9, true)['new'](rational(3)))).toBe('3 mod 9');
+  });
   it("z**2", () => {
     expect(sympyStr(GF(9n, true)['new'](3n).pow(2))).toBe('0 mod 9');
-  });
-  it("p", () => {
-    const x = new Sym('x');
-    expect(sympyStr(Poly.fromExpr(add(1, pow(x, 2)), [], {}))).toBe('Poly(x**2 + 1, x, domain=\'ZZ\')');
-  });
-  it("p2", () => {
-    const x = new Sym('x');
-    expect(sympyStr(Poly.fromExpr(add(1, pow(x, 2)), [], { modulus: 2n }))).toBe('Poly(x**2 + 1, x, modulus=2)');
-  });
-  it("K", () => {
-    expect(sympyStr(GF(rational(5)))).toBe('GF(5)');
   });
 });

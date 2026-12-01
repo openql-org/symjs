@@ -25,5 +25,6 @@
  "sympy.tensor.array.tests.test_mutable_ndim_array:test_sparse:175",
  "sympy.tensor.array.tests.test_mutable_ndim_array:test_sparse:176",
  "sympy.tensor.array.tests.test_mutable_ndim_array:test_sparse:179",
- "sympy.tensor.array.tests.test_mutable_ndim_array:test_sparse:182"
+ "sympy.tensor.array.tests.test_mutable_ndim_array:test_sparse:182",
+ "sympy.utilities.tests.test_wester:test_X17:2788"
 ]

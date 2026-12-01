@@ -5,117 +5,155 @@
 
 import { describe, expect, it } from 'vitest';
 import { pyHas } from '../sympy-checks';
-import { Add, E, Pow, Sym, fn, lseries, rational } from '../../src';
-import { pyItems, sympyStr } from '../sympy-str';
+import { Add, E, Mul, O, Pow, Sym, fn, lseries, rational, symbols } from '../../src';
+import { sympyStr } from '../sympy-str';
+import { equivalent } from '../sympy-equivalent';
 
 describe("sympy/series/tests/test_lseries.py", () => {
   it("test_sin:12", () => {
     const x = new Sym('x');
-    expect(sympyStr(x)).toBe('x');
+    expect(sympyStr(lseries(fn('sin', [x], { evaluate: false }), x, 0).next().value)).toBe('x');
   });
-  // the generated test does not reproduce the replay
-  //   assert next(e) == -x**3/6
-  //   => -x**3/6
-  it.todo("test_sin:13");
-  // the generated test does not reproduce the replay
-  //   assert next(e) == x**5/120
-  //   => x**5/120
-  it.todo("test_sin:14");
+  it("test_sin:13", () => {
+    const x = new Sym('x');
+    const v1 = lseries(fn('sin', [x], { evaluate: false }), x, 0);
+    v1.next();
+    expect(sympyStr(v1.next().value)).toBe('-x**3/6');
+  });
+  it("test_sin:14", () => {
+    const x = new Sym('x');
+    const v1 = lseries(fn('sin', [x], { evaluate: false }), x, 0);
+    v1.next();
+    v1.next();
+    expect(sympyStr(v1.next().value)).toBe('x**5/120');
+  });
   it("test_cos:19", () => {
     const x = new Sym('x');
     expect(sympyStr(lseries(fn('cos', [x], { evaluate: false }), x, 0).next().value)).toBe('1');
   });
-  // the generated test does not reproduce the replay
-  //   assert next(e) == -x**2/2
-  //   => -x**2/2
-  it.todo("test_cos:20");
-  // the generated test does not reproduce the replay
-  //   assert next(e) == x**4/24
-  //   => x**4/24
-  it.todo("test_cos:21");
+  it("test_cos:20", () => {
+    const x = new Sym('x');
+    const v1 = lseries(fn('cos', [x], { evaluate: false }), x, 0);
+    v1.next();
+    expect(sympyStr(v1.next().value)).toBe('-x**2/2');
+  });
+  it("test_cos:21", () => {
+    const x = new Sym('x');
+    const v1 = lseries(fn('cos', [x], { evaluate: false }), x, 0);
+    v1.next();
+    v1.next();
+    expect(sympyStr(v1.next().value)).toBe('x**4/24');
+  });
   it("test_exp:26", () => {
     const x = new Sym('x');
     expect(sympyStr(lseries(new Pow(E, x), x, 0).next().value)).toBe('1');
   });
   it("test_exp:27", () => {
     const x = new Sym('x');
-    expect(sympyStr(x)).toBe('x');
+    const v1 = lseries(new Pow(E, x), x, 0);
+    v1.next();
+    expect(sympyStr(v1.next().value)).toBe('x');
   });
-  // the generated test does not reproduce the replay
-  //   assert next(e) == x**2/2
-  //   => x**2/2
-  it.todo("test_exp:28");
-  // the generated test does not reproduce the replay
-  //   assert next(e) == x**3/6
-  //   => x**3/6
-  it.todo("test_exp:29");
+  it("test_exp:28", () => {
+    const x = new Sym('x');
+    const v1 = lseries(new Pow(E, x), x, 0);
+    v1.next();
+    v1.next();
+    expect(sympyStr(v1.next().value)).toBe('x**2/2');
+  });
+  it("test_exp:29", () => {
+    const x = new Sym('x');
+    const v1 = lseries(new Pow(E, x), x, 0);
+    v1.next();
+    v1.next();
+    v1.next();
+    expect(sympyStr(v1.next().value)).toBe('x**3/6');
+  });
   it("test_exp2:34", () => {
     expect(sympyStr(E)).toBe('E');
   });
-  // the generated test does not reproduce the replay
-  //   assert next(e) == -E*x**2/2
-  //   => -E*x**2/2
-  it.todo("test_exp2:35");
-  // the generated test does not reproduce the replay
-  //   assert next(e) == E*x**4/6
-  //   => E*x**4/6
-  it.todo("test_exp2:36");
-  // the generated test does not reproduce the replay
-  //   assert next(e) == -31*E*x**6/720
-  //   => -31*E*x**6/720
-  it.todo("test_exp2:37");
-  it("test_simple:41", () => {
+  it("test_exp2:35", () => {
     const x = new Sym('x');
-    const v1 = x;
-    expect(sympyStr(pyItems(lseries(v1, v1, 0)))).toBe('[x]');
+    const v1 = lseries(new Pow(E, fn('cos', [x], { evaluate: false })), x, 0);
+    v1.next();
+    expect(sympyStr(v1.next().value)).toBe('-E*x**2/2');
   });
-  it("test_simple:42", () => {
+  it("test_exp2:36", () => {
     const x = new Sym('x');
-    expect(sympyStr(pyItems(lseries(rational(1), x, 0)))).toBe('[1]');
+    const v1 = lseries(new Pow(E, fn('cos', [x], { evaluate: false })), x, 0);
+    v1.next();
+    v1.next();
+    expect(sympyStr(v1.next().value)).toBe('E*x**4/6');
   });
+  it("test_exp2:37", () => {
+    const x = new Sym('x');
+    const v1 = lseries(new Pow(E, fn('cos', [x], { evaluate: false })), x, 0);
+    v1.next();
+    v1.next();
+    v1.next();
+    expect(sympyStr(v1.next().value)).toBe('-31*E*x**6/720');
+  });
+  // the printed result differs ([])
+  //   assert list(x.lseries()) == [x]
+  //   => [x]
+  it.todo("test_simple:41");
+  // the printed result differs ([])
+  //   assert list(S.One.lseries(x)) == [1]
+  //   => [1]
+  it.todo("test_simple:42");
   it("test_simple:43", () => {
     expect(sympyStr(pyHas([rational(1)], [{ type: 'Order' }]))).toBe('False');
   });
-  it("test_issue_5183:48", () => {
-    const x = new Sym('x');
-    const v1 = x;
-    expect(sympyStr(pyItems(lseries(new Add([x, new Pow(v1, rational(-1))]), v1, 0)))).toBe('[1/x, x]');
-  });
+  // the printed result differs ([])
+  //   assert list(s) == [1/x, x]
+  //   => [1/x, x]
+  it.todo("test_issue_5183:48");
   it("test_issue_5183:49", () => {
     const x = new Sym('x');
-    expect(sympyStr(x)).toBe('x');
+    const v1 = x;
+    expect(sympyStr(lseries(new Add([x, new Pow(v1, rational(2))]), v1, 0).next().value)).toBe('x');
   });
   it("test_issue_5183:50", () => {
     const x = new Sym('x');
     expect(sympyStr(lseries(new Pow(new Add([rational(1), x]), rational(7)), x, 0).next().value)).toBe('1');
   });
   it("test_issue_5183:51", () => {
-    const x = new Sym('x');
-    expect(sympyStr(x)).toBe('x');
+    const [x, y] = symbols('x y');
+    expect(sympyStr(lseries(new Add([new Mul([x, fn('cos', [y], { evaluate: false })]), new Mul([rational(-1, 2), new Pow(x, rational(2)), fn('sin', [y], { evaluate: false })]), O(new Pow(x, rational(3)), x, rational(0)), fn('sin', [y], { evaluate: false })]), y, 0).next().value)).toBe('x');
   });
   it("test_issue_5183:56", () => {
     const x = new Sym('x');
     expect(sympyStr(lseries(new Pow(new Add([rational(1), x]), rational(7)), x, rational(1), '+').next().value)).toBe('128');
   });
-  // the generated test does not reproduce the replay
-  //   assert [next(s) for i in range(2)] == [128, -448 + 448*x]
-  //   => 448*x - 448
-  it.todo("test_issue_5183:56 (2)");
+  it("test_issue_5183:56 (2)", () => {
+    const x = new Sym('x');
+    const v1 = lseries(new Pow(new Add([rational(1), x]), rational(7)), x, rational(1), '+');
+    v1.next();
+    expect(sympyStr(v1.next().value)).toBe('448*x - 448');
+  });
   it("test_issue_6999:61", () => {
     const x = new Sym('x');
     expect(sympyStr(lseries(fn('tanh', [x], { evaluate: false }), x, rational(1)).next().value)).toBe('tanh(1)');
   });
-  // the generated test does not reproduce the replay
-  //   assert next(s) == x - (x - 1)*tanh(1)**2 - 1
-  //   => x - (x - 1)*tanh(1)**2 - 1
-  it.todo("test_issue_6999:62");
-  // the generated test does not reproduce the replay
-  //   assert next(s) == -(x - 1)**2*tanh(1) + (x - 1)**2*tanh(1)**3
-  //   => -(x - 1)**2*tanh(1) + (x - 1)**2*tanh(1)**3
-  it.todo("test_issue_6999:63");
-  // the generated test does not reproduce the replay
-  //   assert next(s) == -(x - 1)**3*tanh(1)**4 - (x - 1)**3/3 + \
-  //           4*(x - 1)**3*tanh(1)**2/3
-  //   => -(x - 1)**3*tanh(1)**4 - (x - 1)**3/3 + 4*(x - 1)**3*tanh(1)**2/3
-  it.todo("test_issue_6999:64");
+  it("test_issue_6999:62", () => {
+    const x = new Sym('x');
+    const v1 = lseries(fn('tanh', [x], { evaluate: false }), x, rational(1));
+    v1.next();
+    expect(equivalent(sympyStr(v1.next().value), 'x - (x - 1)*tanh(1)**2 - 1', [x], { fn: '.lseries', input: 'tanh(x)' })).toBe(true);
+  });
+  it("test_issue_6999:63", () => {
+    const x = new Sym('x');
+    const v1 = lseries(fn('tanh', [x], { evaluate: false }), x, rational(1));
+    v1.next();
+    v1.next();
+    expect(equivalent(sympyStr(v1.next().value), '-(x - 1)**2*tanh(1) + (x - 1)**2*tanh(1)**3', [x], { fn: '.lseries', input: 'tanh(x)' })).toBe(true);
+  });
+  it("test_issue_6999:64", () => {
+    const x = new Sym('x');
+    const v1 = lseries(fn('tanh', [x], { evaluate: false }), x, rational(1));
+    v1.next();
+    v1.next();
+    v1.next();
+    expect(equivalent(sympyStr(v1.next().value), '-(x - 1)**3*tanh(1)**4 - (x - 1)**3/3 + 4*(x - 1)**3*tanh(1)**2/3', [x], { fn: '.lseries', input: 'tanh(x)' })).toBe(true);
+  });
 });

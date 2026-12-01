@@ -44,6 +44,21 @@ describe("doctests of sympy.polys.polyfuncs", () => {
     const v1 = new Dummy('x');
     expect(sympyStr(xreplace(interpolate([rational(1), rational(4), rational(9)], v1), [[v1, rational(5)]]))).toBe('25');
   });
+  it("[(i,interpolate((a, b), i)) for i in range(1, 4)]", () => {
+    const [a, b] = symbols('a b');
+    const v1 = new Dummy('x');
+    expect(sympyStr(xreplace(interpolate([a, b], v1), [[v1, rational(1)]]))).toBe('a');
+  });
+  it("[(i,interpolate((a, b), i)) for i in range(1, 4)] (2)", () => {
+    const [a, b] = symbols('a b');
+    const v1 = new Dummy('x');
+    expect(sympyStr(xreplace(interpolate([a, b], v1), [[v1, rational(2)]]))).toBe('b');
+  });
+  it("[(i,interpolate((a, b), i)) for i in range(1, 4)] (3)", () => {
+    const [a, b] = symbols('a b');
+    const v1 = new Dummy('x');
+    expect(sympyStr(xreplace(interpolate([a, b], v1), [[v1, rational(3)]]))).toBe('-a + 2*b');
+  });
   it("rational_interpolate(data, 2)", () => {
     expect(sympyStr(rationalInterpolate([[rational(1), rational(-210)], [rational(2), rational(-35)], [rational(3), rational(105)], [rational(4), rational(231)], [rational(5), rational(350)], [rational(6), rational(465)]], 2))).toBe('(105*x**2 - 525)/(x + 1)');
   });
@@ -59,7 +74,7 @@ describe("doctests of sympy.polys.polyfuncs", () => {
     const v1 = asInstance(add(asInstance(pow(x, 2), Pow), asInstance(pow(y, 2), Pow)), Add);
     const v2 = asItems(parallelDictFromExpr([v1]));
     const v3 = asItems(symmetrize(v1, [asInstance(at(asItems(at(v2, 1)), 0), Sym), asInstance(at(asItems(at(v2, 1)), 1), Sym)]));
-    expect(sympyStr([asInstance(xreplace(asInstance(at(v3, 0), Add), [[asInstance(at(asItems(at(asItems(at(v3, 2)), 0)), 0), Sym), asInstance(at(asItems(at(asItems(at(v3, 2)), 0)), 1), Add)], [asInstance(at(asItems(at(asItems(at(v3, 2)), 1)), 0), Sym), asInstance(at(asItems(at(asItems(at(v3, 2)), 1)), 1), Mul)]]), Add), asInstance(at(v3, 1), Rational)], 't')).toBe('(-2*x*y + (x + y)**2, 0)');
+    expect(sympyStr([asInstance(xreplace(asInstance(at(v3, 0), Add), asItems(at(v3, 2))), Add), asInstance(at(v3, 1), Rational)], 't')).toBe('(-2*x*y + (x + y)**2, 0)');
   });
   it("symmetrize(x**2 + y**2, formal=True)", () => {
     const [x, y] = symbols('x y');
@@ -72,7 +87,7 @@ describe("doctests of sympy.polys.polyfuncs", () => {
     const v1 = asInstance(add(asInstance(pow(x, 2), Pow), asInstance(mul(-1, asInstance(pow(y, 2), Pow)), Mul)), Add);
     const v2 = asItems(parallelDictFromExpr([v1]));
     const v3 = asItems(symmetrize(v1, [asInstance(at(asItems(at(v2, 1)), 0), Sym), asInstance(at(asItems(at(v2, 1)), 1), Sym)]));
-    expect(sympyStr([asInstance(xreplace(asInstance(at(v3, 0), Add), [[asInstance(at(asItems(at(asItems(at(v3, 2)), 0)), 0), Sym), asInstance(at(asItems(at(asItems(at(v3, 2)), 0)), 1), Add)], [asInstance(at(asItems(at(asItems(at(v3, 2)), 1)), 0), Sym), asInstance(at(asItems(at(asItems(at(v3, 2)), 1)), 1), Mul)]]), Add), asInstance(at(v3, 1), Mul)], 't')).toBe('(-2*x*y + (x + y)**2, -2*y**2)');
+    expect(sympyStr([asInstance(xreplace(asInstance(at(v3, 0), Add), asItems(at(v3, 2))), Add), asInstance(at(v3, 1), Mul)], 't')).toBe('(-2*x*y + (x + y)**2, -2*y**2)');
   });
   it("symmetrize(x**2 - y**2, formal=True)", () => {
     const [x, y] = symbols('x y');
@@ -90,13 +105,13 @@ describe("sympy/polys/tests/test_polyfuncs.py", () => {
   it("test_symmetrize:19", () => {
     const [x, y, z] = symbols('x y z');
     const v1 = symmetrize(rational(0), [x, y, z]);
-    const v2 = xreplace(at(v1, 1), [[at(at(at(v1, 2), 0), 0), at(at(at(v1, 2), 0), 1)], [at(at(at(v1, 2), 1), 0), at(at(at(v1, 2), 1), 1)], [at(at(at(v1, 2), 2), 0), at(at(at(v1, 2), 2), 1)]]);
+    const v2 = xreplace(at(v1, 1), at(v1, 2));
     expect(sympyStr([v2, v2], 't')).toBe('(0, 0)');
   });
   it("test_symmetrize:20", () => {
     const [x, y, z] = symbols('x y z');
     const v1 = symmetrize(rational(1), [x, y, z]);
-    expect(sympyStr([xreplace(at(v1, 0), [[at(at(at(v1, 2), 0), 0), at(at(at(v1, 2), 0), 1)], [at(at(at(v1, 2), 1), 0), at(at(at(v1, 2), 1), 1)], [at(at(at(v1, 2), 2), 0), at(at(at(v1, 2), 2), 1)]]), at(v1, 1)], 't')).toBe('(1, 0)');
+    expect(sympyStr([xreplace(at(v1, 0), at(v1, 2)), at(v1, 1)], 't')).toBe('(1, 0)');
   });
   // the generated test does not reproduce the replay
   //   assert symmetrize(1) == (1, 0)
@@ -110,57 +125,57 @@ describe("sympy/polys/tests/test_polyfuncs.py", () => {
     const x = new Sym('x');
     const v1 = asItems(parallelDictFromExpr([x]));
     const v2 = asItems(symmetrize(asInstance(at(asItems(at(v1, 1)), 0), Sym), [asInstance(at(asItems(at(v1, 1)), 0), Sym)]));
-    expect(sympyStr([asInstance(xreplace(asInstance(at(asItems(at(asItems(at(v2, 2)), 0)), 0), Sym), [[asInstance(at(asItems(at(asItems(at(v2, 2)), 0)), 0), Sym), asInstance(at(asItems(at(asItems(at(v2, 2)), 0)), 1), Sym)]]), Sym), asInstance(at(v2, 1), Rational)], 't')).toBe('(x, 0)');
+    expect(sympyStr([asInstance(xreplace(asInstance(at(asItems(at(asItems(at(v2, 2)), 0)), 0), Sym), asItems(at(v2, 2))), Sym), asInstance(at(v2, 1), Rational)], 't')).toBe('(x, 0)');
   });
   it("test_symmetrize:29", () => {
     const x = new Sym('x');
     const v1 = new Add([rational(1), x]);
     const v2 = asItems(symmetrize(v1, [asInstance(at(asItems(at(asItems(parallelDictFromExpr([v1])), 1)), 0), Sym)]));
-    expect(sympyStr([asInstance(xreplace(asInstance(at(v2, 0), Add), [[asInstance(at(asItems(at(asItems(at(v2, 2)), 0)), 0), Sym), asInstance(at(asItems(at(asItems(at(v2, 2)), 0)), 1), Sym)]]), Add), asInstance(at(v2, 1), Rational)], 't')).toBe('(x + 1, 0)');
+    expect(sympyStr([asInstance(xreplace(asInstance(at(v2, 0), Add), asItems(at(v2, 2))), Add), asInstance(at(v2, 1), Rational)], 't')).toBe('(x + 1, 0)');
   });
   it("test_symmetrize:31", () => {
     const [x, y] = symbols('x y');
     const v1 = symmetrize(x, [x, y]);
-    expect(sympyStr([xreplace(at(at(at(v1, 2), 0), 0), [[at(at(at(v1, 2), 0), 0), at(at(at(v1, 2), 0), 1)], [at(at(at(v1, 2), 1), 0), at(at(at(v1, 2), 1), 1)]]), at(v1, 1)], 't')).toBe('(x + y, -y)');
+    expect(sympyStr([xreplace(at(at(at(v1, 2), 0), 0), at(v1, 2)), at(v1, 1)], 't')).toBe('(x + y, -y)');
   });
   it("test_symmetrize:32", () => {
     const [x, y] = symbols('x y');
     const v1 = symmetrize(new Add([rational(1), x]), [x, y]);
-    expect(sympyStr([xreplace(at(v1, 0), [[at(at(at(v1, 2), 0), 0), at(at(at(v1, 2), 0), 1)], [at(at(at(v1, 2), 1), 0), at(at(at(v1, 2), 1), 1)]]), at(v1, 1)], 't')).toBe('(x + y + 1, -y)');
+    expect(sympyStr([xreplace(at(v1, 0), at(v1, 2)), at(v1, 1)], 't')).toBe('(x + y + 1, -y)');
   });
   it("test_symmetrize:34", () => {
     const [x, y, z] = symbols('x y z');
     const v1 = symmetrize(x, [x, y, z]);
-    expect(sympyStr([xreplace(at(at(at(v1, 2), 0), 0), [[at(at(at(v1, 2), 0), 0), at(at(at(v1, 2), 0), 1)], [at(at(at(v1, 2), 1), 0), at(at(at(v1, 2), 1), 1)], [at(at(at(v1, 2), 2), 0), at(at(at(v1, 2), 2), 1)]]), at(v1, 1)], 't')).toBe('(x + y + z, -y - z)');
+    expect(sympyStr([xreplace(at(at(at(v1, 2), 0), 0), at(v1, 2)), at(v1, 1)], 't')).toBe('(x + y + z, -y - z)');
   });
   it("test_symmetrize:35", () => {
     const [x, y, z] = symbols('x y z');
     const v1 = symmetrize(new Add([rational(1), x]), [x, y, z]);
-    expect(sympyStr([xreplace(at(v1, 0), [[at(at(at(v1, 2), 0), 0), at(at(at(v1, 2), 0), 1)], [at(at(at(v1, 2), 1), 0), at(at(at(v1, 2), 1), 1)], [at(at(at(v1, 2), 2), 0), at(at(at(v1, 2), 2), 1)]]), at(v1, 1)], 't')).toBe('(x + y + z + 1, -y - z)');
+    expect(sympyStr([xreplace(at(v1, 0), at(v1, 2)), at(v1, 1)], 't')).toBe('(x + y + z + 1, -y - z)');
   });
   it("test_symmetrize:37", () => {
     const [x, y, z] = symbols('x y z');
     const v1 = symmetrize(new Pow(x, rational(2)), [x, y, z]);
-    expect(sympyStr([xreplace(at(v1, 0), [[at(at(at(v1, 2), 0), 0), at(at(at(v1, 2), 0), 1)], [at(at(at(v1, 2), 1), 0), at(at(at(v1, 2), 1), 1)], [at(at(at(v1, 2), 2), 0), at(at(at(v1, 2), 2), 1)]]), at(v1, 1)], 't')).toBe('(-2*x*y - 2*x*z - 2*y*z + (x + y + z)**2, -y**2 - z**2)');
+    expect(sympyStr([xreplace(at(v1, 0), at(v1, 2)), at(v1, 1)], 't')).toBe('(-2*x*y - 2*x*z - 2*y*z + (x + y + z)**2, -y**2 - z**2)');
   });
   it("test_symmetrize:39", () => {
     const [x, y] = symbols('x y');
     const v1 = new Add([new Pow(x, rational(2)), new Pow(y, rational(2))]);
     const v2 = asItems(parallelDictFromExpr([v1]));
     const v3 = asItems(symmetrize(v1, [asInstance(at(asItems(at(v2, 1)), 0), Sym), asInstance(at(asItems(at(v2, 1)), 1), Sym)]));
-    expect(sympyStr([asInstance(xreplace(asInstance(at(v3, 0), Add), [[asInstance(at(asItems(at(asItems(at(v3, 2)), 0)), 0), Sym), asInstance(at(asItems(at(asItems(at(v3, 2)), 0)), 1), Add)], [asInstance(at(asItems(at(asItems(at(v3, 2)), 1)), 0), Sym), asInstance(at(asItems(at(asItems(at(v3, 2)), 1)), 1), Mul)]]), Add), asInstance(at(v3, 1), Rational)], 't')).toBe('(-2*x*y + (x + y)**2, 0)');
+    expect(sympyStr([asInstance(xreplace(asInstance(at(v3, 0), Add), asItems(at(v3, 2))), Add), asInstance(at(v3, 1), Rational)], 't')).toBe('(-2*x*y + (x + y)**2, 0)');
   });
   it("test_symmetrize:40", () => {
     const [x, y] = symbols('x y');
     const v1 = new Add([new Pow(x, rational(2)), new Mul([rational(-1), new Pow(y, rational(2))])]);
     const v2 = asItems(parallelDictFromExpr([v1]));
     const v3 = asItems(symmetrize(v1, [asInstance(at(asItems(at(v2, 1)), 0), Sym), asInstance(at(asItems(at(v2, 1)), 1), Sym)]));
-    expect(sympyStr([asInstance(xreplace(asInstance(at(v3, 0), Add), [[asInstance(at(asItems(at(asItems(at(v3, 2)), 0)), 0), Sym), asInstance(at(asItems(at(asItems(at(v3, 2)), 0)), 1), Add)], [asInstance(at(asItems(at(asItems(at(v3, 2)), 1)), 0), Sym), asInstance(at(asItems(at(asItems(at(v3, 2)), 1)), 1), Mul)]]), Add), asInstance(at(v3, 1), Mul)], 't')).toBe('(-2*x*y + (x + y)**2, -2*y**2)');
+    expect(sympyStr([asInstance(xreplace(asInstance(at(v3, 0), Add), asItems(at(v3, 2))), Add), asInstance(at(v3, 1), Mul)], 't')).toBe('(-2*x*y + (x + y)**2, -2*y**2)');
   });
   it("test_symmetrize:42", () => {
     const [x, y, a, b] = symbols('x y a b');
     const v1 = symmetrize(new Add([new Pow(x, rational(3)), new Pow(y, rational(2)), new Mul([a, new Pow(x, rational(2))]), new Mul([b, new Pow(y, rational(3))])]), [x, y]);
-    expect(sympyStr([xreplace(at(v1, 0), [[at(at(at(v1, 2), 0), 0), at(at(at(v1, 2), 0), 1)], [at(at(at(v1, 2), 1), 0), at(at(at(v1, 2), 1), 1)]]), at(v1, 1)], 't')).toBe('(-2*a*x*y + a*(x + y)**2 - 3*x*y*(x + y) + (x + y)**3, y**3*(b - 1) + y**2*(1 - a))');
+    expect(sympyStr([xreplace(at(v1, 0), at(v1, 2)), at(v1, 1)], 't')).toBe('(-2*a*x*y + a*(x + y)**2 - 3*x*y*(x + y) + (x + y)**3, y**3*(b - 1) + y**2*(1 - a))');
   });
   it("test_symmetrize:48", () => {
     const [x, y, z, u0, u1, u2] = symbols('x y z u0 u1 u2');
@@ -181,7 +196,7 @@ describe("sympy/polys/tests/test_polyfuncs.py", () => {
     const v3 = asItems(parallelDictFromExpr([v1, v2]));
     const v4 = asItems(symmetrize(v1, [asInstance(at(asItems(at(v3, 1)), 0), Sym), asInstance(at(asItems(at(v3, 1)), 1), Sym)]));
     const v5 = asItems(symmetrize(v2, [asInstance(at(asItems(at(v3, 1)), 0), Sym), asInstance(at(asItems(at(v3, 1)), 1), Sym)]));
-    expect(sympyStr([[asInstance(xreplace(asInstance(at(asItems(at(asItems(at(v4, 2)), 0)), 0), Sym), [[asInstance(at(asItems(at(asItems(at(v4, 2)), 0)), 0), Sym), asInstance(at(asItems(at(asItems(at(v4, 2)), 0)), 1), Add)], [asInstance(at(asItems(at(asItems(at(v4, 2)), 1)), 0), Sym), asInstance(at(asItems(at(asItems(at(v4, 2)), 1)), 1), Mul)]]), Add), asInstance(at(v4, 1), Rational)], [asInstance(xreplace(asInstance(at(asItems(at(asItems(at(v5, 2)), 0)), 0), Sym), [[asInstance(at(asItems(at(asItems(at(v5, 2)), 0)), 0), Sym), asInstance(at(asItems(at(asItems(at(v5, 2)), 0)), 1), Add)], [asInstance(at(asItems(at(asItems(at(v5, 2)), 1)), 0), Sym), asInstance(at(asItems(at(asItems(at(v5, 2)), 1)), 1), Mul)]]), Add), asInstance(at(v5, 1), Mul)]], 'ltt')).toBe('[(x + y, 0), (x + y, -2*y)]');
+    expect(sympyStr([[asInstance(xreplace(asInstance(at(asItems(at(asItems(at(v4, 2)), 0)), 0), Sym), asItems(at(v4, 2))), Add), asInstance(at(v4, 1), Rational)], [asInstance(xreplace(asInstance(at(asItems(at(asItems(at(v5, 2)), 0)), 0), Sym), asItems(at(v5, 2))), Add), asInstance(at(v5, 1), Mul)]], 'ltt')).toBe('[(x + y, 0), (x + y, -2*y)]');
   });
   it("test_horner:58", () => {
     expect(sympyStr(horner(rational(0)))).toBe('0');

@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, Array, ArrayAdd, ArrayContraction, ArrayDerivative, ArrayDiagonal, ArrayElement, ArrayElementwiseApplyFunc, ArraySymbol, ArrayTensorProduct, DiagMatrix, DiagonalMatrix, Dummy, ElementwiseApplyFunction, HadamardPower, HadamardProduct, Identity, IndexedBase, Inverse, KroneckerDelta, KroneckerProduct, Lambda, MatAdd, MatMul, MatPow, Matrix, MatrixElement, MatrixSymbol, Mul, OneArray, PermuteDims, Pow, Reshape, Sum, Sym, Trace, Transpose, ZeroArray, add, arrayDerive, convertArrayToIndexed, convertArrayToMatrix, convertIndexedToArray, convertMatrixToArray, doit, dummyEq, fn, identifyRemovableIdentityMatrices, mul, permutedims, pow, pprintUseUnicode, rational, symbols, tensorcontraction, tensordiagonal, tensorproduct } from '../../../../src';
-import { pyStr, sympyMatches, sympyStr } from '../../../sympy-str';
+import { at, pyStr, sympyMatches, sympyStr } from '../../../sympy-str';
 
 describe("doctests of sympy.tensor.array.expressions", () => {
   it("A.shape", () => {
@@ -17,6 +17,10 @@ describe("doctests of sympy.tensor.array.expressions", () => {
   });
   it("A.as_explicit()", () => {
     expect(sympyStr(new ArraySymbol('A', [rational(3), rational(2), rational(4)]).asExplicit())).toBe('[[[A[0, 0, 0], A[0, 0, 1], A[0, 0, 2], A[0, 0, 3]], [A[0, 1, 0], A[0, 1, 1], A[0, 1, 2], A[0, 1, 3]]], [[A[1, 0, 0], A[1, 0, 1], A[1, 0, 2], A[1, 0, 3]], [A[1, 1, 0], A[1, 1, 1], A[1, 1, 2], A[1, 1, 3]]], [[A[2, 0, 0], A[2, 0, 1], A[2, 0, 2], A[2, 0, 3]], [A[2, 1, 0], A[2, 1, 1], A[2, 1, 2], A[2, 1, 3]]]]');
+  });
+  it("expr", () => {
+    const [i, j, k] = symbols('i j k');
+    expect(sympyStr(new ArrayTensorProduct(Array([rational(1), rational(2), rational(3)], [3]), Array([i, j, k], [3]), Array([i, j, k], [3])))).toBe('ArrayTensorProduct([1, 2, 3], [i, j, k], [i, j, k])');
   });
   it("expr.as_explicit() == tensorproduct(a, b, b)", () => {
     const [i, j, k] = symbols('i j k');
@@ -46,8 +50,14 @@ describe("doctests of sympy.tensor.array.expressions", () => {
     const i = new Sym('i');
     expect(sympyStr(convertIndexedToArray(Sum(new ArrayElement(new ArraySymbol('A', [rational(3), rational(3)]), [i, i]), [i, rational(0), rational(2)]), [i]))).toBe('ArrayContraction(A, (0, 1))');
   });
+  it("expr (2)", () => {
+    expect(sympyStr(convertMatrixToArray(MatMul(new MatrixSymbol('M', rational(3), rational(3)), new MatrixSymbol('N', rational(3), rational(3)))))).toBe('ArrayContraction(ArrayTensorProduct(M, N), (1, 2))');
+  });
   it("convert_array_to_matrix(expr)", () => {
     expect(sympyStr(convertArrayToMatrix(new ArrayContraction(new ArrayTensorProduct(new MatrixSymbol('M', rational(3), rational(3)), new MatrixSymbol('N', rational(3), rational(3))), [1, 2])))).toBe('M*N');
+  });
+  it("expr_tr", () => {
+    expect(sympyStr(new ArrayContraction(new ArrayContraction(new ArrayTensorProduct(new MatrixSymbol('M', rational(3), rational(3)), new MatrixSymbol('N', rational(3), rational(3))), [1, 2]), [0, 1]))).toBe('ArrayContraction(ArrayContraction(ArrayTensorProduct(M, N), (1, 2)), (0, 1))');
   });
   it("expr_tr.doit()", () => {
     expect(sympyStr(doit(new ArrayContraction(new ArrayContraction(new ArrayTensorProduct(new MatrixSymbol('M', rational(3), rational(3)), new MatrixSymbol('N', rational(3), rational(3))), [1, 2]), [0, 1])))).toBe('ArrayContraction(ArrayTensorProduct(M, N), (0, 3), (1, 2))');
@@ -64,24 +74,14 @@ describe("doctests of sympy.tensor.array.expressions", () => {
   it("convert_matrix_to_array(M.T)", () => {
     expect(sympyStr(convertMatrixToArray(Transpose(new MatrixSymbol('M', rational(3), rational(3)))))).toBe('PermuteDims(M, (0 1))');
   });
+  it("d", () => {
+    expect(sympyStr(arrayDerive(new MatrixSymbol('M', rational(3), rational(3)), new MatrixSymbol('M', rational(3), rational(3))))).toBe('PermuteDims(ArrayTensorProduct(I, I), (3)(1 2))');
+  });
   it("d.as_explicit()", () => {
     expect(sympyStr(new PermuteDims(new ArrayTensorProduct(Identity(rational(3)), Identity(rational(3))), [0, 2, 1, 3]).asExplicit())).toBe('[[[[1, 0, 0], [0, 0, 0], [0, 0, 0]], [[0, 1, 0], [0, 0, 0], [0, 0, 0]], [[0, 0, 1], [0, 0, 0], [0, 0, 0]]], [[[0, 0, 0], [1, 0, 0], [0, 0, 0]], [[0, 0, 0], [0, 1, 0], [0, 0, 0]], [[0, 0, 0], [0, 0, 1], [0, 0, 0]]], [[[0, 0, 0], [0, 0, 0], [1, 0, 0]], [[0, 0, 0], [0, 0, 0], [0, 1, 0]], [[0, 0, 0], [0, 0, 0], [0, 0, 1]]]]');
   });
   it("Me.diff(Me)", () => {
     expect(sympyStr(ArrayDerivative(Matrix.of([[MatrixElement(new MatrixSymbol('M', rational(3), rational(3)), rational(0), rational(0)), MatrixElement(new MatrixSymbol('M', rational(3), rational(3)), rational(0), rational(1)), MatrixElement(new MatrixSymbol('M', rational(3), rational(3)), rational(0), rational(2))], [MatrixElement(new MatrixSymbol('M', rational(3), rational(3)), rational(1), rational(0)), MatrixElement(new MatrixSymbol('M', rational(3), rational(3)), rational(1), rational(1)), MatrixElement(new MatrixSymbol('M', rational(3), rational(3)), rational(1), rational(2))], [MatrixElement(new MatrixSymbol('M', rational(3), rational(3)), rational(2), rational(0)), MatrixElement(new MatrixSymbol('M', rational(3), rational(3)), rational(2), rational(1)), MatrixElement(new MatrixSymbol('M', rational(3), rational(3)), rational(2), rational(2))]]), Matrix.of([[MatrixElement(new MatrixSymbol('M', rational(3), rational(3)), rational(0), rational(0)), MatrixElement(new MatrixSymbol('M', rational(3), rational(3)), rational(0), rational(1)), MatrixElement(new MatrixSymbol('M', rational(3), rational(3)), rational(0), rational(2))], [MatrixElement(new MatrixSymbol('M', rational(3), rational(3)), rational(1), rational(0)), MatrixElement(new MatrixSymbol('M', rational(3), rational(3)), rational(1), rational(1)), MatrixElement(new MatrixSymbol('M', rational(3), rational(3)), rational(1), rational(2))], [MatrixElement(new MatrixSymbol('M', rational(3), rational(3)), rational(2), rational(0)), MatrixElement(new MatrixSymbol('M', rational(3), rational(3)), rational(2), rational(1)), MatrixElement(new MatrixSymbol('M', rational(3), rational(3)), rational(2), rational(2))]]), { evaluate: true }))).toBe('[[[[1, 0, 0], [0, 0, 0], [0, 0, 0]], [[0, 1, 0], [0, 0, 0], [0, 0, 0]], [[0, 0, 1], [0, 0, 0], [0, 0, 0]]], [[[0, 0, 0], [1, 0, 0], [0, 0, 0]], [[0, 0, 0], [0, 1, 0], [0, 0, 0]], [[0, 0, 0], [0, 0, 1], [0, 0, 0]]], [[[0, 0, 0], [0, 0, 0], [1, 0, 0]], [[0, 0, 0], [0, 0, 0], [0, 1, 0]], [[0, 0, 0], [0, 0, 0], [0, 0, 1]]]]');
-  });
-  it("expr", () => {
-    const [i, j, k] = symbols('i j k');
-    expect(sympyStr(new ArrayTensorProduct(Array([rational(1), rational(2), rational(3)], [3]), Array([i, j, k], [3]), Array([i, j, k], [3])))).toBe('ArrayTensorProduct([1, 2, 3], [i, j, k], [i, j, k])');
-  });
-  it("expr (2)", () => {
-    expect(sympyStr(convertMatrixToArray(MatMul(new MatrixSymbol('M', rational(3), rational(3)), new MatrixSymbol('N', rational(3), rational(3)))))).toBe('ArrayContraction(ArrayTensorProduct(M, N), (1, 2))');
-  });
-  it("expr_tr", () => {
-    expect(sympyStr(new ArrayContraction(new ArrayContraction(new ArrayTensorProduct(new MatrixSymbol('M', rational(3), rational(3)), new MatrixSymbol('N', rational(3), rational(3))), [1, 2]), [0, 1]))).toBe('ArrayContraction(ArrayContraction(ArrayTensorProduct(M, N), (1, 2)), (0, 1))');
-  });
-  it("d", () => {
-    expect(sympyStr(arrayDerive(new MatrixSymbol('M', rational(3), rational(3)), new MatrixSymbol('M', rational(3), rational(3))))).toBe('PermuteDims(ArrayTensorProduct(I, I), (3)(1 2))');
   });
 });
 
@@ -759,31 +759,37 @@ describe("sympy/tensor/array/expressions/tests/test_convert_indexed_to_array.py"
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_arrayexpr_convert_index_to_array_support_function:57", () => {
-    const [i, j, k] = symbols('i j k');
-    const v1 = i;
+  it("test_arrayexpr_convert_index_to_array_support_function:57", () => {
+    const [k, i, j] = symbols('k i j');
+    const v1 = new MatrixSymbol('M', k, k);
     const v2 = k;
-    expect(sympyStr([convertIndexedToArray(new Mul([KroneckerDelta(i, j), MatrixElement(new MatrixSymbol('M', k, k), v1, v2)]), { returnIndices: true }).expression, [v2, v1]], 'tt')).toBe('(M, ({i, j}, k))');
+    expect(sympyStr([v1, [at(convertIndexedToArray(new Mul([KroneckerDelta(i, j), MatrixElement(v1, i, v2)]), { returnIndices: true }).indices, 0), v2]], 'tt')).toBe('(M, ({i, j}, k))');
   });
-  it.fails("test_arrayexpr_convert_index_to_array_support_function:59", () => {
-    const [i, j, k, l] = symbols('i j k l');
-    const v1 = i;
+  it("test_arrayexpr_convert_index_to_array_support_function:59", () => {
+    const [k, i, j, l] = symbols('k i j l');
+    const v1 = new MatrixSymbol('M', k, k);
     const v2 = l;
-    expect(sympyStr([convertIndexedToArray(new Mul([KroneckerDelta(i, j), KroneckerDelta(j, k), MatrixElement(new MatrixSymbol('M', k, k), v1, v2)]), { returnIndices: true }).expression, [v2, v1]], 'tt')).toBe('(M, ({i, k, j}, l))');
+    expect(sympyMatches([v1, [at(convertIndexedToArray(new Mul([KroneckerDelta(i, j), KroneckerDelta(j, k), MatrixElement(v1, i, v2)]), { returnIndices: true }).indices, 0), v2]], '(M, ({i, k, j}, l))', 'tt')).toBe(true);
   });
   it.fails("test_arrayexpr_convert_index_to_array_support_function:61", () => {
     const [k, i, j, l] = symbols('k i j l');
-    expect(sympyStr(convertIndexedToArray(new Mul([new Add([new Mul([MatrixElement(new MatrixSymbol('M', k, k), i, j), MatrixElement(new MatrixSymbol('N', k, k), k, l)]), new Mul([MatrixElement(new MatrixSymbol('M', k, k), k, l), MatrixElement(new MatrixSymbol('N', k, k), i, j)])]), KroneckerDelta(j, k)]), { returnIndices: true }))).toBe('(ArrayAdd(ArrayDiagonal(ArrayTensorProduct(M, N), (1, 2)), ArrayDiagonal(ArrayTensorProduct(N, M), (1, 2))), (i, l, frozenset({j, k})))');
+    const v1 = i;
+    const v2 = l;
+    const v3 = convertIndexedToArray(new Mul([new Add([new Mul([MatrixElement(new MatrixSymbol('M', k, k), v1, j), MatrixElement(new MatrixSymbol('N', k, k), k, v2)]), new Mul([MatrixElement(new MatrixSymbol('M', k, k), k, l), MatrixElement(new MatrixSymbol('N', k, k), i, j)])]), KroneckerDelta(j, k)]), { returnIndices: true });
+    expect(sympyStr([v3.expression, [v1, v2, at(v3.indices, 2)]], 'tt')).toBe('(ArrayAdd(ArrayDiagonal(ArrayTensorProduct(M, N), (1, 2)), ArrayDiagonal(ArrayTensorProduct(N, M), (1, 2))), (i, l, frozenset({j, k})))');
   });
   it.fails("test_arrayexpr_convert_index_to_array_support_function:66", () => {
     const [k, i, j, l, m] = symbols('k i j l m');
-    expect(sympyStr(convertIndexedToArray(new Mul([new Add([new Mul([MatrixElement(new MatrixSymbol('M', k, k), i, j), MatrixElement(new MatrixSymbol('N', k, k), k, l)]), new Mul([MatrixElement(new MatrixSymbol('M', k, k), k, l), MatrixElement(new MatrixSymbol('N', k, k), i, j)])]), KroneckerDelta(j, m), KroneckerDelta(k, m)]), { returnIndices: true }))).toBe('(ArrayAdd(ArrayDiagonal(ArrayTensorProduct(M, N), (1, 2)), ArrayDiagonal(ArrayTensorProduct(N, M), (1, 2))), (i, l, frozenset({m, j, k})))');
-  });
-  it.fails("test_arrayexpr_convert_index_to_array_support_function:71", () => {
-    const [i, j, k, m, n] = symbols('i j k m n');
     const v1 = i;
+    const v2 = l;
+    const v3 = convertIndexedToArray(new Mul([new Add([new Mul([MatrixElement(new MatrixSymbol('M', k, k), v1, j), MatrixElement(new MatrixSymbol('N', k, k), k, v2)]), new Mul([MatrixElement(new MatrixSymbol('M', k, k), k, l), MatrixElement(new MatrixSymbol('N', k, k), i, j)])]), KroneckerDelta(j, m), KroneckerDelta(k, m)]), { returnIndices: true });
+    expect(sympyStr([v3.expression, [v1, v2, at(v3.indices, 2)]], 'tt')).toBe('(ArrayAdd(ArrayDiagonal(ArrayTensorProduct(M, N), (1, 2)), ArrayDiagonal(ArrayTensorProduct(N, M), (1, 2))), (i, l, frozenset({m, j, k})))');
+  });
+  it("test_arrayexpr_convert_index_to_array_support_function:71", () => {
+    const [k, i, j, m, n] = symbols('k i j m n');
+    const v1 = new MatrixSymbol('M', k, k);
     const v2 = rational(0);
-    expect(sympyStr([convertIndexedToArray(new Mul([KroneckerDelta(i, j), KroneckerDelta(j, k), KroneckerDelta(k, m), KroneckerDelta(m, n), MatrixElement(new MatrixSymbol('M', k, k), v1, v2)]), { returnIndices: true }).expression, [v2, v1]], 'tt')).toBe('(M, ({m, j, n, i, k}, 0))');
+    expect(sympyMatches([v1, [at(convertIndexedToArray(new Mul([KroneckerDelta(i, j), KroneckerDelta(j, k), KroneckerDelta(k, m), KroneckerDelta(m, n), MatrixElement(v1, i, v2)]), { returnIndices: true }).indices, 0), v2]], '(M, ({m, j, n, i, k}, 0))', 'tt')).toBe(true);
   });
   it("test_arrayexpr_convert_index_to_array_support_function:73", () => {
     const [k, i] = symbols('k i');

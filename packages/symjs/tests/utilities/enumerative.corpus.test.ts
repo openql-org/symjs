@@ -21,13 +21,12 @@ describe("doctests of sympy.utilities.enumerative", () => {
     expect(sympyStr(new MultisetPartitionTraverser().countPartitions([2, 2]))).toBe('9');
   });
   it("list_visitor(s, 'abc')  # for multiset 'a b b c'", () => {
-    const v1 = take(multisetPartitionsTaocp([1, 2, 1]), 1);
-    expect(sympyStr(listVisitor([[0, 3, 0, 0, 0], 0, [at(at(at(v1, 0), 2), 0), at(at(at(v1, 0), 2), 1), at(at(at(v1, 0), 2), 2), at(at(at(v1, 0), 2), 3), at(at(at(v1, 0), 2), 4), at(at(at(v1, 0), 2), 5), at(at(at(v1, 0), 2), 6), at(at(at(v1, 0), 2), 7), at(at(at(v1, 0), 2), 8), at(at(at(v1, 0), 2), 9), at(at(at(v1, 0), 2), 10), at(at(at(v1, 0), 2), 11), at(at(at(v1, 0), 2), 12)]], ['a', 'b', 'c']))).toBe('[[\'a\', \'b\', \'b\', \'c\']]');
+    expect(sympyStr(listVisitor(at(take(multisetPartitionsTaocp([1, 2, 1]), 1), 0), ['a', 'b', 'c']))).toBe('[[\'a\', \'b\', \'b\', \'c\']]');
   });
-  // the replay tests a library result that the generated test does not use
-  //   list_visitor(s, [1, 2, 3])  # for multiset '1 2 2 3
-  //   => [[1, 2, 2], [3]]
-  it.todo("list_visitor(s, [1, 2, 3])  # for multiset '1 2 2 3");
+  it("list_visitor(s, [1, 2, 3])  # for multiset '1 2 2 3", () => {
+    expect(sympyStr(listVisitor(at(take(multisetPartitionsTaocp([1, 2, 1]), 2), 1), [1, 2, 3]))).toBe('[[1, 2, 2], [3]]');
+    expect(sympyStr(take(multisetPartitionsTaocp([1, 2, 1]), 1))).toBe('[[[0, 3, 0, 0, 0], 0, [c:0 u:1 v:1, c:1 u:2 v:2, c:2 u:1 v:1, c:0 u:0 v:0, c:0 u:0 v:0, c:0 u:0 v:0, c:0 u:0 v:0, c:0 u:0 v:0, c:0 u:0 v:0, c:0 u:0 v:0, c:0 u:0 v:0, c:0 u:0 v:0, c:0 u:0 v:0]]]');
+  });
 });
 
 describe("sympy/utilities/tests/test_enumerative.py", () => {

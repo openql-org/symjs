@@ -21,7 +21,8 @@ it('accepts constructors, representatives and predicates in atoms', () => {
   expect(expression.atoms()).toBeInstanceOf(Set);
   expect(Array.from(expression.atoms(Sym), String).sort()).toEqual(['x', 'y']);
   expect(Array.from(expression.atoms(SymNumber), String).sort()).toEqual(['1', '2']);
-  expect(Array.from(expression.atoms(Rational.of(1)), String).sort()).toEqual(['1', '2']);
+  expect(Array.from(expression.atoms(Rational.of(1)), String).sort()).toEqual(['1']);
+  expect(Array.from(expression.atoms(Rational.of(2)), String).sort()).toEqual(['1', '2']);
   expect(Array.from(expression.atoms(atom => atom.equals(x)), String)).toEqual(['x']);
   expect(Array.from(expression.atoms(Mul), String)).toEqual(['2*sin(y)']);
   expect(Array.from(expression.atoms(SymFunction), String)).toEqual(['sin(y)']);

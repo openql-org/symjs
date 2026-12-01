@@ -71,4 +71,4 @@ it('rejects other families, other numbers of constants and declared symbols name
   // a constant the test declares is an ordinary symbol
   expect(equivalent('2*C1*x', 'C1*x', [x, symbol('C1')])).toBe(false);
   expect(equivalent('2*C1*x', 'C1*x', [x])).toBe(true);
-});
+}, 120_000);

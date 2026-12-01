@@ -7,6 +7,25 @@ import { describe, expect, it } from 'vitest';
 import { Add, Dummy, Mul, Pow, Sym, chebyshevtPoly, chebyshevuPoly, dummyEq, gegenbauerPoly, hermitePoly, hermiteProbPoly, jacobiPoly, laguerrePoly, legendrePoly, rational, sphericalBesselFn, symbols } from '../../src';
 import { asInstance, sympyStr } from '../sympy-str';
 
+describe("doctests of sympy.polys.orthopolys", () => {
+  it("fn(1, z)", () => {
+    const z = new Sym('z');
+    expect(sympyStr(asInstance(sphericalBesselFn(1, z), Pow))).toBe('z**(-2)');
+  });
+  it("fn(2, z)", () => {
+    const z = new Sym('z');
+    expect(sympyStr(asInstance(sphericalBesselFn(2, z), Add))).toBe('-1/z + 3/z**3');
+  });
+  it("fn(3, z)", () => {
+    const z = new Sym('z');
+    expect(sympyStr(asInstance(sphericalBesselFn(3, z), Add))).toBe('-6/z**2 + 15/z**4');
+  });
+  it("fn(4, z)", () => {
+    const z = new Sym('z');
+    expect(sympyStr(asInstance(sphericalBesselFn(4, z), Add))).toBe('1/z - 45/z**3 + 105/z**5');
+  });
+});
+
 describe("sympy/polys/tests/test_orthopolys.py", () => {
   it("test_jacobi_poly:25", () => {
     const [a, b, x] = symbols('a b x');

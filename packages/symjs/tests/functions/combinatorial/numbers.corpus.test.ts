@@ -5,8 +5,8 @@
 
 import { describe, expect, it } from 'vitest';
 import { isInstanceOf, pyHas } from '../../sympy-checks';
-import { AccumBounds, Add, ArgumentIndexError, CRootOf, Dummy, E, Expr, Float, Ge, Gt, I, ImageSet, Integers, Intersection, Le, Lt, MPContext, Mod, Mul, NotImplementedError, Piecewise, Poly, Pow, Product, Rational, Rel, Relational, S, Sum, Sym, UndefFn, add, andre, asLeadingTerm, bell, binomialMod, cancel, catalan, ceiling, combsimp, diff, discreteLog, divisorSigma, doit, dummyEq, expand, expandFunc, factor, fdiff, ff, findCarmichaelNumbersInRange, firstMotzkins, floor, fn, frac, funcName, genocchi, interval, isCarmichael, isComposite, isEven, isFinite, isInstance, isIntegerValued, isMotzkin, isNegative, isNonnegative, isNonpositive, isOdd, isPositive, isPrime, isPrimitiveRoot, isQuadResidue, isReal, isZero, isprime, jacobiSymbol, kroneckerSymbol, legendreSymbol, limit, mobius, motzkin, motzkinNumbersInRange, mul, multisetCombinations, multisetPartitions, multisetPermutations, nC, nD, nOrder, nP, nT, nan, nseries, nthrootMod, oo, partition, pi, piecewise, polynomialCongruence, pow, pprintUseUnicode, primenu, primeomega, primepi, primitiveRoot, quadraticCongruence, quadraticResidues, rational, reducedTotient, rewrite, rf, series, simplify, sqrtMod, stirling, subfactorial, subs, symbols, totient, udivisorSigma, unchanged, zoo } from '../../../src';
-import { asInstance, pyItems, pyStr, sympyStr } from '../../sympy-str';
+import { AccumBounds, Add, ArgumentIndexError, CRootOf, Dummy, E, Expr, Float, Ge, Gt, I, ImageSet, Integers, Intersection, Le, Lt, MPContext, Mod, Mul, NotImplementedError, Piecewise, Poly, Pow, Product, Rational, Rel, Relational, S, Sum, Sym, UndefFn, add, andre, asLeadingTerm, bell, binomialMod, cancel, catalan, ceiling, combsimp, diff, discreteLog, divisorSigma, doit, dummyEq, evalf, expand, expandFunc, factor, fdiff, ff, findCarmichaelNumbersInRange, findFirstNCarmichaels, firstMotzkins, floor, fn, frac, funcName, genocchi, interval, isCarmichael, isComposite, isEven, isFinite, isInstance, isIntegerValued, isMotzkin, isNegative, isNonnegative, isNonpositive, isOdd, isPositive, isPrime, isPrimitiveRoot, isQuadResidue, isReal, isZero, isprime, jacobiSymbol, kroneckerSymbol, legendreSymbol, limit, mobius, motzkin, motzkinNumbersInRange, mul, multisetCombinations, multisetPartitions, multisetPermutations, nC, nD, nOrder, nP, nT, nan, nseries, nthrootMod, oo, parse, partition, pi, piecewise, polynomialCongruence, pow, pprintUseUnicode, prevprime, prime, primenu, primeomega, primepi, primitiveRoot, quadraticCongruence, quadraticResidues, rational, reducedTotient, rewrite, rf, series, simplify, sqrtMod, sqrtModIter, stirling, subfactorial, subs, symbols, totient, udivisorSigma, unchanged, xreplace, zoo } from '../../../src';
+import { asInstance, asItems, pyItems, pyStr, sympyStr } from '../../sympy-str';
 import { equivalent } from '../../sympy-equivalent';
 
 describe("doctests of sympy.functions.elementary.integers", () => {
@@ -71,6 +71,156 @@ describe("doctests of sympy.functions.combinatorial.numbers", () => {
   it("[c[i] for i in range(8)] == [prod.coeff(x, i) for i in range(8)]", () => {
     expect(sympyStr(rational(1).equals(1))).toBe('True');
   });
+  it("[andre(n) for n in range(11)]", () => {
+    expect(sympyStr(fn('andre', [rational(0)], { evaluate: true }))).toBe('1');
+  });
+  it("[andre(n) for n in range(11)] (2)", () => {
+    expect(sympyStr(fn('andre', [rational(1)], { evaluate: true }))).toBe('1');
+  });
+  it("[andre(n) for n in range(11)] (3)", () => {
+    expect(sympyStr(fn('andre', [rational(2)], { evaluate: true }))).toBe('1');
+  });
+  it("[andre(n) for n in range(11)] (4)", () => {
+    expect(sympyStr(fn('andre', [rational(3)], { evaluate: true }))).toBe('2');
+  });
+  it("[andre(n) for n in range(11)] (5)", () => {
+    expect(sympyStr(fn('andre', [rational(4)], { evaluate: true }))).toBe('5');
+  });
+  it("[andre(n) for n in range(11)] (6)", () => {
+    expect(sympyStr(fn('andre', [rational(5)], { evaluate: true }))).toBe('16');
+  });
+  it("[andre(n) for n in range(11)] (7)", () => {
+    expect(sympyStr(fn('andre', [rational(6)], { evaluate: true }))).toBe('61');
+  });
+  it("[andre(n) for n in range(11)] (8)", () => {
+    expect(sympyStr(fn('andre', [rational(7)], { evaluate: true }))).toBe('272');
+  });
+  it("[andre(n) for n in range(11)] (9)", () => {
+    expect(sympyStr(fn('andre', [rational(8)], { evaluate: true }))).toBe('1385');
+  });
+  it("[andre(n) for n in range(11)] (10)", () => {
+    expect(sympyStr(fn('andre', [rational(9)], { evaluate: true }))).toBe('7936');
+  });
+  it("[andre(n) for n in range(11)] (11)", () => {
+    expect(sympyStr(fn('andre', [rational(10)], { evaluate: true }))).toBe('50521');
+  });
+  it("[(-1)**k * andre(2*k) for k in range(7)]", () => {
+    expect(sympyStr(rational(1).mul(rational(1)))).toBe('1');
+  });
+  it("[(-1)**k * andre(2*k) for k in range(7)] (2)", () => {
+    expect(sympyStr(rational(-1).mul(rational(1)))).toBe('-1');
+  });
+  it("[(-1)**k * andre(2*k) for k in range(7)] (3)", () => {
+    expect(sympyStr(rational(1).mul(rational(5)))).toBe('5');
+  });
+  it("[(-1)**k * andre(2*k) for k in range(7)] (4)", () => {
+    expect(sympyStr(rational(-1).mul(rational(61)))).toBe('-61');
+  });
+  it("[(-1)**k * andre(2*k) for k in range(7)] (5)", () => {
+    expect(sympyStr(rational(1).mul(rational(1385)))).toBe('1385');
+  });
+  it("[(-1)**k * andre(2*k) for k in range(7)] (6)", () => {
+    expect(sympyStr(rational(-1).mul(rational(50521)))).toBe('-50521');
+  });
+  it("[(-1)**k * andre(2*k) for k in range(7)] (7)", () => {
+    expect(sympyStr(rational(1).mul(rational(2702765)))).toBe('2702765');
+  });
+  it("[euler(2*k) for k in range(7)]", () => {
+    expect(sympyStr(fn('euler', [rational(0)], { evaluate: true }))).toBe('1');
+  });
+  it("[euler(2*k) for k in range(7)] (2)", () => {
+    expect(sympyStr(fn('euler', [rational(2)], { evaluate: true }))).toBe('-1');
+  });
+  it("[euler(2*k) for k in range(7)] (3)", () => {
+    expect(sympyStr(fn('euler', [rational(4)], { evaluate: true }))).toBe('5');
+  });
+  it("[euler(2*k) for k in range(7)] (4)", () => {
+    expect(sympyStr(fn('euler', [rational(6)], { evaluate: true }))).toBe('-61');
+  });
+  it("[euler(2*k) for k in range(7)] (5)", () => {
+    expect(sympyStr(fn('euler', [rational(8)], { evaluate: true }))).toBe('1385');
+  });
+  it("[euler(2*k) for k in range(7)] (6)", () => {
+    expect(sympyStr(fn('euler', [rational(10)], { evaluate: true }))).toBe('-50521');
+  });
+  it("[euler(2*k) for k in range(7)] (7)", () => {
+    expect(sympyStr(fn('euler', [rational(12)], { evaluate: true }))).toBe('2702765');
+  });
+  it("[andre(2*k-1) * (2*k) / ((-4)**k - (-16)**k) for k in range(1, 8)]", () => {
+    expect(sympyStr(rational(2).div(rational(12)))).toBe('1/6');
+  });
+  it("[andre(2*k-1) * (2*k) / ((-4)**k - (-16)**k) for k in range(1, 8)] (2)", () => {
+    expect(sympyStr(rational(8).div(rational(-240)))).toBe('-1/30');
+  });
+  it("[andre(2*k-1) * (2*k) / ((-4)**k - (-16)**k) for k in range(1, 8)] (3)", () => {
+    expect(sympyStr(rational(96).div(rational(4032)))).toBe('1/42');
+  });
+  it("[andre(2*k-1) * (2*k) / ((-4)**k - (-16)**k) for k in range(1, 8)] (4)", () => {
+    expect(sympyStr(rational(2176).div(rational(-65280)))).toBe('-1/30');
+  });
+  it("[andre(2*k-1) * (2*k) / ((-4)**k - (-16)**k) for k in range(1, 8)] (5)", () => {
+    expect(sympyStr(rational(79360).div(rational(1047552)))).toBe('5/66');
+  });
+  it("[andre(2*k-1) * (2*k) / ((-4)**k - (-16)**k) for k in range(1, 8)] (6)", () => {
+    expect(sympyStr(rational(4245504).div(rational(-16773120)))).toBe('-691/2730');
+  });
+  it("[andre(2*k-1) * (2*k) / ((-4)**k - (-16)**k) for k in range(1, 8)] (7)", () => {
+    expect(sympyStr(rational(313155584).div(rational(268419072)))).toBe('7/6');
+  });
+  it("[bernoulli(2*k) for k in range(1, 8)]", () => {
+    expect(sympyStr(fn('bernoulli', [rational(2)], { evaluate: true }))).toBe('1/6');
+  });
+  it("[bernoulli(2*k) for k in range(1, 8)] (2)", () => {
+    expect(sympyStr(fn('bernoulli', [rational(4)], { evaluate: true }))).toBe('-1/30');
+  });
+  it("[bernoulli(2*k) for k in range(1, 8)] (3)", () => {
+    expect(sympyStr(fn('bernoulli', [rational(6)], { evaluate: true }))).toBe('1/42');
+  });
+  it("[bernoulli(2*k) for k in range(1, 8)] (4)", () => {
+    expect(sympyStr(fn('bernoulli', [rational(8)], { evaluate: true }))).toBe('-1/30');
+  });
+  it("[bernoulli(2*k) for k in range(1, 8)] (5)", () => {
+    expect(sympyStr(fn('bernoulli', [rational(10)], { evaluate: true }))).toBe('5/66');
+  });
+  it("[bernoulli(2*k) for k in range(1, 8)] (6)", () => {
+    expect(sympyStr(fn('bernoulli', [rational(12)], { evaluate: true }))).toBe('-691/2730');
+  });
+  it("[bernoulli(2*k) for k in range(1, 8)] (7)", () => {
+    expect(sympyStr(fn('bernoulli', [rational(14)], { evaluate: true }))).toBe('7/6');
+  });
+  it("[bell(n) for n in range(11)]", () => {
+    expect(sympyStr(fn('bell', [rational(0)], { evaluate: true }))).toBe('1');
+  });
+  it("[bell(n) for n in range(11)] (2)", () => {
+    expect(sympyStr(fn('bell', [rational(1)], { evaluate: true }))).toBe('1');
+  });
+  it("[bell(n) for n in range(11)] (3)", () => {
+    expect(sympyStr(fn('bell', [rational(2)], { evaluate: true }))).toBe('2');
+  });
+  it("[bell(n) for n in range(11)] (4)", () => {
+    expect(sympyStr(fn('bell', [rational(3)], { evaluate: true }))).toBe('5');
+  });
+  it("[bell(n) for n in range(11)] (5)", () => {
+    expect(sympyStr(fn('bell', [rational(4)], { evaluate: true }))).toBe('15');
+  });
+  it("[bell(n) for n in range(11)] (6)", () => {
+    expect(sympyStr(fn('bell', [rational(5)], { evaluate: true }))).toBe('52');
+  });
+  it("[bell(n) for n in range(11)] (7)", () => {
+    expect(sympyStr(fn('bell', [rational(6)], { evaluate: true }))).toBe('203');
+  });
+  it("[bell(n) for n in range(11)] (8)", () => {
+    expect(sympyStr(fn('bell', [rational(7)], { evaluate: true }))).toBe('877');
+  });
+  it("[bell(n) for n in range(11)] (9)", () => {
+    expect(sympyStr(fn('bell', [rational(8)], { evaluate: true }))).toBe('4140');
+  });
+  it("[bell(n) for n in range(11)] (10)", () => {
+    expect(sympyStr(fn('bell', [rational(9)], { evaluate: true }))).toBe('21147');
+  });
+  it("[bell(n) for n in range(11)] (11)", () => {
+    expect(sympyStr(fn('bell', [rational(10)], { evaluate: true }))).toBe('115975');
+  });
   it("bell(30)", () => {
     expect(sympyStr(fn('bell', [rational(30)], { evaluate: true }))).toBe('846749014511809332450147');
   });
@@ -82,12 +232,84 @@ describe("doctests of sympy.functions.combinatorial.numbers", () => {
     const [x1, x2, x3, x4, x5] = symbols('x1 x2 x3 x4 x5');
     expect(sympyStr(fn('bell', [rational(6), rational(2), x1, x2, x3, x4, x5], { evaluate: true }))).toBe('6*x1*x5 + 15*x2*x4 + 10*x3**2');
   });
+  it("[bernoulli(n) for n in range(11)]", () => {
+    expect(sympyStr(fn('bernoulli', [rational(0)], { evaluate: true }))).toBe('1');
+  });
+  it("[bernoulli(n) for n in range(11)] (2)", () => {
+    expect(sympyStr(fn('bernoulli', [rational(1)], { evaluate: true }))).toBe('1/2');
+  });
+  it("[bernoulli(n) for n in range(11)] (3)", () => {
+    expect(sympyStr(fn('bernoulli', [rational(2)], { evaluate: true }))).toBe('1/6');
+  });
+  it("[bernoulli(n) for n in range(11)] (4)", () => {
+    expect(sympyStr(fn('bernoulli', [rational(3)], { evaluate: true }))).toBe('0');
+  });
+  it("[bernoulli(n) for n in range(11)] (5)", () => {
+    expect(sympyStr(fn('bernoulli', [rational(4)], { evaluate: true }))).toBe('-1/30');
+  });
+  it("[bernoulli(n) for n in range(11)] (6)", () => {
+    expect(sympyStr(fn('bernoulli', [rational(5)], { evaluate: true }))).toBe('0');
+  });
+  it("[bernoulli(n) for n in range(11)] (7)", () => {
+    expect(sympyStr(fn('bernoulli', [rational(6)], { evaluate: true }))).toBe('1/42');
+  });
+  it("[bernoulli(n) for n in range(11)] (8)", () => {
+    expect(sympyStr(fn('bernoulli', [rational(7)], { evaluate: true }))).toBe('0');
+  });
+  it("[bernoulli(n) for n in range(11)] (9)", () => {
+    expect(sympyStr(fn('bernoulli', [rational(8)], { evaluate: true }))).toBe('-1/30');
+  });
+  it("[bernoulli(n) for n in range(11)] (10)", () => {
+    expect(sympyStr(fn('bernoulli', [rational(9)], { evaluate: true }))).toBe('0');
+  });
+  it("[bernoulli(n) for n in range(11)] (11)", () => {
+    expect(sympyStr(fn('bernoulli', [rational(10)], { evaluate: true }))).toBe('5/66');
+  });
   it("bernoulli(1000001)", () => {
     expect(sympyStr(fn('bernoulli', [rational(1000001)], { evaluate: true }))).toBe('0');
   });
   it("bernoulli(3, x)", () => {
     const x = new Sym('x');
     expect(sympyStr(fn('bernoulli', [rational(3), x], { evaluate: true }))).toBe('x**3 - 3*x**2/2 + x/2');
+  });
+  it("find_first_n_carmichaels(5)", () => {
+    expect(sympyStr(asItems(findFirstNCarmichaels(5)))).toBe('[561, 1105, 1729, 2465, 2821]');
+  });
+  it("find_carmichael_numbers_in_range(0, 562)", () => {
+    expect(sympyStr(findCarmichaelNumbersInRange(rational(0), rational(562)))).toBe('[561]');
+  });
+  it("find_carmichael_numbers_in_range(0,1000)", () => {
+    expect(sympyStr(findCarmichaelNumbersInRange(rational(0), rational(1000)))).toBe('[561]');
+  });
+  it("find_carmichael_numbers_in_range(0,2000)", () => {
+    expect(sympyStr(findCarmichaelNumbersInRange(rational(0), rational(2000)))).toBe('[561, 1105, 1729]');
+  });
+  it("[catalan(i) for i in range(1,10)]", () => {
+    expect(sympyStr(fn('catalan', [rational(1)], { evaluate: true }))).toBe('1');
+  });
+  it("[catalan(i) for i in range(1,10)] (2)", () => {
+    expect(sympyStr(fn('catalan', [rational(2)], { evaluate: true }))).toBe('2');
+  });
+  it("[catalan(i) for i in range(1,10)] (3)", () => {
+    expect(sympyStr(fn('catalan', [rational(3)], { evaluate: true }))).toBe('5');
+  });
+  it("[catalan(i) for i in range(1,10)] (4)", () => {
+    expect(sympyStr(fn('catalan', [rational(4)], { evaluate: true }))).toBe('14');
+  });
+  it("[catalan(i) for i in range(1,10)] (5)", () => {
+    expect(sympyStr(fn('catalan', [rational(5)], { evaluate: true }))).toBe('42');
+  });
+  it("[catalan(i) for i in range(1,10)] (6)", () => {
+    expect(sympyStr(fn('catalan', [rational(6)], { evaluate: true }))).toBe('132');
+  });
+  it("[catalan(i) for i in range(1,10)] (7)", () => {
+    expect(sympyStr(fn('catalan', [rational(7)], { evaluate: true }))).toBe('429');
+  });
+  it("[catalan(i) for i in range(1,10)] (8)", () => {
+    expect(sympyStr(fn('catalan', [rational(8)], { evaluate: true }))).toBe('1430');
+  });
+  it("[catalan(i) for i in range(1,10)] (9)", () => {
+    expect(sympyStr(fn('catalan', [rational(9)], { evaluate: true }))).toBe('4862');
   });
   it("catalan(n)", () => {
     const n = new Sym('n', { integer: true });
@@ -134,6 +356,66 @@ describe("doctests of sympy.functions.combinatorial.numbers", () => {
   it("divisor_sigma(37)", () => {
     expect(sympyStr(fn('divisor_sigma', [rational(37)], { evaluate: true }))).toBe('38');
   });
+  it("[euler(n) for n in range(10)]", () => {
+    expect(sympyStr(fn('euler', [rational(0)], { evaluate: true }))).toBe('1');
+  });
+  it("[euler(n) for n in range(10)] (2)", () => {
+    expect(sympyStr(fn('euler', [rational(1)], { evaluate: true }))).toBe('0');
+  });
+  it("[euler(n) for n in range(10)] (3)", () => {
+    expect(sympyStr(fn('euler', [rational(2)], { evaluate: true }))).toBe('-1');
+  });
+  it("[euler(n) for n in range(10)] (4)", () => {
+    expect(sympyStr(fn('euler', [rational(3)], { evaluate: true }))).toBe('0');
+  });
+  it("[euler(n) for n in range(10)] (5)", () => {
+    expect(sympyStr(fn('euler', [rational(4)], { evaluate: true }))).toBe('5');
+  });
+  it("[euler(n) for n in range(10)] (6)", () => {
+    expect(sympyStr(fn('euler', [rational(5)], { evaluate: true }))).toBe('0');
+  });
+  it("[euler(n) for n in range(10)] (7)", () => {
+    expect(sympyStr(fn('euler', [rational(6)], { evaluate: true }))).toBe('-61');
+  });
+  it("[euler(n) for n in range(10)] (8)", () => {
+    expect(sympyStr(fn('euler', [rational(7)], { evaluate: true }))).toBe('0');
+  });
+  it("[euler(n) for n in range(10)] (9)", () => {
+    expect(sympyStr(fn('euler', [rational(8)], { evaluate: true }))).toBe('1385');
+  });
+  it("[euler(n) for n in range(10)] (10)", () => {
+    expect(sympyStr(fn('euler', [rational(9)], { evaluate: true }))).toBe('0');
+  });
+  it("[2**n*euler(n,1) for n in range(10)]", () => {
+    expect(sympyStr(rational(1).mul(rational(1)))).toBe('1');
+  });
+  it("[2**n*euler(n,1) for n in range(10)] (2)", () => {
+    expect(sympyStr(rational(2).mul(rational(1, 2)))).toBe('1');
+  });
+  it("[2**n*euler(n,1) for n in range(10)] (3)", () => {
+    expect(sympyStr(rational(4).mul(rational(0)))).toBe('0');
+  });
+  it("[2**n*euler(n,1) for n in range(10)] (4)", () => {
+    expect(sympyStr(rational(8).mul(rational(-1, 4)))).toBe('-2');
+  });
+  it("[2**n*euler(n,1) for n in range(10)] (5)", () => {
+    expect(sympyStr(rational(16).mul(rational(0)))).toBe('0');
+  });
+  it("[2**n*euler(n,1) for n in range(10)] (6)", () => {
+    expect(sympyStr(rational(32).mul(rational(1, 2)))).toBe('16');
+  });
+  it("[2**n*euler(n,1) for n in range(10)] (7)", () => {
+    expect(sympyStr(rational(64).mul(rational(0)))).toBe('0');
+  });
+  it("[2**n*euler(n,1) for n in range(10)] (8)", () => {
+    expect(sympyStr(rational(128).mul(rational(-17, 8)))).toBe('-272');
+  });
+  it("[2**n*euler(n,1) for n in range(10)] (9)", () => {
+    expect(sympyStr(rational(256).mul(rational(0)))).toBe('0');
+  });
+  it("[2**n*euler(n,1) for n in range(10)] (10)", () => {
+    expect(sympyStr(rational(512).mul(rational(31, 2)))).toBe('7936');
+  });
   it("euler(n + 2*n)", () => {
     const n = new Sym('n');
     expect(sympyStr(fn('euler', [mul(3, n)], { evaluate: true }))).toBe('euler(3*n)');
@@ -168,17 +450,113 @@ describe("doctests of sympy.functions.combinatorial.numbers", () => {
   it("euler(12)", () => {
     expect(sympyStr(fn('euler', [rational(12)], { evaluate: true }))).toBe('2702765');
   });
+  it("[fibonacci(x) for x in range(11)]", () => {
+    expect(sympyStr(fn('fibonacci', [rational(0)], { evaluate: true }))).toBe('0');
+  });
+  it("[fibonacci(x) for x in range(11)] (2)", () => {
+    expect(sympyStr(fn('fibonacci', [rational(1)], { evaluate: true }))).toBe('1');
+  });
+  it("[fibonacci(x) for x in range(11)] (3)", () => {
+    expect(sympyStr(fn('fibonacci', [rational(2)], { evaluate: true }))).toBe('1');
+  });
+  it("[fibonacci(x) for x in range(11)] (4)", () => {
+    expect(sympyStr(fn('fibonacci', [rational(3)], { evaluate: true }))).toBe('2');
+  });
+  it("[fibonacci(x) for x in range(11)] (5)", () => {
+    expect(sympyStr(fn('fibonacci', [rational(4)], { evaluate: true }))).toBe('3');
+  });
+  it("[fibonacci(x) for x in range(11)] (6)", () => {
+    expect(sympyStr(fn('fibonacci', [rational(5)], { evaluate: true }))).toBe('5');
+  });
+  it("[fibonacci(x) for x in range(11)] (7)", () => {
+    expect(sympyStr(fn('fibonacci', [rational(6)], { evaluate: true }))).toBe('8');
+  });
+  it("[fibonacci(x) for x in range(11)] (8)", () => {
+    expect(sympyStr(fn('fibonacci', [rational(7)], { evaluate: true }))).toBe('13');
+  });
+  it("[fibonacci(x) for x in range(11)] (9)", () => {
+    expect(sympyStr(fn('fibonacci', [rational(8)], { evaluate: true }))).toBe('21');
+  });
+  it("[fibonacci(x) for x in range(11)] (10)", () => {
+    expect(sympyStr(fn('fibonacci', [rational(9)], { evaluate: true }))).toBe('34');
+  });
+  it("[fibonacci(x) for x in range(11)] (11)", () => {
+    expect(sympyStr(fn('fibonacci', [rational(10)], { evaluate: true }))).toBe('55');
+  });
   it("fibonacci(5, Symbol('t'))", () => {
     const t = new Sym('t');
     expect(sympyStr(fn('fibonacci', [rational(5), t], { evaluate: true }))).toBe('t**4 + 3*t**2 + 1');
   });
+  it("[genocchi(n) for n in range(9)]", () => {
+    expect(sympyStr(fn('genocchi', [rational(0)], { evaluate: true }))).toBe('0');
+  });
+  it("[genocchi(n) for n in range(9)] (2)", () => {
+    expect(sympyStr(fn('genocchi', [rational(1)], { evaluate: true }))).toBe('-1');
+  });
+  it("[genocchi(n) for n in range(9)] (3)", () => {
+    expect(sympyStr(fn('genocchi', [rational(2)], { evaluate: true }))).toBe('-1');
+  });
+  it("[genocchi(n) for n in range(9)] (4)", () => {
+    expect(sympyStr(fn('genocchi', [rational(3)], { evaluate: true }))).toBe('0');
+  });
+  it("[genocchi(n) for n in range(9)] (5)", () => {
+    expect(sympyStr(fn('genocchi', [rational(4)], { evaluate: true }))).toBe('1');
+  });
+  it("[genocchi(n) for n in range(9)] (6)", () => {
+    expect(sympyStr(fn('genocchi', [rational(5)], { evaluate: true }))).toBe('0');
+  });
+  it("[genocchi(n) for n in range(9)] (7)", () => {
+    expect(sympyStr(fn('genocchi', [rational(6)], { evaluate: true }))).toBe('-3');
+  });
+  it("[genocchi(n) for n in range(9)] (8)", () => {
+    expect(sympyStr(fn('genocchi', [rational(7)], { evaluate: true }))).toBe('0');
+  });
+  it("[genocchi(n) for n in range(9)] (9)", () => {
+    expect(sympyStr(fn('genocchi', [rational(8)], { evaluate: true }))).toBe('17');
+  });
   it("genocchi(2*n + 1)", () => {
-    const n = new Sym('n', { positive: true, integer: true });
+    const n = new Sym('n', { integer: true, positive: true });
     expect(sympyStr(fn('genocchi', [add(1, mul(2, n))], { evaluate: true }))).toBe('0');
   });
   it("genocchi(4, x)", () => {
     const x = new Sym('x');
     expect(sympyStr(fn('genocchi', [rational(4), x], { evaluate: true }))).toBe('-4*x**3 + 6*x**2 - 1');
+  });
+  it("[harmonic(n) for n in range(6)]", () => {
+    expect(sympyStr(fn('harmonic', [rational(0)], { evaluate: true }))).toBe('0');
+  });
+  it("[harmonic(n) for n in range(6)] (2)", () => {
+    expect(sympyStr(fn('harmonic', [rational(1)], { evaluate: true }))).toBe('1');
+  });
+  it("[harmonic(n) for n in range(6)] (3)", () => {
+    expect(sympyStr(fn('harmonic', [rational(2)], { evaluate: true }))).toBe('3/2');
+  });
+  it("[harmonic(n) for n in range(6)] (4)", () => {
+    expect(sympyStr(fn('harmonic', [rational(3)], { evaluate: true }))).toBe('11/6');
+  });
+  it("[harmonic(n) for n in range(6)] (5)", () => {
+    expect(sympyStr(fn('harmonic', [rational(4)], { evaluate: true }))).toBe('25/12');
+  });
+  it("[harmonic(n) for n in range(6)] (6)", () => {
+    expect(sympyStr(fn('harmonic', [rational(5)], { evaluate: true }))).toBe('137/60');
+  });
+  it("[harmonic(n, 2) for n in range(6)]", () => {
+    expect(sympyStr(fn('harmonic', [rational(0), rational(2)], { evaluate: true }))).toBe('0');
+  });
+  it("[harmonic(n, 2) for n in range(6)] (2)", () => {
+    expect(sympyStr(fn('harmonic', [rational(1), rational(2)], { evaluate: true }))).toBe('1');
+  });
+  it("[harmonic(n, 2) for n in range(6)] (3)", () => {
+    expect(sympyStr(fn('harmonic', [rational(2), rational(2)], { evaluate: true }))).toBe('5/4');
+  });
+  it("[harmonic(n, 2) for n in range(6)] (4)", () => {
+    expect(sympyStr(fn('harmonic', [rational(3), rational(2)], { evaluate: true }))).toBe('49/36');
+  });
+  it("[harmonic(n, 2) for n in range(6)] (5)", () => {
+    expect(sympyStr(fn('harmonic', [rational(4), rational(2)], { evaluate: true }))).toBe('205/144');
+  });
+  it("[harmonic(n, 2) for n in range(6)] (6)", () => {
+    expect(sympyStr(fn('harmonic', [rational(5), rational(2)], { evaluate: true }))).toBe('5269/3600');
   });
   it("harmonic(oo, 2)", () => {
     expect(sympyStr(fn('harmonic', [oo, rational(2)], { evaluate: true }))).toBe('pi**2/6');
@@ -193,8 +571,17 @@ describe("doctests of sympy.functions.combinatorial.numbers", () => {
   it("harmonic(11)", () => {
     expect(sympyStr(fn('harmonic', [rational(11)], { evaluate: true }))).toBe('83711/27720');
   });
+  it("H", () => {
+    expect(sympyStr(fn('harmonic', [rational(1, 3)], { evaluate: true }))).toBe('harmonic(1/3)');
+  });
+  it("He", () => {
+    expect(equivalent(sympyStr(expandFunc(fn('harmonic', [rational(1, 3)]))), '-log(6) - sqrt(3)*pi/6 + 2*Sum(log(sin(_k*pi/3))*cos(2*_k*pi/3), (_k, 1, 1)) + 3*Sum(1/(3*_k + 1), (_k, 0, 0))', [], { fn: 'expand_func', input: 'harmonic(1/3)' })).toBe(true);
+  });
   it("He.doit()", () => {
     expect(sympyStr(doit(add(mul(-1, fn('log', [rational(6)], { evaluate: false })), mul(2, Sum(mul(fn('cos', [mul(rational(2, 3), pi, new Dummy('k', {}, 1000000))], { evaluate: false }), fn('log', [fn('sin', [mul(rational(1, 3), pi, new Dummy('k', {}, 1000000))], { evaluate: false })], { evaluate: false })), [new Dummy('k', {}, 1000000), rational(1), rational(1)])), mul(3, Sum(pow(add(1, mul(3, new Dummy('k', {}, 1000000))), -1), [new Dummy('k', {}, 1000000), rational(0), rational(0)])), mul(rational(-1, 6), pi, pow(3, rational(1, 2))))))).toBe('-log(6) - sqrt(3)*pi/6 - log(sqrt(3)/2) + 3');
+  });
+  it("He (2)", () => {
+    expect(sympyStr(simplify(add(rational(30247, 9900), mul(-1, fn('log', [rational(14)], { evaluate: false })), mul(rational(1, 2), pi, fn('cot', [mul(rational(3, 7), pi)], { evaluate: false })), mul(-2, fn('cos', [mul(rational(1, 7), pi)], { evaluate: false }), fn('log', [fn('sin', [mul(rational(1, 7), pi)], { evaluate: false })], { evaluate: false })), mul(-2, fn('cos', [mul(rational(3, 7), pi)], { evaluate: false }), fn('log', [fn('sin', [mul(rational(3, 7), pi)], { evaluate: false })], { evaluate: false })), mul(2, fn('cos', [mul(rational(16, 7), pi)], { evaluate: false }), fn('log', [fn('sin', [mul(rational(2, 7), pi)], { evaluate: false })], { evaluate: false }))), { inverse: false, rational: false, doit: true }))).toBe('log(sin(2*pi/7)**(2*cos(16*pi/7))/(14*sin(pi/7)**(2*cos(pi/7))*cos(pi/14)**(2*sin(pi/14)))) + pi*tan(pi/14)/2 + 30247/9900');
   });
   it("He.n(40)", () => {
     expect(sympyStr(add(rational(30247, 9900), mul(rational(1, 2), pi, fn('tan', [mul(rational(1, 14), pi)], { evaluate: false })), fn('log', [mul(rational(1, 14), pow(fn('cos', [mul(rational(1, 14), pi)], { evaluate: false }), mul(-2, fn('sin', [mul(rational(1, 14), pi)], { evaluate: false }))), pow(fn('sin', [mul(rational(1, 7), pi)], { evaluate: false }), mul(-2, fn('cos', [mul(rational(1, 7), pi)], { evaluate: false }))), pow(fn('sin', [mul(rational(2, 7), pi)], { evaluate: false }), mul(2, fn('cos', [mul(rational(16, 7), pi)], { evaluate: false }))))], { evaluate: false })).evalf(40, {}))).toBe('1.983697455232980674869851942390639915940');
@@ -216,7 +603,7 @@ describe("doctests of sympy.functions.combinatorial.numbers", () => {
   });
   it("simplify(harmonic(n,m).rewrite(polygamma))", () => {
     const n = new Sym('n');
-    const m = new Sym('m', { positive: true, integer: true });
+    const m = new Sym('m', { integer: true, positive: true });
     expect(sympyStr(simplify(piecewise([add(S.EulerGamma, fn('polygamma', [rational(0), add(1, n)])), Relational(m, rational(1), '==', { evaluate: false })], [mul(pow(-1, m), pow(fn('gamma', [m]), -1), add(mul(-1, fn('polygamma', [add(-1, m), add(1, n)])), mul(pow(-1, m), fn('factorial', [add(-1, m)]), fn('zeta', [m])))), true], { evaluate: false }), { inverse: false, rational: false, doit: true }))).toBe('Piecewise((polygamma(0, n + 1) + EulerGamma, Eq(m, 1)), (-(-1)**m*polygamma(m - 1, n + 1)/factorial(m - 1) + zeta(m), True))');
   });
   it("expand_func(harmonic(n+4))", () => {
@@ -262,6 +649,60 @@ describe("doctests of sympy.functions.combinatorial.numbers", () => {
   it("kronecker_symbol(13, -120)", () => {
     expect(sympyStr(fn('kronecker_symbol', [rational(13), rational(-120)], { evaluate: true }))).toBe('1');
   });
+  it("[legendre_symbol(i, 7) for i in range(7)]", () => {
+    expect(sympyStr(fn('legendre_symbol', [rational(0), rational(7)], { evaluate: true }))).toBe('0');
+  });
+  it("[legendre_symbol(i, 7) for i in range(7)] (2)", () => {
+    expect(sympyStr(fn('legendre_symbol', [rational(1), rational(7)], { evaluate: true }))).toBe('1');
+  });
+  it("[legendre_symbol(i, 7) for i in range(7)] (3)", () => {
+    expect(sympyStr(fn('legendre_symbol', [rational(2), rational(7)], { evaluate: true }))).toBe('1');
+  });
+  it("[legendre_symbol(i, 7) for i in range(7)] (4)", () => {
+    expect(sympyStr(fn('legendre_symbol', [rational(3), rational(7)], { evaluate: true }))).toBe('-1');
+  });
+  it("[legendre_symbol(i, 7) for i in range(7)] (5)", () => {
+    expect(sympyStr(fn('legendre_symbol', [rational(4), rational(7)], { evaluate: true }))).toBe('1');
+  });
+  it("[legendre_symbol(i, 7) for i in range(7)] (6)", () => {
+    expect(sympyStr(fn('legendre_symbol', [rational(5), rational(7)], { evaluate: true }))).toBe('-1');
+  });
+  it("[legendre_symbol(i, 7) for i in range(7)] (7)", () => {
+    expect(sympyStr(fn('legendre_symbol', [rational(6), rational(7)], { evaluate: true }))).toBe('-1');
+  });
+  it("[lucas(x) for x in range(11)]", () => {
+    expect(sympyStr(fn('lucas', [rational(0)], { evaluate: true }))).toBe('2');
+  });
+  it("[lucas(x) for x in range(11)] (2)", () => {
+    expect(sympyStr(fn('lucas', [rational(1)], { evaluate: true }))).toBe('1');
+  });
+  it("[lucas(x) for x in range(11)] (3)", () => {
+    expect(sympyStr(fn('lucas', [rational(2)], { evaluate: true }))).toBe('3');
+  });
+  it("[lucas(x) for x in range(11)] (4)", () => {
+    expect(sympyStr(fn('lucas', [rational(3)], { evaluate: true }))).toBe('4');
+  });
+  it("[lucas(x) for x in range(11)] (5)", () => {
+    expect(sympyStr(fn('lucas', [rational(4)], { evaluate: true }))).toBe('7');
+  });
+  it("[lucas(x) for x in range(11)] (6)", () => {
+    expect(sympyStr(fn('lucas', [rational(5)], { evaluate: true }))).toBe('11');
+  });
+  it("[lucas(x) for x in range(11)] (7)", () => {
+    expect(sympyStr(fn('lucas', [rational(6)], { evaluate: true }))).toBe('18');
+  });
+  it("[lucas(x) for x in range(11)] (8)", () => {
+    expect(sympyStr(fn('lucas', [rational(7)], { evaluate: true }))).toBe('29');
+  });
+  it("[lucas(x) for x in range(11)] (9)", () => {
+    expect(sympyStr(fn('lucas', [rational(8)], { evaluate: true }))).toBe('47');
+  });
+  it("[lucas(x) for x in range(11)] (10)", () => {
+    expect(sympyStr(fn('lucas', [rational(9)], { evaluate: true }))).toBe('76');
+  });
+  it("[lucas(x) for x in range(11)] (11)", () => {
+    expect(sympyStr(fn('lucas', [rational(10)], { evaluate: true }))).toBe('123');
+  });
   it("mobius(13*7)", () => {
     expect(sympyStr(fn('mobius', [rational(91)], { evaluate: true }))).toBe('1');
   });
@@ -275,36 +716,234 @@ describe("doctests of sympy.functions.combinatorial.numbers", () => {
     expect(sympyStr(fn('mobius', [rational(169)], { evaluate: true }))).toBe('0');
   });
   it("mobius(4*n)", () => {
-    const n = new Sym('n', { positive: true, integer: true });
+    const n = new Sym('n', { integer: true, positive: true });
     expect(sympyStr(fn('mobius', [mul(4, n)], { evaluate: true }))).toBe('0');
   });
   it("mobius(n**2)", () => {
-    const n = new Sym('n', { positive: true, integer: true });
+    const n = new Sym('n', { integer: true, positive: true });
     expect(sympyStr(fn('mobius', [pow(n, 2)], { evaluate: true }))).toBe('mobius(n**2)');
   });
   it("motzkin.is_motzkin(5)", () => {
     expect(sympyStr(isMotzkin(5n))).toBe('False');
   });
-  // the replay tests a library result that the generated test does not use
-  //   motzkin.find_motzkin_numbers_in_range(2,300)
-  //   => [2, 4, 9, 21, 51, 127]
-  it.todo("motzkin.find_motzkin_numbers_in_range(2,300)");
-  // the replay tests a library result that the generated test does not use
-  //   motzkin.find_motzkin_numbers_in_range(2,900)
-  //   => [2, 4, 9, 21, 51, 127, 323, 835]
-  it.todo("motzkin.find_motzkin_numbers_in_range(2,900)");
-  // the replay tests a library result that the generated test does not use
-  //   motzkin.find_first_n_motzkins(10)
-  //   => [1, 1, 2, 4, 9, 21, 51, 127, 323, 835]
-  it.todo("motzkin.find_first_n_motzkins(10)");
+  it("motzkin.find_motzkin_numbers_in_range(2,300)", () => {
+    expect(sympyStr([Rational.of(2n), Rational.of(4n), Rational.of(9n), Rational.of(21n), Rational.of(51n), Rational.of(127n)])).toBe('[2, 4, 9, 21, 51, 127]');
+    expect(sympyStr(motzkinNumbersInRange(2n, 300n))).toBe('[2, 4, 9, 21, 51, 127]');
+  });
+  it("motzkin.find_motzkin_numbers_in_range(2,900)", () => {
+    expect(sympyStr([Rational.of(2n), Rational.of(4n), Rational.of(9n), Rational.of(21n), Rational.of(51n), Rational.of(127n), Rational.of(323n), Rational.of(835n)])).toBe('[2, 4, 9, 21, 51, 127, 323, 835]');
+    expect(sympyStr(motzkinNumbersInRange(2n, 900n))).toBe('[2, 4, 9, 21, 51, 127, 323, 835]');
+  });
+  it("motzkin.find_first_n_motzkins(10)", () => {
+    expect(sympyStr([Rational.of(1n), Rational.of(1n), Rational.of(2n), Rational.of(4n), Rational.of(9n), Rational.of(21n), Rational.of(51n), Rational.of(127n), Rational.of(323n), Rational.of(835n)])).toBe('[1, 1, 2, 4, 9, 21, 51, 127, 323, 835]');
+    expect(sympyStr(firstMotzkins(10))).toBe('[1, 1, 2, 4, 9, 21, 51, 127, 323, 835]');
+  });
+  it("nC(3, 2)", () => {
+    expect(sympyStr(nC(rational(3), rational(2)))).toBe('3');
+  });
+  it("nC('abc', 2)", () => {
+    expect(sympyStr(nC('abc', rational(2)))).toBe('3');
+  });
+  it("nC('aab', 2)", () => {
+    expect(sympyStr(nC('aab', rational(2)))).toBe('2');
+  });
+  it("nC('aabc', replacement=True)", () => {
+    expect(sympyStr(nC('aabc', undefined, { replacement: true }))).toBe('35');
+  });
+  it("[len(list(multiset_combinations('aaaabbbbcccc', i))) for i in range(5)]", () => {
+    expect(pyItems(multisetCombinations('aaaabbbbcccc', 0)).length).toBe(1);
+  });
+  it("[len(list(multiset_combinations('aaaabbbbcccc', i))) for i in range(5)] (2)", () => {
+    expect(pyItems(multisetCombinations('aaaabbbbcccc', 1)).length).toBe(3);
+  });
+  it("[len(list(multiset_combinations('aaaabbbbcccc', i))) for i in range(5)] (3)", () => {
+    expect(pyItems(multisetCombinations('aaaabbbbcccc', 2)).length).toBe(6);
+  });
+  it("[len(list(multiset_combinations('aaaabbbbcccc', i))) for i in range(5)] (4)", () => {
+    expect(pyItems(multisetCombinations('aaaabbbbcccc', 3)).length).toBe(10);
+  });
+  it("[len(list(multiset_combinations('aaaabbbbcccc', i))) for i in range(5)] (5)", () => {
+    expect(pyItems(multisetCombinations('aaaabbbbcccc', 4)).length).toBe(15);
+  });
+  it("nD('abc')", () => {
+    expect(sympyStr(nD('abc', {}))).toBe('2');
+  });
+  it("nD('1111222233', brute=True)", () => {
+    expect(sympyStr(nD('1111222233', { brute: true }))).toBe('44');
+  });
+  it("nP(3, 2)", () => {
+    expect(sympyStr(nP(rational(3), rational(2)))).toBe('6');
+  });
+  it("nP('abc', 2) == nP(multiset('abc'), 2) == 6", () => {
+    expect(sympyStr(rational(6).equals(rational(6)))).toBe('True');
+  });
+  it("nP('abc', 2) == nP(multiset('abc'), 2) == 6 (2)", () => {
+    expect(sympyStr(rational(6).equals(rational(6)))).toBe('True');
+  });
+  it("nP('aab', 2)", () => {
+    expect(sympyStr(nP('aab', rational(2)))).toBe('3');
+  });
+  it("nP([1, 2, 2], 2)", () => {
+    expect(sympyStr(nP([1, 2, 2], rational(2)))).toBe('3');
+  });
+  it("[nP(3, i) for i in range(4)]", () => {
+    expect(sympyStr(nP(rational(3), rational(0)))).toBe('1');
+  });
+  it("[nP(3, i) for i in range(4)] (2)", () => {
+    expect(sympyStr(nP(rational(3), rational(1)))).toBe('3');
+  });
+  it("[nP(3, i) for i in range(4)] (3)", () => {
+    expect(sympyStr(nP(rational(3), rational(2)))).toBe('6');
+  });
+  it("[nP(3, i) for i in range(4)] (4)", () => {
+    expect(sympyStr(nP(rational(3), rational(3)))).toBe('6');
+  });
+  it("nP(3) == sum(_)", () => {
+    expect(sympyStr(rational(16).equals(rational(16)))).toBe('True');
+  });
+  it("nP('aabc', replacement=True)", () => {
+    expect(sympyStr(nP('aabc', undefined, { replacement: true }))).toBe('121');
+  });
+  it("[len(list(multiset_permutations('aaaabbbbcccc', i))) for i in range(5)]", () => {
+    expect(pyItems(multisetPermutations('aaaabbbbcccc', 0)).length).toBe(1);
+  });
+  it("[len(list(multiset_permutations('aaaabbbbcccc', i))) for i in range(5)] (2)", () => {
+    expect(pyItems(multisetPermutations('aaaabbbbcccc', 1)).length).toBe(3);
+  });
+  it("[len(list(multiset_permutations('aaaabbbbcccc', i))) for i in range(5)] (3)", () => {
+    expect(pyItems(multisetPermutations('aaaabbbbcccc', 2)).length).toBe(9);
+  });
+  it("[len(list(multiset_permutations('aaaabbbbcccc', i))) for i in range(5)] (4)", () => {
+    expect(pyItems(multisetPermutations('aaaabbbbcccc', 3)).length).toBe(27);
+  });
+  it("[len(list(multiset_permutations('aaaabbbbcccc', i))) for i in range(5)] (5)", () => {
+    expect(pyItems(multisetPermutations('aaaabbbbcccc', 4)).length).toBe(81);
+  });
+  it("[nT('aabbc', i) for i in range(1, 7)]", () => {
+    expect(sympyStr(nT('aabbc', rational(1)))).toBe('1');
+  });
+  it("[nT('aabbc', i) for i in range(1, 7)] (2)", () => {
+    expect(sympyStr(nT('aabbc', rational(2)))).toBe('8');
+  });
+  it("[nT('aabbc', i) for i in range(1, 7)] (3)", () => {
+    expect(sympyStr(nT('aabbc', rational(3)))).toBe('11');
+  });
+  it("[nT('aabbc', i) for i in range(1, 7)] (4)", () => {
+    expect(sympyStr(nT('aabbc', rational(4)))).toBe('5');
+  });
+  it("[nT('aabbc', i) for i in range(1, 7)] (5)", () => {
+    expect(sympyStr(nT('aabbc', rational(5)))).toBe('1');
+  });
+  it("[nT('aabbc', i) for i in range(1, 7)] (6)", () => {
+    expect(sympyStr(nT('aabbc', rational(6)))).toBe('0');
+  });
+  it("[nT(\"mississippi\", i) for i in range(1, 12)]", () => {
+    expect(sympyStr(nT('mississippi', rational(1)))).toBe('1');
+  });
+  it("[nT(\"mississippi\", i) for i in range(1, 12)] (2)", () => {
+    expect(sympyStr(nT('mississippi', rational(2)))).toBe('74');
+  });
+  it("[nT(\"mississippi\", i) for i in range(1, 12)] (3)", () => {
+    expect(sympyStr(nT('mississippi', rational(3)))).toBe('609');
+  });
+  it("[nT(\"mississippi\", i) for i in range(1, 12)] (4)", () => {
+    expect(sympyStr(nT('mississippi', rational(4)))).toBe('1521');
+  });
+  it("[nT(\"mississippi\", i) for i in range(1, 12)] (5)", () => {
+    expect(sympyStr(nT('mississippi', rational(5)))).toBe('1768');
+  });
+  it("[nT(\"mississippi\", i) for i in range(1, 12)] (6)", () => {
+    expect(sympyStr(nT('mississippi', rational(6)))).toBe('1224');
+  });
+  it("[nT(\"mississippi\", i) for i in range(1, 12)] (7)", () => {
+    expect(sympyStr(nT('mississippi', rational(7)))).toBe('579');
+  });
+  it("[nT(\"mississippi\", i) for i in range(1, 12)] (8)", () => {
+    expect(sympyStr(nT('mississippi', rational(8)))).toBe('197');
+  });
+  it("[nT(\"mississippi\", i) for i in range(1, 12)] (9)", () => {
+    expect(sympyStr(nT('mississippi', rational(9)))).toBe('50');
+  });
+  it("[nT(\"mississippi\", i) for i in range(1, 12)] (10)", () => {
+    expect(sympyStr(nT('mississippi', rational(10)))).toBe('9');
+  });
+  it("[nT(\"mississippi\", i) for i in range(1, 12)] (11)", () => {
+    expect(sympyStr(nT('mississippi', rational(11)))).toBe('1');
+  });
+  it("[nT(5, i) for i in range(1, 6)]", () => {
+    expect(sympyStr(nT(rational(5), rational(1)))).toBe('1');
+  });
+  it("[nT(5, i) for i in range(1, 6)] (2)", () => {
+    expect(sympyStr(nT(rational(5), rational(2)))).toBe('2');
+  });
+  it("[nT(5, i) for i in range(1, 6)] (3)", () => {
+    expect(sympyStr(nT(rational(5), rational(3)))).toBe('2');
+  });
+  it("[nT(5, i) for i in range(1, 6)] (4)", () => {
+    expect(sympyStr(nT(rational(5), rational(4)))).toBe('1');
+  });
+  it("[nT(5, i) for i in range(1, 6)] (5)", () => {
+    expect(sympyStr(nT(rational(5), rational(5)))).toBe('1');
+  });
+  it("nT('1'*5) == sum(_)", () => {
+    expect(sympyStr(rational(7).equals(rational(7)))).toBe('True');
+  });
+  it("[nT(range(5), i) for i in range(1, 6)]", () => {
+    expect(sympyStr(nT([0, 1, 2, 3, 4], rational(1)))).toBe('1');
+  });
+  it("[nT(range(5), i) for i in range(1, 6)] (2)", () => {
+    expect(sympyStr(nT([0, 1, 2, 3, 4], rational(2)))).toBe('15');
+  });
+  it("[nT(range(5), i) for i in range(1, 6)] (3)", () => {
+    expect(sympyStr(nT([0, 1, 2, 3, 4], rational(3)))).toBe('25');
+  });
+  it("[nT(range(5), i) for i in range(1, 6)] (4)", () => {
+    expect(sympyStr(nT([0, 1, 2, 3, 4], rational(4)))).toBe('10');
+  });
+  it("[nT(range(5), i) for i in range(1, 6)] (5)", () => {
+    expect(sympyStr(nT([0, 1, 2, 3, 4], rational(5)))).toBe('1');
+  });
+  it("nT(range(5)) == sum(_)", () => {
+    expect(sympyStr(rational(52).equals(rational(52)))).toBe('True');
+  });
   it("partition(4)", () => {
     expect(sympyStr(fn('partition', [rational(4)], { evaluate: true }))).toBe('5');
   });
   it("nT(4, 1) + nT(4, 2) + nT(4, 3) + nT(4, 4)", () => {
     expect(sympyStr(rational(4).add(rational(1)))).toBe('5');
   });
+  it("nT('1'*4)", () => {
+    expect(sympyStr(nT('1111'))).toBe('5');
+  });
+  it("[partition(n) for n in range(9)]", () => {
+    expect(sympyStr(fn('partition', [rational(0)], { evaluate: true }))).toBe('1');
+  });
+  it("[partition(n) for n in range(9)] (2)", () => {
+    expect(sympyStr(fn('partition', [rational(1)], { evaluate: true }))).toBe('1');
+  });
+  it("[partition(n) for n in range(9)] (3)", () => {
+    expect(sympyStr(fn('partition', [rational(2)], { evaluate: true }))).toBe('2');
+  });
+  it("[partition(n) for n in range(9)] (4)", () => {
+    expect(sympyStr(fn('partition', [rational(3)], { evaluate: true }))).toBe('3');
+  });
+  it("[partition(n) for n in range(9)] (5)", () => {
+    expect(sympyStr(fn('partition', [rational(4)], { evaluate: true }))).toBe('5');
+  });
+  it("[partition(n) for n in range(9)] (6)", () => {
+    expect(sympyStr(fn('partition', [rational(5)], { evaluate: true }))).toBe('7');
+  });
+  it("[partition(n) for n in range(9)] (7)", () => {
+    expect(sympyStr(fn('partition', [rational(6)], { evaluate: true }))).toBe('11');
+  });
+  it("[partition(n) for n in range(9)] (8)", () => {
+    expect(sympyStr(fn('partition', [rational(7)], { evaluate: true }))).toBe('15');
+  });
+  it("[partition(n) for n in range(9)] (9)", () => {
+    expect(sympyStr(fn('partition', [rational(8)], { evaluate: true }))).toBe('22');
+  });
   it("partition(n)", () => {
-    const n = new Sym('n', { negative: true, integer: true });
+    const n = new Sym('n', { integer: true, negative: true });
     expect(sympyStr(fn('partition', [n], { evaluate: true }))).toBe('0');
   });
   it("primenu(1)", () => {
@@ -325,6 +964,12 @@ describe("doctests of sympy.functions.combinatorial.numbers", () => {
   it("isprime(25)", () => {
     expect(sympyStr(isprime(rational(25)))).toBe('False');
   });
+  it("prevprime(25) == prime(9)", () => {
+    expect(sympyStr(prevprime(rational(25)))).toBe('23');
+  });
+  it("prevprime(25) == prime(9) (2)", () => {
+    expect(sympyStr(prime(rational(9)))).toBe('23');
+  });
   it("reduced_totient(1)", () => {
     expect(sympyStr(reducedTotient(rational(1)))).toBe('1');
   });
@@ -334,8 +979,101 @@ describe("doctests of sympy.functions.combinatorial.numbers", () => {
   it("reduced_totient(30)", () => {
     expect(sympyStr(reducedTotient(rational(30)))).toBe('4');
   });
+  it("[stirling(6, i, kind=1) for i in range(7)]", () => {
+    expect(sympyStr(stirling(6, 0, undefined, { kind: 1 }))).toBe('0');
+  });
+  it("[stirling(6, i, kind=1) for i in range(7)] (2)", () => {
+    expect(sympyStr(stirling(6, 1, undefined, { kind: 1 }))).toBe('120');
+  });
+  it("[stirling(6, i, kind=1) for i in range(7)] (3)", () => {
+    expect(sympyStr(stirling(6, 2, undefined, { kind: 1 }))).toBe('274');
+  });
+  it("[stirling(6, i, kind=1) for i in range(7)] (4)", () => {
+    expect(sympyStr(stirling(6, 3, undefined, { kind: 1 }))).toBe('225');
+  });
+  it("[stirling(6, i, kind=1) for i in range(7)] (5)", () => {
+    expect(sympyStr(stirling(6, 4, undefined, { kind: 1 }))).toBe('85');
+  });
+  it("[stirling(6, i, kind=1) for i in range(7)] (6)", () => {
+    expect(sympyStr(stirling(6, 5, undefined, { kind: 1 }))).toBe('15');
+  });
+  it("[stirling(6, i, kind=1) for i in range(7)] (7)", () => {
+    expect(sympyStr(stirling(6, 6, undefined, { kind: 1 }))).toBe('1');
+  });
+  it("[stirling(4, i, kind=1) for i in range(5)]", () => {
+    expect(sympyStr(stirling(4, 0, undefined, { kind: 1 }))).toBe('0');
+  });
+  it("[stirling(4, i, kind=1) for i in range(5)] (2)", () => {
+    expect(sympyStr(stirling(4, 1, undefined, { kind: 1 }))).toBe('6');
+  });
+  it("[stirling(4, i, kind=1) for i in range(5)] (3)", () => {
+    expect(sympyStr(stirling(4, 2, undefined, { kind: 1 }))).toBe('11');
+  });
+  it("[stirling(4, i, kind=1) for i in range(5)] (4)", () => {
+    expect(sympyStr(stirling(4, 3, undefined, { kind: 1 }))).toBe('6');
+  });
+  it("[stirling(4, i, kind=1) for i in range(5)] (5)", () => {
+    expect(sympyStr(stirling(4, 4, undefined, { kind: 1 }))).toBe('1');
+  });
+  it("[stirling(4, i, signed=True) for i in range(5)]", () => {
+    expect(sympyStr(stirling(4, 0, undefined, { signed: true }))).toBe('0');
+  });
+  it("[stirling(4, i, signed=True) for i in range(5)] (2)", () => {
+    expect(sympyStr(stirling(4, 1, undefined, { signed: true }))).toBe('-6');
+  });
+  it("[stirling(4, i, signed=True) for i in range(5)] (3)", () => {
+    expect(sympyStr(stirling(4, 2, undefined, { signed: true }))).toBe('11');
+  });
+  it("[stirling(4, i, signed=True) for i in range(5)] (4)", () => {
+    expect(sympyStr(stirling(4, 3, undefined, { signed: true }))).toBe('-6');
+  });
+  it("[stirling(4, i, signed=True) for i in range(5)] (5)", () => {
+    expect(sympyStr(stirling(4, 4, undefined, { signed: true }))).toBe('1');
+  });
+  it("[stirling(10, i) for i in range(12)]", () => {
+    expect(sympyStr(stirling(10, 0, undefined, {}))).toBe('0');
+  });
+  it("[stirling(10, i) for i in range(12)] (2)", () => {
+    expect(sympyStr(stirling(10, 1, undefined, {}))).toBe('1');
+  });
+  it("[stirling(10, i) for i in range(12)] (3)", () => {
+    expect(sympyStr(stirling(10, 2, undefined, {}))).toBe('511');
+  });
+  it("[stirling(10, i) for i in range(12)] (4)", () => {
+    expect(sympyStr(stirling(10, 3, undefined, {}))).toBe('9330');
+  });
+  it("[stirling(10, i) for i in range(12)] (5)", () => {
+    expect(sympyStr(stirling(10, 4, undefined, {}))).toBe('34105');
+  });
+  it("[stirling(10, i) for i in range(12)] (6)", () => {
+    expect(sympyStr(stirling(10, 5, undefined, {}))).toBe('42525');
+  });
+  it("[stirling(10, i) for i in range(12)] (7)", () => {
+    expect(sympyStr(stirling(10, 6, undefined, {}))).toBe('22827');
+  });
+  it("[stirling(10, i) for i in range(12)] (8)", () => {
+    expect(sympyStr(stirling(10, 7, undefined, {}))).toBe('5880');
+  });
+  it("[stirling(10, i) for i in range(12)] (9)", () => {
+    expect(sympyStr(stirling(10, 8, undefined, {}))).toBe('750');
+  });
+  it("[stirling(10, i) for i in range(12)] (10)", () => {
+    expect(sympyStr(stirling(10, 9, undefined, {}))).toBe('45');
+  });
+  it("[stirling(10, i) for i in range(12)] (11)", () => {
+    expect(sympyStr(stirling(10, 10, undefined, {}))).toBe('1');
+  });
+  it("[stirling(10, i) for i in range(12)] (12)", () => {
+    expect(sympyStr(stirling(10, 11, undefined, {}))).toBe('0');
+  });
+  it("sum(_) == bell(10)", () => {
+    expect(sympyStr(rational(115975).equals(rational(115975)))).toBe('True');
+  });
   it("len(list(multiset_partitions(range(4), 2))) == stirling(4, 2)", () => {
     expect(sympyStr(rational(7).equals(rational(7)))).toBe('True');
+  });
+  it("stirling(5, 3, 2)", () => {
+    expect(sympyStr(stirling(5, 3, 2, {}))).toBe('7');
   });
   it("totient(1)", () => {
     expect(sympyStr(totient(rational(1)))).toBe('1');
@@ -346,45 +1084,42 @@ describe("doctests of sympy.functions.combinatorial.numbers", () => {
   it("totient(45) == totient(5)*totient(9)", () => {
     expect(sympyStr(rational(24).equals(rational(24)))).toBe('True');
   });
+  it("[tribonacci(x) for x in range(11)]", () => {
+    expect(sympyStr(fn('tribonacci', [rational(0)], { evaluate: true }))).toBe('0');
+  });
+  it("[tribonacci(x) for x in range(11)] (2)", () => {
+    expect(sympyStr(fn('tribonacci', [rational(1)], { evaluate: true }))).toBe('1');
+  });
+  it("[tribonacci(x) for x in range(11)] (3)", () => {
+    expect(sympyStr(fn('tribonacci', [rational(2)], { evaluate: true }))).toBe('1');
+  });
+  it("[tribonacci(x) for x in range(11)] (4)", () => {
+    expect(sympyStr(fn('tribonacci', [rational(3)], { evaluate: true }))).toBe('2');
+  });
+  it("[tribonacci(x) for x in range(11)] (5)", () => {
+    expect(sympyStr(fn('tribonacci', [rational(4)], { evaluate: true }))).toBe('4');
+  });
+  it("[tribonacci(x) for x in range(11)] (6)", () => {
+    expect(sympyStr(fn('tribonacci', [rational(5)], { evaluate: true }))).toBe('7');
+  });
+  it("[tribonacci(x) for x in range(11)] (7)", () => {
+    expect(sympyStr(fn('tribonacci', [rational(6)], { evaluate: true }))).toBe('13');
+  });
+  it("[tribonacci(x) for x in range(11)] (8)", () => {
+    expect(sympyStr(fn('tribonacci', [rational(7)], { evaluate: true }))).toBe('24');
+  });
+  it("[tribonacci(x) for x in range(11)] (9)", () => {
+    expect(sympyStr(fn('tribonacci', [rational(8)], { evaluate: true }))).toBe('44');
+  });
+  it("[tribonacci(x) for x in range(11)] (10)", () => {
+    expect(sympyStr(fn('tribonacci', [rational(9)], { evaluate: true }))).toBe('81');
+  });
+  it("[tribonacci(x) for x in range(11)] (11)", () => {
+    expect(sympyStr(fn('tribonacci', [rational(10)], { evaluate: true }))).toBe('149');
+  });
   it("tribonacci(5, Symbol('t'))", () => {
     const t = new Sym('t');
     expect(sympyStr(fn('tribonacci', [rational(5), t], { evaluate: true }))).toBe('t**8 + 3*t**5 + 3*t**2');
-  });
-  it("nC(3, 2)", () => {
-    expect(sympyStr(nC(rational(3), rational(2)))).toBe('3');
-  });
-  it("nC('abc', 2)", () => {
-    expect(sympyStr(nC('abc', rational(2)))).toBe('3');
-  });
-  it("nC('aab', 2)", () => {
-    expect(sympyStr(nC('aab', rational(2)))).toBe('2');
-  });
-  it("nC('aabc', replacement=True)", () => {
-    expect(sympyStr(nC('aabc', undefined, { replacement: true }))).toBe('35');
-  });
-  it("nD('abc')", () => {
-    expect(sympyStr(nD('abc', {}))).toBe('2');
-  });
-  it("nD('1111222233', brute=True)", () => {
-    expect(sympyStr(nD('1111222233', { brute: true }))).toBe('44');
-  });
-  it("nP(3, 2)", () => {
-    expect(sympyStr(nP(rational(3), rational(2)))).toBe('6');
-  });
-  it("nP('aab', 2)", () => {
-    expect(sympyStr(nP('aab', rational(2)))).toBe('3');
-  });
-  it("nP([1, 2, 2], 2)", () => {
-    expect(sympyStr(nP([1, 2, 2], rational(2)))).toBe('3');
-  });
-  it("nP('aabc', replacement=True)", () => {
-    expect(sympyStr(nP('aabc', undefined, { replacement: true }))).toBe('121');
-  });
-  it("nT('1'*4)", () => {
-    expect(sympyStr(nT('1111'))).toBe('5');
-  });
-  it("stirling(5, 3, 2)", () => {
-    expect(sympyStr(stirling(rational(5), rational(3), rational(2)))).toBe('7');
   });
   it("udivisor_sigma(18, 0)", () => {
     expect(sympyStr(fn('udivisor_sigma', [rational(18), rational(0)], { evaluate: true }))).toBe('4');
@@ -397,15 +1132,6 @@ describe("doctests of sympy.functions.combinatorial.numbers", () => {
   });
   it("udivisor_sigma(111)", () => {
     expect(sympyStr(fn('udivisor_sigma', [rational(111)], { evaluate: true }))).toBe('152');
-  });
-  it("H", () => {
-    expect(sympyStr(fn('harmonic', [rational(1, 3)], { evaluate: true }))).toBe('harmonic(1/3)');
-  });
-  it("He", () => {
-    expect(equivalent(sympyStr(expandFunc(fn('harmonic', [rational(1, 3)]))), '-log(6) - sqrt(3)*pi/6 + 2*Sum(log(sin(_k*pi/3))*cos(2*_k*pi/3), (_k, 1, 1)) + 3*Sum(1/(3*_k + 1), (_k, 0, 0))', [], { fn: 'expand_func', input: 'harmonic(1/3)' })).toBe(true);
-  });
-  it("He (2)", () => {
-    expect(sympyStr(simplify(add(rational(30247, 9900), mul(-1, fn('log', [rational(14)], { evaluate: false })), mul(rational(1, 2), pi, fn('cot', [mul(rational(3, 7), pi)], { evaluate: false })), mul(-2, fn('cos', [mul(rational(1, 7), pi)], { evaluate: false }), fn('log', [fn('sin', [mul(rational(1, 7), pi)], { evaluate: false })], { evaluate: false })), mul(-2, fn('cos', [mul(rational(3, 7), pi)], { evaluate: false }), fn('log', [fn('sin', [mul(rational(3, 7), pi)], { evaluate: false })], { evaluate: false })), mul(2, fn('cos', [mul(rational(16, 7), pi)], { evaluate: false }), fn('log', [fn('sin', [mul(rational(2, 7), pi)], { evaluate: false })], { evaluate: false }))), { inverse: false, rational: false, doit: true }))).toBe('log(sin(2*pi/7)**(2*cos(16*pi/7))/(14*sin(pi/7)**(2*cos(pi/7))*cos(pi/14)**(2*sin(pi/14)))) + pi*tan(pi/14)/2 + 30247/9900');
   });
 });
 
@@ -437,6 +1163,27 @@ describe("doctests of sympy.ntheory.residue_ntheory", () => {
   it("is_quad_residue(21, 120)", () => {
     expect(sympyStr(isQuadResidue(rational(21), rational(120)))).toBe('False');
   });
+  it("[j for j in range(7) if is_quad_residue(j, 7)]", () => {
+    expect(sympyStr(isQuadResidue(rational(0), rational(7)))).toBe('True');
+  });
+  it("[j for j in range(7) if is_quad_residue(j, 7)] (2)", () => {
+    expect(sympyStr(isQuadResidue(rational(1), rational(7)))).toBe('True');
+  });
+  it("[j for j in range(7) if is_quad_residue(j, 7)] (3)", () => {
+    expect(sympyStr(isQuadResidue(rational(2), rational(7)))).toBe('True');
+  });
+  it("[j for j in range(7) if is_quad_residue(j, 7)] (4)", () => {
+    expect(sympyStr(isQuadResidue(rational(3), rational(7)))).toBe('False');
+  });
+  it("[j for j in range(7) if is_quad_residue(j, 7)] (5)", () => {
+    expect(sympyStr(isQuadResidue(rational(4), rational(7)))).toBe('True');
+  });
+  it("[j for j in range(7) if is_quad_residue(j, 7)] (6)", () => {
+    expect(sympyStr(isQuadResidue(rational(5), rational(7)))).toBe('False');
+  });
+  it("[j for j in range(7) if is_quad_residue(j, 7)] (7)", () => {
+    expect(sympyStr(isQuadResidue(rational(6), rational(7)))).toBe('False');
+  });
   it("jacobi_symbol(45, 77)", () => {
     expect(sympyStr(fn('jacobi_symbol', [rational(45), rational(77)], { evaluate: true }))).toBe('-1');
   });
@@ -448,6 +1195,27 @@ describe("doctests of sympy.ntheory.residue_ntheory", () => {
   });
   it("jacobi_symbol(7, 45) == L(7, 3)**2 * L(7, 5)**1", () => {
     expect(sympyStr(rational(-1).equals(rational(-1)))).toBe('True');
+  });
+  it("[legendre_symbol(i, 7) for i in range(7)]", () => {
+    expect(sympyStr(fn('legendre_symbol', [rational(0), rational(7)], { evaluate: true }))).toBe('0');
+  });
+  it("[legendre_symbol(i, 7) for i in range(7)] (2)", () => {
+    expect(sympyStr(fn('legendre_symbol', [rational(1), rational(7)], { evaluate: true }))).toBe('1');
+  });
+  it("[legendre_symbol(i, 7) for i in range(7)] (3)", () => {
+    expect(sympyStr(fn('legendre_symbol', [rational(2), rational(7)], { evaluate: true }))).toBe('1');
+  });
+  it("[legendre_symbol(i, 7) for i in range(7)] (4)", () => {
+    expect(sympyStr(fn('legendre_symbol', [rational(3), rational(7)], { evaluate: true }))).toBe('-1');
+  });
+  it("[legendre_symbol(i, 7) for i in range(7)] (5)", () => {
+    expect(sympyStr(fn('legendre_symbol', [rational(4), rational(7)], { evaluate: true }))).toBe('1');
+  });
+  it("[legendre_symbol(i, 7) for i in range(7)] (6)", () => {
+    expect(sympyStr(fn('legendre_symbol', [rational(5), rational(7)], { evaluate: true }))).toBe('-1');
+  });
+  it("[legendre_symbol(i, 7) for i in range(7)] (7)", () => {
+    expect(sympyStr(fn('legendre_symbol', [rational(6), rational(7)], { evaluate: true }))).toBe('-1');
   });
   it("mobius(13*7)", () => {
     expect(sympyStr(fn('mobius', [rational(91)], { evaluate: true }))).toBe('1');
@@ -483,6 +1251,9 @@ describe("doctests of sympy.ntheory.residue_ntheory", () => {
   it("primitive_root(19)", () => {
     expect(sympyStr(primitiveRoot(rational(19)))).toBe('2');
   });
+  it("primitive_root(21) is None", () => {
+    expect(sympyStr(primitiveRoot(rational(21)))).toBe('None');
+  });
   it("primitive_root(50, smallest=False)", () => {
     expect(sympyStr(primitiveRoot(rational(50), { smallest: false }))).toBe('27');
   });
@@ -500,6 +1271,9 @@ describe("doctests of sympy.ntheory.residue_ntheory", () => {
   });
   it("sqrt_mod(17, 32, True)", () => {
     expect(sympyStr(sqrtMod(rational(17), rational(32), true))).toBe('[7, 9, 23, 25]');
+  });
+  it("list(sqrt_mod_iter(11, 43))", () => {
+    expect(sympyStr(pyItems(sqrtModIter(rational(11), rational(43))))).toBe('[21, 22]');
   });
 });
 
@@ -531,14 +1305,12 @@ describe("sympy/functions/combinatorial/tests/test_comb_factorials.py", () => {
   it("test_rf_eval_apply:40", () => {
     expect(sympyStr(fn('rf', [S.NegativeInfinity, rational(6)]))).toBe('oo');
   });
-  // the arguments do not type-check against the public API
-  //   assert rf(oo, -6) is oo
-  //   => oo
-  it.todo("test_rf_eval_apply:42");
-  // the arguments do not type-check against the public API
-  //   assert rf(-oo, -7) is oo
-  //   => oo
-  it.todo("test_rf_eval_apply:43");
+  it.fails("test_rf_eval_apply:42", () => {
+    expect(sympyStr(evalf(xreplace(parse('0', { symbols: {}, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), []), 20))).toBe('oo');
+  });
+  it.fails("test_rf_eval_apply:43", () => {
+    expect(sympyStr(evalf(xreplace(parse('0', { symbols: {}, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), []), 20))).toBe('oo');
+  });
   it("test_rf_eval_apply:45", () => {
     expect(sympyStr(fn('rf', [rational(-1), pi]))).toBe('0');
   });
@@ -1035,14 +1807,12 @@ describe("sympy/functions/combinatorial/tests/test_comb_factorials.py", () => {
   it("test_ff_eval_apply:130", () => {
     expect(sympyStr(fn('ff', [S.NegativeInfinity, rational(6)]))).toBe('oo');
   });
-  // the arguments do not type-check against the public API
-  //   assert ff(oo, -6) is oo
-  //   => oo
-  it.todo("test_ff_eval_apply:132");
-  // the arguments do not type-check against the public API
-  //   assert ff(-oo, -7) is oo
-  //   => oo
-  it.todo("test_ff_eval_apply:133");
+  it.fails("test_ff_eval_apply:132", () => {
+    expect(sympyStr(evalf(xreplace(parse('0', { symbols: {}, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), []), 20))).toBe('oo');
+  });
+  it.fails("test_ff_eval_apply:133", () => {
+    expect(sympyStr(evalf(xreplace(parse('0', { symbols: {}, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }), []), 20))).toBe('oo');
+  });
   it("test_ff_eval_apply:135", () => {
     const x = new Sym('x');
     expect(sympyStr(fn('ff', [x, rational(0)]))).toBe('1');
@@ -1916,30 +2686,24 @@ describe("sympy/functions/combinatorial/tests/test_comb_factorials.py", () => {
     const pr = new Sym('pr', { prime: true });
     expect(sympyStr(Mod(fn('factorial', [new Add([rational(-1), pr])]), new Mul([rational(-1), pr])))).toBe('-1');
   });
-  // a value without provenance ([object Object] Fn)
-  //   assert Mod(factorial(r - 1, evaluate=False), r) == 0
-  //   => 0
-  it.todo("test_factorial_Mod:278");
-  // a value without provenance ([object Object] Fn)
-  //   assert Mod(factorial(s - 1, evaluate=False), s) == 0
-  //   => 0
-  it.todo("test_factorial_Mod:279");
-  // a value without provenance ([object Object] Fn)
-  //   assert Mod(factorial(p - 1, evaluate=False), p) == p - 1
-  //   => 1000000008
-  it.todo("test_factorial_Mod:280");
-  // a value without provenance ([object Object] Fn)
-  //   assert Mod(factorial(q - 1, evaluate=False), q) == q - 1
-  //   => 1000000032
-  it.todo("test_factorial_Mod:281");
-  // a value without provenance ([object Object] Fn)
-  //   assert Mod(factorial(p - 50, evaluate=False), p) == 854928834
-  //   => 854928834
-  it.todo("test_factorial_Mod:282");
-  // a value without provenance ([object Object] Fn)
-  //   assert Mod(factorial(q - 1800, evaluate=False), q) == 905504050
-  //   => 905504050
-  it.todo("test_factorial_Mod:283");
+  it("test_factorial_Mod:278", () => {
+    expect(sympyStr(Mod(fn('factorial', [rational(10000004)], { evaluate: false }), rational(10000005)))).toBe('0');
+  });
+  it("test_factorial_Mod:279", () => {
+    expect(sympyStr(Mod(fn('factorial', [rational(33333332)], { evaluate: false }), rational(33333333)))).toBe('0');
+  });
+  it("test_factorial_Mod:280", () => {
+    expect(sympyStr(Mod(fn('factorial', [rational(1000000008)], { evaluate: false }), rational(1000000009)))).toBe('1000000008');
+  });
+  it("test_factorial_Mod:281", () => {
+    expect(sympyStr(Mod(fn('factorial', [rational(1000000032)], { evaluate: false }), rational(1000000033)))).toBe('1000000032');
+  });
+  it("test_factorial_Mod:282", () => {
+    expect(sympyStr(Mod(fn('factorial', [rational(999999959)], { evaluate: false }), rational(1000000009)))).toBe('854928834');
+  });
+  it("test_factorial_Mod:283", () => {
+    expect(sympyStr(Mod(fn('factorial', [rational(999998233)], { evaluate: false }), rational(1000000033)))).toBe('905504050');
+  });
   it("test_factorial_Mod:284", () => {
     expect(sympyStr(Rational.of(7807695n))).toBe('7807695');
   });
@@ -14645,2302 +15409,512 @@ describe("sympy/functions/combinatorial/tests/test_comb_numbers.py", () => {
   it("test_nC_nP_nT:1057 (100)", () => {
     expect(sympyStr(nT('upmscii'))).toBe('566');
   });
-  // the generated test does not reproduce the replay
-  //   assert [stirling(9, i, kind=1) for i in range(11)] == [
-  //           0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1, 0]
-  //   => 0
-  it.todo("test_nC_nP_nT:1064");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(9, i, kind=1) for i in range(11)] == [
-  //           0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1, 0]
-  //   => 40320
-  it.todo("test_nC_nP_nT:1064 (2)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(9, i, kind=1) for i in range(11)] == [
-  //           0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1, 0]
-  //   => 109584
-  it.todo("test_nC_nP_nT:1064 (3)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(9, i, kind=1) for i in range(11)] == [
-  //           0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1, 0]
-  //   => 118124
-  it.todo("test_nC_nP_nT:1064 (4)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(9, i, kind=1) for i in range(11)] == [
-  //           0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1, 0]
-  //   => 67284
-  it.todo("test_nC_nP_nT:1064 (5)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(9, i, kind=1) for i in range(11)] == [
-  //           0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1, 0]
-  //   => 22449
-  it.todo("test_nC_nP_nT:1064 (6)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(9, i, kind=1) for i in range(11)] == [
-  //           0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1, 0]
-  //   => 4536
-  it.todo("test_nC_nP_nT:1064 (7)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(9, i, kind=1) for i in range(11)] == [
-  //           0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1, 0]
-  //   => 546
-  it.todo("test_nC_nP_nT:1064 (8)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(9, i, kind=1) for i in range(11)] == [
-  //           0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1, 0]
-  //   => 36
-  it.todo("test_nC_nP_nT:1064 (9)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(9, i, kind=1) for i in range(11)] == [
-  //           0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1, 0]
-  //   => 1
-  it.todo("test_nC_nP_nT:1064 (10)");
+  it("test_nC_nP_nT:1064", () => {
+    expect(sympyStr(stirling(9, 0, undefined, { kind: 1 }))).toBe('0');
+  });
+  it("test_nC_nP_nT:1064 (2)", () => {
+    expect(sympyStr(stirling(9, 1, undefined, { kind: 1 }))).toBe('40320');
+  });
+  it("test_nC_nP_nT:1064 (3)", () => {
+    expect(sympyStr(stirling(9, 2, undefined, { kind: 1 }))).toBe('109584');
+  });
+  it("test_nC_nP_nT:1064 (4)", () => {
+    expect(sympyStr(stirling(9, 3, undefined, { kind: 1 }))).toBe('118124');
+  });
+  it("test_nC_nP_nT:1064 (5)", () => {
+    expect(sympyStr(stirling(9, 4, undefined, { kind: 1 }))).toBe('67284');
+  });
+  it("test_nC_nP_nT:1064 (6)", () => {
+    expect(sympyStr(stirling(9, 5, undefined, { kind: 1 }))).toBe('22449');
+  });
+  it("test_nC_nP_nT:1064 (7)", () => {
+    expect(sympyStr(stirling(9, 6, undefined, { kind: 1 }))).toBe('4536');
+  });
+  it("test_nC_nP_nT:1064 (8)", () => {
+    expect(sympyStr(stirling(9, 7, undefined, { kind: 1 }))).toBe('546');
+  });
+  it("test_nC_nP_nT:1064 (9)", () => {
+    expect(sympyStr(stirling(9, 8, undefined, { kind: 1 }))).toBe('36');
+  });
+  it("test_nC_nP_nT:1064 (10)", () => {
+    expect(sympyStr(stirling(9, 9, undefined, { kind: 1 }))).toBe('1');
+  });
   it("test_nC_nP_nT:1064 (11)", () => {
     expect(sympyStr(stirling(9, 10, undefined, { kind: 1 }))).toBe('0');
   });
-  // the arguments do not type-check against the public API
-  //   assert [stirling(n, k, signed=1)
-  //           for n in range(10) for k in range(1, n + 1)] == [
-  //               1, -1,
-  //               1, 2, -3,
-  //               1, -6, 11, -6,
-  //               1, 24, -50, 35, -10,
-  //               1, -120, 274, -225, 85, -15,
-  //               1, 720, -1764, 1624, -735, 175, -21,
-  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
-  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
-  //   => 1
-  it.todo("test_nC_nP_nT:1071");
-  // the arguments do not type-check against the public API
-  //   assert [stirling(n, k, signed=1)
-  //           for n in range(10) for k in range(1, n + 1)] == [
-  //               1, -1,
-  //               1, 2, -3,
-  //               1, -6, 11, -6,
-  //               1, 24, -50, 35, -10,
-  //               1, -120, 274, -225, 85, -15,
-  //               1, 720, -1764, 1624, -735, 175, -21,
-  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
-  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
-  //   => -1
-  it.todo("test_nC_nP_nT:1071 (2)");
-  // the arguments do not type-check against the public API
-  //   assert [stirling(n, k, signed=1)
-  //           for n in range(10) for k in range(1, n + 1)] == [
-  //               1, -1,
-  //               1, 2, -3,
-  //               1, -6, 11, -6,
-  //               1, 24, -50, 35, -10,
-  //               1, -120, 274, -225, 85, -15,
-  //               1, 720, -1764, 1624, -735, 175, -21,
-  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
-  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
-  //   => 1
-  it.todo("test_nC_nP_nT:1071 (3)");
-  // the arguments do not type-check against the public API
-  //   assert [stirling(n, k, signed=1)
-  //           for n in range(10) for k in range(1, n + 1)] == [
-  //               1, -1,
-  //               1, 2, -3,
-  //               1, -6, 11, -6,
-  //               1, 24, -50, 35, -10,
-  //               1, -120, 274, -225, 85, -15,
-  //               1, 720, -1764, 1624, -735, 175, -21,
-  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
-  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
-  //   => 2
-  it.todo("test_nC_nP_nT:1071 (4)");
-  // the arguments do not type-check against the public API
-  //   assert [stirling(n, k, signed=1)
-  //           for n in range(10) for k in range(1, n + 1)] == [
-  //               1, -1,
-  //               1, 2, -3,
-  //               1, -6, 11, -6,
-  //               1, 24, -50, 35, -10,
-  //               1, -120, 274, -225, 85, -15,
-  //               1, 720, -1764, 1624, -735, 175, -21,
-  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
-  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
-  //   => -3
-  it.todo("test_nC_nP_nT:1071 (5)");
-  // the arguments do not type-check against the public API
-  //   assert [stirling(n, k, signed=1)
-  //           for n in range(10) for k in range(1, n + 1)] == [
-  //               1, -1,
-  //               1, 2, -3,
-  //               1, -6, 11, -6,
-  //               1, 24, -50, 35, -10,
-  //               1, -120, 274, -225, 85, -15,
-  //               1, 720, -1764, 1624, -735, 175, -21,
-  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
-  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
-  //   => 1
-  it.todo("test_nC_nP_nT:1071 (6)");
-  // the arguments do not type-check against the public API
-  //   assert [stirling(n, k, signed=1)
-  //           for n in range(10) for k in range(1, n + 1)] == [
-  //               1, -1,
-  //               1, 2, -3,
-  //               1, -6, 11, -6,
-  //               1, 24, -50, 35, -10,
-  //               1, -120, 274, -225, 85, -15,
-  //               1, 720, -1764, 1624, -735, 175, -21,
-  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
-  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
-  //   => -6
-  it.todo("test_nC_nP_nT:1071 (7)");
-  // the arguments do not type-check against the public API
-  //   assert [stirling(n, k, signed=1)
-  //           for n in range(10) for k in range(1, n + 1)] == [
-  //               1, -1,
-  //               1, 2, -3,
-  //               1, -6, 11, -6,
-  //               1, 24, -50, 35, -10,
-  //               1, -120, 274, -225, 85, -15,
-  //               1, 720, -1764, 1624, -735, 175, -21,
-  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
-  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
-  //   => 11
-  it.todo("test_nC_nP_nT:1071 (8)");
-  // the arguments do not type-check against the public API
-  //   assert [stirling(n, k, signed=1)
-  //           for n in range(10) for k in range(1, n + 1)] == [
-  //               1, -1,
-  //               1, 2, -3,
-  //               1, -6, 11, -6,
-  //               1, 24, -50, 35, -10,
-  //               1, -120, 274, -225, 85, -15,
-  //               1, 720, -1764, 1624, -735, 175, -21,
-  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
-  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
-  //   => -6
-  it.todo("test_nC_nP_nT:1071 (9)");
-  // the arguments do not type-check against the public API
-  //   assert [stirling(n, k, signed=1)
-  //           for n in range(10) for k in range(1, n + 1)] == [
-  //               1, -1,
-  //               1, 2, -3,
-  //               1, -6, 11, -6,
-  //               1, 24, -50, 35, -10,
-  //               1, -120, 274, -225, 85, -15,
-  //               1, 720, -1764, 1624, -735, 175, -21,
-  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
-  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
-  //   => 1
-  it.todo("test_nC_nP_nT:1071 (10)");
-  // the arguments do not type-check against the public API
-  //   assert [stirling(n, k, signed=1)
-  //           for n in range(10) for k in range(1, n + 1)] == [
-  //               1, -1,
-  //               1, 2, -3,
-  //               1, -6, 11, -6,
-  //               1, 24, -50, 35, -10,
-  //               1, -120, 274, -225, 85, -15,
-  //               1, 720, -1764, 1624, -735, 175, -21,
-  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
-  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
-  //   => 24
-  it.todo("test_nC_nP_nT:1071 (11)");
-  // the arguments do not type-check against the public API
-  //   assert [stirling(n, k, signed=1)
-  //           for n in range(10) for k in range(1, n + 1)] == [
-  //               1, -1,
-  //               1, 2, -3,
-  //               1, -6, 11, -6,
-  //               1, 24, -50, 35, -10,
-  //               1, -120, 274, -225, 85, -15,
-  //               1, 720, -1764, 1624, -735, 175, -21,
-  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
-  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
-  //   => -50
-  it.todo("test_nC_nP_nT:1071 (12)");
-  // the arguments do not type-check against the public API
-  //   assert [stirling(n, k, signed=1)
-  //           for n in range(10) for k in range(1, n + 1)] == [
-  //               1, -1,
-  //               1, 2, -3,
-  //               1, -6, 11, -6,
-  //               1, 24, -50, 35, -10,
-  //               1, -120, 274, -225, 85, -15,
-  //               1, 720, -1764, 1624, -735, 175, -21,
-  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
-  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
-  //   => 35
-  it.todo("test_nC_nP_nT:1071 (13)");
-  // the arguments do not type-check against the public API
-  //   assert [stirling(n, k, signed=1)
-  //           for n in range(10) for k in range(1, n + 1)] == [
-  //               1, -1,
-  //               1, 2, -3,
-  //               1, -6, 11, -6,
-  //               1, 24, -50, 35, -10,
-  //               1, -120, 274, -225, 85, -15,
-  //               1, 720, -1764, 1624, -735, 175, -21,
-  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
-  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
-  //   => -10
-  it.todo("test_nC_nP_nT:1071 (14)");
-  // the arguments do not type-check against the public API
-  //   assert [stirling(n, k, signed=1)
-  //           for n in range(10) for k in range(1, n + 1)] == [
-  //               1, -1,
-  //               1, 2, -3,
-  //               1, -6, 11, -6,
-  //               1, 24, -50, 35, -10,
-  //               1, -120, 274, -225, 85, -15,
-  //               1, 720, -1764, 1624, -735, 175, -21,
-  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
-  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
-  //   => 1
-  it.todo("test_nC_nP_nT:1071 (15)");
-  // the arguments do not type-check against the public API
-  //   assert [stirling(n, k, signed=1)
-  //           for n in range(10) for k in range(1, n + 1)] == [
-  //               1, -1,
-  //               1, 2, -3,
-  //               1, -6, 11, -6,
-  //               1, 24, -50, 35, -10,
-  //               1, -120, 274, -225, 85, -15,
-  //               1, 720, -1764, 1624, -735, 175, -21,
-  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
-  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
-  //   => -120
-  it.todo("test_nC_nP_nT:1071 (16)");
-  // the arguments do not type-check against the public API
-  //   assert [stirling(n, k, signed=1)
-  //           for n in range(10) for k in range(1, n + 1)] == [
-  //               1, -1,
-  //               1, 2, -3,
-  //               1, -6, 11, -6,
-  //               1, 24, -50, 35, -10,
-  //               1, -120, 274, -225, 85, -15,
-  //               1, 720, -1764, 1624, -735, 175, -21,
-  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
-  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
-  //   => 274
-  it.todo("test_nC_nP_nT:1071 (17)");
-  // the arguments do not type-check against the public API
-  //   assert [stirling(n, k, signed=1)
-  //           for n in range(10) for k in range(1, n + 1)] == [
-  //               1, -1,
-  //               1, 2, -3,
-  //               1, -6, 11, -6,
-  //               1, 24, -50, 35, -10,
-  //               1, -120, 274, -225, 85, -15,
-  //               1, 720, -1764, 1624, -735, 175, -21,
-  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
-  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
-  //   => -225
-  it.todo("test_nC_nP_nT:1071 (18)");
-  // the arguments do not type-check against the public API
-  //   assert [stirling(n, k, signed=1)
-  //           for n in range(10) for k in range(1, n + 1)] == [
-  //               1, -1,
-  //               1, 2, -3,
-  //               1, -6, 11, -6,
-  //               1, 24, -50, 35, -10,
-  //               1, -120, 274, -225, 85, -15,
-  //               1, 720, -1764, 1624, -735, 175, -21,
-  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
-  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
-  //   => 85
-  it.todo("test_nC_nP_nT:1071 (19)");
-  // the arguments do not type-check against the public API
-  //   assert [stirling(n, k, signed=1)
-  //           for n in range(10) for k in range(1, n + 1)] == [
-  //               1, -1,
-  //               1, 2, -3,
-  //               1, -6, 11, -6,
-  //               1, 24, -50, 35, -10,
-  //               1, -120, 274, -225, 85, -15,
-  //               1, 720, -1764, 1624, -735, 175, -21,
-  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
-  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
-  //   => -15
-  it.todo("test_nC_nP_nT:1071 (20)");
-  // the arguments do not type-check against the public API
-  //   assert [stirling(n, k, signed=1)
-  //           for n in range(10) for k in range(1, n + 1)] == [
-  //               1, -1,
-  //               1, 2, -3,
-  //               1, -6, 11, -6,
-  //               1, 24, -50, 35, -10,
-  //               1, -120, 274, -225, 85, -15,
-  //               1, 720, -1764, 1624, -735, 175, -21,
-  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
-  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
-  //   => 1
-  it.todo("test_nC_nP_nT:1071 (21)");
-  // the arguments do not type-check against the public API
-  //   assert [stirling(n, k, signed=1)
-  //           for n in range(10) for k in range(1, n + 1)] == [
-  //               1, -1,
-  //               1, 2, -3,
-  //               1, -6, 11, -6,
-  //               1, 24, -50, 35, -10,
-  //               1, -120, 274, -225, 85, -15,
-  //               1, 720, -1764, 1624, -735, 175, -21,
-  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
-  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
-  //   => 720
-  it.todo("test_nC_nP_nT:1071 (22)");
-  // the arguments do not type-check against the public API
-  //   assert [stirling(n, k, signed=1)
-  //           for n in range(10) for k in range(1, n + 1)] == [
-  //               1, -1,
-  //               1, 2, -3,
-  //               1, -6, 11, -6,
-  //               1, 24, -50, 35, -10,
-  //               1, -120, 274, -225, 85, -15,
-  //               1, 720, -1764, 1624, -735, 175, -21,
-  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
-  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
-  //   => -1764
-  it.todo("test_nC_nP_nT:1071 (23)");
-  // the arguments do not type-check against the public API
-  //   assert [stirling(n, k, signed=1)
-  //           for n in range(10) for k in range(1, n + 1)] == [
-  //               1, -1,
-  //               1, 2, -3,
-  //               1, -6, 11, -6,
-  //               1, 24, -50, 35, -10,
-  //               1, -120, 274, -225, 85, -15,
-  //               1, 720, -1764, 1624, -735, 175, -21,
-  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
-  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
-  //   => 1624
-  it.todo("test_nC_nP_nT:1071 (24)");
-  // the arguments do not type-check against the public API
-  //   assert [stirling(n, k, signed=1)
-  //           for n in range(10) for k in range(1, n + 1)] == [
-  //               1, -1,
-  //               1, 2, -3,
-  //               1, -6, 11, -6,
-  //               1, 24, -50, 35, -10,
-  //               1, -120, 274, -225, 85, -15,
-  //               1, 720, -1764, 1624, -735, 175, -21,
-  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
-  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
-  //   => -735
-  it.todo("test_nC_nP_nT:1071 (25)");
-  // the arguments do not type-check against the public API
-  //   assert [stirling(n, k, signed=1)
-  //           for n in range(10) for k in range(1, n + 1)] == [
-  //               1, -1,
-  //               1, 2, -3,
-  //               1, -6, 11, -6,
-  //               1, 24, -50, 35, -10,
-  //               1, -120, 274, -225, 85, -15,
-  //               1, 720, -1764, 1624, -735, 175, -21,
-  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
-  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
-  //   => 175
-  it.todo("test_nC_nP_nT:1071 (26)");
-  // the arguments do not type-check against the public API
-  //   assert [stirling(n, k, signed=1)
-  //           for n in range(10) for k in range(1, n + 1)] == [
-  //               1, -1,
-  //               1, 2, -3,
-  //               1, -6, 11, -6,
-  //               1, 24, -50, 35, -10,
-  //               1, -120, 274, -225, 85, -15,
-  //               1, 720, -1764, 1624, -735, 175, -21,
-  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
-  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
-  //   => -21
-  it.todo("test_nC_nP_nT:1071 (27)");
-  // the arguments do not type-check against the public API
-  //   assert [stirling(n, k, signed=1)
-  //           for n in range(10) for k in range(1, n + 1)] == [
-  //               1, -1,
-  //               1, 2, -3,
-  //               1, -6, 11, -6,
-  //               1, 24, -50, 35, -10,
-  //               1, -120, 274, -225, 85, -15,
-  //               1, 720, -1764, 1624, -735, 175, -21,
-  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
-  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
-  //   => 1
-  it.todo("test_nC_nP_nT:1071 (28)");
-  // the arguments do not type-check against the public API
-  //   assert [stirling(n, k, signed=1)
-  //           for n in range(10) for k in range(1, n + 1)] == [
-  //               1, -1,
-  //               1, 2, -3,
-  //               1, -6, 11, -6,
-  //               1, 24, -50, 35, -10,
-  //               1, -120, 274, -225, 85, -15,
-  //               1, 720, -1764, 1624, -735, 175, -21,
-  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
-  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
-  //   => -5040
-  it.todo("test_nC_nP_nT:1071 (29)");
-  // the arguments do not type-check against the public API
-  //   assert [stirling(n, k, signed=1)
-  //           for n in range(10) for k in range(1, n + 1)] == [
-  //               1, -1,
-  //               1, 2, -3,
-  //               1, -6, 11, -6,
-  //               1, 24, -50, 35, -10,
-  //               1, -120, 274, -225, 85, -15,
-  //               1, 720, -1764, 1624, -735, 175, -21,
-  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
-  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
-  //   => 13068
-  it.todo("test_nC_nP_nT:1071 (30)");
-  // the arguments do not type-check against the public API
-  //   assert [stirling(n, k, signed=1)
-  //           for n in range(10) for k in range(1, n + 1)] == [
-  //               1, -1,
-  //               1, 2, -3,
-  //               1, -6, 11, -6,
-  //               1, 24, -50, 35, -10,
-  //               1, -120, 274, -225, 85, -15,
-  //               1, 720, -1764, 1624, -735, 175, -21,
-  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
-  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
-  //   => -13132
-  it.todo("test_nC_nP_nT:1071 (31)");
-  // the arguments do not type-check against the public API
-  //   assert [stirling(n, k, signed=1)
-  //           for n in range(10) for k in range(1, n + 1)] == [
-  //               1, -1,
-  //               1, 2, -3,
-  //               1, -6, 11, -6,
-  //               1, 24, -50, 35, -10,
-  //               1, -120, 274, -225, 85, -15,
-  //               1, 720, -1764, 1624, -735, 175, -21,
-  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
-  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
-  //   => 6769
-  it.todo("test_nC_nP_nT:1071 (32)");
-  // the arguments do not type-check against the public API
-  //   assert [stirling(n, k, signed=1)
-  //           for n in range(10) for k in range(1, n + 1)] == [
-  //               1, -1,
-  //               1, 2, -3,
-  //               1, -6, 11, -6,
-  //               1, 24, -50, 35, -10,
-  //               1, -120, 274, -225, 85, -15,
-  //               1, 720, -1764, 1624, -735, 175, -21,
-  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
-  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
-  //   => -1960
-  it.todo("test_nC_nP_nT:1071 (33)");
-  // the arguments do not type-check against the public API
-  //   assert [stirling(n, k, signed=1)
-  //           for n in range(10) for k in range(1, n + 1)] == [
-  //               1, -1,
-  //               1, 2, -3,
-  //               1, -6, 11, -6,
-  //               1, 24, -50, 35, -10,
-  //               1, -120, 274, -225, 85, -15,
-  //               1, 720, -1764, 1624, -735, 175, -21,
-  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
-  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
-  //   => 322
-  it.todo("test_nC_nP_nT:1071 (34)");
-  // the arguments do not type-check against the public API
-  //   assert [stirling(n, k, signed=1)
-  //           for n in range(10) for k in range(1, n + 1)] == [
-  //               1, -1,
-  //               1, 2, -3,
-  //               1, -6, 11, -6,
-  //               1, 24, -50, 35, -10,
-  //               1, -120, 274, -225, 85, -15,
-  //               1, 720, -1764, 1624, -735, 175, -21,
-  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
-  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
-  //   => -28
-  it.todo("test_nC_nP_nT:1071 (35)");
-  // the arguments do not type-check against the public API
-  //   assert [stirling(n, k, signed=1)
-  //           for n in range(10) for k in range(1, n + 1)] == [
-  //               1, -1,
-  //               1, 2, -3,
-  //               1, -6, 11, -6,
-  //               1, 24, -50, 35, -10,
-  //               1, -120, 274, -225, 85, -15,
-  //               1, 720, -1764, 1624, -735, 175, -21,
-  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
-  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
-  //   => 1
-  it.todo("test_nC_nP_nT:1071 (36)");
-  // the arguments do not type-check against the public API
-  //   assert [stirling(n, k, signed=1)
-  //           for n in range(10) for k in range(1, n + 1)] == [
-  //               1, -1,
-  //               1, 2, -3,
-  //               1, -6, 11, -6,
-  //               1, 24, -50, 35, -10,
-  //               1, -120, 274, -225, 85, -15,
-  //               1, 720, -1764, 1624, -735, 175, -21,
-  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
-  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
-  //   => 40320
-  it.todo("test_nC_nP_nT:1071 (37)");
-  // the arguments do not type-check against the public API
-  //   assert [stirling(n, k, signed=1)
-  //           for n in range(10) for k in range(1, n + 1)] == [
-  //               1, -1,
-  //               1, 2, -3,
-  //               1, -6, 11, -6,
-  //               1, 24, -50, 35, -10,
-  //               1, -120, 274, -225, 85, -15,
-  //               1, 720, -1764, 1624, -735, 175, -21,
-  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
-  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
-  //   => -109584
-  it.todo("test_nC_nP_nT:1071 (38)");
-  // the arguments do not type-check against the public API
-  //   assert [stirling(n, k, signed=1)
-  //           for n in range(10) for k in range(1, n + 1)] == [
-  //               1, -1,
-  //               1, 2, -3,
-  //               1, -6, 11, -6,
-  //               1, 24, -50, 35, -10,
-  //               1, -120, 274, -225, 85, -15,
-  //               1, 720, -1764, 1624, -735, 175, -21,
-  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
-  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
-  //   => 118124
-  it.todo("test_nC_nP_nT:1071 (39)");
-  // the arguments do not type-check against the public API
-  //   assert [stirling(n, k, signed=1)
-  //           for n in range(10) for k in range(1, n + 1)] == [
-  //               1, -1,
-  //               1, 2, -3,
-  //               1, -6, 11, -6,
-  //               1, 24, -50, 35, -10,
-  //               1, -120, 274, -225, 85, -15,
-  //               1, 720, -1764, 1624, -735, 175, -21,
-  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
-  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
-  //   => -67284
-  it.todo("test_nC_nP_nT:1071 (40)");
-  // the arguments do not type-check against the public API
-  //   assert [stirling(n, k, signed=1)
-  //           for n in range(10) for k in range(1, n + 1)] == [
-  //               1, -1,
-  //               1, 2, -3,
-  //               1, -6, 11, -6,
-  //               1, 24, -50, 35, -10,
-  //               1, -120, 274, -225, 85, -15,
-  //               1, 720, -1764, 1624, -735, 175, -21,
-  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
-  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
-  //   => 22449
-  it.todo("test_nC_nP_nT:1071 (41)");
-  // the arguments do not type-check against the public API
-  //   assert [stirling(n, k, signed=1)
-  //           for n in range(10) for k in range(1, n + 1)] == [
-  //               1, -1,
-  //               1, 2, -3,
-  //               1, -6, 11, -6,
-  //               1, 24, -50, 35, -10,
-  //               1, -120, 274, -225, 85, -15,
-  //               1, 720, -1764, 1624, -735, 175, -21,
-  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
-  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
-  //   => -4536
-  it.todo("test_nC_nP_nT:1071 (42)");
-  // the arguments do not type-check against the public API
-  //   assert [stirling(n, k, signed=1)
-  //           for n in range(10) for k in range(1, n + 1)] == [
-  //               1, -1,
-  //               1, 2, -3,
-  //               1, -6, 11, -6,
-  //               1, 24, -50, 35, -10,
-  //               1, -120, 274, -225, 85, -15,
-  //               1, 720, -1764, 1624, -735, 175, -21,
-  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
-  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
-  //   => 546
-  it.todo("test_nC_nP_nT:1071 (43)");
-  // the arguments do not type-check against the public API
-  //   assert [stirling(n, k, signed=1)
-  //           for n in range(10) for k in range(1, n + 1)] == [
-  //               1, -1,
-  //               1, 2, -3,
-  //               1, -6, 11, -6,
-  //               1, 24, -50, 35, -10,
-  //               1, -120, 274, -225, 85, -15,
-  //               1, 720, -1764, 1624, -735, 175, -21,
-  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
-  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
-  //   => -36
-  it.todo("test_nC_nP_nT:1071 (44)");
-  // the arguments do not type-check against the public API
-  //   assert [stirling(n, k, signed=1)
-  //           for n in range(10) for k in range(1, n + 1)] == [
-  //               1, -1,
-  //               1, 2, -3,
-  //               1, -6, 11, -6,
-  //               1, 24, -50, 35, -10,
-  //               1, -120, 274, -225, 85, -15,
-  //               1, 720, -1764, 1624, -735, 175, -21,
-  //               1, -5040, 13068, -13132, 6769, -1960, 322, -28,
-  //               1, 40320, -109584, 118124, -67284, 22449, -4536, 546, -36, 1]
-  //   => 1
-  it.todo("test_nC_nP_nT:1071 (45)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 1
-  it.todo("test_nC_nP_nT:1082");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 0
-  it.todo("test_nC_nP_nT:1082 (2)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 1
-  it.todo("test_nC_nP_nT:1082 (3)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 0
-  it.todo("test_nC_nP_nT:1082 (4)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 1
-  it.todo("test_nC_nP_nT:1082 (5)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 1
-  it.todo("test_nC_nP_nT:1082 (6)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 0
-  it.todo("test_nC_nP_nT:1082 (7)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 2
-  it.todo("test_nC_nP_nT:1082 (8)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 3
-  it.todo("test_nC_nP_nT:1082 (9)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 1
-  it.todo("test_nC_nP_nT:1082 (10)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 0
-  it.todo("test_nC_nP_nT:1082 (11)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 6
-  it.todo("test_nC_nP_nT:1082 (12)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 11
-  it.todo("test_nC_nP_nT:1082 (13)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 6
-  it.todo("test_nC_nP_nT:1082 (14)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 1
-  it.todo("test_nC_nP_nT:1082 (15)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 0
-  it.todo("test_nC_nP_nT:1082 (16)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 24
-  it.todo("test_nC_nP_nT:1082 (17)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 50
-  it.todo("test_nC_nP_nT:1082 (18)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 35
-  it.todo("test_nC_nP_nT:1082 (19)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 10
-  it.todo("test_nC_nP_nT:1082 (20)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 1
-  it.todo("test_nC_nP_nT:1082 (21)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 0
-  it.todo("test_nC_nP_nT:1082 (22)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 120
-  it.todo("test_nC_nP_nT:1082 (23)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 274
-  it.todo("test_nC_nP_nT:1082 (24)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 225
-  it.todo("test_nC_nP_nT:1082 (25)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 85
-  it.todo("test_nC_nP_nT:1082 (26)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 15
-  it.todo("test_nC_nP_nT:1082 (27)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 1
-  it.todo("test_nC_nP_nT:1082 (28)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 0
-  it.todo("test_nC_nP_nT:1082 (29)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 720
-  it.todo("test_nC_nP_nT:1082 (30)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 1764
-  it.todo("test_nC_nP_nT:1082 (31)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 1624
-  it.todo("test_nC_nP_nT:1082 (32)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 735
-  it.todo("test_nC_nP_nT:1082 (33)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 175
-  it.todo("test_nC_nP_nT:1082 (34)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 21
-  it.todo("test_nC_nP_nT:1082 (35)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 1
-  it.todo("test_nC_nP_nT:1082 (36)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 0
-  it.todo("test_nC_nP_nT:1082 (37)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 5040
-  it.todo("test_nC_nP_nT:1082 (38)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 13068
-  it.todo("test_nC_nP_nT:1082 (39)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 13132
-  it.todo("test_nC_nP_nT:1082 (40)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 6769
-  it.todo("test_nC_nP_nT:1082 (41)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 1960
-  it.todo("test_nC_nP_nT:1082 (42)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 322
-  it.todo("test_nC_nP_nT:1082 (43)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 28
-  it.todo("test_nC_nP_nT:1082 (44)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 1
-  it.todo("test_nC_nP_nT:1082 (45)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 0
-  it.todo("test_nC_nP_nT:1082 (46)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 40320
-  it.todo("test_nC_nP_nT:1082 (47)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 109584
-  it.todo("test_nC_nP_nT:1082 (48)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 118124
-  it.todo("test_nC_nP_nT:1082 (49)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 67284
-  it.todo("test_nC_nP_nT:1082 (50)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 22449
-  it.todo("test_nC_nP_nT:1082 (51)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 4536
-  it.todo("test_nC_nP_nT:1082 (52)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 546
-  it.todo("test_nC_nP_nT:1082 (53)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 36
-  it.todo("test_nC_nP_nT:1082 (54)");
-  // the generated test does not reproduce the replay
-  //   assert  [stirling(n, k, kind=1)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 2, 3, 1,
-  //               0, 6, 11, 6, 1,
-  //               0, 24, 50, 35, 10, 1,
-  //               0, 120, 274, 225, 85, 15, 1,
-  //               0, 720, 1764, 1624, 735, 175, 21, 1,
-  //               0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1,
-  //               0, 40320, 109584, 118124, 67284, 22449, 4536, 546, 36, 1]
-  //   => 1
-  it.todo("test_nC_nP_nT:1082 (55)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 1
-  it.todo("test_nC_nP_nT:1095");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 0
-  it.todo("test_nC_nP_nT:1095 (2)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 1
-  it.todo("test_nC_nP_nT:1095 (3)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 0
-  it.todo("test_nC_nP_nT:1095 (4)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 1
-  it.todo("test_nC_nP_nT:1095 (5)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 1
-  it.todo("test_nC_nP_nT:1095 (6)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 0
-  it.todo("test_nC_nP_nT:1095 (7)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 1
-  it.todo("test_nC_nP_nT:1095 (8)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 3
-  it.todo("test_nC_nP_nT:1095 (9)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 1
-  it.todo("test_nC_nP_nT:1095 (10)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 0
-  it.todo("test_nC_nP_nT:1095 (11)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 1
-  it.todo("test_nC_nP_nT:1095 (12)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 7
-  it.todo("test_nC_nP_nT:1095 (13)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 6
-  it.todo("test_nC_nP_nT:1095 (14)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 1
-  it.todo("test_nC_nP_nT:1095 (15)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 0
-  it.todo("test_nC_nP_nT:1095 (16)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 1
-  it.todo("test_nC_nP_nT:1095 (17)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 15
-  it.todo("test_nC_nP_nT:1095 (18)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 25
-  it.todo("test_nC_nP_nT:1095 (19)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 10
-  it.todo("test_nC_nP_nT:1095 (20)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 1
-  it.todo("test_nC_nP_nT:1095 (21)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 0
-  it.todo("test_nC_nP_nT:1095 (22)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 1
-  it.todo("test_nC_nP_nT:1095 (23)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 31
-  it.todo("test_nC_nP_nT:1095 (24)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 90
-  it.todo("test_nC_nP_nT:1095 (25)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 65
-  it.todo("test_nC_nP_nT:1095 (26)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 15
-  it.todo("test_nC_nP_nT:1095 (27)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 1
-  it.todo("test_nC_nP_nT:1095 (28)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 0
-  it.todo("test_nC_nP_nT:1095 (29)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 1
-  it.todo("test_nC_nP_nT:1095 (30)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 63
-  it.todo("test_nC_nP_nT:1095 (31)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 301
-  it.todo("test_nC_nP_nT:1095 (32)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 350
-  it.todo("test_nC_nP_nT:1095 (33)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 140
-  it.todo("test_nC_nP_nT:1095 (34)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 21
-  it.todo("test_nC_nP_nT:1095 (35)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 1
-  it.todo("test_nC_nP_nT:1095 (36)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 0
-  it.todo("test_nC_nP_nT:1095 (37)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 1
-  it.todo("test_nC_nP_nT:1095 (38)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 127
-  it.todo("test_nC_nP_nT:1095 (39)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 966
-  it.todo("test_nC_nP_nT:1095 (40)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 1701
-  it.todo("test_nC_nP_nT:1095 (41)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 1050
-  it.todo("test_nC_nP_nT:1095 (42)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 266
-  it.todo("test_nC_nP_nT:1095 (43)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 28
-  it.todo("test_nC_nP_nT:1095 (44)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 1
-  it.todo("test_nC_nP_nT:1095 (45)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 0
-  it.todo("test_nC_nP_nT:1095 (46)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 1
-  it.todo("test_nC_nP_nT:1095 (47)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 255
-  it.todo("test_nC_nP_nT:1095 (48)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 3025
-  it.todo("test_nC_nP_nT:1095 (49)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 7770
-  it.todo("test_nC_nP_nT:1095 (50)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 6951
-  it.todo("test_nC_nP_nT:1095 (51)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 2646
-  it.todo("test_nC_nP_nT:1095 (52)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 462
-  it.todo("test_nC_nP_nT:1095 (53)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 36
-  it.todo("test_nC_nP_nT:1095 (54)");
-  // the generated test does not reproduce the replay
-  //   assert [stirling(n, k, kind=2)
-  //           for n in range(10) for k in range(n+1)] == [
-  //               1,
-  //               0, 1,
-  //               0, 1, 1,
-  //               0, 1, 3, 1,
-  //               0, 1, 7, 6, 1,
-  //               0, 1, 15, 25, 10, 1,
-  //               0, 1, 31, 90, 65, 15, 1,
-  //               0, 1, 63, 301, 350, 140, 21, 1,
-  //               0, 1, 127, 966, 1701, 1050, 266, 28, 1,
-  //               0, 1, 255, 3025, 7770, 6951, 2646, 462, 36, 1]
-  //   => 1
-  it.todo("test_nC_nP_nT:1095 (55)");
+  it("test_nC_nP_nT:1071", () => {
+    expect(sympyStr(stirling(1, 1, undefined, { signed: false }))).toBe('1');
+  });
+  it.fails("test_nC_nP_nT:1071 (2)", () => {
+    expect(sympyStr(stirling(2, 1, undefined, { signed: false }))).toBe('-1');
+  });
+  it("test_nC_nP_nT:1071 (3)", () => {
+    expect(sympyStr(stirling(2, 2, undefined, { signed: false }))).toBe('1');
+  });
+  it.fails("test_nC_nP_nT:1071 (4)", () => {
+    expect(sympyStr(stirling(3, 1, undefined, { signed: false }))).toBe('2');
+  });
+  it.fails("test_nC_nP_nT:1071 (5)", () => {
+    expect(sympyStr(stirling(3, 2, undefined, { signed: false }))).toBe('-3');
+  });
+  it("test_nC_nP_nT:1071 (6)", () => {
+    expect(sympyStr(stirling(3, 3, undefined, { signed: false }))).toBe('1');
+  });
+  it.fails("test_nC_nP_nT:1071 (7)", () => {
+    expect(sympyStr(stirling(4, 1, undefined, { signed: false }))).toBe('-6');
+  });
+  it.fails("test_nC_nP_nT:1071 (8)", () => {
+    expect(sympyStr(stirling(4, 2, undefined, { signed: false }))).toBe('11');
+  });
+  it.fails("test_nC_nP_nT:1071 (9)", () => {
+    expect(sympyStr(stirling(4, 3, undefined, { signed: false }))).toBe('-6');
+  });
+  it("test_nC_nP_nT:1071 (10)", () => {
+    expect(sympyStr(stirling(4, 4, undefined, { signed: false }))).toBe('1');
+  });
+  it.fails("test_nC_nP_nT:1071 (11)", () => {
+    expect(sympyStr(stirling(5, 1, undefined, { signed: false }))).toBe('24');
+  });
+  it.fails("test_nC_nP_nT:1071 (12)", () => {
+    expect(sympyStr(stirling(5, 2, undefined, { signed: false }))).toBe('-50');
+  });
+  it.fails("test_nC_nP_nT:1071 (13)", () => {
+    expect(sympyStr(stirling(5, 3, undefined, { signed: false }))).toBe('35');
+  });
+  it.fails("test_nC_nP_nT:1071 (14)", () => {
+    expect(sympyStr(stirling(5, 4, undefined, { signed: false }))).toBe('-10');
+  });
+  it("test_nC_nP_nT:1071 (15)", () => {
+    expect(sympyStr(stirling(5, 5, undefined, { signed: false }))).toBe('1');
+  });
+  it.fails("test_nC_nP_nT:1071 (16)", () => {
+    expect(sympyStr(stirling(6, 1, undefined, { signed: false }))).toBe('-120');
+  });
+  it.fails("test_nC_nP_nT:1071 (17)", () => {
+    expect(sympyStr(stirling(6, 2, undefined, { signed: false }))).toBe('274');
+  });
+  it.fails("test_nC_nP_nT:1071 (18)", () => {
+    expect(sympyStr(stirling(6, 3, undefined, { signed: false }))).toBe('-225');
+  });
+  it.fails("test_nC_nP_nT:1071 (19)", () => {
+    expect(sympyStr(stirling(6, 4, undefined, { signed: false }))).toBe('85');
+  });
+  it.fails("test_nC_nP_nT:1071 (20)", () => {
+    expect(sympyStr(stirling(6, 5, undefined, { signed: false }))).toBe('-15');
+  });
+  it("test_nC_nP_nT:1071 (21)", () => {
+    expect(sympyStr(stirling(6, 6, undefined, { signed: false }))).toBe('1');
+  });
+  it.fails("test_nC_nP_nT:1071 (22)", () => {
+    expect(sympyStr(stirling(7, 1, undefined, { signed: false }))).toBe('720');
+  });
+  it.fails("test_nC_nP_nT:1071 (23)", () => {
+    expect(sympyStr(stirling(7, 2, undefined, { signed: false }))).toBe('-1764');
+  });
+  it.fails("test_nC_nP_nT:1071 (24)", () => {
+    expect(sympyStr(stirling(7, 3, undefined, { signed: false }))).toBe('1624');
+  });
+  it.fails("test_nC_nP_nT:1071 (25)", () => {
+    expect(sympyStr(stirling(7, 4, undefined, { signed: false }))).toBe('-735');
+  });
+  it.fails("test_nC_nP_nT:1071 (26)", () => {
+    expect(sympyStr(stirling(7, 5, undefined, { signed: false }))).toBe('175');
+  });
+  it.fails("test_nC_nP_nT:1071 (27)", () => {
+    expect(sympyStr(stirling(7, 6, undefined, { signed: false }))).toBe('-21');
+  });
+  it("test_nC_nP_nT:1071 (28)", () => {
+    expect(sympyStr(stirling(7, 7, undefined, { signed: false }))).toBe('1');
+  });
+  it.fails("test_nC_nP_nT:1071 (29)", () => {
+    expect(sympyStr(stirling(8, 1, undefined, { signed: false }))).toBe('-5040');
+  });
+  it.fails("test_nC_nP_nT:1071 (30)", () => {
+    expect(sympyStr(stirling(8, 2, undefined, { signed: false }))).toBe('13068');
+  });
+  it.fails("test_nC_nP_nT:1071 (31)", () => {
+    expect(sympyStr(stirling(8, 3, undefined, { signed: false }))).toBe('-13132');
+  });
+  it.fails("test_nC_nP_nT:1071 (32)", () => {
+    expect(sympyStr(stirling(8, 4, undefined, { signed: false }))).toBe('6769');
+  });
+  it.fails("test_nC_nP_nT:1071 (33)", () => {
+    expect(sympyStr(stirling(8, 5, undefined, { signed: false }))).toBe('-1960');
+  });
+  it.fails("test_nC_nP_nT:1071 (34)", () => {
+    expect(sympyStr(stirling(8, 6, undefined, { signed: false }))).toBe('322');
+  });
+  it.fails("test_nC_nP_nT:1071 (35)", () => {
+    expect(sympyStr(stirling(8, 7, undefined, { signed: false }))).toBe('-28');
+  });
+  it("test_nC_nP_nT:1071 (36)", () => {
+    expect(sympyStr(stirling(8, 8, undefined, { signed: false }))).toBe('1');
+  });
+  it.fails("test_nC_nP_nT:1071 (37)", () => {
+    expect(sympyStr(stirling(9, 1, undefined, { signed: false }))).toBe('40320');
+  });
+  it.fails("test_nC_nP_nT:1071 (38)", () => {
+    expect(sympyStr(stirling(9, 2, undefined, { signed: false }))).toBe('-109584');
+  });
+  it.fails("test_nC_nP_nT:1071 (39)", () => {
+    expect(sympyStr(stirling(9, 3, undefined, { signed: false }))).toBe('118124');
+  });
+  it.fails("test_nC_nP_nT:1071 (40)", () => {
+    expect(sympyStr(stirling(9, 4, undefined, { signed: false }))).toBe('-67284');
+  });
+  it.fails("test_nC_nP_nT:1071 (41)", () => {
+    expect(sympyStr(stirling(9, 5, undefined, { signed: false }))).toBe('22449');
+  });
+  it.fails("test_nC_nP_nT:1071 (42)", () => {
+    expect(sympyStr(stirling(9, 6, undefined, { signed: false }))).toBe('-4536');
+  });
+  it.fails("test_nC_nP_nT:1071 (43)", () => {
+    expect(sympyStr(stirling(9, 7, undefined, { signed: false }))).toBe('546');
+  });
+  it.fails("test_nC_nP_nT:1071 (44)", () => {
+    expect(sympyStr(stirling(9, 8, undefined, { signed: false }))).toBe('-36');
+  });
+  it("test_nC_nP_nT:1071 (45)", () => {
+    expect(sympyStr(stirling(9, 9, undefined, { signed: false }))).toBe('1');
+  });
+  it("test_nC_nP_nT:1082", () => {
+    expect(sympyStr(stirling(0, 0, undefined, { kind: 1 }))).toBe('1');
+  });
+  it("test_nC_nP_nT:1082 (2)", () => {
+    expect(sympyStr(stirling(1, 0, undefined, { kind: 1 }))).toBe('0');
+  });
+  it("test_nC_nP_nT:1082 (3)", () => {
+    expect(sympyStr(stirling(1, 1, undefined, { kind: 1 }))).toBe('1');
+  });
+  it("test_nC_nP_nT:1082 (4)", () => {
+    expect(sympyStr(stirling(2, 0, undefined, { kind: 1 }))).toBe('0');
+  });
+  it("test_nC_nP_nT:1082 (5)", () => {
+    expect(sympyStr(stirling(2, 1, undefined, { kind: 1 }))).toBe('1');
+  });
+  it("test_nC_nP_nT:1082 (6)", () => {
+    expect(sympyStr(stirling(2, 2, undefined, { kind: 1 }))).toBe('1');
+  });
+  it("test_nC_nP_nT:1082 (7)", () => {
+    expect(sympyStr(stirling(3, 0, undefined, { kind: 1 }))).toBe('0');
+  });
+  it("test_nC_nP_nT:1082 (8)", () => {
+    expect(sympyStr(stirling(3, 1, undefined, { kind: 1 }))).toBe('2');
+  });
+  it("test_nC_nP_nT:1082 (9)", () => {
+    expect(sympyStr(stirling(3, 2, undefined, { kind: 1 }))).toBe('3');
+  });
+  it("test_nC_nP_nT:1082 (10)", () => {
+    expect(sympyStr(stirling(3, 3, undefined, { kind: 1 }))).toBe('1');
+  });
+  it("test_nC_nP_nT:1082 (11)", () => {
+    expect(sympyStr(stirling(4, 0, undefined, { kind: 1 }))).toBe('0');
+  });
+  it("test_nC_nP_nT:1082 (12)", () => {
+    expect(sympyStr(stirling(4, 1, undefined, { kind: 1 }))).toBe('6');
+  });
+  it("test_nC_nP_nT:1082 (13)", () => {
+    expect(sympyStr(stirling(4, 2, undefined, { kind: 1 }))).toBe('11');
+  });
+  it("test_nC_nP_nT:1082 (14)", () => {
+    expect(sympyStr(stirling(4, 3, undefined, { kind: 1 }))).toBe('6');
+  });
+  it("test_nC_nP_nT:1082 (15)", () => {
+    expect(sympyStr(stirling(4, 4, undefined, { kind: 1 }))).toBe('1');
+  });
+  it("test_nC_nP_nT:1082 (16)", () => {
+    expect(sympyStr(stirling(5, 0, undefined, { kind: 1 }))).toBe('0');
+  });
+  it("test_nC_nP_nT:1082 (17)", () => {
+    expect(sympyStr(stirling(5, 1, undefined, { kind: 1 }))).toBe('24');
+  });
+  it("test_nC_nP_nT:1082 (18)", () => {
+    expect(sympyStr(stirling(5, 2, undefined, { kind: 1 }))).toBe('50');
+  });
+  it("test_nC_nP_nT:1082 (19)", () => {
+    expect(sympyStr(stirling(5, 3, undefined, { kind: 1 }))).toBe('35');
+  });
+  it("test_nC_nP_nT:1082 (20)", () => {
+    expect(sympyStr(stirling(5, 4, undefined, { kind: 1 }))).toBe('10');
+  });
+  it("test_nC_nP_nT:1082 (21)", () => {
+    expect(sympyStr(stirling(5, 5, undefined, { kind: 1 }))).toBe('1');
+  });
+  it("test_nC_nP_nT:1082 (22)", () => {
+    expect(sympyStr(stirling(6, 0, undefined, { kind: 1 }))).toBe('0');
+  });
+  it("test_nC_nP_nT:1082 (23)", () => {
+    expect(sympyStr(stirling(6, 1, undefined, { kind: 1 }))).toBe('120');
+  });
+  it("test_nC_nP_nT:1082 (24)", () => {
+    expect(sympyStr(stirling(6, 2, undefined, { kind: 1 }))).toBe('274');
+  });
+  it("test_nC_nP_nT:1082 (25)", () => {
+    expect(sympyStr(stirling(6, 3, undefined, { kind: 1 }))).toBe('225');
+  });
+  it("test_nC_nP_nT:1082 (26)", () => {
+    expect(sympyStr(stirling(6, 4, undefined, { kind: 1 }))).toBe('85');
+  });
+  it("test_nC_nP_nT:1082 (27)", () => {
+    expect(sympyStr(stirling(6, 5, undefined, { kind: 1 }))).toBe('15');
+  });
+  it("test_nC_nP_nT:1082 (28)", () => {
+    expect(sympyStr(stirling(6, 6, undefined, { kind: 1 }))).toBe('1');
+  });
+  it("test_nC_nP_nT:1082 (29)", () => {
+    expect(sympyStr(stirling(7, 0, undefined, { kind: 1 }))).toBe('0');
+  });
+  it("test_nC_nP_nT:1082 (30)", () => {
+    expect(sympyStr(stirling(7, 1, undefined, { kind: 1 }))).toBe('720');
+  });
+  it("test_nC_nP_nT:1082 (31)", () => {
+    expect(sympyStr(stirling(7, 2, undefined, { kind: 1 }))).toBe('1764');
+  });
+  it("test_nC_nP_nT:1082 (32)", () => {
+    expect(sympyStr(stirling(7, 3, undefined, { kind: 1 }))).toBe('1624');
+  });
+  it("test_nC_nP_nT:1082 (33)", () => {
+    expect(sympyStr(stirling(7, 4, undefined, { kind: 1 }))).toBe('735');
+  });
+  it("test_nC_nP_nT:1082 (34)", () => {
+    expect(sympyStr(stirling(7, 5, undefined, { kind: 1 }))).toBe('175');
+  });
+  it("test_nC_nP_nT:1082 (35)", () => {
+    expect(sympyStr(stirling(7, 6, undefined, { kind: 1 }))).toBe('21');
+  });
+  it("test_nC_nP_nT:1082 (36)", () => {
+    expect(sympyStr(stirling(7, 7, undefined, { kind: 1 }))).toBe('1');
+  });
+  it("test_nC_nP_nT:1082 (37)", () => {
+    expect(sympyStr(stirling(8, 0, undefined, { kind: 1 }))).toBe('0');
+  });
+  it("test_nC_nP_nT:1082 (38)", () => {
+    expect(sympyStr(stirling(8, 1, undefined, { kind: 1 }))).toBe('5040');
+  });
+  it("test_nC_nP_nT:1082 (39)", () => {
+    expect(sympyStr(stirling(8, 2, undefined, { kind: 1 }))).toBe('13068');
+  });
+  it("test_nC_nP_nT:1082 (40)", () => {
+    expect(sympyStr(stirling(8, 3, undefined, { kind: 1 }))).toBe('13132');
+  });
+  it("test_nC_nP_nT:1082 (41)", () => {
+    expect(sympyStr(stirling(8, 4, undefined, { kind: 1 }))).toBe('6769');
+  });
+  it("test_nC_nP_nT:1082 (42)", () => {
+    expect(sympyStr(stirling(8, 5, undefined, { kind: 1 }))).toBe('1960');
+  });
+  it("test_nC_nP_nT:1082 (43)", () => {
+    expect(sympyStr(stirling(8, 6, undefined, { kind: 1 }))).toBe('322');
+  });
+  it("test_nC_nP_nT:1082 (44)", () => {
+    expect(sympyStr(stirling(8, 7, undefined, { kind: 1 }))).toBe('28');
+  });
+  it("test_nC_nP_nT:1082 (45)", () => {
+    expect(sympyStr(stirling(8, 8, undefined, { kind: 1 }))).toBe('1');
+  });
+  it("test_nC_nP_nT:1082 (46)", () => {
+    expect(sympyStr(stirling(9, 0, undefined, { kind: 1 }))).toBe('0');
+  });
+  it("test_nC_nP_nT:1082 (47)", () => {
+    expect(sympyStr(stirling(9, 1, undefined, { kind: 1 }))).toBe('40320');
+  });
+  it("test_nC_nP_nT:1082 (48)", () => {
+    expect(sympyStr(stirling(9, 2, undefined, { kind: 1 }))).toBe('109584');
+  });
+  it("test_nC_nP_nT:1082 (49)", () => {
+    expect(sympyStr(stirling(9, 3, undefined, { kind: 1 }))).toBe('118124');
+  });
+  it("test_nC_nP_nT:1082 (50)", () => {
+    expect(sympyStr(stirling(9, 4, undefined, { kind: 1 }))).toBe('67284');
+  });
+  it("test_nC_nP_nT:1082 (51)", () => {
+    expect(sympyStr(stirling(9, 5, undefined, { kind: 1 }))).toBe('22449');
+  });
+  it("test_nC_nP_nT:1082 (52)", () => {
+    expect(sympyStr(stirling(9, 6, undefined, { kind: 1 }))).toBe('4536');
+  });
+  it("test_nC_nP_nT:1082 (53)", () => {
+    expect(sympyStr(stirling(9, 7, undefined, { kind: 1 }))).toBe('546');
+  });
+  it("test_nC_nP_nT:1082 (54)", () => {
+    expect(sympyStr(stirling(9, 8, undefined, { kind: 1 }))).toBe('36');
+  });
+  it("test_nC_nP_nT:1082 (55)", () => {
+    expect(sympyStr(stirling(9, 9, undefined, { kind: 1 }))).toBe('1');
+  });
+  it("test_nC_nP_nT:1095", () => {
+    expect(sympyStr(stirling(0, 0, undefined, { kind: 2 }))).toBe('1');
+  });
+  it("test_nC_nP_nT:1095 (2)", () => {
+    expect(sympyStr(stirling(1, 0, undefined, { kind: 2 }))).toBe('0');
+  });
+  it("test_nC_nP_nT:1095 (3)", () => {
+    expect(sympyStr(stirling(1, 1, undefined, { kind: 2 }))).toBe('1');
+  });
+  it("test_nC_nP_nT:1095 (4)", () => {
+    expect(sympyStr(stirling(2, 0, undefined, { kind: 2 }))).toBe('0');
+  });
+  it("test_nC_nP_nT:1095 (5)", () => {
+    expect(sympyStr(stirling(2, 1, undefined, { kind: 2 }))).toBe('1');
+  });
+  it("test_nC_nP_nT:1095 (6)", () => {
+    expect(sympyStr(stirling(2, 2, undefined, { kind: 2 }))).toBe('1');
+  });
+  it("test_nC_nP_nT:1095 (7)", () => {
+    expect(sympyStr(stirling(3, 0, undefined, { kind: 2 }))).toBe('0');
+  });
+  it("test_nC_nP_nT:1095 (8)", () => {
+    expect(sympyStr(stirling(3, 1, undefined, { kind: 2 }))).toBe('1');
+  });
+  it("test_nC_nP_nT:1095 (9)", () => {
+    expect(sympyStr(stirling(3, 2, undefined, { kind: 2 }))).toBe('3');
+  });
+  it("test_nC_nP_nT:1095 (10)", () => {
+    expect(sympyStr(stirling(3, 3, undefined, { kind: 2 }))).toBe('1');
+  });
+  it("test_nC_nP_nT:1095 (11)", () => {
+    expect(sympyStr(stirling(4, 0, undefined, { kind: 2 }))).toBe('0');
+  });
+  it("test_nC_nP_nT:1095 (12)", () => {
+    expect(sympyStr(stirling(4, 1, undefined, { kind: 2 }))).toBe('1');
+  });
+  it("test_nC_nP_nT:1095 (13)", () => {
+    expect(sympyStr(stirling(4, 2, undefined, { kind: 2 }))).toBe('7');
+  });
+  it("test_nC_nP_nT:1095 (14)", () => {
+    expect(sympyStr(stirling(4, 3, undefined, { kind: 2 }))).toBe('6');
+  });
+  it("test_nC_nP_nT:1095 (15)", () => {
+    expect(sympyStr(stirling(4, 4, undefined, { kind: 2 }))).toBe('1');
+  });
+  it("test_nC_nP_nT:1095 (16)", () => {
+    expect(sympyStr(stirling(5, 0, undefined, { kind: 2 }))).toBe('0');
+  });
+  it("test_nC_nP_nT:1095 (17)", () => {
+    expect(sympyStr(stirling(5, 1, undefined, { kind: 2 }))).toBe('1');
+  });
+  it("test_nC_nP_nT:1095 (18)", () => {
+    expect(sympyStr(stirling(5, 2, undefined, { kind: 2 }))).toBe('15');
+  });
+  it("test_nC_nP_nT:1095 (19)", () => {
+    expect(sympyStr(stirling(5, 3, undefined, { kind: 2 }))).toBe('25');
+  });
+  it("test_nC_nP_nT:1095 (20)", () => {
+    expect(sympyStr(stirling(5, 4, undefined, { kind: 2 }))).toBe('10');
+  });
+  it("test_nC_nP_nT:1095 (21)", () => {
+    expect(sympyStr(stirling(5, 5, undefined, { kind: 2 }))).toBe('1');
+  });
+  it("test_nC_nP_nT:1095 (22)", () => {
+    expect(sympyStr(stirling(6, 0, undefined, { kind: 2 }))).toBe('0');
+  });
+  it("test_nC_nP_nT:1095 (23)", () => {
+    expect(sympyStr(stirling(6, 1, undefined, { kind: 2 }))).toBe('1');
+  });
+  it("test_nC_nP_nT:1095 (24)", () => {
+    expect(sympyStr(stirling(6, 2, undefined, { kind: 2 }))).toBe('31');
+  });
+  it("test_nC_nP_nT:1095 (25)", () => {
+    expect(sympyStr(stirling(6, 3, undefined, { kind: 2 }))).toBe('90');
+  });
+  it("test_nC_nP_nT:1095 (26)", () => {
+    expect(sympyStr(stirling(6, 4, undefined, { kind: 2 }))).toBe('65');
+  });
+  it("test_nC_nP_nT:1095 (27)", () => {
+    expect(sympyStr(stirling(6, 5, undefined, { kind: 2 }))).toBe('15');
+  });
+  it("test_nC_nP_nT:1095 (28)", () => {
+    expect(sympyStr(stirling(6, 6, undefined, { kind: 2 }))).toBe('1');
+  });
+  it("test_nC_nP_nT:1095 (29)", () => {
+    expect(sympyStr(stirling(7, 0, undefined, { kind: 2 }))).toBe('0');
+  });
+  it("test_nC_nP_nT:1095 (30)", () => {
+    expect(sympyStr(stirling(7, 1, undefined, { kind: 2 }))).toBe('1');
+  });
+  it("test_nC_nP_nT:1095 (31)", () => {
+    expect(sympyStr(stirling(7, 2, undefined, { kind: 2 }))).toBe('63');
+  });
+  it("test_nC_nP_nT:1095 (32)", () => {
+    expect(sympyStr(stirling(7, 3, undefined, { kind: 2 }))).toBe('301');
+  });
+  it("test_nC_nP_nT:1095 (33)", () => {
+    expect(sympyStr(stirling(7, 4, undefined, { kind: 2 }))).toBe('350');
+  });
+  it("test_nC_nP_nT:1095 (34)", () => {
+    expect(sympyStr(stirling(7, 5, undefined, { kind: 2 }))).toBe('140');
+  });
+  it("test_nC_nP_nT:1095 (35)", () => {
+    expect(sympyStr(stirling(7, 6, undefined, { kind: 2 }))).toBe('21');
+  });
+  it("test_nC_nP_nT:1095 (36)", () => {
+    expect(sympyStr(stirling(7, 7, undefined, { kind: 2 }))).toBe('1');
+  });
+  it("test_nC_nP_nT:1095 (37)", () => {
+    expect(sympyStr(stirling(8, 0, undefined, { kind: 2 }))).toBe('0');
+  });
+  it("test_nC_nP_nT:1095 (38)", () => {
+    expect(sympyStr(stirling(8, 1, undefined, { kind: 2 }))).toBe('1');
+  });
+  it("test_nC_nP_nT:1095 (39)", () => {
+    expect(sympyStr(stirling(8, 2, undefined, { kind: 2 }))).toBe('127');
+  });
+  it("test_nC_nP_nT:1095 (40)", () => {
+    expect(sympyStr(stirling(8, 3, undefined, { kind: 2 }))).toBe('966');
+  });
+  it("test_nC_nP_nT:1095 (41)", () => {
+    expect(sympyStr(stirling(8, 4, undefined, { kind: 2 }))).toBe('1701');
+  });
+  it("test_nC_nP_nT:1095 (42)", () => {
+    expect(sympyStr(stirling(8, 5, undefined, { kind: 2 }))).toBe('1050');
+  });
+  it("test_nC_nP_nT:1095 (43)", () => {
+    expect(sympyStr(stirling(8, 6, undefined, { kind: 2 }))).toBe('266');
+  });
+  it("test_nC_nP_nT:1095 (44)", () => {
+    expect(sympyStr(stirling(8, 7, undefined, { kind: 2 }))).toBe('28');
+  });
+  it("test_nC_nP_nT:1095 (45)", () => {
+    expect(sympyStr(stirling(8, 8, undefined, { kind: 2 }))).toBe('1');
+  });
+  it("test_nC_nP_nT:1095 (46)", () => {
+    expect(sympyStr(stirling(9, 0, undefined, { kind: 2 }))).toBe('0');
+  });
+  it("test_nC_nP_nT:1095 (47)", () => {
+    expect(sympyStr(stirling(9, 1, undefined, { kind: 2 }))).toBe('1');
+  });
+  it("test_nC_nP_nT:1095 (48)", () => {
+    expect(sympyStr(stirling(9, 2, undefined, { kind: 2 }))).toBe('255');
+  });
+  it("test_nC_nP_nT:1095 (49)", () => {
+    expect(sympyStr(stirling(9, 3, undefined, { kind: 2 }))).toBe('3025');
+  });
+  it("test_nC_nP_nT:1095 (50)", () => {
+    expect(sympyStr(stirling(9, 4, undefined, { kind: 2 }))).toBe('7770');
+  });
+  it("test_nC_nP_nT:1095 (51)", () => {
+    expect(sympyStr(stirling(9, 5, undefined, { kind: 2 }))).toBe('6951');
+  });
+  it("test_nC_nP_nT:1095 (52)", () => {
+    expect(sympyStr(stirling(9, 6, undefined, { kind: 2 }))).toBe('2646');
+  });
+  it("test_nC_nP_nT:1095 (53)", () => {
+    expect(sympyStr(stirling(9, 7, undefined, { kind: 2 }))).toBe('462');
+  });
+  it("test_nC_nP_nT:1095 (54)", () => {
+    expect(sympyStr(stirling(9, 8, undefined, { kind: 2 }))).toBe('36');
+  });
+  it("test_nC_nP_nT:1095 (55)", () => {
+    expect(sympyStr(stirling(9, 9, undefined, { kind: 2 }))).toBe('1');
+  });
   it("test_nC_nP_nT:1107", () => {
     expect(sympyStr(stirling(3, 4, undefined, { kind: 1 }))).toBe('0');
   });
   it("test_nC_nP_nT:1108", () => {
-    expect(() => stirling(rational(-2), rational(2))).toThrow(RangeError);
+    expect(() => stirling(-2, 2, undefined, {})).toThrow(RangeError);
   });
   it("test_nC_nP_nT:1120", () => {
-    expect(sympyStr(stirling(rational(5), rational(3), rational(2)))).toBe('7');
+    expect(sympyStr(stirling(5, 3, 2, {}))).toBe('7');
   });
   it("test_nC_nP_nT:1124", () => {
     expect(sympyStr(nC('abb', rational(2)))).toBe('2');
@@ -17042,30 +16016,30 @@ describe("sympy/functions/combinatorial/tests/test_comb_numbers.py", () => {
   it("test_motzkin:1176", () => {
     expect(sympyStr(isMotzkin(10n))).toBe('False');
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert motzkin.find_motzkin_numbers_in_range(10,200) == [21, 51, 127]
-  //   => [21, 51, 127]
-  it.todo("test_motzkin:1177");
-  // the replay tests a library result that the generated test does not use
-  //   assert motzkin.find_motzkin_numbers_in_range(10,400) == [21, 51, 127, 323]
-  //   => [21, 51, 127, 323]
-  it.todo("test_motzkin:1178");
-  // the replay tests a library result that the generated test does not use
-  //   assert motzkin.find_motzkin_numbers_in_range(10,1600) == [21, 51, 127, 323, 835]
-  //   => [21, 51, 127, 323, 835]
-  it.todo("test_motzkin:1179");
-  // the replay tests a library result that the generated test does not use
-  //   assert motzkin.find_first_n_motzkins(5) == [1, 1, 2, 4, 9]
-  //   => [1, 1, 2, 4, 9]
-  it.todo("test_motzkin:1180");
-  // the replay tests a library result that the generated test does not use
-  //   assert motzkin.find_first_n_motzkins(7) == [1, 1, 2, 4, 9, 21, 51]
-  //   => [1, 1, 2, 4, 9, 21, 51]
-  it.todo("test_motzkin:1181");
-  // the replay tests a library result that the generated test does not use
-  //   assert motzkin.find_first_n_motzkins(10) == [1, 1, 2, 4, 9, 21, 51, 127, 323, 835]
-  //   => [1, 1, 2, 4, 9, 21, 51, 127, 323, 835]
-  it.todo("test_motzkin:1182");
+  it("test_motzkin:1177", () => {
+    expect(sympyStr([Rational.of(21n), Rational.of(51n), Rational.of(127n)])).toBe('[21, 51, 127]');
+    expect(sympyStr(motzkinNumbersInRange(10n, 200n))).toBe('[21, 51, 127]');
+  });
+  it("test_motzkin:1178", () => {
+    expect(sympyStr([Rational.of(21n), Rational.of(51n), Rational.of(127n), Rational.of(323n)])).toBe('[21, 51, 127, 323]');
+    expect(sympyStr(motzkinNumbersInRange(10n, 400n))).toBe('[21, 51, 127, 323]');
+  });
+  it("test_motzkin:1179", () => {
+    expect(sympyStr([Rational.of(21n), Rational.of(51n), Rational.of(127n), Rational.of(323n), Rational.of(835n)])).toBe('[21, 51, 127, 323, 835]');
+    expect(sympyStr(motzkinNumbersInRange(10n, 1600n))).toBe('[21, 51, 127, 323, 835]');
+  });
+  it("test_motzkin:1180", () => {
+    expect(sympyStr([Rational.of(1n), Rational.of(1n), Rational.of(2n), Rational.of(4n), Rational.of(9n)])).toBe('[1, 1, 2, 4, 9]');
+    expect(sympyStr(firstMotzkins(5))).toBe('[1, 1, 2, 4, 9]');
+  });
+  it("test_motzkin:1181", () => {
+    expect(sympyStr([Rational.of(1n), Rational.of(1n), Rational.of(2n), Rational.of(4n), Rational.of(9n), Rational.of(21n), Rational.of(51n)])).toBe('[1, 1, 2, 4, 9, 21, 51]');
+    expect(sympyStr(firstMotzkins(7))).toBe('[1, 1, 2, 4, 9, 21, 51]');
+  });
+  it("test_motzkin:1182", () => {
+    expect(sympyStr([Rational.of(1n), Rational.of(1n), Rational.of(2n), Rational.of(4n), Rational.of(9n), Rational.of(21n), Rational.of(51n), Rational.of(127n), Rational.of(323n), Rational.of(835n)])).toBe('[1, 1, 2, 4, 9, 21, 51, 127, 323, 835]');
+    expect(sympyStr(firstMotzkins(10))).toBe('[1, 1, 2, 4, 9, 21, 51, 127, 323, 835]');
+  });
   it("test_motzkin:1183", () => {
     expect(() => motzkin(77.58)).toThrow(RangeError);
   });

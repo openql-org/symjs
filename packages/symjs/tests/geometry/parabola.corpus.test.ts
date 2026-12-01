@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, Circle, Ellipse, Line2D, Line3D, Mul, Parabola, Point, Point2D, Point3D, Pow, Ray2D, Segment2D, fn, rational, symbols } from '../../src';
-import { pyEquals, sympyStr } from '../sympy-str';
+import { asInstance, pyEquals, sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.geometry.parabola", () => {
   it("p1.focus", () => {
@@ -65,10 +65,10 @@ describe("sympy/geometry/tests/test_parabola.py", () => {
   it("test_parabola_geom:47", () => {
     expect(() => Parabola(Point2D(rational(0), rational(2), { evaluate: false }), Line2D(Point2D(rational(7), rational(2), { evaluate: false }), Point2D(rational(6), rational(2), { evaluate: false })))).toThrow(RangeError);
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: Parabola(Point(7, 8), Point(3, 8)))
-  //   => None
-  it.todo("test_parabola_geom:49");
+  it.fails("test_parabola_geom:49", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => Parabola(asInstance(Point2D(rational(7), rational(8), { evaluate: false }), Point2D), asInstance(Point2D(rational(3), rational(8), { evaluate: false }), Point2D))).toThrow(RangeError);
+  });
   it("test_parabola_geom:52", () => {
     expect(sympyStr(Point2D(rational(0), rational(0), { evaluate: false }))).toBe('Point2D(0, 0)');
   });

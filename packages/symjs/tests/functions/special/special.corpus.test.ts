@@ -67,18 +67,18 @@ describe("doctests of sympy.functions.special.gamma_functions", () => {
     expect(sympyStr(fn('loggamma', [rational(3)], { evaluate: true }))).toBe('log(2)');
   });
   it("loggamma(n)", () => {
-    const n = new Sym('n', { positive: true, integer: true });
+    const n = new Sym('n', { integer: true, positive: true });
     expect(sympyStr(fn('loggamma', [n], { evaluate: true }))).toBe('log(gamma(n))');
   });
   it("loggamma(-n)", () => {
-    const n = new Sym('n', { positive: true, integer: true });
+    const n = new Sym('n', { integer: true, positive: true });
     expect(sympyStr(fn('loggamma', [mul(-1, n)], { evaluate: true }))).toBe('oo');
   });
   it("loggamma(S(5)/2)", () => {
     expect(sympyStr(fn('loggamma', [rational(5, 2)], { evaluate: true }))).toBe('log(3*sqrt(pi)/4)');
   });
   it("loggamma(n/2)", () => {
-    const n = new Sym('n', { positive: true, integer: true });
+    const n = new Sym('n', { integer: true, positive: true });
     expect(sympyStr(fn('loggamma', [mul(rational(1, 2), n)], { evaluate: true }))).toBe('log(2**(1 - n)*sqrt(pi)*gamma(n)/gamma(n/2 + 1/2))');
   });
   it("expand_func(L).doit()", () => {

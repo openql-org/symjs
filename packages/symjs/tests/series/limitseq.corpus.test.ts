@@ -8,6 +8,22 @@ import { Add, I, Mul, Pow, S, Sum, Sym, add, differenceDelta, dominant, fn, limi
 import { sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.series.limitseq", () => {
+  it("dd(n*(n + 1), n)", () => {
+    const n = new Sym('n');
+    expect(sympyStr(differenceDelta(mul(n, add(1, n)), n))).toBe('2*n + 2');
+  });
+  it("dd(n*(n + 1), n, 2)", () => {
+    const n = new Sym('n');
+    expect(sympyStr(differenceDelta(mul(n, add(1, n)), n, rational(2)))).toBe('4*n + 6');
+  });
+  it("dominant(5*n**3 + 4*n**2 + n + 1, n)", () => {
+    const n = new Sym('n');
+    expect(sympyStr(dominant(add(1, n, mul(4, pow(n, 2)), mul(5, pow(n, 3))), n))).toBe('5*n**3');
+  });
+  it("dominant(2**n + Sum(k, (k, 0, n)), n)", () => {
+    const [n, k] = symbols('n k');
+    expect(sympyStr(dominant(add(pow(2, n), Sum(k, [k, rational(0), n])), n))).toBe('2**n');
+  });
   it("limit_seq((5*n**3 + 3*n**2 + 4) / (3*n**3 + 4*n - 5), n)", () => {
     const n = new Sym('n');
     expect(sympyStr(limitSeq(mul(pow(add(-5, mul(3, pow(n, 3)), mul(4, n)), -1), add(4, mul(3, pow(n, 2)), mul(5, pow(n, 3)))), n))).toBe('5/3');
@@ -19,14 +35,6 @@ describe("doctests of sympy.series.limitseq", () => {
   it("limit_seq(Sum(k**2 * Sum(2**m/m, (m, 1, k)), (k, 1, n)) / (2**n*n), n)", () => {
     const [n, k, m] = symbols('n k m');
     expect(sympyStr(limitSeq(mul(pow(2, mul(-1, n)), pow(n, -1), Sum(mul(pow(k, 2), Sum(mul(pow(2, m), pow(m, -1)), [m, rational(1), k])), [k, rational(1), n])), n))).toBe('4');
-  });
-  it("dominant(5*n**3 + 4*n**2 + n + 1, n)", () => {
-    const n = new Sym('n');
-    expect(sympyStr(dominant(add(1, n, mul(4, pow(n, 2)), mul(5, pow(n, 3))), n))).toBe('5*n**3');
-  });
-  it("dominant(2**n + Sum(k, (k, 0, n)), n)", () => {
-    const [n, k] = symbols('n k');
-    expect(sympyStr(dominant(add(pow(2, n), Sum(k, [k, rational(0), n])), n))).toBe('2**n');
   });
 });
 

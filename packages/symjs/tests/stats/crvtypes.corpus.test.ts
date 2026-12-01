@@ -124,17 +124,17 @@ describe("doctests of sympy.stats.crv_types", () => {
   });
   it("density(X)(z) (5)", () => {
     const z = new Sym('z');
-    const k = new Sym('k', { positive: true, integer: true });
+    const k = new Sym('k', { integer: true, positive: true });
     expect(sympyStr(new ChiSquaredDistribution([k]).call(z))).toBe('z**(k/2 - 1)*exp(-z/2)/(2**(k/2)*gamma(k/2))');
   });
   it("E(X)", () => {
     const x = new Sym('x');
-    const k = new Sym('k', { positive: true, integer: true });
+    const k = new Sym('k', { integer: true, positive: true });
     expect(sympyStr(expectation(new RandomSymbol(x, new SingleContinuousPSpace([x, new ChiSquaredDistribution([k])]))))).toBe('k');
   });
   it("variance(X)", () => {
     const x = new Sym('x');
-    const k = new Sym('k', { positive: true, integer: true });
+    const k = new Sym('k', { integer: true, positive: true });
     expect(sympyStr(variance(new RandomSymbol(x, new SingleContinuousPSpace([x, new ChiSquaredDistribution([k])]))))).toBe('2*k');
   });
   it("moment(X, 3)", () => {
@@ -173,7 +173,7 @@ describe("doctests of sympy.stats.crv_types", () => {
   });
   it("pprint(D, use_unicode=False) (5)", () => {
     const z = new Sym('z');
-    const k = new Sym('k', { positive: true, integer: true });
+    const k = new Sym('k', { integer: true, positive: true });
     const l = new Sym('l', { positive: true });
     const unicode = pprintUseUnicode(false);
     try {
@@ -184,7 +184,7 @@ describe("doctests of sympy.stats.crv_types", () => {
   });
   it("pprint(C, use_unicode=False)", () => {
     const z = new Sym('z');
-    const k = new Sym('k', { positive: true, integer: true });
+    const k = new Sym('k', { integer: true, positive: true });
     const l = new Sym('l', { positive: true });
     const unicode = pprintUseUnicode(false);
     try {
@@ -195,13 +195,13 @@ describe("doctests of sympy.stats.crv_types", () => {
   });
   it("E(X) (3)", () => {
     const x = new Sym('x');
-    const k = new Sym('k', { positive: true, integer: true });
+    const k = new Sym('k', { integer: true, positive: true });
     const l = new Sym('l', { positive: true });
     expect(sympyStr(expectation(new RandomSymbol(x, new SingleContinuousPSpace([x, new GammaDistribution([k, pow(l, -1)])]))))).toBe('k/l');
   });
   it("simplify(variance(X))", () => {
     const l = new Sym('l', { positive: true });
-    const k = new Sym('k', { positive: true, integer: true });
+    const k = new Sym('k', { integer: true, positive: true });
     expect(sympyStr(simplify(add(mul(pow(l, -2), add(k, pow(k, 2))), mul(-1, pow(l, -2), pow(k, 2))), { inverse: false, rational: false, doit: true }))).toBe('k/l**2');
   });
   it("pprint(density(X)(z), use_unicode=False)", () => {
@@ -594,7 +594,7 @@ describe("doctests of sympy.stats.crv_types", () => {
   it("density(X)(z) (19)", () => {
     const z = new Sym('z');
     const mu = new Sym('mu', { real: true });
-    const sigma = new Sym('sigma', { real: true, positive: true });
+    const sigma = new Sym('sigma', { positive: true, real: true });
     expect(sympyStr(new MoyalDistribution([mu, sigma]).call(z))).toBe('sqrt(2)*exp(-exp((mu - z)/sigma)/2 - (-mu + z)/(2*sigma))/(2*sqrt(pi)*sigma)');
   });
   it("simplify(cdf(X)(z))", () => {

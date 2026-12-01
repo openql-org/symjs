@@ -17,6 +17,9 @@ describe("doctests of sympy.ntheory.multinomial", () => {
   it("multinomial_coefficients(2, 5) # indirect doctest", () => {
     expect(sympyStr(multinomialCoefficients(rational(2), rational(5)), 'tttttt')).toBe('{(0, 5): 1, (5, 0): 1, (1, 4): 5, (4, 1): 5, (2, 3): 10, (3, 2): 10}');
   });
+  it("next(it)", () => {
+    expect(sympyMatches(multinomialCoefficientsIterator(rational(20), rational(3)).next().value, '((3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), 1)')).toBe(true);
+  });
 });
 
 describe("sympy/ntheory/tests/test_multinomial.py", () => {
@@ -137,22 +140,22 @@ describe("sympy/ntheory/tests/test_multinomial.py", () => {
   it("test_multinomial_coefficients:46", () => {
     expect(sympyMatches(multinomialCoefficientsIterator(rational(7), rational(2)).next().value, '((2, 0, 0, 0, 0, 0, 0), 1)')).toBe(true);
   });
-  // the generated test does not reproduce the replay
-  //   assert [next(it) for i in range(4)] == \
-  //           [((2, 0, 0, 0, 0, 0, 0), 1), ((1, 1, 0, 0, 0, 0, 0), 2),
-  //         ((0, 2, 0, 0, 0, 0, 0), 1), ((1, 0, 1, 0, 0, 0, 0), 2)]
-  //   => ((1, 1, 0, 0, 0, 0, 0), 2)
-  it.todo("test_multinomial_coefficients:46 (2)");
-  // the generated test does not reproduce the replay
-  //   assert [next(it) for i in range(4)] == \
-  //           [((2, 0, 0, 0, 0, 0, 0), 1), ((1, 1, 0, 0, 0, 0, 0), 2),
-  //         ((0, 2, 0, 0, 0, 0, 0), 1), ((1, 0, 1, 0, 0, 0, 0), 2)]
-  //   => ((0, 2, 0, 0, 0, 0, 0), 1)
-  it.todo("test_multinomial_coefficients:46 (3)");
-  // the generated test does not reproduce the replay
-  //   assert [next(it) for i in range(4)] == \
-  //           [((2, 0, 0, 0, 0, 0, 0), 1), ((1, 1, 0, 0, 0, 0, 0), 2),
-  //         ((0, 2, 0, 0, 0, 0, 0), 1), ((1, 0, 1, 0, 0, 0, 0), 2)]
-  //   => ((1, 0, 1, 0, 0, 0, 0), 2)
-  it.todo("test_multinomial_coefficients:46 (4)");
+  it("test_multinomial_coefficients:46 (2)", () => {
+    const v1 = multinomialCoefficientsIterator(rational(7), rational(2));
+    v1.next();
+    expect(sympyMatches(v1.next().value, '((1, 1, 0, 0, 0, 0, 0), 2)')).toBe(true);
+  });
+  it("test_multinomial_coefficients:46 (3)", () => {
+    const v1 = multinomialCoefficientsIterator(rational(7), rational(2));
+    v1.next();
+    v1.next();
+    expect(sympyMatches(v1.next().value, '((0, 2, 0, 0, 0, 0, 0), 1)')).toBe(true);
+  });
+  it("test_multinomial_coefficients:46 (4)", () => {
+    const v1 = multinomialCoefficientsIterator(rational(7), rational(2));
+    v1.next();
+    v1.next();
+    v1.next();
+    expect(sympyMatches(v1.next().value, '((1, 0, 1, 0, 0, 0, 0), 2)')).toBe(true);
+  });
 });

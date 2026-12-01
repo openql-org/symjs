@@ -8,6 +8,30 @@ import { Add, Mul, PolyRing, Pow, QQ, Sym, ZZ, add, funcFieldModgcd, modgcdBivar
 import { at, sympyMatches, sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.polys.modulargcd", () => {
+  it("hpq.trunc_ground(p) == hp", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(-1, mul(-1, pow(x, 2)), mul(y, pow(x, 3))), [])).equals(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(-1, mul(-1, pow(x, 2)), mul(y, pow(x, 3))), []))))).toBe('True');
+  });
+  it("hpq.trunc_ground(q) == hq", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(2, mul(-1, y, pow(x, 3)), mul(-2, x, pow(y, 2))), [])).equals(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(2, mul(-1, y, pow(x, 3)), mul(-2, x, pow(y, 2))), []))))).toBe('True');
+  });
+  it("hpq.trunc_ground(p) == hp (2)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(new PolyRing([x, y, z], ZZ, 'lex').fromExpr(xreplace(add(z, mul(3, pow(x, 4)), mul(-1, z, pow(y, 3))), [])).equals(new PolyRing([x, y, z], ZZ, 'lex').fromExpr(xreplace(add(z, mul(3, pow(x, 4)), mul(-1, z, pow(y, 3))), []))))).toBe('True');
+  });
+  it("hpq.trunc_ground(q) == hq (2)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(new PolyRing([x, y, z], ZZ, 'lex').fromExpr(xreplace(add(z, mul(-2, pow(x, 4))), [])).equals(new PolyRing([x, y, z], ZZ, 'lex').fromExpr(xreplace(add(z, mul(-2, pow(x, 4))), []))))).toBe('True');
+  });
+  it("hpq.trunc_ground(p) == hp (3)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(-1, mul(-1, pow(x, 3))), [])).equals(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(-1, mul(-1, pow(x, 3))), []))))).toBe('True');
+  });
+  it("hpq.trunc_ground(q) == hq (3)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(x, mul(-2, pow(x, 2)), mul(2, pow(x, 3))), [])).equals(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(x, mul(-2, pow(x, 2)), mul(2, pow(x, 3))), []))))).toBe('True');
+  });
   it("h == x + sqrt(2)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolyRing([x], QQ.algebraicField(pow(2, rational(1, 2))), 'lex').fromExpr(xreplace(add(x, pow(2, rational(1, 2))), [])).equals(new PolyRing([x], QQ.algebraicField(pow(2, rational(1, 2))), 'lex').fromExpr(xreplace(add(x, pow(2, rational(1, 2))), []))))).toBe('True');
@@ -48,25 +72,73 @@ describe("doctests of sympy.polys.modulargcd", () => {
     const [x, y] = symbols('x y');
     expect(sympyMatches(modgcdBivariate(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(pow(x, 2), mul(-1, pow(y, 2))), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(pow(x, 2), pow(y, 2), mul(2, x, y)), []))), '(x + y, x - y, x + y)')).toBe(true);
   });
+  it("cff * h == f (4)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(pow(x, 2), mul(-1, pow(y, 2))), [])).equals(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(pow(x, 2), mul(-1, pow(y, 2))), []))))).toBe('True');
+  });
+  it("cfg * h == g (4)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(pow(x, 2), pow(y, 2), mul(2, x, y)), [])).equals(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(pow(x, 2), pow(y, 2), mul(2, x, y)), []))))).toBe('True');
+  });
   it("h, cff, cfg (2)", () => {
     const [x, y] = symbols('x y');
     expect(sympyMatches(modgcdBivariate(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(4, mul(-1, pow(x, 2)), mul(-4, y), mul(y, pow(x, 2))), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(2, x), []))), '(x + 2, x*y - x - 2*y + 2, 1)')).toBe(true);
+  });
+  it("cff * h == f (5)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(4, mul(-1, pow(x, 2)), mul(-4, y), mul(y, pow(x, 2))), [])).equals(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(4, mul(-1, pow(x, 2)), mul(-4, y), mul(y, pow(x, 2))), []))))).toBe('True');
+  });
+  it("cfg * h == g (5)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(2, x), [])).equals(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(2, x), []))))).toBe('True');
   });
   it("h, cff, cfg (3)", () => {
     const [x, y] = symbols('x y');
     expect(sympyMatches(modgcdMultivariate(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(pow(x, 2), mul(-1, pow(y, 2))), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(pow(x, 2), pow(y, 2), mul(2, x, y)), []))), '(x + y, x - y, x + y)')).toBe(true);
   });
+  it("cff * h == f (6)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(pow(x, 2), mul(-1, pow(y, 2))), [])).equals(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(pow(x, 2), mul(-1, pow(y, 2))), []))))).toBe('True');
+  });
+  it("cfg * h == g (6)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(pow(x, 2), pow(y, 2), mul(2, x, y)), [])).equals(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(pow(x, 2), pow(y, 2), mul(2, x, y)), []))))).toBe('True');
+  });
   it("h, cff, cfg (4)", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyMatches(modgcdMultivariate(new PolyRing([x, y, z], ZZ, 'lex').fromExpr(xreplace(add(mul(x, pow(z, 2)), mul(-1, y, pow(z, 2))), [])), new PolyRing([x, y, z], ZZ, 'lex').fromExpr(xreplace(add(z, mul(z, pow(x, 2))), []))), '(z, x*z - y*z, x**2 + 1)')).toBe(true);
+  });
+  it("cff * h == f (7)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(new PolyRing([x, y, z], ZZ, 'lex').fromExpr(xreplace(add(mul(x, pow(z, 2)), mul(-1, y, pow(z, 2))), [])).equals(new PolyRing([x, y, z], ZZ, 'lex').fromExpr(xreplace(add(mul(x, pow(z, 2)), mul(-1, y, pow(z, 2))), []))))).toBe('True');
+  });
+  it("cfg * h == g (7)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(new PolyRing([x, y, z], ZZ, 'lex').fromExpr(xreplace(add(z, mul(z, pow(x, 2))), [])).equals(new PolyRing([x, y, z], ZZ, 'lex').fromExpr(xreplace(add(z, mul(z, pow(x, 2))), []))))).toBe('True');
   });
   it("h, cff, cfg (5)", () => {
     const x = new Sym('x');
     expect(sympyMatches(modgcdUnivariate(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(-1, pow(x, 5)), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(-1, x), []))), '(x - 1, x**4 + x**3 + x**2 + x + 1, 1)')).toBe(true);
   });
+  it("cff * h == f (8)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(-1, pow(x, 5)), [])).equals(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(-1, pow(x, 5)), []))))).toBe('True');
+  });
+  it("cfg * h == g (8)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(-1, x), [])).equals(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(-1, x), []))))).toBe('True');
+  });
   it("h, cff, cfg (6)", () => {
     const x = new Sym('x');
     expect(sympyMatches(modgcdUnivariate(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(-6, mul(6, pow(x, 2))), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(2, mul(2, pow(x, 2)), mul(4, x)), []))), '(2*x + 2, 3*x - 3, x + 1)')).toBe(true);
+  });
+  it("cff * h == f (9)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(-6, mul(6, pow(x, 2))), [])).equals(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(-6, mul(6, pow(x, 2))), []))))).toBe('True');
+  });
+  it("cfg * h == g (9)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(2, mul(2, pow(x, 2)), mul(4, x)), [])).equals(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(2, mul(2, pow(x, 2)), mul(4, x)), []))))).toBe('True');
   });
 });
 

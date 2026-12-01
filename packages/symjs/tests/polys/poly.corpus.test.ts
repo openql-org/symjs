@@ -5,11 +5,15 @@
 
 import { describe, expect, it } from 'vitest';
 import { allRootsInvariant } from '../sympy-checks';
-import { Add, E, Float, I, Lt, Mul, Poly, Pow, ProductSet, Sym, Tuple, UnsolvableFactorError, Wild, add, fn, interval, match, mul, nroots, pow, powsimp, preprocessRoots, rational, rootFactors, roots, rootsBinomial, rootsCubic, rootsCyclotomic, rootsQuadratic, rootsQuintic, symbols } from '../../src';
-import { asInstance, asItems, at, pyItems, pyLen, strItems, sympyMatches, sympyStr } from '../sympy-str';
+import { Add, Dict, E, Float, I, Lt, Mul, Poly, Pow, ProductSet, Sym, Tuple, UnsolvableFactorError, Wild, add, fn, interval, match, mul, nroots, parse, pow, powsimp, preprocessRoots, rational, rootFactors, roots, rootsBinomial, rootsCubic, rootsCyclotomic, rootsQuadratic, rootsQuintic, symbols } from '../../src';
+import { asInstance, asItems, at, pyEquals, pyItems, pyLen, strItems, sympyMatches, sympyStr } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
 describe("doctests of sympy.polys.polyroots", () => {
+  it("root_factors(x**2 - y, x)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(rootFactors(add(pow(x, 2), mul(-1, y)), x))).toBe('[x - sqrt(y), x + sqrt(y)]');
+  });
   it("roots(x**2 - 1, x)", () => {
     const x = new Sym('x');
     expect(sympyStr(roots(Poly.from(add(-1, pow(x, 2)), [x]), { skipQuintic: true, cubics: true, quartics: true, quintics: false, strict: false, trig: false }))).toBe('{-1: 1, 1: 1}');
@@ -43,10 +47,6 @@ describe("doctests of sympy.polys.polyroots", () => {
   });
   it("sum(roots(f, x).values()) == degree(f, x) (2)", () => {
     expect(sympyStr(rational(1).equals(rational(6)))).toBe('False');
-  });
-  it("root_factors(x**2 - y, x)", () => {
-    const [x, y] = symbols('x y');
-    expect(sympyStr(rootFactors(add(pow(x, 2), mul(-1, y)), x))).toBe('[x - sqrt(y), x + sqrt(y)]');
   });
 });
 
@@ -215,7 +215,7 @@ describe("sympy/polys/tests/test_polyroots.py", () => {
     expect(sympyStr(new Add([new Mul([rational(1, 2), new Pow(new Add([rational(8), new Mul([rational(2), new Pow(new Add([rational(8), new Mul([rational(-1, 8), new Pow(x, rational(-2))])]), rational(1, 3))]), new Mul([rational(2), new Pow(x, rational(-1)), new Pow(new Add([rational(4), new Mul([rational(-2), new Pow(new Add([rational(8), new Mul([rational(-1, 8), new Pow(x, rational(-2))])]), rational(1, 3))])]), rational(-1, 2))])]), rational(1, 2))]), new Mul([rational(-1, 2), new Pow(new Add([rational(4), new Mul([rational(-2), new Pow(new Add([rational(8), new Mul([rational(-1, 8), new Pow(x, rational(-2))])]), rational(1, 3))])]), rational(1, 2))])]).has(x))).toBe('True');
   });
   it("test_issue_16589:164", () => {
-    expect(sympyStr(rational(0).equals(rational(0)))).toBe('True');
+    expect(sympyStr(Dict([[new Add([rational(-4, 3), new Mul([rational(-1, 3), new Pow(new Add([rational(10816), new Mul([rational(1, 2), new Pow(new Add([new Pow(new Add([rational(21632), new Mul([rational(-512), new Pow(rational(2), rational(1, 2))])]), rational(2)), new Mul([rational(-4), new Pow(new Add([rational(144), new Mul([rational(128), new Pow(rational(2), rational(1, 2))])]), rational(3))])]), rational(1, 2))]), new Mul([rational(-256), new Pow(rational(2), rational(1, 2))])]), rational(1, 3))]), new Mul([rational(8, 3), new Pow(rational(2), rational(1, 2))]), new Mul([rational(-1, 3), new Pow(new Add([rational(10816), new Mul([rational(1, 2), new Pow(new Add([new Pow(new Add([rational(21632), new Mul([rational(-512), new Pow(rational(2), rational(1, 2))])]), rational(2)), new Mul([rational(-4), new Pow(new Add([rational(144), new Mul([rational(128), new Pow(rational(2), rational(1, 2))])]), rational(3))])]), rational(1, 2))]), new Mul([rational(-256), new Pow(rational(2), rational(1, 2))])]), rational(-1, 3)), new Add([rational(144), new Mul([rational(128), new Pow(rational(2), rational(1, 2))])])])]), rational(1)], [new Add([rational(-4, 3), new Mul([rational(8, 3), new Pow(rational(2), rational(1, 2))]), new Mul([rational(-1, 3), new Pow(new Add([rational(10816), new Mul([rational(1, 2), new Pow(new Add([new Pow(new Add([rational(21632), new Mul([rational(-512), new Pow(rational(2), rational(1, 2))])]), rational(2)), new Mul([rational(-4), new Pow(new Add([rational(144), new Mul([rational(128), new Pow(rational(2), rational(1, 2))])]), rational(3))])]), rational(1, 2))]), new Mul([rational(-256), new Pow(rational(2), rational(1, 2))])]), rational(1, 3)), new Add([rational(-1, 2), new Mul([rational(1, 2), I, new Pow(rational(3), rational(1, 2))])])]), new Mul([rational(-1, 3), new Pow(new Add([rational(-1, 2), new Mul([rational(1, 2), I, new Pow(rational(3), rational(1, 2))])]), rational(-1)), new Pow(new Add([rational(10816), new Mul([rational(1, 2), new Pow(new Add([new Pow(new Add([rational(21632), new Mul([rational(-512), new Pow(rational(2), rational(1, 2))])]), rational(2)), new Mul([rational(-4), new Pow(new Add([rational(144), new Mul([rational(128), new Pow(rational(2), rational(1, 2))])]), rational(3))])]), rational(1, 2))]), new Mul([rational(-256), new Pow(rational(2), rational(1, 2))])]), rational(-1, 3)), new Add([rational(144), new Mul([rational(128), new Pow(rational(2), rational(1, 2))])])])]), rational(1)], [new Add([rational(-4, 3), new Mul([rational(8, 3), new Pow(rational(2), rational(1, 2))]), new Mul([rational(-1, 3), new Pow(new Add([rational(10816), new Mul([rational(1, 2), new Pow(new Add([new Pow(new Add([rational(21632), new Mul([rational(-512), new Pow(rational(2), rational(1, 2))])]), rational(2)), new Mul([rational(-4), new Pow(new Add([rational(144), new Mul([rational(128), new Pow(rational(2), rational(1, 2))])]), rational(3))])]), rational(1, 2))]), new Mul([rational(-256), new Pow(rational(2), rational(1, 2))])]), rational(1, 3)), new Add([rational(-1, 2), new Mul([rational(-1, 2), I, new Pow(rational(3), rational(1, 2))])])]), new Mul([rational(-1, 3), new Pow(new Add([rational(-1, 2), new Mul([rational(-1, 2), I, new Pow(rational(3), rational(1, 2))])]), rational(-1)), new Pow(new Add([rational(10816), new Mul([rational(1, 2), new Pow(new Add([new Pow(new Add([rational(21632), new Mul([rational(-512), new Pow(rational(2), rational(1, 2))])]), rational(2)), new Mul([rational(-4), new Pow(new Add([rational(144), new Mul([rational(128), new Pow(rational(2), rational(1, 2))])]), rational(3))])]), rational(1, 2))]), new Mul([rational(-256), new Pow(rational(2), rational(1, 2))])]), rational(-1, 3)), new Add([rational(144), new Mul([rational(128), new Pow(rational(2), rational(1, 2))])])])]), rational(1)], [rational(0), rational(1)]]).containsKey(rational(0)))).toBe('True');
   });
   it("test_roots_cubic:168", () => {
     const x = new Sym('x');
@@ -619,11 +619,10 @@ describe("sympy/polys/tests/test_polyroots.py", () => {
     const [F, x, E, J, L] = symbols('F x E J L');
     expect(sympyStr(at(preprocessRoots(Poly.from(new Add([new Mul([rational(633, 160000), new Pow(F, rational(8)), new Pow(x, rational(8))]), new Mul([rational(-21601054687500000000n), new Pow(E, rational(8)), new Pow(J, rational(8)), new Pow(L, rational(-16))]), new Mul([rational(-4269543750000000), new Pow(E, rational(6)), new Pow(F, rational(2)), new Pow(J, rational(6)), new Pow(L, rational(-12)), new Pow(x, rational(2))]), new Mul([rational(-27633173750), new Pow(E, rational(4)), new Pow(F, rational(4)), new Pow(J, rational(4)), new Pow(L, rational(-8)), new Pow(x, rational(4))]), new Mul([rational(14840215), new Pow(E, rational(3)), new Pow(F, rational(5)), new Pow(J, rational(3)), new Pow(L, rational(-6)), new Pow(x, rational(5))]), new Mul([rational(16194716250000), new Pow(E, rational(5)), new Pow(F, rational(3)), new Pow(J, rational(5)), new Pow(L, rational(-10)), new Pow(x, rational(3))]), new Mul([rational(508232812500000000n), F, x, new Pow(E, rational(7)), new Pow(J, rational(7)), new Pow(L, rational(-14))]), new Mul([rational(-1153, 80), E, J, new Pow(F, rational(7)), new Pow(L, rational(-2)), new Pow(x, rational(7))]), new Mul([rational(54794, 5), new Pow(E, rational(2)), new Pow(F, rational(6)), new Pow(J, rational(2)), new Pow(L, rational(-4)), new Pow(x, rational(6))])]), [x], { domain: 'ZZ(E,F,J,L)', pure: false })), 0))).toBe('20*E*J/(F*L**2)');
   });
-  // the printed result differs (false)
-  //   assert poly == 633*x**8 - 115300*x**7 + 4383520*x**6 + 296804300*x**5 - 27633173750*x**4 + \
-  //           809735812500*x**3 - 10673859375000*x**2 + 63529101562500*x - 135006591796875
-  //   => 633*x**8 - 115300*x**7 + 4383520*x**6 + 296804300*x**5 - 27633173750*x**4 + 809735812500*x**3 - 10673859375000*x**2 + 63529101562500*x - 135006591796875
-  it.todo("test_roots_preprocessing:395");
+  it("test_roots_preprocessing:395", () => {
+    const [F, x, E, J, L] = symbols('F x E J L');
+    expect(pyEquals(at(preprocessRoots(Poly.from(new Add([new Mul([rational(633, 160000), new Pow(F, rational(8)), new Pow(x, rational(8))]), new Mul([rational(-21601054687500000000n), new Pow(E, rational(8)), new Pow(J, rational(8)), new Pow(L, rational(-16))]), new Mul([rational(-4269543750000000), new Pow(E, rational(6)), new Pow(F, rational(2)), new Pow(J, rational(6)), new Pow(L, rational(-12)), new Pow(x, rational(2))]), new Mul([rational(-27633173750), new Pow(E, rational(4)), new Pow(F, rational(4)), new Pow(J, rational(4)), new Pow(L, rational(-8)), new Pow(x, rational(4))]), new Mul([rational(14840215), new Pow(E, rational(3)), new Pow(F, rational(5)), new Pow(J, rational(3)), new Pow(L, rational(-6)), new Pow(x, rational(5))]), new Mul([rational(16194716250000), new Pow(E, rational(5)), new Pow(F, rational(3)), new Pow(J, rational(5)), new Pow(L, rational(-10)), new Pow(x, rational(3))]), new Mul([rational(508232812500000000n), F, x, new Pow(E, rational(7)), new Pow(J, rational(7)), new Pow(L, rational(-14))]), new Mul([rational(-1153, 80), E, J, new Pow(F, rational(7)), new Pow(L, rational(-2)), new Pow(x, rational(7))]), new Mul([rational(54794, 5), new Pow(E, rational(2)), new Pow(F, rational(6)), new Pow(J, rational(2)), new Pow(L, rational(-4)), new Pow(x, rational(6))])]), [x], { domain: 'ZZ(E,F,J,L)', pure: false })), 1), parse('633*x**8 - 115300*x**7 + 4383520*x**6 + 296804300*x**5 - 27633173750*x**4 + 809735812500*x**3 - 10673859375000*x**2 + 63529101562500*x - 135006591796875', { locals: { F: F, x: x, E: E, J: J, L: L } }))).toBe(true);
+  });
   it("test_roots_preprocessing:401", () => {
     const [y, x] = symbols('y x');
     expect(sympyMatches(preprocessRoots(Poly.from(new Add([new Mul([rational(-1), new Pow(y, rational(2))]), new Mul([new Pow(x, rational(2)), new Pow(E, x)])]), [y], { domain: 'ZZ[x,exp(x)]', pure: false })), '(x, Poly(-y**2 + exp(x), y, domain=\'ZZ[exp(x)]\'))')).toBe(true);
@@ -784,7 +783,7 @@ describe("sympy/polys/tests/test_polyroots.py", () => {
     const x = new Sym('x');
     expect(sympyMatches(roots(Poly.from(new Mul([new Add([rational(1), x]), new Add([rational(-1), x])]), [x]), { skipQuintic: true, cubics: true, quartics: true, quintics: false, strict: false, trig: false }), '{1: 1, -1: 1}')).toBe(true);
   });
-  // a callback whose invocations return different values
+  // the arguments do not type-check against the public API
   //   assert roots(
   //           (x - 1)*(x + 1), x, predicate=lambda r: r.is_positive) == {S.One: 1}
   //   => {1: 1}

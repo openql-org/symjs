@@ -17,17 +17,29 @@ describe("doctests of sympy.combinatorics.partitions", () => {
   it("a < b", () => {
     expect(sympyStr(new IntegerPartition([3, 1]).lt(new IntegerPartition([4])))).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   a == b
-  //   => False
-  it.todo("a == b");
+  it("a == b", () => {
+    expect(sympyStr(new IntegerPartition([3, 1]).equals(new IntegerPartition([4])))).toBe('False');
+  });
+  it("a", () => {
+    expect(sympyStr(new IntegerPartition([5, 4, 3, 1, 1]))).toBe('[5, 4, 3, 1, 1]');
+  });
+  it("print(a)", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pyStr(new IntegerPartition([5, 4, 3, 1, 1])))).toBe('[5, 4, 3, 1, 1]');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("IntegerPartition({1:3, 2:1})", () => {
     expect(sympyStr(new IntegerPartition(new Map<number, number>([[1, 3], [2, 1]])))).toBe('[2, 1, 1, 1]');
   });
-  // no value
-  //   IntegerPartition([1]*3 + [2] + [3]*4).as_dict()
-  //   => {3: 4, 2: 1, 1: 3}
-  it.todo("IntegerPartition([1]*3 + [2] + [3]*4).as_dict()");
+  it("IntegerPartition(10, [5, 4, 3, 1])", () => {
+    expect(() => new IntegerPartition(10, [5, 4, 3, 1])).toThrow(RangeError);
+  });
+  it("IntegerPartition([1]*3 + [2] + [3]*4).as_dict()", () => {
+    expect(sympyStr(new IntegerPartition([1, 1, 1, 2, 3, 3, 3, 3]).asDict())).toBe('{3: 4, 2: 1, 1: 3}');
+  });
   it("print(IntegerPartition([1, 1, 5]).as_ferrers())", () => {
     const unicode = pprintUseUnicode(false);
     try {
@@ -39,14 +51,34 @@ describe("doctests of sympy.combinatorics.partitions", () => {
   it("a.conjugate", () => {
     expect(sympyStr(new IntegerPartition([6, 3, 3, 2, 1]).conjugate)).toBe('[5, 4, 3, 1, 1, 1]');
   });
-  // text that is not a string
-  //   print(p.next_lex())
-  //   => [4]
-  it.todo("print(p.next_lex())");
-  // text that is not a string
-  //   print(p.prev_lex())
-  //   => [3, 1]
-  it.todo("print(p.prev_lex())");
+  it("print(p.next_lex())", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pyStr(new IntegerPartition([3, 1]).nextLex()))).toBe('[4]');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("p.partition < p.next_lex().partition", () => {
+    expect(sympyStr(new IntegerPartition([3, 1]).partition)).toBe('[3, 1]');
+  });
+  it("p.partition < p.next_lex().partition (2)", () => {
+    expect(sympyStr(new IntegerPartition([4]).partition)).toBe('[4]');
+  });
+  it("print(p.prev_lex())", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pyStr(new IntegerPartition([4]).prevLex()))).toBe('[3, 1]');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("p.partition > p.prev_lex().partition", () => {
+    expect(sympyStr(new IntegerPartition([4]).partition)).toBe('[4]');
+  });
+  it("p.partition > p.prev_lex().partition (2)", () => {
+    expect(sympyStr(new IntegerPartition([3, 1]).partition)).toBe('[3, 1]');
+  });
   it("a.members", () => {
     expect(sympyMatches(new Partition([rational(1), rational(2)], [rational(3)], [rational(4), rational(5)]).members, '(1, 2, 3, 4, 5)')).toBe(true);
   });
@@ -55,6 +87,9 @@ describe("doctests of sympy.combinatorics.partitions", () => {
   });
   it("a + 1", () => {
     expect(sympyStr(new Partition([rational(1), rational(2)], [rational(3)], [rational(4), rational(5)]).add(1))).toBe('Partition({3}, {4}, {5}, {1, 2})');
+  });
+  it("_.RGS", () => {
+    expect(sympyMatches(new Partition([rational(1), rational(2)], [rational(3)], [rational(4)], [rational(5)]).RGS, '(0, 0, 1, 2, 3)')).toBe(true);
   });
   it("a.rank", () => {
     expect(sympyStr(new Partition([rational(1), rational(2)], [rational(3)]).rank)).toBe('1');
@@ -65,14 +100,29 @@ describe("doctests of sympy.combinatorics.partitions", () => {
   it("(a + 100).rank", () => {
     expect(sympyStr(new Partition([rational(1), rational(2)], [rational(3)]).rank)).toBe('1');
   });
+  it("a.rank, b.rank", () => {
+    expect(sympyStr(new Partition([rational(1), rational(2)], [rational(3), rational(4), rational(5)]).rank)).toBe('9');
+  });
+  it("a.rank, b.rank (2)", () => {
+    expect(sympyStr(new Partition([rational(1)], [rational(2), rational(3)], [rational(4)], [rational(5)]).rank)).toBe('34');
+  });
   it("a <= a (2)", () => {
     expect(sympyStr(new Partition([rational(1), rational(2)], [rational(3), rational(4), rational(5)]).le(new Partition([rational(1), rational(2)], [rational(3), rational(4), rational(5)])))).toBe('True');
   });
   it("a <= b", () => {
     expect(sympyStr(new Partition([rational(1), rational(2)], [rational(3), rational(4), rational(5)]).le(new Partition([rational(1)], [rational(2), rational(3)], [rational(4)], [rational(5)])))).toBe('True');
   });
+  it("a.rank, b.rank (3)", () => {
+    expect(sympyStr(new Partition([rational(1), rational(2)], [rational(3), rational(4), rational(5)]).rank)).toBe('9');
+  });
+  it("a.rank, b.rank (4)", () => {
+    expect(sympyStr(new Partition([rational(1)], [rational(2), rational(3)], [rational(4)], [rational(5)]).rank)).toBe('34');
+  });
   it("a < b (2)", () => {
     expect(sympyStr(new Partition([rational(1), rational(2)], [rational(3), rational(4), rational(5)]).lt(new Partition([rational(1)], [rational(2), rational(3)], [rational(4)], [rational(5)])))).toBe('True');
+  });
+  it("a (2)", () => {
+    expect(sympyStr(new Partition([1, 2], [3]))).toBe('Partition({3}, {1, 2})');
   });
   it("a.partition", () => {
     expect(sympyStr(new Partition([rational(1), rational(2)], [rational(3)]).partition)).toBe('[[1, 2], [3]]');
@@ -119,6 +169,9 @@ describe("doctests of sympy.combinatorics.partitions", () => {
   it("RGS_enum(6)", () => {
     expect(sympyStr(RGSEnum(6))).toBe('203');
   });
+  it("RGS_generalized(6)", () => {
+    expect(sympyStr(RGSGeneralized(6))).toBe('Matrix([[1, 1, 1, 1, 1, 1, 1], [1, 2, 3, 4, 5, 6, 0], [2, 5, 10, 17, 26, 0, 0], [5, 15, 37, 77, 0, 0, 0], [15, 52, 151, 0, 0, 0, 0], [52, 203, 0, 0, 0, 0, 0], [203, 0, 0, 0, 0, 0, 0]])');
+  });
   it("RGS_rank([0, 1, 2, 1, 3])", () => {
     expect(sympyStr(RGSRank([0, 1, 2, 1, 3]))).toBe('42');
   });
@@ -131,9 +184,6 @@ describe("doctests of sympy.combinatorics.partitions", () => {
   it("RGS_unrank(0, 4)", () => {
     expect(sympyStr(RGSUnrank(0, 4))).toBe('[0, 0, 0, 0]');
   });
-  it("RGS_generalized(6)", () => {
-    expect(sympyStr(RGSGeneralized(6))).toBe('Matrix([[1, 1, 1, 1, 1, 1, 1], [1, 2, 3, 4, 5, 6, 0], [2, 5, 10, 17, 26, 0, 0], [5, 15, 37, 77, 0, 0, 0], [15, 52, 151, 0, 0, 0, 0], [52, 203, 0, 0, 0, 0, 0], [203, 0, 0, 0, 0, 0, 0]])');
-  });
   it("random_integer_partition(100, seed=[1, 1, 12, 1, 2, 1, 85, 1])", () => {
     expect(sympyStr(randomIntegerPartition(100, [1, 1, 12, 1, 2, 1, 85, 1]))).toBe('[85, 12, 2, 1]');
   });
@@ -143,16 +193,6 @@ describe("doctests of sympy.combinatorics.partitions", () => {
   it("random_integer_partition(1)", () => {
     expect(sympyStr(randomIntegerPartition(1))).toBe('[1]');
   });
-  it("a", () => {
-    expect(sympyStr(new IntegerPartition([5, 4, 3, 1, 1]))).toBe('[5, 4, 3, 1, 1]');
-  });
-  it("a (2)", () => {
-    expect(sympyStr(new Partition([1, 2], [3]))).toBe('Partition({3}, {1, 2})');
-  });
-  // text that is not a string
-  //   print(a)
-  //   => [5, 4, 3, 1, 1]
-  it.todo("print(a)");
 });
 
 describe("sympy/combinatorics/tests/test_partitions.py", () => {
@@ -162,14 +202,14 @@ describe("sympy/combinatorics/tests/test_partitions.py", () => {
   it("test_partition_constructor:12", () => {
     expect(() => new Partition([1, 2, 3], [2, 3, 4])).toThrow(RangeError);
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: Partition(1, 2, 3))
-  //   => None
-  it.todo("test_partition_constructor:13");
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: Partition(*list(range(3))))
-  //   => None
-  it.todo("test_partition_constructor:14");
+  it.fails("test_partition_constructor:13", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => new Partition(1, 2, 3)).toThrow(RangeError);
+  });
+  it.fails("test_partition_constructor:14", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => new Partition(0, 1, 2)).toThrow(RangeError);
+  });
   it("test_partition_constructor:16", () => {
     expect(sympyStr(new Partition([1, 2, 3], [4, 5]))).toBe('Partition({4, 5}, {1, 2, 3})');
   });
@@ -242,10 +282,9 @@ describe("sympy/combinatorics/tests/test_partitions.py", () => {
   it("test_integer_partition:68", () => {
     expect(sympyStr(new IntegerPartition([4, 3, 1]).conjugate)).toBe('[3, 2, 2, 1]');
   });
-  // a primitive result that no library call returned
-  //   assert (a == b) is False
-  //   => False
-  it.todo("test_integer_partition:69");
+  it("test_integer_partition:69", () => {
+    expect(sympyStr(new IntegerPartition([4, 3, 1]).equals(new IntegerPartition([4, 4])))).toBe('False');
+  });
   it("test_integer_partition:70", () => {
     expect(sympyStr(new IntegerPartition([4, 3, 1]).le(new IntegerPartition([4, 4])))).toBe('True');
   });

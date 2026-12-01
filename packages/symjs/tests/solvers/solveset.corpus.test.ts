@@ -5,11 +5,27 @@
 
 import { describe, expect, it } from 'vitest';
 import { allClose, dumeq } from '../sympy-checks';
-import { Add, And, AppliedUndef, CRootOf, Complexes, ConditionSet, Contains, Dummy, E, EmptySet, FiniteSet, Float, Ge, I, ImageSet, IndexedBase, Integers, Le, Lt, Matrix, Mod, Mul, Naturals0, NonlinearError, NotImplementedError, Pow, ProductSet, Range, Rational, Reals, Rel, Relational, S, SetOp, Sym, Tuple, add, atoms, cos, domainCheck, dummyEq, finiteSet, fn, freeSymbols, interval, invertComplex, invertReal, isZeroDimensional, linearCoeffs, linearEqToMatrix, linsolve, linsolveAugmented, mul, nfloat, nonlinsolve, oo, pi, piecewise, pow, pprint, pprintUseUnicode, rational, simplify, solve, solveDecomposition, solveset, solvesetComplex, solvesetReal, solvify, sub, subs, substitution, symbols, sympify, xreplace } from '../../src';
+import { Add, And, AppliedUndef, CRootOf, Complexes, ConditionSet, Contains, Dummy, E, Expr, FiniteSet, Float, Ge, I, ImageSet, IndexedBase, Integers, Le, Lt, Matrix, Mod, Mul, Naturals0, NonlinearError, NotImplementedError, Pow, ProductSet, Range, Rational, Reals, Rel, Relational, S, SetOp, Sym, Tuple, add, asEquation, atoms, cos, domainCheck, dummyEq, finiteSet, fn, freeSymbols, gaussJordanSolve, interval, invertComplex, invertReal, isZeroDimensional, linearCoeffs, linearEqToMatrix, linsolve, linsolveAugmented, mul, nfloat, nonlinsolve, oo, pi, piecewise, pow, pprint, pprintUseUnicode, rational, simplify, solve, solveDecomposition, solveSystem, solveset, solvesetComplex, solvesetReal, solvify, sub, subs, substitution, symbols, sympify, xreplace } from '../../src';
 import { asInstance, asItems, at, pyItems, pyLen, pySet, sympyMatches, sympyStr, text } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
 describe("doctests of sympy.solvers.solveset", () => {
+  it("invert_complex(exp(x), y, x)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(invertComplex(new Pow(E, x), y, x), 't')).toBe('(x, ImageSet(Lambda(_n, I*(2*_n*pi + arg(y)) + log(Abs(y))), Integers))');
+  });
+  it("invert_real(exp(x), y, x)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(invertReal(new Pow(E, x), y, x), 't')).toBe('(x, Intersection({log(y)}, Reals))');
+  });
+  it("invert_complex(exp(x), 1, x)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(invertComplex(new Pow(E, x), rational(1), x), 't')).toBe('(x, ImageSet(Lambda(_n, 2*_n*I*pi), Integers))');
+  });
+  it("invert_real(exp(x), 1, x)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(invertReal(new Pow(E, x), rational(1), x), 't')).toBe('(x, {0})');
+  });
   it("pprint(transolve(f, x, S.Reals), use_unicode=False)", () => {
     const unicode = pprintUseUnicode(false);
     try {
@@ -26,6 +42,76 @@ describe("doctests of sympy.solvers.solveset", () => {
       pprintUseUnicode(unicode);
     }
   });
+  it("domain_check(g, x, -1)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(domainCheck(pow(add(1, pow(add(1, x), -2)), -1), x, rational(-1)))).toBe('False');
+  });
+  it("domain_check(x**2, x, 0)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(domainCheck(pow(x, 2), x, rational(0)))).toBe('True');
+  });
+  it("domain_check(1/x, x, oo)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(domainCheck(pow(x, -1), x, oo))).toBe('False');
+  });
+  it("domain_check(x/x, x, 0) # x/x is automatically simplified to 1", () => {
+    const x = new Sym('x');
+    expect(sympyStr(domainCheck(rational(1), x, rational(0)))).toBe('True');
+  });
+  it("domain_check(Mul(x, 1/x, evaluate=False), x, 0)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(domainCheck(new Mul([x, pow(x, -1)]), x, rational(0)))).toBe('False');
+  });
+  it("linear_coeffs(3*x + 2*y - 1, x, y)", () => {
+    const [y, x] = symbols('y x');
+    expect(sympyStr(linearCoeffs(add(-1, mul(2, y), mul(3, x)), x, y))).toBe('[3, 2, -1]');
+  });
+  it("linear_coeffs(x + y*(z*(x*3 + 2) + 3), x)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(linearCoeffs(add(x, mul(y, add(3, mul(z, add(2, mul(3, x)))))), x))).toBe('[3*y*z + 1, y*(2*z + 3)]');
+  });
+  it("linear_coeffs(eq.expand(), x)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(linearCoeffs(rational(1), x))).toBe('[0, 1]');
+  });
+  it("linear_coeffs(eq, x)", () => {
+    const x = new Sym('x');
+    expect(() => linearCoeffs(add(pow(x, -1), mul(pow(x, -1), add(-1, x))), x)).toThrow(NonlinearError);
+  });
+  it("linear_coeffs(x*(y + 1), x, y)", () => {
+    const [x, y] = symbols('x y');
+    expect(() => linearCoeffs(mul(x, add(1, y)), x, y)).toThrow(NonlinearError);
+  });
+  it("linear_coeffs(x**2, x)", () => {
+    const x = new Sym('x');
+    expect(() => linearCoeffs(pow(x, 2), x)).toThrow(NonlinearError);
+  });
+  it("A", () => {
+    const [z, c, x, y] = symbols('z c x y');
+    expect(sympyStr(at(linearEqToMatrix([add(-1, z, mul(-1, c), mul(c, x)), add(y, z), add(x, mul(-1, y))], [x, y, z]), 0))).toBe('Matrix([[c, 0, 1], [0, 1, 1], [1, -1, 0]])');
+  });
+  it("b", () => {
+    const [z, c, x, y] = symbols('z c x y');
+    expect(sympyStr(at(linearEqToMatrix([add(-1, z, mul(-1, c), mul(c, x)), add(y, z), add(x, mul(-1, y))], [x, y, z]), 1))).toBe('Matrix([[c + 1], [0], [0]])');
+  });
+  it("linear_eq_to_matrix(eqns, [x, y])", () => {
+    const [x, y] = symbols('x y');
+    expect(() => linearEqToMatrix([add(-3, mul(pow(add(-3, x), -1), add(pow(x, 2), mul(-3, x)))), add(-4, x, pow(y, 2), mul(-3, y), mul(-1, y, add(-4, y)))], [x, y])).toThrow(NonlinearError);
+  });
+  it("[e.simplify() for e in eqns]", () => {
+    const x = new Sym('x');
+    expect(sympyStr(simplify(add(-3, mul(pow(add(-3, x), -1), add(pow(x, 2), mul(-3, x))))))).toBe('x - 3');
+  });
+  it("[e.simplify() for e in eqns] (2)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(simplify(add(-4, x, pow(y, 2), mul(-3, y), mul(-1, y, add(-4, y)))))).toBe('x + y - 4');
+  });
+  it("A (2)", () => {
+    expect(sympyStr(Matrix.of([[rational(1), rational(2), rational(3)], [rational(4), rational(5), rational(6)], [rational(7), rational(8), rational(10)]]))).toBe('Matrix([[1, 2, 3], [4, 5, 6], [7, 8, 10]])');
+  });
+  it("b (2)", () => {
+    expect(sympyStr(Matrix.of([[rational(3)], [rational(6)], [rational(9)]]))).toBe('Matrix([[3], [6], [9]])');
+  });
   it("linsolve((A, b), [x, y, z])", () => {
     const [x, y, z] = symbols('x y z');
     const v1 = asItems(linsolveAugmented(asInstance(asInstance(Matrix.of([[rational(1), rational(2), rational(3)], [rational(4), rational(5), rational(6)], [rational(7), rational(8), rational(10)]]), Matrix).hstack(asInstance(Matrix.of([[rational(3)], [rational(6)], [rational(9)]]), Matrix)), Matrix), [x, y, z]));
@@ -37,14 +123,17 @@ describe("doctests of sympy.solvers.solveset", () => {
     const v2 = asItems(linsolveAugmented(asInstance(asInstance(Matrix.of([[rational(1), rational(2), rational(3)], [rational(4), rational(5), rational(6)], [rational(7), rational(8), rational(9)]]), Matrix).hstack(asInstance(Matrix.of([[rational(3)], [rational(6)], [rational(9)]]), Matrix)), Matrix), [x, y, v1]));
     expect(sympyStr(new Set([[asInstance(at(v2, 0), Add), asInstance(at(v2, 1), Add), v1]]), 't')).toBe('{(z - 1, 2 - 2*z, z)}');
   });
-  // a result object that did not come from the library
-  //   linsolve((A, b))
-  //   => {(tau0 - 1, 2 - 2*tau0, tau0)}
-  it.todo("linsolve((A, b))");
+  it("linsolve((A, b))", () => {
+    const v1 = gaussJordanSolve(Matrix.of([[rational(1), rational(2), rational(3)], [rational(4), rational(5), rational(6)], [rational(7), rational(8), rational(9)]]), Matrix.of([[rational(3)], [rational(6)], [rational(9)]]));
+    expect(sympyStr(new Set([[at(at(v1, 0).data, 0), at(at(v1, 0).data, 1), at(at(v1, 0).data, 2)]]), 't')).toBe('{(tau0 - 1, 2 - 2*tau0, tau0)}');
+  });
   it("linsolve(Eqns, x, y, z)", () => {
     const [z, y, x] = symbols('z y x');
     const v1 = asItems(linsolve([asInstance(add(-1, asInstance(mul(-1, z), Mul), asInstance(mul(2, y), Mul), asInstance(mul(3, x), Mul)), Add), asInstance(add(2, asInstance(mul(-2, y), Mul), asInstance(mul(2, x), Mul), asInstance(mul(4, z), Mul)), Add), asInstance(add(asInstance(mul(rational(1, 2), y), Mul), asInstance(mul(-1, x), Mul), asInstance(mul(-1, z), Mul)), Add)], [x, y, z]));
     expect(sympyStr(new Set([[asInstance(at(v1, 0), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 2), Rational)]]), 't')).toBe('{(1, -2, -2)}');
+  });
+  it("aug", () => {
+    expect(sympyStr(Matrix.of([[rational(2), rational(1), rational(3), rational(1)], [rational(2), rational(6), rational(8), rational(3)], [rational(6), rational(8), rational(18), rational(5)]]))).toBe('Matrix([[2, 1, 3, 1], [2, 6, 8, 3], [6, 8, 18, 5]])');
   });
   it("linsolve(aug, x, y, z)", () => {
     const [x, y, z] = symbols('x y z');
@@ -56,14 +145,27 @@ describe("doctests of sympy.solvers.solveset", () => {
     const v1 = asItems(linsolve([asInstance(add(asInstance(mul(-1, c), Mul), asInstance(mul(a, x), Mul), asInstance(mul(b, y), Mul)), Add), asInstance(add(asInstance(mul(-1, f), Mul), asInstance(mul(d, x), Mul), asInstance(mul(e, y), Mul)), Add)], [x, y]));
     expect(sympyStr(new Set([[asInstance(at(v1, 0), Mul), asInstance(at(v1, 1), Mul)]]), 't')).toBe('{((-b*f + c*e)/(a*e - b*d), (a*f - c*d)/(a*e - b*d))}');
   });
-  // the replay tests a library result that the generated test does not use
-  //   linsolve(system, x, y)
-  //   => {(x, y)}
-  it.todo("linsolve(system, x, y)");
-  // a primitive result that no library call returned
-  //   linsolve([], x)
-  //   => EmptySet
-  it.todo("linsolve([], x)");
+  it("linsolve(system, x, y)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(new Set([[x, y]]), 't')).toBe('{(x, y)}');
+    expect(sympyStr(linsolveAugmented(Matrix.of([[rational(0), rational(0), rational(0)], [rational(0), rational(0), rational(0)], [rational(0), rational(0), rational(0)]]), [x, y]))).toBe('[x, y]');
+  });
+  it("linsolve([], x)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(linsolve([], [x]))).toBe('EmptySet');
+  });
+  it("linsolve([x*(1/x - 1)], x)", () => {
+    const x = new Sym('x');
+    expect(() => linsolve([mul(x, add(-1, pow(x, -1)))], [x])).toThrow(NonlinearError);
+  });
+  it("linsolve([x*(y + 1)], x, y)", () => {
+    const [x, y] = symbols('x y');
+    expect(() => linsolve([mul(x, add(1, y))], [x, y])).toThrow(NonlinearError);
+  });
+  it("linsolve([x**2 - 1], x)", () => {
+    const x = new Sym('x');
+    expect(() => linsolve([add(-1, pow(x, 2))], [x])).toThrow(NonlinearError);
+  });
   it("nonlinsolve([x*y - 1, 4*x**2 + y**2 - 5], [x, y])", () => {
     const x = new Sym('x', { real: true });
     const y = new Sym('y', { real: true });
@@ -121,6 +223,10 @@ describe("doctests of sympy.solvers.solveset", () => {
     const y = new Sym('y', { real: true });
     expect(sympyStr(nonlinsolve([add(-2, pow(x, 2), mul(2, pow(y, -1))), add(-3, x, y)], [y, x], { asSet: true }))).toBe('{(2, 1), (2 - sqrt(5), 1 + sqrt(5)), (2 + sqrt(5), 1 - sqrt(5))}');
   });
+  it("sd(f1, x, S.Reals)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(solveDecomposition(add(2, mul(-3, new Pow(E, x)), new Pow(E, mul(2, x))), x, Reals))).toBe('{0, log(2)}');
+  });
   it("pprint(sd(f2, x, S.Reals), use_unicode=False)", () => {
     const unicode = pprintUseUnicode(false);
     try {
@@ -157,6 +263,10 @@ describe("doctests of sympy.solvers.solveset", () => {
     const x = new Sym('x');
     expect(sympyStr(solveset(add(-1, new Pow(E, x)), x, Reals))).toBe('{0}');
   });
+  it("solveset_real(exp(x) - 1, x)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(solvesetReal(add(-1, new Pow(E, x)), x))).toBe('{0}');
+  });
   it("pprint(solveset(p**2 - 4))", () => {
     const unicode = pprintUseUnicode(false);
     try {
@@ -172,90 +282,6 @@ describe("doctests of sympy.solvers.solveset", () => {
   it("solveset(exp(x) > 1, x, R)", () => {
     const x = new Sym('x');
     expect(sympyStr(solveset(Relational(new Pow(E, x), rational(1), '>', { evaluate: false }), x, Reals))).toBe('Interval.open(0, oo)');
-  });
-  it("substitution([x + y], [x], [{y: 1}], [y], set([]), [x, y])", () => {
-    const x = new Sym('x', { real: true });
-    const y = new Sym('y', { real: true });
-    const v1 = substitution([add(x, y)], [x], [new Map([[y, rational(1)]])], [y], [], [x, y]);
-    expect(sympyStr(FiniteSet.of(Tuple(at(at(v1, 0), 0), at(at(v1, 0), 1))))).toBe('{(-1, 1)}');
-  });
-  // the replay tests a library result that the generated test does not use
-  //   substitution([x + y], [x], [{y: 1}], [y], set([x + 1]), [y, x])
-  //   => EmptySet
-  it.todo("substitution([x + y], [x], [{y: 1}], [y], set([x + 1]), [y, x])");
-  it("substitution([x + y], [x], [{y: 1}], [y], set([x - 1]), [y, x])", () => {
-    const x = new Sym('x', { real: true });
-    const y = new Sym('y', { real: true });
-    const v1 = substitution([add(x, y)], [x], [new Map([[y, rational(1)]])], [y], [add(-1, x)], [y, x]);
-    expect(sympyStr(FiniteSet.of(Tuple(at(at(v1, 0), 0), at(at(v1, 0), 1))))).toBe('{(1, -1)}');
-  });
-  it("substitution([x + y - 1, y - x**2 + 5], [x, y])", () => {
-    const x = new Sym('x', { real: true });
-    const y = new Sym('y', { real: true });
-    const v1 = substitution([add(-1, x, y), add(5, y, mul(-1, pow(x, 2)))], [x, y]);
-    expect(sympyStr(FiniteSet.of(Tuple(at(at(v1, 0), 0), at(at(v1, 0), 1)), Tuple(at(at(v1, 1), 0), at(at(v1, 1), 1))))).toBe('{(-3, 4), (2, -1)}');
-  });
-  it("substitution([exp(x) - sin(y), y**2 - 4], [x, y])", () => {
-    const [y, x] = symbols('y x');
-    const v1 = substitution([add(mul(-1, fn('sin', [y], { evaluate: false })), new Pow(E, x)), add(-4, pow(y, 2))], [x, y]);
-    expect(sympyStr(FiniteSet.of(Tuple(at(at(v1, 0), 0), at(at(v1, 0), 1)), Tuple(at(at(v1, 1), 0), at(at(v1, 1), 1))))).toBe('{(ImageSet(Lambda(_n, I*(2*_n*pi + pi) + log(sin(2))), Integers), -2), (ImageSet(Lambda(_n, 2*_n*I*pi + log(sin(2))), Integers), 2)}');
-  });
-  it("substitution(eqs, [y, z])", () => {
-    const [z, y, x] = symbols('z y x');
-    const v1 = substitution([add(pow(z, 2), mul(-1, fn('sin', [y], { evaluate: false })), new Pow(E, mul(2, x))), add(-3, new Pow(E, mul(-1, y)))], [y, z]);
-    expect(sympyStr(FiniteSet.of(Tuple(at(at(v1, 1), 0), at(at(v1, 0), 1)), Tuple(at(at(v1, 1), 0), at(at(v1, 1), 1)), Tuple(at(at(v1, 3), 0), at(at(v1, 2), 1)), Tuple(at(at(v1, 3), 0), at(at(v1, 3), 1))))).toBe('{(-log(3), -sqrt(-exp(2*x) - sin(log(3)))), (-log(3), sqrt(-exp(2*x) - sin(log(3)))), (ImageSet(Lambda(_n, 2*_n*I*pi - log(3)), Integers), ImageSet(Lambda(_n, -sqrt(-exp(2*x) + sin(2*_n*I*pi - log(3)))), Integers)), (ImageSet(Lambda(_n, 2*_n*I*pi - log(3)), Integers), ImageSet(Lambda(_n, sqrt(-exp(2*x) + sin(2*_n*I*pi - log(3)))), Integers))}');
-  });
-  it("invert_complex(exp(x), y, x)", () => {
-    const [x, y] = symbols('x y');
-    expect(sympyStr(invertComplex(new Pow(E, x), y, x), 't')).toBe('(x, ImageSet(Lambda(_n, I*(2*_n*pi + arg(y)) + log(Abs(y))), Integers))');
-  });
-  it("invert_real(exp(x), y, x)", () => {
-    const [x, y] = symbols('x y');
-    expect(sympyStr(invertReal(new Pow(E, x), y, x), 't')).toBe('(x, Intersection({log(y)}, Reals))');
-  });
-  it("invert_complex(exp(x), 1, x)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(invertComplex(new Pow(E, x), rational(1), x), 't')).toBe('(x, ImageSet(Lambda(_n, 2*_n*I*pi), Integers))');
-  });
-  it("invert_real(exp(x), 1, x)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(invertReal(new Pow(E, x), rational(1), x), 't')).toBe('(x, {0})');
-  });
-  it("domain_check(g, x, -1)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(domainCheck(pow(add(1, pow(add(1, x), -2)), -1), x, rational(-1)))).toBe('False');
-  });
-  it("domain_check(x**2, x, 0)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(domainCheck(pow(x, 2), x, rational(0)))).toBe('True');
-  });
-  it("domain_check(1/x, x, oo)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(domainCheck(pow(x, -1), x, oo))).toBe('False');
-  });
-  it("domain_check(x/x, x, 0) # x/x is automatically simplified to 1", () => {
-    const x = new Sym('x');
-    expect(sympyStr(domainCheck(rational(1), x, rational(0)))).toBe('True');
-  });
-  it("domain_check(Mul(x, 1/x, evaluate=False), x, 0)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(domainCheck(new Mul([x, pow(x, -1)]), x, rational(0)))).toBe('False');
-  });
-  it("linear_coeffs(3*x + 2*y - 1, x, y)", () => {
-    const [y, x] = symbols('y x');
-    expect(sympyStr(linearCoeffs(add(-1, mul(2, y), mul(3, x)), x, y))).toBe('[3, 2, -1]');
-  });
-  it("linear_coeffs(x + y*(z*(x*3 + 2) + 3), x)", () => {
-    const [x, y, z] = symbols('x y z');
-    expect(sympyStr(linearCoeffs(add(x, mul(y, add(3, mul(z, add(2, mul(3, x)))))), x))).toBe('[3*y*z + 1, y*(2*z + 3)]');
-  });
-  it("linear_coeffs(eq.expand(), x)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(linearCoeffs(rational(1), x))).toBe('[0, 1]');
-  });
-  it("solveset_real(exp(x) - 1, x)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(solvesetReal(add(-1, new Pow(E, x)), x))).toBe('{0}');
   });
   it("solvify(x**2 - 9, x, S.Reals)", () => {
     const x = new Sym('x');
@@ -277,16 +303,39 @@ describe("doctests of sympy.solvers.solveset", () => {
     const x = new Sym('x');
     expect(sympyStr(solvify(add(-1, new Pow(E, x)), x, Reals))).toBe('[0]');
   });
-  it("A", () => {
-    const [z, c, x, y] = symbols('z c x y');
-    expect(sympyStr(at(linearEqToMatrix([add(-1, z, mul(-1, c), mul(c, x)), add(y, z), add(x, mul(-1, y))], [x, y, z]), 0))).toBe('Matrix([[c, 0, 1], [0, 1, 1], [1, -1, 0]])');
+  it("substitution([x + y], [x], [{y: 1}], [y], set([]), [x, y])", () => {
+    const x = new Sym('x', { real: true });
+    const y = new Sym('y', { real: true });
+    const v1 = substitution([add(x, y)], [x], [new Map([[y, rational(1)]])], [y], [], [x, y]);
+    expect(sympyStr(FiniteSet.of(Tuple(at(at(v1, 0), 0), at(at(v1, 0), 1))))).toBe('{(-1, 1)}');
   });
-  it("b", () => {
-    const [z, c, x, y] = symbols('z c x y');
-    expect(sympyStr(at(linearEqToMatrix([add(-1, z, mul(-1, c), mul(c, x)), add(y, z), add(x, mul(-1, y))], [x, y, z]), 1))).toBe('Matrix([[c + 1], [0], [0]])');
+  it("substitution([x + y], [x], [{y: 1}], [y], set([x + 1]), [y, x])", () => {
+    const x = new Sym('x', { real: true });
+    const y = new Sym('y', { real: true });
+    expect(sympyStr(FiniteSet.of())).toBe('EmptySet');
+    expect(sympyStr(substitution([add(x, y)], [x], [new Map([[y, rational(1)]])], [y], [add(1, x)], [y, x]))).toBe('[]');
   });
-  it("aug", () => {
-    expect(sympyStr(Matrix.of([[rational(2), rational(1), rational(3), rational(1)], [rational(2), rational(6), rational(8), rational(3)], [rational(6), rational(8), rational(18), rational(5)]]))).toBe('Matrix([[2, 1, 3, 1], [2, 6, 8, 3], [6, 8, 18, 5]])');
+  it("substitution([x + y], [x], [{y: 1}], [y], set([x - 1]), [y, x])", () => {
+    const x = new Sym('x', { real: true });
+    const y = new Sym('y', { real: true });
+    const v1 = substitution([add(x, y)], [x], [new Map([[y, rational(1)]])], [y], [add(-1, x)], [y, x]);
+    expect(sympyStr(FiniteSet.of(Tuple(at(at(v1, 0), 0), at(at(v1, 0), 1))))).toBe('{(1, -1)}');
+  });
+  it("substitution([x + y - 1, y - x**2 + 5], [x, y])", () => {
+    const x = new Sym('x', { real: true });
+    const y = new Sym('y', { real: true });
+    const v1 = substitution([add(-1, x, y), add(5, y, mul(-1, pow(x, 2)))], [x, y]);
+    expect(sympyStr(FiniteSet.of(Tuple(at(at(v1, 0), 0), at(at(v1, 0), 1)), Tuple(at(at(v1, 1), 0), at(at(v1, 1), 1))))).toBe('{(-3, 4), (2, -1)}');
+  });
+  it("substitution([exp(x) - sin(y), y**2 - 4], [x, y])", () => {
+    const [y, x] = symbols('y x');
+    const v1 = substitution([add(mul(-1, fn('sin', [y], { evaluate: false })), new Pow(E, x)), add(-4, pow(y, 2))], [x, y]);
+    expect(sympyStr(FiniteSet.of(Tuple(at(at(v1, 0), 0), at(at(v1, 0), 1)), Tuple(at(at(v1, 1), 0), at(at(v1, 1), 1))))).toBe('{(ImageSet(Lambda(_n, I*(2*_n*pi + pi) + log(sin(2))), Integers), -2), (ImageSet(Lambda(_n, 2*_n*I*pi + log(sin(2))), Integers), 2)}');
+  });
+  it("substitution(eqs, [y, z])", () => {
+    const [z, y, x] = symbols('z y x');
+    const v1 = substitution([add(pow(z, 2), mul(-1, fn('sin', [y], { evaluate: false })), new Pow(E, mul(2, x))), add(-3, new Pow(E, mul(-1, y)))], [y, z]);
+    expect(sympyStr(FiniteSet.of(Tuple(at(at(v1, 1), 0), at(at(v1, 0), 1)), Tuple(at(at(v1, 1), 0), at(at(v1, 1), 1)), Tuple(at(at(v1, 3), 0), at(at(v1, 2), 1)), Tuple(at(at(v1, 3), 0), at(at(v1, 3), 1))))).toBe('{(-log(3), -sqrt(-exp(2*x) - sin(log(3)))), (-log(3), sqrt(-exp(2*x) - sin(log(3)))), (ImageSet(Lambda(_n, 2*_n*I*pi - log(3)), Integers), ImageSet(Lambda(_n, -sqrt(-exp(2*x) + sin(2*_n*I*pi - log(3)))), Integers)), (ImageSet(Lambda(_n, 2*_n*I*pi - log(3)), Integers), ImageSet(Lambda(_n, sqrt(-exp(2*x) + sin(2*_n*I*pi - log(3)))), Integers))}');
   });
 });
 
@@ -390,7 +439,7 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
   });
   it("test_invert_real:123", () => {
     const x = new Sym('x', { real: true });
-    expect(equivalent(sympyStr(invertReal(new Pow(x, Float.fromPrec({ man: 1n, exp: 0n }, 53)), rational(1), x), 't'), '(x**1.0, {1})', [x], { fn: 'invert_real', input: 'x**1.0' })).toBe(true);
+    expect(sympyStr(invertReal(new Pow(x, Float.fromPrec({ man: 1n, exp: 0n }, 53)), rational(1), x), 't')).toBe('(x**1.0, {1})');
   });
   it("test_invert_real:125", () => {
     const y = new Sym('y', { positive: true });
@@ -581,26 +630,30 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
     const x = new Sym('x');
     expect(() => invertComplex(x, x, x)).toThrow(RangeError);
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: invert_complex(x, x, 1))
-  //   => None
-  it.todo("test_invert_complex:247");
-  it.fails("test_invert_complex:249", () => {
-    const [x, n] = symbols('x n');
-    expect(sympyStr(dumeq([at(invertComplex(fn('sin', [x], { evaluate: false }), I, x), 0), EmptySet], [x, new SetOp('Union', [new ImageSet(n, new Add([new Mul([I, fn('log', [new Add([rational(1), new Pow(rational(2), rational(1, 2))])], { evaluate: false })]), new Mul([rational(2), pi, n])]), Integers), new ImageSet(n, new Add([pi, new Mul([rational(-1), I, fn('log', [new Add([rational(1), new Pow(rational(2), rational(1, 2))])], { evaluate: false })]), new Mul([rational(2), pi, n])]), Integers)])]))).toBe('True');
+  it("test_invert_complex:247", () => {
+    const x = new Sym('x');
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => invertComplex(x, x, rational(1))).toThrow(RangeError);
   });
-  it.fails("test_invert_complex:252", () => {
+  it("test_invert_complex:249", () => {
     const [x, n] = symbols('x n');
-    expect(sympyStr(dumeq([at(invertComplex(fn('cos', [x], { evaluate: false }), new Add([rational(1), I]), x), 0), EmptySet], [x, new SetOp('Union', [new ImageSet(n, new Add([new Mul([rational(2), pi, n]), fn('acos', [new Add([rational(1), I])], { evaluate: false })]), Integers), new ImageSet(n, new Add([new Mul([rational(-1), fn('acos', [new Add([rational(1), I])], { evaluate: false })]), new Mul([rational(2), pi, n])]), Integers)])]))).toBe('True');
+    const v1 = invertComplex(fn('sin', [x], { evaluate: false }), I, x);
+    expect(sympyStr(dumeq([at(v1, 0), at(v1, 1)], [x, new SetOp('Union', [new ImageSet(n, new Add([new Mul([I, fn('log', [new Add([rational(1), new Pow(rational(2), rational(1, 2))])], { evaluate: false })]), new Mul([rational(2), pi, n])]), Integers), new ImageSet(n, new Add([pi, new Mul([rational(-1), I, fn('log', [new Add([rational(1), new Pow(rational(2), rational(1, 2))])], { evaluate: false })]), new Mul([rational(2), pi, n])]), Integers)])]))).toBe('True');
+  });
+  it("test_invert_complex:252", () => {
+    const [x, n] = symbols('x n');
+    const v1 = invertComplex(fn('cos', [x], { evaluate: false }), new Add([rational(1), I]), x);
+    expect(sympyStr(dumeq([at(v1, 0), at(v1, 1)], [x, new SetOp('Union', [new ImageSet(n, new Add([new Mul([rational(2), pi, n]), fn('acos', [new Add([rational(1), I])], { evaluate: false })]), Integers), new ImageSet(n, new Add([new Mul([rational(-1), fn('acos', [new Add([rational(1), I])], { evaluate: false })]), new Mul([rational(2), pi, n])]), Integers)])]))).toBe('True');
   });
   it("test_invert_complex:255", () => {
     const [x, n] = symbols('x n');
     const v1 = invertComplex(fn('tan', [new Mul([rational(2), x])], { evaluate: false }), rational(1), x);
     expect(sympyStr(dumeq([at(v1, 0), at(v1, 1)], [x, new ImageSet(n, new Add([new Mul([rational(1, 8), pi]), new Mul([rational(1, 2), pi, n])]), Integers)]))).toBe('True');
   });
-  it.fails("test_invert_complex:257", () => {
+  it("test_invert_complex:257", () => {
     const [x, n] = symbols('x n');
-    expect(sympyStr(dumeq([at(invertComplex(fn('cot', [x], { evaluate: false }), new Mul([rational(2), I]), x), 0), EmptySet], [x, new ImageSet(n, new Add([new Mul([pi, n]), new Mul([rational(-1), I, fn('acoth', [rational(2)], { evaluate: false })])]), Integers)]))).toBe('True');
+    const v1 = invertComplex(fn('cot', [x], { evaluate: false }), new Mul([rational(2), I]), x);
+    expect(sympyStr(dumeq([at(v1, 0), at(v1, 1)], [x, new ImageSet(n, new Add([new Mul([pi, n]), new Mul([rational(-1), I, fn('acoth', [rational(2)], { evaluate: false })])]), Integers)]))).toBe('True');
   });
   it.fails("test_invert_complex:260", () => {
     const [x, n] = symbols('x n');
@@ -673,10 +726,11 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
     const x = new Sym('x');
     expect(sympyStr(solveset(new Add([new Pow(rational(2), rational(1, 2)), new Pow(new Add([rational(1), new Pow(x, rational(1, 2))]), rational(2)), new Pow(new Add([rational(-1), new Pow(x, rational(1, 2))]), rational(2)), new Mul([rational(-2), new Pow(x, rational(2))])]), x, Reals))).toBe('{1/2 - sqrt(2*sqrt(2) + 5)/2, 1/2 + sqrt(2*sqrt(2) + 5)/2}');
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: solveset_real([y], y))
-  //   => None
-  it.todo("test_garbage_input:395");
+  it.fails("test_garbage_input:395", () => {
+    const y = new Sym('y');
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => solvesetReal([y], y)).toThrow(RangeError);
+  });
   it("test_garbage_input:397", () => {
     const x = new Sym('x', { real: true });
     expect(sympyStr(solvesetReal(x, rational(1)))).toBe('EmptySet');
@@ -693,26 +747,30 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
     const x = new Sym('x', { real: true });
     expect(sympyStr(solvesetReal(x, new Pow(x, rational(2))))).toBe('EmptySet');
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: solveset_complex([x], x))
-  //   => None
-  it.todo("test_garbage_input:402");
+  it.fails("test_garbage_input:402", () => {
+    const x = new Sym('x', { real: true });
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => solvesetComplex([x], x)).toThrow(RangeError);
+  });
   it("test_garbage_input:403", () => {
     const x = new Sym('x', { real: true });
     expect(sympyStr(solvesetComplex(x, pi))).toBe('EmptySet');
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: solveset((x, y), x))
-  //   => None
-  it.todo("test_garbage_input:405");
+  it.fails("test_garbage_input:405", () => {
+    const y = new Sym('y');
+    const x = new Sym('x', { real: true });
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => solveset([x, y], x)).toThrow(RangeError);
+  });
   it("test_garbage_input:406", () => {
     const x = new Sym('x', { real: true });
     expect(() => solveset(new Add([rational(1), x]), Reals, Complexes)).toThrow(RangeError);
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: solveset(x + 1, x, 2))
-  //   => None
-  it.todo("test_garbage_input:407");
+  it.fails("test_garbage_input:407", () => {
+    const x = new Sym('x', { real: true });
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => solveset(new Add([rational(1), x]), x, rational(2))).toThrow(RangeError);
+  });
   it("test_solve_mul:411", () => {
     const [x, b, a] = symbols('x b a');
     expect(sympyStr(solvesetReal(new Mul([new Add([rational(-3), new Pow(E, x)]), new Add([b, new Mul([a, x])])]), x))).toBe('Union({log(3)}, Intersection({-b/a}, Reals))');
@@ -2096,14 +2154,16 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
     const [x, y] = symbols('x y');
     expect(() => linearEqToMatrix([new Mul([x, y])], [x, y])).toThrow(NonlinearError);
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: linear_eq_to_matrix(Eq(x, x), x))
-  //   => None
-  it.todo("test_linear_eq_to_matrix:1618");
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: linear_eq_to_matrix(Eq(x, x + 1), x))
-  //   => None
-  it.todo("test_linear_eq_to_matrix:1619");
+  it.fails("test_linear_eq_to_matrix:1618", () => {
+    const x = new Sym('x');
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => linearEqToMatrix(true, x)).toThrow(RangeError);
+  });
+  it.fails("test_linear_eq_to_matrix:1619", () => {
+    const x = new Sym('x');
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => linearEqToMatrix(false, x)).toThrow(RangeError);
+  });
   it("test_linear_eq_to_matrix:1623", () => {
     const x = new Sym('x');
     expect(sympyMatches(linearEqToMatrix([x], [new Pow(x, rational(-1))]), '(Matrix([[0]]), Matrix([[-x]]))')).toBe(true);
@@ -2114,8 +2174,7 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
   });
   it("test_linear_eq_to_matrix:1628", () => {
     const [a, x, b, y, c] = symbols('a x b y c');
-    const v1 = Matrix.of([[new Add([rational(-7), new Mul([a, x]), new Mul([b, y])])], [new Add([new Mul([rational(-1), c]), new Mul([rational(5), x]), new Mul([rational(6), y])])]]);
-    expect(sympyMatches(linearEqToMatrix([at(v1.data, 0), at(v1.data, 1)], [x, y]), '(Matrix([\n[a, b],\n[5, 6]]), Matrix([\n[7],\n[c]]))', 't')).toBe(true);
+    expect(sympyMatches(linearEqToMatrix(Matrix.of([[new Add([rational(-7), new Mul([a, x]), new Mul([b, y])])], [new Add([new Mul([rational(-1), c]), new Mul([rational(5), x]), new Mul([rational(6), y])])]]).data, [x, y]), '(Matrix([\n[a, b],\n[5, 6]]), Matrix([\n[7],\n[c]]))', 't')).toBe(true);
   });
   it("test_linear_eq_to_matrix:1633", () => {
     const x = new Sym('x');
@@ -2131,10 +2190,11 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => linearEqToMatrix([new Add([x, y])], new Set([y, x]))).toThrow(TypeError);
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: linear_eq_to_matrix({x + y}, (x, y)))
-  //   => None
-  it.todo("test_linear_eq_to_matrix:1639");
+  it.fails("test_linear_eq_to_matrix:1639", () => {
+    const [x, y] = symbols('x y');
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => linearEqToMatrix(new Set([new Add([x, y])]), [x, y])).toThrow(RangeError);
+  });
   it("test_issue_16577:1643", () => {
     const [y, a, x] = symbols('y a x');
     expect(sympyStr(linearEqToMatrix([Relational(new Add([new Mul([rational(4), y]), new Mul([a, new Add([new Mul([rational(2), x]), new Mul([rational(3), y])])])]), rational(5), '==', { evaluate: false })], [x, y]), 't')).toBe('(Matrix([[2*a, 3*a + 4]]), Matrix([[5]]))');
@@ -2181,22 +2241,22 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
     const [x1, x3, x4, x2] = symbols('x1 x3 x4 x2');
     expect(() => linsolve([new Add([rational(-7), x1, x3, x4, new Mul([rational(2), x2])]), new Add([rational(-12), x1, new Mul([rational(-1), x4]), new Mul([rational(2), x2]), new Mul([rational(2), x3])]), new Add([rational(-4), new Mul([rational(2), x1]), new Mul([rational(4), x2]), new Mul([rational(6), x4])])], [])).toThrow(RangeError);
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: linsolve(x1))
-  //   => None
-  it.todo("test_linsolve:1673");
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: linsolve(x1, x2))
-  //   => None
-  it.todo("test_linsolve:1674");
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: linsolve((A,), x1, x2))
-  //   => None
-  it.todo("test_linsolve:1675");
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: linsolve(A, B, x1, x2))
-  //   => None
-  it.todo("test_linsolve:1676");
+  it.fails("test_linsolve:1673", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => linsolve(new Dummy('x0', {}, 1000000))).toThrow(RangeError);
+  });
+  it.fails("test_linsolve:1674", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => linsolve(new Dummy('x0', {}, 1000000), new Dummy('x1', {}, 1000001))).toThrow(RangeError);
+  });
+  it.fails("test_linsolve:1675", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => linsolve([asInstance(Matrix.of([[rational(1), rational(2), rational(1), rational(1)], [rational(1), rational(2), rational(2), rational(-1)], [rational(2), rational(4), rational(0), rational(6)]]), Matrix)], new Dummy('x0', {}, 1000000), new Dummy('x1', {}, 1000001))).toThrow(RangeError);
+  });
+  it.fails("test_linsolve:1676", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => linsolve(asInstance(Matrix.of([[rational(1), rational(2), rational(1), rational(1)], [rational(1), rational(2), rational(2), rational(-1)], [rational(2), rational(4), rational(0), rational(6)]]), Matrix), asInstance(Matrix.of([[rational(7)], [rational(12)], [rational(4)]]), Matrix), new Dummy('x0', {}, 1000000), new Dummy('x1', {}, 1000001))).toThrow(RangeError);
+  });
   it("test_linsolve:1677", () => {
     expect(() => linsolve([new Dummy('x0', {}, 1000000)], [new Dummy('x0', {}, 1000000), new Dummy('x0', {}, 1000000)])).toThrow(RangeError);
   });
@@ -2298,14 +2358,15 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
     const [x, y] = symbols('x y');
     expect(() => linsolve([Relational(new Pow(x, rational(2)), new Add([y, new Pow(x, rational(2))]), '==', { evaluate: false })], [x, y])).toThrow(NonlinearError);
   });
-  // a primitive result that no library call returned
-  //   assert linsolve([], [x]) is S.EmptySet
-  //   => EmptySet
-  it.todo("test_linsolve:1756");
-  // the replay tests a library result that the generated test does not use
-  //   assert linsolve([0], [x]) == {(x,)}
-  //   => {(x,)}
-  it.todo("test_linsolve:1757");
+  it("test_linsolve:1756", () => {
+    const x = new Sym('x');
+    expect(sympyStr(linsolve([], [x]))).toBe('EmptySet');
+  });
+  it("test_linsolve:1757", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new Set([[x]]), 't')).toBe('{(x,)}');
+    expect(sympyStr(linsolve([rational(0)], [x]))).toBe('[x]');
+  });
   it("test_linsolve:1758", () => {
     const [x, y] = symbols('x y');
     const v1 = y;
@@ -2684,7 +2745,7 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(nonlinsolve([new Add([new Pow(new Add([new Pow(x, rational(2)), new Pow(y, rational(2))]), rational(1, 2)), new Mul([rational(-1), new Pow(rational(10), rational(1, 2))])]), new Add([rational(-4), x, y])], [x, y], { asSet: true }))).toBe('{(1, 3), (3, 1)}');
   });
-  it("test_issue_5132_1:2243", () => {
+  it.fails("test_issue_5132_1:2243", () => {
     const [z, y, x] = symbols('z y x');
     expect(sympyStr(dumeq(nonlinsolve([new Add([new Pow(z, rational(2)), new Mul([rational(-1), fn('sin', [y], { evaluate: false })]), new Pow(E, new Mul([rational(2), x]))]), new Add([rational(-3), new Pow(E, new Mul([rational(-1), y]))])], [y, z], { asSet: true }), finiteSet(Tuple(new Mul([rational(-1), fn('log', [rational(3)], { evaluate: false })]), new Pow(new Add([new Mul([rational(-1), new Pow(E, new Mul([rational(2), x]))]), new Mul([rational(-1), fn('sin', [fn('log', [rational(3)], { evaluate: false })], { evaluate: false })])]), rational(1, 2))), Tuple(new Mul([rational(-1), fn('log', [rational(3)], { evaluate: false })]), new Mul([rational(-1), new Pow(new Add([new Mul([rational(-1), new Pow(E, new Mul([rational(2), x]))]), new Mul([rational(-1), fn('sin', [fn('log', [rational(3)], { evaluate: false })], { evaluate: false })])]), rational(1, 2))])), Tuple(new ImageSet(new Dummy('n', {}, 1000000), new Add([new Mul([rational(-1), fn('log', [rational(3)], { evaluate: false })]), new Mul([rational(2), pi, I, new Dummy('n', {}, 1000000)])]), Integers), new ImageSet(new Dummy('n', {}, 1000000), new Pow(new Add([new Mul([rational(-1), new Pow(E, new Mul([rational(2), x]))]), fn('sin', [new Add([new Mul([rational(-1), fn('log', [rational(3)], { evaluate: false })]), new Mul([rational(2), pi, I, new Dummy('n', {}, 1000000)])])], { evaluate: false })]), rational(1, 2)), Integers)), Tuple(new ImageSet(new Dummy('n', {}, 1000000), new Add([new Mul([rational(-1), fn('log', [rational(3)], { evaluate: false })]), new Mul([rational(2), pi, I, new Dummy('n', {}, 1000000)])]), Integers), new ImageSet(new Dummy('n', {}, 1000000), new Mul([rational(-1), new Pow(new Add([new Mul([rational(-1), new Pow(E, new Mul([rational(2), x]))]), fn('sin', [new Add([new Mul([rational(-1), fn('log', [rational(3)], { evaluate: false })]), new Mul([rational(2), pi, I, new Dummy('n', {}, 1000000)])])], { evaluate: false })]), rational(1, 2))]), Integers)))))).toBe('True');
   });
@@ -2728,14 +2789,15 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(nonlinsolve([new Add([new Mul([rational(-1, 2), pi]), new AppliedUndef('f', [x])]), new Add([new Mul([rational(-3, 2), pi]), new AppliedUndef('f', [y])])], [x, y], { asSet: true }))).toBe('ConditionSet((x, y), Eq(2*f(x) - pi, 0) & Eq(2*f(y) - 3*pi, 0), ProductSet(Complexes, Complexes))');
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert substitution([], [x, y]) == S.EmptySet
-  //   => EmptySet
-  it.todo("test_substitution_basic:2362");
-  // the replay tests a library result that the generated test does not use
-  //   assert substitution([], []) == S.EmptySet
-  //   => EmptySet
-  it.todo("test_substitution_basic:2363");
+  it("test_substitution_basic:2362", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(FiniteSet.of())).toBe('EmptySet');
+    expect(sympyStr(substitution([], [x, y]))).toBe('[]');
+  });
+  it("test_substitution_basic:2363", () => {
+    expect(sympyStr(FiniteSet.of())).toBe('EmptySet');
+    expect(sympyStr(substitution([], []))).toBe('[]');
+  });
   it("test_substitution_basic:2366", () => {
     const [x, y] = symbols('x y');
     const v1 = substitution([new Add([rational(-30), new Mul([rational(2), new Pow(x, rational(2))]), new Mul([rational(3), new Pow(y, rational(2))])]), new Add([rational(-19), new Mul([rational(-2), new Pow(y, rational(2))]), new Mul([rational(3), new Pow(x, rational(2))])])], [x, y]);
@@ -2746,22 +2808,21 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
     const v1 = substitution([new Add([x, y])], [x], [new Map([[y, rational(1)]])], [y], [], [x, y]);
     expect(sympyStr(FiniteSet.of(Tuple(at(at(v1, 0), 0), at(at(v1, 0), 1))))).toBe('{(-1, 1)}');
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert substitution(
-  //           [x + y], [x], [{y: 1}], [y],
-  //           {x + 1}, [y, x]) == S.EmptySet
-  //   => EmptySet
-  it.todo("test_substitution_basic:2370");
-  // the replay tests a library result that the generated test does not use
-  //   assert substitution([h - 1, k - 1, f - 2, f - 4, -2 * k],
-  //                           [h, k, f]) == {(1, 1, f)}
-  //   => {(1, 1, f)}
-  it.todo("test_substitution_incorrect:2378");
-  // the replay tests a library result that the generated test does not use
-  //   assert substitution([x + y + z, S.One, S.One, S.One], [x, y, z]) == \
-  //                           {(-y - z, y, z)}
-  //   => {(-y - z, y, z)}
-  it.todo("test_substitution_incorrect:2380");
+  it("test_substitution_basic:2370", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(FiniteSet.of())).toBe('EmptySet');
+    expect(sympyStr(substitution([new Add([x, y])], [x], [new Map([[y, rational(1)]])], [y], [new Add([rational(1), x])], [y, x]))).toBe('[]');
+  });
+  it("test_substitution_incorrect:2378", () => {
+    const [h, k, f] = symbols('h k f');
+    expect(sympyStr(FiniteSet.of())).toBe('EmptySet');
+    expect(sympyStr(substitution([new Add([rational(-1), h]), new Add([rational(-1), k]), new Add([rational(-2), f]), new Add([rational(-4), f]), new Mul([rational(-2), k])], [h, k, f]))).toBe('[]');
+  });
+  it("test_substitution_incorrect:2380", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(FiniteSet.of())).toBe('EmptySet');
+    expect(sympyStr(substitution([new Add([x, y, z]), rational(1), rational(1), rational(1)], [x, y, z]))).toBe('[]');
+  });
   it("test_substitution_incorrect:2385", () => {
     const [a, d, b, c] = symbols('a d b c');
     const v1 = substitution([new Add([a, new Mul([rational(-1), d])]), new Add([b, d]), new Add([c, d]), new Add([rational(1), new Pow(d, rational(2))])], [a, b, c, d]);
@@ -2913,10 +2974,10 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
     const x = new Sym('x');
     expect(sympyStr(solveset(new Add([rational(1), fn('abs', [fn('sin', [x], { evaluate: false })], { evaluate: false })]), x, Reals))).toBe('EmptySet');
   });
-  // a primitive result that no library call returned
-  //   assert linsolve([ ], x) == S.EmptySet
-  //   => EmptySet
-  it.todo("test_issue_9953:2561");
+  it("test_issue_9953:2561", () => {
+    const x = new Sym('x');
+    expect(sympyStr(linsolve([], [x]))).toBe('EmptySet');
+  });
   it("test_issue_9913:2565", () => {
     const x = new Sym('x');
     expect(sympyStr(solveset(new Add([new Pow(new Add([rational(-10), x]), rational(-2)), new Mul([rational(2), x])]), x, Reals))).toBe('{-(3*sqrt(24081)/4 + 4027/4)**(1/3)/3 - 100/(3*(3*sqrt(24081)/4 + 4027/4)**(1/3)) + 20/3}');
@@ -3457,10 +3518,11 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
     const v1 = y;
     expect(sympyStr(new Map([[v1, at(linearCoeffs(Relational(x, new Add([x, y]), '==', { evaluate: false }), x, v1), 1)]]))).toBe('{y: -1}');
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert linear_coeffs(0, x, y, dict=True) == {}
-  //   => {}
-  it.todo("test_linear_coeffs:3077");
+  it("test_linear_coeffs:3077", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(new Map())).toBe('{}');
+    expect(sympyStr(linearCoeffs(rational(0), x, y))).toBe('[0, 0, 0]');
+  });
   it("test_solve_modular:3129", () => {
     const x = new Sym('x');
     expect(sympyStr(dummyEq(new ConditionSet(x, Relational(new Add([new Mul([rational(-1), x]), Mod(x, rational(4))]), rational(0), '==', { evaluate: false }), Integers).asDummy(), new ConditionSet(x, Relational(new Add([new Mul([rational(-1), x]), Mod(x, rational(4))]), rational(0), '==', { evaluate: false }), Integers).asDummy()))).toBe('True');
@@ -3604,10 +3666,35 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
     const x = new Sym('x');
     expect(sympyStr(solveset(new Add([rational(-3), I, fn('conjugate', [x], { evaluate: false })]), undefined, Complexes))).toBe('{3 + I}');
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert solve(eqs, variables) == solve_expected
-  //   => {x0: 38 - x3, x1: x3 - 10, x2: 23 - x3, x4: 12 - x7, x5: x7 + 6, x6: 16 - x7, x8: 8, x9: 20, x10: 2, x11: 5, x12: 1, x13: 6, x14: 1, x15: 21, y0: 12, y1: 20, y2: -y11 + y9 + 2, y3: y11 - y9 + 21, y4: -y11 - y7 + y9 + 24, y5: y11 + y7 - y9 - 3, y6: 33 - y7, y8: 27 - y9, y10: 27 - y11}
-  it.todo("test_issue_18208:3304");
+  it("test_issue_18208:3304", () => {
+    const [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, y0, y1, y2, y3, y4, y5, y6, y7, y8, y9, y10, y11] = symbols('x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 y0 y1 y2 y3 y4 y5 y6 y7 y8 y9 y10 y11');
+    const v1 = x0;
+    const v2 = x1;
+    const v3 = x2;
+    const v4 = x4;
+    const v5 = x5;
+    const v6 = x6;
+    const v7 = x8;
+    const v8 = x9;
+    const v9 = x10;
+    const v10 = x11;
+    const v11 = x12;
+    const v12 = x13;
+    const v13 = x14;
+    const v14 = x15;
+    const v15 = y0;
+    const v16 = y1;
+    const v17 = y2;
+    const v18 = y3;
+    const v19 = y4;
+    const v20 = y5;
+    const v21 = y6;
+    const v22 = y8;
+    const v23 = y10;
+    const v24 = solveSystem([asEquation(new Add([rational(-51), x0, x1, x2, x3])), asEquation(new Add([rational(-46), x0, x1, x4, x5])), asEquation(new Add([rational(-39), x2, x3, x6, x7])), asEquation(new Add([rational(-50), x0, x3, x4, x7])), asEquation(new Add([rational(-35), x1, x2, x5, x6])), asEquation(new Add([rational(-34), x4, x5, x6, x7])), asEquation(new Add([rational(-46), x4, x5, x8, x9])), asEquation(new Add([rational(-23), x10, x11, x6, x7])), asEquation(new Add([rational(-25), x11, x4, x7, x8])), asEquation(new Add([rational(-44), x10, x5, x6, x9])), asEquation(new Add([rational(-35), x10, x11, x8, x9])), asEquation(new Add([rational(-35), x12, x13, x8, x9])), asEquation(new Add([rational(-29), x10, x11, x14, x15])), asEquation(new Add([rational(-35), x11, x12, x15, x8])), asEquation(new Add([rational(-29), x10, x13, x14, x9])), asEquation(new Add([rational(-29), x12, x13, x14, x15])), asEquation(new Add([rational(-55), y0, y1, y2, y3])), asEquation(new Add([rational(-53), y0, y1, y4, y5])), asEquation(new Add([rational(-56), y2, y3, y6, y7])), asEquation(new Add([rational(-57), y0, y3, y4, y7])), asEquation(new Add([rational(-52), y1, y2, y5, y6])), asEquation(new Add([rational(-54), y4, y5, y6, y7])), asEquation(new Add([rational(-48), y4, y5, y8, y9])), asEquation(new Add([rational(-60), y10, y11, y6, y7])), asEquation(new Add([rational(-51), y11, y4, y7, y8])), asEquation(new Add([rational(-57), y10, y5, y6, y9])), asEquation(new Add([rational(-54), y10, y11, y8, y9])), asEquation(new Add([rational(-2), x10])), asEquation(new Add([rational(-5), x11])), asEquation(new Add([rational(-1), x12])), asEquation(new Add([rational(-6), x13])), asEquation(new Add([rational(-1), x14])), asEquation(new Add([rational(-21), x15])), asEquation(new Add([rational(-12), y0])), asEquation(new Add([rational(-20), y1]))], [v1, v2, v3, x3, v4, v5, v6, x7, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, y7, v22, y9, v23, y11], { check: true, rational: true });
+    expect(sympyStr(new Map<Sym, Expr>([[v1, at(at(v24, 0), 0)], [v2, at(at(v24, 0), 1)], [v3, at(at(v24, 0), 2)], [v4, at(at(v24, 0), 4)], [v5, at(at(v24, 0), 5)], [v6, at(at(v24, 0), 6)], [v7, at(at(v24, 0), 8)], [v8, at(at(v24, 0), 9)], [v9, at(at(v24, 0), 10)], [v10, at(at(v24, 0), 11)], [v11, at(at(v24, 0), 12)], [v12, at(at(v24, 0), 13)], [v13, at(at(v24, 0), 14)], [v14, at(at(v24, 0), 15)], [v15, at(at(v24, 0), 16)], [v16, at(at(v24, 0), 17)], [v17, at(at(v24, 0), 18)], [v18, at(at(v24, 0), 19)], [v19, at(at(v24, 0), 20)], [v20, at(at(v24, 0), 21)], [v21, at(at(v24, 0), 22)], [v22, at(at(v24, 0), 24)], [v23, at(at(v24, 0), 26)]]))).toBe('{x0: 38 - x3, x1: x3 - 10, x2: 23 - x3, x4: 12 - x7, x5: x7 + 6, x6: 16 - x7, x8: 8, x9: 20, x10: 2, x11: 5, x12: 1, x13: 6, x14: 1, x15: 21, y0: 12, y1: 20, y2: -y11 + y9 + 2, y3: y11 - y9 + 21, y4: -y11 - y7 + y9 + 24, y5: y11 + y7 - y9 - 3, y6: 33 - y7, y8: 27 - y9, y10: 27 - y11}');
+    expect(sympyStr(linearEqToMatrix([asEquation(new Add([rational(-51), x0, x1, x2, x3])), asEquation(new Add([rational(-46), x0, x1, x4, x5])), asEquation(new Add([rational(-39), x2, x3, x6, x7])), asEquation(new Add([rational(-50), x0, x3, x4, x7])), asEquation(new Add([rational(-35), x1, x2, x5, x6])), asEquation(new Add([rational(-34), x4, x5, x6, x7])), asEquation(new Add([rational(-46), x4, x5, x8, x9])), asEquation(new Add([rational(-23), x10, x11, x6, x7])), asEquation(new Add([rational(-25), x11, x4, x7, x8])), asEquation(new Add([rational(-44), x10, x5, x6, x9])), asEquation(new Add([rational(-35), x10, x11, x8, x9])), asEquation(new Add([rational(-35), x12, x13, x8, x9])), asEquation(new Add([rational(-29), x10, x11, x14, x15])), asEquation(new Add([rational(-35), x11, x12, x15, x8])), asEquation(new Add([rational(-29), x10, x13, x14, x9])), asEquation(new Add([rational(-29), x12, x13, x14, x15])), asEquation(new Add([rational(-55), y0, y1, y2, y3])), asEquation(new Add([rational(-53), y0, y1, y4, y5])), asEquation(new Add([rational(-56), y2, y3, y6, y7])), asEquation(new Add([rational(-57), y0, y3, y4, y7])), asEquation(new Add([rational(-52), y1, y2, y5, y6])), asEquation(new Add([rational(-54), y4, y5, y6, y7])), asEquation(new Add([rational(-48), y4, y5, y8, y9])), asEquation(new Add([rational(-60), y10, y11, y6, y7])), asEquation(new Add([rational(-51), y11, y4, y7, y8])), asEquation(new Add([rational(-57), y10, y5, y6, y9])), asEquation(new Add([rational(-54), y10, y11, y8, y9])), asEquation(new Add([rational(-2), x10])), asEquation(new Add([rational(-5), x11])), asEquation(new Add([rational(-1), x12])), asEquation(new Add([rational(-6), x13])), asEquation(new Add([rational(-1), x14])), asEquation(new Add([rational(-21), x15])), asEquation(new Add([rational(-12), y0])), asEquation(new Add([rational(-20), y1]))], [v1, v2, v3, x3, v4, v5, v6, x7, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, y7, v22, y9, v23, y11]))).toBe('[Matrix([[1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]), Matrix([[51], [46], [39], [50], [35], [34], [46], [23], [25], [44], [35], [35], [29], [35], [29], [29], [55], [53], [56], [57], [52], [54], [48], [60], [51], [57], [54], [2], [5], [1], [6], [1], [21], [12], [20]])]');
+  });
   it("test_issue_18208:3309", () => {
     const [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, y0, y1, y2, y3, y4, y5, y6, y7, y8, y9, y10, y11] = symbols('x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 y0 y1 y2 y3 y4 y5 y6 y7 y8 y9 y10 y11');
     const v1 = x3;

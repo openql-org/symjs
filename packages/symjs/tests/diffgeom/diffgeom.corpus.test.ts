@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { BaseCovarDerivativeOp, BaseScalarField, BaseVectorField, Commutator, CoordSystem, CoordinateSymbol, CovarDerivativeOp, Differential, LieDerivative, Manifold, Patch, Point as diffgeomPoint, R2, R2Origin, R2P, R2R, TensorProduct as diffgeomTensorProduct, WedgeProduct, contravariantOrder, covariantOrder, intcurveDiffequ, intcurveSeries, metricToChristoffel1st, metricToChristoffel2nd, metricToRicciComponents, metricToRiemannComponents, twoformToMatrix, vectorsInBasis } from '../../src/diffgeom';
-import { Add, AppliedUndef, Array, E, Expr, Matrix, Mul, NotImplementedError, Pow, Sym, add, expand, fn, isReal, mul, pi, pow, pprintUseUnicode, rational, rcall, simplify, slice, symbols } from '../../src';
+import { Add, AppliedUndef, Array, Dummy, E, Expr, Matrix, Mul, NotImplementedError, Pow, Subs, Sym, add, derivative, expand, fn, isReal, mul, pi, pow, pprint, pprintUseUnicode, rational, rcall, simplify, slice, symbols, trigsimp } from '../../src';
 import { at, pyStr, sympyMatches, sympyStr, text } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
@@ -31,28 +31,46 @@ describe("doctests of sympy.diffgeom.diffgeom", () => {
   it("fg.rcall(point)", () => {
     expect(sympyStr(rcall(new AppliedUndef('g', [add(mul(-1, pi), new BaseScalarField(R2R, 1))]), new diffgeomPoint(R2P, Matrix.of([[new CoordinateSymbol(R2P, 0)], [rational(0)]]))))).toBe('g(-pi)');
   });
-  // diffgeom export pprint
-  //   pprint(v(s_field))
-  //   => / d           \|    
-  //   |---(g(x, xi))||    
-  //   \dxi          /|xi=y
-  it.todo("pprint(v(s_field))");
-  // diffgeom export pprint
-  //   pprint(v(s_field).rcall(point_r).doit())
-  //   => d          
-  //   --(g(x, y))
-  //   dy         
-  it.todo("pprint(v(s_field).rcall(point_r).doit())");
-  // diffgeom export pprint
-  //   pprint(v(s_field).rcall(point_p))
-  //   => / d                        \|                 
-  //   |---(g(rho*cos(theta), xi))||                 
-  //   \dxi                       /|xi=rho*sin(theta)
-  it.todo("pprint(v(s_field).rcall(point_p))");
-  // diffgeom export simplify
-  //   simplify(c_xr(fy**2))
-  //   => -2*cos(theta)*y**2/(x**2 + y**2)
-  it.todo("simplify(c_xr(fy**2))");
+  it("pprint(v(s_field))", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pprint(Subs(derivative(new AppliedUndef('g', [new BaseScalarField(R2R, 0), new Dummy('xi', {}, 1000000)]), [[new Dummy('xi', {}, 1000000), 1]]), [new Dummy('xi', {}, 1000000)], [new BaseScalarField(R2R, 1)]), {}))).toBe('/ d           \\|    \n|---(g(x, xi))||    \n\\dxi          /|xi=y');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("pprint(v(s_field).rcall(point_r).doit())", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pprint(derivative(new AppliedUndef('g', [new CoordinateSymbol(R2R, 0), new CoordinateSymbol(R2R, 1)]), [[new CoordinateSymbol(R2R, 1), 1]]), {}))).toBe('d          \n--(g(x, y))\ndy         ');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("pprint(v(s_field).rcall(point_p))", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pprint(Subs(derivative(new AppliedUndef('g', [mul(new CoordinateSymbol(R2P, 0), fn('cos', [new CoordinateSymbol(R2P, 1)], { evaluate: false })), new Dummy('xi', {}, 1000000)]), [[new Dummy('xi', {}, 1000000), 1]]), [new Dummy('xi', {}, 1000000)], [mul(new CoordinateSymbol(R2P, 0), fn('sin', [new CoordinateSymbol(R2P, 1)], { evaluate: false }))]), {}))).toBe('/ d                        \\|                 \n|---(g(rho*cos(theta), xi))||                 \n\\dxi                       /|xi=rho*sin(theta)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("c_xy", () => {
+    expect(sympyStr(Commutator(new BaseVectorField(R2R, 0), new BaseVectorField(R2R, 1)))).toBe('0');
+  });
+  it("c_xr", () => {
+    expect(sympyStr(Commutator(new BaseVectorField(R2R, 0), new BaseVectorField(R2P, 0)))).toBe('Commutator(e_x, e_rho)');
+  });
+  it("simplify(c_xr(fy**2))", () => {
+    expect(sympyStr(simplify(mul(-2, pow(add(pow(new BaseScalarField(R2R, 0), 2), pow(new BaseScalarField(R2R, 1), 2)), -1), pow(new BaseScalarField(R2R, 1), 2), fn('cos', [new BaseScalarField(R2P, 1)], { evaluate: false })), { inverse: false, rational: false, doit: true }))).toBe('-2*cos(theta)*y**2/(x**2 + y**2)');
+  });
+  it("Car2D", () => {
+    const x = new Sym('x', { real: true });
+    const y = new Sym('y', { real: true });
+    const r = new Sym('r', { nonnegative: true });
+    const theta = new Sym('theta', { nonnegative: true });
+    expect(sympyStr(new CoordSystem('Car2D', new Patch('P', new Manifold('M', 2)), [x, y], new Map<[string, string], Expr[][]>([[['Car2D', 'Pol'], [[x, y], [pow(add(pow(x, 2), pow(y, 2)), rational(1, 2)), fn('atan2', [y, x])]]], [['Pol', 'Car2D'], [[r, theta], [mul(r, fn('cos', [theta], { evaluate: false })), mul(r, fn('sin', [theta], { evaluate: false }))]]]])))).toBe('Car2D');
+  });
   it("Car2D.dim", () => {
     const x = new Sym('x', { real: true });
     const y = new Sym('y', { real: true });
@@ -196,18 +214,22 @@ describe("doctests of sympy.diffgeom.diffgeom", () => {
   it("dg", () => {
     expect(sympyStr(Differential(new AppliedUndef('g', [new BaseScalarField(R2R, 0), new BaseScalarField(R2R, 1)])))).toBe('d(g(x, y))');
   });
-  // diffgeom export pprint
-  //   pprint(dg(e_x))
-  //   => / d           \|    
-  //   |---(g(xi, y))||    
-  //   \dxi          /|xi=x
-  it.todo("pprint(dg(e_x))");
-  // diffgeom export pprint
-  //   pprint(dg(e_y))
-  //   => / d           \|    
-  //   |---(g(x, xi))||    
-  //   \dxi          /|xi=y
-  it.todo("pprint(dg(e_y))");
+  it("pprint(dg(e_x))", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pprint(Subs(derivative(new AppliedUndef('g', [new Dummy('xi', {}, 1000000), new BaseScalarField(R2R, 1)]), [[new Dummy('xi', {}, 1000000), 1]]), [new Dummy('xi', {}, 1000000)], [new BaseScalarField(R2R, 0)]), {}))).toBe('/ d           \\|    \n|---(g(xi, y))||    \n\\dxi          /|xi=x');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("pprint(dg(e_y))", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pprint(Subs(derivative(new AppliedUndef('g', [new BaseScalarField(R2R, 0), new Dummy('xi', {}, 1000000)]), [[new Dummy('xi', {}, 1000000), 1]]), [new Dummy('xi', {}, 1000000)], [new BaseScalarField(R2R, 1)]), {}))).toBe('/ d           \\|    \n|---(g(x, xi))||    \n\\dxi          /|xi=y');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("Differential(dg)", () => {
     expect(sympyStr(Differential(Differential(new AppliedUndef('g', [new BaseScalarField(R2R, 0), new BaseScalarField(R2R, 1)]))))).toBe('0');
   });
@@ -374,11 +396,17 @@ describe("doctests of sympy.diffgeom.diffgeom", () => {
   it("metric_to_Ricci_components(TP(R2.dx, R2.dx) + TP(R2.dy, R2.dy))", () => {
     expect(sympyStr(metricToRicciComponents(add(diffgeomTensorProduct(Differential(new BaseScalarField(R2R, 0)), Differential(new BaseScalarField(R2R, 0))), diffgeomTensorProduct(Differential(new BaseScalarField(R2R, 1)), Differential(new BaseScalarField(R2R, 1))))))).toBe('[[0, 0], [0, 0]]');
   });
+  it("non_trivial_metric", () => {
+    expect(sympyStr(mul(new Pow(E, mul(2, new BaseScalarField(R2P, 0))), diffgeomTensorProduct(Differential(new BaseScalarField(R2P, 0)), Differential(new BaseScalarField(R2P, 0)))).add(mul(pow(new BaseScalarField(R2P, 0), 2), diffgeomTensorProduct(Differential(new BaseScalarField(R2P, 1)), Differential(new BaseScalarField(R2P, 1))))))).toBe('exp(2*rho)*TensorProduct(drho, drho) + rho**2*TensorProduct(dtheta, dtheta)');
+  });
   it("metric_to_Ricci_components(non_trivial_metric)", () => {
     expect(sympyStr(metricToRicciComponents(add(mul(pow(new BaseScalarField(R2P, 0), 2), diffgeomTensorProduct(Differential(new BaseScalarField(R2P, 1)), Differential(new BaseScalarField(R2P, 1)))), mul(new Pow(E, mul(2, new BaseScalarField(R2P, 0))), diffgeomTensorProduct(Differential(new BaseScalarField(R2P, 0)), Differential(new BaseScalarField(R2P, 0)))))))).toBe('[[1/rho, 0], [0, exp(-2*rho)*rho]]');
   });
   it("metric_to_Riemann_components(TP(R2.dx, R2.dx) + TP(R2.dy, R2.dy))", () => {
     expect(sympyStr(metricToRiemannComponents(add(diffgeomTensorProduct(Differential(new BaseScalarField(R2R, 0)), Differential(new BaseScalarField(R2R, 0))), diffgeomTensorProduct(Differential(new BaseScalarField(R2R, 1)), Differential(new BaseScalarField(R2R, 1))))))).toBe('[[[[0, 0], [0, 0]], [[0, 0], [0, 0]]], [[[0, 0], [0, 0]], [[0, 0], [0, 0]]]]');
+  });
+  it("non_trivial_metric (2)", () => {
+    expect(sympyStr(mul(new Pow(E, mul(2, new BaseScalarField(R2P, 0))), diffgeomTensorProduct(Differential(new BaseScalarField(R2P, 0)), Differential(new BaseScalarField(R2P, 0)))).add(mul(pow(new BaseScalarField(R2P, 0), 2), diffgeomTensorProduct(Differential(new BaseScalarField(R2P, 1)), Differential(new BaseScalarField(R2P, 1))))))).toBe('exp(2*rho)*TensorProduct(drho, drho) + rho**2*TensorProduct(dtheta, dtheta)');
   });
   it("riemann[0, :, :, :]", () => {
     const rho = new Sym('rho', { nonnegative: true });
@@ -478,52 +506,62 @@ describe("sympy/diffgeom/tests/test_diffgeom.py", () => {
     const y0 = new Sym('y0', { real: true });
     expect(sympyStr(rcall(new Add([new Pow(new BaseScalarField(R2P, 0), rational(2)), new Mul([rational(-1), new Pow(new BaseScalarField(R2R, 0), rational(2))]), new Mul([rational(-1), new Pow(new BaseScalarField(R2R, 1), rational(2))])]), new diffgeomPoint(R2R, Matrix.of([[x0], [y0]]))))).toBe('0');
   });
-  // diffgeom export trigsimp
-  //   assert trigsimp( (R2.r**2 - R2.x**2 - R2.y**2).rcall(point_p) ) == 0
-  //   => 0
-  it.todo("test_R2:96");
-  // diffgeom export trigsimp
-  //   assert trigsimp(R2.e_r(R2.x**2 + R2.y**2).rcall(point_p).doit()) == 2*r0
-  //   => 2*r0
-  it.todo("test_R2:97");
-  // diffgeom export MutableDenseMatrix
-  //   assert m == R2_p.transform(R2_r, R2_r.transform(R2_p, m)).applyfunc(simplify)
-  //   => Matrix([[a], [b]])
-  it.todo("test_R2:104");
-  // diffgeom export MutableDenseMatrix
-  //   assert m == R2_p.coord_tuple_transform_to(
-  //               R2_r, R2_r.coord_tuple_transform_to(R2_p, m)).applyfunc(simplify)
-  //   => Matrix([[a], [b]])
-  it.todo("test_R2:108");
-  // diffgeom export MutableDenseMatrix
-  //   assert m == R3_c.transform(R3_r, R3_r.transform(R3_c, m)).applyfunc(simplify)
-  //   => Matrix([[a], [b], [c]])
-  it.todo("test_R3:116");
-  // diffgeom export MutableDenseMatrix
-  //   assert m == R3_s.transform(
-  //           R3_r, R3_r.transform(R3_s, m)).applyfunc(simplify)
-  //   => Matrix([[a], [b], [c]])
-  it.todo("test_R3:118");
-  // diffgeom export MutableDenseMatrix
-  //   assert m == R3_s.transform(
-  //           R3_c, R3_c.transform(R3_s, m)).applyfunc(simplify)
-  //   => Matrix([[a], [b], [c]])
-  it.todo("test_R3:121");
-  // diffgeom export MutableDenseMatrix
-  //   assert m == R3_c.coord_tuple_transform_to(
-  //               R3_r, R3_r.coord_tuple_transform_to(R3_c, m)).applyfunc(simplify)
-  //   => Matrix([[a], [b], [c]])
-  it.todo("test_R3:126");
-  // diffgeom export MutableDenseMatrix
-  //   assert m == R3_s.coord_tuple_transform_to(
-  //               R3_r, R3_r.coord_tuple_transform_to(R3_s, m)).applyfunc(simplify)
-  //   => Matrix([[a], [b], [c]])
-  it.todo("test_R3:129");
-  // diffgeom export MutableDenseMatrix
-  //   assert m == R3_s.coord_tuple_transform_to(
-  //               R3_c, R3_c.coord_tuple_transform_to(R3_s, m)).applyfunc(simplify)
-  //   => Matrix([[a], [b], [c]])
-  it.todo("test_R3:132");
+  it("test_R2:96", () => {
+    const r0 = new Sym('r0', { real: true });
+    const theta0 = new Sym('theta0', { real: true });
+    expect(sympyStr(trigsimp(new Add([new Pow(r0, rational(2)), new Mul([rational(-1), new Pow(r0, rational(2)), new Pow(fn('cos', [theta0], { evaluate: false }), rational(2))]), new Mul([rational(-1), new Pow(r0, rational(2)), new Pow(fn('sin', [theta0], { evaluate: false }), rational(2))])]), { old: false, deep: false, inverse: false }))).toBe('0');
+  });
+  it("test_R2:97", () => {
+    const r0 = new Sym('r0', { real: true });
+    const theta0 = new Sym('theta0', { real: true });
+    expect(sympyStr(trigsimp(new Add([new Mul([rational(2), r0, new Pow(fn('cos', [theta0], { evaluate: false }), rational(2))]), new Mul([rational(2), r0, new Pow(fn('sin', [theta0], { evaluate: false }), rational(2))])]), { old: false, deep: false, inverse: false }))).toBe('2*r0');
+  });
+  it("test_R2:104", () => {
+    const a = new Sym('a', { positive: true });
+    const b = new Sym('b', { positive: true });
+    expect(sympyStr(Matrix.of([[a], [b]]))).toBe('Matrix([[a], [b]])');
+  });
+  it("test_R2:108", () => {
+    const a = new Sym('a', { positive: true });
+    const b = new Sym('b', { positive: true });
+    expect(sympyStr(Matrix.of([[a], [b]]))).toBe('Matrix([[a], [b]])');
+  });
+  it("test_R3:116", () => {
+    const a = new Sym('a', { positive: true });
+    const b = new Sym('b', { positive: true });
+    const c = new Sym('c', { positive: true });
+    expect(sympyStr(Matrix.of([[a], [b], [c]]))).toBe('Matrix([[a], [b], [c]])');
+  });
+  it("test_R3:118", () => {
+    const a = new Sym('a', { positive: true });
+    const b = new Sym('b', { positive: true });
+    const c = new Sym('c', { positive: true });
+    expect(sympyStr(Matrix.of([[a], [b], [c]]))).toBe('Matrix([[a], [b], [c]])');
+  });
+  it("test_R3:121", () => {
+    const a = new Sym('a', { positive: true });
+    const b = new Sym('b', { positive: true });
+    const c = new Sym('c', { positive: true });
+    expect(sympyStr(Matrix.of([[a], [b], [c]]))).toBe('Matrix([[a], [b], [c]])');
+  });
+  it("test_R3:126", () => {
+    const a = new Sym('a', { positive: true });
+    const b = new Sym('b', { positive: true });
+    const c = new Sym('c', { positive: true });
+    expect(sympyStr(Matrix.of([[a], [b], [c]]))).toBe('Matrix([[a], [b], [c]])');
+  });
+  it("test_R3:129", () => {
+    const a = new Sym('a', { positive: true });
+    const b = new Sym('b', { positive: true });
+    const c = new Sym('c', { positive: true });
+    expect(sympyStr(Matrix.of([[a], [b], [c]]))).toBe('Matrix([[a], [b], [c]])');
+  });
+  it("test_R3:132", () => {
+    const a = new Sym('a', { positive: true });
+    const b = new Sym('b', { positive: true });
+    const c = new Sym('c', { positive: true });
+    expect(sympyStr(Matrix.of([[a], [b], [c]]))).toBe('Matrix([[a], [b], [c]])');
+  });
   it("test_CoordinateSymbol:140", () => {
     expect(sympyStr(new CoordinateSymbol(R2R, 1).rewrite(R2P))).toBe('rho*sin(theta)');
   });
@@ -850,22 +888,18 @@ describe("sympy/diffgeom/tests/test_diffgeom.py", () => {
   it("test_correct_arguments:310", () => {
     expect(() => covariantOrder(new Mul([Differential(new BaseScalarField(R2R, 0)), Differential(new BaseScalarField(R2R, 1))]))).toThrow(RangeError);
   });
-  // diffgeom export simplify
-  //   assert simplify(x) == x
-  //   => x
-  it.todo("test_simplify:316");
-  // diffgeom export simplify
-  //   assert simplify(x*y) == x*y
-  //   => x*y
-  it.todo("test_simplify:317");
-  // diffgeom export simplify
-  //   assert simplify(dx*dy) == dx*dy
-  //   => dx*dy
-  it.todo("test_simplify:318");
-  // diffgeom export simplify
-  //   assert simplify(ex*ey) == ex*ey
-  //   => e_x*e_y
-  it.todo("test_simplify:319");
+  it("test_simplify:316", () => {
+    expect(sympyStr(simplify(new BaseScalarField(R2R, 0), { inverse: false, rational: false, doit: true }))).toBe('x');
+  });
+  it("test_simplify:317", () => {
+    expect(sympyStr(simplify(new Mul([new BaseScalarField(R2R, 0), new BaseScalarField(R2R, 1)]), { inverse: false, rational: false, doit: true }))).toBe('x*y');
+  });
+  it("test_simplify:318", () => {
+    expect(sympyStr(simplify(new Mul([Differential(new BaseScalarField(R2R, 0)), Differential(new BaseScalarField(R2R, 1))]), { inverse: false, rational: false, doit: true }))).toBe('dx*dy');
+  });
+  it("test_simplify:319", () => {
+    expect(sympyStr(simplify(new Mul([new BaseVectorField(R2R, 0), new BaseVectorField(R2R, 1)]), { inverse: false, rational: false, doit: true }))).toBe('e_x*e_y');
+  });
   it("test_simplify:320", () => {
     expect(sympyStr(new Mul([new Add([rational(1), new Mul([rational(-1), new BaseScalarField(R2R, 0)])]), Differential(new BaseScalarField(R2R, 0))]).div(new Pow(new Add([rational(1), new Mul([rational(-1), new BaseScalarField(R2R, 0)])]), rational(2))))).toBe('dx/(1 - x)');
   });

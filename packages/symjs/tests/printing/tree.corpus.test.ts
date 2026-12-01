@@ -8,6 +8,14 @@ import { Sym, pow, pprintNodes, pprintUseUnicode, printTree } from '../../src';
 import { text } from '../sympy-str';
 
 describe("doctests of sympy.printing.tree", () => {
+  it("print(pprint_nodes([\"a\", \"b1\\nb2\", \"c\"]))", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pprintNodes(['a', 'b1\nb2', 'c']))).toBe('+-a\n+-b1\n| b2\n+-c');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("print_tree(y**x)", () => {
     const y = new Sym('y', { even: true });
     const x = new Sym('x', { odd: true });
@@ -24,14 +32,6 @@ describe("doctests of sympy.printing.tree", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(printTree(pow(y, x), { assumptions: false }))).toBe('Pow: y**x\n+-Symbol: y\n+-Symbol: x');
-    } finally {
-      pprintUseUnicode(unicode);
-    }
-  });
-  it("print(pprint_nodes([\"a\", \"b1\\nb2\", \"c\"]))", () => {
-    const unicode = pprintUseUnicode(false);
-    try {
-      expect(text(pprintNodes(['a', 'b1\nb2', 'c']))).toBe('+-a\n+-b1\n| b2\n+-c');
     } finally {
       pprintUseUnicode(unicode);
     }

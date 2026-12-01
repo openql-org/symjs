@@ -8,6 +8,10 @@ import { Add, ExtensionElement, FiniteExtension, Mul, NotImplementedError, NotIn
 import { asInstance, pyEquals, pyStr, sympyMatches, sympyStr } from '../../sympy-str';
 
 describe("doctests of sympy.polys.agca.extensions", () => {
+  it("R = FiniteExtension(Poly(x**2 - 2)); R", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new FiniteExtension(Poly.from(add(-2, pow(x, 2)), [x], { domain: 'ZZ', pure: false })))).toBe('ZZ[x]/(x**2 - 2)');
+  });
   it("R.rank", () => {
     const x = new Sym('x');
     expect(sympyStr(new FiniteExtension(Poly.from(xreplace(add(-2, pow(x, 2)), []), [x], { domain: 'ZZ', pure: false })).rank)).toBe('2');
@@ -15,6 +19,10 @@ describe("doctests of sympy.polys.agca.extensions", () => {
   it("R(1 + x)*(3 - 2*x)", () => {
     const x = new Sym('x');
     expect(sympyStr(new FiniteExtension(Poly.from(xreplace(add(-2, pow(x, 2)), []), [x], { domain: 'ZZ', pure: false })).convert(xreplace(add(1, x), [])).mul(add(3, mul(-2, x))))).toBe('x - 1');
+  });
+  it("F = FiniteExtension(Poly(x**3 + x**2 + 2, modulus=5)); F", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new FiniteExtension(Poly.from(add(2, pow(x, 2), pow(x, 3)), [x], { modulus: 5n, symmetric: true, pure: false })))).toBe('GF(5)[x]/(x**3 + x**2 + 2)');
   });
   it("F.basis", () => {
     const x = new Sym('x');
@@ -413,10 +421,10 @@ describe("sympy/polys/agca/tests/test_extensions.py", () => {
     const x = new Sym('x');
     expect(sympyStr(new FiniteExtension(Poly.from(xreplace(new Add([rational(-1), new Pow(x, rational(2))]), []), [x], { domain: 'QQ(t)', pure: false })).convert(xreplace(x, [])).mod(new FiniteExtension(Poly.from(xreplace(new Add([rational(-1), new Pow(x, rational(2))]), []), [x], { domain: 'QQ(t)', pure: false })).convert(xreplace(x, []))))).toBe('0');
   });
-  // a result object that did not come from the library
-  //   assert p.domain == K
-  //   => ZZ[x]/(x**2 - 2)
-  it.todo("test_FiniteExtension_Poly:159");
+  it("test_FiniteExtension_Poly:159", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(Poly.from(x, [y], { domain: new FiniteExtension(Poly.from(xreplace(parse('x**2 - 2'), []), [parse('x')], { domain: ZZ })).toDomain(), pure: false }).getDomain())).toBe('ZZ[x]/(x**2 - 2)');
+  });
   it("test_FiniteExtension_Poly:160", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(Poly.from(x, [y], { domain: new FiniteExtension(Poly.from(xreplace(parse('x**2 - 2'), []), [parse('x')], { domain: ZZ })).toDomain(), pure: false }).asExpr())).toBe('x');

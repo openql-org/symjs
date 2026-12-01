@@ -8,6 +8,12 @@ import { AbelianGroup, Perm, PermutationGroup, RubikGroup } from '../../src';
 import { pyItems, sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.combinatorics.named_groups", () => {
+  it("AbelianGroup(3, 4)", () => {
+    expect(sympyStr(AbelianGroup(3, 4))).toBe('PermutationGroup([\n    (6)(0 1 2),\n    (3 4 5 6)])');
+  });
+  it("_.is_group", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 2, 0, 3, 4, 5, 6]), new Perm([0, 1, 2, 4, 5, 6, 3])]).isGroup)).toBe('True');
+  });
   it("G.is_group", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 2, 0, 3]), new Perm([0, 2, 3, 1])]).isGroup)).toBe('True');
   });
@@ -17,8 +23,42 @@ describe("doctests of sympy.combinatorics.named_groups", () => {
   it("G.order()", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 2, 3, 4, 5, 0])]).order())).toBe('6');
   });
+  // a result object that did not come from the library
+  //   list(G.generate_schreier_sims(af=True))
+  //   => [[0, 1, 2, 3, 4, 5], [1, 2, 3, 4, 5, 0], [2, 3, 4, 5, 0, 1], [3, 4, 5, 0, 1, 2], [4, 5, 0, 1, 2, 3], [5, 0, 1, 2, 3, 4]]
+  it.todo("list(G.generate_schreier_sims(af=True))");
   it("G.is_group (3)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 2, 3, 4, 0]), new Perm([4, 3, 2, 1, 0])]).isGroup)).toBe('True');
+  });
+  it("[perm.cyclic_form for perm in a]", () => {
+    expect(sympyStr(new Perm([0, 1, 2, 3, 4]).cyclicForm)).toBe('[]');
+  });
+  it("[perm.cyclic_form for perm in a] (2)", () => {
+    expect(sympyStr(new Perm([1, 2, 3, 4, 0]).cyclicForm)).toBe('[[0, 1, 2, 3, 4]]');
+  });
+  it("[perm.cyclic_form for perm in a] (3)", () => {
+    expect(sympyStr(new Perm([2, 3, 4, 0, 1]).cyclicForm)).toBe('[[0, 2, 4, 1, 3]]');
+  });
+  it("[perm.cyclic_form for perm in a] (4)", () => {
+    expect(sympyStr(new Perm([3, 4, 0, 1, 2]).cyclicForm)).toBe('[[0, 3, 1, 4, 2]]');
+  });
+  it("[perm.cyclic_form for perm in a] (5)", () => {
+    expect(sympyStr(new Perm([4, 0, 1, 2, 3]).cyclicForm)).toBe('[[0, 4, 3, 2, 1]]');
+  });
+  it("[perm.cyclic_form for perm in a] (6)", () => {
+    expect(sympyStr(new Perm([4, 3, 2, 1, 0]).cyclicForm)).toBe('[[0, 4], [1, 3]]');
+  });
+  it("[perm.cyclic_form for perm in a] (7)", () => {
+    expect(sympyStr(new Perm([0, 4, 3, 2, 1]).cyclicForm)).toBe('[[1, 4], [2, 3]]');
+  });
+  it("[perm.cyclic_form for perm in a] (8)", () => {
+    expect(sympyStr(new Perm([1, 0, 4, 3, 2]).cyclicForm)).toBe('[[0, 1], [2, 4]]');
+  });
+  it("[perm.cyclic_form for perm in a] (9)", () => {
+    expect(sympyStr(new Perm([2, 1, 0, 4, 3]).cyclicForm)).toBe('[[0, 2], [3, 4]]');
+  });
+  it("[perm.cyclic_form for perm in a] (10)", () => {
+    expect(sympyStr(new Perm([3, 2, 1, 0, 4]).cyclicForm)).toBe('[[0, 3], [1, 2]]');
   });
   it("RubikGroup(2).is_group", () => {
     expect(sympyStr(PermutationGroup([new Perm([0, 1, 19, 17, 6, 4, 7, 5, 2, 9, 3, 11, 12, 13, 14, 15, 16, 20, 18, 21, 10, 8, 22, 23]), new Perm([0, 5, 2, 7, 4, 21, 6, 23, 10, 8, 11, 9, 3, 13, 1, 15, 16, 17, 18, 19, 20, 14, 22, 12]), new Perm([0, 1, 2, 3, 4, 5, 18, 19, 8, 9, 6, 7, 12, 13, 10, 11, 16, 17, 14, 15, 22, 20, 23, 21])]).isGroup)).toBe('True');
@@ -29,9 +69,10 @@ describe("doctests of sympy.combinatorics.named_groups", () => {
   it("G.order() (2)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 2, 3, 0]), new Perm([1, 0, 2, 3])]).order())).toBe('24');
   });
-  it("AbelianGroup(3, 4)", () => {
-    expect(sympyStr(AbelianGroup(3, 4))).toBe('PermutationGroup([\n    (6)(0 1 2),\n    (3 4 5 6)])');
-  });
+  // a result object that did not come from the library
+  //   list(G.generate_schreier_sims(af=True))
+  //   => [[0, 1, 2, 3], [1, 2, 3, 0], [2, 3, 0, 1], [3, 1, 2, 0], [0, 2, 3, 1], [1, 3, 0, 2], [2, 0, 1, 3], [3, 2, 0, 1], [0, 3, 1, 2], [1, 0, 2, 3], [2, 1, 3, 0], [3, 0, 1, 2], [0, 1, 3, 2], [1, 2, 0, 3], [2, 3, 1, 0], [3, 1, 0, 2], [0, 2, 1, 3], [1, 3, 2, 0], [2, 0, 3, 1], [3, 2, 1, 0], [0, 3, 2, 1], [1, 0, 3, 2], [2, 1, 0, 3], [3, 0, 2, 1]]
+  it.todo("list(G.generate_schreier_sims(af=True)) (2)");
 });
 
 describe("sympy/combinatorics/tests/test_named_groups.py", () => {

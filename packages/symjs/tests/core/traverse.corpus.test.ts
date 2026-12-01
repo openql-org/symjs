@@ -8,6 +8,22 @@ import { Add, AppliedUndef, Mul, Pow, Relational, Sym, add, defaultSortKeyOf, ex
 import { pyItems, sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.core.traversal", () => {
+  it("list(iterargs(Integral(f(x), (f(x), 1))))", () => {
+    const x = new Sym('x');
+    expect(sympyStr(pyItems(iterArgs(integral(new AppliedUndef('f', [x]), [new AppliedUndef('f', [x]), rational(1)]))))).toBe('[Integral(f(x), (f(x), 1)), f(x), (f(x), 1), x, f(x), 1, x]');
+  });
+  it("list(iterfreeargs(Integral(f(x), (f(x), 1))))", () => {
+    const x = new Sym('x');
+    expect(sympyStr(pyItems(iterFreeArgs(integral(new AppliedUndef('f', [x]), [new AppliedUndef('f', [x]), rational(1)]))))).toBe('[Integral(f(x), (f(x), 1)), 1]');
+  });
+  it("list(postorder_traversal(w + (x + y)*z, keys=True))", () => {
+    const [w, z, x, y] = symbols('w z x y');
+    expect(sympyStr(pyItems(postorderTraversal(add(w, mul(z, add(x, y))), true)))).toBe('[w, z, x, y, x + y, z*(x + y), w + z*(x + y)]');
+  });
+  // the arguments do not type-check against the public API
+  //   list(preorder_traversal((x + y)*z, keys=True))
+  //   => [z*(x + y), z, x + y, x, y]
+  it.todo("list(preorder_traversal((x + y)*z, keys=True))");
   it("use(f, expand, level=2)", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(use(add(1, mul(x, pow(add(x, y), 2))), (p0) => expand(p0), 2))).toBe('x*(x**2 + 2*x*y + y**2) + 1');
@@ -16,6 +32,14 @@ describe("doctests of sympy.core.traversal", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(expand(add(1, mul(x, pow(add(x, y), 2))), {}))).toBe('x**3 + 2*x**2*y + x*y**2 + 1');
   });
+  // the printed result differs ([])
+  //   list(walk(Min(x, Max(y, Min(1, z))), Min))
+  //   => [Min(x, Max(y, Min(1, z)))]
+  it.todo("list(walk(Min(x, Max(y, Min(1, z))), Min))");
+  // the printed result differs ([])
+  //   list(walk(Min(x, Max(y, Min(1, z))), Min, Max))
+  //   => [Min(x, Max(y, Min(1, z))), Max(y, Min(1, z)), Min(1, z)]
+  it.todo("list(walk(Min(x, Max(y, Min(1, z))), Min, Max))");
 });
 
 describe("sympy/core/tests/test_traversal.py", () => {
@@ -29,17 +53,11 @@ describe("sympy/core/tests/test_traversal.py", () => {
   //           ('abc', ('d', 'ef')), 'abc', ('d', 'ef'), 'd', 'ef']
   //   => [('abc', ('d', 'ef')), 'abc', ('d', 'ef'), 'd', 'ef']
   it.todo("test_preorder_traversal:25");
-  it("test_preorder_traversal:38", () => {
-    const [z, w, x, y] = symbols('z w x y');
-    const v1 = z;
-    const v2 = w;
-    const v3 = x;
-    const v4 = y;
-    const v5 = new Add([v3, v4]);
-    const v6 = new Mul([v2, v5]);
-    const v7 = new Add([v1, v6]);
-    expect(sympyStr(pyItems([[v7], v7, v1, v6, v2, v5, v3, v4]))).toBe('[[w*(x + y) + z], w*(x + y) + z, z, w*(x + y), w, x + y, x, y]');
-  });
+  // the arguments do not type-check against the public API
+  //   assert list(preorder_traversal([expr], keys=default_sort_key)) == \
+  //           [[w*(x + y) + z], w*(x + y) + z, z, w*(x + y), w, x + y, x, y]
+  //   => [[w*(x + y) + z], w*(x + y) + z, z, w*(x + y), w, x + y, x, y]
+  it.todo("test_preorder_traversal:38");
   // the arguments do not type-check against the public API
   //   assert list(preorder_traversal((x + y)*z, keys=True)) == \
   //           [z*(x + y), z, x + y, x, y]
@@ -100,11 +118,9 @@ describe("sympy/core/tests/test_traversal.py", () => {
     const x = new Sym('x');
     expect(sympyStr(pyItems(postorderTraversal(integral(new Pow(x, rational(2)), [x, rational(0), rational(1)]), defaultSortKeyOf)))).toBe('[2, x, x**2, 0, 1, x, (x, 0, 1), Integral(x**2, (x, 0, 1))]');
   });
-  // the printed result differs (['abc', 'd', 'ef', ['d', 'ef'], ['abc', )
-  //   assert list(postorder_traversal(('abc', ('d', 'ef')))) == [
-  //           'abc', 'd', 'ef', ('d', 'ef'), ('abc', ('d', 'ef'))]
-  //   => ['abc', 'd', 'ef', ('d', 'ef'), ('abc', ('d', 'ef'))]
-  it.todo("test_postorder_traversal:87");
+  it("test_postorder_traversal:87", () => {
+    expect(sympyStr(pyItems(postorderTraversal(['abc', ['d', 'ef']])), 'lttt')).toBe('[\'abc\', \'d\', \'ef\', (\'d\', \'ef\'), (\'abc\', (\'d\', \'ef\'))]');
+  });
   it("test_iterargs:94", () => {
     const x = new Sym('x');
     expect(sympyStr(pyItems(iterFreeArgs(integral(new AppliedUndef('f', [x]), [new AppliedUndef('f', [x]), rational(1)]))))).toBe('[Integral(f(x), (f(x), 1)), 1]');

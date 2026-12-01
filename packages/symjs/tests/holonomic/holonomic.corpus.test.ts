@@ -16,6 +16,14 @@ describe("doctests of sympy.holonomic.holonomic", () => {
     const x = new Sym('x');
     expect(sympyStr(new DifferentialOperator([add(1, x), pow(x, 2), rational(-1)], new DifferentialOperatorAlgebra(ZZ.oldPolyRing(x), 'Dx')).pow(2))).toBe('(2*x**2 + 2*x + 1) + (4*x**3 + 2*x**2 - 4)*Dx + (x**4 - 6*x - 2)*Dx**2 + (-2*x**2)*Dx**3 + (1)*Dx**4');
   });
+  it("R", () => {
+    const x = new Sym('x');
+    expect(sympyStr(at(DifferentialOperators(ZZ.oldPolyRing(x), 'Dx'), 0))).toBe('Univariate Differential Operator Algebra in intermediate Dx over the base ring ZZ[x]');
+  });
+  it("R (2)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(at(DifferentialOperators(ZZ.oldPolyRing(x), 'Dx'), 0))).toBe('Univariate Differential Operator Algebra in intermediate Dx over the base ring ZZ[x]');
+  });
   it("Dx*x", () => {
     const x = new Sym('x');
     expect(sympyStr(new DifferentialOperator([rational(0), rational(1)], new DifferentialOperatorAlgebra(ZZ.oldPolyRing(x), 'Dx')).mul(x))).toBe('(1) + (x)*Dx');
@@ -135,14 +143,6 @@ describe("doctests of sympy.holonomic.holonomic", () => {
   it("from_meijerg(meijerg(([], []), ([S(1)/2], [0]), x**2/4))", () => {
     const x = new Sym('x');
     expect(sympyStr(fromMeijerg(meijerg([], [], [rational(1, 2)], [rational(0)], mul(rational(1, 4), pow(x, 2)))))).toBe('HolonomicFunction((1) + (1)*Dx**2, x, 0, [0, 1/sqrt(pi)])');
-  });
-  it("R", () => {
-    const x = new Sym('x');
-    expect(sympyStr(at(DifferentialOperators(ZZ.oldPolyRing(x), 'Dx'), 0))).toBe('Univariate Differential Operator Algebra in intermediate Dx over the base ring ZZ[x]');
-  });
-  it("R (2)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(at(DifferentialOperators(ZZ.oldPolyRing(x), 'Dx'), 0))).toBe('Univariate Differential Operator Algebra in intermediate Dx over the base ring ZZ[x]');
   });
 });
 

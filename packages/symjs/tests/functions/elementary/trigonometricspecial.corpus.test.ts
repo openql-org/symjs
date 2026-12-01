@@ -8,6 +8,9 @@ import { Rational, ipartfrac, migcdex, rational } from '../../../src';
 import { sympyMatches, sympyStr } from '../../sympy-str';
 
 describe("doctests of sympy.functions.elementary._trigonometric_special", () => {
+  it("numers", () => {
+    expect(sympyMatches(ipartfrac(rational(2), rational(3), rational(5)), '(1, 7, -14)')).toBe(true);
+  });
   it("Rational(1, Mul(*denoms))", () => {
     expect(sympyStr(Rational.of(1n, 30n, {}))).toBe('1/30');
   });
@@ -22,8 +25,5 @@ describe("doctests of sympy.functions.elementary._trigonometric_special", () => 
   });
   it("migcdex(6, 10, 15)", () => {
     expect(sympyMatches(migcdex(rational(6), rational(10), rational(15)), '((1, 1, -1), 1)')).toBe(true);
-  });
-  it("numers", () => {
-    expect(sympyMatches(ipartfrac(rational(2), rational(3), rational(5)), '(1, 7, -14)')).toBe(true);
   });
 });

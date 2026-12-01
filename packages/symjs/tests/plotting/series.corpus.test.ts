@@ -148,30 +148,30 @@ describe("sympy/plotting/tests/test_series.py", () => {
     const [u, x] = symbols('u x');
     expect(sympyStr(new Parametric3DLineSeries(new Mul([u, fn('cos', [x], { evaluate: false })]), new Mul([u, fn('sin', [x], { evaluate: false })]), x, [x, -5, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).isInteractive)).toBe('True');
   });
-  // the arguments do not type-check against the public API
-  //   assert not s.is_interactive
-  //   => False
-  it.todo("test_interactive_vs_noninteractive:231");
-  // the arguments do not type-check against the public API
-  //   assert s.is_interactive
-  //   => True
-  it.todo("test_interactive_vs_noninteractive:234");
-  // the arguments do not type-check against the public API
-  //   assert not s.is_interactive
-  //   => False
-  it.todo("test_interactive_vs_noninteractive:237");
-  // the arguments do not type-check against the public API
-  //   assert s.is_interactive
-  //   => True
-  it.todo("test_interactive_vs_noninteractive:240");
-  // the arguments do not type-check against the public API
-  //   assert not s.is_interactive
-  //   => False
-  it.todo("test_interactive_vs_noninteractive:244");
-  // the arguments do not type-check against the public API
-  //   assert s.is_interactive
-  //   => True
-  it.todo("test_interactive_vs_noninteractive:247");
+  it("test_interactive_vs_noninteractive:231", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(new SurfaceOver2DRangeSeries(fn('cos', [new Mul([x, y])], { evaluate: false }), [x, -5, 5], [y, -5, 5], '', { n: [100, 100, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }).isInteractive)).toBe('False');
+  });
+  it("test_interactive_vs_noninteractive:234", () => {
+    const [u, x, y] = symbols('u x y');
+    expect(sympyStr(new SurfaceOver2DRangeSeries(new Mul([u, fn('cos', [new Mul([x, y])], { evaluate: false })]), [x, -5, 5], [y, -5, 5], '', { n: [100, 100, 100], params: new Map([[u, 1]]), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }).isInteractive)).toBe('True');
+  });
+  it("test_interactive_vs_noninteractive:237", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(new ContourSeries(fn('cos', [new Mul([x, y])], { evaluate: false }), [x, -5, 5], [y, -5, 5], '', { n: [100, 100, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false, clabels: true }).isInteractive)).toBe('False');
+  });
+  it("test_interactive_vs_noninteractive:240", () => {
+    const [u, x, y] = symbols('u x y');
+    expect(sympyStr(new ContourSeries(new Mul([u, fn('cos', [new Mul([x, y])], { evaluate: false })]), [x, -5, 5], [y, -5, 5], '', { n: [100, 100, 100], params: new Map([[u, 1]]), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false, clabels: true }).isInteractive)).toBe('True');
+  });
+  it("test_interactive_vs_noninteractive:244", () => {
+    const [u, v] = symbols('u v');
+    expect(sympyStr(new ParametricSurfaceSeries(new Mul([u, fn('cos', [v], { evaluate: false })]), new Mul([v, fn('sin', [u], { evaluate: false })]), new Add([u, v]), [u, -5, 5], [v, -5, 5], '', { n: [100, 100, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2, _p3, _p4) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }).isInteractive)).toBe('False');
+  });
+  it("test_interactive_vs_noninteractive:247", () => {
+    const [u, v, x] = symbols('u v x');
+    expect(sympyStr(new ParametricSurfaceSeries(new Mul([u, fn('cos', [new Mul([v, x])], { evaluate: false })]), new Mul([v, fn('sin', [u], { evaluate: false })]), new Add([u, v]), [u, -5, 5], [v, -5, 5], '', { n: [100, 100, 100], params: new Map([[x, 1]]), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2, _p3, _p4) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }).isInteractive)).toBe('True');
+  });
   it("test_lin_log_scale:260", () => {
     const x = new Sym('x');
     expect(sympyStr(numpySample({ op: 'isclose', args: [{ op: 'sub', args: [{ op: 'index', args: [{ data: 0, path: [0] }], index: [1] }, { op: 'index', args: [{ data: 0, path: [0] }], index: [0] }] }, { op: 'sub', args: [{ op: 'index', args: [{ data: 0, path: [0] }], index: [-1] }, { op: 'index', args: [{ data: 0, path: [0] }], index: [-2] }] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new LineOver1DRangeSeries(x, [x, 1, 10], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
@@ -196,22 +196,22 @@ describe("sympy/plotting/tests/test_series.py", () => {
     const x = new Sym('x');
     expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'isclose', args: [{ op: 'sub', args: [{ op: 'index', args: [{ data: 0, path: [3] }], index: [1] }, { op: 'index', args: [{ data: 0, path: [3] }], index: [0] }] }, { op: 'sub', args: [{ op: 'index', args: [{ data: 0, path: [3] }], index: [-1] }, { op: 'index', args: [{ data: 0, path: [3] }], index: [-2] }] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, mul(rational(1, 2), pi), mul(Float.fromPrec({ man: 3n, exp: -1n }, 53), pi)], '', { n: [50, 1000, 1000], xscale: 'log', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
   });
-  // the arguments do not type-check against the public API
-  //   assert np.isclose(xx[0, 1] - xx[0, 0], xx[0, -1] - xx[0, -2])
-  //   => True
-  it.todo("test_lin_log_scale:295");
-  // the arguments do not type-check against the public API
-  //   assert np.isclose(yy[1, 0] - yy[0, 0], yy[-1, 0] - yy[-2, 0])
-  //   => True
-  it.todo("test_lin_log_scale:296");
-  // the arguments do not type-check against the public API
-  //   assert not np.isclose(xx[0, 1] - xx[0, 0], xx[0, -1] - xx[0, -2])
-  //   => True
-  it.todo("test_lin_log_scale:302");
-  // the arguments do not type-check against the public API
-  //   assert not np.isclose(yy[1, 0] - yy[0, 0], yy[-1, 0] - yy[-2, 0])
-  //   => True
-  it.todo("test_lin_log_scale:303");
+  it("test_lin_log_scale:295", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(numpySample({ op: 'isclose', args: [{ op: 'sub', args: [{ op: 'index', args: [{ data: 0, path: [0] }], index: [0, 1] }, { op: 'index', args: [{ data: 0, path: [0] }], index: [0, 0] }] }, { op: 'sub', args: [{ op: 'index', args: [{ data: 0, path: [0] }], index: [0, -1] }, { op: 'index', args: [{ data: 0, path: [0] }], index: [0, -2] }] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new SurfaceOver2DRangeSeries(fn('cos', [add(pow(x, 2), pow(y, 2))], { evaluate: false }), [x, 1, 5], [y, 1, 5], '', { n: [10, 10, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
+  it("test_lin_log_scale:296", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(numpySample({ op: 'isclose', args: [{ op: 'sub', args: [{ op: 'index', args: [{ data: 0, path: [1] }], index: [1, 0] }, { op: 'index', args: [{ data: 0, path: [1] }], index: [0, 0] }] }, { op: 'sub', args: [{ op: 'index', args: [{ data: 0, path: [1] }], index: [-1, 0] }, { op: 'index', args: [{ data: 0, path: [1] }], index: [-2, 0] }] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new SurfaceOver2DRangeSeries(fn('cos', [add(pow(x, 2), pow(y, 2))], { evaluate: false }), [x, 1, 5], [y, 1, 5], '', { n: [10, 10, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
+  it("test_lin_log_scale:302", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'isclose', args: [{ op: 'sub', args: [{ op: 'index', args: [{ data: 0, path: [0] }], index: [0, 1] }, { op: 'index', args: [{ data: 0, path: [0] }], index: [0, 0] }] }, { op: 'sub', args: [{ op: 'index', args: [{ data: 0, path: [0] }], index: [0, -1] }, { op: 'index', args: [{ data: 0, path: [0] }], index: [0, -2] }] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [new SurfaceOver2DRangeSeries(fn('cos', [add(pow(x, 2), pow(y, 2))], { evaluate: false }), [x, 1, 5], [y, 1, 5], '', { n: [10, 10, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false, xscale: 'log', yscale: 'log' })]))).toBe('True');
+  });
+  it("test_lin_log_scale:303", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'isclose', args: [{ op: 'sub', args: [{ op: 'index', args: [{ data: 0, path: [1] }], index: [1, 0] }, { op: 'index', args: [{ data: 0, path: [1] }], index: [0, 0] }] }, { op: 'sub', args: [{ op: 'index', args: [{ data: 0, path: [1] }], index: [-1, 0] }, { op: 'index', args: [{ data: 0, path: [1] }], index: [-2, 0] }] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [new SurfaceOver2DRangeSeries(fn('cos', [add(pow(x, 2), pow(y, 2))], { evaluate: false }), [x, 1, 5], [y, 1, 5], '', { n: [10, 10, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false, xscale: 'log', yscale: 'log' })]))).toBe('True');
+  });
   it("test_lin_log_scale:309", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(numpySample({ op: 'isclose', args: [{ op: 'sub', args: [{ op: 'index', args: [{ data: 0, path: [0] }], index: [0, 1] }, { op: 'index', args: [{ data: 0, path: [0] }], index: [0, 0] }] }, { op: 'sub', args: [{ op: 'index', args: [{ data: 0, path: [0] }], index: [0, -1] }, { op: 'index', args: [{ data: 0, path: [0] }], index: [0, -2] }] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new ImplicitSeries(Relational(fn('cos', [add(pow(x, 2), pow(y, 2))], { evaluate: false }), rational(0), '>', { evaluate: false }), [x, 1, 5], [y, 1, 5], '', { n: [10, 10, 100], adaptive: false, showInLegend: true, depth: 0 })]))).toBe('True');
@@ -300,38 +300,38 @@ describe("sympy/plotting/tests/test_series.py", () => {
     const x = new Sym('x');
     expect(sympyStr(numpySample({ op: 'all', args: [{ op: 'Eq', elementwise: true, args: [{ data: 0, path: [0] }, { literal: 1 }] }] }, [new Parametric3DLineSeries(1, fn('sin', [x], { evaluate: false }), x, [x, 0, mul(2, pi)], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
   });
-  // the arguments do not type-check against the public API
-  //   assert (xx.shape == yy.shape) and (xx.shape == zz.shape)
-  //   => True
-  it.todo("test_data_shape:405");
-  // the arguments do not type-check against the public API
-  //   assert np.all(zz == 1)
-  //   => True
-  it.todo("test_data_shape:406");
-  // the arguments do not type-check against the public API
-  //   assert xx.shape == yy.shape == zz.shape == uu.shape == vv.shape
-  //   => True
-  it.todo("test_data_shape:410");
-  // the arguments do not type-check against the public API
-  //   assert np.all(xx == 1)
-  //   => True
-  it.todo("test_data_shape:411");
-  // the arguments do not type-check against the public API
-  //   assert xx.shape == yy.shape == zz.shape == uu.shape == vv.shape
-  //   => True
-  it.todo("test_data_shape:415");
-  // the arguments do not type-check against the public API
-  //   assert np.all(yy == 1)
-  //   => True
-  it.todo("test_data_shape:416");
-  // the arguments do not type-check against the public API
-  //   assert xx.shape == yy.shape == zz.shape == uu.shape == vv.shape
-  //   => True
-  it.todo("test_data_shape:420");
-  // the arguments do not type-check against the public API
-  //   assert np.all(zz == 1)
-  //   => True
-  it.todo("test_data_shape:421");
+  it("test_data_shape:405", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(sampleChecks(new SurfaceOver2DRangeSeries(1, [x, -2, 2], [y, -3, 3], '', { n: [100, 100, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }), [['Eq', { path: [0], view: 'shape' }, { path: [1], view: 'shape' }], ['Eq', { path: [0], view: 'shape' }, { path: [2], view: 'shape' }]]))).toBe('True');
+  });
+  it("test_data_shape:406", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(numpySample({ op: 'all', args: [{ op: 'Eq', elementwise: true, args: [{ data: 0, path: [2] }, { literal: 1 }] }] }, [new SurfaceOver2DRangeSeries(1, [x, -2, 2], [y, -3, 3], '', { n: [100, 100, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
+  it("test_data_shape:410", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(sampleChecks(new ParametricSurfaceSeries(1, x, y, [x, 0, 1], [y, 0, 1], '', { n: [100, 100, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2, _p3, _p4) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }), [['Eq', { path: [0], view: 'shape' }, { path: [1], view: 'shape' }], ['Eq', { path: [1], view: 'shape' }, { path: [2], view: 'shape' }], ['Eq', { path: [2], view: 'shape' }, { path: [3], view: 'shape' }], ['Eq', { path: [3], view: 'shape' }, { path: [4], view: 'shape' }]]))).toBe('True');
+  });
+  it("test_data_shape:411", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(numpySample({ op: 'all', args: [{ op: 'Eq', elementwise: true, args: [{ data: 0, path: [0] }, { literal: 1 }] }] }, [new ParametricSurfaceSeries(1, x, y, [x, 0, 1], [y, 0, 1], '', { n: [100, 100, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2, _p3, _p4) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
+  it("test_data_shape:415", () => {
+    const [y, x] = symbols('y x');
+    expect(sympyStr(sampleChecks(new ParametricSurfaceSeries(1, 1, y, [x, 0, 1], [y, 0, 1], '', { n: [100, 100, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2, _p3, _p4) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }), [['Eq', { path: [0], view: 'shape' }, { path: [1], view: 'shape' }], ['Eq', { path: [1], view: 'shape' }, { path: [2], view: 'shape' }], ['Eq', { path: [2], view: 'shape' }, { path: [3], view: 'shape' }], ['Eq', { path: [3], view: 'shape' }, { path: [4], view: 'shape' }]]))).toBe('True');
+  });
+  it("test_data_shape:416", () => {
+    const [y, x] = symbols('y x');
+    expect(sympyStr(numpySample({ op: 'all', args: [{ op: 'Eq', elementwise: true, args: [{ data: 0, path: [1] }, { literal: 1 }] }] }, [new ParametricSurfaceSeries(1, 1, y, [x, 0, 1], [y, 0, 1], '', { n: [100, 100, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2, _p3, _p4) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
+  it("test_data_shape:420", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(sampleChecks(new ParametricSurfaceSeries(x, 1, 1, [x, 0, 1], [y, 0, 1], '', { n: [100, 100, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2, _p3, _p4) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }), [['Eq', { path: [0], view: 'shape' }, { path: [1], view: 'shape' }], ['Eq', { path: [1], view: 'shape' }, { path: [2], view: 'shape' }], ['Eq', { path: [2], view: 'shape' }, { path: [3], view: 'shape' }], ['Eq', { path: [3], view: 'shape' }, { path: [4], view: 'shape' }]]))).toBe('True');
+  });
+  it("test_data_shape:421", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(numpySample({ op: 'all', args: [{ op: 'Eq', elementwise: true, args: [{ data: 0, path: [2] }, { literal: 1 }] }] }, [new ParametricSurfaceSeries(x, 1, 1, [x, 0, 1], [y, 0, 1], '', { n: [100, 100, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2, _p3, _p4) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
   it("test_only_integers:433", () => {
     const x = new Sym('x');
     expect(pyLen(at(new LineOver1DRangeSeries(fn('sin', [x], { evaluate: false }), [x, Float.fromPrec({ man: -11n, exp: -1n }, 53), Float.fromPrec({ man: 9n, exp: -1n }, 53)], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: true, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).getData(), 0))).toBe(10);
@@ -356,30 +356,30 @@ describe("sympy/plotting/tests/test_series.py", () => {
     const x = new Sym('x');
     expect(sympyStr(sampleChecks(new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, 0, new Mul([rational(2), pi])], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: true, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), [['Eq', { path: [3, 0], view: 'value' }, { literal: 0 }], ['Eq', { path: [3, -1], view: 'value' }, { literal: 6 }]]))).toBe('True');
   });
-  // the arguments do not type-check against the public API
-  //   assert xx.shape == yy.shape == (7, 11)
-  //   => True
-  it.todo("test_only_integers:452");
-  // the arguments do not type-check against the public API
-  //   assert np.allclose(xx[:, 0] - (-5) * np.ones(7), 0)
-  //   => True
-  it.todo("test_only_integers:453");
-  // the arguments do not type-check against the public API
-  //   assert np.allclose(xx[0, :] - np.linspace(-5, 5, 11), 0)
-  //   => True
-  it.todo("test_only_integers:454");
-  // the arguments do not type-check against the public API
-  //   assert np.allclose(yy[:, 0] - np.linspace(-3, 3, 7), 0)
-  //   => True
-  it.todo("test_only_integers:455");
-  // the arguments do not type-check against the public API
-  //   assert np.allclose(yy[0, :] - (-3) * np.ones(11), 0)
-  //   => True
-  it.todo("test_only_integers:456");
-  // the arguments do not type-check against the public API
-  //   assert xx.shape == yy.shape == zz.shape == uu.shape == vv.shape == (4, 7)
-  //   => True
-  it.todo("test_only_integers:467");
+  it("test_only_integers:452", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(sampleChecks(new SurfaceOver2DRangeSeries(fn('cos', [new Add([new Pow(x, rational(2)), new Pow(y, rational(2))])], { evaluate: false }), [x, Float.fromPrec({ man: -11n, exp: -1n }, 53), Float.fromPrec({ man: 11n, exp: -1n }, 53)], [y, Float.fromPrec({ man: -7n, exp: -1n }, 53), Float.fromPrec({ man: 7n, exp: -1n }, 53)], '', { n: [100, 100, 100], params: new Map(), renderingKw: {}, onlyIntegers: true, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }), [['Eq', { path: [0], view: 'shape' }, { path: [1], view: 'shape' }], ['Eq', { path: [1], view: 'shape' }, { literal: [7, 11] }]]))).toBe('True');
+  });
+  it("test_only_integers:453", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ op: 'sub', args: [{ op: 'index', args: [{ data: 0, path: [0] }], index: [{ slice: [null, null, null] }, 0] }, { literal: [-5, -5, -5, -5, -5, -5, -5] }] }, { literal: 0 }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new SurfaceOver2DRangeSeries(fn('cos', [add(pow(x, 2), pow(y, 2))], { evaluate: false }), [x, Float.fromPrec({ man: -11n, exp: -1n }, 53), Float.fromPrec({ man: 11n, exp: -1n }, 53)], [y, Float.fromPrec({ man: -7n, exp: -1n }, 53), Float.fromPrec({ man: 7n, exp: -1n }, 53)], '', { n: [100, 100, 100], params: new Map(), renderingKw: {}, onlyIntegers: true, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
+  it("test_only_integers:454", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ op: 'sub', args: [{ op: 'index', args: [{ data: 0, path: [0] }], index: [0, { slice: [null, null, null] }] }, { literal: [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5] }] }, { literal: 0 }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new SurfaceOver2DRangeSeries(fn('cos', [add(pow(x, 2), pow(y, 2))], { evaluate: false }), [x, Float.fromPrec({ man: -11n, exp: -1n }, 53), Float.fromPrec({ man: 11n, exp: -1n }, 53)], [y, Float.fromPrec({ man: -7n, exp: -1n }, 53), Float.fromPrec({ man: 7n, exp: -1n }, 53)], '', { n: [100, 100, 100], params: new Map(), renderingKw: {}, onlyIntegers: true, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
+  it("test_only_integers:455", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ op: 'sub', args: [{ op: 'index', args: [{ data: 0, path: [1] }], index: [{ slice: [null, null, null] }, 0] }, { literal: [-3, -2, -1, 0, 1, 2, 3] }] }, { literal: 0 }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new SurfaceOver2DRangeSeries(fn('cos', [add(pow(x, 2), pow(y, 2))], { evaluate: false }), [x, Float.fromPrec({ man: -11n, exp: -1n }, 53), Float.fromPrec({ man: 11n, exp: -1n }, 53)], [y, Float.fromPrec({ man: -7n, exp: -1n }, 53), Float.fromPrec({ man: 7n, exp: -1n }, 53)], '', { n: [100, 100, 100], params: new Map(), renderingKw: {}, onlyIntegers: true, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
+  it("test_only_integers:456", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ op: 'sub', args: [{ op: 'index', args: [{ data: 0, path: [1] }], index: [0, { slice: [null, null, null] }] }, { literal: [-3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3] }] }, { literal: 0 }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new SurfaceOver2DRangeSeries(fn('cos', [add(pow(x, 2), pow(y, 2))], { evaluate: false }), [x, Float.fromPrec({ man: -11n, exp: -1n }, 53), Float.fromPrec({ man: 11n, exp: -1n }, 53)], [y, Float.fromPrec({ man: -7n, exp: -1n }, 53), Float.fromPrec({ man: 7n, exp: -1n }, 53)], '', { n: [100, 100, 100], params: new Map(), renderingKw: {}, onlyIntegers: true, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
+  it("test_only_integers:467", () => {
+    const [v, u] = symbols('v u');
+    expect(sympyStr(sampleChecks(new ParametricSurfaceSeries(new Mul([new Add([rational(2), fn('sin', [new Add([new Mul([rational(5), v]), new Mul([rational(7), u])])], { evaluate: false })]), fn('cos', [u], { evaluate: false }), fn('sin', [v], { evaluate: false })]), new Mul([new Add([rational(2), fn('sin', [new Add([new Mul([rational(5), v]), new Mul([rational(7), u])])], { evaluate: false })]), fn('sin', [u], { evaluate: false }), fn('sin', [v], { evaluate: false })]), new Mul([new Add([rational(2), fn('sin', [new Add([new Mul([rational(5), v]), new Mul([rational(7), u])])], { evaluate: false })]), fn('cos', [v], { evaluate: false })]), [u, 0, new Mul([rational(2), pi])], [v, 0, pi], '', { n: [100, 100, 100], params: new Map(), renderingKw: {}, onlyIntegers: true, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2, _p3, _p4) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }), [['Eq', { path: [0], view: 'shape' }, { path: [1], view: 'shape' }], ['Eq', { path: [1], view: 'shape' }, { path: [2], view: 'shape' }], ['Eq', { path: [2], view: 'shape' }, { path: [3], view: 'shape' }], ['Eq', { path: [3], view: 'shape' }, { path: [4], view: 'shape' }], ['Eq', { path: [4], view: 'shape' }, { literal: [4, 7] }]]))).toBe('True');
+  });
   it("test_only_integers:473", () => {
     const x = new Sym('x');
     expect(pyLen(at(new LineOver1DRangeSeries(1, [x, Float.fromPrec({ man: -11n, exp: -1n }, 53), Float.fromPrec({ man: 9n, exp: -1n }, 53)], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: true, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).getData(), 0))).toBe(10);
@@ -396,30 +396,30 @@ describe("sympy/plotting/tests/test_series.py", () => {
     const x = new Sym('x');
     expect(sympyStr(sampleChecks(new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), 1, [x, 0, new Mul([rational(2), pi])], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: true, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), [['Eq', { path: [2, 0], view: 'value' }, { literal: 0 }], ['Eq', { path: [2, -1], view: 'value' }, { literal: 6 }]]))).toBe('True');
   });
-  // the arguments do not type-check against the public API
-  //   assert xx.shape == yy.shape == (7, 11)
-  //   => True
-  it.todo("test_only_integers:485");
-  // the arguments do not type-check against the public API
-  //   assert np.allclose(xx[:, 0] - (-5) * np.ones(7), 0)
-  //   => True
-  it.todo("test_only_integers:486");
-  // the arguments do not type-check against the public API
-  //   assert np.allclose(xx[0, :] - np.linspace(-5, 5, 11), 0)
-  //   => True
-  it.todo("test_only_integers:487");
-  // the arguments do not type-check against the public API
-  //   assert np.allclose(yy[:, 0] - np.linspace(-3, 3, 7), 0)
-  //   => True
-  it.todo("test_only_integers:488");
-  // the arguments do not type-check against the public API
-  //   assert np.allclose(yy[0, :] - (-3) * np.ones(11), 0)
-  //   => True
-  it.todo("test_only_integers:489");
-  // the arguments do not type-check against the public API
-  //   assert xx.shape == yy.shape == zz.shape == uu.shape == vv.shape == (4, 7)
-  //   => True
-  it.todo("test_only_integers:500");
+  it("test_only_integers:485", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(sampleChecks(new SurfaceOver2DRangeSeries(1, [x, Float.fromPrec({ man: -11n, exp: -1n }, 53), Float.fromPrec({ man: 11n, exp: -1n }, 53)], [y, Float.fromPrec({ man: -7n, exp: -1n }, 53), Float.fromPrec({ man: 7n, exp: -1n }, 53)], '', { n: [100, 100, 100], params: new Map(), renderingKw: {}, onlyIntegers: true, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }), [['Eq', { path: [0], view: 'shape' }, { path: [1], view: 'shape' }], ['Eq', { path: [1], view: 'shape' }, { literal: [7, 11] }]]))).toBe('True');
+  });
+  it("test_only_integers:486", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ op: 'sub', args: [{ op: 'index', args: [{ data: 0, path: [0] }], index: [{ slice: [null, null, null] }, 0] }, { literal: [-5, -5, -5, -5, -5, -5, -5] }] }, { literal: 0 }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new SurfaceOver2DRangeSeries(1, [x, Float.fromPrec({ man: -11n, exp: -1n }, 53), Float.fromPrec({ man: 11n, exp: -1n }, 53)], [y, Float.fromPrec({ man: -7n, exp: -1n }, 53), Float.fromPrec({ man: 7n, exp: -1n }, 53)], '', { n: [100, 100, 100], params: new Map(), renderingKw: {}, onlyIntegers: true, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
+  it("test_only_integers:487", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ op: 'sub', args: [{ op: 'index', args: [{ data: 0, path: [0] }], index: [0, { slice: [null, null, null] }] }, { literal: [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5] }] }, { literal: 0 }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new SurfaceOver2DRangeSeries(1, [x, Float.fromPrec({ man: -11n, exp: -1n }, 53), Float.fromPrec({ man: 11n, exp: -1n }, 53)], [y, Float.fromPrec({ man: -7n, exp: -1n }, 53), Float.fromPrec({ man: 7n, exp: -1n }, 53)], '', { n: [100, 100, 100], params: new Map(), renderingKw: {}, onlyIntegers: true, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
+  it("test_only_integers:488", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ op: 'sub', args: [{ op: 'index', args: [{ data: 0, path: [1] }], index: [{ slice: [null, null, null] }, 0] }, { literal: [-3, -2, -1, 0, 1, 2, 3] }] }, { literal: 0 }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new SurfaceOver2DRangeSeries(1, [x, Float.fromPrec({ man: -11n, exp: -1n }, 53), Float.fromPrec({ man: 11n, exp: -1n }, 53)], [y, Float.fromPrec({ man: -7n, exp: -1n }, 53), Float.fromPrec({ man: 7n, exp: -1n }, 53)], '', { n: [100, 100, 100], params: new Map(), renderingKw: {}, onlyIntegers: true, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
+  it("test_only_integers:489", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ op: 'sub', args: [{ op: 'index', args: [{ data: 0, path: [1] }], index: [0, { slice: [null, null, null] }] }, { literal: [-3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3] }] }, { literal: 0 }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new SurfaceOver2DRangeSeries(1, [x, Float.fromPrec({ man: -11n, exp: -1n }, 53), Float.fromPrec({ man: 11n, exp: -1n }, 53)], [y, Float.fromPrec({ man: -7n, exp: -1n }, 53), Float.fromPrec({ man: 7n, exp: -1n }, 53)], '', { n: [100, 100, 100], params: new Map(), renderingKw: {}, onlyIntegers: true, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
+  it("test_only_integers:500", () => {
+    const [v, u] = symbols('v u');
+    expect(sympyStr(sampleChecks(new ParametricSurfaceSeries(new Mul([new Add([rational(2), fn('sin', [new Add([new Mul([rational(5), v]), new Mul([rational(7), u])])], { evaluate: false })]), fn('cos', [u], { evaluate: false }), fn('sin', [v], { evaluate: false })]), 1, new Mul([new Add([rational(2), fn('sin', [new Add([new Mul([rational(5), v]), new Mul([rational(7), u])])], { evaluate: false })]), fn('cos', [v], { evaluate: false })]), [u, 0, new Mul([rational(2), pi])], [v, 0, pi], '', { n: [100, 100, 100], params: new Map(), renderingKw: {}, onlyIntegers: true, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2, _p3, _p4) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }), [['Eq', { path: [0], view: 'shape' }, { path: [1], view: 'shape' }], ['Eq', { path: [1], view: 'shape' }, { path: [2], view: 'shape' }], ['Eq', { path: [2], view: 'shape' }, { path: [3], view: 'shape' }], ['Eq', { path: [3], view: 'shape' }, { path: [4], view: 'shape' }], ['Eq', { path: [4], view: 'shape' }, { literal: [4, 7] }]]))).toBe('True');
+  });
   it("test_is_point_is_filled:513", () => {
     const x = new Sym('x');
     expect(sympyStr(new LineOver1DRangeSeries(fn('cos', [x], { evaluate: false }), [x, -5, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).isPoint)).toBe('False');
@@ -480,18 +480,18 @@ describe("sympy/plotting/tests/test_series.py", () => {
     const x = new Sym('x');
     expect(sympyStr(new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, -5, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: true, isFilled: false, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).isFilled)).toBe('False');
   });
-  // the arguments do not type-check against the public API
-  //   assert s.is_filled
-  //   => True
-  it.todo("test_is_filled_2d:548");
-  // the arguments do not type-check against the public API
-  //   assert s.is_filled
-  //   => True
-  it.todo("test_is_filled_2d:550");
-  // the arguments do not type-check against the public API
-  //   assert not s.is_filled
-  //   => False
-  it.todo("test_is_filled_2d:552");
+  it("test_is_filled_2d:548", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(new ContourSeries(fn('cos', [new Add([new Pow(x, rational(2)), new Pow(y, rational(2))])], { evaluate: false }), [x, -2, 2], [y, -2, 2], '', { n: [100, 100, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false, clabels: true }).isFilled)).toBe('True');
+  });
+  it("test_is_filled_2d:550", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(new ContourSeries(fn('cos', [new Add([new Pow(x, rational(2)), new Pow(y, rational(2))])], { evaluate: false }), [x, -2, 2], [y, -2, 2], '', { n: [100, 100, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false, clabels: true }).isFilled)).toBe('True');
+  });
+  it("test_is_filled_2d:552", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(new ContourSeries(fn('cos', [new Add([new Pow(x, rational(2)), new Pow(y, rational(2))])], { evaluate: false }), [x, -2, 2], [y, -2, 2], '', { n: [100, 100, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false, clabels: true }).isFilled)).toBe('False');
+  });
   it("test_steps:574", () => {
     const x = new Sym('x');
     expect(pyLen(at(new LineOver1DRangeSeries(fn('cos', [x], { evaluate: false }), [x, -5, 5], '', { n: [40, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).getData(), 0))).not.toBe(79);
@@ -543,38 +543,38 @@ describe("sympy/plotting/tests/test_series.py", () => {
     const [u, x] = symbols('u x');
     expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [3] }, { data: 1, path: [3] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new Parametric3DLineSeries(mul(u, fn('cos', [x], { evaluate: false })), mul(u, fn('sin', [x], { evaluate: false })), mul(u, x), [x, -5, 5], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, -5, 5], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
   });
-  // the arguments do not type-check against the public API
-  //   assert np.allclose(d1, d2)
-  //   => True
-  it.todo("test_interactive_data:610 (10)");
-  // the arguments do not type-check against the public API
-  //   assert np.allclose(d1, d2)
-  //   => True
-  it.todo("test_interactive_data:610 (11)");
-  // the arguments do not type-check against the public API
-  //   assert np.allclose(d1, d2)
-  //   => True
-  it.todo("test_interactive_data:610 (12)");
-  // the arguments do not type-check against the public API
-  //   assert np.allclose(d1, d2)
-  //   => True
-  it.todo("test_interactive_data:610 (13)");
-  // the arguments do not type-check against the public API
-  //   assert np.allclose(d1, d2)
-  //   => True
-  it.todo("test_interactive_data:610 (14)");
-  // the arguments do not type-check against the public API
-  //   assert np.allclose(d1, d2)
-  //   => True
-  it.todo("test_interactive_data:610 (15)");
-  // the arguments do not type-check against the public API
-  //   assert np.allclose(d1, d2)
-  //   => True
-  it.todo("test_interactive_data:610 (16)");
-  // the arguments do not type-check against the public API
-  //   assert np.allclose(d1, d2)
-  //   => True
-  it.todo("test_interactive_data:610 (17)");
+  it("test_interactive_data:610 (10)", () => {
+    const [u, x, y] = symbols('u x y');
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [0] }, { data: 1, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new SurfaceOver2DRangeSeries(mul(u, fn('cos', [add(pow(x, 2), pow(y, 2))], { evaluate: false })), [x, -3, 3], [y, -3, 3], '', { n: [50, 50, 100], params: new Map([[u, 1]]), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }), new SurfaceOver2DRangeSeries(fn('cos', [add(pow(x, 2), pow(y, 2))], { evaluate: false }), [x, -3, 3], [y, -3, 3], '', { n: [50, 50, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
+  it("test_interactive_data:610 (11)", () => {
+    const [u, x, y] = symbols('u x y');
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [1] }, { data: 1, path: [1] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new SurfaceOver2DRangeSeries(mul(u, fn('cos', [add(pow(x, 2), pow(y, 2))], { evaluate: false })), [x, -3, 3], [y, -3, 3], '', { n: [50, 50, 100], params: new Map([[u, 1]]), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }), new SurfaceOver2DRangeSeries(fn('cos', [add(pow(x, 2), pow(y, 2))], { evaluate: false }), [x, -3, 3], [y, -3, 3], '', { n: [50, 50, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
+  it("test_interactive_data:610 (12)", () => {
+    const [u, x, y] = symbols('u x y');
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [2] }, { data: 1, path: [2] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new SurfaceOver2DRangeSeries(mul(u, fn('cos', [add(pow(x, 2), pow(y, 2))], { evaluate: false })), [x, -3, 3], [y, -3, 3], '', { n: [50, 50, 100], params: new Map([[u, 1]]), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }), new SurfaceOver2DRangeSeries(fn('cos', [add(pow(x, 2), pow(y, 2))], { evaluate: false }), [x, -3, 3], [y, -3, 3], '', { n: [50, 50, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
+  it("test_interactive_data:610 (13)", () => {
+    const [u, x, y] = symbols('u x y');
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [0] }, { data: 1, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new ParametricSurfaceSeries(mul(u, fn('cos', [add(x, y)], { evaluate: false })), fn('sin', [add(x, y)], { evaluate: false }), add(x, mul(-1, y)), [x, -3, 3], [y, -3, 3], '', { n: [50, 50, 100], params: new Map([[u, 1]]), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2, _p3, _p4) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }), new ParametricSurfaceSeries(fn('cos', [add(x, y)], { evaluate: false }), fn('sin', [add(x, y)], { evaluate: false }), add(x, mul(-1, y)), [x, -3, 3], [y, -3, 3], '', { n: [50, 50, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2, _p3, _p4) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
+  it("test_interactive_data:610 (14)", () => {
+    const [u, x, y] = symbols('u x y');
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [1] }, { data: 1, path: [1] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new ParametricSurfaceSeries(mul(u, fn('cos', [add(x, y)], { evaluate: false })), fn('sin', [add(x, y)], { evaluate: false }), add(x, mul(-1, y)), [x, -3, 3], [y, -3, 3], '', { n: [50, 50, 100], params: new Map([[u, 1]]), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2, _p3, _p4) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }), new ParametricSurfaceSeries(fn('cos', [add(x, y)], { evaluate: false }), fn('sin', [add(x, y)], { evaluate: false }), add(x, mul(-1, y)), [x, -3, 3], [y, -3, 3], '', { n: [50, 50, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2, _p3, _p4) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
+  it("test_interactive_data:610 (15)", () => {
+    const [u, x, y] = symbols('u x y');
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [2] }, { data: 1, path: [2] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new ParametricSurfaceSeries(mul(u, fn('cos', [add(x, y)], { evaluate: false })), fn('sin', [add(x, y)], { evaluate: false }), add(x, mul(-1, y)), [x, -3, 3], [y, -3, 3], '', { n: [50, 50, 100], params: new Map([[u, 1]]), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2, _p3, _p4) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }), new ParametricSurfaceSeries(fn('cos', [add(x, y)], { evaluate: false }), fn('sin', [add(x, y)], { evaluate: false }), add(x, mul(-1, y)), [x, -3, 3], [y, -3, 3], '', { n: [50, 50, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2, _p3, _p4) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
+  it("test_interactive_data:610 (16)", () => {
+    const [u, x, y] = symbols('u x y');
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [3] }, { data: 1, path: [3] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new ParametricSurfaceSeries(mul(u, fn('cos', [add(x, y)], { evaluate: false })), fn('sin', [add(x, y)], { evaluate: false }), add(x, mul(-1, y)), [x, -3, 3], [y, -3, 3], '', { n: [50, 50, 100], params: new Map([[u, 1]]), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2, _p3, _p4) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }), new ParametricSurfaceSeries(fn('cos', [add(x, y)], { evaluate: false }), fn('sin', [add(x, y)], { evaluate: false }), add(x, mul(-1, y)), [x, -3, 3], [y, -3, 3], '', { n: [50, 50, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2, _p3, _p4) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
+  it("test_interactive_data:610 (17)", () => {
+    const [u, x, y] = symbols('u x y');
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [4] }, { data: 1, path: [4] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new ParametricSurfaceSeries(mul(u, fn('cos', [add(x, y)], { evaluate: false })), fn('sin', [add(x, y)], { evaluate: false }), add(x, mul(-1, y)), [x, -3, 3], [y, -3, 3], '', { n: [50, 50, 100], params: new Map([[u, 1]]), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2, _p3, _p4) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }), new ParametricSurfaceSeries(fn('cos', [add(x, y)], { evaluate: false }), fn('sin', [add(x, y)], { evaluate: false }), add(x, mul(-1, y)), [x, -3, 3], [y, -3, 3], '', { n: [50, 50, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2, _p3, _p4) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
   it("test_interactive_data:610 (18)", () => {
     const [u, z] = symbols('u z');
     expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [0] }, { data: 1, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new LineOver1DRangeSeries(mul(u, add(mul(pow(add(pow(add(-1, pow(fn('re', [z], { evaluate: false }), 2), mul(-1, pow(fn('im', [z], { evaluate: false }), 2))), 2), mul(4, pow(fn('im', [z], { evaluate: false }), 2), pow(fn('re', [z], { evaluate: false }), 2))), -1), add(1, pow(fn('re', [z], { evaluate: false }), 2), mul(-1, pow(fn('im', [z], { evaluate: false }), 2))), add(-1, pow(fn('re', [z], { evaluate: false }), 2), mul(-1, pow(fn('im', [z], { evaluate: false }), 2)))), mul(4, pow(add(pow(add(-1, pow(fn('re', [z], { evaluate: false }), 2), mul(-1, pow(fn('im', [z], { evaluate: false }), 2))), 2), mul(4, pow(fn('im', [z], { evaluate: false }), 2), pow(fn('re', [z], { evaluate: false }), 2))), -1), pow(fn('im', [z], { evaluate: false }), 2), pow(fn('re', [z], { evaluate: false }), 2)))), [z, -3, 3], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new LineOver1DRangeSeries(add(mul(pow(add(pow(add(-1, pow(fn('re', [z], { evaluate: false }), 2), mul(-1, pow(fn('im', [z], { evaluate: false }), 2))), 2), mul(4, pow(fn('im', [z], { evaluate: false }), 2), pow(fn('re', [z], { evaluate: false }), 2))), -1), add(1, pow(fn('re', [z], { evaluate: false }), 2), mul(-1, pow(fn('im', [z], { evaluate: false }), 2))), add(-1, pow(fn('re', [z], { evaluate: false }), 2), mul(-1, pow(fn('im', [z], { evaluate: false }), 2)))), mul(4, pow(add(pow(add(-1, pow(fn('re', [z], { evaluate: false }), 2), mul(-1, pow(fn('im', [z], { evaluate: false }), 2))), 2), mul(4, pow(fn('im', [z], { evaluate: false }), 2), pow(fn('re', [z], { evaluate: false }), 2))), -1), pow(fn('im', [z], { evaluate: false }), 2), pow(fn('re', [z], { evaluate: false }), 2))), [z, -3, 3], '', { n: [50, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
@@ -839,41 +839,41 @@ describe("sympy/plotting/tests/test_series.py", () => {
     const x = new Sym('x');
     expect(sympyStr(new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, -4, 3], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).useCm)).toBe('False');
   });
-  // the arguments do not type-check against the public API
-  //   assert s.use_cm
-  //   => True
-  it.todo("test_use_cm:822");
-  // the arguments do not type-check against the public API
-  //   assert not s.use_cm
-  //   => False
-  it.todo("test_use_cm:825");
-  // the arguments do not type-check against the public API
-  //   assert s.use_cm
-  //   => True
-  it.todo("test_use_cm:829");
-  // the arguments do not type-check against the public API
-  //   assert not s.use_cm
-  //   => False
-  it.todo("test_use_cm:832");
-  // the arguments do not type-check against the public API
-  //   assert s1.use_cm == s2.use_cm
-  //   => False
-  it.todo("test_surface_use_cm:845");
-  // the arguments do not type-check against the public API
-  //   assert s1.use_cm == s2.use_cm
-  //   => False
-  it.todo("test_surface_use_cm:852");
-  // the arguments do not type-check against the public API
-  //   assert s1.use_cm == s2.use_cm
-  //   => True
-  it.todo("test_surface_use_cm:859");
+  it("test_use_cm:822", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(new SurfaceOver2DRangeSeries(fn('cos', [new Mul([x, y])], { evaluate: false }), [x, -4, 3], [y, -2, 5], '', { n: [100, 100, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }).useCm)).toBe('True');
+  });
+  it("test_use_cm:825", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(new SurfaceOver2DRangeSeries(fn('cos', [new Mul([x, y])], { evaluate: false }), [x, -4, 3], [y, -2, 5], '', { n: [100, 100, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }).useCm)).toBe('False');
+  });
+  it("test_use_cm:829", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(new ParametricSurfaceSeries(fn('cos', [new Mul([x, y])], { evaluate: false }), fn('sin', [new Mul([x, y])], { evaluate: false }), new Mul([x, y]), [x, -4, 3], [y, -2, 5], '', { n: [100, 100, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2, _p3, _p4) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }).useCm)).toBe('True');
+  });
+  it("test_use_cm:832", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(new ParametricSurfaceSeries(fn('cos', [new Mul([x, y])], { evaluate: false }), fn('sin', [new Mul([x, y])], { evaluate: false }), new Mul([x, y]), [x, -4, 3], [y, -2, 5], '', { n: [100, 100, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2, _p3, _p4) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }).useCm)).toBe('False');
+  });
+  it("test_surface_use_cm:845", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(new SurfaceOver2DRangeSeries(fn('cos', [new Add([new Pow(x, rational(2)), new Pow(y, rational(2))])], { evaluate: false }), [x, -2, 2], [y, -2, 2], '', { n: [100, 100, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }).useCm)).toBe('False');
+  });
+  it("test_surface_use_cm:852", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(new SurfaceOver2DRangeSeries(fn('cos', [new Add([new Pow(x, rational(2)), new Pow(y, rational(2))])], { evaluate: false }), [x, -2, 2], [y, -2, 2], '', { n: [100, 100, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }).useCm)).toBe('False');
+  });
+  it("test_surface_use_cm:859", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(new SurfaceOver2DRangeSeries(fn('cos', [new Add([new Pow(x, rational(2)), new Pow(y, rational(2))])], { evaluate: false }), [x, -2, 2], [y, -2, 2], '', { n: [100, 100, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }).useCm)).toBe('True');
+  });
   it("test_sums:872", () => {
     const [x, y, u] = symbols('x y u');
     expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [1] }, { data: 1, path: [1] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new LineOver1DRangeSeries(Sum(pow(x, -1), [x, rational(1), y]), [y, 2, 10], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: true, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new LineOver1DRangeSeries(Sum(mul(u, pow(x, -1)), [x, rational(1), y]), [y, 2, 10], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: true, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
   });
   it.fails("test_sums:896", () => {
     const [x, y] = symbols('x y');
-    expect(() => new LineOver1DRangeSeries(Sum(new Pow(x, rational(-1)), [x, rational(1), y]), [y, 2, 10], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: true, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).getData()).toThrow(TypeError);
+    expect(() => at(at(new LineOver1DRangeSeries(Sum(new Pow(x, rational(-1)), [x, rational(1), y]), [y, 2, 10], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: true, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }).getData(), 1), 64)).toThrow(TypeError);
   });
   it("test_apply_transforms:919", () => {
     const x = new Sym('x');
@@ -1145,38 +1145,78 @@ describe("sympy/plotting/tests/test_series.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   assert s1.get_label(False) == str(expr)
-  //   => cos(x**2 + y**2)
-  it.todo("test_series_labels:1043");
-  // the arguments do not type-check against the public API
-  //   assert s1.get_label(True) == wrapper % latex(expr)
-  //   => $\cos{\left(x^{2} + y^{2} \right)}$
-  it.todo("test_series_labels:1044");
-  // the arguments do not type-check against the public API
-  //   assert s2.get_label(False) == "test"
-  //   => test
-  it.todo("test_series_labels:1045");
-  // the arguments do not type-check against the public API
-  //   assert s2.get_label(True) == "test"
-  //   => test
-  it.todo("test_series_labels:1046");
-  // the arguments do not type-check against the public API
-  //   assert s1.get_label(False) == str(expr)
-  //   => (cos(x - y), sin(x + y), x - y)
-  it.todo("test_series_labels:1051");
-  // the arguments do not type-check against the public API
-  //   assert s1.get_label(True) == wrapper % latex(expr)
-  //   => $\left( \cos{\left(x - y \right)}, \  \sin{\left(x + y \right)}, \  x - y\right)$
-  it.todo("test_series_labels:1052");
-  // the arguments do not type-check against the public API
-  //   assert s2.get_label(False) == "test"
-  //   => test
-  it.todo("test_series_labels:1053");
-  // the arguments do not type-check against the public API
-  //   assert s2.get_label(True) == "test"
-  //   => test
-  it.todo("test_series_labels:1054");
+  it("test_series_labels:1043", () => {
+    const [x, y] = symbols('x y');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(new SurfaceOver2DRangeSeries(fn('cos', [new Add([new Pow(x, rational(2)), new Pow(y, rational(2))])], { evaluate: false }), [x, -2, 2], [y, -2, 2], 'cos(x**2 + y**2)', { n: [100, 100, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }).getLabel(false))).toBe('cos(x**2 + y**2)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it.fails("test_series_labels:1044", () => {
+    const [x, y] = symbols('x y');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(new SurfaceOver2DRangeSeries(fn('cos', [new Add([new Pow(x, rational(2)), new Pow(y, rational(2))])], { evaluate: false }), [x, -2, 2], [y, -2, 2], 'cos(x**2 + y**2)', { n: [100, 100, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }).getLabel(true))).toBe('$\\cos{\\left(x^{2} + y^{2} \\right)}$');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_series_labels:1045", () => {
+    const [x, y] = symbols('x y');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(new SurfaceOver2DRangeSeries(fn('cos', [new Add([new Pow(x, rational(2)), new Pow(y, rational(2))])], { evaluate: false }), [x, -2, 2], [y, -2, 2], 'test', { n: [100, 100, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }).getLabel(false))).toBe('test');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_series_labels:1046", () => {
+    const [x, y] = symbols('x y');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(new SurfaceOver2DRangeSeries(fn('cos', [new Add([new Pow(x, rational(2)), new Pow(y, rational(2))])], { evaluate: false }), [x, -2, 2], [y, -2, 2], 'test', { n: [100, 100, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }).getLabel(true))).toBe('test');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_series_labels:1051", () => {
+    const [x, y] = symbols('x y');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(new ParametricSurfaceSeries(fn('cos', [new Add([x, new Mul([rational(-1), y])])], { evaluate: false }), fn('sin', [new Add([x, y])], { evaluate: false }), new Add([x, new Mul([rational(-1), y])]), [x, -2, 2], [y, -2, 2], '(cos(x - y), sin(x + y), x - y)', { n: [100, 100, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2, _p3, _p4) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }).getLabel(false))).toBe('(cos(x - y), sin(x + y), x - y)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it.fails("test_series_labels:1052", () => {
+    const [x, y] = symbols('x y');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(new ParametricSurfaceSeries(fn('cos', [new Add([x, new Mul([rational(-1), y])])], { evaluate: false }), fn('sin', [new Add([x, y])], { evaluate: false }), new Add([x, new Mul([rational(-1), y])]), [x, -2, 2], [y, -2, 2], '(cos(x - y), sin(x + y), x - y)', { n: [100, 100, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2, _p3, _p4) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }).getLabel(true))).toBe('$\\left( \\cos{\\left(x - y \\right)}, \\  \\sin{\\left(x + y \\right)}, \\  x - y\\right)$');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_series_labels:1053", () => {
+    const [x, y] = symbols('x y');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(new ParametricSurfaceSeries(fn('cos', [new Add([x, new Mul([rational(-1), y])])], { evaluate: false }), fn('sin', [new Add([x, y])], { evaluate: false }), new Add([x, new Mul([rational(-1), y])]), [x, -2, 2], [y, -2, 2], 'test', { n: [100, 100, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2, _p3, _p4) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }).getLabel(false))).toBe('test');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_series_labels:1054", () => {
+    const [x, y] = symbols('x y');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(new ParametricSurfaceSeries(fn('cos', [new Add([x, new Mul([rational(-1), y])])], { evaluate: false }), fn('sin', [new Add([x, y])], { evaluate: false }), new Add([x, new Mul([rational(-1), y])]), [x, -2, 2], [y, -2, 2], 'test', { n: [100, 100, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2, _p3, _p4) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }).getLabel(true))).toBe('test');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_series_labels:1059", () => {
     const [x, y] = symbols('x y');
     const unicode = pprintUseUnicode(false);
@@ -1233,14 +1273,14 @@ describe("sympy/plotting/tests/test_series.py", () => {
   //   assert np.allclose(th4, th) and np.allclose(r4, r)
   //   => True
   it.todo("test_is_polar_2d_parametric:1095");
-  // the arguments do not type-check against the public API
-  //   assert np.allclose(x2, x22)
-  //   => True
-  it.todo("test_is_polar_3d:1113");
-  // the arguments do not type-check against the public API
-  //   assert np.allclose(y2, y22)
-  //   => True
-  it.todo("test_is_polar_3d:1114");
+  it("test_is_polar_3d:1113", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [0] }, { literal: [[0, 0.16666666666666666, 0.3333333333333333, 0.5, 0.6666666666666666, 0.8333333333333333, 1, 1.1666666666666665, 1.3333333333333333, 1.5], [0, 0.12767407385316298, 0.25534814770632597, 0.383022221559489, 0.5106962954126519, 0.6383703692658149, 0.766044443118978, 0.8937185169721409, 1.0213925908253039, 1.149066664678467], [0, 0.028941362944488402, 0.057882725888976805, 0.08682408883346521, 0.11576545177795361, 0.144706814722442, 0.17364817766693041, 0.2025895406114188, 0.23153090355590722, 0.2604722665003956], [-0, -0.0833333333333333, -0.1666666666666666, -0.24999999999999992, -0.3333333333333332, -0.4166666666666665, -0.49999999999999983, -0.583333333333333, -0.6666666666666664, -0.7499999999999998], [-0, -0.1566154367976514, -0.3132308735953028, -0.46984631039295416, -0.6264617471906055, -0.7830771839882569, -0.9396926207859083, -1.0963080575835595, -1.252923494381211, -1.4095389311788624], [-0, -0.1566154367976514, -0.3132308735953028, -0.4698463103929542, -0.6264617471906055, -0.783077183988257, -0.9396926207859084, -1.0963080575835598, -1.252923494381211, -1.4095389311788626], [-0, -0.0833333333333334, -0.1666666666666668, -0.2500000000000002, -0.3333333333333336, -0.416666666666667, -0.5000000000000004, -0.5833333333333338, -0.6666666666666672, -0.7500000000000007], [0, 0.028941362944488326, 0.05788272588897665, 0.08682408883346499, 0.1157654517779533, 0.14470681472244162, 0.17364817766692997, 0.20258954061141826, 0.2315309035559066, 0.26047226650039496], [0, 0.12767407385316296, 0.2553481477063259, 0.3830222215594889, 0.5106962954126518, 0.6383703692658148, 0.7660444431189778, 0.8937185169721407, 1.0213925908253036, 1.1490666646784666], [0, 0.16666666666666666, 0.3333333333333333, 0.5, 0.6666666666666666, 0.8333333333333333, 1, 1.1666666666666665, 1.3333333333333333, 1.5]] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new SurfaceOver2DRangeSeries(pow(add(-1, pow(x, 2)), 2), [x, 0, Float.fromPrec({ man: 3n, exp: -1n }, 53)], [y, 0, mul(2, pi)], '', { n: [10, 10, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: true, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
+  it("test_is_polar_3d:1114", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [1] }, { literal: [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0.10713126828108988, 0.21426253656217975, 0.3213938048432696, 0.4285250731243595, 0.5356563414054494, 0.6427876096865393, 0.749918877967629, 0.857050146248719, 0.9641814145298089], [0, 0.16413462550203467, 0.32826925100406934, 0.492403876506104, 0.6565385020081387, 0.8206731275101733, 0.984807753012208, 1.1489423785142425, 1.3130770040162774, 1.477211629518312], [0, 0.14433756729740643, 0.28867513459481287, 0.43301270189221935, 0.5773502691896257, 0.7216878364870322, 0.8660254037844387, 1.0103629710818451, 1.1547005383792515, 1.299038105676658], [0, 0.05700335722094481, 0.11400671444188962, 0.17101007166283444, 0.22801342888377923, 0.28501678610472403, 0.3420201433256689, 0.3990235005466136, 0.45602685776755847, 0.5130302149885033], [-0, -0.057003357220944774, -0.11400671444188955, -0.17101007166283433, -0.2280134288837791, -0.28501678610472386, -0.34202014332566866, -0.3990235005466134, -0.4560268577675582, -0.513030214988503], [-0, -0.14433756729740638, -0.28867513459481275, -0.4330127018922192, -0.5773502691896255, -0.7216878364870319, -0.8660254037844384, -1.0103629710818447, -1.154700538379251, -1.2990381056766576], [-0, -0.16413462550203467, -0.32826925100406934, -0.49240387650610407, -0.6565385020081387, -0.8206731275101734, -0.9848077530122081, -1.1489423785142427, -1.3130770040162774, -1.4772116295183122], [-0, -0.10713126828108993, -0.21426253656217986, -0.3213938048432698, -0.4285250731243597, -0.5356563414054496, -0.6427876096865396, -0.7499188779676295, -0.8570501462487194, -0.9641814145298093], [-0, -4.082155997157844e-17, -8.164311994315688e-17, -1.2246467991473532e-16, -1.6328623988631375e-16, -2.0410779985789218e-16, -2.4492935982947064e-16, -2.85750919801049e-16, -3.265724797726275e-16, -3.6739403974420594e-16]] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new SurfaceOver2DRangeSeries(pow(add(-1, pow(x, 2)), 2), [x, 0, Float.fromPrec({ man: 3n, exp: -1n }, 53)], [y, 0, mul(2, pi)], '', { n: [10, 10, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: true, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
   // a callback whose invocations return different values
   //   assert np.allclose(xx, xxs)
   //   => True
@@ -1253,18 +1293,15 @@ describe("sympy/plotting/tests/test_series.py", () => {
   //   assert np.allclose(2 * xx, col)
   //   => True
   it.todo("test_color_func:1132");
-  // the arguments do not type-check against the public API
-  //   assert s.is_parametric
-  //   => True
-  it.todo("test_color_func:1133");
-  // the arguments do not type-check against the public API
-  //   assert len(s.get_data()) == 2
-  //   => 2
-  it.todo("test_color_func:1136");
-  // the arguments do not type-check against the public API
-  //   assert not s.is_parametric
-  //   => False
-  it.todo("test_color_func:1137");
+  it("test_color_func:1133", () => {
+    expect(sympyStr(new List2DSeries([-3, -2.3333333333333335, -1.6666666666666667, -1, -0.3333333333333335, 0.33333333333333304, 1, 1.666666666666666, 2.333333333333333, 3], [-0.9899924966004454, -0.6907581397498764, -0.09572354801437566, 0.5403023058681398, 0.9449569463147376, 0.9449569463147378, 0.5403023058681398, -0.09572354801437499, -0.6907581397498761, -0.9899924966004454], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, colorFunc: (_p0, _p1) => { throw new RangeError('not called in the replay'); } }).isParametric)).toBe('True');
+  });
+  it("test_color_func:1136", () => {
+    expect(pyLen(new List2DSeries([-3, -2.3333333333333335, -1.6666666666666667, -1, -0.3333333333333335, 0.33333333333333304, 1, 1.666666666666666, 2.333333333333333, 3], [-0.9899924966004454, -0.6907581397498764, -0.09572354801437566, 0.5403023058681398, 0.9449569463147376, 0.9449569463147378, 0.5403023058681398, -0.09572354801437499, -0.6907581397498761, -0.9899924966004454], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, colorFunc: (_p0, _p1) => { throw new RangeError('not called in the replay'); } }).getData())).toBe(2);
+  });
+  it("test_color_func:1137", () => {
+    expect(sympyStr(new List2DSeries([-3, -2.3333333333333335, -1.6666666666666667, -1, -0.3333333333333335, 0.33333333333333304, 1, 1.666666666666666, 2.333333333333333, 3], [-0.9899924966004454, -0.6907581397498764, -0.09572354801437566, 0.5403023058681398, 0.9449569463147376, 0.9449569463147378, 0.5403023058681398, -0.09572354801437499, -0.6907581397498761, -0.9899924966004454], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, colorFunc: (_p0, _p1) => { throw new RangeError('not called in the replay'); } }).isParametric)).toBe('False');
+  });
   // a callback whose invocations return different values
   //   assert (not np.allclose(xx, col)) and (not np.allclose(yy, col))
   //   => True
@@ -1289,34 +1326,34 @@ describe("sympy/plotting/tests/test_series.py", () => {
   //   assert np.allclose(col, xx * yy * zz * np.linspace(0, 2*np.pi, 10))
   //   => True
   it.todo("test_color_func:1163");
-  // the arguments do not type-check against the public API
-  //   assert np.allclose(xx, col)
-  //   => True
-  it.todo("test_color_func:1169");
-  // the arguments do not type-check against the public API
-  //   assert np.allclose(xx * yy, col)
-  //   => True
-  it.todo("test_color_func:1174");
-  // the arguments do not type-check against the public API
-  //   assert np.allclose(xx * yy * zz, col)
-  //   => True
-  it.todo("test_color_func:1179");
-  // the arguments do not type-check against the public API
-  //   assert np.allclose(uu, col)
-  //   => True
-  it.todo("test_color_func:1185");
-  // the arguments do not type-check against the public API
-  //   assert np.allclose(uu * vv, col)
-  //   => True
-  it.todo("test_color_func:1190");
-  // the arguments do not type-check against the public API
-  //   assert np.allclose(xx * yy * zz, col)
-  //   => True
-  it.todo("test_color_func:1195");
-  // the arguments do not type-check against the public API
-  //   assert np.allclose(xx * yy * zz * uu * vv, col)
-  //   => True
-  it.todo("test_color_func:1200");
+  it("test_color_func:1169", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [0] }, { data: 0, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new SurfaceOver2DRangeSeries(fn('cos', [add(pow(x, 2), pow(y, 2))], { evaluate: false }), [x, -2, 2], [y, -2, 2], '', { n: [10, 10, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
+  it("test_color_func:1174", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ op: 'mul', args: [{ data: 0, path: [0] }, { data: 0, path: [1] }] }, { literal: [[4, 3.111111111111111, 2.2222222222222223, 1.3333333333333335, 0.44444444444444464, -0.44444444444444464, -1.333333333333333, -2.2222222222222214, -3.1111111111111107, -4], [3.111111111111111, 2.419753086419753, 1.7283950617283952, 1.0370370370370372, 0.34567901234567916, -0.34567901234567916, -1.0370370370370368, -1.7283950617283945, -2.4197530864197527, -3.111111111111111], [2.2222222222222223, 1.7283950617283952, 1.234567901234568, 0.7407407407407408, 0.2469135802469137, -0.2469135802469137, -0.7407407407407406, -1.2345679012345676, -1.728395061728395, -2.2222222222222223], [1.3333333333333335, 1.0370370370370372, 0.7407407407407408, 0.44444444444444453, 0.14814814814814822, -0.14814814814814822, -0.4444444444444444, -0.7407407407407406, -1.037037037037037, -1.3333333333333335], [0.44444444444444464, 0.34567901234567916, 0.2469135802469137, 0.14814814814814822, 0.04938271604938276, -0.04938271604938276, -0.14814814814814817, -0.2469135802469136, -0.3456790123456791, -0.44444444444444464], [-0.44444444444444464, -0.34567901234567916, -0.2469135802469137, -0.14814814814814822, -0.04938271604938276, 0.04938271604938276, 0.14814814814814817, 0.2469135802469136, 0.3456790123456791, 0.44444444444444464], [-1.333333333333333, -1.0370370370370368, -0.7407407407407406, -0.4444444444444444, -0.14814814814814817, 0.14814814814814817, 0.44444444444444425, 0.7407407407407404, 1.0370370370370368, 1.333333333333333], [-2.2222222222222214, -1.7283950617283945, -1.2345679012345676, -0.7407407407407406, -0.2469135802469136, 0.2469135802469136, 0.7407407407407404, 1.234567901234567, 1.7283950617283943, 2.2222222222222214], [-3.1111111111111107, -2.4197530864197527, -1.728395061728395, -1.037037037037037, -0.3456790123456791, 0.3456790123456791, 1.0370370370370368, 1.7283950617283943, 2.4197530864197523, 3.1111111111111107], [-4, -3.111111111111111, -2.2222222222222223, -1.3333333333333335, -0.44444444444444464, 0.44444444444444464, 1.333333333333333, 2.2222222222222214, 3.1111111111111107, 4]] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new SurfaceOver2DRangeSeries(fn('cos', [add(pow(x, 2), pow(y, 2))], { evaluate: false }), [x, -2, 2], [y, -2, 2], '', { n: [10, 10, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
+  it("test_color_func:1179", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ op: 'mul', args: [{ op: 'mul', args: [{ data: 0, path: [0] }, { data: 0, path: [1] }] }, { data: 0, path: [2] }] }, { literal: [[-0.5820001352344542, 3.0821438841255797, 1.1083774802989887, -0.3529998375779772, -0.2735506681372395, 0.2735506681372395, 0.3529998375779771, -1.1083774802989865, -3.0821438841255797, 0.5820001352344542], [3.0821438841255797, 0.3067645019435667, -1.5061396180051156, -0.9973932364990615, -0.27042248996308366, 0.27042248996308366, 0.997393236499061, 1.5061396180051159, -0.30676450194356447, -3.0821438841255797], [1.1083774802989887, -1.5061396180051156, -0.9657946070110128, -0.08000365050327662, 0.06985882173524466, -0.06985882173524466, 0.08000365050327628, 0.9657946070110118, 1.5061396180051163, -1.1083774802989887], [-0.3529998375779772, -0.9973932364990615, -0.08000365050327662, 0.28012224485464227, 0.13044818375914907, -0.13044818375914907, -0.28012224485464227, 0.08000365050327561, 0.9973932364990611, 0.3529998375779772], [-0.2735506681372395, -0.27042248996308366, 0.06985882173524466, 0.13044818375914907, 0.049142057190456584, -0.049142057190456584, -0.13044818375914904, -0.0698588217352449, 0.27042248996308343, 0.2735506681372395], [0.2735506681372395, 0.27042248996308366, -0.06985882173524466, -0.13044818375914907, -0.049142057190456584, 0.049142057190456584, 0.13044818375914904, 0.0698588217352449, -0.27042248996308343, -0.2735506681372395], [0.3529998375779771, 0.997393236499061, 0.08000365050327628, -0.28012224485464227, -0.13044818375914904, 0.13044818375914904, 0.2801222448546423, -0.08000365050327543, -0.9973932364990608, -0.3529998375779771], [-1.1083774802989865, 1.5061396180051159, 0.9657946070110118, 0.08000365050327561, -0.0698588217352449, 0.0698588217352449, -0.08000365050327543, -0.9657946070110102, -1.5061396180051165, 1.1083774802989865], [-3.0821438841255797, -0.30676450194356447, 1.5061396180051163, 0.9973932364990611, 0.27042248996308343, -0.27042248996308343, -0.9973932364990608, -1.5061396180051165, 0.3067645019435623, 3.0821438841255797], [0.5820001352344542, -3.0821438841255797, -1.1083774802989887, 0.3529998375779772, 0.2735506681372395, -0.2735506681372395, -0.3529998375779771, 1.1083774802989865, 3.0821438841255797, -0.5820001352344542]] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new SurfaceOver2DRangeSeries(fn('cos', [add(pow(x, 2), pow(y, 2))], { evaluate: false }), [x, -2, 2], [y, -2, 2], '', { n: [10, 10, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
+  it("test_color_func:1185", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [3] }, { data: 0, path: [3] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new ParametricSurfaceSeries(1, x, y, [x, 0, 1], [y, 0, 1], '', { n: [10, 10, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
+  it("test_color_func:1190", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ op: 'mul', args: [{ data: 0, path: [3] }, { data: 0, path: [4] }] }, { literal: [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0.012345679012345678, 0.024691358024691357, 0.037037037037037035, 0.04938271604938271, 0.06172839506172839, 0.07407407407407407, 0.08641975308641973, 0.09876543209876543, 0.1111111111111111], [0, 0.024691358024691357, 0.04938271604938271, 0.07407407407407407, 0.09876543209876543, 0.12345679012345678, 0.14814814814814814, 0.17283950617283947, 0.19753086419753085, 0.2222222222222222], [0, 0.037037037037037035, 0.07407407407407407, 0.1111111111111111, 0.14814814814814814, 0.18518518518518517, 0.2222222222222222, 0.2592592592592592, 0.2962962962962963, 0.3333333333333333], [0, 0.04938271604938271, 0.09876543209876543, 0.14814814814814814, 0.19753086419753085, 0.24691358024691357, 0.2962962962962963, 0.34567901234567894, 0.3950617283950617, 0.4444444444444444], [0, 0.06172839506172839, 0.12345679012345678, 0.18518518518518517, 0.24691358024691357, 0.308641975308642, 0.37037037037037035, 0.43209876543209874, 0.49382716049382713, 0.5555555555555556], [0, 0.07407407407407407, 0.14814814814814814, 0.2222222222222222, 0.2962962962962963, 0.37037037037037035, 0.4444444444444444, 0.5185185185185184, 0.5925925925925926, 0.6666666666666666], [0, 0.08641975308641973, 0.17283950617283947, 0.2592592592592592, 0.34567901234567894, 0.43209876543209874, 0.5185185185185184, 0.6049382716049381, 0.6913580246913579, 0.7777777777777777], [0, 0.09876543209876543, 0.19753086419753085, 0.2962962962962963, 0.3950617283950617, 0.49382716049382713, 0.5925925925925926, 0.6913580246913579, 0.7901234567901234, 0.8888888888888888], [0, 0.1111111111111111, 0.2222222222222222, 0.3333333333333333, 0.4444444444444444, 0.5555555555555556, 0.6666666666666666, 0.7777777777777777, 0.8888888888888888, 1]] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new ParametricSurfaceSeries(1, x, y, [x, 0, 1], [y, 0, 1], '', { n: [10, 10, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
+  it("test_color_func:1195", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ op: 'mul', args: [{ op: 'mul', args: [{ data: 0, path: [0] }, { data: 0, path: [1] }] }, { data: 0, path: [2] }] }, { literal: [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0.012345679012345678, 0.024691358024691357, 0.037037037037037035, 0.04938271604938271, 0.06172839506172839, 0.07407407407407407, 0.08641975308641973, 0.09876543209876543, 0.1111111111111111], [0, 0.024691358024691357, 0.04938271604938271, 0.07407407407407407, 0.09876543209876543, 0.12345679012345678, 0.14814814814814814, 0.17283950617283947, 0.19753086419753085, 0.2222222222222222], [0, 0.037037037037037035, 0.07407407407407407, 0.1111111111111111, 0.14814814814814814, 0.18518518518518517, 0.2222222222222222, 0.2592592592592592, 0.2962962962962963, 0.3333333333333333], [0, 0.04938271604938271, 0.09876543209876543, 0.14814814814814814, 0.19753086419753085, 0.24691358024691357, 0.2962962962962963, 0.34567901234567894, 0.3950617283950617, 0.4444444444444444], [0, 0.06172839506172839, 0.12345679012345678, 0.18518518518518517, 0.24691358024691357, 0.308641975308642, 0.37037037037037035, 0.43209876543209874, 0.49382716049382713, 0.5555555555555556], [0, 0.07407407407407407, 0.14814814814814814, 0.2222222222222222, 0.2962962962962963, 0.37037037037037035, 0.4444444444444444, 0.5185185185185184, 0.5925925925925926, 0.6666666666666666], [0, 0.08641975308641973, 0.17283950617283947, 0.2592592592592592, 0.34567901234567894, 0.43209876543209874, 0.5185185185185184, 0.6049382716049381, 0.6913580246913579, 0.7777777777777777], [0, 0.09876543209876543, 0.19753086419753085, 0.2962962962962963, 0.3950617283950617, 0.49382716049382713, 0.5925925925925926, 0.6913580246913579, 0.7901234567901234, 0.8888888888888888], [0, 0.1111111111111111, 0.2222222222222222, 0.3333333333333333, 0.4444444444444444, 0.5555555555555556, 0.6666666666666666, 0.7777777777777777, 0.8888888888888888, 1]] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new ParametricSurfaceSeries(1, x, y, [x, 0, 1], [y, 0, 1], '', { n: [10, 10, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
+  it("test_color_func:1200", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ op: 'mul', args: [{ op: 'mul', args: [{ op: 'mul', args: [{ op: 'mul', args: [{ data: 0, path: [0] }, { data: 0, path: [1] }] }, { data: 0, path: [2] }] }, { data: 0, path: [3] }] }, { data: 0, path: [4] }] }, { literal: [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0.00015241579027587256, 0.0006096631611034902, 0.0013717421124828531, 0.002438652644413961, 0.0038103947568968143, 0.0054869684499314125, 0.007468373723517753, 0.009754610577655844, 0.012345679012345678], [0, 0.0006096631611034902, 0.002438652644413961, 0.0054869684499314125, 0.009754610577655844, 0.015241579027587257, 0.02194787379972565, 0.029873494894071012, 0.039018442310623375, 0.04938271604938271], [0, 0.001371742112482853, 0.005486968449931412, 0.012345679012345678, 0.021947873799725647, 0.03429355281207133, 0.04938271604938271, 0.06721536351165977, 0.08779149519890259, 0.1111111111111111], [0, 0.002438652644413961, 0.009754610577655844, 0.02194787379972565, 0.039018442310623375, 0.06096631611034903, 0.0877914951989026, 0.11949397957628405, 0.1560737692424935, 0.19753086419753085], [0, 0.0038103947568968143, 0.015241579027587257, 0.03429355281207133, 0.06096631611034903, 0.09525986892242039, 0.13717421124828533, 0.1867093430879439, 0.2438652644413961, 0.308641975308642], [0, 0.005486968449931412, 0.021947873799725647, 0.04938271604938271, 0.08779149519890259, 0.13717421124828533, 0.19753086419753085, 0.2688614540466391, 0.35116598079561034, 0.4444444444444444], [0, 0.007468373723517753, 0.029873494894071012, 0.06721536351165977, 0.11949397957628405, 0.1867093430879439, 0.2688614540466391, 0.3659503124523698, 0.4779759183051362, 0.6049382716049381], [0, 0.009754610577655844, 0.039018442310623375, 0.0877914951989026, 0.1560737692424935, 0.2438652644413961, 0.3511659807956104, 0.4779759183051362, 0.624295076969974, 0.7901234567901234], [0, 0.012345679012345678, 0.04938271604938271, 0.1111111111111111, 0.19753086419753085, 0.308641975308642, 0.4444444444444444, 0.6049382716049381, 0.7901234567901234, 1]] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new ParametricSurfaceSeries(1, x, y, [x, 0, 1], [y, 0, 1], '', { n: [10, 10, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2, _p3, _p4) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
   // a callback whose invocations return different values
   //   assert np.allclose(xx, [0, 1, 2, 1])
   //   => True
@@ -1329,22 +1366,22 @@ describe("sympy/plotting/tests/test_series.py", () => {
   //   assert np.allclose(2 * xx, col)
   //   => True
   it.todo("test_color_func:1208");
-  // the arguments do not type-check against the public API
-  //   assert s.is_parametric and s.use_cm
-  //   => True
-  it.todo("test_color_func:1209");
-  // the arguments do not type-check against the public API
-  //   assert s.is_parametric and s.use_cm
-  //   => True
-  it.todo("test_color_func:1209 (2)");
-  // the arguments do not type-check against the public API
-  //   assert len(s.get_data()) == 2
-  //   => 2
-  it.todo("test_color_func:1213");
-  // the arguments do not type-check against the public API
-  //   assert not s.is_parametric
-  //   => False
-  it.todo("test_color_func:1214");
+  it("test_color_func:1209", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new List2DSeries([0, 1, 2, x], [x, 2, 3, 4], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[x, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, colorFunc: (_p0, _p1) => { throw new RangeError('not called in the replay'); } }).isParametric)).toBe('True');
+  });
+  it("test_color_func:1209 (2)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new List2DSeries([0, 1, 2, x], [x, 2, 3, 4], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[x, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, colorFunc: (_p0, _p1) => { throw new RangeError('not called in the replay'); } }).useCm)).toBe('True');
+  });
+  it("test_color_func:1213", () => {
+    const x = new Sym('x');
+    expect(pyLen(new List2DSeries([0, 1, 2, x], [x, 2, 3, 4], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[x, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, colorFunc: (_p0, _p1) => { throw new RangeError('not called in the replay'); } }).getData())).toBe(2);
+  });
+  it("test_color_func:1214", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new List2DSeries([0, 1, 2, x], [x, 2, 3, 4], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map([[x, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, colorFunc: (_p0, _p1) => { throw new RangeError('not called in the replay'); } }).isParametric)).toBe('False');
+  });
   it("test_color_func_scalar_val:1228", () => {
     const x = new Sym('x');
     expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [2] }, { op: 'ones', args: [{ op: 'shape', args: [{ data: 0, path: [0] }] }] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new Parametric2DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, 0, mul(2, pi)], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, colorFunc: (_p0) => 1, forceRealEval: false })]))).toBe('True');
@@ -1357,10 +1394,10 @@ describe("sympy/plotting/tests/test_series.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(numpySample({ op: 'allclose', args: [{ op: 'evalColorFunc', series: 0, args: [{ data: 0, path: [0] }] }, { op: 'ones', args: [{ op: 'shape', args: [{ data: 0, path: [0] }] }] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new SurfaceOver2DRangeSeries(fn('cos', [add(pow(x, 2), pow(y, 2))], { evaluate: false }), [x, -2, 2], [y, -2, 2], '', { n: [10, 10, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0) => 1, forceRealEval: false })]))).toBe('True');
   });
-  // the arguments do not type-check against the public API
-  //   assert np.allclose(col, np.ones(xx.shape))
-  //   => True
-  it.todo("test_color_func_scalar_val:1244");
+  it("test_color_func_scalar_val:1244", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ literal: [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]] }, { op: 'ones', args: [{ op: 'shape', args: [{ data: 0, path: [0] }] }] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new ParametricSurfaceSeries(1, x, y, [x, 0, 1], [y, 0, 1], '', { n: [10, 10, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
   it("test_color_func_expression:1273", () => {
     const x = new Sym('x');
     expect(() => new List2DSeries([1, 2, 3, 4, 5], [1, 2, 3, 4, 5], undefined, { useCm: true, colorFunc: fn('sin', [x], { evaluate: false }) })).toThrow(TypeError);
@@ -1413,53 +1450,83 @@ describe("sympy/plotting/tests/test_series.py", () => {
     const [x, u] = symbols('x u');
     expect(sympyStr(numpySample({ op: 'and', args: [{ op: 'not', args: [{ op: 'allclose', args: [{ op: 'index', args: [{ data: 0, path: [] }], index: [1] }, { literal: 0 }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, { op: 'not', args: [{ op: 'allclose', args: [{ op: 'index', args: [{ data: 1, path: [] }], index: [1] }, { literal: 0 }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }] }, [new Parametric2DLineSeries(fn('re', [mul(pow(x, rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), fn('im', [mul(pow(x, rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false }), new Parametric2DLineSeries(fn('re', [mul(pow(mul(u, x), rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), fn('im', [mul(pow(mul(u, x), rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), [x, mul(-1, pi), pi], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map([[u, 1]]), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: false })]))).toBe('True');
   });
-  // the arguments do not type-check against the public API
-  //   assert len(data1) == len(data2)
-  //   => 3
-  it.todo("test_complex_adaptive_false:1306 (3)");
-  // the arguments do not type-check against the public API
-  //   assert np.allclose(d1, d2)
-  //   => True
-  it.todo("test_complex_adaptive_false:1308 (6)");
-  // the arguments do not type-check against the public API
-  //   assert np.allclose(d1, d2)
-  //   => True
-  it.todo("test_complex_adaptive_false:1308 (7)");
-  // the arguments do not type-check against the public API
-  //   assert np.allclose(d1, d2)
-  //   => True
-  it.todo("test_complex_adaptive_false:1308 (8)");
-  // the arguments do not type-check against the public API
-  //   assert (not np.allclose(data1[1], 0)) and (not np.allclose(data2[1], 0))
-  //   => True
-  it.todo("test_complex_adaptive_false:1337");
-  // the arguments do not type-check against the public API
-  //   assert s1.label == s2.label == ""
-  //   => 
-  it.todo("test_expr_is_lambda_function:1352");
-  // the arguments do not type-check against the public API
-  //   assert s1.label == s2.label == ""
-  //   => 
-  it.todo("test_expr_is_lambda_function:1352 (2)");
-  // the arguments do not type-check against the public API
-  //   assert s1.label == s2.label == ""
-  //   => 
-  it.todo("test_expr_is_lambda_function:1362");
-  // the arguments do not type-check against the public API
-  //   assert s1.label == s2.label == ""
-  //   => 
-  it.todo("test_expr_is_lambda_function:1362 (2)");
-  // the arguments do not type-check against the public API
-  //   assert s1.label == s2.label == ""
-  //   => 
-  it.todo("test_expr_is_lambda_function:1371");
-  // the arguments do not type-check against the public API
-  //   assert s1.label == s2.label == ""
-  //   => 
-  it.todo("test_expr_is_lambda_function:1371 (2)");
+  it("test_complex_adaptive_false:1306 (3)", () => {
+    const [x, y] = symbols('x y');
+    expect(pyLen(new SurfaceOver2DRangeSeries(fn('im', [new Mul([new Pow(x, rational(1, 2)), new Pow(E, new Mul([rational(-1), new Pow(x, rational(2))]))])], { evaluate: false }), [x, -5, 5], [y, -10, 10], '', { n: [30, 3, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }).getData())).toBe(3);
+  });
+  it("test_complex_adaptive_false:1308 (6)", () => {
+    const [x, y, u] = symbols('x y u');
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [0] }, { data: 1, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new SurfaceOver2DRangeSeries(fn('im', [mul(pow(x, rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), [x, -5, 5], [y, -10, 10], '', { n: [30, 3, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }), new SurfaceOver2DRangeSeries(fn('im', [mul(pow(mul(u, x), rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), [x, -5, 5], [y, -10, 10], '', { n: [30, 3, 100], params: new Map([[u, 1]]), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
+  it("test_complex_adaptive_false:1308 (7)", () => {
+    const [x, y, u] = symbols('x y u');
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [1] }, { data: 1, path: [1] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new SurfaceOver2DRangeSeries(fn('im', [mul(pow(x, rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), [x, -5, 5], [y, -10, 10], '', { n: [30, 3, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }), new SurfaceOver2DRangeSeries(fn('im', [mul(pow(mul(u, x), rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), [x, -5, 5], [y, -10, 10], '', { n: [30, 3, 100], params: new Map([[u, 1]]), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
+  it("test_complex_adaptive_false:1308 (8)", () => {
+    const [x, y, u] = symbols('x y u');
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [2] }, { data: 1, path: [2] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new SurfaceOver2DRangeSeries(fn('im', [mul(pow(x, rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), [x, -5, 5], [y, -10, 10], '', { n: [30, 3, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }), new SurfaceOver2DRangeSeries(fn('im', [mul(pow(mul(u, x), rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), [x, -5, 5], [y, -10, 10], '', { n: [30, 3, 100], params: new Map([[u, 1]]), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
+  it("test_complex_adaptive_false:1337", () => {
+    const [x, y, u] = symbols('x y u');
+    expect(sympyStr(numpySample({ op: 'and', args: [{ op: 'not', args: [{ op: 'allclose', args: [{ op: 'index', args: [{ data: 0, path: [] }], index: [1] }, { literal: 0 }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, { op: 'not', args: [{ op: 'allclose', args: [{ op: 'index', args: [{ data: 1, path: [] }], index: [1] }, { literal: 0 }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }] }, [new SurfaceOver2DRangeSeries(fn('im', [mul(pow(x, rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), [x, -5, 5], [y, -10, 10], '', { n: [30, 3, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }), new SurfaceOver2DRangeSeries(fn('im', [mul(pow(mul(u, x), rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), [x, -5, 5], [y, -10, 10], '', { n: [30, 3, 100], params: new Map([[u, 1]]), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
+  it("test_expr_is_lambda_function:1352", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(new LineOver1DRangeSeries((_p0) => { throw new RangeError('not called in the replay'); }, [x, -5, 5], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: true, depth: 3, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false }).label)).toBe('');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_expr_is_lambda_function:1352 (2)", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(new LineOver1DRangeSeries((_p0) => { throw new RangeError('not called in the replay'); }, [x, -5, 5], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false }).label)).toBe('');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_expr_is_lambda_function:1362", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(new Parametric2DLineSeries((_p0) => { throw new RangeError('not called in the replay'); }, (_p0) => { throw new RangeError('not called in the replay'); }, [x, 0, new Mul([rational(2), pi])], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: true, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false }).label)).toBe('');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_expr_is_lambda_function:1362 (2)", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(new Parametric2DLineSeries((_p0) => { throw new RangeError('not called in the replay'); }, (_p0) => { throw new RangeError('not called in the replay'); }, [x, 0, new Mul([rational(2), pi])], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false }).label)).toBe('');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_expr_is_lambda_function:1371", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(new Parametric3DLineSeries((_p0) => { throw new RangeError('not called in the replay'); }, (_p0) => { throw new RangeError('not called in the replay'); }, (_p0) => { throw new RangeError('not called in the replay'); }, [x, 0, new Mul([rational(2), pi])], '', { n: [1000, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false }).label)).toBe('');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_expr_is_lambda_function:1371 (2)", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(new Parametric3DLineSeries((_p0) => { throw new RangeError('not called in the replay'); }, (_p0) => { throw new RangeError('not called in the replay'); }, (_p0) => { throw new RangeError('not called in the replay'); }, [x, 0, new Mul([rational(2), pi])], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: true, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false }).label)).toBe('');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_expr_is_lambda_function:1390", () => {
     // @ts-expect-error -- the public types reject the call as well
-    expect(() => new List2DSeries(() => undefined, () => undefined)).toThrow(TypeError);
+    expect(() => new List2DSeries(() => { throw new RangeError('not called in the replay'); }, () => { throw new RangeError('not called in the replay'); })).toThrow(TypeError);
   });
   it("test_expr_is_lambda_function:1391", () => {
     // @ts-expect-error -- the public types reject the call as well
@@ -1531,18 +1598,18 @@ describe("sympy/plotting/tests/test_series.py", () => {
     const x = new Sym('x');
     expect(sympyStr(numpySample({ op: 'allclose', args: [{ op: 'index', args: [{ data: 0, path: [] }], index: [1] }, { literal: 0 }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new LineOver1DRangeSeries(fn('im', [mul(pow(x, rational(1, 2)), new Pow(E, mul(-1, pow(x, 2))))], { evaluate: false }), [x, -10, 10], '', { n: [10, 1000, 1000], xscale: 'linear', params: new Map(), renderingKw: {}, adaptive: false, depth: 12, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, steps: false, detectPoles: false, eps: 0.01, exclude: [], unwrap: false, forceRealEval: true })]))).toBe('True');
   });
-  // the arguments do not type-check against the public API
-  //   assert s.show_clabels
-  //   => True
-  it.todo("test_contour_series_show_clabels:1612");
-  // the arguments do not type-check against the public API
-  //   assert s.show_clabels
-  //   => True
-  it.todo("test_contour_series_show_clabels:1615");
-  // the arguments do not type-check against the public API
-  //   assert not s.show_clabels
-  //   => False
-  it.todo("test_contour_series_show_clabels:1618");
+  it("test_contour_series_show_clabels:1612", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(new ContourSeries(fn('cos', [new Mul([x, y])], { evaluate: false }), [x, -2, 2], [y, -2, 2], '', { n: [100, 100, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false, clabels: true }).showClabels)).toBe('True');
+  });
+  it("test_contour_series_show_clabels:1615", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(new ContourSeries(fn('cos', [new Mul([x, y])], { evaluate: false }), [x, -2, 2], [y, -2, 2], '', { n: [100, 100, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false, clabels: true }).showClabels)).toBe('True');
+  });
+  it("test_contour_series_show_clabels:1618", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(new ContourSeries(fn('cos', [new Mul([x, y])], { evaluate: false }), [x, -2, 2], [y, -2, 2], '', { n: [100, 100, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, isFilled: true, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false, clabels: false }).showClabels)).toBe('False');
+  });
   it("test_LineOver1DRangeSeries_complex_range:1629", () => {
     const x = new Sym('x');
     expect(() => new LineOver1DRangeSeries(new Pow(x, rational(1, 2)), [x, new Add([Float.fromPrec({ man: -5n, exp: 1n }, 53), new Mul([Float.fromPrec({ man: -1n, exp: 1n }, 53), I])]), new Add([Float.fromPrec({ man: 5n, exp: 1n }, 53), new Mul([Float.fromPrec({ man: 1n, exp: 1n }, 53), I])])])).toThrow(RangeError);
@@ -1631,30 +1698,30 @@ describe("sympy/plotting/tests/test_series.py", () => {
     const [x, a, b] = symbols('x a b');
     expect(() => new Parametric3DLineSeries(fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, a, b], undefined, { params: new Map([[a, 0]]), adaptive: false, n: 10 })).toThrow(RangeError);
   });
-  // the arguments do not type-check against the public API
-  //   assert np.allclose(u, v)
-  //   => True
-  it.todo("test_symbolic_plotting_ranges:1644 (10)");
-  // the arguments do not type-check against the public API
-  //   assert np.allclose(u, v)
-  //   => True
-  it.todo("test_symbolic_plotting_ranges:1644 (11)");
-  // the arguments do not type-check against the public API
-  //   assert np.allclose(u, v)
-  //   => True
-  it.todo("test_symbolic_plotting_ranges:1644 (12)");
-  // the arguments do not type-check against the public API
-  //   assert not np.allclose(u, v)
-  //   => True
-  it.todo("test_symbolic_plotting_ranges:1648 (10)");
-  // the arguments do not type-check against the public API
-  //   assert not np.allclose(u, v)
-  //   => True
-  it.todo("test_symbolic_plotting_ranges:1648 (11)");
-  // the arguments do not type-check against the public API
-  //   assert not np.allclose(u, v)
-  //   => True
-  it.todo("test_symbolic_plotting_ranges:1648 (12)");
+  it("test_symbolic_plotting_ranges:1644 (10)", () => {
+    const [x, y, a, b] = symbols('x y a b');
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [0] }, { data: 1, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new SurfaceOver2DRangeSeries(fn('cos', [add(pow(x, 2), pow(y, 2))], { evaluate: false }), [x, mul(-1, pi), pi], [y, mul(-1, pi), pi], '', { n: [5, 5, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }), new SurfaceOver2DRangeSeries(fn('cos', [add(pow(x, 2), pow(y, 2))], { evaluate: false }), [x, mul(-1, pi, a), mul(pi, a)], [y, mul(-1, pi, b), mul(pi, b)], '', { n: [5, 5, 100], params: new Map<Sym, number>([[a, 1], [b, 1]]), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
+  it("test_symbolic_plotting_ranges:1644 (11)", () => {
+    const [x, y, a, b] = symbols('x y a b');
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [1] }, { data: 1, path: [1] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new SurfaceOver2DRangeSeries(fn('cos', [add(pow(x, 2), pow(y, 2))], { evaluate: false }), [x, mul(-1, pi), pi], [y, mul(-1, pi), pi], '', { n: [5, 5, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }), new SurfaceOver2DRangeSeries(fn('cos', [add(pow(x, 2), pow(y, 2))], { evaluate: false }), [x, mul(-1, pi, a), mul(pi, a)], [y, mul(-1, pi, b), mul(pi, b)], '', { n: [5, 5, 100], params: new Map<Sym, number>([[a, 1], [b, 1]]), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
+  it("test_symbolic_plotting_ranges:1644 (12)", () => {
+    const [x, y, a, b] = symbols('x y a b');
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [2] }, { data: 1, path: [2] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new SurfaceOver2DRangeSeries(fn('cos', [add(pow(x, 2), pow(y, 2))], { evaluate: false }), [x, mul(-1, pi), pi], [y, mul(-1, pi), pi], '', { n: [5, 5, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }), new SurfaceOver2DRangeSeries(fn('cos', [add(pow(x, 2), pow(y, 2))], { evaluate: false }), [x, mul(-1, pi, a), mul(pi, a)], [y, mul(-1, pi, b), mul(pi, b)], '', { n: [5, 5, 100], params: new Map<Sym, number>([[a, 1], [b, 1]]), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
+  it("test_symbolic_plotting_ranges:1648 (10)", () => {
+    const [x, y, a, b] = symbols('x y a b');
+    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'allclose', args: [{ data: 0, path: [0] }, { data: 1, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [new SurfaceOver2DRangeSeries(fn('cos', [add(pow(x, 2), pow(y, 2))], { evaluate: false }), [x, mul(-1, pi), pi], [y, mul(-1, pi), pi], '', { n: [5, 5, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }), new SurfaceOver2DRangeSeries(fn('cos', [add(pow(x, 2), pow(y, 2))], { evaluate: false }), [x, mul(-1, pi, a), mul(pi, a)], [y, mul(-1, pi, b), mul(pi, b)], '', { n: [5, 5, 100], params: new Map<Sym, Float>([[a, new Float(0.5)], [b, new Float(1.5)]]), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
+  it("test_symbolic_plotting_ranges:1648 (11)", () => {
+    const [x, y, a, b] = symbols('x y a b');
+    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'allclose', args: [{ data: 0, path: [1] }, { data: 1, path: [1] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [new SurfaceOver2DRangeSeries(fn('cos', [add(pow(x, 2), pow(y, 2))], { evaluate: false }), [x, mul(-1, pi), pi], [y, mul(-1, pi), pi], '', { n: [5, 5, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }), new SurfaceOver2DRangeSeries(fn('cos', [add(pow(x, 2), pow(y, 2))], { evaluate: false }), [x, mul(-1, pi, a), mul(pi, a)], [y, mul(-1, pi, b), mul(pi, b)], '', { n: [5, 5, 100], params: new Map<Sym, Float>([[a, new Float(0.5)], [b, new Float(1.5)]]), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
+  it("test_symbolic_plotting_ranges:1648 (12)", () => {
+    const [x, y, a, b] = symbols('x y a b');
+    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'allclose', args: [{ data: 0, path: [2] }, { data: 1, path: [2] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [new SurfaceOver2DRangeSeries(fn('cos', [add(pow(x, 2), pow(y, 2))], { evaluate: false }), [x, mul(-1, pi), pi], [y, mul(-1, pi), pi], '', { n: [5, 5, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }), new SurfaceOver2DRangeSeries(fn('cos', [add(pow(x, 2), pow(y, 2))], { evaluate: false }), [x, mul(-1, pi, a), mul(pi, a)], [y, mul(-1, pi, b), mul(pi, b)], '', { n: [5, 5, 100], params: new Map<Sym, Float>([[a, new Float(0.5)], [b, new Float(1.5)]]), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
   it("test_symbolic_plotting_ranges:1688", () => {
     const [x, y, a, b] = symbols('x y a b');
     expect(() => new SurfaceOver2DRangeSeries(fn('cos', [new Add([new Pow(x, rational(2)), new Pow(y, rational(2))])], { evaluate: false }), [x, new Mul([rational(-1), pi, a]), new Mul([pi, a])], [y, new Mul([rational(-1), pi, b]), new Mul([pi, b])], undefined, { params: new Map([[a, 1]]), adaptive: false, n1: 5, n2: 5 })).toThrow(RangeError);
@@ -1663,46 +1730,46 @@ describe("sympy/plotting/tests/test_series.py", () => {
     const [x, y, a, b] = symbols('x y a b');
     expect(() => new SurfaceOver2DRangeSeries(fn('cos', [new Add([new Pow(x, rational(2)), new Pow(y, rational(2))])], { evaluate: false }), [x, new Add([y, new Mul([rational(-1), pi, a])]), new Mul([pi, a])], [y, new Mul([rational(-1), pi, b]), new Mul([pi, b])], undefined, { params: new Map([[a, 1]]), adaptive: false, n1: 5, n2: 5 })).toThrow(RangeError);
   });
-  // the arguments do not type-check against the public API
-  //   assert np.allclose(u, v)
-  //   => True
-  it.todo("test_symbolic_plotting_ranges:1644 (13)");
-  // the arguments do not type-check against the public API
-  //   assert np.allclose(u, v)
-  //   => True
-  it.todo("test_symbolic_plotting_ranges:1644 (14)");
-  // the arguments do not type-check against the public API
-  //   assert np.allclose(u, v)
-  //   => True
-  it.todo("test_symbolic_plotting_ranges:1644 (15)");
-  // the arguments do not type-check against the public API
-  //   assert np.allclose(u, v)
-  //   => True
-  it.todo("test_symbolic_plotting_ranges:1644 (16)");
-  // the arguments do not type-check against the public API
-  //   assert np.allclose(u, v)
-  //   => True
-  it.todo("test_symbolic_plotting_ranges:1644 (17)");
-  // the arguments do not type-check against the public API
-  //   assert not np.allclose(u, v)
-  //   => True
-  it.todo("test_symbolic_plotting_ranges:1648 (13)");
-  // the arguments do not type-check against the public API
-  //   assert not np.allclose(u, v)
-  //   => True
-  it.todo("test_symbolic_plotting_ranges:1648 (14)");
-  // the arguments do not type-check against the public API
-  //   assert not np.allclose(u, v)
-  //   => True
-  it.todo("test_symbolic_plotting_ranges:1648 (15)");
-  // the arguments do not type-check against the public API
-  //   assert not np.allclose(u, v)
-  //   => True
-  it.todo("test_symbolic_plotting_ranges:1648 (16)");
-  // the arguments do not type-check against the public API
-  //   assert not np.allclose(u, v)
-  //   => True
-  it.todo("test_symbolic_plotting_ranges:1648 (17)");
+  it("test_symbolic_plotting_ranges:1644 (13)", () => {
+    const [x, y, a, b] = symbols('x y a b');
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [0] }, { data: 1, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new ParametricSurfaceSeries(fn('cos', [add(x, mul(-1, y))], { evaluate: false }), fn('sin', [add(x, y)], { evaluate: false }), add(x, mul(-1, y)), [x, -2, 2], [y, -2, 2], '', { n: [5, 5, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2, _p3, _p4) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }), new ParametricSurfaceSeries(fn('cos', [add(x, mul(-1, y))], { evaluate: false }), fn('sin', [add(x, y)], { evaluate: false }), add(x, mul(-1, y)), [x, mul(-2, a), 2], [y, -2, mul(2, b)], '', { n: [5, 5, 100], params: new Map<Sym, number>([[a, 1], [b, 1]]), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2, _p3, _p4) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
+  it("test_symbolic_plotting_ranges:1644 (14)", () => {
+    const [x, y, a, b] = symbols('x y a b');
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [1] }, { data: 1, path: [1] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new ParametricSurfaceSeries(fn('cos', [add(x, mul(-1, y))], { evaluate: false }), fn('sin', [add(x, y)], { evaluate: false }), add(x, mul(-1, y)), [x, -2, 2], [y, -2, 2], '', { n: [5, 5, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2, _p3, _p4) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }), new ParametricSurfaceSeries(fn('cos', [add(x, mul(-1, y))], { evaluate: false }), fn('sin', [add(x, y)], { evaluate: false }), add(x, mul(-1, y)), [x, mul(-2, a), 2], [y, -2, mul(2, b)], '', { n: [5, 5, 100], params: new Map<Sym, number>([[a, 1], [b, 1]]), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2, _p3, _p4) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
+  it("test_symbolic_plotting_ranges:1644 (15)", () => {
+    const [x, y, a, b] = symbols('x y a b');
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [2] }, { data: 1, path: [2] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new ParametricSurfaceSeries(fn('cos', [add(x, mul(-1, y))], { evaluate: false }), fn('sin', [add(x, y)], { evaluate: false }), add(x, mul(-1, y)), [x, -2, 2], [y, -2, 2], '', { n: [5, 5, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2, _p3, _p4) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }), new ParametricSurfaceSeries(fn('cos', [add(x, mul(-1, y))], { evaluate: false }), fn('sin', [add(x, y)], { evaluate: false }), add(x, mul(-1, y)), [x, mul(-2, a), 2], [y, -2, mul(2, b)], '', { n: [5, 5, 100], params: new Map<Sym, number>([[a, 1], [b, 1]]), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2, _p3, _p4) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
+  it("test_symbolic_plotting_ranges:1644 (16)", () => {
+    const [x, y, a, b] = symbols('x y a b');
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [3] }, { data: 1, path: [3] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new ParametricSurfaceSeries(fn('cos', [add(x, mul(-1, y))], { evaluate: false }), fn('sin', [add(x, y)], { evaluate: false }), add(x, mul(-1, y)), [x, -2, 2], [y, -2, 2], '', { n: [5, 5, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2, _p3, _p4) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }), new ParametricSurfaceSeries(fn('cos', [add(x, mul(-1, y))], { evaluate: false }), fn('sin', [add(x, y)], { evaluate: false }), add(x, mul(-1, y)), [x, mul(-2, a), 2], [y, -2, mul(2, b)], '', { n: [5, 5, 100], params: new Map<Sym, number>([[a, 1], [b, 1]]), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2, _p3, _p4) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
+  it("test_symbolic_plotting_ranges:1644 (17)", () => {
+    const [x, y, a, b] = symbols('x y a b');
+    expect(sympyStr(numpySample({ op: 'allclose', args: [{ data: 0, path: [4] }, { data: 1, path: [4] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }, [new ParametricSurfaceSeries(fn('cos', [add(x, mul(-1, y))], { evaluate: false }), fn('sin', [add(x, y)], { evaluate: false }), add(x, mul(-1, y)), [x, -2, 2], [y, -2, 2], '', { n: [5, 5, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2, _p3, _p4) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }), new ParametricSurfaceSeries(fn('cos', [add(x, mul(-1, y))], { evaluate: false }), fn('sin', [add(x, y)], { evaluate: false }), add(x, mul(-1, y)), [x, mul(-2, a), 2], [y, -2, mul(2, b)], '', { n: [5, 5, 100], params: new Map<Sym, number>([[a, 1], [b, 1]]), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2, _p3, _p4) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
+  it("test_symbolic_plotting_ranges:1648 (13)", () => {
+    const [x, y, a, b] = symbols('x y a b');
+    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'allclose', args: [{ data: 0, path: [0] }, { data: 1, path: [0] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [new ParametricSurfaceSeries(fn('cos', [add(x, mul(-1, y))], { evaluate: false }), fn('sin', [add(x, y)], { evaluate: false }), add(x, mul(-1, y)), [x, -2, 2], [y, -2, 2], '', { n: [5, 5, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2, _p3, _p4) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }), new ParametricSurfaceSeries(fn('cos', [add(x, mul(-1, y))], { evaluate: false }), fn('sin', [add(x, y)], { evaluate: false }), add(x, mul(-1, y)), [x, mul(-2, a), 2], [y, -2, mul(2, b)], '', { n: [5, 5, 100], params: new Map<Sym, Float>([[a, new Float(0.5)], [b, new Float(1.5)]]), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2, _p3, _p4) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
+  it("test_symbolic_plotting_ranges:1648 (14)", () => {
+    const [x, y, a, b] = symbols('x y a b');
+    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'allclose', args: [{ data: 0, path: [1] }, { data: 1, path: [1] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [new ParametricSurfaceSeries(fn('cos', [add(x, mul(-1, y))], { evaluate: false }), fn('sin', [add(x, y)], { evaluate: false }), add(x, mul(-1, y)), [x, -2, 2], [y, -2, 2], '', { n: [5, 5, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2, _p3, _p4) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }), new ParametricSurfaceSeries(fn('cos', [add(x, mul(-1, y))], { evaluate: false }), fn('sin', [add(x, y)], { evaluate: false }), add(x, mul(-1, y)), [x, mul(-2, a), 2], [y, -2, mul(2, b)], '', { n: [5, 5, 100], params: new Map<Sym, Float>([[a, new Float(0.5)], [b, new Float(1.5)]]), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2, _p3, _p4) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
+  it("test_symbolic_plotting_ranges:1648 (15)", () => {
+    const [x, y, a, b] = symbols('x y a b');
+    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'allclose', args: [{ data: 0, path: [2] }, { data: 1, path: [2] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [new ParametricSurfaceSeries(fn('cos', [add(x, mul(-1, y))], { evaluate: false }), fn('sin', [add(x, y)], { evaluate: false }), add(x, mul(-1, y)), [x, -2, 2], [y, -2, 2], '', { n: [5, 5, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2, _p3, _p4) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }), new ParametricSurfaceSeries(fn('cos', [add(x, mul(-1, y))], { evaluate: false }), fn('sin', [add(x, y)], { evaluate: false }), add(x, mul(-1, y)), [x, mul(-2, a), 2], [y, -2, mul(2, b)], '', { n: [5, 5, 100], params: new Map<Sym, Float>([[a, new Float(0.5)], [b, new Float(1.5)]]), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2, _p3, _p4) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
+  it("test_symbolic_plotting_ranges:1648 (16)", () => {
+    const [x, y, a, b] = symbols('x y a b');
+    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'allclose', args: [{ data: 0, path: [3] }, { data: 1, path: [3] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [new ParametricSurfaceSeries(fn('cos', [add(x, mul(-1, y))], { evaluate: false }), fn('sin', [add(x, y)], { evaluate: false }), add(x, mul(-1, y)), [x, -2, 2], [y, -2, 2], '', { n: [5, 5, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2, _p3, _p4) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }), new ParametricSurfaceSeries(fn('cos', [add(x, mul(-1, y))], { evaluate: false }), fn('sin', [add(x, y)], { evaluate: false }), add(x, mul(-1, y)), [x, mul(-2, a), 2], [y, -2, mul(2, b)], '', { n: [5, 5, 100], params: new Map<Sym, Float>([[a, new Float(0.5)], [b, new Float(1.5)]]), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2, _p3, _p4) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
+  it("test_symbolic_plotting_ranges:1648 (17)", () => {
+    const [x, y, a, b] = symbols('x y a b');
+    expect(sympyStr(numpySample({ op: 'not', args: [{ op: 'allclose', args: [{ data: 0, path: [4] }, { data: 1, path: [4] }], rtol: 0.00001, atol: 1e-8, equal_nan: false }] }, [new ParametricSurfaceSeries(fn('cos', [add(x, mul(-1, y))], { evaluate: false }), fn('sin', [add(x, y)], { evaluate: false }), add(x, mul(-1, y)), [x, -2, 2], [y, -2, 2], '', { n: [5, 5, 100], params: new Map(), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2, _p3, _p4) => { throw new RangeError('not called in the replay'); }, forceRealEval: false }), new ParametricSurfaceSeries(fn('cos', [add(x, mul(-1, y))], { evaluate: false }), fn('sin', [add(x, y)], { evaluate: false }), add(x, mul(-1, y)), [x, mul(-2, a), 2], [y, -2, mul(2, b)], '', { n: [5, 5, 100], params: new Map<Sym, Float>([[a, new Float(0.5)], [b, new Float(1.5)]]), renderingKw: {}, onlyIntegers: false, useCm: false, isPolar: false, isPoint: false, showInLegend: true, colorFunc: (_p0, _p1, _p2, _p3, _p4) => { throw new RangeError('not called in the replay'); }, forceRealEval: false })]))).toBe('True');
+  });
   it("test_symbolic_plotting_ranges:1706", () => {
     const [x, y, a, b] = symbols('x y a b');
     expect(() => new ParametricSurfaceSeries(fn('cos', [new Add([x, new Mul([rational(-1), y])])], { evaluate: false }), fn('sin', [new Add([x, y])], { evaluate: false }), new Add([x, new Mul([rational(-1), y])]), [x, new Mul([rational(-2), a]), 2], [y, -2, new Mul([rational(2), b])], undefined, { params: new Map([[a, 1]]), n1: 5, n2: 5 })).toThrow(RangeError);

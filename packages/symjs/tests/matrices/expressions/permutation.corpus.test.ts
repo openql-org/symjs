@@ -14,14 +14,14 @@ describe("doctests of sympy.matrices.expressions.permutation", () => {
   it("B.as_explicit() (2)", () => {
     expect(sympyStr(MatrixPermute(Matrix.of([[rational(1), rational(2), rational(3)], [rational(4), rational(5), rational(6)], [rational(7), rational(8), rational(9)]]), new Perm([1, 2, 0]), rational(1)).asExplicit())).toBe('Matrix([[2, 3, 1], [5, 6, 4], [8, 9, 7]])');
   });
+  it("P", () => {
+    expect(sympyStr(PermutationMatrix(new Perm([1, 2, 0])).asExplicit())).toBe('Matrix([[0, 1, 0], [0, 0, 1], [1, 0, 0]])');
+  });
   it("Matrix(P*M)", () => {
     expect(sympyStr(Matrix.of([[rational(1)], [rational(2)], [rational(0)]]))).toBe('Matrix([[1], [2], [0]])');
   });
   it("Matrix(M.T*P)", () => {
     expect(sympyStr(Matrix.of([[rational(2), rational(0), rational(1)]]))).toBe('Matrix([[2, 0, 1]])');
-  });
-  it("P", () => {
-    expect(sympyStr(PermutationMatrix(new Perm([1, 2, 0])).asExplicit())).toBe('Matrix([[0, 1, 0], [0, 0, 1], [1, 0, 0]])');
   });
 });
 
@@ -29,10 +29,10 @@ describe("sympy/matrices/expressions/tests/test_permutation.py", () => {
   it("test_PermutationMatrix_basic:16", () => {
     expect(sympyStr(unchanged(PermutationMatrix, new Perm([1, 0])))).toBe('True');
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: PermutationMatrix((0, 1, 2)))
-  //   => None
-  it.todo("test_PermutationMatrix_basic:17");
+  it("test_PermutationMatrix_basic:17", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => PermutationMatrix([0, 1, 2])).toThrow(RangeError);
+  });
   it("test_PermutationMatrix_basic:18", () => {
     expect(sympyStr(PermutationMatrix(new Perm([1, 0])).asExplicit())).toBe('Matrix([[0, 1], [1, 0]])');
   });
@@ -74,19 +74,19 @@ describe("sympy/matrices/expressions/tests/test_permutation.py", () => {
     expect(sympyStr(Inverse(PermutationMatrix(new Perm([1, 2, 0])), rational(-1)).doit())).toBe('PermutationMatrix((0 2 1))');
   });
   it("test_PermutationMatrix_rewrite_BlockDiagMatrix:69", () => {
-    expect(sympyMatches(rewrite(PermutationMatrix(new Perm([0, 1, 2, 3, 4, 5])), 'BlockDiagMatrix', { pattern: [], deep: true, hints: {} }), 'Matrix([\n[PermutationMatrix((0)),                      0,                      0,                      0,                      0,                      0],\n[                     0, PermutationMatrix((0)),                      0,                      0,                      0,                      0],\n[                     0,                      0, PermutationMatrix((0)),                      0,                      0,                      0],\n[                     0,                      0,                      0, PermutationMatrix((0)),                      0,                      0],\n[                     0,                      0,                      0,                      0, PermutationMatrix((0)),                      0],\n[                     0,                      0,                      0,                      0,                      0, PermutationMatrix((0))]])')).toBe(true);
+    expect(sympyStr(rewrite(PermutationMatrix(new Perm([0, 1, 2, 3, 4, 5])), 'BlockDiagMatrix', { pattern: [], deep: true, hints: {} }))).toBe('Matrix([\n[PermutationMatrix((0)),                      0,                      0,                      0,                      0,                      0],\n[                     0, PermutationMatrix((0)),                      0,                      0,                      0,                      0],\n[                     0,                      0, PermutationMatrix((0)),                      0,                      0,                      0],\n[                     0,                      0,                      0, PermutationMatrix((0)),                      0,                      0],\n[                     0,                      0,                      0,                      0, PermutationMatrix((0)),                      0],\n[                     0,                      0,                      0,                      0,                      0, PermutationMatrix((0))]])');
   });
   it("test_PermutationMatrix_rewrite_BlockDiagMatrix:74", () => {
-    expect(sympyMatches(rewrite(PermutationMatrix(new Perm([0, 1, 3, 2, 4, 5])), 'BlockDiagMatrix', { pattern: [], deep: true, hints: {} }), 'Matrix([\n[PermutationMatrix((0)),                      0,                        0,                      0,                      0],\n[                     0, PermutationMatrix((0)),                        0,                      0,                      0],\n[                     0,                      0, PermutationMatrix((0 1)),                      0,                      0],\n[                     0,                      0,                        0, PermutationMatrix((0)),                      0],\n[                     0,                      0,                        0,                      0, PermutationMatrix((0))]])')).toBe(true);
+    expect(sympyStr(rewrite(PermutationMatrix(new Perm([0, 1, 3, 2, 4, 5])), 'BlockDiagMatrix', { pattern: [], deep: true, hints: {} }))).toBe('Matrix([\n[PermutationMatrix((0)),                      0,                        0,                      0,                      0],\n[                     0, PermutationMatrix((0)),                        0,                      0,                      0],\n[                     0,                      0, PermutationMatrix((0 1)),                      0,                      0],\n[                     0,                      0,                        0, PermutationMatrix((0)),                      0],\n[                     0,                      0,                        0,                      0, PermutationMatrix((0))]])');
   });
   it("test_PermutationMatrix_rewrite_BlockDiagMatrix:78", () => {
-    expect(sympyMatches(rewrite(PermutationMatrix(new Perm([1, 0, 3, 2, 5, 4])), 'BlockDiagMatrix', { pattern: [], deep: true, hints: {} }), 'Matrix([\n[PermutationMatrix((0 1)),                        0,                        0],\n[                       0, PermutationMatrix((0 1)),                        0],\n[                       0,                        0, PermutationMatrix((0 1))]])')).toBe(true);
+    expect(sympyStr(rewrite(PermutationMatrix(new Perm([1, 0, 3, 2, 5, 4])), 'BlockDiagMatrix', { pattern: [], deep: true, hints: {} }))).toBe('Matrix([\n[PermutationMatrix((0 1)),                        0,                        0],\n[                       0, PermutationMatrix((0 1)),                        0],\n[                       0,                        0, PermutationMatrix((0 1))]])');
   });
   it("test_PermutationMatrix_rewrite_BlockDiagMatrix:83", () => {
-    expect(sympyMatches(rewrite(PermutationMatrix(new Perm([0, 4, 3, 2, 1, 5])), 'BlockDiagMatrix', { pattern: [], deep: true, hints: {} }), 'Matrix([\n[PermutationMatrix((0)),                             0,                      0],\n[                     0, PermutationMatrix((0 3)(1 2)),                      0],\n[                     0,                             0, PermutationMatrix((0))]])')).toBe(true);
+    expect(sympyStr(rewrite(PermutationMatrix(new Perm([0, 4, 3, 2, 1, 5])), 'BlockDiagMatrix', { pattern: [], deep: true, hints: {} }))).toBe('Matrix([\n[PermutationMatrix((0)),                             0,                      0],\n[                     0, PermutationMatrix((0 3)(1 2)),                      0],\n[                     0,                             0, PermutationMatrix((0))]])');
   });
   it("test_PermutationMatrix_rewrite_BlockDiagMatrix:88", () => {
-    expect(sympyMatches(rewrite(PermutationMatrix(new Perm([0, 4, 2, 3, 1, 5])), 'BlockDiagMatrix', { pattern: [], deep: true, hints: {} }), 'Matrix([\n[PermutationMatrix((0)),                        0,                      0],\n[                     0, PermutationMatrix((0 3)),                      0],\n[                     0,                        0, PermutationMatrix((0))]])')).toBe(true);
+    expect(sympyStr(rewrite(PermutationMatrix(new Perm([0, 4, 2, 3, 1, 5])), 'BlockDiagMatrix', { pattern: [], deep: true, hints: {} }))).toBe('Matrix([\n[PermutationMatrix((0)),                        0,                      0],\n[                     0, PermutationMatrix((0 3)),                      0],\n[                     0,                        0, PermutationMatrix((0))]])');
   });
   it("test_PermutationMatrix_rewrite_BlockDiagMatrix:92", () => {
     expect(sympyStr(rewrite(PermutationMatrix(new Perm([3, 4, 5, 0, 1, 2])), 'BlockDiagMatrix', { pattern: [], deep: true, hints: {} }))).toBe('Matrix([[PermutationMatrix((0 3)(1 4)(2 5))]])');
@@ -95,10 +95,11 @@ describe("sympy/matrices/expressions/tests/test_permutation.py", () => {
     const x = new Sym('x');
     expect(() => MatrixPermute(x, new Perm([1, 0]))).toThrow(RangeError);
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: MatrixPermute(A, Symbol('x')))
-  //   => None
-  it.todo("test_MartrixPermute_basic:101");
+  it.fails("test_MartrixPermute_basic:101", () => {
+    const x = new Sym('x');
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => MatrixPermute(new MatrixSymbol('A', rational(2), rational(2)), x)).toThrow(RangeError);
+  });
   it("test_MartrixPermute_basic:103", () => {
     expect(sympyStr(MatrixPermute(new MatrixSymbol('A', rational(2), rational(2)), PermutationMatrix(new Perm([1, 0]))))).toBe('MatrixPermute(A, (0 1), 0)');
   });

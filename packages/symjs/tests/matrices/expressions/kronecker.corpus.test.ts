@@ -38,21 +38,6 @@ describe("doctests of sympy.matrices.expressions.kronecker", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(asInstance(KroneckerProduct(new MatrixSymbol('A', m, m), new MatrixSymbol('B', n, n)), KroneckerProduct).structurallyEqual(new MatrixSymbol('C', m, m)))).toBe('False');
   });
-  it("kronecker_product(A)", () => {
-    expect(sympyStr(kroneckerProduct(new MatrixSymbol('A', rational(2), rational(2))))).toBe('A');
-  });
-  it("kronecker_product(A, B)", () => {
-    expect(sympyStr(kroneckerProduct(new MatrixSymbol('A', rational(2), rational(2)), new MatrixSymbol('B', rational(2), rational(2))))).toBe('KroneckerProduct(A, B)');
-  });
-  it("kronecker_product(A, B)[0, 1]", () => {
-    expect(sympyStr(asInstance(asInstance(KroneckerProduct(new MatrixSymbol('A', rational(2), rational(2)), new MatrixSymbol('B', rational(2), rational(2))), KroneckerProduct).at(0, 1), Mul))).toBe('A[0, 0]*B[0, 1]');
-  });
-  it("kronecker_product(A, B).as_explicit()", () => {
-    expect(sympyStr(asInstance(asInstance(KroneckerProduct(new MatrixSymbol('A', rational(2), rational(2)), new MatrixSymbol('B', rational(2), rational(2))), KroneckerProduct).asExplicit(), Matrix))).toBe('Matrix([[A[0, 0]*B[0, 0], A[0, 0]*B[0, 1], A[0, 1]*B[0, 0], A[0, 1]*B[0, 1]], [A[0, 0]*B[1, 0], A[0, 0]*B[1, 1], A[0, 1]*B[1, 0], A[0, 1]*B[1, 1]], [A[1, 0]*B[0, 0], A[1, 0]*B[0, 1], A[1, 1]*B[0, 0], A[1, 1]*B[0, 1]], [A[1, 0]*B[1, 0], A[1, 0]*B[1, 1], A[1, 1]*B[1, 0], A[1, 1]*B[1, 1]]])');
-  });
-  it("kronecker_product(sigma_x, Isigma_y)", () => {
-    expect(sympyStr(kroneckerProduct(Matrix.of([[rational(0), rational(1)], [rational(1), rational(0)]]), Matrix.of([[rational(0), rational(1)], [rational(-1), rational(0)]])))).toBe('Matrix([[0, 0, 0, 1], [0, 0, -1, 0], [0, 1, 0, 0], [-1, 0, 0, 0]])');
-  });
   it("combine_kronecker(KroneckerProduct(A, B)*KroneckerProduct(B, A))", () => {
     const m = new Sym('m', { integer: true });
     const n = new Sym('n', { integer: true });
@@ -67,6 +52,21 @@ describe("doctests of sympy.matrices.expressions.kronecker", () => {
     const n = new Sym('n', { integer: true });
     const m = new Sym('m', { integer: true });
     expect(sympyStr(combineKronecker(MatPow(KroneckerProduct(new MatrixSymbol('C', n, n), new MatrixSymbol('D', m, m)), m)))).toBe('KroneckerProduct(C**m, D**m)');
+  });
+  it("kronecker_product(A)", () => {
+    expect(sympyStr(kroneckerProduct(new MatrixSymbol('A', rational(2), rational(2))))).toBe('A');
+  });
+  it("kronecker_product(A, B)", () => {
+    expect(sympyStr(kroneckerProduct(new MatrixSymbol('A', rational(2), rational(2)), new MatrixSymbol('B', rational(2), rational(2))))).toBe('KroneckerProduct(A, B)');
+  });
+  it("kronecker_product(A, B)[0, 1]", () => {
+    expect(sympyStr(asInstance(asInstance(KroneckerProduct(new MatrixSymbol('A', rational(2), rational(2)), new MatrixSymbol('B', rational(2), rational(2))), KroneckerProduct).at(0, 1), Mul))).toBe('A[0, 0]*B[0, 1]');
+  });
+  it("kronecker_product(A, B).as_explicit()", () => {
+    expect(sympyStr(asInstance(asInstance(KroneckerProduct(new MatrixSymbol('A', rational(2), rational(2)), new MatrixSymbol('B', rational(2), rational(2))), KroneckerProduct).asExplicit(), Matrix))).toBe('Matrix([[A[0, 0]*B[0, 0], A[0, 0]*B[0, 1], A[0, 1]*B[0, 0], A[0, 1]*B[0, 1]], [A[0, 0]*B[1, 0], A[0, 0]*B[1, 1], A[0, 1]*B[1, 0], A[0, 1]*B[1, 1]], [A[1, 0]*B[0, 0], A[1, 0]*B[0, 1], A[1, 1]*B[0, 0], A[1, 1]*B[0, 1]], [A[1, 0]*B[1, 0], A[1, 0]*B[1, 1], A[1, 1]*B[1, 0], A[1, 1]*B[1, 1]]])');
+  });
+  it("kronecker_product(sigma_x, Isigma_y)", () => {
+    expect(sympyStr(kroneckerProduct(Matrix.of([[rational(0), rational(1)], [rational(1), rational(0)]]), Matrix.of([[rational(0), rational(1)], [rational(-1), rational(0)]])))).toBe('Matrix([[0, 0, 0, 1], [0, 0, -1, 0], [0, 1, 0, 0], [-1, 0, 0, 0]])');
   });
   it("matrix_kronecker_product(m1, m2)", () => {
     expect(sympyStr(matrixKroneckerProduct(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]]), Matrix.of([[rational(1), rational(0)], [rational(0), rational(1)]])))).toBe('Matrix([[1, 0, 2, 0], [0, 1, 0, 2], [3, 0, 4, 0], [0, 3, 0, 4]])');

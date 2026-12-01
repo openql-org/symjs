@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { BaseScalarField, BaseVectorField, CoordSystem, Differential, Manifold, Patch, Point as diffgeomPoint, R2, R2P, R2R, R3R, TensorProduct as diffgeomTensorProduct, WedgeProduct, metricToRicciComponents } from '../src/diffgeom';
-import { Add, AppliedUndef, Array, Dummy, Expr, Matrix, Mul, Pow, Subs, Sym, derivative, doit, fn, rational, rcall, symbols, taylorTerm } from '../src';
+import { Add, AppliedUndef, Array, Dummy, Expr, Matrix, Mul, Pow, Subs, Sym, blockDiagSized, derivative, doit, fn, rational, rcall, simplify, symbols, taylorTerm, trigsimp } from '../src';
 import { sympyStr } from './sympy-str';
 
 describe("sympy/diffgeom/tests/test_class_structure.py", () => {
@@ -190,18 +190,16 @@ describe("sympy/diffgeom/tests/test_function_diffgeom_book.py", () => {
     const y0 = new Sym('y0', { real: true });
     expect(sympyStr(doit(Subs(derivative(new AppliedUndef('f', [x0, new Dummy('xi', {}, 1000000)]), [[new Dummy('xi', {}, 1000000), 1]]), [new Dummy('xi', {}, 1000000)], [y0])))).toBe('Derivative(f(x0, y0), y0)');
   });
-  // diffgeom export trigsimp
-  //   assert trigsimp(df(R2.e_x).rcall(p_p).doit()) == (
-  //           cos(theta0)*Derivative(f(r0, theta0), r0) -
-  //           sin(theta0)*Derivative(f(r0, theta0), theta0)/r0)
-  //   => cos(theta0)*Derivative(f(r0, theta0), r0) - sin(theta0)*Derivative(f(r0, theta0), theta0)/r0
-  it.todo("test_functional_diffgeom_ch4:98");
-  // diffgeom export trigsimp
-  //   assert trigsimp(df(R2.e_y).rcall(p_p).doit()) == (
-  //           sin(theta0)*Derivative(f(r0, theta0), r0) +
-  //           cos(theta0)*Derivative(f(r0, theta0), theta0)/r0)
-  //   => sin(theta0)*Derivative(f(r0, theta0), r0) + cos(theta0)*Derivative(f(r0, theta0), theta0)/r0
-  it.todo("test_functional_diffgeom_ch4:101");
+  it("test_functional_diffgeom_ch4:98", () => {
+    const r0 = new Sym('r0', { positive: true });
+    const theta0 = new Sym('theta0', { real: true });
+    expect(sympyStr(trigsimp(new Add([new Mul([r0, new Pow(new Add([new Mul([new Pow(r0, rational(2)), new Pow(fn('cos', [theta0], { evaluate: false }), rational(2))]), new Mul([new Pow(r0, rational(2)), new Pow(fn('sin', [theta0], { evaluate: false }), rational(2))])]), rational(-1, 2)), derivative(new AppliedUndef('f', [r0, theta0]), [[r0, 1]]), fn('cos', [theta0], { evaluate: false })]), new Mul([rational(-1), r0, new Pow(new Add([new Mul([new Pow(r0, rational(2)), new Pow(fn('cos', [theta0], { evaluate: false }), rational(2))]), new Mul([new Pow(r0, rational(2)), new Pow(fn('sin', [theta0], { evaluate: false }), rational(2))])]), rational(-1)), derivative(new AppliedUndef('f', [r0, theta0]), [[theta0, 1]]), fn('sin', [theta0], { evaluate: false })])]), { old: false, deep: false, inverse: false }))).toBe('cos(theta0)*Derivative(f(r0, theta0), r0) - sin(theta0)*Derivative(f(r0, theta0), theta0)/r0');
+  });
+  it("test_functional_diffgeom_ch4:101", () => {
+    const r0 = new Sym('r0', { positive: true });
+    const theta0 = new Sym('theta0', { real: true });
+    expect(sympyStr(trigsimp(new Add([new Mul([r0, new Pow(new Add([new Mul([new Pow(r0, rational(2)), new Pow(fn('cos', [theta0], { evaluate: false }), rational(2))]), new Mul([new Pow(r0, rational(2)), new Pow(fn('sin', [theta0], { evaluate: false }), rational(2))])]), rational(-1)), derivative(new AppliedUndef('f', [r0, theta0]), [[theta0, 1]]), fn('cos', [theta0], { evaluate: false })]), new Mul([r0, new Pow(new Add([new Mul([new Pow(r0, rational(2)), new Pow(fn('cos', [theta0], { evaluate: false }), rational(2))]), new Mul([new Pow(r0, rational(2)), new Pow(fn('sin', [theta0], { evaluate: false }), rational(2))])]), rational(-1, 2)), derivative(new AppliedUndef('f', [r0, theta0]), [[r0, 1]]), fn('sin', [theta0], { evaluate: false })])]), { old: false, deep: false, inverse: false }))).toBe('sin(theta0)*Derivative(f(r0, theta0), r0) + cos(theta0)*Derivative(f(r0, theta0), theta0)/r0');
+  });
   it("test_functional_diffgeom_ch4:105", () => {
     const x0 = new Sym('x0', { real: true });
     const y0 = new Sym('y0', { real: true });
@@ -232,10 +230,11 @@ describe("sympy/diffgeom/tests/test_function_diffgeom_book.py", () => {
     const y0 = new Sym('y0', { real: true });
     expect(sympyStr(rcall(rational(0), new diffgeomPoint(R2R, Matrix.of([[x0], [y0]]))))).toBe('0');
   });
-  // diffgeom export simplify
-  //   assert simplify(R2.dtheta(circ).rcall(p_r)) == 1
-  //   => 1
-  it.todo("test_functional_diffgeom_ch4:114");
+  it("test_functional_diffgeom_ch4:114", () => {
+    const x0 = new Sym('x0', { real: true });
+    const y0 = new Sym('y0', { real: true });
+    expect(sympyStr(simplify(new Add([new Mul([new Pow(x0, rational(2)), new Pow(new Add([new Pow(x0, rational(2)), new Pow(y0, rational(2))]), rational(-1))]), new Mul([new Pow(y0, rational(2)), new Pow(new Add([new Pow(x0, rational(2)), new Pow(y0, rational(2))]), rational(-1))])]), { inverse: false, rational: false, doit: true }))).toBe('1');
+  });
   it("test_functional_diffgeom_ch4:116", () => {
     const rho = new Sym('rho', { nonnegative: true });
     const theta = new Sym('theta', { nonnegative: true });
@@ -270,10 +269,9 @@ describe("sympy/diffgeom/tests/test_function_diffgeom_book.py", () => {
 });
 
 describe("sympy/diffgeom/tests/test_hyperbolic_space.py", () => {
-  // diffgeom export diag
-  //   assert mat == automat
-  //   => Matrix([[y**(-2), 0], [0, y**(-2)]])
-  it.todo("test_H2:32");
+  it("test_H2:32", () => {
+    expect(sympyStr(blockDiagSized([new Pow(new BaseScalarField(R2R, 1), rational(-2)), new Pow(new BaseScalarField(R2R, 1), rational(-2))], {}))).toBe('Matrix([[y**(-2), 0], [0, y**(-2)]])');
+  });
   it("test_H2:35", () => {
     expect(sympyStr(Array([rational(0), new Mul([rational(-1), new Pow(new BaseScalarField(R2R, 1), rational(-3))]), new Mul([rational(-1), new Pow(new BaseScalarField(R2R, 1), rational(-3))]), rational(0), new Pow(new BaseScalarField(R2R, 1), rational(-3)), rational(0), rational(0), new Mul([rational(-1), new Pow(new BaseScalarField(R2R, 1), rational(-3))])], [2, 2, 2]).get(0, 0, 0))).toBe('0');
   });

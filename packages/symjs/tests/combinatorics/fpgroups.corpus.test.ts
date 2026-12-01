@@ -18,6 +18,12 @@ describe("doctests of sympy.combinatorics.fp_groups", () => {
     const v1 = new FreeGroup([x, y]);
     expect(sympyStr(new FpGroup(v1, [new FreeGroup([x, y]).dtype([[x, 1]]), v1.dtype([[y, 2]])]).order({ strategy: 'coset_table_based' }))).toBe('2');
   });
+  it("T(K.generators)", () => {
+    const [y_1, y_2, x, y] = symbols('y_1 y_2 x y');
+    const v1 = new FreeGroup([y_1, y_2]);
+    const v2 = new FreeGroup([x, y]);
+    expect(sympyStr(new GroupHomomorphism(new FpGroup(v1, [new FreeGroup([y_1, y_2]).dtype([[y_1, 2]]), new FreeGroup([y_1, y_2]).dtype([[y_2, 3]]), v1.dtype([[y_2, 1], [y_1, 1], [y_2, 1], [y_1, 1], [y_2, 1], [y_1, 1]])]), new FpGroup(v2, [new FreeGroup([x, y]).dtype([[x, 3]]), new FreeGroup([x, y]).dtype([[y, 5]]), v2.dtype([[x, 1], [y, 1], [x, 1], [y, 1]])]), [[new FreeGroup([y_1, y_2]).dtype([[y_1, 1]]), new FreeGroup([x, y]).dtype([[x, 1], [y, 1]])], [new FreeGroup([y_1, y_2]).dtype([[y_2, 1]]), new FreeGroup([x, y]).dtype([[x, -1], [y, 2], [x, -1]])]]).apply([new FreeGroup([y_1, y_2]).dtype([[y_1, 1]]), new FreeGroup([y_1, y_2]).dtype([[y_2, 1]])]))).toBe('[x*y, x**-1*y**2*x**-1]');
+  });
   it("define_schreier_generators(C)", () => {
     const [x, y] = symbols('x y');
     const v1 = new FreeGroup([x, y]);
@@ -61,6 +67,26 @@ describe("doctests of sympy.combinatorics.fp_groups", () => {
     const [x, y] = symbols('x y');
     const v1 = new FreeGroup([x, y]);
     expect(sympyStr(firstInClass(CosetTable.fromRows(new FpGroup(v1, [new FreeGroup([x, y]).dtype([[x, 2]]), new FreeGroup([x, y]).dtype([[y, 3]]), v1.dtype([[x, 1], [y, 1], [x, 1], [y, 1], [x, 1], [y, 1], [x, 1], [y, 1]])]), [], [[1, 1, 1, 2], [0, 0, 2, 0], [2, null, 0, 1]], 4096000)))).toBe('False');
+  });
+  it("for coset_table in L:", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new FreeGroup([x, y]);
+    expect(sympyStr(at(lowIndexSubgroups(new FpGroup(v1, [new FreeGroup([x, y]).dtype([[x, 2]]), new FreeGroup([x, y]).dtype([[y, 3]]), v1.dtype([[x, 1], [y, 1], [x, 1], [y, 1], [x, 1], [y, 1], [x, 1], [y, 1]])]), 4), 0).table)).toBe('[[0, 0, 0, 0]]');
+  });
+  it("for coset_table in L: (2)", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new FreeGroup([x, y]);
+    expect(sympyStr(at(lowIndexSubgroups(new FpGroup(v1, [new FreeGroup([x, y]).dtype([[x, 2]]), new FreeGroup([x, y]).dtype([[y, 3]]), v1.dtype([[x, 1], [y, 1], [x, 1], [y, 1], [x, 1], [y, 1], [x, 1], [y, 1]])]), 4), 1).table)).toBe('[[0, 0, 1, 2], [1, 1, 2, 0], [3, 3, 0, 1], [2, 2, 3, 3]]');
+  });
+  it("for coset_table in L: (3)", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new FreeGroup([x, y]);
+    expect(sympyStr(at(lowIndexSubgroups(new FpGroup(v1, [new FreeGroup([x, y]).dtype([[x, 2]]), new FreeGroup([x, y]).dtype([[y, 3]]), v1.dtype([[x, 1], [y, 1], [x, 1], [y, 1], [x, 1], [y, 1], [x, 1], [y, 1]])]), 4), 2).table)).toBe('[[0, 0, 1, 2], [2, 2, 2, 0], [1, 1, 0, 1]]');
+  });
+  it("for coset_table in L: (4)", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new FreeGroup([x, y]);
+    expect(sympyStr(at(lowIndexSubgroups(new FpGroup(v1, [new FreeGroup([x, y]).dtype([[x, 2]]), new FreeGroup([x, y]).dtype([[y, 3]]), v1.dtype([[x, 1], [y, 1], [x, 1], [y, 1], [x, 1], [y, 1], [x, 1], [y, 1]])]), 4), 3).table)).toBe('[[1, 1, 0, 0], [0, 0, 1, 1]]');
   });
   it("reidemeister_presentation(f, H)", () => {
     const [x, y] = symbols('x y');
