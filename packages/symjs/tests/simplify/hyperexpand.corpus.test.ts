@@ -63,27 +63,27 @@ describe("doctests of sympy.simplify.hyperexpand", () => {
     const z = new Sym('z');
     expect(sympyStr(devisePlanMeijer(new G_Function([1], [2], [3], [4]), new G_Function([1], [2], [3], [4]), z))).toBe('[]');
   });
-  it.fails("devise_plan_meijer(G_Function([0], [], [], []),", () => {
+  it("devise_plan_meijer(G_Function([0], [], [], []),", () => {
     const z = new Sym('z');
     expect(sympyStr(devisePlanMeijer(new G_Function([0], [], [], []), new G_Function([1], [], [], []), z))).toBe('[<Increment upper a index #0 of [0], [], [], [].>]');
   });
-  it.fails("devise_plan_meijer(G_Function([0], [], [], []), (2)", () => {
+  it("devise_plan_meijer(G_Function([0], [], [], []), (2)", () => {
     const z = new Sym('z');
     expect(sympyStr(devisePlanMeijer(new G_Function([0], [], [], []), new G_Function([-1], [], [], []), z))).toBe('[<Decrement upper a=0.>]');
   });
-  it.fails("devise_plan_meijer(G_Function([], [1], [], []),", () => {
+  it("devise_plan_meijer(G_Function([], [1], [], []),", () => {
     const z = new Sym('z');
     expect(sympyStr(devisePlanMeijer(new G_Function([], [1], [], []), new G_Function([], [2], [], []), z))).toBe('[<Increment lower a index #0 of [], [1], [], [].>]');
   });
-  it.fails("devise_plan_meijer(G_Function([0], [], [], []), (3)", () => {
+  it("devise_plan_meijer(G_Function([0], [], [], []), (3)", () => {
     const z = new Sym('z');
     expect(sympyStr(devisePlanMeijer(new G_Function([0], [], [], []), new G_Function([2], [], [], []), z))).toBe('[<Increment upper a index #0 of [1], [], [], [].>, <Increment upper a index #0 of [0], [], [], [].>]');
   });
-  it.fails("devise_plan_meijer(G_Function([0], [], [0], []),", () => {
+  it("devise_plan_meijer(G_Function([0], [], [0], []),", () => {
     const z = new Sym('z');
     expect(sympyStr(devisePlanMeijer(new G_Function([0], [], [0], []), new G_Function([-1], [], [1], []), z))).toBe('[<Increment upper b=0.>, <Decrement upper a=0.>]');
   });
-  it.fails("devise_plan_meijer(G_Function([0], [], [0], []), (2)", () => {
+  it("devise_plan_meijer(G_Function([0], [], [0], []), (2)", () => {
     const z = new Sym('z');
     expect(sympyStr(devisePlanMeijer(new G_Function([0], [], [0], []), new G_Function([1], [], [1], []), z))).toBe('[<Increment upper a index #0 of [0], [], [1], [].>, <Increment upper b=0.>]');
   });

@@ -949,7 +949,7 @@ describe("doctests of sympy.polys.polytools", () => {
     const x = new Sym('x');
     expect(sympyStr(Poly.from(add(1, x), [x], { domain: 'ZZ', pure: false }).revert(1))).toBe('Poly(1, x, domain=\'ZZ\')');
   });
-  it.fails("Poly(x**2 - 2, x).revert(2)", () => {
+  it("Poly(x**2 - 2, x).revert(2)", () => {
     const x = new Sym('x');
     expect(() => Poly.from(add(-2, pow(x, 2)), [x], { domain: 'ZZ', pure: false }).revert(2)).toThrow(NotReversible);
   });
@@ -1659,13 +1659,13 @@ describe("doctests of sympy.polys.polytools", () => {
     const x = new Sym('x');
     expect(sympyStr(new CRootOf(add(3, mul(-9, pow(x, 2)), mul(-6, x), mul(2, pow(x, 3))), 2).evalf(5, {}))).toBe('5.0365');
   });
-  it.fails("[r.is_real for r in roots(p, multiple=True)]", () => {
+  it("[r.is_real for r in roots(p, multiple=True)]", () => {
     expect(sympyStr(isReal(add(rational(3, 2), pow(add(rational(39, 8), mul(rational(13, 4), I)), rational(1, 3)), mul(rational(13, 4), pow(add(rational(39, 8), mul(rational(13, 4), I)), rational(-1, 3))))))).toBe('None');
   });
   it("[r.is_real for r in roots(p, multiple=True)] (2)", () => {
     expect(sympyStr(isReal(add(rational(3, 2), mul(pow(add(rational(39, 8), mul(rational(13, 4), I)), rational(1, 3)), add(rational(-1, 2), mul(rational(-1, 2), I, pow(3, rational(1, 2))))), mul(rational(13, 4), pow(add(rational(-1, 2), mul(rational(-1, 2), I, pow(3, rational(1, 2)))), -1), pow(add(rational(39, 8), mul(rational(13, 4), I)), rational(-1, 3))))))).toBe('None');
   });
-  it.fails("[r.is_real for r in roots(p, multiple=True)] (3)", () => {
+  it("[r.is_real for r in roots(p, multiple=True)] (3)", () => {
     expect(sympyStr(isReal(add(rational(3, 2), mul(pow(add(rational(39, 8), mul(rational(13, 4), I)), rational(1, 3)), add(rational(-1, 2), mul(rational(1, 2), I, pow(3, rational(1, 2))))), mul(rational(13, 4), pow(add(rational(-1, 2), mul(rational(1, 2), I, pow(3, rational(1, 2)))), -1), pow(add(rational(39, 8), mul(rational(13, 4), I)), rational(-1, 3))))))).toBe('None');
   });
   it("[r.is_real for r in real_roots(p)]", () => {

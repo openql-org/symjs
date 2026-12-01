@@ -80,7 +80,7 @@ describe("doctests of sympy.core.intfunc", () => {
   it("isqrt(10)", () => {
     expect(sympyStr(isqrt(rational(10)))).toBe('3');
   });
-  it.fails("isqrt(\"30\")", () => {
+  it("isqrt(\"30\")", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => isqrt('30')).toThrow(TypeError);
   });

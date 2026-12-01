@@ -280,7 +280,7 @@ describe("doctests of sympy.polys.domains.old_polynomialring", () => {
 });
 
 describe("doctests of sympy.polys.domains.old_fractionfield", () => {
-  it.fails("QQx.from_FractionField(f, ZZx)", () => {
+  it("QQx.from_FractionField(f, ZZx)", () => {
     const [x, _x0] = symbols('x _x0');
     const v1 = ZZ.oldPolyRing(_x0);
     expect(sympyStr(QQ.fracField(x).fromFractionField(v1.getField().frac(v1.fromList([ZZ.toSympy(rational(1)), ZZ.toSympy(rational(2))]), v1.fromList([ZZ.toSympy(rational(1)), ZZ.toSympy(rational(1))])), ZZ.fracField(x)))).toBe('DMF(([MPQ(1,1), MPQ(2,1)], [MPQ(1,1), MPQ(1,1)]), QQ)');

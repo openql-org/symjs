@@ -149,7 +149,7 @@ describe("doctests of sympy.combinatorics.permutations", () => {
   it("Permutation(5)", () => {
     expect(sympyStr(new Perm(5))).toBe('(5)');
   });
-  it.fails("Permutation(1, 2)(3)", () => {
+  it("Permutation(1, 2)(3)", () => {
     expect(() => new Perm([0, 2, 1]).call(3)).toThrow(RangeError);
   });
   it("Permutation(3)(1, 2)", () => {

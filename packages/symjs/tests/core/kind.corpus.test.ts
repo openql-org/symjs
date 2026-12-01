@@ -11,7 +11,7 @@ describe("doctests of sympy.core.kind", () => {
   it("S.true.kind", () => {
     expect(sympyStr(kindOf(S['true']))).toBe('BooleanKind');
   });
-  it.fails("Q.even(3).kind", () => {
+  it("Q.even(3).kind", () => {
     expect(sympyStr(kindOf(Q.even(rational(3))))).toBe('BooleanKind');
   });
   it("S.One.kind", () => {

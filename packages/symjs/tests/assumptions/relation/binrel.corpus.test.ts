@@ -13,7 +13,7 @@ describe("doctests of sympy.assumptions.relation.binrel", () => {
     const x = new Sym('x');
     expect(sympyStr(Q.eq(add(pow(fn('cos', [x], { evaluate: false }), 2), pow(fn('sin', [x], { evaluate: false }), 2)), rational(1)))).toBe('Q.eq(sin(x)**2 + cos(x)**2, 1)');
   });
-  it.fails("ask(_)", () => {
+  it("ask(_)", () => {
     const x = new Sym('x');
     expect(sympyStr(ask(Q.eq(add(pow(fn('cos', [x], { evaluate: false }), 2), pow(fn('sin', [x], { evaluate: false }), 2)), rational(1)), true))).toBe('True');
   });

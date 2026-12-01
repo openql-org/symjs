@@ -124,7 +124,7 @@ describe("doctests of sympy.solvers.solvers", () => {
     const v1 = x;
     expect(sympyStr(nsolve(add(2, pow(x, 2)), v1, I, {}))).toBe('1.4142135623731*I');
   });
-  it.fails("nsolve(f, 3.14*100)", () => {
+  it("nsolve(f, 3.14*100)", () => {
     const x = new Sym('x');
     const v1 = x;
     expect(() => nsolve(add(-1, mul(fn('cos', [x], { evaluate: false }), fn('cosh', [v1], { evaluate: false }))), v1, new Float(314), {})).toThrow(RangeError);
@@ -132,7 +132,7 @@ describe("doctests of sympy.solvers.solvers", () => {
   it("ans = nsolve(f, 3.14*100, verify=False); ans", () => {
     const x = new Sym('x');
     const v1 = x;
-    expect(sympyStr(nsolve(add(-1, mul(fn('cos', [x], { evaluate: false }), fn('cosh', [v1], { evaluate: false }))), v1, new Float(314), {}))).toBe('312.588469032184');
+    expect(sympyStr(nsolve(add(-1, mul(fn('cos', [x], { evaluate: false }), fn('cosh', [v1], { evaluate: false }))), v1, new Float(314), { verify: false }))).toBe('312.588469032184');
   });
   it("f.subs(x, ans).n(2)", () => {
     expect(sympyStr(Float.fromPrec({ man: 2282564639790827n, exp: 352n }, 53).evalf(2, {}))).toBe('2.1e+121');
@@ -145,7 +145,7 @@ describe("doctests of sympy.solvers.solvers", () => {
     const v1 = x;
     expect(sympyStr(nsolve(add(-1, mul(fn('cos', [x], { evaluate: false }), fn('cosh', [v1], { evaluate: false }))), v1, [new Float(314), new Float(317.14)], { solver: 'bisect' }))).toBe('315.730061685774');
   });
-  it.fails("nsolve(eq, 0.46)", () => {
+  it("nsolve(eq, 0.46)", () => {
     const x = new Sym('x');
     const v1 = x;
     expect(() => nsolve(add(-100, mul(pow(x, 2), pow(add(1, mul(-1, x)), -1), pow(add(1, mul(-2, x)), -2))), v1, new Float(0.46), {})).toThrow(RangeError);

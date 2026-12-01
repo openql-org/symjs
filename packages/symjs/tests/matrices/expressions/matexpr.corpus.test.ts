@@ -87,7 +87,7 @@ describe("doctests of sympy.matrices.expressions.matmul", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("with assuming(Q.orthogonal(X)):", () => {
+  it("with assuming(Q.orthogonal(X)):", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pyStr(assuming([Q.orthogonal(new MatrixSymbol('X', rational(2), rational(2)))], () => refine(MatMul(new MatrixSymbol('X', rational(2), rational(2)), Transpose(new MatrixSymbol('X', rational(2), rational(2)))), true))))).toBe('I');
@@ -135,7 +135,7 @@ describe("doctests of sympy.matrices.expressions.inverse", () => {
   it("X.I", () => {
     expect(sympyStr(new MatrixSymbol('X', rational(2), rational(2)).I)).toBe('X**(-1)');
   });
-  it.fails("with assuming(Q.orthogonal(X)):", () => {
+  it("with assuming(Q.orthogonal(X)):", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pyStr(assuming([Q.orthogonal(new MatrixSymbol('X', rational(2), rational(2)))], () => refine(Inverse(new MatrixSymbol('X', rational(2), rational(2)), rational(-1)), true))))).toBe('X.T');
@@ -195,7 +195,7 @@ describe("doctests of sympy.matrices.expressions.determinant", () => {
   it("det(X)", () => {
     expect(sympyStr(det(new MatrixSymbol('X', rational(2), rational(2))))).toBe('Determinant(X)');
   });
-  it.fails("with assuming(Q.orthogonal(X)):", () => {
+  it("with assuming(Q.orthogonal(X)):", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pyStr(assuming([Q.orthogonal(new MatrixSymbol('X', rational(2), rational(2)))], () => refine(Determinant(new MatrixSymbol('X', rational(2), rational(2))), true))))).toBe('1');
@@ -224,7 +224,7 @@ describe("doctests of sympy.matrices.expressions.transpose", () => {
   it("X.T", () => {
     expect(sympyStr(new MatrixSymbol('X', rational(2), rational(2)).T)).toBe('X.T');
   });
-  it.fails("with assuming(Q.symmetric(X)):", () => {
+  it("with assuming(Q.symmetric(X)):", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pyStr(assuming([Q.symmetric(new MatrixSymbol('X', rational(2), rational(2)))], () => refine(Transpose(new MatrixSymbol('X', rational(2), rational(2))), true))))).toBe('X');

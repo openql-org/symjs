@@ -16,7 +16,7 @@ describe("doctests of sympy.integrals.manualintegrate", () => {
     const x = new Sym('x');
     expect(pyRepr(integralSteps(fn('sin', [x], { evaluate: false }), x))).toBe('SinRule(integrand=sin(x), variable=x)');
   });
-  it.fails("print(repr(integral_steps((x**2 + 3)**2, x)))     # doctest: +NORMALIZE_WHITESPACE", () => {
+  it("print(repr(integral_steps((x**2 + 3)**2, x)))     # doctest: +NORMALIZE_WHITESPACE", () => {
     const x = new Sym('x');
     expect(pyRepr(integralSteps(pow(add(3, pow(x, 2)), 2), x))).toBe('RewriteRule(integrand=(x**2 + 3)**2, variable=x, rewritten=x**4 + 6*x**2 + 9, substep=AddRule(integrand=x**4 + 6*x**2 + 9, variable=x, substeps=[PowerRule(integrand=x**4, variable=x, base=x, exp=4), ConstantTimesRule(integrand=6*x**2, variable=x, constant=6, other=x**2, substep=PowerRule(integrand=x**2, variable=x, base=x, exp=2)), ConstantRule(integrand=9, variable=x)]))');
   });

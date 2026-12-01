@@ -6093,7 +6093,7 @@ export const ADAPTERS: Record<string, Adapter> = {
   nsolve: (args, kw) => {
     for (const k of Object.keys(kw)) if (!['prec', 'solver', 'verify', 'dict'].includes(k)) throw new Unsupported(`kwargs ${k}`);
     if (args.length < 2 || args.length > 3) throw new TypeError('nsolve expects two or three arguments');
-    const opts = kw['prec'] === undefined ? {} : { prec: Number((kw['prec'] as sj.Rational).p) };
+    const opts = { ...(kw['prec'] === undefined ? {} : { prec: Number((kw['prec'] as sj.Rational).p) }), ...(kw['verify'] === false ? { verify: false } : {}) };
     const sequence = (v: unknown): readonly unknown[] | undefined => v instanceof JsTuple || v instanceof JsList ? v.items : v instanceof Matrix ? [...v.data] : undefined;
     const equations = sequence(args[0]);
     const variables = sequence(args[1]);

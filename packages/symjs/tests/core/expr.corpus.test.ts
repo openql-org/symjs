@@ -868,7 +868,7 @@ describe("doctests of sympy.core.expr", () => {
     const x = new Sym('x');
     expect(sympyStr(nseries(fn('log', [add(1, x)], { evaluate: false }), x, rational(0), 5, { dir: '+', cdir: 0 }))).toBe('x - x**2/2 + x**3/3 - x**4/4 + O(x**5)');
   });
-  it.fails("e.nseries(x, 0, 6)", () => {
+  it("e.nseries(x, 0, 6)", () => {
     const x = new Sym('x');
     expect(() => nseries(fn('sin', [fn('log', [x], { evaluate: false })], { evaluate: false }), x, rational(0), 6, { dir: '+', cdir: 0 })).toThrow(PoleError);
   });

@@ -31,7 +31,7 @@ describe("doctests of sympy.core.evalf", () => {
     const k = new Sym('k');
     expect(sympyStr(Sum(pow(k, mul(-1, k)), [k, rational(1), oo]))).toBe('Sum(k**(-k), (k, 1, oo))');
   });
-  it.fails("N(_, 4)", () => {
+  it("N(_, 4)", () => {
     const k = new Sym('k');
     expect(sympyStr(Sum(pow(k, mul(-1, k)), [k, rational(1), oo]).evalf(4, {}))).toBe('1.291');
   });
@@ -133,7 +133,7 @@ describe("doctests of sympy.utilities.lambdify", () => {
     const x = new Sym('x');
     expect(sympyStr((lambdify(x, [x, [add(1, x), add(2, x)]]))(1))).toBe('[1, [2, 3]]');
   });
-  it.fails("f(1) (4)", () => {
+  it("f(1) (4)", () => {
     const x = new Sym('x');
     expect(sympyStr((lambdify(x, Matrix.of([[x], [add(1, x)]])))(1))).toBe('[[1], [2]]');
   });
