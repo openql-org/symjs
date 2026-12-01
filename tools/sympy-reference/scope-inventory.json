@@ -24493,7 +24493,7 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 54,
+     "caseCount": 52,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
@@ -31418,7 +31418,7 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 8,
+     "caseCount": 7,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
@@ -31486,7 +31486,7 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 9,
+     "caseCount": 7,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
@@ -32627,7 +32627,7 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 40,
+     "caseCount": 39,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {
@@ -88675,13 +88675,13 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 21,
+     "caseCount": 18,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
       "non-call-expression": 2,
-      "private-api": 2
+      "private-api": 5
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -89652,7 +89652,7 @@
     },
     "doctests": {
      "pass": true,
-     "caseCount": 38,
+     "caseCount": 37,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
@@ -91927,7 +91927,7 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 13,
+     "caseCount": 11,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {
@@ -108674,14 +108674,14 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 57,
+     "caseCount": 56,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {
       "sympy.tensor.indexed: ccode(A[i, j, k])": "C code printer"
      },
      "disallowedOmissions": {
-      "not-exported-api": 2
+      "not-exported-api": 3
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -109141,7 +109141,7 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 61,
+     "caseCount": 59,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
@@ -110324,7 +110324,7 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 157,
+     "caseCount": 156,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
