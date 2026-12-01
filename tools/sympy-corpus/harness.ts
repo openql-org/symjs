@@ -7635,6 +7635,11 @@ const lambdaArg = (v: unknown): ((...xs: Expr[]) => Expr) => {
   if (v instanceof JsLambda) return (...xs: Expr[]) => v.call(...xs);
   throw new Unsupported('function argument');
 };
+/** A lambda called with the values a library callback is given (an entry and its index, a number). */
+const callbackArg = (v: unknown): ((...xs: unknown[]) => Expr) => {
+  if (v instanceof JsLambda) return (...xs: unknown[]) => v.call(...xs);
+  throw new Unsupported('function argument');
+};
 const keyTree = (k: unknown): unknown => (Array.isArray(k) ? new JsTuple(k.map(keyTree)) : typeof k === 'number' ? sj.Rational.of(k) : k);
 const generic = (make: (...a: Expr[]) => Expr): Adapter => (args, kw) => (noKw(kw), make(...args.map(asExpr)));
 const errorAdapter = (E: new (m: string) => Error): Adapter => (args, kw) => (noKw(kw), new E(args.length ? String(args[0]) : ''));
@@ -7835,8 +7840,8 @@ Object.assign(ADAPTERS, {
   '.col_del': matrixMethod((m, [j]) => sj.colDel(m, intArg(j))),
   '.row_swap': mutating((m, [i, j]) => m.rowSwap(intArg(i), intArg(j))),
   '.col_swap': mutating((m, [i, j]) => m.colSwap(intArg(i), intArg(j))),
-  '.row_op': mutating((m, [i, f]) => m.rowOp(intArg(i), (v, j) => lambdaArg(f)(v, j))),
-  '.col_op': mutating((m, [j, f]) => m.colOp(intArg(j), (v, i) => lambdaArg(f)(v, i))),
+  '.row_op': mutating((m, [i, f]) => m.rowOp(intArg(i), (v, j) => callbackArg(f)(v, j))),
+  '.col_op': mutating((m, [j, f]) => m.colOp(intArg(j), (v, i) => callbackArg(f)(v, i))),
   '.zip_row_op': mutating((m, [i, k, f]) => m.zipRowOp(intArg(i), intArg(k), (v, u) => lambdaArg(f)(v, u))),
   '.row_add': mutating((m, [s0, t, k]) => m.rowAdd(intArg(s0), intArg(t), asExpr(k))),
   '.row_mult': mutating((m, [i, k]) => m.rowMult(intArg(i), asExpr(k))),

@@ -503,7 +503,8 @@ function primitiveParameters(info: CallbackInfo, names: readonly string[]): void
       case 'call': return nodes(ns.map((m) => (m as typeof n).fn)) && walk(ns.map((m) => (m as typeof n).args));
       case 'new': return nodes(ns.map((m) => (m as typeof n).cls)) && walk(ns.map((m) => (m as typeof n).args));
       case 'get': return ns.every((m) => (m as typeof n).name === n.name) && nodes(ns.map((m) => (m as typeof n).obj));
-      default: return ns.every((m) => (m as typeof n).name === n.name) && nodes(ns.map((m) => (m as typeof n).obj)) && walk(ns.map((m) => (m as typeof n).args));
+      case 'method': return ns.every((m) => (m as typeof n).name === n.name) && nodes(ns.map((m) => (m as typeof n).obj)) && walk(ns.map((m) => (m as typeof n).args));
+      default: return false;
     }
   };
   const walk = (values: unknown[]): boolean => {
