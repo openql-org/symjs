@@ -446,11 +446,10 @@ export class MeijerG extends ExtensionExpr {
     // SymPy meijerg._eval_evalf: an argument c*exp_polar(I*b) on another sheet is the power
     // w**sheets of w = c**(1/sheets)*exp(I*b/sheets), sheets = ceiling(|b/pi|) + 1
     const factors = this.argument instanceof Mul ? this.argument.args : [this.argument];
-    const polars = factors.filter((f) => f instanceof Fn && f.name === 'exp_polar');
-    if (polars.length > 1) return undefined;
+    // a product combines its exp_polar factors into one
+    const polar = factors.find((f) => f instanceof Fn && f.name === 'exp_polar');
     let z: Mpc;
     let sheets = 1;
-    const polar = polars[0];
     if (polar === undefined) z = evalMp(this.argument, wp);
     else {
       const coefficient = mul(...factors.filter((f) => f !== polar));

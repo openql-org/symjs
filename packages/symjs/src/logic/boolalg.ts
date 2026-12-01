@@ -261,8 +261,6 @@ function lattice(op: 'And' | 'Or', xs: readonly Expr[]): Expr {
         dropped = true;
         continue;
       }
-      const nc = relCanonical(relNegated(c));
-      if (seen.some((s) => s.key === nc.key)) return op === 'And' ? S.false : S.true;
       seen.push(c);
     }
     kept.push(x);

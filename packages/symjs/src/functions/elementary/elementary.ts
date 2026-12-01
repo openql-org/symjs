@@ -239,16 +239,11 @@ const evalCos: Evaluator = (x) => {
 };
 
 /**
- * tan(c*pi) from the cosines of 2*c*pi for an even denominator, or the tangent subtraction formula
- * of SymPy _table2, when those values evaluate (SymPy tan.eval).
+ * tan(c*pi) by the tangent subtraction formula of SymPy _table2 (SymPy tan.eval); the half-angle
+ * formula for an even denominator is applied first by the tan evaluator of trigext.
  */
 function tanPi(c: Rational): Expr | undefined {
   const pc = ratMod(c, S.Two);
-  if (pc.q % 2n === 0n) {
-    const narg = mul(Rational.of(2n * pc.p, pc.q), S.Pi);
-    const cr = cos(narg), sr = cos(sub(narg, mul(S.Half, S.Pi)));
-    if (!isFn(cr, 'cos') && !isFn(sr, 'cos')) return sub(pow(sr, -1), mul(cr, pow(sr, -1)));
-  }
   const ab = TABLE2.get(pc.q);
   if (ab === undefined) return undefined;
   const p = pc.p % pc.q;

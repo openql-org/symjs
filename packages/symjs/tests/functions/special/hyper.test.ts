@@ -437,6 +437,9 @@ describe('hyper convergence_statement with complementary relations (SymPy Or._ne
     const ar = new Sym('a', { real: true });
     expect(str((hyper([a], [], sj.Rational.of(1n, 10n)) as Hyper).convergenceStatement)).toBe('True');
     expect(str((hyper([ar], [], sj.Rational.of(1n, 10n)) as Hyper).convergenceStatement)).toBe('(a >= 1) | (a < 0) | ((a >= 0) & (a < 1))');
+    // a nonpositive eta: (a < 0) | (a >= 0)
+    const an = new Sym('a', { nonpositive: true });
+    expect(str((hyper([an, 1], [1], sj.Rational.of(1n, 2n)) as Hyper).convergenceStatement)).toBe('True');
   });
 });
 

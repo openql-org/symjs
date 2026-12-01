@@ -88,6 +88,7 @@ const CASES: Case[] = [
     ['RW:zeta', 'lerchphi(z, s, a)', 'lerchphi(z, s, a)'],
     ['RW:dirichlet_eta', 'zeta(s)', 'dirichlet_eta(s)/(1 - 2**(1 - s))'],
     ['RW:dirichlet_eta', 'zeta(s, a)', 'zeta(s, a)'],
+    ['RW:genocchi', 'dirichlet_eta(s, 1/3)', 'Piecewise((log(2) + sqrt(3)*pi/3, Eq(s, 1)), (genocchi(1 - s, 1/3)/(2*s - 2), True))'],
     ['RW:lerchphi', 'zeta(s)', 'lerchphi(1, s, 1)'],
     ['RW:lerchphi', 'zeta(s, a)', 'lerchphi(1, s, a)'],
     ['D:a', 'zeta(s, a)', '-s*zeta(s + 1, a)'],

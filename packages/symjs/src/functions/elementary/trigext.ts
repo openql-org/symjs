@@ -708,7 +708,6 @@ const evalCoth: Evaluator = (x) => {
 function reciprocalHyp(name: 'sech' | 'csch', recipOf: 'cosh' | 'sinh', inverse: string, even: boolean): Evaluator {
   const self = name === 'sech' ? sech : csch;
   return (x) => {
-    if (isNan(x)) return S.NaN;
     if (couldExtractMinusSign(x)) return even ? self(neg(x)) : neg(self(neg(x)));
     const t = defined(evaluators[recipOf], recipOf)(x);
     if (isFn(x, inverse)) return x.args[0];
@@ -802,7 +801,6 @@ function inverseHyperbolicBranch(arg: Expr, reflect: boolean): Expr | undefined 
 }
 
 const evalAsinh: Evaluator = (x) => {
-  if (isNan(x)) return S.NaN;
   if (isOo(x) || isNegOo(x) || isZoo(x)) return x;
   if (isZero(x)) return S.Zero;
   if (isOne(x)) return log(add(sqrt(2), 1));
@@ -816,7 +814,6 @@ const evalAsinh: Evaluator = (x) => {
 };
 
 const evalAcosh: Evaluator = (x) => {
-  if (isNan(x)) return S.NaN;
   if (isOo(x) || isNegOo(x)) return S.Infinity;
   if (isZoo(x)) return S.ComplexInfinity;
   if (isZero(x)) return mul(div(pi, 2), I);
@@ -828,7 +825,6 @@ const evalAcosh: Evaluator = (x) => {
 };
 
 const evalAtanh: Evaluator = (x) => {
-  if (isNan(x)) return S.NaN;
   if (isZero(x)) return S.Zero;
   if (isOne(x)) return S.Infinity;
   if (isNegOne(x)) return S.NegativeInfinity;
@@ -844,7 +840,6 @@ const evalAtanh: Evaluator = (x) => {
 };
 
 const evalAcoth: Evaluator = (x) => {
-  if (isNan(x)) return S.NaN;
   if (isOo(x) || isNegOo(x)) return S.Zero;
   if (isZero(x)) return mul(pi, I, half);
   if (isOne(x)) return S.Infinity;
@@ -867,7 +862,6 @@ const ACOT_TABLE = (): [Expr, Expr][] => [
 ];
 
 const evalAcot: Evaluator = (x) => {
-  if (isNan(x)) return S.NaN;
   if (isOo(x) || isNegOo(x)) return S.Zero;
   if (isZero(x)) return div(pi, 2);
   if (isOne(x)) return div(pi, 4);

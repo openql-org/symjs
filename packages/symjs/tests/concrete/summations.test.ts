@@ -331,6 +331,23 @@ describe('summations: convergence where SymPy 1.14 raises', () => {
   });
 });
 
+describe('summations: convergence tests reached late', () => {
+  it('falls back to undecided where SymPy raises NotImplementedError', () => {
+    expect(String(isConvergent(concExpr(Product(Pplain('f(k)'), [k, 1, oo]))))).toBe('unknown');
+    expect(String(isConvergent(concExpr(Sum(Pplain('f(k)'), [k, Pplain('-oo'), oo]))))).toBe('unknown');
+    expect(String(isConvergent(concExpr(Sum(Pplain('1/(k*(log(k)**2 + 1))'), [k, 1, oo]))))).toBe('unknown');
+  });
+  it('does not take an O(1/log(k)) bound for divergence', () => {
+    // SymPy 1.14 gives False, but sin(k)/log(k) converges by the Dirichlet test
+    expect(String(isConvergent(concExpr(Sum(Pplain('sin(k)/log(k)'), [k, 2, oo]))))).toBe('unknown');
+  });
+  it('applies the integral test', () => {
+    // SymPy 1.14 raises NotImplementedError; the integral from 1 to oo is 2
+    expect(String(isConvergent(concExpr(Sum(Pplain('exp(-sqrt(log(k)))/k'), [k, 1, oo]))))).toBe('true');
+    expect(String(isConvergent(concExpr(Sum(Pplain('-exp(-sqrt(log(k)))/k'), [k, 1, oo]))))).toBe('true');
+  });
+});
+
 describe('summations: errors', () => {
   it('eulerMaclaurin needs a single limit (SymPy raises ValueError)', () => {
     expect(() => eulerMaclaurin(concExpr(Sum(Pplain('k'), [k, 1, n], [n, 1, 3])))).toThrow(RangeError);

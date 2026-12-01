@@ -931,16 +931,20 @@ export function reverseOrder(c: Concrete, ...which: (number | Sym)[]): Expr {
 const isNegOo = (e: Expr) => e instanceof Special && e.name === '-oo';
 const isFiniteBound = (e: Expr) => !(e instanceof Special);
 
-/** Limit of f(k) as k -> oo, or undefined. */
-function limOo(f: Expr, k: Sym): Expr | undefined {
-  // an undetermined limit is an unevaluated Limit, or NotImplementedError (SymPy limit_seq catches it)
-  let l: Expr;
+/** The value of fn, or undefined when it raises NotImplementedError. */
+function unlessNotImplemented<T>(fn: () => T): T | undefined {
   try {
-    l = impl.limit(f, k, S.Infinity);
+    return fn();
   } catch (err) {
     if (err instanceof NotImplementedError) return undefined;
     throw err;
   }
+}
+
+/** Limit of f(k) as k -> oo, or undefined. */
+function limOo(f: Expr, k: Sym): Expr | undefined {
+  // an undetermined limit is an unevaluated Limit, or NotImplementedError (SymPy limit_seq catches it)
+  const l = unlessNotImplemented(() => impl.limit(f, k, S.Infinity));
   return l instanceof Limit ? undefined : l;
 }
 
@@ -1011,19 +1015,11 @@ export const convergenceTools: {
 
 /** limit_seq with NotImplementedError read as no answer. */
 function seqLimit(e: Expr, n: Sym): Expr | undefined {
-  try {
-    return defined(convergenceTools.limitSeq, 'convergenceTools.limitSeq')(e, n);
-  } catch (err) {
-    if (err instanceof NotImplementedError) return undefined;
-    throw err;
-  }
+  return unlessNotImplemented(() => defined(convergenceTools.limitSeq, 'convergenceTools.limitSeq')(e, n));
 }
 
 /** The set of values where a condition holds (SymPy as_set). */
-const asSetOf = (cond: Expr): Expr => {
-  if (impl.asSet === undefined) throw new NotImplementedError('as_set is not loaded');
-  return impl.asSet(cond);
-};
+const asSetOf = (cond: Expr): Expr => defined(impl.asSet, 'asSet')(cond);
 
 /** An accumulation interval of positive width. */
 const oscillates = (e: Expr): boolean => {
@@ -1065,10 +1061,9 @@ function alternatingFactor(f: Expr, k: Sym): Expr | undefined {
 function sumTestsConvergence(f: Expr, k: Sym, a: Expr, b: Expr): boolean | undefined {
   const iv = interval(a, b);
   if (f instanceof Piecewise) {
-    for (const [func, cond] of f.pairs) {
-      if (cond.key === S.true.key || sup(cast(asSetOf(cond), SetExpr, 'set')).key === S.Infinity.key) return sumTestsConvergence(func, k, a, b);
-    }
-    return true;
+    // the simplified term ends with a True condition (nan where no other one holds)
+    const [func] = defined(f.pairs.find(([, cond]) => cond.key === S.true.key || sup(cast(asSetOf(cond), SetExpr, 'set')).key === S.Infinity.key), 'piece');
+    return sumTestsConvergence(func, k, a, b);
   }
   // divergence test
   const lim = seqLimit(f, k);
@@ -1077,12 +1072,7 @@ function sumTestsConvergence(f: Expr, k: Sym, a: Expr, b: Expr): boolean | undef
   if (lim !== undefined && oscillates(lim)) return false;
   const limAbs = seqLimit(abs(f), k);
   if (limAbs !== undefined && isZeroQ(limAbs) === false) return false;
-  let order: Expr = f;
-  try {
-    order = first(O(f, [k], S.Infinity).args);
-  } catch (err) {
-    if (!(err instanceof NotImplementedError)) throw err;
-  }
+  const order: Expr = unlessNotImplemented(() => first(O(f, [k], S.Infinity).args)) ?? f;
   // The order term bounds |f| from above, which proves convergence; divergence also needs f to be
   // of the exact size of the order term (sin(k)/k is O(1/k) and converges).
   const sameSize = (): boolean => {
@@ -1128,26 +1118,13 @@ function sumTestsConvergence(f: Expr, k: Sym, a: Expr, b: Expr): boolean | undef
     if (isPositive(add(root, -1)) === true) return false;
   }
   const isDecreasing = defined(convergenceTools.isDecreasing, 'convergenceTools.isDecreasing');
-  const decreasing = (g: Expr, on: SetExpr): boolean | undefined => {
-    try {
-      return isDecreasing(g, on);
-    } catch (err) {
-      if (err instanceof NotImplementedError) return undefined;
-      throw err;
-    }
-  };
+  const decreasing = (g: Expr, on: SetExpr): boolean | undefined => unlessNotImplemented(() => isDecreasing(g, on));
   // alternating series test
   const q = alternatingFactor(f, k);
   if (q !== undefined && decreasing(q, iv) === true) return true;
   // integral test
-  let checkInterval: SetExpr | undefined;
-  try {
-    const maxima = defined(convergenceTools.solveset, 'convergenceTools.solveset')(impl.diff(f, k, 1), k, iv);
-    if (maxima === EmptySet) checkInterval = iv;
-    else if (maxima instanceof FiniteSet && sup(maxima).isNumber) checkInterval = interval(sup(maxima), sup(iv));
-  } catch (err) {
-    if (!(err instanceof NotImplementedError)) throw err;
-  }
+  const maxima = unlessNotImplemented(() => defined(convergenceTools.solveset, 'convergenceTools.solveset')(impl.diff(f, k, 1), k, iv));
+  const checkInterval = maxima === EmptySet ? iv : maxima instanceof FiniteSet && sup(maxima).isNumber ? interval(sup(maxima), sup(iv)) : undefined;
   if (checkInterval !== undefined && (decreasing(f, checkInterval) === true || decreasing(mul(-1, f), checkInterval) === true)) {
     const value = impl.integrate(f, k, [a, b]);
     if (!(value instanceof Integral) && value.isNumber) return fact(value, 'finite');
