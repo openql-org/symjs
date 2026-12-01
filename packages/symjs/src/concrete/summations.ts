@@ -1019,7 +1019,7 @@ function seqLimit(e: Expr, n: Sym): Expr | undefined {
 }
 
 /** The set of values where a condition holds (SymPy as_set). */
-const asSetOf = (cond: Expr): Expr => defined(impl.asSet, 'asSet')(cond);
+const asSetOf = (cond: Expr): Expr => defined(impl.asSet?.(cond), 'asSet');
 
 /** An accumulation interval of positive width. */
 const oscillates = (e: Expr): boolean => {
