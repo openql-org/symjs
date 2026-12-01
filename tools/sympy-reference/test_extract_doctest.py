@@ -1304,6 +1304,23 @@ class ExtractTests(unittest.TestCase):
             ("ImmutableMatrix([x**2 - x]).simplify()", "Matrix([[x*(x - 1)]])", None),
         ])
 
+    def test_members_of_saved_instances_of_private_classes_are_private(self):
+        corpus = self.extract_examples("""
+            >>> from sympy.polys.rootoftools import _pure_key_dict
+            >>> from sympy.abc import x, y
+            >>> P = _pure_key_dict()
+            >>> P[x] = 1
+            >>> P[y]
+            1
+            >>> x + 1 in P
+            False
+        """, module="sympy.polys.rootoftools")
+        self.assertEqual(corpus["cases"], [])
+        self.assertEqual([(o["src"], o["reason"], o["detail"]) for o in corpus["extraction"]["omitted"]], [
+            ("P[y]", "private-api", "sympy.polys.rootoftools._pure_key_dict.__getitem__"),
+            ("x + 1 in P", "private-api", "sympy.polys.rootoftools._pure_key_dict.__contains__"),
+        ])
+
     def test_examples_without_a_reference_say_why(self):
         corpus = self.extract_examples("""
             >>> from sympy import factor

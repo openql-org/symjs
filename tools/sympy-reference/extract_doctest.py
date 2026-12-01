@@ -2546,6 +2546,14 @@ def private_receiver(source, globs):
     return isinstance(value, (type, types.FunctionType, types.MethodType)) or match.group(0) not in globs
 
 
+def private_instance(source, globs):
+    """Whether the receiver is a saved instance of a private SymPy class (P = _pure_key_dict())."""
+    value = globs.get(source) if source.isidentifier() else None
+    cls = type(value)
+    return (value is not None and not isinstance(value, type) and (cls.__module__ or "").startswith("sympy.")
+            and re.match(r"_[A-Za-z]", cls.__name__) is not None)
+
+
 # public SymPy functions and methods that the paths opened by resolve_callee and the projections reach and
 # that symjs does not have or that take Python callables
 UNREPLAYED_CALLS = {
@@ -3311,6 +3319,10 @@ def main(dst, baseline_path=None, refresh=False, only=()):
                     detail = private_member_detail(record, globs)
                 if reason is None and bound is None and private_receiver(record.get("selfSrc", ""), globs):
                     # a method of a private class (_TensorDataLazyEvaluator.parse_data) or of a private call's result
+                    reason = "private-api"
+                    detail = private_member_detail(record, globs)
+                if reason is None and bound is None and private_instance(record.get("selfSrc", ""), globs):
+                    # a method or item of a saved instance of a private class (P = _pure_key_dict(); P[y])
                     reason = "private-api"
                     detail = private_member_detail(record, globs)
                 if reason is None and subject is None and re.match(r"_[A-Za-z]", record.get("selfSrc", "")):

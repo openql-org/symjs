@@ -534,6 +534,7 @@ it('converts the corpora', async () => {
       case 'new': return `new ${describe(n.cls, depth)}(${n.args.map(arg).join(', ')})`;
       case 'get': return `${depth > 2 ? '..' : describe(n.obj, depth + 1)}.${String(n.name)}`;
       case 'method': return `${depth > 2 ? '..' : describe(n.obj, depth + 1)}.${String(n.name)}(${n.args.map(arg).join(', ')})`;
+      case 'set': return `${depth > 2 ? '..' : describe(n.obj, depth + 1)}.${n.name} = ${arg(n.value)}`;
       default: return `param${n.index}`;
     }
   };
@@ -621,6 +622,9 @@ it('converts the corpora', async () => {
         p.count(r);
         const e = p.expr(r);
         p.helpers.add('attributeAbsent');
+        // the test passes when the attribute is absent, whichever error its getter throws
+        const object = tr.valueAt.get(receiver);
+        if (object !== undefined) passing = tr.quiet(() => helpers.attributeAbsent(object, attribute));
         body = p.finish([...p.lines, `expect(attributeAbsent(${e}, ${P.quote(attribute)})).toBe(true);`]);
       } else if (c.raises !== undefined) {
         // the call that is expected to raise: the one that threw, or for a case that did not raise, the last call;
@@ -916,7 +920,10 @@ it('converts the corpora', async () => {
         // and the steps of an iterator before the step that the test reads (the second next(e))
         const read = new Set<TraceNode>();
         const step = (n: TraceNode): boolean => iterated === undefined && n.k === 'method' && n.name === 'next' && !read.has(n.obj) && !(p.used(n) && read.add(n.obj));
-        for (const r of tr.results) if (r.node.k === 'method' && (step(r.node) || r.value === undefined) && (p.uses_(r.node.obj) || r.node.obj.k === 'ref')) p.effect(r.node);
+        for (const r of tr.results) {
+          if (r.node.k === 'method' && (step(r.node) || r.value === undefined) && (p.uses_(r.node.obj) || r.node.obj.k === 'ref')) p.effect(r.node);
+          else if (r.node.k === 'set' && p.uses_(r.node.obj)) p.effect(r.node);
+        }
         // an in-place function (ddm_irref(a)) whose result is the argument it wrote into: the call is made first
         let written: string | undefined;
         if (c.mutatedArgument !== undefined) {

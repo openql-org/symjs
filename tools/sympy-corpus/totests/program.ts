@@ -119,6 +119,13 @@ export class Program {
 
   /** A call made for its effect on an object the program uses (a mutating method returning nothing). */
   effect(n: Node): void {
+    if (n.k === 'set') {
+      // an assignment to an attribute of an object the program uses
+      this.uses.set(n.obj, (this.uses.get(n.obj) ?? 0) + 2);
+      this.count(n.value);
+      this.lines.push(`${this.indent}${member(this.node(n.obj), n.name)} = ${this.expr(n.value)};`);
+      return;
+    }
     if (n.k !== 'method') return;
     // the receiver is bound to a constant so that the effect applies to the same object
     this.uses.set(n.obj, (this.uses.get(n.obj) ?? 0) + 2);

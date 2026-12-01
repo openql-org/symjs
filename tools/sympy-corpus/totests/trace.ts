@@ -17,6 +17,7 @@ export type Node =
   | { k: 'new'; cls: Node; args: unknown[] }
   | { k: 'get'; obj: Node; name: string | symbol }
   | { k: 'method'; obj: Node; name: string | symbol; args: unknown[] }
+  | { k: 'set'; obj: Node; name: string; value: unknown }
   | { k: 'param'; fn: CallbackInfo; index: number };
 
 /** A function that the replay passed into the library (a callback). */
@@ -506,6 +507,13 @@ const handler: ProxyHandler<object> = {
     // the item of an iterator step is a result too: the test reads it from the step, not from where it was made
     if (prop === 'value' && typeof Reflect.get(target, 'done') === 'boolean') results.push({ node: n, value: v });
     return wrapOut(v, n);
+  },
+  set(target, prop, value) {
+    // an attribute that the replay assigns to a library object (astr.labelDisplacement = '>') is an effect on it
+    const self = nodeOf.get(target);
+    const done = Reflect.set(target, prop, unwrap(value), target);
+    if (done && self !== undefined && self.k !== 'ref' && depth === 0 && typeof prop === 'string') results.push({ node: note({ k: 'set', obj: self, name: prop, value: snap(value) }), value: undefined });
+    return done;
   },
   apply(target, thisArg, args) {
     const self = nodeOf.get(target);

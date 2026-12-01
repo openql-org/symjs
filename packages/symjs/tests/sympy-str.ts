@@ -82,7 +82,7 @@ function algebraicPolyElement(v: sj.PolyElement, K: sj.AlgebraicField): string {
 function format(v: unknown, kinds: Kinds): string {
   if (v instanceof sj.PolyElement && v.ring.domain instanceof sj.AlgebraicField) return algebraicPolyElement(v, v.ring.domain);
   if (v instanceof sj.Expr) return sj.str(v);
-  if (v instanceof sj.AlgebraicNumber) return sj.str(v.asExpr());
+  if (v instanceof sj.AlgebraicNumber) return sj.str(v.asExpr(v.alias));
   if (v === 'unknown' || v === null || v === undefined || sj.isNoMatch(v) || sj.isUnsolved(v)) return 'None';
   if (v instanceof Error) return v.message;
   if (Array.isArray(v)) {
@@ -176,6 +176,8 @@ export function pyItems(v: unknown): unknown[] {
 export function pyLen(v: unknown): number {
   if (typeof v === 'string' || Array.isArray(v)) return v.length;
   if (v instanceof Map || v instanceof Set) return v.size;
+  // Python's len() of an N-dimensional array is the number of its entries; its iteration gives the rows
+  if (v instanceof sj.NDimArray) return v.length;
   if (typeof v === 'object' && v !== null && !(Symbol.iterator in v)) {
     const n: unknown = Reflect.get(v, 'length');
     if (typeof n === 'number') return n;
