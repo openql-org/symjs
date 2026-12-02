@@ -24,11 +24,12 @@ import {
   closestPoints,
   convexHull,
   farthestPoints,
+  findSymbol,
   idiff,
   intersection,
 } from '../../src/geometry';
 import type { GeometryEntity, PointNode } from '../../src/geometry';
-import { find, rationalOf } from '../../src/geometry/util';
+import { rationalOf } from '../../src/geometry/util';
 
 const s = (e: unknown): string =>
   Array.isArray(e) ? `[${e.map(s).join(', ')}]` : e instanceof Set ? `{${[...e].map((p: PointNode[]) => `(${p.map(String).join(', ')})`).sort().join(', ')}}` : String(e);
@@ -159,10 +160,10 @@ describe('similarity and coplanarity', () => {
 
   it('helpers', () => {
     const e = parse('x + y');
-    expect(s(find('x', e))).toBe('x');
-    expect(s(find(new Sym('y'), e))).toBe('y');
-    expect(() => find('z', e)).toThrow('could not find z');
-    expect(() => find('x', e.add(new Sym('x', { real: true })))).toThrow('ambiguous x');
+    expect(s(findSymbol('x', e))).toBe('x');
+    expect(s(findSymbol(new Sym('y'), e))).toBe('y');
+    expect(() => findSymbol('z', e)).toThrow('could not find z');
+    expect(() => findSymbol('x', e.add(new Sym('x', { real: true })))).toThrow('ambiguous x');
     expect(s(rationalOf(0.1))).toBe('3602879701896397/36028797018963968');
   });
 });

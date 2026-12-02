@@ -601,10 +601,14 @@ describe("sympy/printing/tests/test_str.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // a result object that did not come from the library
-  //   assert str(f) == "f"
-  //   => f
-  it.todo("test_Function:161");
+  it("test_Function:161", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(pyStr(SymFunction('f', { assumptions: {} }))).toBe('f');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_Function:162", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);

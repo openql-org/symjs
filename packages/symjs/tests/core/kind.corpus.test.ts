@@ -35,10 +35,6 @@ describe("doctests of sympy.core.kind", () => {
     const x = new Sym('x');
     expect(sympyStr(kindOf(add(1, x)))).toBe('NumberKind');
   });
-  // argument type Expr (sympy.core.expr): the abstract base class has no instances in symjs
-  //   Expr().kind
-  //   => UndefinedKind
-  it.todo("Expr().kind");
 });
 
 describe("sympy/core/tests/test_kind.py", () => {

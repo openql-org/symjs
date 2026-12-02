@@ -158,6 +158,12 @@
   },
   {
    "module": "sympy.utilities.iterables",
+   "src": "set(sift(args, lambda x: x.is_rational).keys())",
+   "reason": "not-exported-api",
+   "detail": "builtins.dict.keys: a method of a Python dict"
+  },
+  {
+   "module": "sympy.utilities.iterables",
    "src": "type(uniq(dat)) in (list, tuple)",
    "reason": "non-call-expression",
    "detail": "Python membership (in) of the result in a Python collection of alternatives"
@@ -167,6 +173,12 @@
    "src": "list(variations([0, 1], 3, repetition=True))[:4]",
    "reason": "non-call-expression",
    "detail": "a Python slice of the Python list of a result"
+  },
+  {
+   "module": "sympy.utilities.lambdify",
+   "src": "sorted(namespace.keys())",
+   "reason": "private-api",
+   "detail": "sympy.utilities.lambdify._imp_namespace: its result"
   },
   {
    "module": "sympy.utilities.lambdify",

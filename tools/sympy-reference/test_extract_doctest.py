@@ -849,6 +849,39 @@ class ExtractTests(unittest.TestCase):
         omitted, = corpus['extraction']['omitted']
         self.assertEqual(omitted['detail'], 'builtins.list: the iterator was advanced before the call')
 
+    def test_design_differences_and_values_of_private_or_python_calls_are_omitted(self):
+        corpus = self.extract_examples('''
+            >>> from sympy import Expr, Predicate, Q, Integer, Function, sift, pi, E
+            >>> from sympy.utilities.lambdify import implemented_function, _imp_namespace
+            >>> from sympy.abc import x
+            >>> f = implemented_function(Function('f'), lambda x: x+1)
+            >>> namespace = _imp_namespace(f(x))
+            >>> sorted(namespace.keys())
+            ['f']
+            >>> set(sift([Integer(1), pi, E - pi], lambda x: x.is_rational).keys())
+            {False, True, None}
+            >>> Expr().kind
+            UndefinedKind
+            >>> Q.P = Predicate("P")
+            >>> Q.P.register(Integer)(lambda expr, assump: True)
+            Traceback (most recent call last):
+              ...
+            TypeError: <class 'sympy.assumptions.assume.UndefinedPredicate'> cannot be dispatched.
+            >>> namespace = sift([1, 2], lambda x: x > 1)
+            >>> sorted(namespace.keys())
+            [False, True]
+        ''', 'sympy.utilities.iterables')
+        omitted = [(o['src'], o['reason'], o.get('detail')) for o in corpus['extraction']['omitted'] if o['reason'] != 'statement-or-setup']
+        self.assertEqual(omitted, [
+            ('sorted(namespace.keys())', 'private-api', 'sympy.utilities.lambdify._imp_namespace: its result'),
+            ('set(sift([Integer(1), pi, E - pi], lambda x: x.is_rational).keys())', 'not-exported-api', 'builtins.dict.keys: a method of a Python dict'),
+            ('Expr().kind', 'design-difference', 'Expr (sympy.core.expr): ' + extract.ABSTRACT_DETAIL),
+            ('Q.P.register(Integer)(lambda expr, assump: True)', 'design-difference', extract.UNDEFINED_PREDICATE_DETAIL),
+            # a name assigned again no longer holds the private result
+            ('sorted(namespace.keys())', 'not-exported-api', 'builtins.sorted: Python ordering of items other than integers or strings'),
+        ])
+        self.assertFalse(extract.undefined_predicate('undefined_name', {}))
+
     def test_callees_resolve_to_their_defining_module_or_get_a_detail(self):
         corpus = self.extract_examples('''
             >>> from sympy import poly, Function, lambdify, sin, pi

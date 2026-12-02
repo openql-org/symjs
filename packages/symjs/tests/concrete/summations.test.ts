@@ -6,11 +6,11 @@
 // Sums, products and their convergence. Expected values are the str() forms printed by SymPy 1.14; where P is
 // parse with p a positive, q a negative and r a real symbol, Pplain is plain parse.
 
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { Concrete, Product, Sum, Sym, doit, eulerMaclaurin, isAbsolutelyConvergent, isConvergent, oo, parse, product, reverseOrder, subs, summation } from '../../src';
 import * as sj from '../../src';
 import { Expr } from '../../src/core/nodes';
-import { summationHooks } from '../../src/concrete/summations';
+import { convergenceTools, summationHooks } from '../../src/concrete/summations';
 import { NoMatchResult } from '../../src/core/truth';
 
 const Pplain = parse;
@@ -336,6 +336,8 @@ describe('summations: convergence tests reached late', () => {
     expect(String(isConvergent(concExpr(Product(Pplain('f(k)'), [k, 1, oo]))))).toBe('unknown');
     expect(String(isConvergent(concExpr(Sum(Pplain('f(k)'), [k, Pplain('-oo'), oo]))))).toBe('unknown');
     expect(String(isConvergent(concExpr(Sum(Pplain('1/(k*(log(k)**2 + 1))'), [k, 1, oo]))))).toBe('unknown');
+    // a sum with an undecided term is undecided
+    expect(String(isConvergent(concExpr(Sum(Pplain('1/(k*(log(k)**2 + 1)) + 1/k**2'), [k, 1, oo]))))).toBe('unknown');
   });
   it('does not take an O(1/log(k)) bound for divergence', () => {
     // SymPy 1.14 gives False, but sin(k)/log(k) converges by the Dirichlet test
@@ -633,6 +635,38 @@ describe('the root test (SymPy Sum.is_convergent)', () => {
     const n = new Sym('n', { integer: true });
     expect(isConvergent(concExpr(Sum(sj.pow(sj.S.Half, sj.floor(sj.mul(n, sj.S.Half))), [n, 1, oo])))).toBe(true);
   });
+});
+
+describe('convergence tests after an earlier limit is not found (SymPy limit_seq gives None)', () => {
+  const k1 = new Sym('k', { integer: true, positive: true });
+  /** isConvergent of Sum(src, (k, 1, oo)) while limit_seq finds no limit where it would give one of `missing`. */
+  const withoutLimits = (src: string, missing: string[]): unknown => {
+    const original = convergenceTools.limitSeq;
+    const spy = vi.spyOn(convergenceTools, 'limitSeq').mockImplementation((e, n) => {
+      const v = original?.(e, n);
+      return v !== undefined && missing.includes(String(v)) ? undefined : v;
+    });
+    try {
+      return isConvergent(concExpr(Sum(parse(src, { locals: { k: k1 } }), [k1, 1, oo])));
+    } finally {
+      spy.mockRestore();
+    }
+  };
+  it("decides divergence by Raabe's test when k*f has no limit", () => {
+    expect(withoutLimits('gamma(k + 1/2)/gamma(k + 1)', ['oo'])).toBe(false);
+  });
+  it("goes on past Raabe's test without its limit", () => {
+    expect(String(withoutLimits('gamma(k + 1/2)/gamma(k + 1)', ['oo', '1/2']))).toBe('unknown');
+  });
+  it('decides divergence by the root test when the terms and their ratio have no limit', () => {
+    expect(withoutLimits('3**k/(2 + (-1)**k)', ['oo'])).toBe(false);
+  });
+  it('applies the integral test after the maximum of the terms', () => {
+    expect(withoutLimits('k*exp(-sqrt(k))', ['oo'])).toBe(true);
+  });
+  it('bounds an oscillating factor whose limit is an interval (SymPy 1.14 gives True)', () => {
+    expect(isConvergent(concExpr(Sum(parse('sin(k)/(k*log(k)**2)', { locals: { k: k1 } }), [k1, 2, oo])))).toBe(true);
+  }, 60_000);
 });
 
 it('extracts central scalar factors from constant noncommutative products', () => {

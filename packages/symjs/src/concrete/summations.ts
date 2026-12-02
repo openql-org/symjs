@@ -1000,7 +1000,10 @@ export function sumIsConvergent(c: Concrete): boolean | undefined {
     if (l !== undefined && !(l instanceof Rational && l.isOne)) return false;
     return sumIsConvergent(new Concrete('Sum', [log(f0), ...c.args.slice(1)]));
   }
-  return sumTestsConvergence(xreplace(impl.simplify(f0), [[k0, k]]), k, a, b);
+  const decided = sumTestsConvergence(xreplace(impl.simplify(f0), [[k0, k]]), k, a, b);
+  // a sum of convergent series converges ((-1)**k/k + 1/k**2, where SymPy raises NotImplementedError)
+  if (decided === undefined && f0 instanceof Add && f0.args.every((t) => sumIsConvergent(new Concrete('Sum', [t, k0, a, b])) === true)) return true;
+  return decided;
 }
 
 /** Hooks of modules that import this one: the limit of a sequence and the monotonicity and root solvers. */
@@ -1134,28 +1137,27 @@ function sumTestsConvergence(f: Expr, k: Sym, a: Expr, b: Expr): boolean | undef
     const args = order.args;
     const m = new Dummy('m', { integer: true });
     for (let size = 1; size < args.length; size++) {
-      for (const chosen of combinations(args.length, size)) {
+      for (const chosen of combinations(args.length, size, 0)) {
         const an = mul(...chosen.map((i) => at(args, i)));
         const bn = mul(...args.filter((_, i) => !chosen.includes(i)));
         if (decreasing(an, iv) === true) {
           const partial = seqLimit(doitConcrete(new Concrete('Sum', [bn, k, inf(iv), m])), m);
           if (partial !== undefined && fact(partial, 'finite') === true) return true;
         }
+        // a bounded factor (an accumulation interval with finite endpoints is finite)
         const bound = seqLimit(an, k);
-        const ab = defined(impl.accumBounds, 'accumBounds');
-        const bounded = bound !== undefined && (fact(bound, 'finite') === true || (ab.is(bound) && fact(add(...ab.bounds(bound).map((v, i) => (i === 0 ? mul(-1, v) : v))), 'finite') === true));
-        if (bounded && sumIsAbsolutelyConvergent(new Concrete('Sum', [bn, k, a, b])) === true) return true;
+        if (bound !== undefined && fact(bound, 'finite') === true && sumIsAbsolutelyConvergent(new Concrete('Sum', [bn, k, a, b])) === true) return true;
       }
     }
   }
   return undefined;
 }
 
-/** The index sets of size r out of 0..n-1 in lexicographic order (itertools.combinations). */
-function combinations(n: number, r: number): number[][] {
+/** The index sets of size r out of start..n-1 in lexicographic order (itertools.combinations). */
+function combinations(n: number, r: number, start: number): number[][] {
   if (r === 0) return [[]];
   const out: number[][] = [];
-  for (let i = 0; i <= n - r; i++) for (const rest of combinations(n - i - 1, r - 1)) out.push([i, ...rest.map((j) => j + i + 1)]);
+  for (let i = start; i <= n - r; i++) for (const rest of combinations(n, r - 1, i + 1)) out.push([i, ...rest]);
   return out;
 }
 

@@ -303,8 +303,21 @@ export function zassenhaus(f0: P): P[] {
   while (2 * size <= remaining.length) {
     let found = false;
     const idx = Array.from({ length: size }, (_, i) => i);
-    for (;;) {
+    /** The next combination of `size` factors, or false after the last one. */
+    const advance = (): boolean => {
+      let i = size - 1;
+      while (i >= 0 && idx[i] === remaining.length - size + i) i--;
+      if (i < 0) return false;
+      idx[i] = at(idx, i) + 1;
+      for (let j = i + 1; j < size; j++) idx[j] = at(idx, j - 1) + 1;
+      return true;
+    };
+    do {
       const lcr = at(trim(rest), -1);
+      // the constant term of lc*product is (lc/lc(h))*h(0) for a factor h, which divides lc*rest(0)
+      // (SymPy dup_zz_zassenhaus tests it before forming the product)
+      const tc = sym(idx.reduce((acc, i) => mod(acc * at(at(remaining, i), 0), m), mod(lcr, m)));
+      if (tc !== 0n && (lcr * at(rest, 0)) % tc !== 0n) continue;
       const prod = idx.reduce((acc, i) => pmul(acc, at(remaining, i), m), [mod(lcr, m)] as P);
       const cand = primitivePart(prod.map(sym));
       // cand has the degree of the (nonempty) product of monic factors
@@ -316,13 +329,7 @@ export function zassenhaus(f0: P): P[] {
         found = true;
         break;
       }
-      // next combination
-      let i = size - 1;
-      while (i >= 0 && idx[i] === remaining.length - size + i) i--;
-      if (i < 0) break;
-      idx[i] = at(idx, i) + 1;
-      for (let j = i + 1; j < size; j++) idx[j] = at(idx, j - 1) + 1;
-    }
+    } while (advance());
     if (!found) size++;
   }
   out.push(primitivePart(rest));

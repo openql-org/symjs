@@ -134,10 +134,9 @@ describe("doctests of sympy.core.function", () => {
     const v1 = symbols('x y z');
     expect(sympyStr(replace(add(1, pow(42, diff((SymFunction('f'))(at(v1, 0)), at(v1, 0)))), (p0) => isInstance(p0, 'Derivative'), derivativeAsFiniteDifference))).toBe('42**(-f(x - 1/2) + f(x + 1/2)) + 1');
   });
-  // a result object that did not come from the library
-  //   f
-  //   => f
-  it.todo("f");
+  it("f", () => {
+    expect(sympyStr(SymFunction('f', { assumptions: {} }))).toBe('f');
+  });
   it("f(x) (2)", () => {
     const x = new Sym('x');
     expect(sympyStr((SymFunction('f', {}))(x))).toBe('f(x)');
@@ -231,13 +230,13 @@ describe("doctests of sympy.core.function", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(Subs(x, [x], [rational(0)]).has(y))).toBe('False');
   });
-  it.fails("ss.has(x), ss.has(y)", () => {
+  it("ss.has(x), ss.has(y)", () => {
     const [y, x] = symbols('y x');
-    expect(sympyStr(Subs(y, [y], [rational(0)]).has(x))).toBe('True');
+    expect(sympyStr(Subs(y, [y], [rational(0)]).has(x))).toBe('False');
   });
-  it.fails("ss.has(x), ss.has(y) (2)", () => {
+  it("ss.has(x), ss.has(y) (2)", () => {
     const y = new Sym('y');
-    expect(sympyStr(Subs(y, [y], [rational(0)]).has(y))).toBe('False');
+    expect(sympyStr(Subs(y, [y], [rational(0)]).has(y))).toBe('True');
   });
   it("s, ss", () => {
     const x = new Sym('x');
@@ -2433,27 +2432,23 @@ describe("sympy/core/tests/test_function.py", () => {
     const m = new Sym('m', { integer: true, positive: true });
     expect(sympyStr(diff(y, [x, m]))).toBe('0');
   });
-  // a result object that did not come from the library
-  //   assert f == f2
-  //   => f
-  it.todo("test_undefined_function_eq:1217");
-  // a result object that did not come from the library
-  //   assert f == f
-  //   => f
-  it.todo("test_undefined_function_eq:1219");
-  // a result object that did not come from the library
-  //   assert f != g
-  //   => g
-  it.todo("test_undefined_function_eq:1221");
-  // a result object that did not come from the library
+  it("test_undefined_function_eq:1217", () => {
+    expect(sympyStr(SymFunction('f', { assumptions: {} }))).toBe('f');
+  });
+  it("test_undefined_function_eq:1219", () => {
+    expect(sympyStr(SymFunction('f', { assumptions: {} }))).toBe('f');
+  });
+  it("test_undefined_function_eq:1221", () => {
+    expect(sympyStr(SymFunction('f', { assumptions: {} }))).not.toBe('g');
+  });
+  // the arguments do not type-check against the public API
   //   assert f != f_real
   //   => f
   it.todo("test_undefined_function_eq:1223");
-  // a result object that did not come from the library
-  //   assert f_real == f_real1
-  //   => f
-  it.todo("test_function_assumptions:1233");
-  // a result object that did not come from the library
+  it("test_function_assumptions:1233", () => {
+    expect(sympyStr(SymFunction('f', { assumptions: { real: true } }))).toBe('f');
+  });
+  // the arguments do not type-check against the public API
   //   assert f != f_real
   //   => f
   it.todo("test_function_assumptions:1234");

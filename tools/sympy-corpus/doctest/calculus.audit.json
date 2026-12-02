@@ -392,6 +392,24 @@
   },
   {
    "module": "sympy.integrals.meijerint",
+   "src": "r[0]",
+   "reason": "private-api",
+   "detail": "sympy.integrals.meijerint._rewrite_saxena: its result"
+  },
+  {
+   "module": "sympy.integrals.meijerint",
+   "src": "r[1]",
+   "reason": "private-api",
+   "detail": "sympy.integrals.meijerint._rewrite_saxena: its result"
+  },
+  {
+   "module": "sympy.integrals.meijerint",
+   "src": "r[2]",
+   "reason": "private-api",
+   "detail": "sympy.integrals.meijerint._rewrite_saxena: its result"
+  },
+  {
+   "module": "sympy.integrals.meijerint",
    "src": "_split_mul((3*x)**s*sin(x**2)*x, x)",
    "reason": "private-api",
    "detail": "sympy.integrals.meijerint._split_mul"

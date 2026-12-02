@@ -9493,61 +9493,58 @@ describe("sympy/core/tests/test_arit.py", () => {
   it("test_suppressed_evaluation:1671", () => {
     expect(new Add([rational(0), rational(3), rational(2)]).equals(rational(6))).toBe(false);
   });
-  // a result object that did not come from the library
-  //   assert a.func is Add
-  //   => <class 'sympy.core.add.Add'>
-  it.todo("test_suppressed_evaluation:1672");
+  it("test_suppressed_evaluation:1672", () => {
+    expect(new Add([rational(0), rational(3), rational(2)]).func.prototype === Add.prototype).toBe(true);
+  });
   it("test_suppressed_evaluation:1673", () => {
     expect(sympyStr(new Add([rational(0), rational(3), rational(2)]).args, 't')).toBe('(0, 3, 2)');
   });
   it("test_suppressed_evaluation:1674", () => {
     expect(new Mul([rational(1), rational(3), rational(2)]).equals(rational(6))).toBe(false);
   });
-  // a result object that did not come from the library
-  //   assert b.func is Mul
-  //   => <class 'sympy.core.mul.Mul'>
-  it.todo("test_suppressed_evaluation:1675");
+  it("test_suppressed_evaluation:1675", () => {
+    expect(new Mul([rational(1), rational(3), rational(2)]).func.prototype === Mul.prototype).toBe(true);
+  });
   it("test_suppressed_evaluation:1676", () => {
     expect(sympyStr(new Mul([rational(1), rational(3), rational(2)]).args, 't')).toBe('(1, 3, 2)');
   });
   it("test_suppressed_evaluation:1677", () => {
     expect(Pow(rational(3), rational(2), { evaluate: false }).equals(rational(9))).toBe(false);
   });
-  // a result object that did not come from the library
-  //   assert c.func is Pow
-  //   => <class 'sympy.core.power.Pow'>
-  it.todo("test_suppressed_evaluation:1678");
+  it("test_suppressed_evaluation:1678", () => {
+    expect(new Pow(rational(3), rational(2)).func.prototype === Pow.prototype).toBe(true);
+  });
   it("test_suppressed_evaluation:1679", () => {
     expect(sympyStr(new Pow(rational(3), rational(2)).args, 't')).toBe('(3, 2)');
   });
-  // a result object that did not come from the library
-  //   assert c.doit(deep=False).func == Mul
-  //   => <class 'sympy.core.mul.Mul'>
-  it.todo("test_AssocOp_doit:1687");
+  it("test_AssocOp_doit:1687", () => {
+    const y = new Sym('y');
+    expect(new Mul([rational(2), y, y]).func.prototype === Mul.prototype).toBe(true);
+  });
   it("test_AssocOp_doit:1688", () => {
     const y = new Sym('y');
     expect(sympyStr(new Mul([rational(2), y, y]).args, 't')).toBe('(2, y, y)');
   });
-  // a result object that did not come from the library
-  //   assert c.doit().func == Mul
-  //   => <class 'sympy.core.mul.Mul'>
-  it.todo("test_AssocOp_doit:1689");
+  it("test_AssocOp_doit:1689", () => {
+    const y = new Sym('y');
+    expect(new Mul([rational(2), new Pow(y, rational(2))]).func.prototype === Mul.prototype).toBe(true);
+  });
   it("test_AssocOp_doit:1690", () => {
     const y = new Sym('y');
     expect(sympyStr(new Mul([rational(2), new Pow(y, rational(2))]).args, 't')).toBe('(2, y**2)');
   });
-  // a result object that did not come from the library
-  //   assert d.doit(deep=False).func == Pow
-  //   => <class 'sympy.core.power.Pow'>
-  it.todo("test_AssocOp_doit:1691");
+  it("test_AssocOp_doit:1691", () => {
+    const x = new Sym('x');
+    expect(new Pow(new Add([x, x]), rational(2)).func.prototype === Pow.prototype).toBe(true);
+  });
   it("test_AssocOp_doit:1692", () => {
     const x = new Sym('x');
     expect(sympyStr(new Pow(new Add([x, x]), rational(2)).args, 't')).toBe('(x + x, 2)');
   });
-  // a result object that did not come from the library
-  //   assert d.doit().func == Mul
-  //   => <class 'sympy.core.mul.Mul'>
-  it.todo("test_AssocOp_doit:1693");
+  it("test_AssocOp_doit:1693", () => {
+    const x = new Sym('x');
+    expect(new Mul([rational(4), new Pow(x, rational(2))]).func.prototype === Mul.prototype).toBe(true);
+  });
   it("test_AssocOp_doit:1694", () => {
     const x = new Sym('x');
     expect(sympyStr(new Mul([rational(4), new Pow(x, rational(2))]).args, 't')).toBe('(4, x**2)');
@@ -9772,7 +9769,8 @@ describe("sympy/core/tests/test_arit.py", () => {
     expect(sympyStr(expand(new Mul([x, new Pow(y, rational(-1)), new Pow(new Add([rational(1), y]), rational(-1))]), {}))).toBe('x/(y**2 + y)');
   });
   it("test_Mod:1831", () => {
-    expect(sympyStr(Mod)).toBe('Mod');
+    const x = new Sym('x');
+    expect(sympyStr(Mod(x, rational(1)).func)).toBe('Mod');
   });
   it("test_Mod:1832", () => {
     expect(sympyStr(Mod(pi, pi))).toBe('0');
@@ -9823,10 +9821,14 @@ describe("sympy/core/tests/test_arit.py", () => {
     expect(() => Mod(x, rational(0))).toThrow(RangeError);
   });
   it("test_Mod:1852", () => {
-    expect(sympyStr(Mod)).toBe('Mod');
+    const x = new Sym('x');
+    const m = new Sym('m', { integer: true, positive: true });
+    expect(sympyStr(Mod(new Pow(x, m), x).func)).toBe('Mod');
   });
   it("test_Mod:1853", () => {
-    expect(sympyStr(Mod)).toBe('Mod');
+    const k = new Sym('k', { integer: true });
+    const m = new Sym('m', { integer: true, positive: true });
+    expect(sympyStr(Mod(new Pow(k, new Mul([rational(-1), m])), k).func)).toBe('Mod');
   });
   it("test_Mod:1854", () => {
     const k = new Sym('k', { integer: true });
@@ -10352,7 +10354,8 @@ describe("sympy/core/tests/test_arit.py", () => {
     expect(sympyStr(Mod(new Add([rational(-5), new Mul([rational(-1), p])]), new Add([rational(-3), new Mul([rational(-1), p])])))).toBe('-2');
   });
   it("test_Mod:1909", () => {
-    expect(sympyStr(Mod)).toBe('Mod');
+    const p = new Sym('p', { positive: true });
+    expect(sympyStr(Mod(new Add([rational(1), p]), new Add([rational(-1), p])).func)).toBe('Mod');
   });
   it("test_Mod:1913", () => {
     const n = new Sym('n', { integer: true, positive: true });
@@ -10469,7 +10472,8 @@ describe("sympy/core/tests/test_arit.py", () => {
     expect(sympyStr(Mod(fn('factorial', [new Add([rational(2), n])]), n))).toBe('0');
   });
   it("test_Mod:1957", () => {
-    expect(sympyStr(Mod)).toBe('Mod');
+    const n = new Sym('n', { integer: true, positive: true });
+    expect(sympyStr(Mod(fn('factorial', [new Add([rational(4), n])]), new Add([rational(5), n])).func)).toBe('Mod');
   });
   it("test_Mod:1960", () => {
     expect(sympyStr(Mod(fn('factorial', [rational(18042)]), rational(18043)))).toBe('18042');

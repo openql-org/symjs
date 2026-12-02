@@ -8,30 +8,6 @@ import { Add, Mul, PolyRing, Pow, QQ, Sym, ZZ, add, funcFieldModgcd, modgcdBivar
 import { at, sympyMatches, sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.polys.modulargcd", () => {
-  it("hpq.trunc_ground(p) == hp", () => {
-    const [x, y] = symbols('x y');
-    expect(sympyStr(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(-1, mul(-1, pow(x, 2)), mul(y, pow(x, 3))), [])).equals(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(-1, mul(-1, pow(x, 2)), mul(y, pow(x, 3))), []))))).toBe('True');
-  });
-  it("hpq.trunc_ground(q) == hq", () => {
-    const [x, y] = symbols('x y');
-    expect(sympyStr(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(2, mul(-1, y, pow(x, 3)), mul(-2, x, pow(y, 2))), [])).equals(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(2, mul(-1, y, pow(x, 3)), mul(-2, x, pow(y, 2))), []))))).toBe('True');
-  });
-  it("hpq.trunc_ground(p) == hp (2)", () => {
-    const [x, y, z] = symbols('x y z');
-    expect(sympyStr(new PolyRing([x, y, z], ZZ, 'lex').fromExpr(xreplace(add(z, mul(3, pow(x, 4)), mul(-1, z, pow(y, 3))), [])).equals(new PolyRing([x, y, z], ZZ, 'lex').fromExpr(xreplace(add(z, mul(3, pow(x, 4)), mul(-1, z, pow(y, 3))), []))))).toBe('True');
-  });
-  it("hpq.trunc_ground(q) == hq (2)", () => {
-    const [x, y, z] = symbols('x y z');
-    expect(sympyStr(new PolyRing([x, y, z], ZZ, 'lex').fromExpr(xreplace(add(z, mul(-2, pow(x, 4))), [])).equals(new PolyRing([x, y, z], ZZ, 'lex').fromExpr(xreplace(add(z, mul(-2, pow(x, 4))), []))))).toBe('True');
-  });
-  it("hpq.trunc_ground(p) == hp (3)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(-1, mul(-1, pow(x, 3))), [])).equals(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(-1, mul(-1, pow(x, 3))), []))))).toBe('True');
-  });
-  it("hpq.trunc_ground(q) == hq (3)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(x, mul(-2, pow(x, 2)), mul(2, pow(x, 3))), [])).equals(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(x, mul(-2, pow(x, 2)), mul(2, pow(x, 3))), []))))).toBe('True');
-  });
   it("h == x + sqrt(2)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolyRing([x], QQ.algebraicField(pow(2, rational(1, 2))), 'lex').fromExpr(xreplace(add(x, pow(2, rational(1, 2))), [])).equals(new PolyRing([x], QQ.algebraicField(pow(2, rational(1, 2))), 'lex').fromExpr(xreplace(add(x, pow(2, rational(1, 2))), []))))).toBe('True');

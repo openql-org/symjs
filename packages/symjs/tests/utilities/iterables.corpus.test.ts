@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { MyOp, charGenerator, ge, isRationalKey, len, modTwo, negative } from '../sympy-checks';
-import { Dummy, Float, GeneratorType, Lambda, Matrix, Mod, Mul, RGSEnum, RGSUnrank, Rational, S, Sym, asBaseExp, binaryPartitions, capture, commonPrefix, commonSuffix, connectedComponents, dictMerge, exp, flatten, fn, generateBell, generateDerangements, generateInvolutions, generateOrientedForest, group, hasDups, hasVariety, ibin, iproduct, isPalindromic, isSequence, iterable, kbins, leastRotation, minlex, mul, multiset, multisetCombinations, multisetDerangements, multisetPartitions, multisetPermutations, necklaces, numberedSymbols, orderedPartitions, partitions, permuteSigns, pi, postfixes, pow, pprintUseUnicode, prefixes, pretty, printNonzero, rational, reshape, rotateLeft, rotateRight, rotations, runs, sequencePartitions, sequencePartitionsEmpty, sift, signedPermutations, sqrt, stronglyConnectedComponents, subsets, symbols, take, topologicalSort, unflatten, uniq, variations } from '../../src';
+import { Dummy, E, Float, GeneratorType, Lambda, Matrix, Mod, Mul, Q, RGSEnum, RGSUnrank, Rational, S, Sym, add, asBaseExp, ask, binaryPartitions, capture, commonPrefix, commonSuffix, connectedComponents, dictMerge, exp, flatten, fn, generateBell, generateDerangements, generateInvolutions, generateOrientedForest, group, hasDups, hasVariety, ibin, iproduct, isPalindromic, isSequence, iterable, kbins, leastRotation, minlex, mul, multiset, multisetCombinations, multisetDerangements, multisetPartitions, multisetPermutations, necklaces, numberedSymbols, orderedPartitions, partitions, permuteSigns, pi, postfixes, pow, pprintUseUnicode, prefixes, pretty, printNonzero, rational, reshape, rotateLeft, rotateRight, rotations, runs, sequencePartitions, sequencePartitionsEmpty, sift, signedPermutations, sqrt, stronglyConnectedComponents, subsets, symbols, take, topologicalSort, unflatten, uniq, variations } from '../../src';
 import { at, pyItems, sympyMatches, sympyStr, text } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
@@ -544,14 +544,9 @@ describe("doctests of sympy.utilities.iterables", () => {
   it("sift(Tuple(1, pi), lambda x: x.is_rational, binary=True)", () => {
     expect(sympyStr(sift([S.One, pi], isRationalKey, { binary: true }), 't')).toBe('([1], [pi])');
   });
-  // a callback whose invocations return different values
-  //   sift(args, lambda x: x.is_rational, binary=True)
-  //   => None
-  it.todo("sift(args, lambda x: x.is_rational, binary=True)");
-  // a result object that did not come from the library
-  //   set(sift(args, lambda x: x.is_rational).keys())
-  //   => {False, True, None}
-  it.todo("set(sift(args, lambda x: x.is_rational).keys())");
+  it("sift(args, lambda x: x.is_rational, binary=True)", () => {
+    expect(() => sift([1, pi, add(E, mul(-1, pi))], (p0) => ask(Q.rational(p0)), { binary: true })).toThrow(RangeError);
+  });
   it("list(signed_permutations((0, 1, 2)))", () => {
     expect(sympyStr(pyItems(signedPermutations([0, 1, 2])), 'ltttttttttttttttttttttttt')).toBe('[(0, 1, 2), (0, -1, 2), (0, 1, -2), (0, -1, -2), (0, 2, 1), (0, -2, 1), (0, 2, -1), (0, -2, -1), (1, 0, 2), (-1, 0, 2), (1, 0, -2), (-1, 0, -2), (1, 2, 0), (-1, 2, 0), (1, -2, 0), (-1, -2, 0), (2, 0, 1), (-2, 0, 1), (2, 0, -1), (-2, 0, -1), (2, 1, 0), (-2, 1, 0), (2, -1, 0), (-2, -1, 0)]');
   });
@@ -588,10 +583,9 @@ describe("doctests of sympy.utilities.iterables", () => {
   it("list(uniq(dat))", () => {
     expect(sympyStr(pyItems(uniq([1, 4, 1, 5, 4, 2, 1, 2])))).toBe('[1, 4, 5, 2]');
   });
-  // a value without provenance ([object Generator] )
-  //   list(uniq(x for x in dat))
-  //   => [1, 4, 5, 2]
-  it.todo("list(uniq(x for x in dat))");
+  it("list(uniq(x for x in dat))", () => {
+    expect(sympyStr(pyItems(uniq([1, 4, 1, 5, 4, 2, 1, 2].values())))).toBe('[1, 4, 5, 2]');
+  });
   it("list(uniq([[1], [2, 1], [1]]))", () => {
     expect(sympyStr(pyItems(uniq([[1], [2, 1], [1]])))).toBe('[[1], [2, 1]]');
   });
@@ -2093,10 +2087,9 @@ describe("sympy/utilities/tests/test_iterables.py", () => {
   //           [{4: 1}, {1: 1, 3: 1}, {2: 2}, {1: 2, 2: 1}, {1: 4}]
   //   => [{4: 1}, {1: 1, 3: 1}, {2: 2}, {1: 2, 2: 1}, {1: 4}]
   it.todo("test_uniq:713");
-  // a value without provenance ([object Generator] )
-  //   assert list(uniq(x % 2 for x in range(5))) == [0, 1]
-  //   => [0, 1]
-  it.todo("test_uniq:715");
+  it("test_uniq:715", () => {
+    expect(sympyStr(pyItems(uniq([0, 1, 0, 1, 0].values())))).toBe('[0, 1]');
+  });
   it("test_uniq:716", () => {
     expect(sympyStr(pyItems(uniq('a')))).toBe('[\'a\']');
   });

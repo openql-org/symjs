@@ -14,18 +14,6 @@ describe("doctests of sympy.integrals.meijerint", () => {
     const x = new Sym('x');
     expect(sympyStr(pyItems([[x, mul(new Pow(E, x), fn('sin', [x], { evaluate: false }))], [mul(x, new Pow(E, x)), fn('sin', [x], { evaluate: false })], [mul(x, fn('sin', [x], { evaluate: false })), new Pow(E, x)]]), 'lttttttttt')).toBe('[(x, exp(x)*sin(x)), (x*exp(x), sin(x)), (x*sin(x), exp(x))]');
   });
-  it("r[0]", () => {
-    const s = new Sym('s');
-    expect(sympyStr(mul(rational(1, 4), s, pow(pi, rational(-1, 2))))).toBe('s/(4*sqrt(pi))');
-  });
-  it("r[1]", () => {
-    const [t, s] = symbols('t s');
-    expect(sympyStr(meijerg([], [], [rational(-1, 2), rational(0)], [], mul(rational(1, 4), t, pow(s, 2))))).toBe('meijerg(((), ()), ((-1/2, 0), ()), s**2*t/4)');
-  });
-  it("r[2]", () => {
-    const [m, t] = symbols('m t');
-    expect(sympyStr(meijerg([], [], [mul(rational(1, 2), m)], [mul(rational(-1, 2), m)], mul(rational(1, 4), t)))).toBe('meijerg(((), ()), ((m/2,), (-m/2,)), t/4)');
-  });
   it("meijerint_definite(exp(-x**2), x, -oo, oo)", () => {
     const x = new Sym('x');
     expect(sympyMatches(meijerintDefinite(new Pow(E, mul(-1, pow(x, 2))), x, S.NegativeInfinity, oo), '(sqrt(pi), True)')).toBe(true);

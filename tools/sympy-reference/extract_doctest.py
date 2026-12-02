@@ -548,6 +548,14 @@ MODULES = {
 STATS_SAMPLING = {"sample", "sample_iter", "sampling_density", "sample_stochastic_process"}
 
 
+# an input class that symjs has no instances of (the reason recorded for such an input)
+ABSTRACT_DETAIL = "the abstract base class has no instances in symjs"
+# a method that SymPy defines to raise for an object that symjs makes usable: Q.P = Predicate("P") is an
+# UndefinedPredicate in SymPy, which cannot dispatch, and a symjs predicate that takes registered methods
+UNDEFINED_PREDICATE_DETAIL = ("sympy.assumptions.assume.UndefinedPredicate.register: a symjs Predicate(name) takes "
+                              "registered methods")
+
+
 def stats_public():
     """The public names of sympy.stats defined in the in-scope stats modules (MODULES), without the
     sampling functions."""
@@ -874,7 +882,7 @@ FIXTURE_ENCODER = ContextVar("fixture_encoder", default=None)
 def ser(o):
     """Keep an explicit marker when legacy serialization erases custom behavior."""
     if type(o) is sympy.NumberSymbol:
-        raise Unsupported("NumberSymbol (sympy.core.numbers): the abstract base class has no instances in symjs")
+        raise Unsupported("NumberSymbol (sympy.core.numbers): " + ABSTRACT_DETAIL)
     encoder = FIXTURE_ENCODER.get()
     if encoder is not None and (tree := encoder(o, ser)) is not None:
         return tree
@@ -952,12 +960,12 @@ UNPORTED_CLASSES = {
     ("sympy.core.facts", "FactRules"): "keeps only the tables derived from its rules, so the public constructor cannot rebuild it",
     ("sympy.ntheory.qs", "SievePolynomial"): "internal to the quadratic sieve and not exported by symjs",
     ("sympy.polys.rootisolation", "RealInterval"): "an isolating interval held by the private root cache",
-    ("sympy.polys.numberfields.modules", "Module"): "the abstract base class has no instances in symjs",
-    ("sympy.core.basic", "Atom"): "the abstract base class has no instances in symjs",
-    ("sympy.core.expr", "Expr"): "the abstract base class has no instances in symjs",
-    ("sympy.core.expr", "AtomicExpr"): "the abstract base class has no instances in symjs",
-    ("sympy.logic.boolalg", "Boolean"): "the abstract base class has no instances in symjs",
-    ("sympy.sets.sets", "Set"): "the abstract base class has no instances in symjs",
+    ("sympy.polys.numberfields.modules", "Module"): ABSTRACT_DETAIL,
+    ("sympy.core.basic", "Atom"): ABSTRACT_DETAIL,
+    ("sympy.core.expr", "Expr"): ABSTRACT_DETAIL,
+    ("sympy.core.expr", "AtomicExpr"): ABSTRACT_DETAIL,
+    ("sympy.logic.boolalg", "Boolean"): ABSTRACT_DETAIL,
+    ("sympy.sets.sets", "Set"): ABSTRACT_DETAIL,
     ("sympy.tensor.array.expressions.array_expressions", "_EditArrayContraction"): "a private editing helper with no public counterpart",
     ("sympy.tensor.tensor", "_TensorManager"): "the global registry, mutated by earlier set_comm calls",
 }
@@ -2548,6 +2556,36 @@ def private_receiver(source, globs):
     return isinstance(value, (type, types.FunctionType, types.MethodType)) or match.group(0) not in globs
 
 
+def private_results(src, globs):
+    """The names that a statement assigns (and, of those, the ones it assigns the result of a private SymPy
+    function to, with that function: namespace = _imp_namespace(e))."""
+    try:
+        tree = ast.parse(src, mode="exec")
+    except SyntaxError:
+        return set(), {}
+    assigned, private = set(), {}
+    for node in ast.walk(tree):
+        targets = node.targets if isinstance(node, ast.Assign) else [node.target] if isinstance(node, (ast.AugAssign, ast.AnnAssign, ast.For)) else []
+        names = [n.id for t in targets for n in ast.walk(t) if isinstance(n, ast.Name)]
+        assigned.update(names)
+        if isinstance(node, ast.Assign) and isinstance(node.value, ast.Call) and isinstance(node.value.func, ast.Name):
+            fn = node.value.func.id
+            value = globs.get(fn)
+            if (re.match(r"_[A-Za-z]", fn) and isinstance(value, types.FunctionType)
+                    and (getattr(value, "__module__", None) or "").startswith("sympy.")):
+                private.update({name: callable_origin(value) for name in names})
+    return assigned, private
+
+
+def undefined_predicate(source, globs):
+    """Whether the receiver is a predicate made by Predicate(name) (SymPy UndefinedPredicate)."""
+    from sympy.assumptions.assume import UndefinedPredicate
+    try:
+        return isinstance(eval(source, globs), UndefinedPredicate)
+    except Exception:
+        return False
+
+
 def private_instance(source, globs):
     """Whether the receiver is a saved instance of a private SymPy class (P = _pure_key_dict())."""
     value = globs.get(source) if source.isidentifier() else None
@@ -2594,8 +2632,9 @@ def replay_gap(record, call, globs, result):
         if isinstance(receiver, DiophantineSolutionSet):
             return ("sympy.solvers.diophantine.diophantine.DiophantineSolutionSet: the corpus records the solution set "
                     "without its symbols and parameters")
-        if type(receiver) in (set, frozenset, list, tuple, str, int) and not record.get("synthetic"):
-            return f"builtins.{type(receiver).__name__}{record['fn']}: a method of a Python {type(receiver).__name__}"
+        if type(receiver) in (set, frozenset, list, tuple, str, int, dict, defaultdict) and not record.get("synthetic"):
+            kind = "dict" if isinstance(receiver, dict) else type(receiver).__name__
+            return f"builtins.{kind}{record['fn']}: a method of a Python {kind}"
     if isinstance(result, (list, tuple)) and "DMP_Python(" in repr(result):
         return "builtins.list: the items print as SymPy's internal DMP representation"
     return None
@@ -3033,6 +3072,8 @@ def main(dst, baseline_path=None, refresh=False, only=()):
             displayed = None
             failed_setup = None
             bindings = {}
+            # the saved results of private functions: name -> the function
+            private_saved = {}
             # iterators that consecutive next(saved) examples drew from: id -> (iterator, items drawn)
             drawn = {}
             for ex in derive.examples(test, modname, globs, extra_public):
@@ -3080,6 +3121,8 @@ def main(dst, baseline_path=None, refresh=False, only=()):
                 except SyntaxError:
                     bindings = {}
                     omit("statement-or-setup", modname, ex, getattr(ex, "detail", None))
+                    assigned, private = private_results(statement or src, globs)
+                    private_saved = {k: v for k, v in private_saved.items() if k not in assigned} | private
                     # statements (assignments, imports): just execute
                     try:
                         signal.alarm(ALARM_SECONDS)
@@ -3331,6 +3374,11 @@ def main(dst, baseline_path=None, refresh=False, only=()):
                     # a method or item of a saved instance of a private class (P = _pure_key_dict(); P[y])
                     reason = "private-api"
                     detail = private_member_detail(record, globs)
+                saved = re.match(r"\w+", record.get("selfSrc", ""))
+                if reason is None and bound is None and saved is not None and saved.group(0) in private_saved:
+                    # a method or item of the saved result of a private function
+                    reason = "private-api"
+                    detail = private_saved[saved.group(0)] + ": its result"
                 if reason is None and subject is None and re.match(r"_[A-Za-z]", record.get("selfSrc", "")):
                     subject = private_member_detail(record, globs)
                 if reason is None and projection is not None:
@@ -3351,6 +3399,9 @@ def main(dst, baseline_path=None, refresh=False, only=()):
                     continue
                 if reason:
                     omit(reason, modname, ex, detail)
+                    continue
+                if raises is not None and record.get("fn") == ".register" and undefined_predicate(record.get("selfSrc", ""), globs):
+                    omit("design-difference", modname, ex, UNDEFINED_PREDICATE_DETAIL)
                     continue
                 if raises is not None and (detail := python_raise_detail(record, call, globs)):
                     omit("python-runtime-api", modname, ex, detail)
@@ -3373,6 +3424,9 @@ def main(dst, baseline_path=None, refresh=False, only=()):
                 except Unsupported as e:
                     if subject is not None:
                         omit("not-exported-api", modname, ex, unserialized_detail(subject, e))
+                        continue
+                    if str(e).endswith(ABSTRACT_DETAIL):
+                        omit("design-difference", modname, ex, str(e))
                         continue
                     # keep the case (it counts as a failure) so the rate is not inflated
                     skipped[str(e)] = skipped.get(str(e), 0) + 1

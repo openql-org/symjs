@@ -73,10 +73,23 @@ const EXPAND_MUL_SHALLOW = { deep: false, mul: true, multinomial: false, power_e
 export const rationalOf = (v: number): Expr => nsimplify(new Float(v), { rational: true, rationalConversion: 'exact' });
 
 /**
- * The free symbol of the equation that is x or is named x (SymPy find);
- * RangeError when there is none or several.
+ * Finds the free symbol of an equation that is the given symbol or has the given name.
+ *
+ * @param x - The symbol, or the name of the symbol.
+ * @param equation - The expression whose free symbols are searched.
+ * @returns The matching free symbol.
+ * @throws RangeError when no free symbol or more than one matches.
+ * @see SymPy `sympy.geometry.util.find`
+ * @example
+ * ```ts
+ * import { Dummy, findSymbol, symbols } from '@symjs/symjs';
+ *
+ * const [x] = symbols('x');
+ * findSymbol('x', x); // => x
+ * findSymbol('x', new Dummy('x')); // => _x
+ * ```
  */
-export function find(x: string | Sym, equation: Expr): Sym {
+export function findSymbol(x: string | Sym, equation: Expr): Sym {
   const xs = [...equation.freeSymbols()].filter((s) => s instanceof Sym).filter((i) => (typeof x === 'string' ? i.name === x : i.key === x.key));
   if (xs.length === 0) throw new RangeError(`could not find ${String(x)}`);
   if (xs.length !== 1) throw new RangeError(`ambiguous ${String(x)}`);

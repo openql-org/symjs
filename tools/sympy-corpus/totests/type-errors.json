@@ -56,6 +56,8 @@
  "sympy.core.tests.test_args:test_sympy__stats__stochastic_process_types__CountingProcess:1823 #0b2f3eb61c731a73fa30",
  "sympy.core.tests.test_expr:test_doit:759 #76c194548af825f4a589",
  "sympy.core.tests.test_expr:test_doit:760 #92b3669b2feea93a031b",
+ "sympy.core.tests.test_function:test_function_assumptions:1234 #0e2004676039d03aea8c",
+ "sympy.core.tests.test_function:test_undefined_function_eq:1223 #339ebeae4c48deec248a",
  "sympy.core.tests.test_operations:test_lattice_shortcircuit:34 #db752387845b11bc3616",
  "sympy.core.tests.test_rules:test_Transform:10 #6df06ff5d5220e405f5e",
  "sympy.core.tests.test_rules:test_Transform:8 #e7c848e6b16196a7dd8b",

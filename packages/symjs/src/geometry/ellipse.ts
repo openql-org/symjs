@@ -36,7 +36,7 @@ import type { PointInput } from './entity';
 import { GeometryError } from './exceptions';
 import { Point2DNode, PointNode, isOptions, newPoint, toInput, toPoint } from './point';
 import { Line, Line2DNode, LinearEntity, Ray2DNode, Segment, Segment2DNode } from './line';
-import { find, idiff, rationalOf } from './util';
+import { findSymbol, idiff, rationalOf } from './util';
 import { isNonRealNumber, solveEquations } from './solvehelp';
 
 const ex = new Dummy('ellipse_dummy', { real: true });
@@ -912,8 +912,8 @@ export function newCircle(...argsIn: unknown[]): GeometryEntity {
     const yName = symName(opts['y'], 'y');
     let equation = expand(first);
     if (equation instanceof Rel && equation.op === 'Eq') equation = add(equation.lhs, mul(-1, equation.rhs));
-    const x = find(xName, equation);
-    const y = find(yName, equation);
+    const x = findSymbol(xName, equation);
+    const y = findSymbol(yName, equation);
     const [a, b, c, d, e] = circleCoeffs(equation, x, y);
     if (same(a, 0) || same(b, 0) || !same(a, b)) throw new GeometryError('The given equation is not that of a circle.');
     const cx = mul(-1, c, pow(a, -1), S.Half);

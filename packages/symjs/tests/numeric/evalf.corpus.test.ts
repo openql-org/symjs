@@ -77,10 +77,6 @@ describe("doctests of sympy.core.evalf", () => {
 });
 
 describe("doctests of sympy.utilities.lambdify", () => {
-  // a result object that did not come from the library
-  //   sorted(namespace.keys())
-  //   => ['f', 'g']
-  it.todo("sorted(namespace.keys())");
   it("lambdastr(x, x**2)", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);

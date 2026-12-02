@@ -1197,7 +1197,6 @@
 {"fn":".kind","self":{"t":"Symbol","name":"x","assume":{}},"args":[],"kwargs":{},"category":"core","module":"sympy.core.kind","src":"x.kind","expected":"NumberKind"},
 {"fn":".kind","self":{"t":"Symbol","name":"y","assume":{"commutative":false}},"args":[],"kwargs":{},"category":"core","module":"sympy.core.kind","src":"Symbol('y', commutative=False).kind","expected":"UndefinedKind"},
 {"fn":".kind","self":{"t":"Add","args":[{"t":"Rational","p":"1","q":"1"},{"t":"Symbol","name":"x","assume":{}}]},"args":[],"kwargs":{},"category":"core","module":"sympy.core.kind","src":"(x+1).kind","expected":"NumberKind"},
-{"fn":".kind","unsupportedArg":"Expr (sympy.core.expr): the abstract base class has no instances in symjs","category":"core","module":"sympy.core.kind","src":"Expr().kind","expected":"UndefinedKind"},
 {"fn":"fuzzy_and","args":[{"t":"Iterator","items":[{"t":"Js","v":false},{"t":"Js","v":true}]}],"kwargs":{},"category":"core","module":"sympy.core.logic","src":"fuzzy_and(s.is_commutative for s in syms)","expected":"False"},
 {"fn":"fuzzy_and","args":[{"t":"Tuple","items":[{"t":"Js","v":false},{"t":"Js","v":true}],"list":true}],"kwargs":{},"category":"core","module":"sympy.core.logic","src":"fuzzy_and([s.is_commutative for s in syms])","expected":"False"},
 {"fn":"fuzzy_bool","args":[{"t":"Symbol","name":"x","assume":{}}],"kwargs":{},"category":"core","module":"sympy.core.logic","src":"fuzzy_bool(x), fuzzy_bool(None)","expected":"None"},

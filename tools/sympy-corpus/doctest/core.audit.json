@@ -1051,6 +1051,12 @@
    "detail": "private-attribute:_assumptions_orig"
   },
   {
+   "module": "sympy.core.kind",
+   "src": "Expr().kind",
+   "reason": "design-difference",
+   "detail": "Expr (sympy.core.expr): the abstract base class has no instances in symjs"
+  },
+  {
    "module": "sympy.core.logic",
    "src": "_fuzzy_group([False, False, True])",
    "reason": "private-api",

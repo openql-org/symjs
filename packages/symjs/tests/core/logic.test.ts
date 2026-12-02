@@ -59,6 +59,11 @@ describe('relations (SymPy test_relational)', () => {
     const complex = new Add([S.One, S.I]);
     expect(Eq(root, complex)).toBe(S.false);
     expect(Ne(complex, root)).toBe(S.true);
+    // a real multiple of the root, which has no numerical value here, and an imaginary number
+    expect(Eq(mul(2, root), S.I)).toBe(S.false);
+    expect(Ne(S.I, mul(2, root))).toBe(S.true);
+    // a number not known to be real with no imaginary part is compared further
+    expect(Eq(mul(2, root), sj.parse('li(2)'))).toBe(S.false);
     const close = new Add([S.One, mul(R(1, 10 ** 12), S.I)]);
     expect(Eq(root, close)).toBe(S.false);
     const complexPower = new sj.Pow(new Add([R(3), mul(-1, S.I)]), S.Two);

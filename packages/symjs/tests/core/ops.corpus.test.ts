@@ -1213,10 +1213,10 @@ describe("sympy/core/tests/test_power.py", () => {
     const x = new Sym('x');
     expect(new Pow(x, Float.fromPrec({ man: 1n, exp: 0n }, 53)).pow(new Float(2)).equals(new Pow(x, rational(2)))).toBe(false);
   });
-  // a result object that did not come from the library
-  //   assert ((x*y)**1.0).func is Pow
-  //   => <class 'sympy.core.power.Pow'>
-  it.todo("test_issue_6100_12942_4473:328");
+  it("test_issue_6100_12942_4473:328", () => {
+    const [x, y] = symbols('x y');
+    expect(new Pow(new Mul([x, y]), Float.fromPrec({ man: 1n, exp: 0n }, 53)).func.prototype === Pow.prototype).toBe(true);
+  });
   it("test_issue_6208:333", () => {
     expect(sympyStr(sqrt(new Pow(rational(33), new Mul([rational(9, 10), I]))))).toBe('-33**(9*I/20)');
   });

@@ -151,21 +151,28 @@ export class JsTable {
   }
 }
 
+/** The primitive items of the generators that the replay passes (a Python generator expression over a list). */
+export const ITERATOR_ITEMS = new WeakMap<object, readonly unknown[]>();
+
 /** A predicate lambda testing a SymPy is_* attribute (lambda e: e.is_Mul). */
 export class JsPred {
   constructor(readonly attr: string) {}
   test(e: Expr): boolean {
+    return this.answer(e) === true;
+  }
+  /** The attribute's value, with SymPy's None as the unknown answer of ask. */
+  answer(e: Expr): boolean | 'unknown' {
     switch (this.attr) {
       // the class tests are the library's isInstance (a generated test makes the same call)
       case 'is_Number': case 'is_Integer': case 'is_Rational': case 'is_Mul': case 'is_Add': case 'is_Pow': case 'is_Symbol': case 'is_Derivative': case 'is_Function':
         return sj.isInstance(e, this.attr.slice(3));
       case 'is_rational':
-        return sj.ask(sj.Q.rational(e)) === true;
+        return sj.ask(sj.Q.rational(e));
       case 'is_commutative':
         return e.isCommutative;
       default: {
         const predicate = this.attr.startsWith('is_') ? sj.Q[this.attr.slice(3)] : undefined;
-        if (predicate !== undefined) return sj.ask(predicate(e)) === true;
+        if (predicate !== undefined) return sj.ask(predicate(e));
         throw new Unsupported(`predicate ${this.attr}`);
       }
     }
@@ -8495,6 +8502,8 @@ export function pyEquals(a0: unknown, b0: unknown): boolean {
   if (a instanceof Map && b instanceof Map) return a.size === b.size && [...a].every(([k, x]) => [...b].some(([l, y]) => pyEquals(k, l) && pyEquals(x, y)));
   // the same class and arguments (the equals of a line or a plane is SymPy's equals: the same point set)
   if (a instanceof sj.GeometryEntity && b instanceof sj.GeometryEntity) return sympyChecks.basicEq(a, b);
+  // permutation groups compare their generators (the equals of a group is SymPy's equals: the same elements)
+  if (a instanceof sj.PermutationGroup && b instanceof sj.PermutationGroup) return sympyChecks.basicEq(a, b);
   if (Array.isArray(a) && Array.isArray(b)) return a.length === b.length && a.every((v, i) => pyEquals(v, b[i]));
   if (a instanceof sj.OrdinalNode && !(b instanceof sj.OrdinalNode) && typeof b !== 'number' && typeof b !== 'bigint') return false;
   if (a instanceof sj.OmegaPowerNode && !(b instanceof sj.OmegaPowerNode) && typeof b !== 'number' && typeof b !== 'bigint') return false;
@@ -8805,7 +8814,7 @@ const STATS_RENAMES: Record<string, string> = { E: 'expectation', probability: '
 const GROUP_RENAMES: Record<string, string> = { homomorphism: 'groupHomomorphism', rewrite: 'reidemeisterRewrite' };
 /** sympy.utilities names that symjs exports under another name (replace is the expression operation). */
 const UTILITIES_RENAMES: Record<string, string> = { replace: 'replaceString' };
-const CATEGORY_RENAMES: Readonly<Record<string, Record<string, string>>> = { vector: VECTOR_RENAMES, stats: STATS_RENAMES, combinatorics: GROUP_RENAMES, utilities: UTILITIES_RENAMES, sets: { SetExpr: 'SetExpression' } };
+const CATEGORY_RENAMES: Readonly<Record<string, Record<string, string>>> = { vector: VECTOR_RENAMES, stats: STATS_RENAMES, combinatorics: GROUP_RENAMES, utilities: UTILITIES_RENAMES, sets: { SetExpr: 'SetExpression' }, geometry: { find: 'findSymbol' } };
 export const camelIn = (n: string, category: string | undefined): string => CATEGORY_RENAMES[category ?? '']?.[n] ?? camel(n);
 // (an underscore before a capital is dropped too: solve_linear_system_LU -> solveLinearSystemLU)
 export const camel = (n: string): string => JS_GLOBAL_RENAMES[n] ?? n.replace(/_([a-zA-Z0-9])/g, (_m, ch: string) => ch.toUpperCase());
@@ -8855,10 +8864,15 @@ function toJs(v: unknown, numbers: boolean, inArray = false): unknown {
     const n = Number(v.p);
     return Number.isSafeInteger(n) ? n : v.p;
   }
-  if (v instanceof JsIterator) return (function* () {
-    for (const item of v.items) yield toJs(item, numbers, true);
-    if (v.prefix) throw new Unsupported('read beyond the observed iterator prefix');
-  })();
+  if (v instanceof JsIterator) {
+    const items = v.items.map((item) => toJs(item, numbers, true));
+    const iterator = (function* () {
+      yield* items;
+      if (v.prefix) throw new Unsupported('read beyond the observed iterator prefix');
+    })();
+    if (!v.prefix && items.every((x) => typeof x === 'number' || typeof x === 'bigint' || typeof x === 'string' || typeof x === 'boolean')) ITERATOR_ITEMS.set(iterator, items);
+    return iterator;
+  }
   if (v instanceof JsList || v instanceof JsTuple) return v.items.map((x) => toJs(x, numbers, true));
   if (v instanceof JsSet) return new Set(v.items.map((x) => toJs(x, numbers, true)));
   if (v instanceof JsDict) return new Map(v.entries.map(([k, x]) => [toJs(k, numbers, true), toJs(x, numbers, true)]));
@@ -10220,6 +10234,8 @@ function autoAdapter(c: Case): Adapter | undefined {
     if (c.fn === 'unchanged' && (x instanceof FnClass || x instanceof TypeRef)) return constructors[x.name] ?? (sj as unknown as Record<string, unknown>)[REL_OPS[x.name] ?? camel(x.name)];
     const headName = String(c.args?.[0]?.['name']);
     if (c.fn === 'unchanged' && (x instanceof JsTuple || x instanceof JsList) && ['Contains', 'Eq', 'Ne', 'Lt', 'Le', 'Gt', 'Ge', 'Lambda'].includes(REL_OPS[headName] ?? headName)) return expressionContainer(x);
+    // a sift key is SymPy's attribute value: True, False or None (x.is_rational of E - pi)
+    if (c.fn === 'sift' && x instanceof JsPred) return (e: Expr) => x.answer(e);
     if (c.fn === '.applyfunc' && c.self?.t === 'MatExpr' && x instanceof JsLambda) return lambdaAsNode(x);
     if ((c.fn === 'ElementwiseApplyFunction' || c.fn === '.applyfunc') && x instanceof FnClass) return (e: Expr) => applyFn(x.name, [e]);
     // The dense tools keep GF(p) coefficients as field elements: a zero-order derivative returns them unchanged.
@@ -10405,7 +10421,9 @@ function autoAdapter(c: Case): Adapter | undefined {
       }
       const upper = name.replace(/_([A-Z])/g, (_m, ch: string) => ch);
       if (self instanceof sj.Piecewise && name === 'args') return new JsTuple(self.pairs.map((pair) => new JsTuple(pair)));
-      let m = (self as Record<string, unknown>)[name] ?? (self as Record<string, unknown>)[upper];
+      // a class test (is_Number) whose camel-case name is another property (isNumber is SymPy is_number) is its function
+      const classTest = /^is_[A-Z]/.test(c.fn.slice(1)) && ATTRIBUTE_FUNCTIONS[c.fn.slice(1)] !== undefined;
+      let m = classTest ? undefined : (self as Record<string, unknown>)[name] ?? (self as Record<string, unknown>)[upper];
       if (self instanceof sj.PolynomialRingBase && ['fromFractionField', 'fromGlobalPolynomialRing', 'convert'].includes(upper)) {
         const source = toJs(args[1], false);
         const value = args[0];
@@ -11247,7 +11265,11 @@ return { status: 'error', reason: e instanceof Error ? e.message : String(e) };
  * Doctests whose SymPy output is mathematically wrong, with the correct
  * printed value symjs gives (keyed by the doctest source).
  */
-const SYMPY_ERRATA: Readonly<Record<string, string | readonly string[]>> = {
+type Erratum = string | readonly string[] | { readonly byExpected: Readonly<Record<string, string>> };
+const SYMPY_ERRATA: Readonly<Record<string, Erratum>> = {
+  // The documented values are those Basic.has cached for s = Subs(x, x, 0) before ss = s.subs(x, y):
+  // Subs(y, y, 0) contains y and not x.
+  'sympy.core.function:ss.has(x), ss.has(y)': { byExpected: { True: 'False', False: 'True' } },
   // x' = x*y*sin(t), y' = y**2*sin(t): y = 1/(cos(t) - c) and x = K/(cos(t) - c). With SymPy's x = -exp(C1)/(C2*exp(C1) - cos(t)) and
   // y = -1/(C1 - cos(t)) the residual x' - x*y*sin(t) is (C1 - C2*exp(C1))*exp(C1)*sin(t)/((C1 - cos(t))*(C2*exp(C1) - cos(t))**2), not zero.
   "sympy.solvers.ode.ode:dsolve(eq)": "[Eq(x(t), exp(C1)/(C2 + cos(t))), Eq(y(t), 1/(C2 + cos(t)))]",
@@ -11507,9 +11529,11 @@ const SYMPY_ERRATA: Readonly<Record<string, string | readonly string[]>> = {
 };
 
 /** The printed result is the correct value registered for a case whose SymPy output is wrong. */
-export function matchesSympyErratum(c: Pick<Case, 'module' | 'src'>, got: string): boolean {
+export function matchesSympyErratum(c: Pick<Case, 'module' | 'src' | 'expected'>, got: string): boolean {
   const erratum = SYMPY_ERRATA[`${c.module}:${c.src}`] ?? SYMPY_ERRATA[c.src];
-  return typeof erratum === 'string' ? erratum === got : erratum?.includes(got) === true;
+  if (erratum === undefined) return false;
+  if (typeof erratum === 'string') return erratum === got;
+  return 'byExpected' in erratum ? erratum.byExpected[c.expected] === got : erratum.includes(got);
 }
 
 /** The dsolve result v solves the equation (or system) eqArg. */

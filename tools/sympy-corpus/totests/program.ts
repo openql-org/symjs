@@ -69,9 +69,10 @@ export class Program {
   /**
    * `narrow` names the exported class to check a library value against (its runtime class), or `[]`
    * for an array (`Map` for a map); `typeName` gives the type of values (the items of a map literal);
-   * `numbers` writes integers as number literals (Python ints that the public API takes as numbers).
+   * `numbers` writes integers as number literals (Python ints that the public API takes as numbers);
+   * `iteratorItems` gives the items of an iterator that the replay made (written as an array's iterator).
    */
-  constructor(private readonly options: { narrow?: (n: Node) => string | undefined; typeName?: (values: unknown[], tuples?: boolean) => string | undefined; numbers?: boolean } = {}) {}
+  constructor(private readonly options: { narrow?: (n: Node) => string | undefined; typeName?: (values: unknown[], tuples?: boolean) => string | undefined; numbers?: boolean; iteratorItems?: (v: object) => readonly unknown[] | undefined } = {}) {}
 
   /** Count how often each node is referenced from the values that will be printed. */
   count(v: unknown, seen = new Set<unknown>()): void {
@@ -206,6 +207,8 @@ export class Program {
       const entries = Object.entries(v).filter(([, x]) => x !== undefined);
       return entries.length ? `{ ${entries.map(([k, x]) => `${IDENT.test(k) ? k : quote(k)}: ${this.expr(x)}`).join(', ')} }` : '{}';
     }
+    const items = this.options.iteratorItems?.(v as object);
+    if (items !== undefined) return `[${items.map((x) => this.literal(x)).join(', ')}].values()`;
     throw new Unprintable(`a value without provenance (${Object.prototype.toString.call(v)} ${(v as object).constructor?.name ?? ''})`);
   }
 
@@ -415,9 +418,14 @@ export class Program {
     // unless every invocation returned what the same library call on its parameters returned (isInstance(p0, 'Symbol'))
     const primitive = (v: unknown): boolean => v === null || (typeof v !== 'object' && typeof v !== 'function');
     if (body !== undefined && primitive(body.result) && info.bodies.some((b) => primitive(b.result) && b.result !== body?.result)) {
-      const from = body.from;
-      const shapeOf = (b: CallbackInfo['bodies'][number]): string | undefined => (b.from === undefined ? undefined : shape(new Snap(b.from), info, b.exported));
+      // with an invocation whose arguments are all objects other than exports (which the calls read as parameters), the
+      // callback is printed from it, and a primitive argument of another invocation (a number item of a list) is that
+      // parameter in the comparison
+      const objects = info.bodies.find((b) => b.exported === undefined && b.primitives?.every((a) => a === undefined));
+      const shapeOf = (b: CallbackInfo['bodies'][number]): string | undefined => (b.from === undefined ? undefined : shape(new Snap(b.from), info, b.exported, objects && b.primitives));
       const first = shapeOf(body);
+      body = objects ?? body;
+      const from = body.from;
       if (from === undefined || first === undefined || info.bodies.some((b) => shapeOf(b) !== first)) {
         if (process.env['TRACE_TODOS']) console.log(`callback bodies: ${info.bodies.map((b) => `${String(b.result)} from ${shapeOf(b) ?? (b.from === undefined ? 'no call' : 'no shape')}`).join(' | ').slice(0, 1500)}`);
         throw new Unprintable('a callback whose invocations return different values');
@@ -528,13 +536,13 @@ function primitiveParameters(info: CallbackInfo, names: readonly string[]): void
 }
 
 /** The structure of a value made in a callback: its parameters by position, library objects by the calls that made them. */
-function shape(v: unknown, info: CallbackInfo, exported?: ReadonlyMap<Node, number>): string | undefined {
+function shape(v: unknown, info: CallbackInfo, exported?: ReadonlyMap<Node, number>, primitives?: readonly unknown[]): string | undefined {
   const node = v instanceof Snap ? v.node : isObjectLike(v) ? provenance(v) : undefined;
   const all = (xs: unknown[]): string | undefined => {
-    const parts = xs.map((x) => shape(x, info, exported));
+    const parts = xs.map((x) => shape(x, info, exported, primitives));
     return parts.every((x) => x !== undefined) ? parts.join(',') : undefined;
   };
-  const of = (n: Node): string | undefined => shape(new Snap(n), info, exported);
+  const of = (n: Node): string | undefined => shape(new Snap(n), info, exported, primitives);
   const join = (...parts: (string | undefined)[]): string | undefined => (parts.every((x) => x !== undefined) ? parts.join('') : undefined);
   if (node !== undefined) {
     switch (node.k) {
@@ -554,7 +562,8 @@ function shape(v: unknown, info: CallbackInfo, exported?: ReadonlyMap<Node, numb
   // an options object: its entries by name
   if (isPlain(v)) return join('{', all(Object.entries(v).sort(([a], [b]) => (a < b ? -1 : 1)).flat()), '}');
   if (isObjectLike(v)) return undefined;
-  return `${typeof v}:${String(v)}`;
+  const parameter = primitives?.findIndex((a) => a !== undefined && a === v) ?? -1;
+  return parameter >= 0 ? `p${parameter}` : `${typeof v}:${String(v)}`;
 }
 
 function provenanceOf(v: unknown): Node | undefined {

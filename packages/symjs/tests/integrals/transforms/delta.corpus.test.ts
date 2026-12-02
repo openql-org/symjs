@@ -745,7 +745,8 @@ describe("sympy/functions/special/tests/test_singularity_functions.py", () => {
     expect(() => fdiff(SingularityFunction(x, rational(4), rational(5)), 2)).toThrow(ArgumentIndexError);
   });
   it("test_eval:45", () => {
-    expect(sympyStr(SingularityFunction)).toBe('SingularityFunction');
+    const [x, a, n] = symbols('x a n');
+    expect(sympyStr(SingularityFunction(x, a, n).func)).toBe('SingularityFunction');
   });
   it("test_eval:46", () => {
     const [x, n] = symbols('x n');

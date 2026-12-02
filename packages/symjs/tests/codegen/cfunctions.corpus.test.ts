@@ -328,7 +328,8 @@ describe("sympy/codegen/tests/test_cfunctions.py", () => {
   //   => False
   it.todo("test_isnan_isinf:176");
   it("test_isnan_isinf:177", () => {
-    expect(sympyStr(isinf)).toBe('isinf');
+    const x = new Sym('x');
+    expect(sympyStr(isinf(x).func)).toBe('isinf');
   });
   it("test_isnan_isinf:178", () => {
     const x = new Sym('x');
@@ -345,7 +346,8 @@ describe("sympy/codegen/tests/test_cfunctions.py", () => {
   //   => False
   it.todo("test_isnan_isinf:184");
   it("test_isnan_isinf:185", () => {
-    expect(sympyStr(isnan)).toBe('isnan');
+    const x = new Sym('x');
+    expect(sympyStr(isnan(x).func)).toBe('isnan');
   });
   it("test_isnan_isinf:186", () => {
     const x = new Sym('x');

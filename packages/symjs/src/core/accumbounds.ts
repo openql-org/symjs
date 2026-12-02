@@ -17,6 +17,7 @@ import { and } from './boolalg';
 import { callableClass } from './callable';
 import { NotLoadedError } from './errors';
 import { at, cast } from './guard';
+import { deduceFacts } from './facts';
 
 const isInf = (e: Expr): boolean => e instanceof Special && e.name === 'oo';
 const isNegInf = (e: Expr): boolean => e instanceof Special && e.name === '-oo';
@@ -104,12 +105,22 @@ export class AccumBoundsNode extends ExtensionExpr {
     return mul(add(this.min, this.max), Rational.of(1n, 2n));
   }
   /**
-   * Every accumulation bound is extended real.
+   * An interval with finite endpoints holds real values; one reaching an infinity is only extended real.
    *
-   * @returns True for an interval of extended real values.
+   * @returns True for finite endpoints, otherwise undefined.
+   * @see SymPy `sympy.calculus.accumulationbounds.AccumulationBounds.is_real`
    */
-  override isRealSelf(): boolean {
-    return true;
+  override isRealSelf(): boolean | undefined {
+    return [this.min, this.max].every((x) => !(x instanceof Special) && isReal(x) === true) ? true : undefined;
+  }
+  /**
+   * The assumptions of the interval: extended real, and real when its endpoints are.
+   *
+   * @returns The known assumption values.
+   * @see SymPy `sympy.calculus.accumulationbounds.AccumulationBounds.is_extended_real`
+   */
+  get assumptions0(): Map<string, boolean> {
+    return deduceFacts(new Map(), [['commutative', true], ['extended_real', true], ...(this.isRealSelf() === true ? [['real', true] as const] : [])]);
   }
   /**
    * Conjugates the interval, whose endpoints are real.

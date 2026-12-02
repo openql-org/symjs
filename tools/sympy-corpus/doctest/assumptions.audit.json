@@ -25,6 +25,12 @@
    "detail": "sympy.assumptions.ask._ask_single_fact"
   },
   {
+   "module": "sympy.assumptions.ask",
+   "src": "cnf.clauses",
+   "reason": "private-api",
+   "detail": "sympy.assumptions.ask._extract_all_facts: its result"
+  },
+  {
    "module": "sympy.assumptions.assume",
    "src": "type(Q.integer(1))",
    "reason": "not-exported-api",
@@ -59,6 +65,12 @@
    "src": "type(Q.P)",
    "reason": "not-exported-api",
    "detail": "builtins.type"
+  },
+  {
+   "module": "sympy.assumptions.assume",
+   "src": "Q.P.register(Integer)(lambda expr, assump: True)",
+   "reason": "design-difference",
+   "detail": "sympy.assumptions.assume.UndefinedPredicate.register: a symjs Predicate(name) takes registered methods"
   },
   {
    "module": "sympy.assumptions.assume",

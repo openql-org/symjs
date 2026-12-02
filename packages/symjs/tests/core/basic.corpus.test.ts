@@ -189,10 +189,10 @@ describe("doctests of sympy.core.basic", () => {
   it("Tuple.fromiter(i for i in range(5))", () => {
     expect(sympyStr(Tuple.fromiter(generatorOf([rational(0), rational(1), rational(2), rational(3), rational(4)])))).toBe('(0, 1, 2, 3, 4)');
   });
-  // a result object that did not come from the library
-  //   a.func
-  //   => <class 'sympy.core.mul.Mul'>
-  it.todo("a.func");
+  it("a.func", () => {
+    const x = new Sym('x');
+    expect(mul(2, x).func.prototype === Mul.prototype).toBe(true);
+  });
   it("a.args", () => {
     const x = new Sym('x');
     expect(sympyStr(mul(2, x).args, 't')).toBe('(2, x)');
@@ -1245,10 +1245,9 @@ describe("sympy/core/tests/test_basic.py", () => {
     const x = new Sym('x', { real: true });
     expect(asDummy(x).equals(x)).toBe(false);
   });
-  // a result object that did not come from the library
-  //   assert D != d and D.func == Dummy and D.is_real is None
-  //   => <class 'sympy.core.symbol.Dummy'>
-  it.todo("test_as_dummy:282 (2)");
+  it("test_as_dummy:282 (2)", () => {
+    expect(new Dummy('x', {}, 1000000).func.prototype === Dummy.prototype).toBe(true);
+  });
   it("test_as_dummy:282 (3)", () => {
     expect(sympyStr(isReal(new Dummy('x', {}, 1000000)))).toBe('None');
   });

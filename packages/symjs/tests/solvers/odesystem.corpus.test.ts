@@ -1106,7 +1106,7 @@ describe("sympy/solvers/ode/tests/test_systems.py", () => {
     const [t, k1, k2, C1, C2] = symbols('t k1 k2 C1 C2');
     expect(sympyStr(checksysodesol([Relational(derivative(new AppliedUndef('f', [t]), [[t, 1]]), k1, '==', { evaluate: false }), Relational(derivative(new AppliedUndef('g', [t]), [[t, 1]]), k2, '==', { evaluate: false })], [Relational(new AppliedUndef('f', [t]), new Add([C1, new Mul([k1, t])]), '==', { evaluate: false }), Relational(new AppliedUndef('g', [t]), new Add([C2, new Mul([k2, t])]), '==', { evaluate: false })]), 't')).toBe('(True, [0, 0])');
   });
-  // an equivalent form that the declared symbols do not confirm
+  // the case takes more than 4 seconds
   //   assert dsolve(eq17) == sol17
   //   => [Eq(f(t), C1), Eq(g(t), C2*c + t*(C1*c + k2))]
   it.todo("test_sysode_linear_neq_order1_type2:1204");

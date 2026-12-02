@@ -40,7 +40,7 @@ import { GeometryEntity, GeometrySet, decide, realSymbol, tryDecide } from './en
 import type { PointInput } from './entity';
 import { GeometryError, Undecidable } from './exceptions';
 import { Point2DNode, Point3DNode, PointNode, exprEquals, isOptions, newPoint, normalizeDimension, toInput, toPoint } from './point';
-import { find, intersection as intersect, rationalOf } from './util';
+import { findSymbol, intersection as intersect, rationalOf } from './util';
 import { solveEquations } from './solvehelp';
 
 const lineT = new Dummy('line_dummy');
@@ -1411,7 +1411,7 @@ function lineFromEquation(equationIn: Expr, opts: LineOpts): Line2DNode {
   const equation = equationIn instanceof Rel && equationIn.op === 'Eq' ? add(equationIn.lhs, mul(-1, equationIn.rhs)) : equationIn;
   const findOrMissing = (v: string | Sym): Sym => {
     try {
-      return find(v, equation);
+      return findSymbol(v, equation);
     } catch {
       // not found or ambiguous (find raises RangeError)
       return missing;

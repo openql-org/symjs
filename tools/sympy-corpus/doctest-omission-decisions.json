@@ -115,6 +115,12 @@
       "reason": "^(non-call-expression|statement-or-setup)$",
       "detail": "^an attribute of the singleton registry S names a constant",
       "why": "The example displays a constant of the singleton registry (S.Pi, S.EmptySet); there is no operation whose result could be checked"
+    },
+    {
+      "group": "symjs design differences",
+      "reason": "^design-difference$",
+      "detail": "",
+      "why": "The example shows behaviour that symjs replaces by design: an instance of an abstract base class (Expr(), Atom()), which symjs does not construct, or a predicate made by Predicate(name), which takes registered methods in symjs where SymPy raises"
     }
   ]
 }

@@ -30,4 +30,4 @@ export { Curve } from './geometry/curve';
 export type { CurveNode } from './geometry/curve';
 export { Parabola } from './geometry/parabola';
 export type { ParabolaNode } from './geometry/parabola';
-export { intersection, areSimilar, centroid, closestPoints, convexHull, farthestPoints, idiff, areCoplanar } from './geometry/util';
+export { intersection, areSimilar, centroid, closestPoints, convexHull, farthestPoints, findSymbol, idiff, areCoplanar } from './geometry/util';

@@ -458,6 +458,15 @@ function iterateOn(target: object, method: () => Iterator<unknown>): () => Itera
   };
 }
 
+/** The property is an accessor of the object or of its prototypes. */
+function isGetter(target: object, prop: PropertyKey): boolean {
+  for (let o: object | null = target; o !== null; o = Reflect.getPrototypeOf(o)) {
+    const d = Reflect.getOwnPropertyDescriptor(o, prop);
+    if (d !== undefined) return d.get !== undefined;
+  }
+  return false;
+}
+
 const handler: ProxyHandler<object> = {
   get(target, prop) {
     const v: unknown = Reflect.get(target, prop, target);
@@ -474,10 +483,15 @@ const handler: ProxyHandler<object> = {
     if (typeof v === 'function') {
       // an export reached as a member of a namespace (intpoly.polytopeIntegrate) is the traced export
       const exported = proxyOf.get(v as object);
-      if (exported !== undefined && nodeOf.get(exported)?.k === 'ref') return exported;
+      if (exported !== undefined && nodeOf.get(exported)?.k === 'ref') {
+        // an export that a getter returns (expr.func is Mul) is a result read from the object
+        if (isGetter(target, prop)) results.push({ node: { k: 'get', obj: self, name: prop }, value: exported });
+        return exported;
+      }
       // a class reached as a member of a namespace (intervalmath.interval) is constructed, not called as a method
       // so is a function value with properties of its own (the predicate Q.even, a function class): it is passed on as a value
-      if ((isClass(v) || isFunctionValue(v)) && !targetOf.has(v as object)) return exported ?? wrapOut(v, { k: 'get', obj: self, name: prop });
+      // (a proxy made inside a callback has lost its provenance after it: it is reached from the object again)
+      if ((isClass(v) || isFunctionValue(v)) && !targetOf.has(v as object)) return exported !== undefined && nodeOf.has(exported) ? exported : wrapOut(v, { k: 'get', obj: self, name: prop });
       if (exported !== undefined || targetOf.has(v as object)) return v;
       const method = v as (...a: unknown[]) => unknown;
       // classes stored as properties (S.Integers is an object, Q.even a function) keep their identity

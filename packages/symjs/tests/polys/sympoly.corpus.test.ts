@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { isInstanceOf, termwiseQuotient } from '../sympy-checks';
-import { Add, CRootOf, CoercionFailed, ComplexField, ComputationFailed, DMP, DMPJs, DomainError, E, ExactQuotientFailed, Float, GF, GeneratorsError, GeneratorsNeeded, GroebnerBasis, I, Lt, MatrixElement, MatrixSymbol, Monomial, Mul, MultivariatePolynomialError, NotImplementedError, NotInvertible, NotReversible, OptionError, PolificationFailed, Poly, PolynomialError, Pow, PurePoly, QQ, QQ_I, Rational, RealField, RefinementFailed, Relational, S, Sym, ZZ, ZZ_I, add, asContentPrimitive, asPoly, cancel, coeff, degree, discriminant, dispersion, dispersionset, dmpFromDict, epsilonEq, expand, factor, factorList, fn, galoisGroup, gcd, gcdList, gff, groebner, igcdex, isInstance, isMul, isPow, isReal, isSame, isZeroDimensional, isolateRealRootsList, lcm, lcmList, modInverse, mul, nroots, nsimplify, oo, parallelPolyFromExpr, parse, pi, piecewise, pow, pprintUseUnicode, primitive, rational, reduced, resultant, roots, signsimp, slice, sortGens, sqf, sqfList, sqfNorm, symbols, termsGcd, toRationalCoeffs, together } from '../../src';
+import { Add, CRootOf, CoercionFailed, ComplexField, ComputationFailed, DMP, DMPJs, DomainError, E, ExactQuotientFailed, Float, GF, GeneratorsError, GeneratorsNeeded, GroebnerBasis, I, Lt, MatrixElement, MatrixSymbol, Monomial, Mul, MultivariatePolynomialError, NotImplementedError, NotInvertible, NotReversible, OptionError, PolificationFailed, Poly, PolynomialError, Pow, PurePoly, QQ, QQ_I, Rational, RealField, RefinementFailed, Relational, S, Sym, ZZ, ZZ_I, add, asContentPrimitive, asPoly, cancel, coeff, degree, discriminant, dispersion, dispersionset, dmpFromDict, epsilonEq, expand, factor, factorList, fn, galoisGroup, gcd, gcdList, gff, groebner, igcdex, isInstance, isMul, isNumber, isPow, isReal, isSame, isZeroDimensional, isolateRealRootsList, lcm, lcmList, modInverse, mul, nroots, nsimplify, oo, parallelPolyFromExpr, parse, pi, piecewise, pow, pprintUseUnicode, primitive, rational, reduced, resultant, roots, signsimp, slice, sortGens, sqf, sqfList, sqfNorm, symbols, termsGcd, toRationalCoeffs, together } from '../../src';
 import { asInstance, asItems, asMap, at, pyEquals, pyItems, pyLen, pySorted, pyStr, sympyMatches, sympyStr, text } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
@@ -6018,7 +6018,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
     expect(equivalent(sympyStr(gcdList([new Add([new Mul([rational(-42), x]), new Mul([x, new Add([rational(42), y])]), new Mul([rational(-1), x, y])])])), '0', [x, y], { fn: 'gcd_list', input: '[-x*y + x*(y + 42) - 42*x]' })).toBe(true);
   });
   it("test_gcd_list:2075", () => {
-    expect(sympyStr(rational(0).isNumber)).toBe('True');
+    expect(sympyStr(isNumber(rational(0)))).toBe('True');
   });
   it("test_gcd_list:2075 (2)", () => {
     const x = new Sym('x');
@@ -6066,7 +6066,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
     expect(equivalent(sympyStr(lcmList([new Add([new Mul([rational(-42), x]), new Mul([x, new Add([rational(42), y])]), new Mul([rational(-1), x, y])])])), '0', [x, y], { fn: 'lcm_list', input: '[-x*y + x*(y + 42) - 42*x]' })).toBe(true);
   });
   it("test_lcm_list:2099", () => {
-    expect(sympyStr(rational(1).isNumber)).toBe('True');
+    expect(sympyStr(isNumber(rational(1)))).toBe('True');
   });
   it("test_lcm_list:2099 (2)", () => {
     const x = new Sym('x');

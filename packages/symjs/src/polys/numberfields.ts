@@ -147,13 +147,99 @@ function muly(p: Expr, x: Sym, y: Sym): Expr {
 
 const degreeIn = (p: Expr, x: Sym): number => Poly.from(p, [x]).degree();
 
+/** A rational number as a reduced numerator and positive denominator. */
+type Fraction = readonly [bigint, bigint];
+
+const fraction = (p: bigint, q: bigint): Fraction => {
+  const g = igcd(p, q);
+  return q < 0n ? [-p / g, -q / g] : [p / g, q / g];
+};
+const fAdd = (a: Fraction, b: Fraction): Fraction => fraction(a[0] * b[1] + b[0] * a[1], a[1] * b[1]);
+const fSub = (a: Fraction, b: Fraction): Fraction => fraction(a[0] * b[1] - b[0] * a[1], a[1] * b[1]);
+const fMul = (a: Fraction, b: Fraction): Fraction => fraction(a[0] * b[0], a[1] * b[1]);
+const fDiv = (a: Fraction, b: Fraction): Fraction => fraction(a[0] * b[1], a[1] * b[0]);
+const fPow = (a: Fraction, n: number): Fraction => [a[0] ** BigInt(n), a[1] ** BigInt(n)];
+
+/** The resultant of two univariate polynomials over QQ (coefficients lowest power first, no trailing zeros). */
+function fractionResultant(aIn: Fraction[], bIn: Fraction[]): Fraction {
+  let a = aIn;
+  let b = bIn;
+  let result: Fraction = [1n, 1n];
+  for (;;) {
+    const m = a.length - 1;
+    const n = b.length - 1;
+    if (n === 0) return fMul(result, fPow(at(b, 0), m));
+    // a mod b over the field
+    const r = [...a];
+    const lb = at(b, n);
+    for (let i = m - n; i >= 0; i--) {
+      const c = fDiv(at(r, i + n), lb);
+      if (c[0] !== 0n) for (let j = 0; j <= n; j++) r[i + j] = fSub(at(r, i + j), fMul(c, at(b, j)));
+    }
+    while (r.length && at(r, r.length - 1)[0] === 0n) r.pop();
+    if (r.length === 0) return [0n, 1n];
+    const k = r.length - 1;
+    // res(a, b) = (-1)**(m*n) * LC(b)**(m - k) * res(b, a mod b)
+    result = fMul(result, fPow(lb, m - k));
+    if ((m * n) % 2 === 1) result = [-result[0], result[1]];
+    [a, b] = [b, r];
+  }
+}
+
+/**
+ * The resultant in y of two polynomials in x and y with rational coefficients and constant leading coefficients in
+ * y, by evaluation at the integers x = k and interpolation, or undefined for other polynomials.
+ */
+function resultantInXY(f: Expr, g: Expr, y: Sym, x: Sym): Expr | undefined {
+  const table = (p: Expr): Fraction[][] | undefined => {
+    if ([...freeSymbols(p)].some((s) => !same(s, x) && !same(s, y)) || !isPolynomial(p, y, x)) return undefined;
+    const terms = Poly.from(p, [y, x]).terms();
+    const rows: Fraction[][] = Array.from({ length: Math.max(...terms.map(([m]) => at(m, 0))) + 1 }, () => []);
+    for (const [m, c] of terms) {
+      if (!(c instanceof Rational)) return undefined;
+      const row = at(rows, at(m, 0));
+      while (row.length <= at(m, 1)) row.push([0n, 1n]);
+      row[at(m, 1)] = [c.p, c.q];
+    }
+    return rows;
+  };
+  const F = table(f);
+  const G = table(g);
+  const constantLeading = (t: Fraction[][]): boolean => t.length > 1 && at(t, t.length - 1).length === 1;
+  if (F === undefined || G === undefined || !constantLeading(F) || !constantLeading(G)) return undefined;
+  const degX = (t: Fraction[][]): number => Math.max(0, ...t.map((row) => row.length - 1));
+  const bound = (F.length - 1) * degX(G) + (G.length - 1) * degX(F);
+  // the coefficients in y at x = k (the leading one stays nonzero)
+  const atX = (t: Fraction[][], k: bigint): Fraction[] => t.map((row) => row.reduceRight<Fraction>((acc, c) => fAdd(fMul(acc, [k, 1n]), c), [0n, 1n]));
+  // Newton interpolation through bound + 1 good points
+  const xs: bigint[] = [];
+  const coeffs: Fraction[] = [];
+  for (let k = 0n; xs.length <= bound; k++) {
+    let v = fractionResultant(atX(F, k), atX(G, k));
+    for (let i = 0; i < xs.length; i++) v = fDiv(fSub(v, at(coeffs, i)), [k - at(xs, i), 1n]);
+    xs.push(k);
+    coeffs.push(v);
+  }
+  // the Newton form c0 + c1 (x - x0) + c2 (x - x0)(x - x1) + ... as coefficients in x, lowest power first
+  let poly: Fraction[] = [[0n, 1n]];
+  for (let i = coeffs.length - 1; i >= 0; i--) {
+    const shifted: Fraction[] = [[0n, 1n], ...poly];
+    poly = shifted.map((c, j) => fSub(c, fMul([at(xs, i), 1n], poly[j] ?? [0n, 1n])));
+    poly[0] = fAdd(at(poly, 0), at(coeffs, i));
+  }
+  return add(...poly.map(([p, q], j) => mul(Rational.of(p, q), pow(x, j))));
+}
+
+/** The resultant in y of polynomials in x and y (SymPy resultant). */
+const resultantIn = (f: Expr, g: Expr, y: Sym, x: Sym): Expr => resultantInXY(f, g, y, x) ?? resultant(f, g, y);
+
 /** SymPy _minpoly_op_algebraic_element: the minimal polynomial of ex1 + ex2 or ex1*ex2. */
 function opAlgebraic(op: 'add' | 'mul', ex1: Expr, ex2: Expr, x: Sym, dom: Ground, mp1In?: Expr, mp2In?: Expr): Expr {
   const y = new Dummy(x.name);
   const mp1 = mp1In ?? compose(ex1, x, dom);
   const mp2 = mp2In === undefined ? compose(ex2, y, dom) : xreplace(mp2In, [[x, y]]);
   const mp1a = op === 'add' ? expand(xreplace(mp1, [[x, add(x, mul(-1, y))]])) : muly(mp1, x, y);
-  const r = resultant(mp1a, mp2, y);
+  const r = resultantIn(mp1a, mp2, y, x);
   const deg1 = degreeIn(mp1, x);
   const deg2 = degreeIn(mp2, y);
   if ((op === 'mul' && deg1 === 1) || deg2 === 1) return r;
@@ -175,7 +261,7 @@ function minpolyPow(exIn: Expr, pwIn: Expr, x: Sym, dom: Ground): Expr {
   }
   const p = pw;
   const y = new Dummy(x.name);
-  const res = resultant(xreplace(mp, [[x, y]]), add(pow(x, Rational.of(p.q)), mul(-1, pow(y, Rational.of(p.p)))), y);
+  const res = resultantIn(xreplace(mp, [[x, y]]), add(pow(x, Rational.of(p.q)), mul(-1, pow(y, Rational.of(p.p)))), y, x);
   return chooseFactor(factorsIn(res, x, dom), x, pow(ex, p), dom);
 }
 

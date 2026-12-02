@@ -560,10 +560,10 @@ describe("sympy/concrete/tests/test_products.py", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(asInstance(doitConcrete(asInstance(Product(rational(2), [n, rational(1), oo]), Concrete)), Special))).toBe('oo');
   });
-  // a result object that did not come from the library
-  //   assert product(-1, (n, 1, oo)).func is Product
-  //   => <class 'sympy.concrete.products.Product'>
-  it.todo("test_simple_products:203");
+  it("test_simple_products:203", () => {
+    const n = new Sym('n', { integer: true });
+    expect(Product(rational(-1), [n, rational(1), oo]).func.prototype === Product.prototype).toBe(true);
+  });
   it("test_multiple_products:207", () => {
     const x = new Sym('x', { integer: true });
     const n = new Sym('n', { integer: true });

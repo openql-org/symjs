@@ -398,6 +398,11 @@ it('converts the corpora', async () => {
     const found = lastCall.get(objectLike ? tr.unwrap(pv) : pv) ?? (!objectLike && absent(pv) ? lastAbsent : undefined);
     if (found !== undefined) return found;
     if (objectLike && tr.provenance(pv) !== undefined) return pv;
+    // the harness's undefined function class: the library function of that name
+    if (pv instanceof H.UFnClass) {
+      const made = [...tr.results].reverse().find((r) => !isAbsenceTest(r.node) && typeof tr.unwrap(r.value) === 'function' && Reflect.get(tr.unwrap(r.value) as object, 'functionName') === pv.name);
+      if (made !== undefined) return lastCall.get(tr.unwrap(made.value)) ?? new P.ResultOf(made.node);
+    }
     // Python's != on objects without one: the negation of the last equals
     if (typeof pv === 'boolean' && caseFn === '.__ne__') {
       const last = [...tr.results].reverse().find((r) => !isAbsenceTest(r.node));
@@ -618,7 +623,7 @@ it('converts the corpora', async () => {
       const raw = { ...replay, post: undefined, brackets: undefined };
       tr.record(() => H.runCase(raw as never, (ev) => { observation = ev as Record<string, unknown>; }));
     }
-    const p = new P.Program({ typeName, ...(narrowed.has(id) ? { narrow: classOf } : {}), numbers: numbered.has(id) });
+    const p = new P.Program({ typeName, ...(narrowed.has(id) ? { narrow: classOf } : {}), numbers: numbered.has(id), iteratorItems: (v) => H.ITERATOR_ITEMS.get(v) });
     let body: string[];
     try {
       const thrown = tr.thrown;

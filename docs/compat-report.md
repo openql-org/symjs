@@ -11,27 +11,27 @@ Fails: translated, the result differs. Todo: not translated yet.
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | abc | 100.00% | 100.00% | 3 | 0 | 0 | 0 | 0 |
 | algebras | 100.00% | 100.00% | 66 | 0 | 0 | 0 | 0 |
-| assumptions | 99.16% | 99.16% | 236 | 0 | 0 | 2 | 0 |
+| assumptions | 100.00% | 100.00% | 236 | 0 | 0 | 0 | 0 |
 | calculus | 100.00% | 100.00% | 131 | 0 | 0 | 0 | 0 |
 | categories | 100.00% | 100.00% | 66 | 0 | 0 | 0 | 0 |
 | codegen | 100.00% | 100.00% | 18 | 0 | 0 | 0 | 0 |
-| combinatorics | 99.88% | 99.75% | 811 | 1 | 1 | 0 | 0 |
+| combinatorics | 100.00% | 99.88% | 812 | 1 | 0 | 0 | 0 |
 | concrete | 100.00% | 98.40% | 184 | 3 | 0 | 0 | 0 |
-| core | 99.50% | 99.42% | 1200 | 1 | 3 | 3 | 0 |
+| core | 100.00% | 99.92% | 1205 | 1 | 0 | 0 | 0 |
 | crypto | 100.00% | 100.00% | 113 | 0 | 0 | 0 | 0 |
 | diffgeom | 100.00% | 98.06% | 101 | 2 | 0 | 0 | 0 |
 | discrete | 100.00% | 100.00% | 80 | 0 | 0 | 0 | 0 |
 | functions | 100.00% | 99.63% | 1334 | 5 | 0 | 0 | 0 |
-| geometry | 99.82% | 99.65% | 569 | 1 | 1 | 0 | 0 |
+| geometry | 100.00% | 99.82% | 570 | 1 | 0 | 0 | 0 |
 | holonomic | 100.00% | 100.00% | 38 | 0 | 0 | 0 | 0 |
-| integrals | 100.00% | 99.51% | 205 | 1 | 0 | 0 | 0 |
+| integrals | 100.00% | 99.51% | 202 | 1 | 0 | 0 | 0 |
 | liealgebras | 100.00% | 97.73% | 43 | 1 | 0 | 0 | 0 |
 | logic | 100.00% | 100.00% | 232 | 0 | 0 | 0 | 0 |
 | matrices | 100.00% | 100.00% | 1217 | 0 | 0 | 0 | 0 |
 | ntheory | 100.00% | 100.00% | 331 | 0 | 0 | 0 | 0 |
 | parsing | 100.00% | 90.63% | 29 | 3 | 0 | 0 | 0 |
 | plotting | 100.00% | 100.00% | 3 | 0 | 0 | 0 | 0 |
-| polys | 99.95% | 99.55% | 1975 | 8 | 0 | 1 | 0 |
+| polys | 100.00% | 99.60% | 1970 | 8 | 0 | 0 | 0 |
 | printing | 100.00% | 100.00% | 76 | 0 | 0 | 0 | 0 |
 | series | 100.00% | 100.00% | 127 | 0 | 0 | 0 | 0 |
 | sets | 100.00% | 100.00% | 197 | 0 | 0 | 0 | 0 |
@@ -41,26 +41,26 @@ Fails: translated, the result differs. Todo: not translated yet.
 | strategies | 100.00% | 100.00% | 9 | 0 | 0 | 0 | 0 |
 | tensor | 100.00% | 100.00% | 324 | 0 | 0 | 0 | 0 |
 | unify | 100.00% | 100.00% | 23 | 0 | 0 | 0 | 0 |
-| utilities | 98.04% | 96.08% | 196 | 4 | 0 | 4 | 0 |
+| utilities | 100.00% | 98.02% | 198 | 4 | 0 | 0 | 0 |
 | vector | 100.00% | 99.43% | 175 | 1 | 0 | 0 | 0 |
-| **all** | **99.87%** | **99.47%** | 11441 | 46 | 5 | 10 | 0 |
+| **all** | **100.00%** | **99.60%** | 11442 | 46 | 0 | 0 | 0 |
 
 ## Unit tests
 
 | Category | Rate | Exact rate | Exact | Equivalent | Fails | Todo | Stale |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | algebras | 98.68% | 98.68% | 150 | 0 | 0 | 2 | 0 |
-| assumptions | 98.09% | 98.00% | 2209 | 2 | 17 | 26 | 0 |
+| assumptions | 98.85% | 98.76% | 2226 | 2 | 17 | 9 | 0 |
 | calculus | 98.21% | 98.03% | 547 | 1 | 8 | 2 | 0 |
 | categories | 92.41% | 92.41% | 341 | 0 | 0 | 28 | 0 |
 | codegen | 97.18% | 91.55% | 65 | 4 | 0 | 2 | 0 |
 | combinatorics | 97.20% | 97.20% | 2807 | 0 | 6 | 75 | 0 |
-| concrete | 97.18% | 91.72% | 1008 | 60 | 14 | 17 | 0 |
-| core | 94.94% | 93.51% | 12482 | 191 | 71 | 605 | 0 |
+| concrete | 97.27% | 91.81% | 1009 | 60 | 14 | 16 | 0 |
+| core | 95.03% | 93.60% | 12495 | 191 | 71 | 592 | 0 |
 | crypto | 100.00% | 100.00% | 2682 | 0 | 0 | 0 | 0 |
 | diffgeom | 100.00% | 97.31% | 217 | 6 | 0 | 0 | 0 |
 | discrete | 99.24% | 98.85% | 259 | 1 | 0 | 2 | 0 |
-| functions | 98.10% | 94.10% | 13688 | 582 | 85 | 192 | 0 |
+| functions | 98.10% | 94.10% | 13689 | 582 | 85 | 191 | 0 |
 | geometry | 96.56% | 96.08% | 1423 | 7 | 5 | 46 | 0 |
 | holonomic | 95.26% | 95.26% | 181 | 0 | 0 | 9 | 0 |
 | integrals | 88.31% | 84.63% | 1999 | 87 | 57 | 219 | 0 |
@@ -70,8 +70,8 @@ Fails: translated, the result differs. Todo: not translated yet.
 | ntheory | 99.63% | 99.63% | 20250 | 0 | 1 | 74 | 0 |
 | parsing | 98.77% | 98.06% | 1112 | 8 | 4 | 10 | 0 |
 | plotting | 89.05% | 88.27% | 903 | 8 | 37 | 75 | 0 |
-| polys | 95.78% | 95.14% | 14414 | 96 | 26 | 614 | 0 |
-| printing | 97.17% | 97.14% | 3981 | 1 | 17 | 99 | 0 |
+| polys | 95.78% | 95.15% | 14415 | 96 | 26 | 613 | 0 |
+| printing | 97.19% | 97.17% | 3982 | 1 | 17 | 98 | 0 |
 | series | 96.58% | 95.17% | 1891 | 28 | 26 | 42 | 0 |
 | sets | 97.54% | 97.37% | 2219 | 4 | 3 | 53 | 0 |
 | simplify | 98.38% | 97.42% | 3658 | 36 | 20 | 41 | 0 |
@@ -80,9 +80,9 @@ Fails: translated, the result differs. Todo: not translated yet.
 | strategies | 100.00% | 100.00% | 10 | 0 | 0 | 0 | 0 |
 | tensor | 95.31% | 95.23% | 2416 | 2 | 9 | 110 | 0 |
 | unify | 94.23% | 94.23% | 49 | 0 | 1 | 2 | 0 |
-| utilities | 88.85% | 85.38% | 888 | 36 | 55 | 61 | 0 |
+| utilities | 88.94% | 85.48% | 889 | 36 | 55 | 60 | 0 |
 | vector | 99.61% | 99.09% | 764 | 4 | 3 | 0 | 0 |
-| **all** | **96.85%** | **95.69%** | 109614 | 1336 | 654 | 2949 | 0 |
+| **all** | **96.89%** | **95.72%** | 109649 | 1336 | 654 | 2914 | 0 |
 
 ## Doctest extraction by example
 
@@ -91,16 +91,16 @@ An example is one `>>>` statement of a SymPy docstring (27077 in the extracted m
 | Examples | Count |
 | --- | ---: |
 | in the docstrings | 27077 |
-| extracted | 11502 |
+| extracted | 11488 |
 | to extract | 0 |
 | waiting for a symjs API | 0 |
-| out of scope | 1077 |
+| out of scope | 1091 |
 | without output | 14498 |
 
 | Omission reason | To extract | Waiting for a symjs API | Out of scope |
 | --- | ---: | ---: | ---: |
-| private-api | 0 | 0 | 430 |
-| not-exported-api | 0 | 0 | 264 |
+| private-api | 0 | 0 | 441 |
+| not-exported-api | 0 | 0 | 265 |
 | non-call-expression | 0 | 0 | 208 |
 | upstream-skip | 0 | 0 | 93 |
 | statement-or-setup | 0 | 0 | 40 |
@@ -108,18 +108,20 @@ An example is one `>>>` statement of a SymPy docstring (27077 in the extracted m
 | rendering-backend-construction | 0 | 0 | 16 |
 | python-runtime-api | 0 | 0 | 5 |
 | unsupported-result-type | 0 | 0 | 4 |
+| design-difference | 0 | 0 | 2 |
 | illustrative-output | 0 | 0 | 1 |
 
 | Out-of-scope group | Examples | Why |
 | --- | ---: | --- |
-| SymPy internals the port does not have | 487 | The example documents a private helper of SymPy (a name with a leading underscore, or a method of a private class); the port has no counterpart with the same contract, so no public symjs call can establish it |
-| Python builtins and protocols | 424 | The example calls Python's math module or Python introspection, its outcome is decided by a Python class the docstring defines or by a Python builtin container, or its result is a Python object with no public name to compare (a NumPy function, a class SymPy does not export) |
+| SymPy internals the port does not have | 498 | The example documents a private helper of SymPy (a name with a leading underscore, or a method of a private class); the port has no counterpart with the same contract, so no public symjs call can establish it |
+| Python builtins and protocols | 425 | The example calls Python's math module or Python introspection, its outcome is decided by a Python class the docstring defines or by a Python builtin container, or its result is a Python object with no public name to compare (a NumPy function, a class SymPy does not export) |
 | No SymPy reference | 106 | SymPy 1.14 gives no usable expected value: the example is marked # doctest: +SKIP and never runs, its written output elides a random value, it does not finish, its docstring fails as written and is not collected by SymPy's doctest run, or it raises or returns against what its docstring documents (the detail says which) |
 | Python callables | 26 | The example passes or returns a Python function (a key function, a strategy rule composed from Python callables, the callback of an implemented function, the lambdas that select the exponents of a product order); its outcome is that function's Python behaviour |
 | Outside the base package | 17 | Plot rendering backends and external TeX rendering are done by connector packages, and code printers for other programming languages (ccode) belong to code generation; all are outside the base package |
 | Optional Python libraries | 10 | The example runs only with python-flint ground types or with TensorFlow; the reference uses Python ground types, and symjs has neither library |
 | Nothing to verify | 4 | The example displays a constant of the singleton registry (S.Pi, S.EmptySet); there is no operation whose result could be checked |
 | Foreign library values | 3 | The example's input or result is a value of NumPy, mpmath or Python itself, not a SymPy object |
+| symjs design differences | 2 | The example shows behaviour that symjs replaces by design: an instance of an abstract base class (Expr(), Atom()), which symjs does not construct, or a predicate made by Predicate(name), which takes registered methods in symjs where SymPy raises |
 
 ## Unit-test extraction by source site
 

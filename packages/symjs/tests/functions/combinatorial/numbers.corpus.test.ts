@@ -9887,10 +9887,9 @@ describe("sympy/functions/combinatorial/tests/test_comb_numbers.py", () => {
   it("test_nC_nP_nT:1001 (519)", () => {
     expect(pyItems(multisetPermutations('jfqxcjm', 6)).length).toBe(2520);
   });
-  // the case takes more than 4 seconds
-  //   assert len(list(multiset_permutations(s, i))) == check
-  //   => 2520
-  it.todo("test_nC_nP_nT:1001 (520)");
+  it("test_nC_nP_nT:1001 (520)", () => {
+    expect(pyItems(multisetPermutations('jfqxcjm', 7)).length).toBe(2520);
+  });
   it("test_nC_nP_nT:1004 (65)", () => {
     expect(sympyStr(nP('jfqxcjm'))).toBe('7013');
   });

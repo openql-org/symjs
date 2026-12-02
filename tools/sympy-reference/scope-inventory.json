@@ -12902,12 +12902,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 7,
+     "caseCount": 6,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "private-api": 4
+      "private-api": 5
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -13227,11 +13227,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 18,
+     "caseCount": 17,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
+      "design-difference": 1,
       "non-call-expression": 4,
       "not-exported-api": 2,
       "unsupported-result-type": 1
@@ -29013,11 +29014,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 9,
+     "caseCount": 8,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
+      "design-difference": 1,
       "reference-exception": 6
      },
      "unaccountedExamples": 0,
@@ -51810,12 +51812,12 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 9,
+     "caseCount": 6,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "private-api": 15
+      "private-api": 18
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -84212,13 +84214,13 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 33,
+     "caseCount": 27,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
       "non-call-expression": 3,
-      "private-api": 10
+      "private-api": 16
      },
      "unaccountedExamples": 0,
      "notSelected": false
@@ -110324,13 +110326,13 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 156,
+     "caseCount": 155,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
       "non-call-expression": 14,
-      "not-exported-api": 6,
+      "not-exported-api": 7,
       "private-api": 3,
       "statement-or-setup": 3
      },
@@ -110450,7 +110452,7 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 21,
+     "caseCount": 20,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {
@@ -110459,7 +110461,7 @@
      "disallowedOmissions": {
       "non-call-expression": 1,
       "not-exported-api": 11,
-      "private-api": 26,
+      "private-api": 27,
       "reference-exception": 5,
       "statement-or-setup": 2,
       "unsupported-result-type": 2

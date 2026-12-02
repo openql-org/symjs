@@ -111,4 +111,13 @@ describe('numerical value of an infinite sum without a closed form', () => {
     expect(N('abs(k)**(-abs(k))', sj.S.NegativeInfinity, sj.oo, 6)).toContain('Sum(');
     expect(N('sqrt(sin(pi*k)**2)/k**2', 1, sj.oo, 6)).toContain('Sum(');
   }, 120_000);
+
+  it('sums again with more terms while the error estimate exceeds the precision', async () => {
+    const sj = await import('../../src');
+    const k = new sj.Sym('k', { integer: true, positive: true });
+    // at 7 bits the corrections after 14 terms grow with the frequency 15; after 28 terms they fall below 2**-7
+    // (the sum is 2*zeta(11/10) plus a bounded oscillating part, 21.537...)
+    const sum = sj.Sum(sj.parse('(2 + sin(15*k))/k**(11/10)', { locals: { k } }), [k, 1, sj.oo]);
+    expect(String(sj.evalf(sum, 1))).toBe('2.e+1');
+  }, 120_000);
 });

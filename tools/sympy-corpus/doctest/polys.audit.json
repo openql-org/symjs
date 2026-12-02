@@ -212,15 +212,51 @@
   },
   {
    "module": "sympy.polys.modulargcd",
-   "src": "hpq",
-   "reason": "non-call-expression",
-   "detail": "unbound-name: the name holds the result of a private function or method"
+   "src": "hpq.trunc_ground(p) == hp",
+   "reason": "private-api",
+   "detail": "sympy.polys.modulargcd._chinese_remainder_reconstruction_multivariate: its result"
+  },
+  {
+   "module": "sympy.polys.modulargcd",
+   "src": "hpq.trunc_ground(q) == hq",
+   "reason": "private-api",
+   "detail": "sympy.polys.modulargcd._chinese_remainder_reconstruction_multivariate: its result"
   },
   {
    "module": "sympy.polys.modulargcd",
    "src": "hpq",
    "reason": "non-call-expression",
    "detail": "unbound-name: the name holds the result of a private function or method"
+  },
+  {
+   "module": "sympy.polys.modulargcd",
+   "src": "hpq.trunc_ground(p) == hp",
+   "reason": "private-api",
+   "detail": "sympy.polys.modulargcd._chinese_remainder_reconstruction_multivariate: its result"
+  },
+  {
+   "module": "sympy.polys.modulargcd",
+   "src": "hpq.trunc_ground(q) == hq",
+   "reason": "private-api",
+   "detail": "sympy.polys.modulargcd._chinese_remainder_reconstruction_multivariate: its result"
+  },
+  {
+   "module": "sympy.polys.modulargcd",
+   "src": "hpq",
+   "reason": "non-call-expression",
+   "detail": "unbound-name: the name holds the result of a private function or method"
+  },
+  {
+   "module": "sympy.polys.modulargcd",
+   "src": "hpq.trunc_ground(p) == hp",
+   "reason": "private-api",
+   "detail": "sympy.polys.modulargcd._chinese_remainder_reconstruction_univariate: its result"
+  },
+  {
+   "module": "sympy.polys.modulargcd",
+   "src": "hpq.trunc_ground(q) == hq",
+   "reason": "private-api",
+   "detail": "sympy.polys.modulargcd._chinese_remainder_reconstruction_univariate: its result"
   },
   {
    "module": "sympy.polys.modulargcd",

@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { guessSolveStrategy, unradCheck } from '../sympy-checks';
-import { Add, And, AppliedUndef, BoolAtom, CRootOf, Constant, Derivative, Dummy, E, Expr, Float, Fn, I, ImmutableDenseMatrix, Indexed, IndexedBase, LambertW, Lt, MatAdd, MatMul, Matrix, MatrixSymbol, Mod, Mul, MutableDenseMatrix, MutableSparseMatrix, Not, NotImplementedError, Or, Poly, Pow, Rational, Rel, Relational, S, Sym, TableForm, Transpose, UndefFn, Wild, add, asEquation, asNumerDenom, checksol, comp, countOps, denoms, derivative, detMinor, detPerm, evalf, expand, fn, integral, invertEquation, isFloat, isLinearSolveSystem, isRational, limit, linearEqToMatrix, linsolveAugmented, mul, nan, nfloat, nsolve, oo, ordered, parse, pi, piecewise, pow, pprintUseUnicode, rational, recastToSymbols, reduceInequalities, simplify, solve, solveComplexComponents, solveForSymbols, solveLinear, solveRelation, solveSystem, solveUndeterminedCoeffs, solveVariables, sortKey, subs, symbols, unrad, xreplace } from '../../src';
+import { Add, And, AppliedUndef, BoolAtom, CRootOf, Constant, Derivative, Dummy, E, Expr, Float, Fn, I, ImmutableDenseMatrix, Indexed, IndexedBase, LambertW, Lt, MatAdd, MatMul, Matrix, MatrixSymbol, Mod, Mul, MutableDenseMatrix, MutableSparseMatrix, Not, NotImplementedError, Or, Poly, Pow, Rational, Rel, Relational, S, Sym, TableForm, Transpose, UndefFn, Wild, add, asEquation, asNumerDenom, checksol, comp, countOps, denoms, derivative, detMinor, detPerm, evalf, expand, fn, integral, invertEquation, isFloat, isLinearSolveSystem, isNumber, isRational, limit, linearEqToMatrix, linsolveAugmented, mul, nan, nfloat, nsolve, oo, ordered, parse, pi, piecewise, pow, pprintUseUnicode, rational, recastToSymbols, reduceInequalities, simplify, solve, solveComplexComponents, solveForSymbols, solveLinear, solveRelation, solveSystem, solveUndeterminedCoeffs, solveVariables, sortKey, subs, symbols, unrad, xreplace } from '../../src';
 import { asInstance, asItems, at, pyItems, pyLen, pySet, pyStr, sympyMatches, sympyStr, text } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
@@ -3339,10 +3339,10 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     expect(pyLen(solve(new Add([Float.fromPrec({ man: -3602879701896397n, exp: -55n }, 53), new Pow(x, rational(2)), new Mul([rational(-1), v1])]), v1, { check: true, implicit: false, simplify: true, cubics: true }))).toBe(2);
   });
   it("test_issue_5912:1656 (2)", () => {
-    expect(sympyStr(Float.fromPrec({ man: -6601050511694521n, exp: -56n }, 53).isNumber)).toBe('True');
+    expect(sympyStr(isNumber(Float.fromPrec({ man: -6601050511694521n, exp: -56n }, 53)))).toBe('True');
   });
   it("test_issue_5912:1656 (3)", () => {
-    expect(sympyStr(Float.fromPrec({ man: 1229041321087851n, exp: -50n }, 53).isNumber)).toBe('True');
+    expect(sympyStr(isNumber(Float.fromPrec({ man: 1229041321087851n, exp: -50n }, 53)))).toBe('True');
   });
   it("test_issue_5912:1658", () => {
     const x = new Sym('x');
@@ -3350,10 +3350,10 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     expect(pyLen(solve(new Add([Float.fromPrec({ man: -3602879701896397n, exp: -55n }, 53), new Pow(x, rational(2)), new Mul([rational(-1), v1])]), v1, { check: true, implicit: false, simplify: true, cubics: true }))).toBe(2);
   });
   it("test_issue_5912:1658 (2)", () => {
-    expect(sympyStr(Float.fromPrec({ man: -6601050511694521n, exp: -56n }, 53).isNumber)).toBe('True');
+    expect(sympyStr(isNumber(Float.fromPrec({ man: -6601050511694521n, exp: -56n }, 53)))).toBe('True');
   });
   it("test_issue_5912:1658 (3)", () => {
-    expect(sympyStr(Float.fromPrec({ man: 1229041321087851n, exp: -50n }, 53).isNumber)).toBe('True');
+    expect(sympyStr(isNumber(Float.fromPrec({ man: 1229041321087851n, exp: -50n }, 53)))).toBe('True');
   });
   it("test_float_handling:1664", () => {
     expect(sympyStr(isRational(rational(1, 2)))).toBe('True');

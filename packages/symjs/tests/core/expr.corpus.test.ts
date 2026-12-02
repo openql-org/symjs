@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { MyScalar, MySymbol, containsExpr, pyHas } from '../sympy-checks';
-import { AccumBounds, Add, And, AppliedUndef, Basic, DiracDelta, Dummy, E, Expr, Float, Fn, Ge, Gt, Heaviside, I, IndexedBase, Integral, Lambda, Le, Lt, Mod, Mul, NumberSymbol, O, Piecewise, PoleError, Poly, Pow, Rational, Relational, S, Subs, Sum, Sym, Tuple, UnevaluatedExpr, Wild, WildFunction, add, apart, argsCncSplit, asBaseExp, asCoeffAdd, asCoeffExponent, asCoeffMul, asCoefficient, asCoefficientsDict, asContentPrimitive, asIndependent, asLeadingTerm, asNumerDenom, asOrderedFactors, asOrderedTerms, asPoly, asPowersDict, asRealImag, aseries, atoms, cancel, checksol, coeff, collect, combsimp, cos, couldExtractMinusSign, derivative, diff, doit, evalf, expand, exprEquals, exprFreeSymbols, extractAdditively, extractBranchFactor, extractMultiplicatively, factor, find, finiteSet, floor, fn, fraction, gammasimp, getn, hasFree, hasXfree, integral, integrate, isAdd, isAlgebraicExpr, isConstantTruth, isFloat, isInstance, isMeromorphic, isPolynomial, isRationalFunction, leadterm, limit, mul, nan, neg, nseries, nsimplify, oo, parse, pi, piecewise, pow, powsimp, pprintUseUnicode, primitive, radsimp, rational, ratsimp, refine, replace, round, series, signsimp, simplify, splitCoeff, sub, subs, symbols, sympify, together, trigsimp, unchanged, xreplace, zoo } from '../../src';
+import { AccumBounds, Add, And, AppliedUndef, Basic, DiracDelta, Dummy, E, Expr, Float, Fn, Ge, Gt, Heaviside, I, IndexedBase, Integral, Lambda, Le, Lt, Mod, Mul, NumberSymbol, O, Piecewise, PoleError, Poly, Pow, Rational, Relational, S, Subs, Sum, Sym, Tuple, UnevaluatedExpr, Wild, WildFunction, add, apart, argsCncSplit, asBaseExp, asCoeffAdd, asCoeffExponent, asCoeffMul, asCoefficient, asCoefficientsDict, asContentPrimitive, asIndependent, asLeadingTerm, asNumerDenom, asOrderedFactors, asOrderedTerms, asPoly, asPowersDict, asRealImag, aseries, atoms, cancel, checksol, coeff, collect, combsimp, cos, couldExtractMinusSign, derivative, diff, doit, evalf, expand, exprEquals, exprFreeSymbols, extractAdditively, extractBranchFactor, extractMultiplicatively, factor, find, finiteSet, floor, fn, fraction, gammasimp, getn, hasFree, hasXfree, integral, integrate, isAdd, isAlgebraicExpr, isConstantTruth, isFloat, isInstance, isMeromorphic, isNumber, isPolynomial, isRationalFunction, leadterm, limit, mul, nan, neg, nseries, nsimplify, oo, parse, pi, piecewise, pow, powsimp, pprintUseUnicode, primitive, radsimp, rational, ratsimp, refine, replace, round, series, signsimp, simplify, splitCoeff, sub, subs, symbols, sympify, together, trigsimp, unchanged, xreplace, zoo } from '../../src';
 import { asInstance, at, attributeAbsent, pyEquals, pyLen, pyStr, sympyMatches, sympyStr, text } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
@@ -751,8 +751,8 @@ describe("doctests of sympy.core.expr", () => {
   it("pi.is_number, pi.is_Number", () => {
     expect(sympyStr(pi.isNumber)).toBe('True');
   });
-  it.fails("pi.is_number, pi.is_Number (2)", () => {
-    expect(sympyStr(pi.isNumber)).toBe('False');
+  it("pi.is_number, pi.is_Number (2)", () => {
+    expect(sympyStr(isNumber(pi))).toBe('False');
   });
   it("cos(1).is_number and cos(1).is_comparable", () => {
     expect(sympyStr(fn('cos', [rational(1)], { evaluate: false }).isNumber)).toBe('True');

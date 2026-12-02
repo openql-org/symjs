@@ -229,6 +229,8 @@ export function isReal(e: Expr): Tri {
 export function isKnownExtendedReal(e: Expr): boolean {
   if (isReal(e) === true) return true;
   if (e instanceof Sym) return e.assumptions0.get('extended_real') === true;
+  // an object with assumptions of its own (an accumulation interval reaching an infinity)
+  if (e instanceof ExtensionExpr && 'assumptions0' in e && e.assumptions0 instanceof Map) return e.assumptions0.get('extended_real') === true;
   return (e instanceof Add || e instanceof Mul) && e.args.every(isKnownExtendedReal);
 }
 
