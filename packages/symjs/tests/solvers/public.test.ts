@@ -41,7 +41,7 @@ it('extracts linear matrices without cancelling nonlinear structure', () => {
   expect(() => sj.linearEqToMatrix([x], [x, x])).toThrow(RangeError);
   expect(() => sj.linearEqToMatrix([sj.S.true], [x])).toThrow(TypeError);
   // a single expression, equation or Matrix stands for the list; other values raise as SymPy's ValueError
-  expect(sj.linearEqToMatrix(Reflect.apply(sj.add, undefined, [x, 2]), [x]).map(String)).toEqual(['Matrix([[1]])', 'Matrix([[-2]])']);
+  expect(Reflect.apply(sj.linearEqToMatrix, undefined, [sj.add(x, 2), [x]]).map(String)).toEqual(['Matrix([[1]])', 'Matrix([[-2]])']);
   expect(Reflect.apply(sj.linearEqToMatrix, undefined, [Matrix.of([[sj.add(x, 1), y]]), [x, y]]).map(String)).toEqual(['Matrix([[1, 0], [0, 1]])', 'Matrix([[-1], [0]])']);
   expect(() => Reflect.apply(sj.linearEqToMatrix, undefined, [true, x])).toThrow(RangeError);
   expect(() => Reflect.apply(sj.linearEqToMatrix, undefined, [sj.S.true, x])).toThrow(RangeError);

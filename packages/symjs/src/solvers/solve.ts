@@ -108,13 +108,16 @@ export function checksol(equation: ExprLike | readonly ExprLike[], symbol: Expr,
  * @param value - The value to assign or convert.
  * @param opts - `numerical` enables numerical checking.
  * @returns Whether substitution satisfies the equation, or `'unknown'` when inconclusive.
- * @throws RangeError when the equation list is empty.
+ * @throws RangeError when the equation list is empty, or a symbol is given without a value.
  * @see SymPy `sympy.solvers.solvers.checksol`
  */
 export function checksol(equation: ExprLike | readonly ExprLike[], assignments: ReadonlyMap<Expr, ExprLike> | Expr, value?: ExprLike | { numerical?: boolean }, opts: { numerical?: boolean } = {}): Truth {
   const options = typeof value === 'object' && !(value instanceof Expr) ? value : opts;
+  const solution = typeof value === 'object' && !(value instanceof Expr) ? undefined : value;
+  // SymPy raises ValueError when neither a symbol with its value nor a mapping is given
+  if (assignments instanceof Expr && solution === undefined) throw new RangeError('checksol: expecting a symbol and a value or a mapping of symbols to values');
   const reps: [Expr, Expr][] = assignments instanceof Expr
-    ? [[assignments, sympify(defined(typeof value === 'object' && !(value instanceof Expr) ? undefined : value, 'solution value'))]]
+    ? [[assignments, sympify(defined(solution, 'solution value'))]]
     : [...assignments].map(([k, v]) => [k, sympify(v)]);
   const sequence = (v: ExprLike | readonly ExprLike[]): v is readonly ExprLike[] => Array.isArray(v);
   if (sequence(equation)) {
@@ -811,8 +814,10 @@ function solveRaw(f0: Expr, x: Sym, depth = 0, force = true): Expr[] {
       if (lhs instanceof Pow && lhs.base.equals(rhs) && lhs.exp.has(x) === false && rhs.has(x)) {
         return recurse(add(pow(rhs, add(lhs.exp, -1)), -1), x);
       }
-      if (lhs instanceof UndefFn && rhs instanceof UndefFn && lhs.name === rhs.name && lhs.args.length === 1 && rhs.args.length === 1) {
-        return recurse(add(first(lhs.args), mul(-1, first(rhs.args))), x);
+      if (lhs instanceof UndefFn && rhs instanceof UndefFn && lhs.name === rhs.name) {
+        // SymPy _invert: f(a) = f(b) gives a = b; a different number of arguments is a ValueError
+        if (lhs.args.length !== rhs.args.length) throw new RangeError('function with different numbers of args');
+        if (lhs.args.length === 1) return recurse(add(first(lhs.args), mul(-1, first(rhs.args))), x);
       }
     }
     const exponential = (term: Expr): [Expr, Expr] | undefined => {
@@ -2336,12 +2341,14 @@ export function nsolve(e: ExprLike, x: Sym, x0: ExprLike | readonly [ExprLike, E
  * @param opts - See {@link NsolveOptions}.
  * @returns The numerical root, or a column of root coordinates for a system.
  * @throws TypeError when the options are not an object.
- * @throws RangeError when the system is not square or the initial values do not match the variables.
+ * @throws RangeError when the system is not square, the initial values do not match the variables, or the option `method` is given.
  * @see SymPy `sympy.solvers.solvers.nsolve`
  */
 export function nsolve(e: ExprLike | readonly ExprLike[], x: Sym | readonly Sym[], x0: ExprLike | readonly ExprLike[], opts: NsolveOptions = {}): Expr | Matrix {
   const isOptions = (v: unknown): boolean => typeof v === 'object' && v !== null && !(v instanceof Expr);
   if (!isOptions(opts)) throw new TypeError('nsolve: options must be an object');
+  // SymPy raises ValueError for the mpmath keyword `method`: nsolve takes `solver`
+  if ('method' in opts) throw new RangeError('nsolve: the keyword "method" is not used by nsolve; use "solver"');
   const list = (v: ExprLike | readonly ExprLike[]): v is readonly ExprLike[] => Array.isArray(v);
   if (list(e)) {
     if (!list(x0) || (!(x instanceof Sym) && x0.length !== x.length)) throw new TypeError('nsolve requires a starting value for each unknown');
