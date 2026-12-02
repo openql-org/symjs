@@ -146,7 +146,8 @@ const isExprList = <T>(v: T | readonly T[] | undefined): v is readonly T[] => Ar
  *   functions of a system; found from the equation when omitted.
  * @param opts - `ics` gives initial conditions as pairs, such as
  *   `[[f(0), 1], [Subs(Derivative(f(x), x), x, 0), 0]]`; `hint` selects a
- *   method (`'all'` returns the solution of every applicable hint); `n` and
+ *   method (`'all'` returns the solution of every applicable hint, `'all_Integral'`
+ *   the unevaluated integral form where a hint has one); `n` and
  *   `x0` set the order and the point of a power series solution.
  * @returns The solution.
  * @see SymPy `sympy.solvers.ode.ode.dsolve`
@@ -160,7 +161,7 @@ const isExprList = <T>(v: T | readonly T[] | undefined): v is readonly T[] => Ar
  * dsolve(ex`Derivative(f(x), x) - f(x)`, f(x), { ics: [[f(0), 2]] }); // => Eq(f(x), 2*exp(x))
  * ```
  */
-export function dsolve(eqIn: ExprLike, fx: Expr | undefined, opts: DsolveOptions & { hint: 'all' }): ReturnType<typeof allOdeHints>;
+export function dsolve(eqIn: ExprLike, fx: Expr | undefined, opts: DsolveOptions & { hint: 'all' | 'all_Integral' }): ReturnType<typeof allOdeHints>;
 /**
  * Solves an ordinary differential equation, or a system of them, for the
  * unknown functions with SymPy's classification hints. The result is
@@ -183,7 +184,7 @@ export function dsolve(eqIn: ExprLike | readonly ExprLike[], fx?: Expr | readonl
   }
   if (isExprList(fx)) throw new TypeError('dsolve: the unknown function f(x) is required');
   const dependent = fx ?? unknownFunction(asEquation(eqIn));
-  if (opts.hint === 'all') return allOdeHints(asEquation(eqIn), cast(dependent, UndefFn));
+  if (opts.hint === 'all' || opts.hint === 'all_Integral') return allOdeHints(asEquation(eqIn), cast(dependent, UndefFn), opts.hint === 'all_Integral');
   return dsolveSingle(eqIn, dependent, opts);
 }
 
