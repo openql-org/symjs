@@ -783,6 +783,9 @@ function linearInequality(r: Rel, x: Sym): Expr {
  * ```
  */
 export function solveset(fIn: ExprLike, symbol?: ExprLike, domain: SetExpr = Complexes): SetExpr {
+  // SymPy raises ValueError for an equation or unknown that is not a SymPy expression (a list, for example)
+  if (Array.isArray(fIn)) throw new RangeError('solveset: the equation is not a valid expression');
+  if (Array.isArray(symbol)) throw new RangeError('solveset: the unknown is not a valid symbol');
   const f = sympify(fIn);
   const result = solvesetUnchecked(f, symbol, domain);
   if (!(result instanceof FiniteSet) || !(symbol instanceof Sym) && symbol !== undefined) return result;
@@ -801,7 +804,7 @@ export function solveset(fIn: ExprLike, symbol?: ExprLike, domain: SetExpr = Com
 }
 
 function solvesetUnchecked(f: Expr, symbol: ExprLike | undefined, domain: SetExpr): SetExpr {
-  if (!(domain instanceof SetExpr)) throw new TypeError('solveset: a set domain is required');
+  if (!(domain instanceof SetExpr)) throw new RangeError('solveset: a set domain is required');
   if (symbol instanceof SetExpr) throw new RangeError('solveset: expected a scalar unknown');
   const free = [...f.freeSymbols()];
   if (symbol === undefined && free.length > 1) throw new RangeError('solveset: specify an unknown for multivariate expressions');

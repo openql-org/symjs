@@ -778,7 +778,11 @@ it('solves real equations by their outer function', () => {
 
 it('validates the domain and tests candidate points in a finite set', () => {
   // @ts-expect-error A scalar is an invalid domain.
-  expect(() => solveset(x, x, SS.One)).toThrow(TypeError);
+  expect(() => solveset(x, x, SS.One)).toThrow(RangeError);
+  // @ts-expect-error A list is not an expression.
+  expect(() => solveset([x], x)).toThrow(RangeError);
+  // @ts-expect-error A list is not a symbol.
+  expect(() => solveset(x, [x])).toThrow(RangeError);
   expect(() => solveset(x, Reals)).toThrow(RangeError);
   expect(solveset(1)).toBe(sj.EmptySet);
   expect(String(solveset(p('Eq(x,1)'), x, finiteSet(1, 2)))).toBe('{1}');
