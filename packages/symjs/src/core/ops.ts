@@ -684,10 +684,7 @@ export function mul(...xs: ExprLike[]): Expr {
   };
   for (const x of args) visit(x);
 
-  // SymPy Mul.flatten: zero times a factor that is not finite is nan (checked for symbols and their
-  // powers, whose finiteness is known without evaluating the assumptions of a larger expression)
-  const symbolic = (a: Expr): boolean => a instanceof Sym || (a instanceof Pow && a.base instanceof Sym);
-  if (coeff instanceof Rational && coeff.isZero) return args.some((a) => symbolic(a) && impl.fact?.(a, 'finite') === false) ? S.NaN : S.Zero;
+  if (coeff instanceof Rational && coeff.isZero) return S.Zero;
 
   const factors: Expr[] = [];
   const absorb = (r: Expr): void => {

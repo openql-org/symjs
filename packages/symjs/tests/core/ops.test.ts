@@ -804,13 +804,3 @@ describe('powers with an infinite exponent of a symbolic base (SymPy Pow)', () =
     expect(String(pow(mul(-1, symbol('p', { prime: true })), sj.oo))).toBe('zoo');
   });
 });
-
-describe('zero times a factor that is not finite', () => {
-  it('is nan, as in SymPy Mul.flatten', () => {
-    const zero = new Sym('z', { zero: true });
-    const infinite = new Sym('f', { finite: false });
-    expect(String(mul(0, pow(zero, -1)))).toBe('nan');
-    expect(String(mul(0, infinite))).toBe('nan');
-    expect(String(mul(0, x))).toBe('0');
-  });
-});
