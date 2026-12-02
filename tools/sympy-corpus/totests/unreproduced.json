@@ -38,7 +38,6 @@
  "sympy.polys.tests.test_polyfuncs:test_symmetrize:51 #ef2706f06fd1992c9f14",
  "sympy.polys.tests.test_polyfuncs:test_symmetrize:52 #2ca7a441110070a39267",
  "sympy.polys.tests.test_polymatrix:test_polymatrix_constructor:78 #78da2f6c13a06be2bc6e",
- "sympy.polys.tests.test_polyoptions:test_Domain_postprocess:224 #71218f50ee2fabca5ab7",
  "sympy.polys.tests.test_ring_series:test_puiseux_algebraic:691 #f635e54c8199f88b51f3",
  "sympy.printing.pretty.tests.test_pretty:test_pretty_Permutation:417 #30c17286c89ae2db670c",
  "sympy.printing.pretty.tests.test_pretty:test_pretty_Permutation:420 #f9f7326dde2a8ae285e6",

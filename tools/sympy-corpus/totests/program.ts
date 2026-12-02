@@ -119,6 +119,9 @@ export class Program {
   }
 
   /** A call made for its effect on an object the program uses (a mutating method returning nothing). */
+  /** The calls written for their effects. */
+  private readonly effects = new Set<Node>();
+
   effect(n: Node): void {
     if (n.k === 'set') {
       // an assignment to an attribute of an object the program uses
@@ -127,7 +130,8 @@ export class Program {
       this.lines.push(`${this.indent}${member(this.node(n.obj), n.name)} = ${this.expr(n.value)};`);
       return;
     }
-    if (n.k !== 'method') return;
+    if (n.k !== 'method' || this.effects.has(n)) return;
+    this.effects.add(n);
     // the receiver is bound to a constant so that the effect applies to the same object
     this.uses.set(n.obj, (this.uses.get(n.obj) ?? 0) + 2);
     n.args.forEach((a) => this.count(a));
@@ -136,21 +140,25 @@ export class Program {
 
   /** A function call made for its effect on its argument at `index` (an in-place function such as ddmIrref). */
   effectOn(n: Node, index: number): string | undefined {
-    if (n.k !== 'call') throw new Unprintable('an in-place operation that is not a function call');
+    if (n.k !== 'call' && n.k !== 'method') throw new Unprintable('an in-place operation that is not a function or method call');
     const target = n.args[index];
+    if (n.k === 'method' && !(target instanceof Snap)) throw new Unprintable('an in-place method call on a literal argument');
     this.uses.set(n, (this.uses.get(n) ?? 0) + 1);
-    this.countNode(n.fn, new Set());
+    this.countNode(n.k === 'call' ? n.fn : n.obj, new Set());
     n.args.forEach((a) => this.count(a));
     if (target instanceof Snap) {
       // the argument is bound to a constant so that the effect applies to the object the test then reads
       this.uses.set(target.node, (this.uses.get(target.node) ?? 0) + 2);
-      this.lines.push(`${this.indent}${this.nodeText(n)};`);
+      // (a method call made for its effect on its receiver is written once)
+      if (!this.effects.has(n)) this.lines.push(`${this.indent}${this.nodeText(n)};`);
+      this.effects.add(n);
       return undefined;
     }
     // a literal argument (a list of lists) is bound to a constant, which the test reads after the call
     const name = `v${++this.counter}`;
     this.lines.push(`${this.indent}const ${name} = ${this.expr(target)};`);
     const args = n.args.map((a, i) => (i === index ? new Code(name) : a));
+    if (n.k !== 'call') throw new Unprintable('an in-place method call on a literal argument');
     this.lines.push(`${this.indent}${this.callee(n.fn)}(${this.args(args)});`);
     return name;
   }

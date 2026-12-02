@@ -5261,7 +5261,8 @@ export const ADAPTERS: Record<string, Adapter> = {
     const x = variable == null ? undefined : asSym(variable);
     const x0 = asExpr(args[1] ?? kw['x0'] ?? 0);
     const n = intArg(args[2] ?? kw['n'] ?? 6);
-    const cdir = intArg(args[5] ?? kw['cdir'] ?? 0);
+    const cdirArg = args[5] ?? kw['cdir'] ?? 0;
+    const cdir = cdirArg instanceof Expr && !(cdirArg instanceof sj.Rational) ? cdirArg : intArg(cdirArg);
     const dir = (args[3] ?? kw['dir'] ?? '+') as '+' | '-';
     const logx = args[4] ?? kw['logx'];
     return sj.nseries(asExpr(self), x, x0, n, { dir, cdir, ...(logx == null ? {} : { logx: asExpr(logx) }) });
@@ -6763,7 +6764,7 @@ export const ADAPTERS: Record<string, Adapter> = {
     for (const k of Object.keys(kw)) if (k !== 'group') throw new Unsupported(`kwargs ${k}`);
     const e = asExpr(self);
     const found = sj.find(e, toQuery(args[0]));
-    return (kw['group'] ?? args[1]) ? new JsDict(found.map((x) => [x, sj.count(e, (v) => v.key === x.key)])) : new JsSet(found);
+    return (kw['group'] ?? args[1]) ? new JsDict(found.map((x) => [x, sj.count(e, x)])) : new JsSet(found);
   },
   count_ops: (args, kw) => {
     for (const k of Object.keys(kw)) if (k !== 'visual') throw new Unsupported(`kwargs ${k}`);
@@ -8115,6 +8116,7 @@ function prettyArg(v: unknown): unknown {
   if (v instanceof JsSet) return new Set(v.items.map(prettyArg));
   if (v instanceof JsFrozenSet) return printable(v);
   if (v instanceof FnClass || v instanceof UFnClass) return printable(v);
+  if (v instanceof JsLambda) return lambdaAsNode(v);
   return v;
 }
 ADAPTERS['xstr'] = (args, kw) => (noKw(kw), sj.sstr(printable(args[0]) as sj.StrPrintable));
@@ -9398,11 +9400,11 @@ function serializedReceiverAdapter(c: Case): Adapter | undefined {
       return fromJs(result);
     }
     if (c.fn === '.postprocess' && value instanceof JsDict) {
-      const options = new sj.Options([], {});
-      for (const [name, v] of value.entries) options.set(String(name), name === 'gens' ? expressionContainer(v) : toJs(v, true));
-      spec.postprocess?.(options);
+      // the dict is options with these values unprocessed (Options.clone sets them as they are)
+      const options = new sj.Options([], {}).clone(new Map(value.entries.map(([name, v]) => [String(name), name === 'gens' ? expressionContainer(v) : v instanceof JsDomain ? v.domain ?? v : toJs(v, true)])));
+      spec.postprocess(options);
       // Option.postprocess(opt) completes the options dict it is given in place
-      return c.mutatedArgument === 0 ? fromJs(options) : null;
+      return c.mutatedArgument === 0 ? options : null;
     }
     throw new Unsupported(`polynomial option method ${c.fn}`);
   };
@@ -9811,7 +9813,8 @@ function autoAdapter(c: Case): Adapter | undefined {
   };
   if (c.self?.t === 'PolyRing' && ['.dup_isolate_all_roots_sqf', '.dup_isolate_all_roots', '.dup_isolate_complex_roots_sqf', '.dup_isolate_real_roots_sqf', '.dup_isolate_real_roots', '.dup_refine_real_root', '.dup_count_real_roots', '.dup_count_complex_roots'].includes(c.fn)) return (args, kw, self) => {
     const ring = self as sj.PolyRing;
-    if (!['ZZ', 'QQ'].includes(String(ring.domain))) throw new sj.DomainError('root isolation requires ZZ or QQ');
+    // (Poly.intervals rejects the other domains itself)
+    if (c.fn !== '.dup_isolate_real_roots' && !['ZZ', 'QQ'].includes(String(ring.domain))) throw new sj.DomainError('root isolation requires ZZ or QQ');
     const f = args[0] instanceof sj.PolyElement ? args[0].asExpr() : asExpr(args[0]);
     const p = sj.Poly.from(f, [...ring.symbols], { domain: String(ring.domain) });
     const rational = (v: unknown): sj.Rational => v instanceof sj.PythonMPQ ? sj.Rational.of(v.numerator, v.denominator) : asExpr(v) as sj.Rational;
@@ -9845,8 +9848,8 @@ function autoAdapter(c: Case): Adapter | undefined {
     }));
     const integers = (poly: sj.Poly): bigint[] => poly.clearDenoms(true)[1].allCoeffs().map((v) => rational(v).p);
     if (c.fn === '.dup_isolate_real_roots_sqf') return fromJs(sj.isolateRealRootsSqf(integers(p), opts));
-    const factors = new sj.UPoly(p.allCoeffs().map(rational).reverse()).squareFree();
-    return fromJs(sj.isolateRealRoots(factors.map(([factor, k]) => [integers(sj.Poly.fromList([...factor.coeffs].reverse(), [...ring.symbols])), k]), opts.eps, opts));
+    // (Poly.intervals isolates the real roots of the square-free factors with their multiplicities, as dup_isolate_real_roots does)
+    return fromJs(p.intervals(opts.eps, opts));
   };
   if (c.category === 'polys' && c.fn === '.from_poly' && c.self?.t === 'Type' && ['Poly', 'PurePoly'].includes(String(c.self['name']))) return fromPolyAdapter;
   if (c.category === 'series' && c.fn === '.function') return (_args, kw, self) => {
@@ -11059,6 +11062,12 @@ return { status: 'error', reason: e instanceof Error ? e.message : String(e) };
     if (c.fn === 'gcd_terms' && /\bgcd_terms\(Tuple\(/.test(c.src)) args[0] = expressionContainer(args[0]);
     // the extractor serializes a frozenset like a set: the source names it
     if (['sstr', 'pretty', 'pprint'].includes(c.fn) && args[0] instanceof JsSet && /\b(?:sstr|u?pretty|u?pprint)\(\s*frozenset\(/.test(c.src)) args[0] = new JsFrozenSet(args[0].items);
+    // a lambda testing an is_* attribute or the class of its argument, recorded as a table of its calls (lambda u: u.is_Integer)
+    if (c.fn === '.find' && args[0] instanceof JsTable) {
+      const lambda = /\blambda (\w+): (?:\1\.(is_[A-Za-z]+)\b|type\(\1\) is (\w+)\b)/.exec(c.src);
+      if (lambda?.[2] !== undefined) args[0] = new JsPred(lambda[2]);
+      else if (lambda?.[3] !== undefined) args[0] = new FnClass(lambda[3]);
+    }
     if (c.fn === 'srepr' && typeof args[0] === 'boolean' && /\bsrepr\(\s*(?:true|false)\s*\)/.test(c.src)) args[0] = args[0] ? S.true : S.false;
     if (c.fn === 'sstrrepr' && typeof args[0] === 'string' && /\bsstrrepr\(\s*Str\(/.test(c.src)) args[0] = new sj.Str(args[0]);
     const kwargs = Object.fromEntries(Object.entries(c.kwargs ?? {}).map(([k, v]) => [k, coefficient(deserialize(v))]));

@@ -5,8 +5,8 @@
 
 import { describe, expect, it } from 'vitest';
 import { basicEq } from '../sympy-checks';
-import { Add, And, Circle, Ellipse, Float, GeometryError, I, Line2D, Mul, Point, Point2D, Polygon, Pow, Rational, Ray2D, RegularPolygon, Relational, Segment2D, Sym, Triangle, add, areSimilar, comp, convexHull, deg, evalf, fn, intersection, mul, pi, piecewise, pow, pprintUseUnicode, rational, subs, symbols } from '../../src';
-import { asInstance, asItems, asMap, at, pyEquals, pyLen, pyRepr, sympyMatches, sympyStr } from '../sympy-str';
+import { Add, And, Circle, Ellipse, ExprMap, Float, GeometryError, I, Line2D, Mul, Point, Point2D, Polygon, Pow, Rational, Ray2D, RegularPolygon, Relational, Segment2D, Sym, Triangle, add, areSimilar, comp, convexHull, deg, evalf, fn, intersection, mul, pi, piecewise, pow, pprintUseUnicode, rational, subs, symbols } from '../../src';
+import { asInstance, asItems, at, pyEquals, pyLen, pyRepr, sympyMatches, sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.geometry.polygon", () => {
   it("Polygon(p1, p2, p3, p4)", () => {
@@ -76,7 +76,7 @@ describe("doctests of sympy.geometry.polygon", () => {
     expect(sympyStr(asInstance(asInstance(Polygon(asInstance(Point2D(rational(0), rational(0), { evaluate: false }), Point2D), asInstance(Point2D(rational(0), rational(1), { evaluate: false }), Point2D), asInstance(Point2D(rational(2), rational(0), { evaluate: false }), Point2D), asInstance(Point2D(rational(3), rational(1), { evaluate: false }), Point2D), asInstance(Point2D(rational(3), rational(0), { evaluate: false }), Point2D)), Polygon).area, Rational))).toBe('-3/2');
   });
   it("p.bisectors(2)", () => {
-    expect(sympyStr(asMap(asInstance(Polygon(asInstance(Point2D(rational(0), rational(0), { evaluate: false }), Point2D), asInstance(Point2D(rational(2), rational(0), { evaluate: false }), Point2D), asInstance(Point2D(rational(1), rational(1), { evaluate: false }), Point2D), asInstance(Point2D(rational(0), rational(3), { evaluate: false }), Point2D)), Polygon).bisectors(2)))).toBe('{Point2D(0, 3): Ray2D(Point2D(0, 3), Point2D(0.23, 2.0)), Point2D(0, 0): Ray2D(Point2D(0, 0), Point2D(0.71, 0.71)), Point2D(2, 0): Ray2D(Point2D(2, 0), Point2D(1.1, 0.38)), Point2D(1, 1): Ray2D(Point2D(1, 1), Point2D(0.19, 0.42))}');
+    expect(sympyStr(asInstance(asInstance(Polygon(asInstance(Point2D(rational(0), rational(0), { evaluate: false }), Point2D), asInstance(Point2D(rational(2), rational(0), { evaluate: false }), Point2D), asInstance(Point2D(rational(1), rational(1), { evaluate: false }), Point2D), asInstance(Point2D(rational(0), rational(3), { evaluate: false }), Point2D)), Polygon).bisectors(2), ExprMap))).toBe('{Point2D(0, 3): Ray2D(Point2D(0, 3), Point2D(0.23, 2.0)), Point2D(0, 0): Ray2D(Point2D(0, 0), Point2D(0.71, 0.71)), Point2D(2, 0): Ray2D(Point2D(2, 0), Point2D(1.1, 0.38)), Point2D(1, 1): Ray2D(Point2D(1, 1), Point2D(0.19, 0.42))}');
   });
   it("poly.centroid", () => {
     expect(sympyStr(asInstance(asInstance(Polygon(asInstance(Point2D(rational(0), rational(0), { evaluate: false }), Point2D), asInstance(Point2D(rational(1), rational(0), { evaluate: false }), Point2D), asInstance(Point2D(rational(5), rational(1), { evaluate: false }), Point2D), asInstance(Point2D(rational(0), rational(1), { evaluate: false }), Point2D)), Polygon).centroid, Point2D))).toBe('Point2D(31/18, 11/18)');
@@ -414,13 +414,13 @@ describe("sympy/geometry/tests/test_polygon.py", () => {
   });
   it("test_polygon:105", () => {
     const v1 = asInstance(Point2D(rational(0), rational(0), { evaluate: false }), Point2D);
-    expect(sympyStr(asInstance(asMap(asInstance(Triangle(v1, asInstance(Point2D(rational(4), rational(4), { evaluate: false }), Point2D), asInstance(Point2D(rational(0), rational(4), { evaluate: false }), Point2D)), Triangle).angles).get(v1), Mul))).toBe('pi/4');
+    expect(sympyStr(asInstance(asInstance(asInstance(Triangle(v1, asInstance(Point2D(rational(4), rational(4), { evaluate: false }), Point2D), asInstance(Point2D(rational(0), rational(4), { evaluate: false }), Point2D)), Triangle).angles, ExprMap).get(v1), Mul))).toBe('pi/4');
     expect(basicEq(asInstance(Point2D(rational(0), rational(4), { evaluate: false }), Point2D), asInstance(Point2D(rational(0), rational(0), { evaluate: false }), Point2D))).toBe(false);
     expect(basicEq(v1, asInstance(Point2D(rational(0), rational(0), { evaluate: false }), Point2D))).toBe(true);
   });
   it("test_polygon:106", () => {
     const v1 = asInstance(Point2D(rational(0), rational(4), { evaluate: false }), Point2D);
-    expect(sympyStr(asInstance(asMap(asInstance(Triangle(asInstance(Point2D(rational(0), rational(0), { evaluate: false }), Point2D), asInstance(Point2D(rational(4), rational(4), { evaluate: false }), Point2D), v1), Triangle).angles).get(v1), Mul))).toBe('pi/2');
+    expect(sympyStr(asInstance(asInstance(asInstance(Triangle(asInstance(Point2D(rational(0), rational(0), { evaluate: false }), Point2D), asInstance(Point2D(rational(4), rational(4), { evaluate: false }), Point2D), v1), Triangle).angles, ExprMap).get(v1), Mul))).toBe('pi/2');
     expect(basicEq(v1, asInstance(Point2D(rational(0), rational(4), { evaluate: false }), Point2D))).toBe(true);
   });
   it("test_polygon:107", () => {
@@ -720,19 +720,19 @@ describe("sympy/geometry/tests/test_polygon.py", () => {
   });
   it("test_polygon:254", () => {
     const v1 = asInstance(Point2D(rational(0), rational(0), { evaluate: false }), Point2D);
-    expect(sympyStr(asInstance(asMap(asInstance(Triangle(v1, asInstance(Point2D(rational(5), rational(0), { evaluate: false }), Point2D), asInstance(Point2D(rational(0), rational(5), { evaluate: false }), Point2D)), Triangle).bisectors()).get(v1), Segment2D))).toBe('Segment2D(Point2D(0, 0), Point2D(5/2, 5/2))');
+    expect(sympyStr(asInstance(asInstance(asInstance(Triangle(v1, asInstance(Point2D(rational(5), rational(0), { evaluate: false }), Point2D), asInstance(Point2D(rational(0), rational(5), { evaluate: false }), Point2D)), Triangle).bisectors(), ExprMap).get(v1), Segment2D))).toBe('Segment2D(Point2D(0, 0), Point2D(5/2, 5/2))');
     expect(basicEq(v1, asInstance(Point2D(rational(0), rational(0), { evaluate: false }), Point2D))).toBe(true);
   });
   it("test_polygon:256", () => {
     const v1 = asInstance(Point2D(rational(5), rational(0), { evaluate: false }), Point2D);
-    expect(sympyStr(asInstance(asMap(asInstance(Triangle(asInstance(Point2D(rational(0), rational(0), { evaluate: false }), Point2D), v1, asInstance(Point2D(rational(5, 2), new Mul([rational(5, 2), new Pow(rational(3), rational(1, 2))]), { evaluate: false }), Point2D)), Triangle).bisectors()).get(v1), Segment2D))).toBe('Segment2D(Point2D(5, 0), Point2D(5/4, 5*sqrt(3)/4))');
+    expect(sympyStr(asInstance(asInstance(asInstance(Triangle(asInstance(Point2D(rational(0), rational(0), { evaluate: false }), Point2D), v1, asInstance(Point2D(rational(5, 2), new Mul([rational(5, 2), new Pow(rational(3), rational(1, 2))]), { evaluate: false }), Point2D)), Triangle).bisectors(), ExprMap).get(v1), Segment2D))).toBe('Segment2D(Point2D(5, 0), Point2D(5/4, 5*sqrt(3)/4))');
     expect(basicEq(asInstance(Point2D(rational(0), rational(0), { evaluate: false }), Point2D), asInstance(Point2D(rational(5), rational(0), { evaluate: false }), Point2D))).toBe(false);
     expect(basicEq(v1, asInstance(Point2D(rational(5), rational(0), { evaluate: false }), Point2D))).toBe(true);
   });
   it("test_polygon:259", () => {
     const x1 = new Sym('x1', { real: true });
     const v1 = asInstance(Point2D(rational(0), x1, { evaluate: false }), Point2D);
-    expect(sympyStr(asInstance(asMap(asInstance(Triangle(asInstance(Point2D(rational(0), rational(0), { evaluate: false }), Point2D), asInstance(Point2D(x1, rational(0), { evaluate: false }), Point2D), v1), Triangle).bisectors()).get(v1), Segment2D))).toBe('Segment2D(Point2D(0, x1), Point2D(x1*(-1 + sqrt(2)), 0))');
+    expect(sympyStr(asInstance(asInstance(asInstance(Triangle(asInstance(Point2D(rational(0), rational(0), { evaluate: false }), Point2D), asInstance(Point2D(x1, rational(0), { evaluate: false }), Point2D), v1), Triangle).bisectors(), ExprMap).get(v1), Segment2D))).toBe('Segment2D(Point2D(0, x1), Point2D(x1*(-1 + sqrt(2)), 0))');
     expect(basicEq(asInstance(Point2D(rational(0), rational(0), { evaluate: false }), Point2D), asInstance(Point2D(rational(0), x1, { evaluate: false }), Point2D))).toBe(false);
     expect(basicEq(asInstance(Point2D(x1, rational(0), { evaluate: false }), Point2D), asInstance(Point2D(rational(0), x1, { evaluate: false }), Point2D))).toBe(false);
     expect(basicEq(v1, asInstance(Point2D(rational(0), x1, { evaluate: false }), Point2D))).toBe(true);
@@ -776,13 +776,13 @@ describe("sympy/geometry/tests/test_polygon.py", () => {
   });
   it("test_polygon:280", () => {
     const v1 = asInstance(Point2D(rational(0), rational(0), { evaluate: false }), Point2D);
-    expect(sympyStr(asInstance(asMap(asInstance(Triangle(v1, asInstance(Point2D(rational(5), rational(0), { evaluate: false }), Point2D), asInstance(Point2D(rational(0), rational(5), { evaluate: false }), Point2D)), Triangle).medians).get(v1), Segment2D))).toBe('Segment2D(Point2D(0, 0), Point2D(5/2, 5/2))');
+    expect(sympyStr(asInstance(asInstance(asInstance(Triangle(v1, asInstance(Point2D(rational(5), rational(0), { evaluate: false }), Point2D), asInstance(Point2D(rational(0), rational(5), { evaluate: false }), Point2D)), Triangle).medians, ExprMap).get(v1), Segment2D))).toBe('Segment2D(Point2D(0, 0), Point2D(5/2, 5/2))');
     expect(basicEq(v1, asInstance(Point2D(rational(0), rational(0), { evaluate: false }), Point2D))).toBe(true);
   });
   it("test_polygon:281", () => {
     const x1 = new Sym('x1', { real: true });
     const v1 = asInstance(Point2D(rational(0), rational(0), { evaluate: false }), Point2D);
-    expect(sympyStr(asInstance(asMap(asInstance(Triangle(v1, asInstance(Point2D(x1, rational(0), { evaluate: false }), Point2D), asInstance(Point2D(rational(0), x1, { evaluate: false }), Point2D)), Triangle).medians).get(v1), Segment2D))).toBe('Segment2D(Point2D(0, 0), Point2D(x1/2, x1/2))');
+    expect(sympyStr(asInstance(asInstance(asInstance(Triangle(v1, asInstance(Point2D(x1, rational(0), { evaluate: false }), Point2D), asInstance(Point2D(rational(0), x1, { evaluate: false }), Point2D)), Triangle).medians, ExprMap).get(v1), Segment2D))).toBe('Segment2D(Point2D(0, 0), Point2D(x1/2, x1/2))');
     expect(basicEq(v1, asInstance(Point2D(rational(0), rational(0), { evaluate: false }), Point2D))).toBe(true);
   });
   it("test_polygon:282", () => {
@@ -799,7 +799,7 @@ describe("sympy/geometry/tests/test_polygon.py", () => {
   });
   it("test_polygon:293", () => {
     const v1 = asInstance(Point2D(rational(0), rational(0), { evaluate: false }), Point2D);
-    expect(sympyStr(asInstance(asMap(asInstance(Triangle(v1, asInstance(Point2D(rational(5), rational(0), { evaluate: false }), Point2D), asInstance(Point2D(rational(0), rational(5), { evaluate: false }), Point2D)), Triangle).altitudes).get(v1), Segment2D))).toBe('Segment2D(Point2D(0, 0), Point2D(5/2, 5/2))');
+    expect(sympyStr(asInstance(asInstance(asInstance(Triangle(v1, asInstance(Point2D(rational(5), rational(0), { evaluate: false }), Point2D), asInstance(Point2D(rational(0), rational(5), { evaluate: false }), Point2D)), Triangle).altitudes, ExprMap).get(v1), Segment2D))).toBe('Segment2D(Point2D(0, 0), Point2D(5/2, 5/2))');
     expect(basicEq(v1, asInstance(Point2D(rational(0), rational(0), { evaluate: false }), Point2D))).toBe(true);
   });
   it("test_polygon:294", () => {
@@ -807,7 +807,7 @@ describe("sympy/geometry/tests/test_polygon.py", () => {
   });
   it("test_polygon:295", () => {
     const v1 = asInstance(Point2D(rational(0), rational(5), { evaluate: false }), Point2D);
-    expect(sympyStr(asInstance(asMap(asInstance(Triangle(asInstance(Point2D(rational(0), rational(0), { evaluate: false }), Point2D), asInstance(Point2D(rational(5), rational(0), { evaluate: false }), Point2D), v1), Triangle).altitudes).get(v1), Segment2D))).toBe('Segment2D(Point2D(0, 5), Point2D(0, 0))');
+    expect(sympyStr(asInstance(asInstance(asInstance(Triangle(asInstance(Point2D(rational(0), rational(0), { evaluate: false }), Point2D), asInstance(Point2D(rational(5), rational(0), { evaluate: false }), Point2D), v1), Triangle).altitudes, ExprMap).get(v1), Segment2D))).toBe('Segment2D(Point2D(0, 5), Point2D(0, 0))');
     expect(basicEq(asInstance(Point2D(rational(0), rational(0), { evaluate: false }), Point2D), asInstance(Point2D(rational(0), rational(5), { evaluate: false }), Point2D))).toBe(false);
     expect(basicEq(asInstance(Point2D(rational(5), rational(0), { evaluate: false }), Point2D), asInstance(Point2D(rational(0), rational(5), { evaluate: false }), Point2D))).toBe(false);
     expect(basicEq(v1, asInstance(Point2D(rational(0), rational(5), { evaluate: false }), Point2D))).toBe(true);

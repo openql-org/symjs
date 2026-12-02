@@ -10055,7 +10055,9 @@ describe("sympy/solvers/diophantine/tests/test_diophantine.py", () => {
   });
   it("test_diophantine_solution_set:1014", () => {
     const x = new Sym('x', { integer: true });
-    expect(() => new DiophantineSolutionSet([], []).add([x])).toThrow(RangeError);
+    const v1 = new DiophantineSolutionSet([], []);
+    v1.update();
+    expect(() => v1.add([x])).toThrow(RangeError);
   });
   it("test_diophantine_solution_set:1015", () => {
     const v1 = new DiophantineSolutionSet([], []);
@@ -10085,7 +10087,9 @@ describe("sympy/solvers/diophantine/tests/test_diophantine.py", () => {
     const y = new Sym('y', { integer: true });
     const t = new Sym('t', { integer: true });
     const u = new Sym('u', { integer: true });
-    expect(() => new DiophantineSolutionSet([x, y], [t, u]).add([rational(1)])).toThrow(RangeError);
+    const v1 = new DiophantineSolutionSet([x, y], [t, u]);
+    v1.update();
+    expect(() => v1.add([rational(1)])).toThrow(RangeError);
   });
   it("test_diophantine_solution_set:1022", () => {
     const x = new Sym('x', { integer: true });
@@ -10108,7 +10112,9 @@ describe("sympy/solvers/diophantine/tests/test_diophantine.py", () => {
   });
   it("test_diophantine_solution_set:1025", () => {
     const u = new Sym('u', { integer: true });
-    expect(() => new DiophantineSolutionSet([], []).update([Tuple(rational(-1), u), Tuple(rational(3), rational(4))])).toThrow(RangeError);
+    const v1 = new DiophantineSolutionSet([], []);
+    v1.update();
+    expect(() => v1.update([Tuple(rational(-1), u), Tuple(rational(3), rational(4))])).toThrow(RangeError);
   });
   it("test_diophantine_solution_set:1026", () => {
     const x = new Sym('x', { integer: true });
@@ -10201,7 +10207,9 @@ describe("sympy/solvers/diophantine/tests/test_diophantine.py", () => {
     const z = new Sym('z', { integer: true });
     const t = new Sym('t', { integer: true });
     const u = new Sym('u', { integer: true });
-    expect(() => new DiophantineSolutionSet([x, y, z], [t, u]).add([])).toThrow(RangeError);
+    const v1 = new DiophantineSolutionSet([x, y, z], [t, u]);
+    v1.update([new Add([u, new Pow(t, rational(2))]), new Add([t, new Mul([rational(-1), u])]), rational(1)]);
+    expect(() => v1.add([])).toThrow(RangeError);
   });
   it("test_diophantine_solution_set:1047", () => {
     const x = new Sym('x', { integer: true });
@@ -10209,7 +10217,9 @@ describe("sympy/solvers/diophantine/tests/test_diophantine.py", () => {
     const z = new Sym('z', { integer: true });
     const t = new Sym('t', { integer: true });
     const u = new Sym('u', { integer: true });
-    expect(() => new DiophantineSolutionSet([x, y, z], [t, u]).add([rational(1), rational(2), rational(3), rational(4)])).toThrow(RangeError);
+    const v1 = new DiophantineSolutionSet([x, y, z], [t, u]);
+    v1.update([new Add([u, new Pow(t, rational(2))]), new Add([t, new Mul([rational(-1), u])]), rational(1)]);
+    expect(() => v1.add([rational(1), rational(2), rational(3), rational(4)])).toThrow(RangeError);
   });
   it("test_diophantine_solution_set:1048", () => {
     const x = new Sym('x', { integer: true });
@@ -10217,7 +10227,9 @@ describe("sympy/solvers/diophantine/tests/test_diophantine.py", () => {
     const z = new Sym('z', { integer: true });
     const t = new Sym('t', { integer: true });
     const u = new Sym('u', { integer: true });
-    expect(() => new DiophantineSolutionSet([x, y, z], [t, u]).add([rational(1), rational(2)])).toThrow(RangeError);
+    const v1 = new DiophantineSolutionSet([x, y, z], [t, u]);
+    v1.update([new Add([u, new Pow(t, rational(2))]), new Add([t, new Mul([rational(-1), u])]), rational(1)]);
+    expect(() => v1.add([rational(1), rational(2)])).toThrow(RangeError);
   });
   it("test_diophantine_solution_set:1049", () => {
     const x = new Sym('x', { integer: true });
@@ -10225,7 +10237,9 @@ describe("sympy/solvers/diophantine/tests/test_diophantine.py", () => {
     const z = new Sym('z', { integer: true });
     const t = new Sym('t', { integer: true });
     const u = new Sym('u', { integer: true });
-    expect(() => new DiophantineSolutionSet([x, y, z], [t, u]).call(rational(1), rational(2), rational(3))).toThrow(RangeError);
+    const v1 = new DiophantineSolutionSet([x, y, z], [t, u]);
+    v1.update([new Add([u, new Pow(t, rational(2))]), new Add([t, new Mul([rational(-1), u])]), rational(1)]);
+    expect(() => v1.call(rational(1), rational(2), rational(3))).toThrow(RangeError);
   });
   // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: s3(t=1))

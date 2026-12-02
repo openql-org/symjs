@@ -139,15 +139,20 @@ function wrapOut(v: unknown, n: Node): unknown {
     setProvenance(p, n);
     return p;
   }
-  if (v instanceof Map) {
+  if (isPlainMap(v)) {
     registerItems(v, n);
     return v;
   }
   if (v instanceof Promise || v instanceof Set || v instanceof WeakMap || v instanceof RegExp) return v;
+  // the items of a library class derived from Map (an ExprMap of angles) are reached from it too
+  if (v instanceof Map) registerItems(v, n);
   const p = proxyFor(v);
   setNode(v, n);
   return p;
 }
+
+/** A Map that is only a container: a library class derived from Map (polynomial Options) is traced as an object. */
+const isPlainMap = (v: unknown): v is Map<unknown, unknown> => v instanceof Map && Object.getPrototypeOf(v) === Map.prototype;
 
 /** A plain container and its items, nested containers included, get the node that reaches them. */
 function registerItems(v: unknown[] | Map<unknown, unknown>, n: Node): void {
@@ -155,7 +160,7 @@ function registerItems(v: unknown[] | Map<unknown, unknown>, n: Node): void {
   const item = (x: unknown, m: Node): void => {
     if (!isObjectLike(x)) return;
     valueAt.set(m, targetOf.get(x) ?? x);
-    if ((Array.isArray(x) || x instanceof Map) && !targetOf.has(x)) registerItems(x, m);
+    if ((Array.isArray(x) || isPlainMap(x)) && !targetOf.has(x)) registerItems(x, m);
     else setNode(x, m);
   };
   if (Array.isArray(v)) v.forEach((x, i) => item(x, { k: 'get', obj: n, name: String(i) }));
@@ -225,7 +230,7 @@ function snap(v: unknown): unknown {
   if (typeof v === 'function' && callbackOf.has(v)) return v;
   if (isObjectLike(v)) {
     const n = nodeOf.get(v);
-    if (n !== undefined && !Array.isArray(v) && !(v instanceof Map)) return new Snap(n);
+    if (n !== undefined && !Array.isArray(v) && !isPlainMap(v)) return new Snap(n);
     if (Array.isArray(v)) return n !== undefined && targetOf.has(v) ? new Snap(n) : v.map(snap);
     if (v instanceof Map) return new Map([...v].map(([a, b]) => [snap(a), snap(b)]));
     if (v instanceof Set) return new Set([...v].map(snap));
@@ -252,6 +257,11 @@ function unwrapIn(v: unknown): unknown {
     // an array whose items pass unchanged is passed itself: an in-place function writes into the caller's array
     const items = v.map(unwrapIn);
     return items.every((x, i) => x === v[i]) ? v : items;
+  }
+  // a dict passes its entries unwrapped too (an option compared by identity: domain === EX)
+  if (isPlainMap(v) && !targetOf.has(v)) {
+    const entries = [...v].map(([k, x]) => [unwrapIn(k), unwrapIn(x)] as const);
+    return [...v].every(([k, x], i) => entries[i]?.[0] === k && entries[i]?.[1] === x) ? v : new Map(entries);
   }
   if (isObjectLike(v)) {
     const t = targetOf.get(v);
@@ -429,7 +439,8 @@ export function iteratedObject(n: Node): Node | undefined {
 function iterateOn(target: object, method: () => Iterator<unknown>): () => Iterator<unknown> {
   return function (this: unknown): Iterator<unknown> {
     const first = results.length;
-    let it = Reflect.apply(method, this, []) as Iterator<unknown>;
+    // the built-in iteration of a class derived from Map reads its internal slots: it runs on the object itself
+    let it = Reflect.apply(method, target instanceof Map ? target : this, []) as Iterator<unknown>;
     let started = this !== proxyOf.get(target);
     const step: Iterator<unknown> = {
       next: (...a: [] | [unknown]) => {

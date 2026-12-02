@@ -4631,7 +4631,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
     const x = new Sym('x');
     expect(sympyStr(at(Poly.from(new Add([new Pow(rational(2), rational(1, 2)), new Mul([rational(1, 3), x])]), [x], { domain: 'EX', pure: false }).clearDenoms(false), 1))).toBe('Poly(x + 3*sqrt(2), x, domain=\'EX\')');
   });
-  it.fails("test_Poly_clear_denoms:1560 (3)", () => {
+  it("test_Poly_clear_denoms:1560 (3)", () => {
     const x = new Sym('x');
     expect(sympyStr(Poly.from(new Add([x, new Mul([rational(3), new Pow(rational(2), rational(1, 2))])]), [x], { domain: 'EX', pure: false }).getDomain())).toBe('EX');
   });
@@ -4643,7 +4643,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
     const x = new Sym('x');
     expect(sympyStr(at(Poly.from(new Add([new Pow(rational(2), rational(1, 2)), new Mul([rational(1, 3), x])]), [x], { domain: 'EX', pure: false }).clearDenoms(true), 1))).toBe('Poly(x + 3*sqrt(2), x, domain=\'EX\')');
   });
-  it.fails("test_Poly_clear_denoms:1565 (3)", () => {
+  it("test_Poly_clear_denoms:1565 (3)", () => {
     const x = new Sym('x');
     expect(sympyStr(Poly.from(new Add([x, new Mul([rational(3), new Pow(rational(2), rational(1, 2))])]), [x], { domain: 'EX', pure: false }).getDomain())).toBe('EX');
   });

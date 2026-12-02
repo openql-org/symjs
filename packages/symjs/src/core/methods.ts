@@ -1838,7 +1838,7 @@ export function normal(eIn: ExprLike): Expr {
  * with `series`, which gives exactly the terms below the order (SymPy's
  * _eval_nseries may give fewer).
  */
-type NseriesOptions = { dir?: '+' | '-'; logx?: Expr; cdir?: number; n?: number; x0?: ExprLike };
+type NseriesOptions = { dir?: '+' | '-'; logx?: Expr; cdir?: ExprLike; n?: number; x0?: ExprLike };
 
 /**
  * Expands an expression as a truncated series around the specified point.
@@ -1881,10 +1881,13 @@ export function nseries(
   if (e instanceof Piecewise && sympify(x0).equals(S.Zero)) {
     return piecewise(...e.pairs.map(([value, condition]) => [nseries(value, x, x0, n, opts), condition] as const));
   }
-  const dir = opts.cdir ? (opts.cdir < 0 ? '-' : '+') : opts.dir;
+  const cdir = sympify(opts.cdir ?? 0);
+  // a direction with a nonzero real part chooses the side of approach (a direction along the imaginary axis does not)
+  const side = cdir.isNumber ? Math.sign(cdir.toComplex().re) : 0;
+  const dir = side === 0 ? opts.dir : side < 0 ? '-' : '+';
   const result = impl.series(e, x, x0, n, dir, { logx: opts.logx, local: variable !== undefined && opts.dir !== '-' });
-  // (SymPy _eval_nseries of the inverse functions: the side of a branch cut)
-  const branch = sympify(x0).equals(S.Zero) ? impl.nseriesBranch?.(e, x, result, opts.cdir ?? 0) : undefined;
+  // (SymPy _eval_nseries of the inverse functions and log: the side of a branch cut)
+  const branch = sympify(x0).equals(S.Zero) ? impl.nseriesBranch?.(e, x, result, cdir) : undefined;
   return branch ?? result;
 }
 

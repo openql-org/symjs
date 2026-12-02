@@ -39,7 +39,7 @@ describe("doctests of sympy.stats.rv", () => {
     expect(sympyStr(new DieDistribution([rational(6)]).dict)).toBe('{1: 1/6, 2: 1/6, 3: 1/6, 4: 1/6, 5: 1/6, 6: 1/6}');
   });
   it("density(2*D).dict", () => {
-    expect(sympyStr(new FiniteDensity([[rational(2), rational(1, 6)], [rational(4), rational(1, 6)], [rational(6), rational(1, 6)], [rational(8), rational(1, 6)], [rational(10), rational(1, 6)], [rational(12), rational(1, 6)]]))).toBe('{2: 1/6, 4: 1/6, 6: 1/6, 8: 1/6, 10: 1/6, 12: 1/6}');
+    expect(sympyStr(new FiniteDensity([[rational(2), rational(1, 6)], [rational(4), rational(1, 6)], [rational(6), rational(1, 6)], [rational(8), rational(1, 6)], [rational(10), rational(1, 6)], [rational(12), rational(1, 6)]]).dict)).toBe('{2: 1/6, 4: 1/6, 6: 1/6, 8: 1/6, 10: 1/6, 12: 1/6}');
   });
   it("density(X)(x)", () => {
     const x = new Sym('x');
@@ -70,7 +70,7 @@ describe("doctests of sympy.stats.rv", () => {
     expect(sympyStr(expectation(new RandomSymbol(X, new SingleFinitePSpace([X, new DieDistribution([rational(6)])])), Relational(new RandomSymbol(X, new SingleFinitePSpace([X, new DieDistribution([rational(6)])])), rational(3), '>', { evaluate: false })))).toBe('5');
   });
   it("density(Y).dict", () => {
-    expect(sympyStr(new FiniteDensity([[rational(4), rational(1, 3)], [rational(5), rational(1, 3)], [rational(6), rational(1, 3)]]))).toBe('{4: 1/3, 5: 1/3, 6: 1/3}');
+    expect(sympyStr(new FiniteDensity([[rational(4), rational(1, 3)], [rational(5), rational(1, 3)], [rational(6), rational(1, 3)]]).dict)).toBe('{4: 1/3, 5: 1/3, 6: 1/3}');
   });
   it("pprint(density(X + Y, Y)(z), use_unicode=False)", () => {
     const [z, Y] = symbols('z Y');

@@ -1290,7 +1290,7 @@ registerArithmetic((op, args) => {
  * SymPy Expr.dir: the direction of arg - arg(0) as x -> 0 along cdir, the
  * first nonzero derivative at 0 times cdir to its order (undefined after ten).
  */
-function approachDirection(arg: Expr, x: Sym, cdir: number): Expr | undefined {
+function approachDirection(arg: Expr, x: Sym, cdir: Expr): Expr | undefined {
   let d = arg;
   for (let k = 1; k <= 10; k++) {
     d = impl.diff(d, x, 1);
@@ -1355,6 +1355,34 @@ const BRANCH_RULES: Readonly<Record<string, BranchRule>> = {
     if (v.im !== 0 || v.re - 1 >= 0 || i >= 0) return undefined;
     return v.re + 1 < 0 ? add(res, iPi(-2)) : mul(-1, res);
   },
+  asin: (a, _r, i, res) => {
+    const v = valueOf(a);
+    if (v.im !== 0 || 1 - v.re ** 2 >= 0) return undefined;
+    if (i < 0 && v.re < 0) return add(mul(-1, S.Pi), mul(-1, res));
+    if (i > 0 && v.re > 0) return add(S.Pi, mul(-1, res));
+    return undefined;
+  },
+  acos: (a, _r, i, res) => {
+    const v = valueOf(a);
+    if (v.im !== 0 || 1 - v.re ** 2 >= 0) return undefined;
+    if (i < 0 && v.re < 0) return add(mul(2, S.Pi), mul(-1, res));
+    if (i > 0 && v.re > 0) return mul(-1, res);
+    return undefined;
+  },
+  asec: (a, _r, i, res) => {
+    const v = valueOf(a);
+    if (v.im !== 0 || 1 - v.re ** 2 <= 0) return undefined;
+    if (i < 0 && v.re > 0) return mul(-1, res);
+    if (i > 0 && v.re < 0) return add(mul(2, S.Pi), mul(-1, res));
+    return undefined;
+  },
+  acsc: (a, _r, i, res) => {
+    const v = valueOf(a);
+    if (v.im !== 0 || 1 - v.re ** 2 <= 0) return undefined;
+    if (i < 0 && v.re > 0) return add(S.Pi, mul(-1, res));
+    if (i > 0 && v.re < 0) return add(mul(-1, S.Pi), mul(-1, res));
+    return undefined;
+  },
   asech: (a, _r, i, res) => {
     const v = valueOf(a);
     if (v.im !== 0 || !(v.re < 0 || 1 - v.re < 0) || i <= 0) return undefined;
@@ -1362,13 +1390,32 @@ const BRANCH_RULES: Readonly<Record<string, BranchRule>> = {
   },
 };
 
+/**
+ * SymPy log._eval_nseries at a point of the negative real axis: the series in x real is on the side of the cut
+ * that x approaches along; a complex direction that approaches from the other side moves the value by 2*pi*I.
+ */
+function logBranch(arg: Expr, arg0: Expr, x: Sym, series: Expr, cdir: Expr): Expr | undefined {
+  const v = valueOf(arg0);
+  const c = numberOf(cdir);
+  if (v.im !== 0 || !(v.re < 0) || c === undefined || sgn(c.im) === 0) return undefined;
+  const below = (d: Expr | undefined): boolean => {
+    const n = d === undefined ? undefined : numberOf(d);
+    return n !== undefined && sgn(n.im) < 0;
+  };
+  const actual = below(approachDirection(arg, x, cdir));
+  const real = below(approachDirection(arg, x, sgn(c.re) < 0 ? S.NegOne : S.One));
+  if (actual === real) return undefined;
+  return add(series, iPi(actual ? -2 : 2));
+}
+
 impl.nseriesBranch = (e, x, series, cdir) => {
   if (!(e instanceof Fn) || e.args.length !== 1) return undefined;
-  const rule = BRANCH_RULES[e.name];
-  if (rule === undefined) return undefined;
   const arg = first(e.args);
   const arg0 = subs(arg, [[x, S.Zero]]);
-  const direction = approachDirection(arg, x, cdir === 0 ? 1 : cdir);
+  if (e.name === 'log') return logBranch(arg, arg0, x, series, cdir);
+  const rule = BRANCH_RULES[e.name];
+  if (rule === undefined) return undefined;
+  const direction = approachDirection(arg, x, isZero(cdir) === true ? S.One : cdir);
   const d = direction === undefined ? undefined : numberOf(direction);
   return d === undefined ? undefined : rule(arg0, sgn(d.re), sgn(d.im), series);
 };

@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, Basic, Dummy, E, Expr, Factors, Float, I, MatrixElement, MatrixSymbol, Mul, O, Pow, Rational, S, Sum, Sym, SymFunction, Term, Tuple, add, asPowersDict, decomposePower, decomposePowerRat, doit, expandMul, expandMultinomial, factor, factorNc, factorTerms, fn, gcdTerms, integral, interval, isAdd, isNegative, isNonnegative, isNonpositive, isPositive, isZero, mul, oo, pow, rational, simplify, symbols, xreplace } from '../../src';
-import { asInstance, asItems, asMap, at, sympyMatches, sympyStr } from '../sympy-str';
+import { asInstance, at, sympyMatches, sympyStr } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
 describe("doctests of sympy.core.exprtools", () => {
@@ -32,29 +32,25 @@ describe("doctests of sympy.core.exprtools", () => {
     expect(sympyStr(new Factors(I))).toBe('Factors({I: 1})');
   });
   it("Factors((x*y**2).as_powers_dict()).as_expr()", () => {
-    const v1 = asItems(symbols('x y z'));
-    const v2 = asMap(asPowersDict(asInstance(mul(asInstance(at(v1, 0), Sym), asInstance(pow(asInstance(at(v1, 1), Sym), 2), Pow)), Mul)));
-    expect(sympyStr(asInstance(new Factors(new Map<Sym, Rational>([[asInstance(at(v1, 0), Sym), asInstance(v2.get(asInstance(at(v1, 0), Sym)), Rational)], [asInstance(at(v1, 1), Sym), asInstance(v2.get(asInstance(at(v1, 1), Sym)), Rational)]])).asExpr(), Mul))).toBe('x*y**2');
+    const v1 = symbols('x y z');
+    expect(sympyStr(new Factors(asPowersDict(mul(at(v1, 0), pow(at(v1, 1), 2)))).asExpr())).toBe('x*y**2');
   });
   it("a.div(a)", () => {
-    const v1 = asItems(symbols('x y z'));
-    const v2 = asMap(asPowersDict(asInstance(mul(asInstance(at(v1, 0), Sym), asInstance(pow(asInstance(at(v1, 1), Sym), 2), Pow)), Mul)));
-    const v3 = new Factors(new Map<Sym, Rational>([[asInstance(at(v1, 0), Sym), asInstance(v2.get(asInstance(at(v1, 0), Sym)), Rational)], [asInstance(at(v1, 1), Sym), asInstance(v2.get(asInstance(at(v1, 1), Sym)), Rational)]]));
-    expect(sympyMatches(asItems(v3.div(v3)), '(Factors({}), Factors({}))')).toBe(true);
+    const v1 = symbols('x y z');
+    const v2 = new Factors(asPowersDict(mul(at(v1, 0), pow(at(v1, 1), 2))));
+    expect(sympyMatches(v2.div(v2), '(Factors({}), Factors({}))')).toBe(true);
   });
   it("a.div(x*z)", () => {
-    const v1 = asItems(symbols('x y z'));
-    const v2 = asMap(asPowersDict(asInstance(mul(asInstance(at(v1, 0), Sym), asInstance(pow(asInstance(at(v1, 1), Sym), 2), Pow)), Mul)));
-    expect(sympyMatches(asItems(new Factors(new Map<Sym, Rational>([[asInstance(at(v1, 0), Sym), asInstance(v2.get(asInstance(at(v1, 0), Sym)), Rational)], [asInstance(at(v1, 1), Sym), asInstance(v2.get(asInstance(at(v1, 1), Sym)), Rational)]])).div(asInstance(mul(asInstance(at(v1, 0), Sym), asInstance(at(v1, 2), Sym)), Mul))), '(Factors({y: 2}), Factors({z: 1}))')).toBe(true);
+    const v1 = symbols('x y z');
+    expect(sympyMatches(new Factors(asPowersDict(mul(at(v1, 0), pow(at(v1, 1), 2)))).div(mul(at(v1, 0), at(v1, 2))), '(Factors({y: 2}), Factors({z: 1}))')).toBe(true);
   });
   it("a/x", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new Factors(new Map<Sym, Rational>([[x, rational(1)], [y, rational(2)]])).quo(x))).toBe('Factors({y: 2})');
   });
   it("a.div(x/z)", () => {
-    const v1 = asItems(symbols('x y z'));
-    const v2 = asMap(asPowersDict(asInstance(mul(asInstance(at(v1, 0), Sym), asInstance(pow(asInstance(at(v1, 1), Sym), 2), Pow)), Mul)));
-    expect(sympyMatches(asItems(new Factors(new Map<Sym, Rational>([[asInstance(at(v1, 0), Sym), asInstance(v2.get(asInstance(at(v1, 0), Sym)), Rational)], [asInstance(at(v1, 1), Sym), asInstance(v2.get(asInstance(at(v1, 1), Sym)), Rational)]])).div(asInstance(mul(asInstance(at(v1, 0), Sym), asInstance(pow(asInstance(at(v1, 2), Sym), -1), Pow)), Mul))), '(Factors({y: 2}), Factors({z: -1}))')).toBe(true);
+    const v1 = symbols('x y z');
+    expect(sympyMatches(new Factors(asPowersDict(mul(at(v1, 0), pow(at(v1, 1), 2)))).div(mul(at(v1, 0), pow(at(v1, 2), -1))), '(Factors({y: 2}), Factors({z: -1}))')).toBe(true);
   });
   it("Factors(2**(2*x + 2)).div(S(8))", () => {
     expect(sympyMatches(new Factors(pow(2, add(mul(2, at(symbols('x y z'), 0)), 2))).div(8), '(Factors({2: 2*x + 2}), Factors({8: 1}))')).toBe(true);

@@ -34,8 +34,13 @@ interface OptionSpec {
   /** The value when the option is not given (SymPy default). */
   default?: () => unknown;
   preprocess: (value: unknown) => unknown;
-  postprocess?: (options: Options) => void;
+  /** Completes the options in place from this option's value (SymPy Option.postprocess, which does nothing by default). */
+  postprocess: (options: Options) => void;
 }
+
+/** An option's definition, whose postprocessing does nothing when it is not given. */
+type OptionDefinition = Omit<OptionSpec, 'postprocess'> & Partial<Pick<OptionSpec, 'postprocess'>>;
+const noPostprocess = (): void => {};
 
 /** SymPy BooleanOption.preprocess. */
 function boolean(name: string): (v: unknown) => boolean {
@@ -115,7 +120,7 @@ function preprocessExtension(ext: unknown): boolean | Expr[] | null {
   return out;
 }
 
-const SPECS: Readonly<Record<string, OptionSpec>> = {
+const SPECS: Readonly<Record<string, OptionDefinition>> = {
   expand: { default: () => true, preprocess: boolean('expand') },
   gens: { default: () => Tuple(), preprocess: preprocessGens },
   wrt: {
@@ -171,7 +176,7 @@ const SPECS: Readonly<Record<string, OptionSpec>> = {
     preprocess: preprocessExtension,
     postprocess: (o) => {
       const ext = o.get('extension');
-      if (Array.isArray(ext)) o.set('domain', QQ.algebraicField(...ext.map(asExpr)));
+      if (Array.isArray(ext) || ext instanceof Set) o.set('domain', QQ.algebraicField(...[...(ext as Iterable<unknown>)].map(asExpr)));
     },
   },
   modulus: {
@@ -183,7 +188,7 @@ const SPECS: Readonly<Record<string, OptionSpec>> = {
     },
     postprocess: (o) => {
       const m = o.get('modulus');
-      if (typeof m === 'bigint') o.set('domain', GF(m, o.get('symmetric') !== false));
+      if (typeof m === 'bigint' || (typeof m === 'number' && Number.isSafeInteger(m))) o.set('domain', GF(BigInt(m), o.get('symmetric') !== false));
     },
   },
   symmetric: { requires: ['modulus'], excludes: ['greedy', 'domain', 'split', 'gaussian', 'extension'], preprocess: boolean('symmetric') },
@@ -233,11 +238,16 @@ const ORDER = ['expand', 'gens', 'wrt', 'sort', 'order', 'field', 'greedy', 'com
 export type OptionArgs = ReadonlyMap<string, unknown> | Readonly<Record<string, unknown>>;
 const entriesOf = (args: OptionArgs): [string, unknown][] => (args instanceof Map ? [...(args as ReadonlyMap<string, unknown>)] : Object.entries(args));
 
+const RESOLVED = new Map<string, OptionSpec>();
 /** The spec of an option; throws OptionError for an unknown one. */
 function spec(name: string): OptionSpec {
+  const known = RESOLVED.get(name);
+  if (known !== undefined) return known;
   const s = SPECS[name];
   if (s === undefined) throw new OptionError(`'${name}' is not a valid option`);
-  return s;
+  const resolved = { ...s, postprocess: s.postprocess ?? noPostprocess };
+  RESOLVED.set(name, resolved);
+  return resolved;
 }
 
 /**
@@ -294,7 +304,7 @@ export class Options extends Map<string, unknown> {
       for (const r of s.requires ?? []) if (this.get(r) === undefined) throw new OptionError(`'${option}' option is only allowed together with '${r}'`);
       for (const e of s.excludes ?? []) if (this.get(e) !== undefined) throw new OptionError(`'${option}' option is not allowed together with '${e}'`);
     }
-    for (const option of ORDER) spec(option).postprocess?.(this);
+    for (const option of ORDER) spec(option).postprocess(this);
   }
   /**
    * Looks up the option and uses its default if unset.

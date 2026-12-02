@@ -5,8 +5,8 @@
 
 import { describe, expect, it } from 'vitest';
 import { hyperexpandNumerically, hyperexpandsWithoutHyper, meijergConfluenceBranches, meijergConfluenceNumerically, meijergExpandNumerically, meijergExpandsWithoutMeijerg } from '../sympy-checks';
-import { Add, Dummy, E, Expr, Float, G_Function, Hyper, HyperRep, Hyper_Function, I, Mul, Operator, Pow, RR, Rational, Sum, Sym, add, comp, devisePlan, devisePlanMeijer, diff, doit, evalf, fn, gammasimp, hyper, hyperexpand, isInstance, meijerg, mul, pi, pow, rational, reduceOrder, simplify, sub, subs, symbols } from '../../src';
-import { asInstance, asItems, asMap, at, pySet, sympyMatches, sympyStr } from '../sympy-str';
+import { Add, Dummy, E, Expr, ExprMap, Float, G_Function, Hyper, HyperRep, Hyper_Function, I, Mul, Operator, Pow, RR, Rational, Sum, Sym, add, comp, devisePlan, devisePlanMeijer, diff, doit, evalf, fn, gammasimp, hyper, hyperexpand, isInstance, meijerg, mul, pi, pow, rational, reduceOrder, simplify, sub, subs, symbols } from '../../src';
+import { asInstance, asItems, at, pySet, sympyMatches, sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.simplify.hyperexpand", () => {
   it("f.lookup_origin(Hyper_Function((), ())).closed_form", () => {
@@ -29,7 +29,7 @@ describe("doctests of sympy.simplify.hyperexpand", () => {
   it("op.apply(z**7, lambda f: f.diff(z))", () => {
     const v1 = asItems(symbols('x y z'));
     const v2 = asItems(new G_Function([1, 3, 2, rational(3, 2)], [asInstance(add(1, asInstance(at(v1, 1), Sym)), Add), asInstance(at(v1, 1), Sym), 2, asInstance(add(asInstance(at(v1, 1), Sym), 3), Add)], [2], [asInstance(at(v1, 1), Sym)]).computeBuckets());
-    expect(sympyStr(asInstance(new Operator(asInstance(add(asInstance(pow(asInstance(at(v1, 0), Sym), 2), Pow), asInstance(mul(asInstance(at(v1, 2), Sym), asInstance(at(v1, 0), Sym)), Mul), asInstance(at(asItems(asMap(at(v2, 3)).get(asInstance(at(asItems(asMap(at(v2, 1)).get(asInstance(at(asItems(asMap(at(v2, 3)).get(asInstance(at(asItems(asMap(at(v2, 1)).get(asInstance(at(v1, 1), Sym))), 0), Sym))), 0), Sym))), 0), Sym))), 0), Sym)), Add), asInstance(at(v1, 0), Sym)).apply(asInstance(pow(asInstance(at(v1, 2), Sym), 7), Pow), (p0) => asInstance(diff(p0, asInstance(at(v1, 2), Sym)), Mul)), Add))).toBe('y*z**7 + 7*z**7 + 42*z**5');
+    expect(sympyStr(asInstance(new Operator(asInstance(add(asInstance(pow(asInstance(at(v1, 0), Sym), 2), Pow), asInstance(mul(asInstance(at(v1, 2), Sym), asInstance(at(v1, 0), Sym)), Mul), asInstance(at(asItems(asInstance(at(v2, 3), ExprMap).get(asInstance(at(asItems(asInstance(at(v2, 1), ExprMap).get(asInstance(at(v1, 1), Sym))), 0), Sym))), 0), Sym)), Add), asInstance(at(v1, 0), Sym)).apply(asInstance(pow(asInstance(at(v1, 2), Sym), 7), Pow), (p0) => asInstance(diff(p0, asInstance(at(v1, 2), Sym)), Mul)), Add))).toBe('y*z**7 + 7*z**7 + 42*z**5');
   });
   it("devise_plan(Hyper_Function((1, 2), ()), Hyper_Function((1, 2), ()), z)", () => {
     const z = new Sym('z');

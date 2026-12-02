@@ -3146,32 +3146,62 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   assert pretty(expr) == "x -> x"
-  //   => x -> x
-  it.todo("test_pretty_Lambda:2381");
-  // the arguments do not type-check against the public API
-  //   assert upretty(expr) == "x ↦ x"
-  //   => x ↦ x
-  it.todo("test_pretty_Lambda:2382");
-  // the arguments do not type-check against the public API
-  //   assert pretty(expr) == "x -> x + 1"
-  //   => x -> x + 1
-  it.todo("test_pretty_Lambda:2385");
-  // the arguments do not type-check against the public API
-  //   assert upretty(expr) == "x ↦ x + 1"
-  //   => x ↦ x + 1
-  it.todo("test_pretty_Lambda:2386");
-  // the arguments do not type-check against the public API
-  //   assert pretty(expr) == ascii_str
-  //   =>       2
-  //   x -> x 
-  it.todo("test_pretty_Lambda:2399");
-  // the arguments do not type-check against the public API
-  //   assert upretty(expr) == ucode_str
-  //   =>      2
-  //   x ↦ x 
-  it.todo("test_pretty_Lambda:2400");
+  it("test_pretty_Lambda:2381", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      const v1 = x;
+      expect(text(pretty(Lambda([v1], v1), { useUnicode: false, wrapLine: false }))).toBe('x -> x');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_pretty_Lambda:2382", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      const v1 = x;
+      expect(text(pretty(Lambda([v1], v1), { useUnicode: true, wrapLine: false }))).toBe('x \u21a6 x');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_pretty_Lambda:2385", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(Lambda([x], new Add([rational(1), x])), { useUnicode: false, wrapLine: false }))).toBe('x -> x + 1');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_pretty_Lambda:2386", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(Lambda([x], new Add([rational(1), x])), { useUnicode: true, wrapLine: false }))).toBe('x \u21a6 x + 1');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_pretty_Lambda:2399", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(Lambda([x], new Pow(x, rational(2))), { useUnicode: false, wrapLine: false }))).toBe('      2\nx -> x ');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_pretty_Lambda:2400", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(Lambda([x], new Pow(x, rational(2))), { useUnicode: true, wrapLine: false }))).toBe('     2\nx \u21a6 x ');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_pretty_Lambda:2415", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
@@ -3190,24 +3220,42 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   assert pretty(expr) == ascii_str
-  //   => (x, y) -> x
-  it.todo("test_pretty_Lambda:2421");
-  // the arguments do not type-check against the public API
-  //   assert upretty(expr) == ucode_str
-  //   => (x, y) ↦ x
-  it.todo("test_pretty_Lambda:2422");
-  // the arguments do not type-check against the public API
-  //   assert pretty(expr) == ascii_str
-  //   =>            2
-  //   (x, y) -> x 
-  it.todo("test_pretty_Lambda:2435");
-  // the arguments do not type-check against the public API
-  //   assert upretty(expr) == ucode_str
-  //   =>           2
-  //   (x, y) ↦ x 
-  it.todo("test_pretty_Lambda:2436");
+  it("test_pretty_Lambda:2421", () => {
+    const [x, y] = symbols('x y');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(Lambda([x, y], x), { useUnicode: false, wrapLine: false }))).toBe('(x, y) -> x');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_pretty_Lambda:2422", () => {
+    const [x, y] = symbols('x y');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(Lambda([x, y], x), { useUnicode: true, wrapLine: false }))).toBe('(x, y) \u21a6 x');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_pretty_Lambda:2435", () => {
+    const [x, y] = symbols('x y');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(Lambda([x, y], new Pow(x, rational(2))), { useUnicode: false, wrapLine: false }))).toBe('           2\n(x, y) -> x ');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_pretty_Lambda:2436", () => {
+    const [x, y] = symbols('x y');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(Lambda([x, y], new Pow(x, rational(2))), { useUnicode: true, wrapLine: false }))).toBe('          2\n(x, y) \u21a6 x ');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   // the arguments do not type-check against the public API
   //   assert pretty(expr) == ascii_str
   //   =>               2

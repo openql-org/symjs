@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { ordered as checksOrdered } from '../sympy-checks';
-import { Add, CRootOf, ComplexInterval, DomainError, Mul, NotImplementedError, Poly, PolyElement, PolyRing, PolynomialError, Pow, QQ, Rational, RefinementFailed, Sym, UPoly, ZZ, ZZ_I, add, asRealImag, countComplexRoots, dupCauchyLowerBound, dupCauchyUpperBound, dupMignotteSepBoundSquared, isolateRealRoots, isolateRealRootsList, isolateRealRootsSqf, mul, pow, rational, refineRealRoot, xreplace } from '../../src';
+import { Add, CRootOf, ComplexInterval, DomainError, EX, Mul, NotImplementedError, Poly, PolyElement, PolyRing, PolynomialError, Pow, QQ, Rational, RefinementFailed, Sym, ZZ, ZZ_I, add, asRealImag, countComplexRoots, dupCauchyLowerBound, dupCauchyUpperBound, dupMignotteSepBoundSquared, isolateRealRootsList, isolateRealRootsSqf, mul, pow, rational, refineRealRoot, xreplace } from '../../src';
 import { asInstance, asItems, asMap, at, sympyMatches, sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.polys.rootisolation", () => {
@@ -855,149 +855,139 @@ describe("sympy/polys/tests/test_rootisolation.py", () => {
   it.todo("test_dup_isolate_real_roots_sqf:287");
   it("test_dup_isolate_real_roots:292", () => {
     const x = new Sym('x');
-    expect(sympyStr(asItems(isolateRealRoots([], undefined, { fast: false })))).toBe('[]');
-    expect(sympyStr(asItems(asInstance(Poly.from(rational(0), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs()))).toBe('[0]');
-    expect(sympyStr(asItems(new UPoly([asInstance(at(asItems(asInstance(Poly.from(rational(0), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs()), 0), Rational)]).squareFree()))).toBe('[]');
+    expect(sympyStr(Poly.from(rational(0), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).intervals(undefined, { fast: false }))).toBe('[]');
   });
   it("test_dup_isolate_real_roots:293", () => {
     const x = new Sym('x');
-    expect(sympyStr(asItems(isolateRealRoots([], undefined, { fast: false })))).toBe('[]');
-    expect(sympyStr(asItems(asInstance(Poly.from(rational(3), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs()))).toBe('[3]');
-    expect(sympyStr(asItems(new UPoly([asInstance(at(asItems(asInstance(Poly.from(rational(3), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs()), 0), Rational)]).squareFree()))).toBe('[]');
+    expect(sympyStr(Poly.from(rational(3), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).intervals(undefined, { fast: false }))).toBe('[]');
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert R.dup_isolate_real_roots(5*x) == [((0, 0), 1)]
-  //   => [((0, 0), 1)]
-  it.todo("test_dup_isolate_real_roots:295");
-  // the replay tests a library result that the generated test does not use
-  //   assert R.dup_isolate_real_roots(7*x**4) == [((0, 0), 4)]
-  //   => [((0, 0), 4)]
-  it.todo("test_dup_isolate_real_roots:296");
-  // the replay tests a library result that the generated test does not use
-  //   assert R.dup_isolate_real_roots(x**2 + x) == [((-1, -1), 1), ((0, 0), 1)]
-  //   => [((-1, -1), 1), ((0, 0), 1)]
-  it.todo("test_dup_isolate_real_roots:298");
-  // the replay tests a library result that the generated test does not use
-  //   assert R.dup_isolate_real_roots(x**2 - x) == [((0, 0), 1), ((1, 1), 1)]
-  //   => [((0, 0), 1), ((1, 1), 1)]
-  it.todo("test_dup_isolate_real_roots:299");
-  // the replay tests a library result that the generated test does not use
-  //   assert R.dup_isolate_real_roots(x**4 + x + 1) == []
-  //   => []
-  it.todo("test_dup_isolate_real_roots:301");
-  // the replay tests a library result that the generated test does not use
-  //   assert R.dup_isolate_real_roots(x**2 - 2) == I
-  //   => [((-2, -1), 1), ((1, 2), 1)]
-  it.todo("test_dup_isolate_real_roots:305");
-  // the replay tests a library result that the generated test does not use
-  //   assert R.dup_isolate_real_roots(-x**2 + 2) == I
-  //   => [((-2, -1), 1), ((1, 2), 1)]
-  it.todo("test_dup_isolate_real_roots:306");
-  // the replay tests a library result that the generated test does not use
-  //   assert R.dup_isolate_real_roots(f) == \
-  //           [((-QQ(2), -QQ(3, 2)), 2), ((-QQ(3, 2), -QQ(1, 1)), 3), ((QQ(1), QQ(3, 2)), 3),
-  //            ((QQ(3, 2), QQ(3, 2)), 4), ((QQ(5, 3), QQ(2)), 2)]
-  //   => [((MPQ(-2,1), MPQ(-3,2)), 2), ((MPQ(-3,2), MPQ(-1,1)), 3), ((MPQ(1,1), MPQ(3,2)), 3), ((MPQ(3,2), MPQ(3,2)), 4), ((MPQ(5,3), MPQ(2,1)), 2)]
-  it.todo("test_dup_isolate_real_roots:312");
+  it("test_dup_isolate_real_roots:295", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Mul([rational(5), x]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).intervals(undefined, { fast: false }), '[((0, 0), 1)]')).toBe(true);
+  });
+  it("test_dup_isolate_real_roots:296", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Mul([rational(7), new Pow(x, rational(4))]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).intervals(undefined, { fast: false }), '[((0, 0), 4)]')).toBe(true);
+  });
+  it("test_dup_isolate_real_roots:298", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([x, new Pow(x, rational(2))]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).intervals(undefined, { fast: false }), '[((-1, -1), 1), ((0, 0), 1)]')).toBe(true);
+  });
+  it("test_dup_isolate_real_roots:299", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([new Pow(x, rational(2)), new Mul([rational(-1), x])]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).intervals(undefined, { fast: false }), '[((0, 0), 1), ((1, 1), 1)]')).toBe(true);
+  });
+  it("test_dup_isolate_real_roots:301", () => {
+    const x = new Sym('x');
+    expect(sympyStr(Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([rational(1), x, new Pow(x, rational(4))]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).intervals(undefined, { fast: false }))).toBe('[]');
+  });
+  it("test_dup_isolate_real_roots:305", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([rational(-2), new Pow(x, rational(2))]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).intervals(undefined, { fast: false }), '[((-2, -1), 1), ((1, 2), 1)]')).toBe(true);
+  });
+  it("test_dup_isolate_real_roots:306", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([rational(2), new Mul([rational(-1), new Pow(x, rational(2))])]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).intervals(undefined, { fast: false }), '[((-2, -1), 1), ((1, 2), 1)]')).toBe(true);
+  });
+  it("test_dup_isolate_real_roots:312", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([rational(-5832), new Mul([rational(-26784), new Pow(x, rational(3))]), new Mul([rational(-21831), new Pow(x, rational(6))]), new Mul([rational(-2916), new Pow(x, rational(2))]), new Mul([rational(-2880), new Pow(x, rational(9))]), new Mul([rational(-1599), new Pow(x, rational(10))]), new Mul([rational(-96), new Pow(x, rational(13))]), new Mul([rational(16), new Pow(x, rational(14))]), new Mul([rational(24), new Pow(x, rational(12))]), new Mul([rational(552), new Pow(x, rational(7))]), new Mul([rational(936), new Pow(x, rational(11))]), new Mul([rational(9196), new Pow(x, rational(8))]), new Mul([rational(13968), new Pow(x, rational(5))]), new Mul([rational(15552), x]), new Mul([rational(21690), new Pow(x, rational(4))])]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).intervals(undefined, { fast: false }), '[((MPQ(-2,1), MPQ(-3,2)), 2), ((MPQ(-3,2), MPQ(-1,1)), 3), ((MPQ(1,1), MPQ(3,2)), 3), ((MPQ(3,2), MPQ(3,2)), 4), ((MPQ(5,3), MPQ(2,1)), 2)]')).toBe(true);
+  });
   it("test_dup_isolate_real_roots:316", () => {
     const x = new Sym('x');
     expect(sympyMatches(isolateRealRootsSqf([2n, -3n, -10n, 15n, 12n, -18n], { fast: false }), '[(MPQ(-2,1), MPQ(-3,2)), (MPQ(-3,2), MPQ(-1,1)), (MPQ(1,1), MPQ(3,2)), (MPQ(3,2), MPQ(3,2)), (MPQ(3,2), MPQ(2,1))]')).toBe(true);
     expect(sympyStr(Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([rational(-18), new Mul([rational(-10), new Pow(x, rational(3))]), new Mul([rational(-3), new Pow(x, rational(4))]), new Mul([rational(2), new Pow(x, rational(5))]), new Mul([rational(12), x]), new Mul([rational(15), new Pow(x, rational(2))])]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).clearDenoms(true))).toBe('[1, Poly(2*x**5 - 3*x**4 - 10*x**3 + 15*x**2 + 12*x - 18, x, domain=\'ZZ\')]');
     expect(sympyStr(at(Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([rational(-18), new Mul([rational(-10), new Pow(x, rational(3))]), new Mul([rational(-3), new Pow(x, rational(4))]), new Mul([rational(2), new Pow(x, rational(5))]), new Mul([rational(12), x]), new Mul([rational(15), new Pow(x, rational(2))])]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).clearDenoms(true), 1).allCoeffs())).toBe('[2, -3, -10, 15, 12, -18]');
   });
-  // the replay tests a library result that the generated test does not use
-  //   assert R.dup_isolate_real_roots(g) == \
-  //           [((-QQ(2), -QQ(3, 2)), 1), ((-QQ(3, 2), -QQ(1, 1)), 1), ((QQ(1), QQ(3, 2)), 1),
-  //            ((QQ(3, 2), QQ(3, 2)), 1), ((QQ(3, 2), QQ(2)), 1)]
-  //   => [((MPQ(-2,1), MPQ(-3,2)), 1), ((MPQ(-3,2), MPQ(-1,1)), 1), ((MPQ(1,1), MPQ(3,2)), 1), ((MPQ(3,2), MPQ(3,2)), 1), ((MPQ(3,2), MPQ(2,1)), 1)]
-  it.todo("test_dup_isolate_real_roots:319");
-  // the replay tests a library result that the generated test does not use
-  //   assert R.dup_isolate_real_roots(f, inf=2) == []
-  //   => []
-  it.todo("test_dup_isolate_real_roots:325");
-  // the replay tests a library result that the generated test does not use
-  //   assert R.dup_isolate_real_roots(f, sup=0) == []
-  //   => []
-  it.todo("test_dup_isolate_real_roots:326");
-  // the replay tests a library result that the generated test does not use
-  //   assert R.dup_isolate_real_roots(f) == [((1, 1), 1)]
-  //   => [((1, 1), 1)]
-  it.todo("test_dup_isolate_real_roots:328");
-  // the replay tests a library result that the generated test does not use
-  //   assert R.dup_isolate_real_roots(f, inf=1) == [((1, 1), 1)]
-  //   => [((1, 1), 1)]
-  it.todo("test_dup_isolate_real_roots:329");
-  // the replay tests a library result that the generated test does not use
-  //   assert R.dup_isolate_real_roots(f, sup=1) == [((1, 1), 1)]
-  //   => [((1, 1), 1)]
-  it.todo("test_dup_isolate_real_roots:330");
-  // the replay tests a library result that the generated test does not use
-  //   assert R.dup_isolate_real_roots(f, inf=1, sup=1) == [((1, 1), 1)]
-  //   => [((1, 1), 1)]
-  it.todo("test_dup_isolate_real_roots:331");
-  // the replay tests a library result that the generated test does not use
-  //   assert R.dup_isolate_real_roots(f, inf=QQ(7, 4)) == []
-  //   => []
-  it.todo("test_dup_isolate_real_roots:335");
-  // the replay tests a library result that the generated test does not use
-  //   assert R.dup_isolate_real_roots(f, inf=QQ(7, 5)) == [((QQ(7, 5), QQ(3, 2)), 2)]
-  //   => [((MPQ(7,5), MPQ(3,2)), 2)]
-  it.todo("test_dup_isolate_real_roots:336");
-  // the replay tests a library result that the generated test does not use
-  //   assert R.dup_isolate_real_roots(f, sup=QQ(7, 5)) == [((-2, -1), 2)]
-  //   => [((-2, -1), 2)]
-  it.todo("test_dup_isolate_real_roots:337");
-  // the replay tests a library result that the generated test does not use
-  //   assert R.dup_isolate_real_roots(f, sup=QQ(7, 4)) == [((-2, -1), 2), ((1, QQ(3, 2)), 2)]
-  //   => [((-2, -1), 2), ((1, MPQ(3,2)), 2)]
-  it.todo("test_dup_isolate_real_roots:338");
-  // the replay tests a library result that the generated test does not use
-  //   assert R.dup_isolate_real_roots(f, sup=-QQ(7, 4)) == []
-  //   => []
-  it.todo("test_dup_isolate_real_roots:339");
-  // the replay tests a library result that the generated test does not use
-  //   assert R.dup_isolate_real_roots(f, sup=-QQ(7, 5)) == [((-QQ(3, 2), -QQ(7, 5)), 2)]
-  //   => [((MPQ(-3,2), MPQ(-7,5)), 2)]
-  it.todo("test_dup_isolate_real_roots:340");
-  // the replay tests a library result that the generated test does not use
-  //   assert R.dup_isolate_real_roots(f, inf=-QQ(7, 5)) == [((1, 2), 2)]
-  //   => [((1, 2), 2)]
-  it.todo("test_dup_isolate_real_roots:341");
-  // the replay tests a library result that the generated test does not use
-  //   assert R.dup_isolate_real_roots(f, inf=-QQ(7, 4)) == [((-QQ(3, 2), -1), 2), ((1, 2), 2)]
-  //   => [((MPQ(-3,2), -1), 2), ((1, 2), 2)]
-  it.todo("test_dup_isolate_real_roots:342");
-  // the replay tests a library result that the generated test does not use
-  //   assert R.dup_isolate_real_roots(f, inf=-2) == I
-  //   => [((-2, -1), 2), ((1, 2), 2)]
-  it.todo("test_dup_isolate_real_roots:346");
-  // the replay tests a library result that the generated test does not use
-  //   assert R.dup_isolate_real_roots(f, sup=+2) == I
-  //   => [((-2, -1), 2), ((1, 2), 2)]
-  it.todo("test_dup_isolate_real_roots:347");
-  // the replay tests a library result that the generated test does not use
-  //   assert R.dup_isolate_real_roots(f, inf=-2, sup=2) == I
-  //   => [((-2, -1), 2), ((1, 2), 2)]
-  it.todo("test_dup_isolate_real_roots:349");
-  // the replay tests a library result that the generated test does not use
-  //   assert R.dup_isolate_real_roots(f, basis=False) == \
-  //           [((-2, -1), 2), ((0, 0), 4), ((1, 1), 3), ((1, 2), 2)]
-  //   => [((-2, -1), 2), ((0, 0), 4), ((1, 1), 3), ((1, 2), 2)]
-  it.todo("test_dup_isolate_real_roots:353");
+  it("test_dup_isolate_real_roots:319", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([rational(-18), new Mul([rational(-10), new Pow(x, rational(3))]), new Mul([rational(-3), new Pow(x, rational(4))]), new Mul([rational(2), new Pow(x, rational(5))]), new Mul([rational(12), x]), new Mul([rational(15), new Pow(x, rational(2))])]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).intervals(undefined, { fast: false }), '[((MPQ(-2,1), MPQ(-3,2)), 1), ((MPQ(-3,2), MPQ(-1,1)), 1), ((MPQ(1,1), MPQ(3,2)), 1), ((MPQ(3,2), MPQ(3,2)), 1), ((MPQ(3,2), MPQ(2,1)), 1)]')).toBe(true);
+  });
+  it("test_dup_isolate_real_roots:325", () => {
+    const x = new Sym('x');
+    expect(sympyStr(Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([rational(-1), x]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).intervals(undefined, { inf: rational(2), fast: false }))).toBe('[]');
+  });
+  it("test_dup_isolate_real_roots:326", () => {
+    const x = new Sym('x');
+    expect(sympyStr(Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([rational(-1), x]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).intervals(undefined, { sup: rational(0), fast: false }))).toBe('[]');
+  });
+  it("test_dup_isolate_real_roots:328", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([rational(-1), x]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).intervals(undefined, { fast: false }), '[((1, 1), 1)]')).toBe(true);
+  });
+  it("test_dup_isolate_real_roots:329", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([rational(-1), x]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).intervals(undefined, { inf: rational(1), fast: false }), '[((1, 1), 1)]')).toBe(true);
+  });
+  it("test_dup_isolate_real_roots:330", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([rational(-1), x]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).intervals(undefined, { sup: rational(1), fast: false }), '[((1, 1), 1)]')).toBe(true);
+  });
+  it("test_dup_isolate_real_roots:331", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([rational(-1), x]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).intervals(undefined, { inf: rational(1), sup: rational(1), fast: false }), '[((1, 1), 1)]')).toBe(true);
+  });
+  it("test_dup_isolate_real_roots:335", () => {
+    const x = new Sym('x');
+    expect(sympyStr(Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([rational(4), new Pow(x, rational(4)), new Mul([rational(-4), new Pow(x, rational(2))])]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).intervals(undefined, { inf: rational(7, 4), fast: false }))).toBe('[]');
+  });
+  it("test_dup_isolate_real_roots:336", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([rational(4), new Pow(x, rational(4)), new Mul([rational(-4), new Pow(x, rational(2))])]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).intervals(undefined, { inf: rational(7, 5), fast: false }), '[((MPQ(7,5), MPQ(3,2)), 2)]')).toBe(true);
+  });
+  it("test_dup_isolate_real_roots:337", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([rational(4), new Pow(x, rational(4)), new Mul([rational(-4), new Pow(x, rational(2))])]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).intervals(undefined, { sup: rational(7, 5), fast: false }), '[((-2, -1), 2)]')).toBe(true);
+  });
+  it("test_dup_isolate_real_roots:338", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([rational(4), new Pow(x, rational(4)), new Mul([rational(-4), new Pow(x, rational(2))])]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).intervals(undefined, { sup: rational(7, 4), fast: false }), '[((-2, -1), 2), ((1, MPQ(3,2)), 2)]')).toBe(true);
+  });
+  it("test_dup_isolate_real_roots:339", () => {
+    const x = new Sym('x');
+    expect(sympyStr(Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([rational(4), new Pow(x, rational(4)), new Mul([rational(-4), new Pow(x, rational(2))])]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).intervals(undefined, { sup: rational(-7, 4), fast: false }))).toBe('[]');
+  });
+  it("test_dup_isolate_real_roots:340", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([rational(4), new Pow(x, rational(4)), new Mul([rational(-4), new Pow(x, rational(2))])]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).intervals(undefined, { sup: rational(-7, 5), fast: false }), '[((MPQ(-3,2), MPQ(-7,5)), 2)]')).toBe(true);
+  });
+  it("test_dup_isolate_real_roots:341", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([rational(4), new Pow(x, rational(4)), new Mul([rational(-4), new Pow(x, rational(2))])]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).intervals(undefined, { inf: rational(-7, 5), fast: false }), '[((1, 2), 2)]')).toBe(true);
+  });
+  it("test_dup_isolate_real_roots:342", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([rational(4), new Pow(x, rational(4)), new Mul([rational(-4), new Pow(x, rational(2))])]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).intervals(undefined, { inf: rational(-7, 4), fast: false }), '[((MPQ(-3,2), -1), 2), ((1, 2), 2)]')).toBe(true);
+  });
+  it("test_dup_isolate_real_roots:346", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([rational(4), new Pow(x, rational(4)), new Mul([rational(-4), new Pow(x, rational(2))])]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).intervals(undefined, { inf: rational(-2), fast: false }), '[((-2, -1), 2), ((1, 2), 2)]')).toBe(true);
+  });
+  it("test_dup_isolate_real_roots:347", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([rational(4), new Pow(x, rational(4)), new Mul([rational(-4), new Pow(x, rational(2))])]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).intervals(undefined, { sup: rational(2), fast: false }), '[((-2, -1), 2), ((1, 2), 2)]')).toBe(true);
+  });
+  it("test_dup_isolate_real_roots:349", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([rational(4), new Pow(x, rational(4)), new Mul([rational(-4), new Pow(x, rational(2))])]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).intervals(undefined, { inf: rational(-2), sup: rational(2), fast: false }), '[((-2, -1), 2), ((1, 2), 2)]')).toBe(true);
+  });
+  it("test_dup_isolate_real_roots:353", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([new Pow(x, rational(11)), new Mul([rational(-1), new Pow(x, rational(9))]), new Mul([rational(-8), new Pow(x, rational(6))]), new Mul([rational(-8), new Pow(x, rational(7))]), new Mul([rational(-4), new Pow(x, rational(4))]), new Mul([rational(-3), new Pow(x, rational(10))]), new Mul([rational(11), new Pow(x, rational(8))]), new Mul([rational(12), new Pow(x, rational(5))])]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).intervals(undefined, { fast: false }), '[((-2, -1), 2), ((0, 0), 4), ((1, 1), 3), ((1, 2), 2)]')).toBe(true);
+  });
   // a primitive result that no library call returned
   //   assert R.dup_isolate_real_roots(f, basis=True) == \
   //           [((-2, -1), 2, [1, 0, -2]), ((0, 0), 4, [1, 0]), ((1, 1), 3, [1, -1]), ((1, 2), 2, [1, 0, -2])]
   //   => [((-2, -1), 2, [1, 0, -2]), ((0, 0), 4, [1, 0]), ((1, 1), 3, [1, -1]), ((1, 2), 2, [1, 0, -2])]
   it.todo("test_dup_isolate_real_roots:355");
-  // the replay tests a library result that the generated test does not use
-  //   assert R.dup_isolate_real_roots(f*g) == \
-  //           [((0, QQ(1, 2)), 1), ((QQ(2, 3), QQ(3, 4)), 1), ((QQ(3, 4), 1), 1), ((6, 7), 1), ((24, 25), 1)]
-  //   => [((0, MPQ(1,2)), 1), ((MPQ(2,3), MPQ(3,4)), 1), ((MPQ(3,4), 1), 1), ((6, 7), 1), ((24, 25), 1)]
-  it.todo("test_dup_isolate_real_roots:361");
-  // the error comes from the replay, not from the library
-  //   raises(DomainError, lambda: R.dup_isolate_real_roots(x + 3))
-  //   => None
-  it.todo("test_dup_isolate_real_roots:365");
+  it("test_dup_isolate_real_roots:361", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([rational(-1), new Pow(x, rational(91)), new Mul([rational(-8513106647032026), new Pow(x, rational(66))]), new Mul([rational(-7237391445328590), new Pow(x, rational(68))]), new Mul([rational(-7130616046466770), new Pow(x, rational(64))]), new Mul([rational(-4372018217142246), new Pow(x, rational(70))]), new Mul([rational(-4241306789714610), new Pow(x, rational(62))]), new Mul([rational(-1863205212710710), new Pow(x, rational(72))]), new Mul([rational(-1777327038536874), new Pow(x, rational(60))]), new Mul([rational(-552988291150350), new Pow(x, rational(74))]), new Mul([rational(-517517628649575), new Pow(x, rational(58))]), new Mul([rational(-112054796722869), new Pow(x, rational(76))]), new Mul([rational(-102512887059771), new Pow(x, rational(56))]), new Mul([rational(-15060119389305), new Pow(x, rational(78))]), new Mul([rational(-13391912849315), new Pow(x, rational(54))]), new Mul([rational(-7890371113950), new Pow(x, rational(22))]), new Mul([rational(-7890371113950), new Pow(x, rational(24))]), new Mul([rational(-5608233007146), new Pow(x, rational(20))]), new Mul([rational(-5608233007146), new Pow(x, rational(26))]), new Mul([rational(-2818953098830), new Pow(x, rational(18))]), new Mul([rational(-2818953098830), new Pow(x, rational(28))]), new Mul([rational(-1287475718841), new Pow(x, rational(80))]), new Mul([rational(-1102494668055), new Pow(x, rational(52))]), new Mul([rational(-991493848554), new Pow(x, rational(16))]), new Mul([rational(-991493848554), new Pow(x, rational(30))]), new Mul([rational(-239877544005), new Pow(x, rational(14))]), new Mul([rational(-239877544005), new Pow(x, rational(32))]), new Mul([rational(-65833126205), new Pow(x, rational(82))]), new Mul([rational(-53412310809), new Pow(x, rational(50))]), new Mul([rational(-38910617655), new Pow(x, rational(12))]), new Mul([rational(-38910617655), new Pow(x, rational(34))]), new Mul([rational(-4076350421), new Pow(x, rational(10))]), new Mul([rational(-4076350421), new Pow(x, rational(36))]), new Mul([rational(-1364404965), new Pow(x, rational(48))]), new Mul([rational(-475031535), new Pow(x, rational(84))]), new Mul([rational(-260932815), new Pow(x, rational(8))]), new Mul([rational(-260932815), new Pow(x, rational(38))]), new Mul([rational(-15074823), new Pow(x, rational(46))]), new Mul([rational(-15028200), new Pow(x, rational(86))]), new Mul([rational(-9366819), new Pow(x, rational(6))]), new Mul([rational(-9366819), new Pow(x, rational(40))]), new Mul([rational(-163185), new Pow(x, rational(4))]), new Mul([rational(-46575), new Pow(x, rational(44))]), new Mul([rational(-15180), new Pow(x, rational(88))]), new Mul([rational(-1035), new Pow(x, rational(2))]), new Mul([rational(-45), new Pow(x, rational(90))]), new Mul([rational(47), x]), new Mul([rational(990), new Pow(x, rational(89))]), new Mul([rational(15180), new Pow(x, rational(3))]), new Mul([rational(16170), new Pow(x, rational(43))]), new Mul([rational(683100), new Pow(x, rational(87))]), new Mul([rational(1026766), new Pow(x, rational(45))]), new Mul([rational(1370754), new Pow(x, rational(5))]), new Mul([rational(9366819), new Pow(x, rational(85))]), new Mul([rational(53524680), new Pow(x, rational(7))]), new Mul([rational(53524680), new Pow(x, rational(39))]), new Mul([rational(162237285), new Pow(x, rational(47))]), new Mul([rational(1101716330), new Pow(x, rational(9))]), new Mul([rational(1101716330), new Pow(x, rational(37))]), new Mul([rational(9334997925), new Pow(x, rational(49))]), new Mul([rational(11942694225), new Pow(x, rational(83))]), new Mul([rational(13340783196), new Pow(x, rational(11))]), new Mul([rational(13340783196), new Pow(x, rational(35))]), new Mul([rational(101766230790), new Pow(x, rational(13))]), new Mul([rational(101766230790), new Pow(x, rational(33))]), new Mul([rational(260741464269), new Pow(x, rational(51))]), new Mul([rational(311977072121), new Pow(x, rational(81))]), new Mul([rational(511738760544), new Pow(x, rational(15))]), new Mul([rational(511738760544), new Pow(x, rational(31))]), new Mul([rational(1749695026860), new Pow(x, rational(17))]), new Mul([rational(1749695026860), new Pow(x, rational(29))]), new Mul([rational(4085425084455), new Pow(x, rational(53))]), new Mul([rational(4154246671960), new Pow(x, rational(19))]), new Mul([rational(4154246671960), new Pow(x, rational(27))]), new Mul([rational(4674832778265), new Pow(x, rational(79))]), new Mul([rational(6943526580276), new Pow(x, rational(21))]), new Mul([rational(6943526580276), new Pow(x, rational(25))]), new Mul([rational(8233430727600), new Pow(x, rational(23))]), new Mul([rational(39125923072691), new Pow(x, rational(55))]), new Mul([rational(43340869408005), new Pow(x, rational(77))]), new Mul([rational(242097159568155), new Pow(x, rational(57))]), new Mul([rational(261498506637984), new Pow(x, rational(75))]), new Mul([rational(1004847031836945), new Pow(x, rational(59))]), new Mul([rational(1063134139375990), new Pow(x, rational(73))]), new Mul([rational(2870491337898954), new Pow(x, rational(61))]), new Mul([rational(2983312901087046), new Pow(x, rational(71))]), new Mul([rational(5741910730411570), new Pow(x, rational(63))]), new Mul([rational(5872499744300910), new Pow(x, rational(69))]), new Mul([rational(8129534331930066), new Pow(x, rational(65))]), new Mul([rational(8189862156666450), new Pow(x, rational(67))])]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).intervals(undefined, { fast: false }), '[((0, MPQ(1,2)), 1), ((MPQ(2,3), MPQ(3,4)), 1), ((MPQ(3,4), 1), 1), ((6, 7), 1), ((24, 25), 1)]')).toBe(true);
+  });
+  it("test_dup_isolate_real_roots:365", () => {
+    const x = new Sym('x');
+    expect(() => Poly.from(new PolyRing([x], EX, 'lex').fromExpr(xreplace(new Add([rational(3), x]), [])).asExpr(), [at(new PolyRing([x], EX, 'lex').symbols, 0)], { domain: 'EX' }).intervals(undefined, { fast: false })).toThrow(DomainError);
+  });
   it("test_dup_isolate_real_roots_list:371", () => {
     const x = new Sym('x');
     const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(x, []), Sym)), PolyElement).asExpr(), Sym), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)]), Poly).allCoeffs());

@@ -513,6 +513,8 @@ describe('isolating intervals', () => {
     }
   });
   it('Poly.intervals', () => {
+    // SymPy dup_isolate_real_roots: only over ZZ and QQ
+    for (const domain of ['EX', 'ZZ_I', 'QQ<sqrt(2)>']) expect(() => Poly.from(parse('x + 3'), [x], { domain }).intervals()).toThrow(sj.DomainError);
     expect(show(P('(x**2 - 2)*(x - 1)**2*x', x).intervals())).toBe('[[[-2, -1], 1], [[0, 0], 1], [[1, 1], 2], [[1, 2], 1]]');
     expect(show(P('x**3 - 3*x + 1', x).intervals())).toBe('[[[-2, -1], 1], [[0, 1], 1], [[1, 2], 1]]');
     expect(show(P('x**2 - 2', x).intervals(R(1, 100)))).toBe('[[[-17/12, -24/17], 1], [[24/17, 17/12], 1]]');

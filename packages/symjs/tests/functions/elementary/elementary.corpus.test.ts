@@ -1511,14 +1511,14 @@ describe("sympy/functions/elementary/tests/test_exponential.py", () => {
     const v1 = x;
     expect(sympyStr(parse('p', { symbols: { x: v1, p: nseries(fn('log', [new Pow(v1, rational(-1))], { evaluate: false }), x, rational(0), 4, { dir: '+', cdir: -1, logx: new Mul([rational(-1), p]) }) }, locals: { CRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); }, ComplexRootOf: (_p0, _p1) => { throw new RangeError('not called in the replay'); } } }))).toBe('p + 2*I*pi');
   });
-  // the arguments do not type-check against the public API
-  //   assert log(x - 1)._eval_nseries(x, 4, None, I) == I*pi - x - x**2/2 - x**3/3 + O(x**4)
-  //   => I*pi - x - x**2/2 - x**3/3 + O(x**4)
-  it.todo("test_log_nseries:513");
-  // the arguments do not type-check against the public API
-  //   assert log(x - 1)._eval_nseries(x, 4, None, -I) == -I*pi - x - x**2/2 - x**3/3 + O(x**4)
-  //   => -I*pi - x - x**2/2 - x**3/3 + O(x**4)
-  it.todo("test_log_nseries:514");
+  it("test_log_nseries:513", () => {
+    const x = new Sym('x');
+    expect(sympyStr(nseries(fn('log', [new Add([rational(-1), x])], { evaluate: false }), x, rational(0), 4, { dir: '+', cdir: I }))).toBe('I*pi - x - x**2/2 - x**3/3 + O(x**4)');
+  });
+  it("test_log_nseries:514", () => {
+    const x = new Sym('x');
+    expect(sympyStr(nseries(fn('log', [new Add([rational(-1), x])], { evaluate: false }), x, rational(0), 4, { dir: '+', cdir: new Mul([rational(-1), I]) }))).toBe('-I*pi - x - x**2/2 - x**3/3 + O(x**4)');
+  });
   it("test_log_nseries:515", () => {
     const x = new Sym('x');
     expect(sympyStr(nseries(fn('log', [new Add([rational(-1), new Mul([I, x]), new Mul([I, new Pow(x, rational(3))])])], { evaluate: false }), x, rational(0), 3, { dir: '+', cdir: 1 }))).toBe('I*pi - I*x + x**2/2 + O(x**3)');
@@ -15798,26 +15798,22 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
     const x = new Sym('x');
     expect(sympyStr(taylorTerm(fn('acsc', [x], { evaluate: false }), 8, x))).toBe('35*I*x**8/1024');
   });
-  // the arguments do not type-check against the public API
-  //   assert asin(x + 2)._eval_nseries(x, 4, None, I) == -asin(2) + pi + \
-  //       sqrt(3)*I*x/3 - sqrt(3)*I*x**2/9 + sqrt(3)*I*x**3/18 + O(x**4)
-  //   => -asin(2) + pi + sqrt(3)*I*x/3 - sqrt(3)*I*x**2/9 + sqrt(3)*I*x**3/18 + O(x**4)
-  it.todo("test_asin_nseries:1963");
-  // the arguments do not type-check against the public API
-  //   assert asin(x + 2)._eval_nseries(x, 4, None, -I) == asin(2) - \
-  //       sqrt(3)*I*x/3 + sqrt(3)*I*x**2/9 - sqrt(3)*I*x**3/18 + O(x**4)
-  //   => asin(2) - sqrt(3)*I*x/3 + sqrt(3)*I*x**2/9 - sqrt(3)*I*x**3/18 + O(x**4)
-  it.todo("test_asin_nseries:1965");
-  // the arguments do not type-check against the public API
-  //   assert asin(x - 2)._eval_nseries(x, 4, None, I) == -asin(2) - \
-  //       sqrt(3)*I*x/3 - sqrt(3)*I*x**2/9 - sqrt(3)*I*x**3/18 + O(x**4)
-  //   => -asin(2) - sqrt(3)*I*x/3 - sqrt(3)*I*x**2/9 - sqrt(3)*I*x**3/18 + O(x**4)
-  it.todo("test_asin_nseries:1967");
-  // the arguments do not type-check against the public API
-  //   assert asin(x - 2)._eval_nseries(x, 4, None, -I) == asin(2) - pi + \
-  //       sqrt(3)*I*x/3 + sqrt(3)*I*x**2/9 + sqrt(3)*I*x**3/18 + O(x**4)
-  //   => asin(2) - pi + sqrt(3)*I*x/3 + sqrt(3)*I*x**2/9 + sqrt(3)*I*x**3/18 + O(x**4)
-  it.todo("test_asin_nseries:1969");
+  it("test_asin_nseries:1963", () => {
+    const x = new Sym('x');
+    expect(sympyStr(nseries(fn('asin', [new Add([rational(2), x])], { evaluate: false }), x, rational(0), 4, { dir: '+', cdir: I }))).toBe('-asin(2) + pi + sqrt(3)*I*x/3 - sqrt(3)*I*x**2/9 + sqrt(3)*I*x**3/18 + O(x**4)');
+  });
+  it("test_asin_nseries:1965", () => {
+    const x = new Sym('x');
+    expect(sympyStr(nseries(fn('asin', [new Add([rational(2), x])], { evaluate: false }), x, rational(0), 4, { dir: '+', cdir: new Mul([rational(-1), I]) }))).toBe('asin(2) - sqrt(3)*I*x/3 + sqrt(3)*I*x**2/9 - sqrt(3)*I*x**3/18 + O(x**4)');
+  });
+  it("test_asin_nseries:1967", () => {
+    const x = new Sym('x');
+    expect(sympyStr(nseries(fn('asin', [new Add([rational(-2), x])], { evaluate: false }), x, rational(0), 4, { dir: '+', cdir: I }))).toBe('-asin(2) - sqrt(3)*I*x/3 - sqrt(3)*I*x**2/9 - sqrt(3)*I*x**3/18 + O(x**4)');
+  });
+  it("test_asin_nseries:1969", () => {
+    const x = new Sym('x');
+    expect(sympyStr(nseries(fn('asin', [new Add([rational(-2), x])], { evaluate: false }), x, rational(0), 4, { dir: '+', cdir: new Mul([rational(-1), I]) }))).toBe('asin(2) - pi + sqrt(3)*I*x/3 + sqrt(3)*I*x**2/9 + sqrt(3)*I*x**3/18 + O(x**4)');
+  });
   it.fails("test_asin_nseries:1972", () => {
     const x = new Sym('x');
     expect(sympyStr(nseries(fn('asin', [new Add([rational(1), x])], { evaluate: false }), x, rational(0), 3, { dir: '+', cdir: 0 }))).toBe('pi/2 - sqrt(2)*sqrt(-x) - sqrt(2)*(-x)**(3/2)/12 - 3*sqrt(2)*(-x)**(5/2)/160 + O(x**3)');
@@ -15834,26 +15830,22 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
     const x = new Sym('x');
     expect(sympyStr(nseries(new Mul([rational(-1), fn('asin', [new Pow(E, x)], { evaluate: false })]), x, rational(0), 3, { dir: '+', cdir: 0 }))).toBe('-pi/2 + sqrt(2)*sqrt(-x) - sqrt(2)*(-x)**(3/2)/6 + sqrt(2)*(-x)**(5/2)/120 + O(x**3)');
   });
-  // the arguments do not type-check against the public API
-  //   assert acos(x + 2)._eval_nseries(x, 4, None, I) == -acos(2) - sqrt(3)*I*x/3 + \
-  //       sqrt(3)*I*x**2/9 - sqrt(3)*I*x**3/18 + O(x**4)
-  //   => -acos(2) - sqrt(3)*I*x/3 + sqrt(3)*I*x**2/9 - sqrt(3)*I*x**3/18 + O(x**4)
-  it.todo("test_acos_nseries:1983");
-  // the arguments do not type-check against the public API
-  //   assert acos(x + 2)._eval_nseries(x, 4, None, -I) == acos(2) + sqrt(3)*I*x/3 - \
-  //       sqrt(3)*I*x**2/9 + sqrt(3)*I*x**3/18 + O(x**4)
-  //   => acos(2) + sqrt(3)*I*x/3 - sqrt(3)*I*x**2/9 + sqrt(3)*I*x**3/18 + O(x**4)
-  it.todo("test_acos_nseries:1985");
-  // the arguments do not type-check against the public API
-  //   assert acos(x - 2)._eval_nseries(x, 4, None, I) == acos(-2) + sqrt(3)*I*x/3 + \
-  //       sqrt(3)*I*x**2/9 + sqrt(3)*I*x**3/18 + O(x**4)
-  //   => acos(-2) + sqrt(3)*I*x/3 + sqrt(3)*I*x**2/9 + sqrt(3)*I*x**3/18 + O(x**4)
-  it.todo("test_acos_nseries:1987");
-  // the arguments do not type-check against the public API
-  //   assert acos(x - 2)._eval_nseries(x, 4, None, -I) == -acos(-2) + 2*pi - \
-  //       sqrt(3)*I*x/3 - sqrt(3)*I*x**2/9 - sqrt(3)*I*x**3/18 + O(x**4)
-  //   => -acos(-2) + 2*pi - sqrt(3)*I*x/3 - sqrt(3)*I*x**2/9 - sqrt(3)*I*x**3/18 + O(x**4)
-  it.todo("test_acos_nseries:1989");
+  it("test_acos_nseries:1983", () => {
+    const x = new Sym('x');
+    expect(sympyStr(nseries(fn('acos', [new Add([rational(2), x])], { evaluate: false }), x, rational(0), 4, { dir: '+', cdir: I }))).toBe('-acos(2) - sqrt(3)*I*x/3 + sqrt(3)*I*x**2/9 - sqrt(3)*I*x**3/18 + O(x**4)');
+  });
+  it("test_acos_nseries:1985", () => {
+    const x = new Sym('x');
+    expect(sympyStr(nseries(fn('acos', [new Add([rational(2), x])], { evaluate: false }), x, rational(0), 4, { dir: '+', cdir: new Mul([rational(-1), I]) }))).toBe('acos(2) + sqrt(3)*I*x/3 - sqrt(3)*I*x**2/9 + sqrt(3)*I*x**3/18 + O(x**4)');
+  });
+  it("test_acos_nseries:1987", () => {
+    const x = new Sym('x');
+    expect(sympyStr(nseries(fn('acos', [new Add([rational(-2), x])], { evaluate: false }), x, rational(0), 4, { dir: '+', cdir: I }))).toBe('acos(-2) + sqrt(3)*I*x/3 + sqrt(3)*I*x**2/9 + sqrt(3)*I*x**3/18 + O(x**4)');
+  });
+  it("test_acos_nseries:1989", () => {
+    const x = new Sym('x');
+    expect(sympyStr(nseries(fn('acos', [new Add([rational(-2), x])], { evaluate: false }), x, rational(0), 4, { dir: '+', cdir: new Mul([rational(-1), I]) }))).toBe('-acos(-2) + 2*pi - sqrt(3)*I*x/3 - sqrt(3)*I*x**2/9 - sqrt(3)*I*x**3/18 + O(x**4)');
+  });
   it.fails("test_acos_nseries:1992", () => {
     const x = new Sym('x');
     expect(sympyStr(nseries(fn('acos', [new Add([rational(1), x])], { evaluate: false }), x, rational(0), 3, { dir: '+', cdir: 0 }))).toBe('sqrt(2)*sqrt(-x) + sqrt(2)*(-x)**(3/2)/12 + 3*sqrt(2)*(-x)**(5/2)/160 + O(x**3)');
@@ -15934,26 +15926,22 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
     const x = new Sym('x');
     expect(sympyStr(nseries(fn('acot', [new Add([x, new Mul([rational(-1), I])])], { evaluate: false }), x, rational(0), 4, { dir: '+', cdir: 0 }))).toBe('I*log(2)/2 + pi/4 - I*log(x)/2 - x/4 + I*x**2/16 + x**3/48 + O(x**4)');
   });
-  // the arguments do not type-check against the public API
-  //   assert asec(x + S(1)/2)._eval_nseries(x, 4, None, I) == asec(S(1)/2) - \
-  //       4*sqrt(3)*I*x/3 + 8*sqrt(3)*I*x**2/9 - 16*sqrt(3)*I*x**3/9 + O(x**4)
-  //   => asec(1/2) - 4*sqrt(3)*I*x/3 + 8*sqrt(3)*I*x**2/9 - 16*sqrt(3)*I*x**3/9 + O(x**4)
-  it.todo("test_asec_nseries:2039");
-  // the arguments do not type-check against the public API
-  //   assert asec(x + S(1)/2)._eval_nseries(x, 4, None, -I) == -asec(S(1)/2) + \
-  //       4*sqrt(3)*I*x/3 - 8*sqrt(3)*I*x**2/9 + 16*sqrt(3)*I*x**3/9 + O(x**4)
-  //   => -asec(1/2) + 4*sqrt(3)*I*x/3 - 8*sqrt(3)*I*x**2/9 + 16*sqrt(3)*I*x**3/9 + O(x**4)
-  it.todo("test_asec_nseries:2041");
-  // the arguments do not type-check against the public API
-  //   assert asec(x - S(1)/2)._eval_nseries(x, 4, None, I) == -asec(-S(1)/2) + \
-  //       2*pi + 4*sqrt(3)*I*x/3 + 8*sqrt(3)*I*x**2/9 + 16*sqrt(3)*I*x**3/9 + O(x**4)
-  //   => -asec(-1/2) + 2*pi + 4*sqrt(3)*I*x/3 + 8*sqrt(3)*I*x**2/9 + 16*sqrt(3)*I*x**3/9 + O(x**4)
-  it.todo("test_asec_nseries:2043");
-  // the arguments do not type-check against the public API
-  //   assert asec(x - S(1)/2)._eval_nseries(x, 4, None, -I) == asec(-S(1)/2) - \
-  //       4*sqrt(3)*I*x/3 - 8*sqrt(3)*I*x**2/9 - 16*sqrt(3)*I*x**3/9 + O(x**4)
-  //   => asec(-1/2) - 4*sqrt(3)*I*x/3 - 8*sqrt(3)*I*x**2/9 - 16*sqrt(3)*I*x**3/9 + O(x**4)
-  it.todo("test_asec_nseries:2045");
+  it("test_asec_nseries:2039", () => {
+    const x = new Sym('x');
+    expect(sympyStr(nseries(fn('asec', [new Add([rational(1, 2), x])], { evaluate: false }), x, rational(0), 4, { dir: '+', cdir: I }))).toBe('asec(1/2) - 4*sqrt(3)*I*x/3 + 8*sqrt(3)*I*x**2/9 - 16*sqrt(3)*I*x**3/9 + O(x**4)');
+  });
+  it("test_asec_nseries:2041", () => {
+    const x = new Sym('x');
+    expect(sympyStr(nseries(fn('asec', [new Add([rational(1, 2), x])], { evaluate: false }), x, rational(0), 4, { dir: '+', cdir: new Mul([rational(-1), I]) }))).toBe('-asec(1/2) + 4*sqrt(3)*I*x/3 - 8*sqrt(3)*I*x**2/9 + 16*sqrt(3)*I*x**3/9 + O(x**4)');
+  });
+  it("test_asec_nseries:2043", () => {
+    const x = new Sym('x');
+    expect(sympyStr(nseries(fn('asec', [new Add([rational(-1, 2), x])], { evaluate: false }), x, rational(0), 4, { dir: '+', cdir: I }))).toBe('-asec(-1/2) + 2*pi + 4*sqrt(3)*I*x/3 + 8*sqrt(3)*I*x**2/9 + 16*sqrt(3)*I*x**3/9 + O(x**4)');
+  });
+  it("test_asec_nseries:2045", () => {
+    const x = new Sym('x');
+    expect(sympyStr(nseries(fn('asec', [new Add([rational(-1, 2), x])], { evaluate: false }), x, rational(0), 4, { dir: '+', cdir: new Mul([rational(-1), I]) }))).toBe('asec(-1/2) - 4*sqrt(3)*I*x/3 - 8*sqrt(3)*I*x**2/9 - 16*sqrt(3)*I*x**3/9 + O(x**4)');
+  });
   it("test_asec_nseries:2048", () => {
     const x = new Sym('x');
     expect(sympyStr(nseries(fn('asec', [new Add([rational(1), x])], { evaluate: false }), x, rational(0), 3, { dir: '+', cdir: 0 }))).toBe('sqrt(2)*sqrt(x) - 5*sqrt(2)*x**(3/2)/12 + 43*sqrt(2)*x**(5/2)/160 + O(x**3)');
@@ -15970,26 +15958,22 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
     const x = new Sym('x');
     expect(sympyStr(nseries(fn('asec', [new Mul([rational(-1), new Pow(E, x)])], { evaluate: false }), x, rational(0), 3, { dir: '+', cdir: 0 }))).toBe('pi - sqrt(2)*sqrt(x) + sqrt(2)*x**(3/2)/6 - sqrt(2)*x**(5/2)/120 + O(x**3)');
   });
-  // the arguments do not type-check against the public API
-  //   assert acsc(x + S(1)/2)._eval_nseries(x, 4, None, I) == acsc(S(1)/2) + \
-  //       4*sqrt(3)*I*x/3 - 8*sqrt(3)*I*x**2/9 + 16*sqrt(3)*I*x**3/9 + O(x**4)
-  //   => acsc(1/2) + 4*sqrt(3)*I*x/3 - 8*sqrt(3)*I*x**2/9 + 16*sqrt(3)*I*x**3/9 + O(x**4)
-  it.todo("test_acsc_nseries:2059");
-  // the arguments do not type-check against the public API
-  //   assert acsc(x + S(1)/2)._eval_nseries(x, 4, None, -I) == -acsc(S(1)/2) + \
-  //       pi - 4*sqrt(3)*I*x/3 + 8*sqrt(3)*I*x**2/9 - 16*sqrt(3)*I*x**3/9 + O(x**4)
-  //   => -acsc(1/2) + pi - 4*sqrt(3)*I*x/3 + 8*sqrt(3)*I*x**2/9 - 16*sqrt(3)*I*x**3/9 + O(x**4)
-  it.todo("test_acsc_nseries:2061");
-  // the arguments do not type-check against the public API
-  //   assert acsc(x - S(1)/2)._eval_nseries(x, 4, None, I) == acsc(S(1)/2) - pi -\
-  //       4*sqrt(3)*I*x/3 - 8*sqrt(3)*I*x**2/9 - 16*sqrt(3)*I*x**3/9 + O(x**4)
-  //   => acsc(1/2) - pi - 4*sqrt(3)*I*x/3 - 8*sqrt(3)*I*x**2/9 - 16*sqrt(3)*I*x**3/9 + O(x**4)
-  it.todo("test_acsc_nseries:2063");
-  // the arguments do not type-check against the public API
-  //   assert acsc(x - S(1)/2)._eval_nseries(x, 4, None, -I) == -acsc(S(1)/2) + \
-  //       4*sqrt(3)*I*x/3 + 8*sqrt(3)*I*x**2/9 + 16*sqrt(3)*I*x**3/9 + O(x**4)
-  //   => -acsc(1/2) + 4*sqrt(3)*I*x/3 + 8*sqrt(3)*I*x**2/9 + 16*sqrt(3)*I*x**3/9 + O(x**4)
-  it.todo("test_acsc_nseries:2065");
+  it("test_acsc_nseries:2059", () => {
+    const x = new Sym('x');
+    expect(sympyStr(nseries(fn('acsc', [new Add([rational(1, 2), x])], { evaluate: false }), x, rational(0), 4, { dir: '+', cdir: I }))).toBe('acsc(1/2) + 4*sqrt(3)*I*x/3 - 8*sqrt(3)*I*x**2/9 + 16*sqrt(3)*I*x**3/9 + O(x**4)');
+  });
+  it("test_acsc_nseries:2061", () => {
+    const x = new Sym('x');
+    expect(sympyStr(nseries(fn('acsc', [new Add([rational(1, 2), x])], { evaluate: false }), x, rational(0), 4, { dir: '+', cdir: new Mul([rational(-1), I]) }))).toBe('-acsc(1/2) + pi - 4*sqrt(3)*I*x/3 + 8*sqrt(3)*I*x**2/9 - 16*sqrt(3)*I*x**3/9 + O(x**4)');
+  });
+  it("test_acsc_nseries:2063", () => {
+    const x = new Sym('x');
+    expect(sympyStr(nseries(fn('acsc', [new Add([rational(-1, 2), x])], { evaluate: false }), x, rational(0), 4, { dir: '+', cdir: I }))).toBe('acsc(1/2) - pi - 4*sqrt(3)*I*x/3 - 8*sqrt(3)*I*x**2/9 - 16*sqrt(3)*I*x**3/9 + O(x**4)');
+  });
+  it("test_acsc_nseries:2065", () => {
+    const x = new Sym('x');
+    expect(sympyStr(nseries(fn('acsc', [new Add([rational(-1, 2), x])], { evaluate: false }), x, rational(0), 4, { dir: '+', cdir: new Mul([rational(-1), I]) }))).toBe('-acsc(1/2) + 4*sqrt(3)*I*x/3 + 8*sqrt(3)*I*x**2/9 + 16*sqrt(3)*I*x**3/9 + O(x**4)');
+  });
   it("test_acsc_nseries:2068", () => {
     const x = new Sym('x');
     expect(sympyStr(nseries(fn('acsc', [new Add([rational(1), x])], { evaluate: false }), x, rational(0), 3, { dir: '+', cdir: 0 }))).toBe('pi/2 - sqrt(2)*sqrt(x) + 5*sqrt(2)*x**(3/2)/12 - 43*sqrt(2)*x**(5/2)/160 + O(x**3)');

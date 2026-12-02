@@ -392,7 +392,7 @@ export interface Impl {
    *
    * @see SymPy `sympy.functions.elementary.hyperbolic.atanh._eval_nseries`
    */
-  nseriesBranch?(e: Expr, x: Sym, series: Expr, cdir: number): Expr | undefined;
+  nseriesBranch?(e: Expr, x: Sym, series: Expr, cdir: Expr): Expr | undefined;
   rationalFromFloat?(f: Float): Rational;
   couldExtractMinusSign?(e: Expr): boolean;
   /**

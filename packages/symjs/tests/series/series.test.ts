@@ -1053,6 +1053,41 @@ describe('series of inverse functions on a branch cut (SymPy _eval_nseries)', ()
     expect(ns('atanh(2 + I*y*x)', 1)).toBe(sstr(sj.nseries(parse('atanh(2 + I*y*x)'), x, 0, 3)));
     expect(() => ns('atanh(2 + 1/x)', 1)).not.toThrow(TypeError);
   });
+  it('takes the side of a cut from a complex direction (SymPy test_log_nseries, test_asin_nseries and others)', () => {
+    const at = (src: string, cdir: string) => sstr(sj.nseries(parse(src), x, 0, 3, { cdir: parse(cdir) }));
+    expect(at('log(x - 1)', 'I')).toBe('I*pi - x - x**2/2 + O(x**3)');
+    expect(at('log(x - 1)', '-I')).toBe('-I*pi - x - x**2/2 + O(x**3)');
+    expect(at('log(x + 1)', '-I')).toBe('x - x**2/2 + O(x**3)');
+    // the side of the series in x real against the side that the direction approaches from
+    expect(at('log(-1 - I*x)', '-I')).toBe(sstr(sj.add(sj.nseries(parse('log(-1 - I*x)'), x, 0, 3), parse('2*I*pi'))));
+    expect(at('log(-1 + I*x)', '-I')).toBe(sstr(sj.nseries(parse('log(-1 + I*x)'), x, 0, 3)));
+    expect(at('log(-1 + I*x + I*x**3)', '-1')).toBe('-I*pi - I*x + x**2/2 + O(x**3)');
+    expect(at('log(y - 1 + x)', '-I')).toBe(sstr(sj.nseries(parse('log(y - 1 + x)'), x, 0, 3)));
+    // a complex direction with a negative real part: the series in x real approaches from the left
+    expect(at('log(x - 1)', '-1 - I')).toBe('-I*pi - x - x**2/2 + O(x**3)');
+    expect(at('log(-1 + I*x)', '-1 + I')).toBe('-I*pi - I*x + x**2/2 + O(x**3)');
+    // a direction or a derivative at 0 that is not a number
+    expect(at('log(x - 1)', 'y')).toBe(sstr(sj.nseries(parse('log(x - 1)'), x, 0, 3)));
+    expect(at('log(-1 + y*x)', '-I')).toBe(sstr(sj.nseries(parse('log(-1 + y*x)'), x, 0, 3)));
+    expect(at('asin(x + 2)', 'I')).toBe('-asin(2) + pi + sqrt(3)*I*x/3 - sqrt(3)*I*x**2/9 + O(x**3)');
+    expect(at('asin(x - 2)', '-I')).toBe('asin(2) - pi + sqrt(3)*I*x/3 + sqrt(3)*I*x**2/9 + O(x**3)');
+    expect(at('asin(x + 2)', '-I')).toBe('asin(2) - sqrt(3)*I*x/3 + sqrt(3)*I*x**2/9 + O(x**3)');
+    expect(at('asin(x)', 'I')).toBe('x + O(x**3)');
+    expect(at('acos(x + 2)', 'I')).toBe('-acos(2) - sqrt(3)*I*x/3 + sqrt(3)*I*x**2/9 + O(x**3)');
+    expect(at('acos(x - 2)', '-I')).toBe('-acos(-2) + 2*pi - sqrt(3)*I*x/3 - sqrt(3)*I*x**2/9 + O(x**3)');
+    expect(at('acos(x + 2)', '-I')).toBe('acos(2) + sqrt(3)*I*x/3 - sqrt(3)*I*x**2/9 + O(x**3)');
+    expect(at('acos(x)', 'I')).toBe('pi/2 - x + O(x**3)');
+    expect(at('asec(x + 1/2)', '-I')).toBe('-asec(1/2) + 4*sqrt(3)*I*x/3 - 8*sqrt(3)*I*x**2/9 + O(x**3)');
+    expect(at('asec(x - 1/2)', 'I')).toBe('-asec(-1/2) + 2*pi + 4*sqrt(3)*I*x/3 + 8*sqrt(3)*I*x**2/9 + O(x**3)');
+    expect(at('asec(x + 1/2)', 'I')).toBe('asec(1/2) - 4*sqrt(3)*I*x/3 + 8*sqrt(3)*I*x**2/9 + O(x**3)');
+    expect(at('acsc(x + 1/2)', '-I')).toBe('-acsc(1/2) + pi - 4*sqrt(3)*I*x/3 + 8*sqrt(3)*I*x**2/9 + O(x**3)');
+    expect(at('acsc(x - 1/2)', 'I')).toBe('acsc(1/2) - pi - 4*sqrt(3)*I*x/3 - 8*sqrt(3)*I*x**2/9 + O(x**3)');
+    expect(at('acsc(x + 1/2)', 'I')).toBe('acsc(1/2) + 4*sqrt(3)*I*x/3 - 8*sqrt(3)*I*x**2/9 + O(x**3)');
+    expect(at('asec(x + 2)', 'I')).toBe(sstr(sj.nseries(parse('asec(x + 2)'), x, 0, 3)));
+    expect(at('acsc(x + 2)', 'I')).toBe(sstr(sj.nseries(parse('acsc(x + 2)'), x, 0, 3)));
+    // a direction with a negative real part approaches from the left
+    expect(at('log(x - 1)', '-1')).toBe(sstr(sj.nseries(parse('log(x - 1)'), x, 0, 3, '-')));
+  });
 });
 
 describe('the leading term of a sum with an infinity (SymPy test_as_leading_term)', () => {

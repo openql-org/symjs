@@ -177,7 +177,7 @@ it('converts the corpora', async () => {
   const classOf = (n: TraceNode): string | undefined => {
     const v = tr.valueAt.get(n);
     if (Array.isArray(v)) return '[]';
-    if (v instanceof Map) return 'Map';
+    if (v instanceof Map && Object.getPrototypeOf(v) === Map.prototype) return 'Map';
     // the printed callback is its first run: a later run may give a value of another class
     const runs = tr.callbackRuns(n);
     if (runs !== undefined) {
@@ -1002,14 +1002,15 @@ it('converts the corpora', async () => {
           if (r.node.k === 'method' && (step(r.node) || r.value === undefined) && (p.uses_(r.node.obj) || r.node.obj.k === 'ref')) p.effect(r.node);
           else if (r.node.k === 'set' && p.uses_(r.node.obj)) p.effect(r.node);
         }
-        // an in-place function (ddm_irref(a)) whose result is the argument it wrote into: the call is made first
+        // an in-place function or method (ddm_irref(a), Option.postprocess(options)) whose result is the argument it wrote into:
+        // the call is made first
         let written: string | undefined;
         if (c.mutatedArgument !== undefined) {
           const target = pv instanceof P.ResultOf ? pv.node : tr.provenance(pv);
           const index = c.mutatedArgument;
           // the last call with the argument object the result is, or with a literal argument (a list of lists) of its length
           const writes = (n: TraceNode): boolean => {
-            const arg = n.k === 'call' && !isAbsenceTest(n) ? n.args[index] : undefined;
+            const arg = (n.k === 'call' && !isAbsenceTest(n)) || n.k === 'method' ? n.args[index] : undefined;
             return arg instanceof tr.Snap ? arg.node === target : target === undefined && Array.isArray(arg) && Array.isArray(value) && arg.length === value.length;
           };
           const last = [...tr.results].reverse().find((r) => writes(r.node));

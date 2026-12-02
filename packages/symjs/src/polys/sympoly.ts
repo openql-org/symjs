@@ -563,6 +563,8 @@ export class Poly {
    * @see SymPy `sympy.polys.polytools.Poly.get_domain`
    */
   getDomain(): Domain {
+    // (the options of EX alone ask for generators)
+    if (this.coefficientDomain === undefined && this.domain === 'EX') return EX;
     return this.coefficientDomain ?? defined(polyConstructionHooks.domain, 'polynomial domain construction')([], { domain: this.domain });
   }
 
@@ -1708,7 +1710,7 @@ export class Poly {
    * @param eps - Maximum width of the isolating interval.
    * @param opts - Use `inf` and `sup` for bounds, `fast` for accelerated refinement and `all` to include complex roots.
    * @returns Real intervals with multiplicities and, when requested, complex rectangles.
-   * @throws DomainError when the coefficients belong to a finite domain.
+   * @throws DomainError when the coefficients are not integers or rationals (ZZ or QQ).
    * @throws RangeError when the requested tolerance is not a positive rational.
    * @throws NotImplementedError when the requested square-free case is unsupported.
    * @see SymPy `sympy.polys.polytools.Poly.intervals`
@@ -1721,7 +1723,7 @@ export class Poly {
    * @param eps - Maximum width of the isolating interval.
    * @param opts - Use `inf` and `sup` for bounds, `fast` for accelerated refinement and `all` to include complex roots.
    * @returns Real intervals with multiplicities and, when requested, complex rectangles.
-   * @throws DomainError when the coefficients belong to a finite domain.
+   * @throws DomainError when the coefficients are not integers or rationals (ZZ or QQ).
    * @throws RangeError when the requested tolerance is not a positive rational.
    * @throws NotImplementedError when the requested square-free case is unsupported.
    * @see SymPy `sympy.polys.polytools.Poly.intervals`
@@ -1730,6 +1732,7 @@ export class Poly {
   intervals(tolerance?: Rational, opts: IntervalsOptions & { all?: boolean } = {}): [[Rational, Rational], number][] | [[[Rational, Rational], number][], [[Expr, Expr], number][]] {
     const eps = tolerance ?? opts.eps;
     if(this.finiteModulus!==undefined)throw new DomainError('isolation of roots not supported over finite domains');
+    if (this.domain !== 'ZZ' && this.domain !== 'QQ') throw new DomainError(`isolation of real roots not supported over ${this.domain}`);
     if (eps !== undefined && !eps.isPositive) throw new RangeError("'eps' must be a positive rational");
     if (this.isGround) return opts.all ? [[], []] : [];
     const [, fs] = this.sqfList();

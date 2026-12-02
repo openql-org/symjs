@@ -51,7 +51,7 @@ describe("sympy/stats/tests/test_compound_rv.py", () => {
     expect(sympyStr(simplify(new Mul([t, new Pow(t, new Mul([rational(-1), k])), new Pow(new Add([rational(1), t]), rational(-1)), new Pow(new Add([rational(1), new Pow(t, rational(-1))]), new Mul([rational(-1), k])), new Pow(new Add([rational(1), new Mul([rational(-1), t, new Pow(new Add([rational(1), t]), rational(-1))])]), new Add([rational(-1), new Mul([rational(-1), k])])), new Pow(fn('gamma', [k]), rational(-1)), fn('gamma', [new Add([rational(1), k])])])))).toBe('k*t');
   });
   it("test_bernoulli_CompoundDist:59", () => {
-    expect(sympyStr(new FiniteDensity([[rational(0), rational(2, 3)], [rational(1), rational(1, 3)]]))).toBe('{0: 2/3, 1: 1/3}');
+    expect(sympyStr(new FiniteDensity([[rational(0), rational(2, 3)], [rational(1), rational(1, 3)]]).dict)).toBe('{0: 2/3, 1: 1/3}');
   });
   it("test_bernoulli_CompoundDist:60", () => {
     const [Y, X] = symbols('Y X');
@@ -70,7 +70,7 @@ describe("sympy/stats/tests/test_compound_rv.py", () => {
     expect(sympyStr(cdf(new RandomSymbol(Y, new CompoundPSpace([Y, new CompoundDistribution([new BernoulliDistribution([new RandomSymbol(X, new SingleContinuousPSpace([X, new BetaDistribution([rational(1), rational(2)])])), rational(1), rational(0)])])]))))).toBe('{0: 2/3, 1: 1}');
   });
   it("test_bernoulli_CompoundDist:67", () => {
-    expect(sympyStr(new FiniteDensity([[rational(0), rational(1, 2)], [rational(1), rational(1, 2)]]))).toBe('{0: 1/2, 1: 1/2}');
+    expect(sympyStr(new FiniteDensity([[rational(0), rational(1, 2)], [rational(1), rational(1, 2)]]).dict)).toBe('{0: 1/2, 1: 1/2}');
   });
   it("test_bernoulli_CompoundDist:68", () => {
     const [b, a] = symbols('b a');

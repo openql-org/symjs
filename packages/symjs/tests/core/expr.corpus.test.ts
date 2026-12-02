@@ -5,8 +5,8 @@
 
 import { describe, expect, it } from 'vitest';
 import { MyScalar, MySymbol, containsExpr, pyHas } from '../sympy-checks';
-import { AccumBounds, Add, And, AppliedUndef, Basic, DiracDelta, Dummy, E, Expr, Float, Fn, Ge, Gt, Heaviside, I, IndexedBase, Integral, Lambda, Le, Lt, Mod, Mul, NumberSymbol, O, Piecewise, PoleError, Poly, Pow, Rational, Relational, S, Subs, Sum, Sym, Tuple, UnevaluatedExpr, Wild, WildFunction, add, apart, argsCncSplit, asBaseExp, asCoeffAdd, asCoeffExponent, asCoeffMul, asCoefficient, asCoefficientsDict, asContentPrimitive, asIndependent, asLeadingTerm, asNumerDenom, asOrderedFactors, asOrderedTerms, asPoly, asPowersDict, asRealImag, aseries, atoms, cancel, checksol, coeff, collect, combsimp, cos, couldExtractMinusSign, derivative, diff, doit, evalf, expand, exprEquals, exprFreeSymbols, extractAdditively, extractBranchFactor, extractMultiplicatively, factor, find, finiteSet, floor, fn, fraction, gammasimp, getn, hasFree, hasXfree, integral, integrate, isAdd, isAlgebraicExpr, isConstantTruth, isFloat, isInstance, isMeromorphic, isNumber, isPolynomial, isRationalFunction, leadterm, limit, mul, nan, neg, nseries, nsimplify, oo, parse, pi, piecewise, pow, powsimp, pprintUseUnicode, primitive, radsimp, rational, ratsimp, refine, replace, round, series, signsimp, simplify, splitCoeff, sub, subs, symbols, sympify, together, trigsimp, unchanged, xreplace, zoo } from '../../src';
-import { asInstance, at, attributeAbsent, pyEquals, pyLen, pyStr, sympyMatches, sympyStr, text } from '../sympy-str';
+import { AccumBounds, Add, And, AppliedUndef, Basic, DiracDelta, Dummy, E, Expr, Float, Fn, Ge, Gt, Heaviside, I, IndexedBase, Integral, Lambda, Le, Lt, Mod, Mul, NumberSymbol, O, Piecewise, PoleError, Poly, Pow, Rational, Relational, S, Subs, Sum, Sym, Tuple, UnevaluatedExpr, Wild, WildFunction, add, apart, argsCncSplit, asBaseExp, asCoeffAdd, asCoeffExponent, asCoeffMul, asCoefficient, asCoefficientsDict, asContentPrimitive, asIndependent, asLeadingTerm, asNumerDenom, asOrderedFactors, asOrderedTerms, asPoly, asPowersDict, asRealImag, aseries, atoms, cancel, checksol, coeff, collect, combsimp, cos, couldExtractMinusSign, count, derivative, diff, doit, evalf, expand, exprEquals, exprFreeSymbols, extractAdditively, extractBranchFactor, extractMultiplicatively, factor, find, finiteSet, floor, fn, fraction, gammasimp, getn, hasFree, hasXfree, integral, integrate, isAdd, isAlgebraicExpr, isConstantTruth, isFloat, isInstance, isMeromorphic, isNumber, isPolynomial, isRationalFunction, leadterm, limit, mul, nan, neg, nseries, nsimplify, oo, parse, pi, piecewise, pow, powsimp, pprintUseUnicode, primitive, radsimp, rational, ratsimp, refine, replace, round, series, signsimp, simplify, splitCoeff, sub, subs, symbols, sympify, together, trigsimp, unchanged, xreplace, zoo } from '../../src';
+import { asInstance, asItems, at, attributeAbsent, pyEquals, pyLen, pyStr, sympyMatches, sympyStr, text } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
 describe("doctests of sympy.core.expr", () => {
@@ -2309,22 +2309,30 @@ describe("sympy/core/tests/test_expr.py", () => {
     const [a, b, c, d] = symbols('a b c d');
     expect(sympyStr(replace(integral(new Add([a, b]), [b, c, d]), integral(new Wild('q', { exclude: [] }), [new Wild('p', { exclude: [] }), new Wild('s', { exclude: [] }), new Wild('t', { exclude: [] })]), new Wild('q', { exclude: [] })))).toBe('a + b');
   });
-  // a callback whose invocations return different values
-  //   assert expr.find(lambda u: u.is_Integer) == {S(2), S(3)}
-  //   => {2, 3}
-  it.todo("test_find:996");
-  // a callback whose invocations return different values
-  //   assert expr.find(lambda u: u.is_Symbol) == {x, y}
-  //   => {y, x}
-  it.todo("test_find:997");
-  // a callback whose invocations return different values
-  //   assert expr.find(lambda u: u.is_Integer, group=True) == {S(2): 1, S(3): 1}
-  //   => {2: 1, 3: 1}
-  it.todo("test_find:999");
-  // a callback whose invocations return different values
-  //   assert expr.find(lambda u: u.is_Symbol, group=True) == {x: 2, y: 1}
-  //   => {x: 2, y: 1}
-  it.todo("test_find:1000");
+  it("test_find:996", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(new Set<unknown>(find(new Add([rational(2), x, y, fn('sin', [new Mul([rational(3), x])], { evaluate: false })]), (p0) => isInstance(p0, 'Integer'))))).toBe('{2, 3}');
+  });
+  it("test_find:997", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(new Set<unknown>(find(new Add([rational(2), x, y, fn('sin', [new Mul([rational(3), x])], { evaluate: false })]), (p0) => isInstance(p0, 'Symbol'))), '{y, x}')).toBe(true);
+  });
+  it("test_find:999", () => {
+    const [x, y] = symbols('x y');
+    const v1 = rational(2);
+    const v2 = rational(3);
+    const v3 = new Add([v1, x, y, fn('sin', [new Mul([v2, x])], { evaluate: false })]);
+    const v4 = count(v3, at(find(v3, (p0) => isInstance(p0, 'Integer')), 1));
+    expect(sympyStr(new Map<Rational, number>([[v1, v4], [v2, v4]]))).toBe('{2: 1, 3: 1}');
+  });
+  it("test_find:1000", () => {
+    const [x, y] = symbols('x y');
+    const v1 = x;
+    const v2 = y;
+    const v3 = new Add([rational(2), x, v2, fn('sin', [new Mul([rational(3), v1])], { evaluate: false })]);
+    const v4 = find(v3, (p0) => isInstance(p0, 'Symbol'));
+    expect(sympyStr(new Map<Sym, number>([[v1, count(v3, at(v4, 0))], [v2, count(v3, at(v4, 1))]]))).toBe('{x: 2, y: 1}');
+  });
   it("test_find:1002", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new Set<unknown>(find(new Add([rational(2), x, y, fn('sin', [new Mul([rational(3), x])], { evaluate: false })]), { type: 'Integer' })))).toBe('{2, 3}');
@@ -2333,39 +2341,58 @@ describe("sympy/core/tests/test_expr.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyMatches(new Set<unknown>(find(new Add([rational(2), x, y, fn('sin', [new Mul([rational(3), x])], { evaluate: false })]), { type: 'Symbol' })), '{y, x}')).toBe(true);
   });
-  // a callback whose invocations return different values
-  //   assert expr.find(Integer, group=True) == {S(2): 1, S(3): 1}
-  //   => {2: 1, 3: 1}
-  it.todo("test_find:1005");
-  // a callback whose invocations return different values
-  //   assert expr.find(Symbol, group=True) == {x: 2, y: 1}
-  //   => {x: 2, y: 1}
-  it.todo("test_find:1006");
-  // a callback whose invocations return different values
-  //   assert expr.find(lambda u: type(u) is sin) == {sin(x), sin(sin(x))}
-  //   => {sin(sin(x)), sin(x)}
-  it.todo("test_find:1012");
-  // a callback whose invocations return different values
-  //   assert expr.find(
-  //           lambda u: type(u) is sin, group=True) == {sin(x): 2, sin(sin(x)): 1}
-  //   => {sin(x): 2, sin(sin(x)): 1}
-  it.todo("test_find:1013");
+  it("test_find:1005", () => {
+    const [x, y] = symbols('x y');
+    const v1 = rational(2);
+    const v2 = rational(3);
+    const v3 = new Add([v1, x, y, fn('sin', [new Mul([v2, x])], { evaluate: false })]);
+    const v4 = count(v3, at(find(v3, { type: 'Integer' }), 1));
+    expect(sympyStr(new Map<Rational, number>([[v1, v4], [v2, v4]]))).toBe('{2: 1, 3: 1}');
+  });
+  it("test_find:1006", () => {
+    const [x, y] = symbols('x y');
+    const v1 = x;
+    const v2 = y;
+    const v3 = new Add([rational(2), x, v2, fn('sin', [new Mul([rational(3), v1])], { evaluate: false })]);
+    const v4 = find(v3, { type: 'Symbol' });
+    expect(sympyStr(new Map<Sym, number>([[v1, count(v3, at(v4, 0))], [v2, count(v3, at(v4, 1))]]))).toBe('{x: 2, y: 1}');
+  });
+  it("test_find:1012", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(new Set<unknown>(find(new Add([x, fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), fn('sin', [fn('sin', [x], { evaluate: false })], { evaluate: false })]), { fn: 'sin' })), '{sin(sin(x)), sin(x)}')).toBe(true);
+  });
+  it("test_find:1013", () => {
+    const x = new Sym('x');
+    const v1 = asInstance(fn('sin', [x], { evaluate: false }), Fn);
+    const v2 = asInstance(fn('sin', [v1], { evaluate: false }), Fn);
+    const v3 = new Add([x, asInstance(fn('cos', [x], { evaluate: false }), Fn), asInstance(fn('sin', [x], { evaluate: false }), Fn), v2]);
+    const v4 = asItems(find(v3, { fn: 'sin' }));
+    expect(sympyStr(new Map<Fn, number>([[v1, count(v3, asInstance(at(v4, 0), Fn))], [v2, count(v3, asInstance(at(v4, 1), Fn))]]))).toBe('{sin(x): 2, sin(sin(x)): 1}');
+  });
   it("test_find:1016", () => {
     const x = new Sym('x');
     expect(sympyMatches(new Set<unknown>(find(new Add([x, fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), fn('sin', [fn('sin', [x], { evaluate: false })], { evaluate: false })]), fn('sin', [new Wild('a', { exclude: [] })], { evaluate: false }))), '{sin(sin(x)), sin(x)}')).toBe(true);
   });
-  // a callback whose invocations return different values
-  //   assert expr.find(sin(a), group=True) == {sin(x): 2, sin(sin(x)): 1}
-  //   => {sin(x): 2, sin(sin(x)): 1}
-  it.todo("test_find:1017");
+  it("test_find:1017", () => {
+    const x = new Sym('x');
+    const v1 = asInstance(fn('sin', [x], { evaluate: false }), Fn);
+    const v2 = asInstance(fn('sin', [v1], { evaluate: false }), Fn);
+    const v3 = new Add([x, asInstance(fn('cos', [x], { evaluate: false }), Fn), asInstance(fn('sin', [x], { evaluate: false }), Fn), v2]);
+    const v4 = asItems(find(v3, asInstance(fn('sin', [new Wild('a', { exclude: [] })], { evaluate: false }), Fn)));
+    expect(sympyStr(new Map<Fn, number>([[v1, count(v3, asInstance(at(v4, 0), Fn))], [v2, count(v3, asInstance(at(v4, 1), Fn))]]))).toBe('{sin(x): 2, sin(sin(x)): 1}');
+  });
   it("test_find:1019", () => {
     const x = new Sym('x');
     expect(sympyMatches(new Set<unknown>(find(new Add([x, fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), fn('sin', [fn('sin', [x], { evaluate: false })], { evaluate: false })]), { fn: 'sin' })), '{sin(sin(x)), sin(x)}')).toBe(true);
   });
-  // a callback whose invocations return different values
-  //   assert expr.find(sin, group=True) == {sin(x): 2, sin(sin(x)): 1}
-  //   => {sin(x): 2, sin(sin(x)): 1}
-  it.todo("test_find:1020");
+  it("test_find:1020", () => {
+    const x = new Sym('x');
+    const v1 = asInstance(fn('sin', [x], { evaluate: false }), Fn);
+    const v2 = asInstance(fn('sin', [v1], { evaluate: false }), Fn);
+    const v3 = new Add([x, asInstance(fn('cos', [x], { evaluate: false }), Fn), asInstance(fn('sin', [x], { evaluate: false }), Fn), v2]);
+    const v4 = asItems(find(v3, { fn: 'sin' }));
+    expect(sympyStr(new Map<Fn, number>([[v1, count(v3, asInstance(at(v4, 0), Fn))], [v2, count(v3, asInstance(at(v4, 1), Fn))]]))).toBe('{sin(x): 2, sin(sin(x)): 1}');
+  });
   it("test_count:1026", () => {
     expect(sympyStr(Rational.of(2))).toBe('2');
   });
