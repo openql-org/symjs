@@ -381,6 +381,7 @@ describe('unresolved singularities stay unevaluated', () => {
     expect(integrate(P('tan(x)'), x, [1, 300])).toBeInstanceOf(sj.Integral);
     // a radicand sin(x)**2 has no fixed sign on an infinite interval
     expect(String(integrate(P('sqrt(1 - cos(x)**2)'), x, [P('-oo'), 0]))).toBe('Integral(sqrt(1 - cos(x)**2), (x, -oo, 0))');
+    expect(String(integrate(P('sqrt(sin(x)**2 + sin(x)**2*cos(x)**2)'), x, [P('-oo'), 0]))).toBe('Integral(sqrt(sin(x)**2*cos(x)**2 + sin(x)**2), (x, -oo, 0))');
   });
   it('integrates a logarithmic derivative between consecutive sine zeros', () => {
     expect(String(integrate(P('cos(x)/sin(x)'), x, [1, 2]))).toBe('log(sin(2)) - log(sin(1))');

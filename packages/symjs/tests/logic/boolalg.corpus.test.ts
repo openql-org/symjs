@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { isInstanceOf } from '../sympy-checks';
-import { ANFform, Add, And, BoolAtom, BoolOp, BooleanAtom, CNF, Contains, Dummy, Equivalent, Exclusive, Expr, ITE, Implies, Integers, Literal, LogicGate, Lt, Mul, Nand, Nor, Not, NotImplementedError, Or, POSform, Pow, Q, Rational, Rel, Relational, S, SOPform, Special, Sym, UndefFn, Wild, Xnor, Xor, abs, add, anfCoeffs, asBoolean, asSet, boolMap, boolMaxterm, boolMinterm, boolMonomial, booleanEquals, conjuncts, diff, disjuncts, distributeAndOverOr, distributeOrOverAnd, distributeXorOverAnd, eliminateImplications, expand, fn, funcName, gateinputcount, isAnf, isCnf, isDnf, isLiteral, isNnf, nan, not, oo, parse, rational, refine, rewrite, simplify, simplifyLogic, subs, symbols, termToInteger, toAnf, toCnf, toDnf, toIntRepr, toNnf, truthTable, xreplace } from '../../src';
+import { ANFform, Add, And, BoolAtom, BoolOp, BooleanAtom, CNF, Contains, Dummy, Equivalent, Exclusive, Expr, ITE, Implies, Integers, Literal, LogicGate, Lt, Mod, Mul, Nand, Nor, Not, NotImplementedError, Or, POSform, Pow, Q, Rational, Rel, Relational, S, SOPform, Special, Sym, UndefFn, Wild, Xnor, Xor, abs, add, anfCoeffs, asBoolean, asSet, boolMap, boolMaxterm, boolMinterm, boolMonomial, booleanEquals, conjuncts, diff, disjuncts, distributeAndOverOr, distributeOrOverAnd, distributeXorOverAnd, eliminateImplications, expand, fn, funcName, gateinputcount, isAnf, isCnf, isDnf, isLiteral, isNnf, mul, nan, neg, not, oo, parse, pow, rational, refine, rewrite, simplify, simplifyLogic, sub, subs, symbols, termToInteger, toAnf, toCnf, toDnf, toIntRepr, toNnf, truthTable, xreplace, zoo } from '../../src';
 import { asInstance, pyItems, pySet, sympyMatches, sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.logic.boolalg", () => {
@@ -2590,310 +2590,258 @@ describe("sympy/logic/tests/test_boolalg.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(pyItems(truthTable(And(x, y), [x, y])), 'ltltltlt')).toBe('[([0, 0], False), ([0, 1], False), ([1, 0], False), ([1, 1], True)]');
   });
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: -t)
-  //   => None
-  it.todo("test_issue_8571:963");
+  it("test_issue_8571:963", () => {
+    expect(() => neg(S['true'])).toThrow(TypeError);
+  });
   it("test_issue_8571:964", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => abs(true)).toThrow(TypeError);
   });
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o + t)
-  //   => None
-  it.todo("test_issue_8571:970");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o - t)
-  //   => None
-  it.todo("test_issue_8571:971");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o % t)
-  //   => None
-  it.todo("test_issue_8571:972");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o * t)
-  //   => None
-  it.todo("test_issue_8571:973");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o / t)
-  //   => None
-  it.todo("test_issue_8571:974");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o ** t)
-  //   => None
-  it.todo("test_issue_8571:975");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o + t)
-  //   => None
-  it.todo("test_issue_8571:970 (2)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o - t)
-  //   => None
-  it.todo("test_issue_8571:971 (2)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o % t)
-  //   => None
-  it.todo("test_issue_8571:972 (2)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o * t)
-  //   => None
-  it.todo("test_issue_8571:973 (2)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o / t)
-  //   => None
-  it.todo("test_issue_8571:974 (2)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o ** t)
-  //   => None
-  it.todo("test_issue_8571:975 (2)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o + t)
-  //   => None
-  it.todo("test_issue_8571:970 (3)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o - t)
-  //   => None
-  it.todo("test_issue_8571:971 (3)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o % t)
-  //   => None
-  it.todo("test_issue_8571:972 (3)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o * t)
-  //   => None
-  it.todo("test_issue_8571:973 (3)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o / t)
-  //   => None
-  it.todo("test_issue_8571:974 (3)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o ** t)
-  //   => None
-  it.todo("test_issue_8571:975 (3)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o + t)
-  //   => None
-  it.todo("test_issue_8571:970 (4)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o - t)
-  //   => None
-  it.todo("test_issue_8571:971 (4)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o % t)
-  //   => None
-  it.todo("test_issue_8571:972 (4)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o * t)
-  //   => None
-  it.todo("test_issue_8571:973 (4)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o / t)
-  //   => None
-  it.todo("test_issue_8571:974 (4)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o ** t)
-  //   => None
-  it.todo("test_issue_8571:975 (4)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o + t)
-  //   => None
-  it.todo("test_issue_8571:970 (5)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o - t)
-  //   => None
-  it.todo("test_issue_8571:971 (5)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o % t)
-  //   => None
-  it.todo("test_issue_8571:972 (5)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o * t)
-  //   => None
-  it.todo("test_issue_8571:973 (5)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o / t)
-  //   => None
-  it.todo("test_issue_8571:974 (5)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o ** t)
-  //   => None
-  it.todo("test_issue_8571:975 (5)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o + t)
-  //   => None
-  it.todo("test_issue_8571:970 (6)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o - t)
-  //   => None
-  it.todo("test_issue_8571:971 (6)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o % t)
-  //   => None
-  it.todo("test_issue_8571:972 (6)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o * t)
-  //   => None
-  it.todo("test_issue_8571:973 (6)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o / t)
-  //   => None
-  it.todo("test_issue_8571:974 (6)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o ** t)
-  //   => None
-  it.todo("test_issue_8571:975 (6)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: -t)
-  //   => None
-  it.todo("test_issue_8571:963 (2)");
+  it("test_issue_8571:970", () => {
+    expect(() => add(0, S['true'])).toThrow(TypeError);
+  });
+  it("test_issue_8571:971", () => {
+    expect(() => sub(0, S['true'])).toThrow(TypeError);
+  });
+  it("test_issue_8571:972", () => {
+    expect(() => Mod(rational(0), S['true'])).toThrow(TypeError);
+  });
+  it("test_issue_8571:973", () => {
+    expect(() => mul(0, S['true'])).toThrow(TypeError);
+  });
+  it("test_issue_8571:974", () => {
+    expect(() => pow(S['true'], -1)).toThrow(TypeError);
+  });
+  it("test_issue_8571:975", () => {
+    expect(() => pow(0, S['true'])).toThrow(TypeError);
+  });
+  it("test_issue_8571:970 (2)", () => {
+    expect(() => add(S['true'], 0)).toThrow(TypeError);
+  });
+  it("test_issue_8571:971 (2)", () => {
+    expect(() => sub(S['true'], 0)).toThrow(TypeError);
+  });
+  it("test_issue_8571:972 (2)", () => {
+    expect(() => Mod(S['true'], rational(0))).toThrow(TypeError);
+  });
+  it("test_issue_8571:973 (2)", () => {
+    expect(() => mul(S['true'], 0)).toThrow(TypeError);
+  });
+  it("test_issue_8571:974 (2)", () => {
+    expect(() => mul(S['true'], zoo)).toThrow(TypeError);
+  });
+  it("test_issue_8571:975 (2)", () => {
+    expect(() => pow(S['true'], 0)).toThrow(TypeError);
+  });
+  it("test_issue_8571:970 (3)", () => {
+    expect(() => add(1, S['true'])).toThrow(TypeError);
+  });
+  it("test_issue_8571:971 (3)", () => {
+    expect(() => sub(1, S['true'])).toThrow(TypeError);
+  });
+  it("test_issue_8571:972 (3)", () => {
+    expect(() => Mod(rational(1), S['true'])).toThrow(TypeError);
+  });
+  it("test_issue_8571:973 (3)", () => {
+    expect(() => mul(1, S['true'])).toThrow(TypeError);
+  });
+  it("test_issue_8571:974 (3)", () => {
+    expect(() => pow(S['true'], -1)).toThrow(TypeError);
+  });
+  it("test_issue_8571:975 (3)", () => {
+    expect(() => pow(1, S['true'])).toThrow(TypeError);
+  });
+  it("test_issue_8571:970 (4)", () => {
+    expect(() => add(S['true'], 1)).toThrow(TypeError);
+  });
+  it("test_issue_8571:971 (4)", () => {
+    expect(() => sub(S['true'], 1)).toThrow(TypeError);
+  });
+  it("test_issue_8571:972 (4)", () => {
+    expect(() => Mod(S['true'], rational(1))).toThrow(TypeError);
+  });
+  it("test_issue_8571:973 (4)", () => {
+    expect(() => mul(S['true'], 1)).toThrow(TypeError);
+  });
+  it("test_issue_8571:974 (4)", () => {
+    expect(() => mul(S['true'], pow(1, -1))).toThrow(TypeError);
+  });
+  it("test_issue_8571:975 (4)", () => {
+    expect(() => pow(S['true'], 1)).toThrow(TypeError);
+  });
+  it("test_issue_8571:970 (5)", () => {
+    const x = new Sym('x');
+    expect(() => add(x, S['true'])).toThrow(TypeError);
+  });
+  it("test_issue_8571:971 (5)", () => {
+    const x = new Sym('x');
+    expect(() => sub(x, S['true'])).toThrow(TypeError);
+  });
+  it("test_issue_8571:972 (5)", () => {
+    const x = new Sym('x');
+    expect(() => Mod(x, S['true'])).toThrow(TypeError);
+  });
+  it("test_issue_8571:973 (5)", () => {
+    const x = new Sym('x');
+    expect(() => mul(x, S['true'])).toThrow(TypeError);
+  });
+  it("test_issue_8571:974 (5)", () => {
+    expect(() => pow(S['true'], -1)).toThrow(TypeError);
+  });
+  it("test_issue_8571:975 (5)", () => {
+    const x = new Sym('x');
+    expect(() => pow(x, S['true'])).toThrow(TypeError);
+  });
+  it("test_issue_8571:970 (6)", () => {
+    const x = new Sym('x');
+    expect(() => add(S['true'], x)).toThrow(TypeError);
+  });
+  it("test_issue_8571:971 (6)", () => {
+    const x = new Sym('x');
+    expect(() => sub(S['true'], x)).toThrow(TypeError);
+  });
+  it("test_issue_8571:972 (6)", () => {
+    const x = new Sym('x');
+    expect(() => Mod(S['true'], x)).toThrow(TypeError);
+  });
+  it("test_issue_8571:973 (6)", () => {
+    const x = new Sym('x');
+    expect(() => mul(S['true'], x)).toThrow(TypeError);
+  });
+  it("test_issue_8571:974 (6)", () => {
+    const x = new Sym('x');
+    expect(() => mul(S['true'], pow(x, -1))).toThrow(TypeError);
+  });
+  it("test_issue_8571:975 (6)", () => {
+    const x = new Sym('x');
+    expect(() => pow(S['true'], x)).toThrow(TypeError);
+  });
+  it("test_issue_8571:963 (2)", () => {
+    expect(() => neg(S['false'])).toThrow(TypeError);
+  });
   it("test_issue_8571:964 (2)", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => abs(false)).toThrow(TypeError);
   });
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o + t)
-  //   => None
-  it.todo("test_issue_8571:970 (7)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o - t)
-  //   => None
-  it.todo("test_issue_8571:971 (7)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o % t)
-  //   => None
-  it.todo("test_issue_8571:972 (7)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o * t)
-  //   => None
-  it.todo("test_issue_8571:973 (7)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o / t)
-  //   => None
-  it.todo("test_issue_8571:974 (7)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o ** t)
-  //   => None
-  it.todo("test_issue_8571:975 (7)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o + t)
-  //   => None
-  it.todo("test_issue_8571:970 (8)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o - t)
-  //   => None
-  it.todo("test_issue_8571:971 (8)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o % t)
-  //   => None
-  it.todo("test_issue_8571:972 (8)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o * t)
-  //   => None
-  it.todo("test_issue_8571:973 (8)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o / t)
-  //   => None
-  it.todo("test_issue_8571:974 (8)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o ** t)
-  //   => None
-  it.todo("test_issue_8571:975 (8)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o + t)
-  //   => None
-  it.todo("test_issue_8571:970 (9)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o - t)
-  //   => None
-  it.todo("test_issue_8571:971 (9)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o % t)
-  //   => None
-  it.todo("test_issue_8571:972 (9)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o * t)
-  //   => None
-  it.todo("test_issue_8571:973 (9)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o / t)
-  //   => None
-  it.todo("test_issue_8571:974 (9)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o ** t)
-  //   => None
-  it.todo("test_issue_8571:975 (9)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o + t)
-  //   => None
-  it.todo("test_issue_8571:970 (10)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o - t)
-  //   => None
-  it.todo("test_issue_8571:971 (10)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o % t)
-  //   => None
-  it.todo("test_issue_8571:972 (10)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o * t)
-  //   => None
-  it.todo("test_issue_8571:973 (10)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o / t)
-  //   => None
-  it.todo("test_issue_8571:974 (10)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o ** t)
-  //   => None
-  it.todo("test_issue_8571:975 (10)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o + t)
-  //   => None
-  it.todo("test_issue_8571:970 (11)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o - t)
-  //   => None
-  it.todo("test_issue_8571:971 (11)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o % t)
-  //   => None
-  it.todo("test_issue_8571:972 (11)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o * t)
-  //   => None
-  it.todo("test_issue_8571:973 (11)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o / t)
-  //   => None
-  it.todo("test_issue_8571:974 (11)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o ** t)
-  //   => None
-  it.todo("test_issue_8571:975 (11)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o + t)
-  //   => None
-  it.todo("test_issue_8571:970 (12)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o - t)
-  //   => None
-  it.todo("test_issue_8571:971 (12)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o % t)
-  //   => None
-  it.todo("test_issue_8571:972 (12)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o * t)
-  //   => None
-  it.todo("test_issue_8571:973 (12)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o / t)
-  //   => None
-  it.todo("test_issue_8571:974 (12)");
-  // the error comes from the replay, not from the library
-  //   raises(TypeError, lambda: o ** t)
-  //   => None
-  it.todo("test_issue_8571:975 (12)");
+  it("test_issue_8571:970 (7)", () => {
+    expect(() => add(0, S['false'])).toThrow(TypeError);
+  });
+  it("test_issue_8571:971 (7)", () => {
+    expect(() => sub(0, S['false'])).toThrow(TypeError);
+  });
+  it("test_issue_8571:972 (7)", () => {
+    expect(() => Mod(rational(0), S['false'])).toThrow(TypeError);
+  });
+  it("test_issue_8571:973 (7)", () => {
+    expect(() => mul(0, S['false'])).toThrow(TypeError);
+  });
+  it("test_issue_8571:974 (7)", () => {
+    expect(() => pow(S['false'], -1)).toThrow(TypeError);
+  });
+  it("test_issue_8571:975 (7)", () => {
+    expect(() => pow(0, S['false'])).toThrow(TypeError);
+  });
+  it("test_issue_8571:970 (8)", () => {
+    expect(() => add(S['false'], 0)).toThrow(TypeError);
+  });
+  it("test_issue_8571:971 (8)", () => {
+    expect(() => sub(S['false'], 0)).toThrow(TypeError);
+  });
+  it("test_issue_8571:972 (8)", () => {
+    expect(() => Mod(S['false'], rational(0))).toThrow(TypeError);
+  });
+  it("test_issue_8571:973 (8)", () => {
+    expect(() => mul(S['false'], 0)).toThrow(TypeError);
+  });
+  it("test_issue_8571:974 (8)", () => {
+    expect(() => mul(S['false'], zoo)).toThrow(TypeError);
+  });
+  it("test_issue_8571:975 (8)", () => {
+    expect(() => pow(S['false'], 0)).toThrow(TypeError);
+  });
+  it("test_issue_8571:970 (9)", () => {
+    expect(() => add(1, S['false'])).toThrow(TypeError);
+  });
+  it("test_issue_8571:971 (9)", () => {
+    expect(() => sub(1, S['false'])).toThrow(TypeError);
+  });
+  it("test_issue_8571:972 (9)", () => {
+    expect(() => Mod(rational(1), S['false'])).toThrow(TypeError);
+  });
+  it("test_issue_8571:973 (9)", () => {
+    expect(() => mul(1, S['false'])).toThrow(TypeError);
+  });
+  it("test_issue_8571:974 (9)", () => {
+    expect(() => pow(S['false'], -1)).toThrow(TypeError);
+  });
+  it("test_issue_8571:975 (9)", () => {
+    expect(() => pow(1, S['false'])).toThrow(TypeError);
+  });
+  it("test_issue_8571:970 (10)", () => {
+    expect(() => add(S['false'], 1)).toThrow(TypeError);
+  });
+  it("test_issue_8571:971 (10)", () => {
+    expect(() => sub(S['false'], 1)).toThrow(TypeError);
+  });
+  it("test_issue_8571:972 (10)", () => {
+    expect(() => Mod(S['false'], rational(1))).toThrow(TypeError);
+  });
+  it("test_issue_8571:973 (10)", () => {
+    expect(() => mul(S['false'], 1)).toThrow(TypeError);
+  });
+  it("test_issue_8571:974 (10)", () => {
+    expect(() => mul(S['false'], pow(1, -1))).toThrow(TypeError);
+  });
+  it("test_issue_8571:975 (10)", () => {
+    expect(() => pow(S['false'], 1)).toThrow(TypeError);
+  });
+  it("test_issue_8571:970 (11)", () => {
+    const x = new Sym('x');
+    expect(() => add(x, S['false'])).toThrow(TypeError);
+  });
+  it("test_issue_8571:971 (11)", () => {
+    const x = new Sym('x');
+    expect(() => sub(x, S['false'])).toThrow(TypeError);
+  });
+  it("test_issue_8571:972 (11)", () => {
+    const x = new Sym('x');
+    expect(() => Mod(x, S['false'])).toThrow(TypeError);
+  });
+  it("test_issue_8571:973 (11)", () => {
+    const x = new Sym('x');
+    expect(() => mul(x, S['false'])).toThrow(TypeError);
+  });
+  it("test_issue_8571:974 (11)", () => {
+    expect(() => pow(S['false'], -1)).toThrow(TypeError);
+  });
+  it("test_issue_8571:975 (11)", () => {
+    const x = new Sym('x');
+    expect(() => pow(x, S['false'])).toThrow(TypeError);
+  });
+  it("test_issue_8571:970 (12)", () => {
+    const x = new Sym('x');
+    expect(() => add(S['false'], x)).toThrow(TypeError);
+  });
+  it("test_issue_8571:971 (12)", () => {
+    const x = new Sym('x');
+    expect(() => sub(S['false'], x)).toThrow(TypeError);
+  });
+  it("test_issue_8571:972 (12)", () => {
+    const x = new Sym('x');
+    expect(() => Mod(S['false'], x)).toThrow(TypeError);
+  });
+  it("test_issue_8571:973 (12)", () => {
+    const x = new Sym('x');
+    expect(() => mul(S['false'], x)).toThrow(TypeError);
+  });
+  it("test_issue_8571:974 (12)", () => {
+    const x = new Sym('x');
+    expect(() => mul(S['false'], pow(x, -1))).toThrow(TypeError);
+  });
+  it("test_issue_8571:975 (12)", () => {
+    const x = new Sym('x');
+    expect(() => pow(S['false'], x)).toThrow(TypeError);
+  });
   it("test_expand_relational:983", () => {
     const q = new Sym('q', { positive: true });
     const n = new Sym('n', { negative: true });

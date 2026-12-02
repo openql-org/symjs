@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { pyHas } from '../sympy-checks';
 import { Add, And, AppliedPredicate, AppliedUndef, Array, ArrayDerivative, BlockDiagMatrix, BlockMatrix, BoolAtom, DeferredVector, Dummy, E, FiniteSet, Float, Fn, Ge, GramSchmidt, Gt, I, ImmutableDenseMatrix, ImmutableDenseNDimArray, ImmutableMatrix, LDLdecomposition, LUdecomposition, Lambda, Lt, MatPow, Matrix, MatrixElement, MatrixError, MatrixSymbol, Mod, Mul, MutableDenseMatrix, MutableSparseMatrix, NonInvertibleMatrixError, NonSquareMatrixError, Perm, PermutationMatrix, Poly, Pow, Q, QQ, QRdecomposition, Rational, Rel, Relational, S, ShapeError, StrPrinter, Sym, SymFunction, Wild, ZZ, add, analyticFunc, banded, blockDiagSized, casoratian, cholesky, classof, colDel, columnspace, comp, companion, conditionNumber, connectedComponents, cross, derivative, diagonalize, diff, doit, dot, echelonForm, eigenvects, epsilonEq, expand, finiteSet, floor, fn, funcName, gaussJordanSolve, getDiagBlocks, hessian, integrate, invMod, irregular, isDiagonalizable, isIndefinite, isInstance, isNegativeDefinite, isNegativeSemidefinite, isPositiveDefinite, isPositiveSemidefinite, isReal, isStronglyDiagonallyDominant, isWeaklyDiagonallyDominant, iterItems, iterValues, iterable, jacobian, jordanBlock, jordanForm, kindOf, lambdify, leftEigenvects, limit, linalg, lll, lllTransform, matrixExp, matrixLog, matrixSolve, mul, multiplyElementwise, norm, normalized, nullspace, oo, parse, permanent, pi, pinv, pinvSolve, pow, pprint, pprintUseUnicode, printNonzero, randMatrix, rank, rankDecomposition, rational, refine, rotAxis1, rotAxis2, rotAxis3, rotCcwAxis1, rotCcwAxis2, rotCcwAxis3, rotGivens, rowDel, rowspace, rref, rrefRhs, simplify, singularValueDecomposition, singularValues, slice, solveLeastSquares, sstr, stronglyConnectedComponents, subs, symarray, symbols, sympify, sympifyMatrix, sympifyMethod, table, toDM, trigsimp, upperHessenbergDecomposition, wilkinson, wronskian, xreplace } from '../../src';
-import { asInstance, asItems, at, attributeAbsent, pyItems, pyLen, pySet, pyStr, sympyMatches, sympyStr, text } from '../sympy-str';
+import { asInstance, asItems, at, attributeAbsent, pyItems, pyLen, pySet, pyStr, pyTruthy, sympyMatches, sympyStr, text } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
 describe("doctests of sympy.matrices.matrixbase", () => {
@@ -3604,13 +3604,10 @@ describe("sympy/matrices/tests/test_matrixbase.py", () => {
     const [b, a, n] = symbols('b a n');
     expect(sympyStr(MutableDenseMatrix.from(Matrix.of([[b, a], [rational(0), b]])).pow(n))).toBe('Matrix([[b**n, a*b**(n - 1)*n], [0, b**n]])');
   });
-  // the printed result differs (false)
-  //   assert Matrix([
-  //           [a**n, a**(n - 1)*n, (a**n*n**2 - a**n*n)/(2*a**2)],
-  //           [   0,         a**n,                  a**(n - 1)*n],
-  //           [   0,            0,                          a**n]])
-  //   => True
-  it.todo("test_power:1044");
+  it("test_power:1044", () => {
+    const [a, n] = symbols('a n');
+    expect(pyTruthy(Matrix.of([[new Pow(a, n), new Mul([n, new Pow(a, new Add([rational(-1), n]))]), new Mul([rational(1, 2), new Pow(a, rational(-2)), new Add([new Mul([new Pow(a, n), new Pow(n, rational(2))]), new Mul([rational(-1), n, new Pow(a, n)])])])], [rational(0), new Pow(a, n), new Mul([n, new Pow(a, new Add([rational(-1), n]))])], [rational(0), rational(0), new Pow(a, n)]]))).toBe(true);
+  });
   it("test_power:1048", () => {
     const [a, b, n] = symbols('a b n');
     expect(sympyStr(MutableDenseMatrix.from(Matrix.of([[a, rational(1), rational(0)], [rational(0), a, rational(0)], [rational(0), rational(0), b]])).pow(n))).toBe('Matrix([[a**n, a**(n - 1)*n, 0], [0, a**n, 0], [0, 0, b**n]])');
@@ -3729,10 +3726,10 @@ describe("sympy/matrices/tests/test_matrixbase.py", () => {
     const x = new Sym('x');
     expect(sympyStr(Matrix.of([[new Add([new Mul([rational(1, 2), new Pow(E, rational(2))]), new Mul([rational(1, 2), new Pow(E, new Mul([rational(2), x]))])]), new Add([new Mul([rational(1, 2), new Pow(E, rational(2))]), new Mul([rational(-1, 2), new Pow(E, new Mul([rational(2), x]))])])], [new Add([new Mul([rational(1, 2), new Pow(E, rational(2))]), new Mul([rational(-1, 2), new Pow(E, new Mul([rational(2), x]))])]), new Add([new Mul([rational(1, 2), new Pow(E, rational(2))]), new Mul([rational(1, 2), new Pow(E, new Mul([rational(2), x]))])])]]).map((p0, _p1, _p2) => expand(p0, {})))).toBe('Matrix([[exp(2*x)/2 + exp(2)/2, -exp(2*x)/2 + exp(2)/2], [-exp(2*x)/2 + exp(2)/2, exp(2*x)/2 + exp(2)/2]])');
   });
-  // the printed result differs (false)
-  //   assert P*J*P.inv()
-  //   => True
-  it.todo("test_issue_17247_expression_blowup_2:1128");
+  it("test_issue_17247_expression_blowup_2:1128", () => {
+    const x = new Sym('x');
+    expect(pyTruthy(Matrix.of([[rational(2), new Mul([rational(-2), x])], [rational(2), new Mul([rational(2), x])]]).mul(Matrix.of([[rational(1, 2), rational(1, 2)], [rational(-1, 2), rational(1, 2)]])))).toBe(true);
+  });
   it("test_issue_17247_expression_blowup_3:1134", () => {
     const x = new Sym('x');
     expect(sympyStr(Matrix.of([[new Add([rational(1), x]), new Add([rational(1), new Mul([rational(-1), x])])], [new Add([rational(1), new Mul([rational(-1), x])]), new Add([rational(1), x])]]).pow(100))).toBe('Matrix([[633825300114114700748351602688*x**100 + 633825300114114700748351602688, 633825300114114700748351602688 - 633825300114114700748351602688*x**100], [633825300114114700748351602688 - 633825300114114700748351602688*x**100, 633825300114114700748351602688*x**100 + 633825300114114700748351602688]])');
@@ -5457,10 +5454,9 @@ describe("sympy/matrices/tests/test_matrixbase.py", () => {
   it("test_len:2709", () => {
     expect(sympyStr(Matrix.of([[rational(1)]]))).toBe('Matrix([[1]])');
   });
-  // the printed result differs (false)
-  //   assert not Matrix()
-  //   => False
-  it.todo("test_len:2710");
+  it("test_len:2710", () => {
+    expect(pyTruthy(Matrix.zeros(0, 0))).toBe(false);
+  });
   it("test_len:2711", () => {
     expect(sympyStr(Matrix.zeros(0, 0))).toBe('Matrix(0, 0, [])');
   });

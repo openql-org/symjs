@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { CosetTable, FpGroup, FpSubgroup, FreeGroup, GroupHomomorphism, Perm, PermutationGroup, Sym, cosetEnumerationR, defineSchreierGenerators, eliminationTechnique2, firstInClass, lowIndexSubgroups, pprintUseUnicode, reidemeisterPresentation, reidemeisterRelators, reidemeisterRewrite, symbols } from '../../src';
-import { at, pyLen, pyStr, sympyMatches, sympyStr } from '../sympy-str';
+import { at, pyLen, pyStr, pyTruthy, sympyMatches, sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.combinatorics.fp_groups", () => {
   it("f.index([x])", () => {
@@ -459,14 +459,12 @@ describe("sympy/combinatorics/tests/test_fp_groups.py", () => {
     const v1 = new FreeGroup([x, y]);
     expect(sympyStr(new FpSubgroup(new FpGroup(v1, [new FreeGroup([x, y]).dtype([[x, 3]]), new FreeGroup([x, y]).dtype([[y, 2]]), v1.dtype([[x, 1], [y, 1], [x, 1], [y, 1], [x, 1], [y, 1]])]), [new FreeGroup([x, y]).dtype([[x, 1], [y, 1], [x, 2]]), new FreeGroup([x, y]).dtype([[x, 2], [y, 1], [x, 1]])], false).order())).toBe('4');
   });
-  // the printed result differs (false)
-  //   assert not G.generators
-  //   => False
-  it.todo("test_simplify_presentation:231");
-  // the printed result differs (false)
-  //   assert not G.relators
-  //   => False
-  it.todo("test_simplify_presentation:232");
+  it("test_simplify_presentation:231", () => {
+    expect(pyTruthy(new FpGroup(new FreeGroup([]), []).generators)).toBe(false);
+  });
+  it("test_simplify_presentation:232", () => {
+    expect(pyTruthy(new FpGroup(new FreeGroup([]), []).relators)).toBe(false);
+  });
   it("test_simplify_presentation:238", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new FreeGroup([x, y]).dtype([[x, 1]]).equals(new FreeGroup([x, y]).dtype([[x, 1]])))).toBe('True');

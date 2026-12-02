@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { pyHas, verifyNormalClosure } from '../sympy-checks';
 import { Coset, Gt, Mod, Perm, PermutationGroup, Polyhedron, Rational, Sym, SymmetricPermutationGroup, finiteSet, isIsomorphic, rational, symbols } from '../../src';
-import { asInstance, asItems, at, pyItems, pyLen, pySet, sympyMatches, sympyStr } from '../sympy-str';
+import { asInstance, asItems, at, pyItems, pyLen, pySet, pyTruthy, sympyMatches, sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.combinatorics.perm_groups", () => {
   it("cst.is_left_coset", () => {
@@ -16134,359 +16134,309 @@ describe("sympy/combinatorics/tests/test_perm_groups.py", () => {
   it("test_coset_rank:200", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetRank([0, 2, 1, 3, 4, 6, 5, 7]))).toBe('0');
   });
-  // the arguments do not type-check against the public API
-  //   assert h == h1
-  //   => [0, 2, 1, 3, 4, 6, 5, 7]
-  it.todo("test_coset_rank:202");
+  it("test_coset_rank:202", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(0, { af: true }))).toBe('[0, 2, 1, 3, 4, 6, 5, 7]');
+  });
   it("test_coset_rank:200 (2)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetRank([1, 5, 3, 7, 0, 4, 2, 6]))).toBe('1');
   });
-  // the arguments do not type-check against the public API
-  //   assert h == h1
-  //   => [1, 5, 3, 7, 0, 4, 2, 6]
-  it.todo("test_coset_rank:202 (2)");
+  it("test_coset_rank:202 (2)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(1, { af: true }))).toBe('[1, 5, 3, 7, 0, 4, 2, 6]');
+  });
   it("test_coset_rank:200 (3)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetRank([2, 6, 3, 7, 0, 4, 1, 5]))).toBe('2');
   });
-  // the arguments do not type-check against the public API
-  //   assert h == h1
-  //   => [2, 6, 3, 7, 0, 4, 1, 5]
-  it.todo("test_coset_rank:202 (3)");
+  it("test_coset_rank:202 (3)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(2, { af: true }))).toBe('[2, 6, 3, 7, 0, 4, 1, 5]');
+  });
   it("test_coset_rank:200 (4)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetRank([3, 2, 7, 6, 1, 0, 5, 4]))).toBe('3');
   });
-  // the arguments do not type-check against the public API
-  //   assert h == h1
-  //   => [3, 2, 7, 6, 1, 0, 5, 4]
-  it.todo("test_coset_rank:202 (4)");
+  it("test_coset_rank:202 (4)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(3, { af: true }))).toBe('[3, 2, 7, 6, 1, 0, 5, 4]');
+  });
   it("test_coset_rank:200 (5)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetRank([4, 5, 6, 7, 0, 1, 2, 3]))).toBe('4');
   });
-  // the arguments do not type-check against the public API
-  //   assert h == h1
-  //   => [4, 5, 6, 7, 0, 1, 2, 3]
-  it.todo("test_coset_rank:202 (5)");
+  it("test_coset_rank:202 (5)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(4, { af: true }))).toBe('[4, 5, 6, 7, 0, 1, 2, 3]');
+  });
   it("test_coset_rank:200 (6)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetRank([5, 4, 7, 6, 1, 0, 3, 2]))).toBe('5');
   });
-  // the arguments do not type-check against the public API
-  //   assert h == h1
-  //   => [5, 4, 7, 6, 1, 0, 3, 2]
-  it.todo("test_coset_rank:202 (6)");
+  it("test_coset_rank:202 (6)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(5, { af: true }))).toBe('[5, 4, 7, 6, 1, 0, 3, 2]');
+  });
   it("test_coset_rank:200 (7)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetRank([6, 2, 7, 3, 4, 0, 5, 1]))).toBe('6');
   });
-  // the arguments do not type-check against the public API
-  //   assert h == h1
-  //   => [6, 2, 7, 3, 4, 0, 5, 1]
-  it.todo("test_coset_rank:202 (7)");
+  it("test_coset_rank:202 (7)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(6, { af: true }))).toBe('[6, 2, 7, 3, 4, 0, 5, 1]');
+  });
   it("test_coset_rank:200 (8)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetRank([7, 5, 6, 4, 3, 1, 2, 0]))).toBe('7');
   });
-  // the arguments do not type-check against the public API
-  //   assert h == h1
-  //   => [7, 5, 6, 4, 3, 1, 2, 0]
-  it.todo("test_coset_rank:202 (8)");
+  it("test_coset_rank:202 (8)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(7, { af: true }))).toBe('[7, 5, 6, 4, 3, 1, 2, 0]');
+  });
   it("test_coset_rank:200 (9)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetRank([0, 1, 2, 3, 4, 5, 6, 7]))).toBe('8');
   });
-  // the arguments do not type-check against the public API
-  //   assert h == h1
-  //   => [0, 1, 2, 3, 4, 5, 6, 7]
-  it.todo("test_coset_rank:202 (9)");
+  it("test_coset_rank:202 (9)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(8, { af: true }))).toBe('[0, 1, 2, 3, 4, 5, 6, 7]');
+  });
   it("test_coset_rank:200 (10)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetRank([1, 3, 5, 7, 0, 2, 4, 6]))).toBe('9');
   });
-  // the arguments do not type-check against the public API
-  //   assert h == h1
-  //   => [1, 3, 5, 7, 0, 2, 4, 6]
-  it.todo("test_coset_rank:202 (10)");
+  it("test_coset_rank:202 (10)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(9, { af: true }))).toBe('[1, 3, 5, 7, 0, 2, 4, 6]');
+  });
   it("test_coset_rank:200 (11)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetRank([2, 3, 6, 7, 0, 1, 4, 5]))).toBe('10');
   });
-  // the arguments do not type-check against the public API
-  //   assert h == h1
-  //   => [2, 3, 6, 7, 0, 1, 4, 5]
-  it.todo("test_coset_rank:202 (11)");
+  it("test_coset_rank:202 (11)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(10, { af: true }))).toBe('[2, 3, 6, 7, 0, 1, 4, 5]');
+  });
   it("test_coset_rank:200 (12)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetRank([3, 7, 2, 6, 1, 5, 0, 4]))).toBe('11');
   });
-  // the arguments do not type-check against the public API
-  //   assert h == h1
-  //   => [3, 7, 2, 6, 1, 5, 0, 4]
-  it.todo("test_coset_rank:202 (12)");
+  it("test_coset_rank:202 (12)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(11, { af: true }))).toBe('[3, 7, 2, 6, 1, 5, 0, 4]');
+  });
   it("test_coset_rank:200 (13)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetRank([4, 6, 5, 7, 0, 2, 1, 3]))).toBe('12');
   });
-  // the arguments do not type-check against the public API
-  //   assert h == h1
-  //   => [4, 6, 5, 7, 0, 2, 1, 3]
-  it.todo("test_coset_rank:202 (13)");
+  it("test_coset_rank:202 (13)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(12, { af: true }))).toBe('[4, 6, 5, 7, 0, 2, 1, 3]');
+  });
   it("test_coset_rank:200 (14)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetRank([5, 7, 4, 6, 1, 3, 0, 2]))).toBe('13');
   });
-  // the arguments do not type-check against the public API
-  //   assert h == h1
-  //   => [5, 7, 4, 6, 1, 3, 0, 2]
-  it.todo("test_coset_rank:202 (14)");
+  it("test_coset_rank:202 (14)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(13, { af: true }))).toBe('[5, 7, 4, 6, 1, 3, 0, 2]');
+  });
   it("test_coset_rank:200 (15)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetRank([6, 7, 2, 3, 4, 5, 0, 1]))).toBe('14');
   });
-  // the arguments do not type-check against the public API
-  //   assert h == h1
-  //   => [6, 7, 2, 3, 4, 5, 0, 1]
-  it.todo("test_coset_rank:202 (15)");
+  it("test_coset_rank:202 (15)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(14, { af: true }))).toBe('[6, 7, 2, 3, 4, 5, 0, 1]');
+  });
   it("test_coset_rank:200 (16)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetRank([7, 6, 5, 4, 3, 2, 1, 0]))).toBe('15');
   });
-  // the arguments do not type-check against the public API
-  //   assert h == h1
-  //   => [7, 6, 5, 4, 3, 2, 1, 0]
-  it.todo("test_coset_rank:202 (16)");
+  it("test_coset_rank:202 (16)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(15, { af: true }))).toBe('[7, 6, 5, 4, 3, 2, 1, 0]');
+  });
   it("test_coset_rank:200 (17)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetRank([0, 1, 4, 5, 2, 3, 6, 7]))).toBe('16');
   });
-  // the arguments do not type-check against the public API
-  //   assert h == h1
-  //   => [0, 1, 4, 5, 2, 3, 6, 7]
-  it.todo("test_coset_rank:202 (17)");
+  it("test_coset_rank:202 (17)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(16, { af: true }))).toBe('[0, 1, 4, 5, 2, 3, 6, 7]');
+  });
   it("test_coset_rank:200 (18)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetRank([1, 3, 0, 2, 5, 7, 4, 6]))).toBe('17');
   });
-  // the arguments do not type-check against the public API
-  //   assert h == h1
-  //   => [1, 3, 0, 2, 5, 7, 4, 6]
-  it.todo("test_coset_rank:202 (18)");
+  it("test_coset_rank:202 (18)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(17, { af: true }))).toBe('[1, 3, 0, 2, 5, 7, 4, 6]');
+  });
   it("test_coset_rank:200 (19)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetRank([2, 3, 0, 1, 6, 7, 4, 5]))).toBe('18');
   });
-  // the arguments do not type-check against the public API
-  //   assert h == h1
-  //   => [2, 3, 0, 1, 6, 7, 4, 5]
-  it.todo("test_coset_rank:202 (19)");
+  it("test_coset_rank:202 (19)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(18, { af: true }))).toBe('[2, 3, 0, 1, 6, 7, 4, 5]');
+  });
   it("test_coset_rank:200 (20)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetRank([3, 7, 1, 5, 2, 6, 0, 4]))).toBe('19');
   });
-  // the arguments do not type-check against the public API
-  //   assert h == h1
-  //   => [3, 7, 1, 5, 2, 6, 0, 4]
-  it.todo("test_coset_rank:202 (20)");
+  it("test_coset_rank:202 (20)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(19, { af: true }))).toBe('[3, 7, 1, 5, 2, 6, 0, 4]');
+  });
   it("test_coset_rank:200 (21)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetRank([4, 6, 0, 2, 5, 7, 1, 3]))).toBe('20');
   });
-  // the arguments do not type-check against the public API
-  //   assert h == h1
-  //   => [4, 6, 0, 2, 5, 7, 1, 3]
-  it.todo("test_coset_rank:202 (21)");
+  it("test_coset_rank:202 (21)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(20, { af: true }))).toBe('[4, 6, 0, 2, 5, 7, 1, 3]');
+  });
   it("test_coset_rank:200 (22)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetRank([5, 7, 1, 3, 4, 6, 0, 2]))).toBe('21');
   });
-  // the arguments do not type-check against the public API
-  //   assert h == h1
-  //   => [5, 7, 1, 3, 4, 6, 0, 2]
-  it.todo("test_coset_rank:202 (22)");
+  it("test_coset_rank:202 (22)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(21, { af: true }))).toBe('[5, 7, 1, 3, 4, 6, 0, 2]');
+  });
   it("test_coset_rank:200 (23)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetRank([6, 7, 4, 5, 2, 3, 0, 1]))).toBe('22');
   });
-  // the arguments do not type-check against the public API
-  //   assert h == h1
-  //   => [6, 7, 4, 5, 2, 3, 0, 1]
-  it.todo("test_coset_rank:202 (23)");
+  it("test_coset_rank:202 (23)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(22, { af: true }))).toBe('[6, 7, 4, 5, 2, 3, 0, 1]');
+  });
   it("test_coset_rank:200 (24)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetRank([7, 6, 3, 2, 5, 4, 1, 0]))).toBe('23');
   });
-  // the arguments do not type-check against the public API
-  //   assert h == h1
-  //   => [7, 6, 3, 2, 5, 4, 1, 0]
-  it.todo("test_coset_rank:202 (24)");
+  it("test_coset_rank:202 (24)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(23, { af: true }))).toBe('[7, 6, 3, 2, 5, 4, 1, 0]');
+  });
   it("test_coset_rank:200 (25)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetRank([0, 4, 1, 5, 2, 6, 3, 7]))).toBe('24');
   });
-  // the arguments do not type-check against the public API
-  //   assert h == h1
-  //   => [0, 4, 1, 5, 2, 6, 3, 7]
-  it.todo("test_coset_rank:202 (25)");
+  it("test_coset_rank:202 (25)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(24, { af: true }))).toBe('[0, 4, 1, 5, 2, 6, 3, 7]');
+  });
   it("test_coset_rank:200 (26)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetRank([1, 0, 3, 2, 5, 4, 7, 6]))).toBe('25');
   });
-  // the arguments do not type-check against the public API
-  //   assert h == h1
-  //   => [1, 0, 3, 2, 5, 4, 7, 6]
-  it.todo("test_coset_rank:202 (26)");
+  it("test_coset_rank:202 (26)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(25, { af: true }))).toBe('[1, 0, 3, 2, 5, 4, 7, 6]');
+  });
   it("test_coset_rank:200 (27)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetRank([2, 0, 3, 1, 6, 4, 7, 5]))).toBe('26');
   });
-  // the arguments do not type-check against the public API
-  //   assert h == h1
-  //   => [2, 0, 3, 1, 6, 4, 7, 5]
-  it.todo("test_coset_rank:202 (27)");
+  it("test_coset_rank:202 (27)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(26, { af: true }))).toBe('[2, 0, 3, 1, 6, 4, 7, 5]');
+  });
   it("test_coset_rank:200 (28)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetRank([3, 1, 7, 5, 2, 0, 6, 4]))).toBe('27');
   });
-  // the arguments do not type-check against the public API
-  //   assert h == h1
-  //   => [3, 1, 7, 5, 2, 0, 6, 4]
-  it.todo("test_coset_rank:202 (28)");
+  it("test_coset_rank:202 (28)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(27, { af: true }))).toBe('[3, 1, 7, 5, 2, 0, 6, 4]');
+  });
   it("test_coset_rank:200 (29)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetRank([4, 0, 6, 2, 5, 1, 7, 3]))).toBe('28');
   });
-  // the arguments do not type-check against the public API
-  //   assert h == h1
-  //   => [4, 0, 6, 2, 5, 1, 7, 3]
-  it.todo("test_coset_rank:202 (29)");
+  it("test_coset_rank:202 (29)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(28, { af: true }))).toBe('[4, 0, 6, 2, 5, 1, 7, 3]');
+  });
   it("test_coset_rank:200 (30)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetRank([5, 1, 7, 3, 4, 0, 6, 2]))).toBe('29');
   });
-  // the arguments do not type-check against the public API
-  //   assert h == h1
-  //   => [5, 1, 7, 3, 4, 0, 6, 2]
-  it.todo("test_coset_rank:202 (30)");
+  it("test_coset_rank:202 (30)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(29, { af: true }))).toBe('[5, 1, 7, 3, 4, 0, 6, 2]');
+  });
   it("test_coset_rank:200 (31)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetRank([6, 4, 7, 5, 2, 0, 3, 1]))).toBe('30');
   });
-  // the arguments do not type-check against the public API
-  //   assert h == h1
-  //   => [6, 4, 7, 5, 2, 0, 3, 1]
-  it.todo("test_coset_rank:202 (31)");
+  it("test_coset_rank:202 (31)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(30, { af: true }))).toBe('[6, 4, 7, 5, 2, 0, 3, 1]');
+  });
   it("test_coset_rank:200 (32)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetRank([7, 3, 6, 2, 5, 1, 4, 0]))).toBe('31');
   });
-  // the arguments do not type-check against the public API
-  //   assert h == h1
-  //   => [7, 3, 6, 2, 5, 1, 4, 0]
-  it.todo("test_coset_rank:202 (32)");
+  it("test_coset_rank:202 (32)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(31, { af: true }))).toBe('[7, 3, 6, 2, 5, 1, 4, 0]');
+  });
   it("test_coset_rank:200 (33)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetRank([0, 4, 2, 6, 1, 5, 3, 7]))).toBe('32');
   });
-  // the arguments do not type-check against the public API
-  //   assert h == h1
-  //   => [0, 4, 2, 6, 1, 5, 3, 7]
-  it.todo("test_coset_rank:202 (33)");
+  it("test_coset_rank:202 (33)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(32, { af: true }))).toBe('[0, 4, 2, 6, 1, 5, 3, 7]');
+  });
   it("test_coset_rank:200 (34)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetRank([1, 0, 5, 4, 3, 2, 7, 6]))).toBe('33');
   });
-  // the arguments do not type-check against the public API
-  //   assert h == h1
-  //   => [1, 0, 5, 4, 3, 2, 7, 6]
-  it.todo("test_coset_rank:202 (34)");
+  it("test_coset_rank:202 (34)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(33, { af: true }))).toBe('[1, 0, 5, 4, 3, 2, 7, 6]');
+  });
   it("test_coset_rank:200 (35)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetRank([2, 0, 6, 4, 3, 1, 7, 5]))).toBe('34');
   });
-  // the arguments do not type-check against the public API
-  //   assert h == h1
-  //   => [2, 0, 6, 4, 3, 1, 7, 5]
-  it.todo("test_coset_rank:202 (35)");
+  it("test_coset_rank:202 (35)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(34, { af: true }))).toBe('[2, 0, 6, 4, 3, 1, 7, 5]');
+  });
   it("test_coset_rank:200 (36)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetRank([3, 1, 2, 0, 7, 5, 6, 4]))).toBe('35');
   });
-  // the arguments do not type-check against the public API
-  //   assert h == h1
-  //   => [3, 1, 2, 0, 7, 5, 6, 4]
-  it.todo("test_coset_rank:202 (36)");
+  it("test_coset_rank:202 (36)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(35, { af: true }))).toBe('[3, 1, 2, 0, 7, 5, 6, 4]');
+  });
   it("test_coset_rank:200 (37)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetRank([4, 0, 5, 1, 6, 2, 7, 3]))).toBe('36');
   });
-  // the arguments do not type-check against the public API
-  //   assert h == h1
-  //   => [4, 0, 5, 1, 6, 2, 7, 3]
-  it.todo("test_coset_rank:202 (37)");
+  it("test_coset_rank:202 (37)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(36, { af: true }))).toBe('[4, 0, 5, 1, 6, 2, 7, 3]');
+  });
   it("test_coset_rank:200 (38)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetRank([5, 1, 4, 0, 7, 3, 6, 2]))).toBe('37');
   });
-  // the arguments do not type-check against the public API
-  //   assert h == h1
-  //   => [5, 1, 4, 0, 7, 3, 6, 2]
-  it.todo("test_coset_rank:202 (38)");
+  it("test_coset_rank:202 (38)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(37, { af: true }))).toBe('[5, 1, 4, 0, 7, 3, 6, 2]');
+  });
   it("test_coset_rank:200 (39)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetRank([6, 4, 2, 0, 7, 5, 3, 1]))).toBe('38');
   });
-  // the arguments do not type-check against the public API
-  //   assert h == h1
-  //   => [6, 4, 2, 0, 7, 5, 3, 1]
-  it.todo("test_coset_rank:202 (39)");
+  it("test_coset_rank:202 (39)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(38, { af: true }))).toBe('[6, 4, 2, 0, 7, 5, 3, 1]');
+  });
   it("test_coset_rank:200 (40)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetRank([7, 3, 5, 1, 6, 2, 4, 0]))).toBe('39');
   });
-  // the arguments do not type-check against the public API
-  //   assert h == h1
-  //   => [7, 3, 5, 1, 6, 2, 4, 0]
-  it.todo("test_coset_rank:202 (40)");
+  it("test_coset_rank:202 (40)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(39, { af: true }))).toBe('[7, 3, 5, 1, 6, 2, 4, 0]');
+  });
   it("test_coset_rank:200 (41)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetRank([0, 2, 4, 6, 1, 3, 5, 7]))).toBe('40');
   });
-  // the arguments do not type-check against the public API
-  //   assert h == h1
-  //   => [0, 2, 4, 6, 1, 3, 5, 7]
-  it.todo("test_coset_rank:202 (41)");
+  it("test_coset_rank:202 (41)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(40, { af: true }))).toBe('[0, 2, 4, 6, 1, 3, 5, 7]');
+  });
   it("test_coset_rank:200 (42)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetRank([1, 5, 0, 4, 3, 7, 2, 6]))).toBe('41');
   });
-  // the arguments do not type-check against the public API
-  //   assert h == h1
-  //   => [1, 5, 0, 4, 3, 7, 2, 6]
-  it.todo("test_coset_rank:202 (42)");
+  it("test_coset_rank:202 (42)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(41, { af: true }))).toBe('[1, 5, 0, 4, 3, 7, 2, 6]');
+  });
   it("test_coset_rank:200 (43)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetRank([2, 6, 0, 4, 3, 7, 1, 5]))).toBe('42');
   });
-  // the arguments do not type-check against the public API
-  //   assert h == h1
-  //   => [2, 6, 0, 4, 3, 7, 1, 5]
-  it.todo("test_coset_rank:202 (43)");
+  it("test_coset_rank:202 (43)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(42, { af: true }))).toBe('[2, 6, 0, 4, 3, 7, 1, 5]');
+  });
   it("test_coset_rank:200 (44)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetRank([3, 2, 1, 0, 7, 6, 5, 4]))).toBe('43');
   });
-  // the arguments do not type-check against the public API
-  //   assert h == h1
-  //   => [3, 2, 1, 0, 7, 6, 5, 4]
-  it.todo("test_coset_rank:202 (44)");
+  it("test_coset_rank:202 (44)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(43, { af: true }))).toBe('[3, 2, 1, 0, 7, 6, 5, 4]');
+  });
   it("test_coset_rank:200 (45)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetRank([4, 5, 0, 1, 6, 7, 2, 3]))).toBe('44');
   });
-  // the arguments do not type-check against the public API
-  //   assert h == h1
-  //   => [4, 5, 0, 1, 6, 7, 2, 3]
-  it.todo("test_coset_rank:202 (45)");
+  it("test_coset_rank:202 (45)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(44, { af: true }))).toBe('[4, 5, 0, 1, 6, 7, 2, 3]');
+  });
   it("test_coset_rank:200 (46)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetRank([5, 4, 1, 0, 7, 6, 3, 2]))).toBe('45');
   });
-  // the arguments do not type-check against the public API
-  //   assert h == h1
-  //   => [5, 4, 1, 0, 7, 6, 3, 2]
-  it.todo("test_coset_rank:202 (46)");
+  it("test_coset_rank:202 (46)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(45, { af: true }))).toBe('[5, 4, 1, 0, 7, 6, 3, 2]');
+  });
   it("test_coset_rank:200 (47)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetRank([6, 2, 4, 0, 7, 3, 5, 1]))).toBe('46');
   });
-  // the arguments do not type-check against the public API
-  //   assert h == h1
-  //   => [6, 2, 4, 0, 7, 3, 5, 1]
-  it.todo("test_coset_rank:202 (47)");
+  it("test_coset_rank:202 (47)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(46, { af: true }))).toBe('[6, 2, 4, 0, 7, 3, 5, 1]');
+  });
   it("test_coset_rank:200 (48)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetRank([7, 5, 3, 1, 6, 4, 2, 0]))).toBe('47');
   });
-  // the arguments do not type-check against the public API
-  //   assert h == h1
-  //   => [7, 5, 3, 1, 6, 4, 2, 0]
-  it.todo("test_coset_rank:202 (48)");
+  it("test_coset_rank:202 (48)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(47, { af: true }))).toBe('[7, 5, 3, 1, 6, 4, 2, 0]');
+  });
   it("test_coset_rank:204", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(48))).toBe('None');
   });
   it("test_coset_rank:205", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(9))).toBe('(0 1 3 7 6 4)(2 5)');
   });
-  // the printed result differs (false)
-  //   assert not G.coset_factor(c)
-  //   => False
-  it.todo("test_coset_factor:212");
+  it("test_coset_factor:212", () => {
+    expect(pyTruthy(PermutationGroup([new Perm([0, 2, 1])]).cosetFactor(new Perm([2, 1, 0])))).toBe(false);
+  });
   it("test_coset_factor:213", () => {
     expect(sympyStr(PermutationGroup([new Perm([0, 2, 1])]).cosetRank(new Perm([2, 1, 0])))).toBe('None');
   });
   it("test_coset_factor:218", () => {
     expect(sympyStr(PermutationGroup([new Perm([2, 0, 1, 3, 4, 5]), new Perm([2, 1, 3, 4, 5, 0])]).order())).toBe('360');
   });
-  // the printed result differs (false)
-  //   assert not g.coset_factor(d.array_form)
-  //   => False
-  it.todo("test_coset_factor:220");
+  it("test_coset_factor:220", () => {
+    expect(pyTruthy(PermutationGroup([new Perm([2, 0, 1, 3, 4, 5]), new Perm([2, 1, 3, 4, 5, 0])]).cosetFactor([1, 0, 2, 3, 4, 5]))).toBe(false);
+  });
   it("test_coset_factor:221", () => {
     expect(sympyStr(PermutationGroup([new Perm([2, 0, 1, 3, 4, 5]), new Perm([2, 1, 3, 4, 5, 0])]).contains(new Perm([1, 0, 2, 3, 4, 5])))).toBe('False');
   });

@@ -1348,7 +1348,7 @@ describe("sympy/geometry/tests/test_point.py", () => {
   it("test_arguments:429 (2)", () => {
     expect(sympyStr(isFloat(Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53)))).toBe('True');
   });
-  // the printed result differs (false)
+  // the conversion failed: pyTruthy: no truth value for [object Object]
   //   assert Point(dim=3, on_morph='error')
   //   => True
   it.todo("test_arguments:432");

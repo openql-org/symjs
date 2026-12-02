@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { allClose } from '../sympy-checks';
-import { Add, AlgebraicNumber, And, AssumptionsWrapper, CRootOf, Constant, Dummy, E, Eq, Float, Ge, Gt, I, Le, Lt, MPContext, Mod, Mul, Or, Poly, Pow, Rational, S, Sum, Sym, SymNumber, Xor, abs, add, approximationInterval, asBaseExp, asContentPrimitive, asNumerDenom, ceiling, comp, dummyEq, equalValued, evalf, expand, factorrat, float, floor, fn, gcd, igcd, igcdLehmer, igcdex, intValued, integerLog, integerNthroot, integrate, isAdd, isFinite, isFloat, isInfinite, isInstance, isIntegerValued, isIrrational, isMul, isRational, isZero, isqrt, latex, lcm, limit, limitDenominator, log, modInverse, mpfNorm, mul, nan, nsimplify, oo, parse, pi, pow, pprintUseUnicode, rational, rationalFromFloat, rationalFromString, rewrite, round, simplify, sqrt, symbols, unchanged, zoo } from '../../src';
+import { Add, AlgebraicNumber, And, AssumptionsWrapper, CRootOf, Constant, Dummy, E, Eq, Float, Ge, Gt, I, Le, Lt, MPContext, Mod, Mul, Or, Poly, Pow, Rational, S, Sum, Sym, SymNumber, Xor, abs, add, approximationInterval, asBaseExp, asContentPrimitive, asNumerDenom, ceiling, comp, dummyEq, equalValued, evalf, expand, factorrat, float, floor, fn, gcd, igcd, igcdLehmer, igcdex, ilcm, intValued, integerLog, integerNthroot, integrate, isAdd, isFinite, isFloat, isInfinite, isInstance, isIntegerValued, isIrrational, isMul, isRational, isZero, isqrt, latex, lcm, limit, limitDenominator, log, modInverse, mpfNorm, mul, nan, nsimplify, oo, parse, pi, pow, pprintUseUnicode, rational, rationalFromFloat, rationalFromString, rewrite, round, simplify, sqrt, symbols, unchanged, zoo } from '../../src';
 import { asInstance, asItems, at, pyEquals, pyStr, sympyMatches, sympyStr, text } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
@@ -1080,62 +1080,62 @@ describe("sympy/core/tests/test_numbers.py", () => {
   //   raises(TypeError, lambda: igcd(2))
   //   => None
   it.todo("test_igcd:235");
-  // the error comes from the replay, not from the library
-  //   raises(ValueError, lambda: igcd(0, None))
-  //   => None
-  it.todo("test_igcd:236");
-  // the error comes from the replay, not from the library
-  //   raises(ValueError, lambda: igcd(1, 2.2))
-  //   => None
-  it.todo("test_igcd:237");
-  // the error comes from the replay, not from the library
-  //   raises(ValueError, lambda: igcd(*args))
-  //   => None
-  it.todo("test_igcd:239");
-  // the error comes from the replay, not from the library
-  //   raises(ValueError, lambda: igcd(*args))
-  //   => None
-  it.todo("test_igcd:239 (2)");
-  // the error comes from the replay, not from the library
-  //   raises(ValueError, lambda: igcd(*args))
-  //   => None
-  it.todo("test_igcd:239 (3)");
-  // the error comes from the replay, not from the library
-  //   raises(ValueError, lambda: igcd(*args))
-  //   => None
-  it.todo("test_igcd:239 (4)");
-  // the error comes from the replay, not from the library
-  //   raises(ValueError, lambda: igcd(*args))
-  //   => None
-  it.todo("test_igcd:239 (5)");
-  // the error comes from the replay, not from the library
-  //   raises(ValueError, lambda: igcd(*args))
-  //   => None
-  it.todo("test_igcd:239 (6)");
-  // the error comes from the replay, not from the library
-  //   raises(ValueError, lambda: igcd(*args))
-  //   => None
-  it.todo("test_igcd:241");
-  // the error comes from the replay, not from the library
-  //   raises(ValueError, lambda: igcd(*args))
-  //   => None
-  it.todo("test_igcd:241 (2)");
-  // the error comes from the replay, not from the library
-  //   raises(ValueError, lambda: igcd(*args))
-  //   => None
-  it.todo("test_igcd:241 (3)");
-  // the error comes from the replay, not from the library
-  //   raises(ValueError, lambda: igcd(*args))
-  //   => None
-  it.todo("test_igcd:241 (4)");
-  // the error comes from the replay, not from the library
-  //   raises(ValueError, lambda: igcd(*args))
-  //   => None
-  it.todo("test_igcd:241 (5)");
-  // the error comes from the replay, not from the library
-  //   raises(ValueError, lambda: igcd(*args))
-  //   => None
-  it.todo("test_igcd:241 (6)");
+  it("test_igcd:236", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => igcd(0n, null)).toThrow(RangeError);
+  });
+  it("test_igcd:237", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => igcd(1n, 2.2)).toThrow(RangeError);
+  });
+  it("test_igcd:239", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => igcd(45.1, 1n, 30n)).toThrow(RangeError);
+  });
+  it("test_igcd:239 (2)", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => igcd(45.1, 30n, 1n)).toThrow(RangeError);
+  });
+  it("test_igcd:239 (3)", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => igcd(1n, 45.1, 30n)).toThrow(RangeError);
+  });
+  it("test_igcd:239 (4)", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => igcd(1n, 30n, 45.1)).toThrow(RangeError);
+  });
+  it("test_igcd:239 (5)", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => igcd(30n, 45.1, 1n)).toThrow(RangeError);
+  });
+  it("test_igcd:239 (6)", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => igcd(30n, 1n, 45.1)).toThrow(RangeError);
+  });
+  it("test_igcd:241", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => igcd(1n, 2n, null)).toThrow(RangeError);
+  });
+  it("test_igcd:241 (2)", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => igcd(1n, null, 2n)).toThrow(RangeError);
+  });
+  it("test_igcd:241 (3)", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => igcd(2n, 1n, null)).toThrow(RangeError);
+  });
+  it("test_igcd:241 (4)", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => igcd(2n, null, 1n)).toThrow(RangeError);
+  });
+  it("test_igcd:241 (5)", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => igcd(null, 1n, 2n)).toThrow(RangeError);
+  });
+  it("test_igcd:241 (6)", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => igcd(null, 2n, 1n)).toThrow(RangeError);
+  });
   it("test_igcd_lehmer:248", () => {
     expect(sympyStr(igcdLehmer(54438373113565281338734260993750380135389184554695967026247715841208582865622349017083051547938960541173822675978026317384359584751116241439174702642959169925586334117906063048089793531476108466259072759367899150677960088306597966641965824937721800381441158841042480997984696487375337180028163763317781927941101369262750979509800713596718023814710669912644214775254478587674568963808002962265133111359929762726679441400101575800043510777465935805362502461707918059226414679005690752321895868142367849593880756423483754386342639635970733756260098962462668746112041739819404875062443709868654315626847186195620146126642232711815040367018825205314845875817193533529827837800351902529239517836689467661917953884712441028463935449484614450778762529520961887597272889220768537396475869543159172434537193611263743926337313005896167248051737986306368115003088396749587102619524631352447499505204198305187168321623283859794627245919771454628218399695789223798912199431775469705216131081096559950638297261253848242007897109054754028438149611930465061866170122983288964352733750792786069444761853525144421077928045979904561298129423809156055033032338919609162236698759922782923191896688017718575555520994653320128446502371153715141749290913104897203455577507196645425232862022019506091483585223882711016708433051169942115775151255510251655931888164048344129557038825477521111577395780115868397072602565614824956460538700280331311861485399805397031555727529693399586079850381581446276433858828529535803424850845426446471681531001533180479567436396815653326152509571127480411928196022148849148284389124178520174507305538928717857923509417743383331506898239354421988805429332440371194867215543576548565499134519271098919802665184564927827827212957649240235507595558205647569365394873317659000206373126570643509709482649710038733517477713403319028105575667931789470024118803094604034362953471997461392274791549730356412633074230824051999996101549784667340458326852960388301120765629245998136251652347093963049734046445106365304163630823669242257761468288461791843224793434406079917883360676846711185597501n, 33644764876431783266621612005107543310302148460680063906564769974680081442166662368155595513633734025582065332680836159373734790483865268263040892463056431887354544369559827491606602099884183933864652731300088830269235673613135117579297437854413752130520504347701602264758318906527890855154366159582987279682987510631200575428783453215515103870818298969791613127856265033195487140214287532698187962046936097879900350962302291026368131493195275630227837628441540360584402572114334961180023091208287046088923962328835461505776583271252546093591128203925285393434620904245248929403901706233888991085841065183173360437470737908552631764325733993712871937587746897479926305837065742830161637408969178426378624212835258112820516370298089332099905707920064367426202389783111470054074998459250360633560933883831923386783056136435351892133279732908133732642652633989763922723407882928177953580570993691049175470808931841056146322338217465637321248226383092103297701648054726243842374862411453093812206564914032751086643394517512161526545361333111314042436854805106765843493523836959653428071768775328348234345557366719731392746273629108210679280784718035329131176778924659089938635459327894523777674406192240337638674004021330343297496902028328145933418826817683893072003634795623117103101291953169794607632737589253530772552375943788434504067715555779056450443016640119462580972216729758615026968443146952034614932291105970676243268515992834709891284706740862008587135016260312071903172086094081298321581077282076353186624611278245537208532365305775956430072517744315051539600905168603220349163222640885248852433158051534849622434848299380905070483482449327453732624567755879089187190803662058009594743150052402532709746995318770724376825907419939632265984147498193609285223945039707165443156421328157688908058783183404917434556270520223564846495196112460268313970975069382648706613264507665074611512677522748621598642530711298441182622661057163515069260029861704945425047491378115154139941550671256271197133252763631939606902895650288268608362241082050562430701794976171121233066073310059947366875n))).toBe('1');
   });
@@ -1175,14 +1175,14 @@ describe("sympy/core/tests/test_numbers.py", () => {
   it("test_ilcm:274", () => {
     expect(sympyStr(Rational.of(60n))).toBe('60');
   });
-  // the error comes from the replay, not from the library
-  //   raises(ValueError, lambda: ilcm(8.1, 7))
-  //   => None
-  it.todo("test_ilcm:275");
-  // the error comes from the replay, not from the library
-  //   raises(ValueError, lambda: ilcm(8, 7.1))
-  //   => None
-  it.todo("test_ilcm:276");
+  it("test_ilcm:275", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => ilcm(8.1, 7n)).toThrow(RangeError);
+  });
+  it("test_ilcm:276", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => ilcm(8n, 7.1)).toThrow(RangeError);
+  });
   // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: ilcm(8))
   //   => None
@@ -3058,14 +3058,14 @@ describe("sympy/core/tests/test_numbers.py", () => {
   it("test_integer_log:1075", () => {
     expect(() => integerLog(0n, 2n)).toThrow(RangeError);
   });
-  // the error comes from the replay, not from the library
-  //   raises(ValueError, lambda: integer_log(1.1, 2))
-  //   => None
-  it.todo("test_integer_log:1076");
-  // the error comes from the replay, not from the library
-  //   raises(ValueError, lambda: integer_log(1, 2.2))
-  //   => None
-  it.todo("test_integer_log:1077");
+  it("test_integer_log:1076", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => integerLog(1.1, 2n)).toThrow(RangeError);
+  });
+  it("test_integer_log:1077", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => integerLog(1n, 2.2)).toThrow(RangeError);
+  });
   it("test_integer_log:1079", () => {
     expect(sympyStr(integerLog(1n, 2n), 't')).toBe('(0, True)');
   });

@@ -455,6 +455,7 @@ describe('lambdify in SymPy argument order (SymPy test_lambdify)', () => {
     expect(String(L([x, y], add(x, y, z))(1, 2))).toBe('z + 3');
     // a Boolean is not a number
     expect(() => L([x, y], add(x, y), { modules: 'sympy' })(true, { re: 1, im: 2 })).toThrow(TypeError);
+    expect(String(L(x, sj.not(x), { modules: 'sympy' })(false))).toBe('True');
     const a = new sj.IndexedBase('a');
     expect(String(L([a, x], add(a.at(0), x), { modules: 'sympy' })([1], y))).toBe('y + a[0]');
     expect(() => L([x, y], add(x, y), { modules: 'sympy' })([1], 2)).toThrow(TypeError);

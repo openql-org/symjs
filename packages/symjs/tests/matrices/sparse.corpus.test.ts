@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { pyHas } from '../sympy-checks';
 import { Add, Dummy, Float, I, LDLdecomposition, Lambda, Matrix, MatrixElement, Mul, MutableDenseMatrix, MutableSparseMatrix, NonSquareMatrixError, Poly, Pow, QRdecomposition, Rational, ShapeError, Sym, add, cholesky, colDel, cross, diagonalSolve, eigenvects, jacobian, linalg, liupc, lowerTriangularSolve, matrixSolve, mul, pow, rational, rowDel, rowStructureSymbolicCholesky, rref, slice, solveLeastSquares, symbols, sympify, upperTriangularSolve, xreplace } from '../../src';
-import { asInstance, at, pyLen, sympyMatches, sympyStr } from '../sympy-str';
+import { asInstance, at, pyLen, pyTruthy, sympyMatches, sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.matrices.sparse", () => {
   it("SparseMatrix(2, 2, range(4))", () => {
@@ -1031,10 +1031,9 @@ describe("sympy/matrices/tests/test_sparse.py", () => {
   it("test_errors:592", () => {
     expect(() => new MutableSparseMatrix(1, 2, [[rational(1), rational(2)]]).add(new MutableSparseMatrix(2, 1, [[rational(2)], [rational(1)]]))).toThrow(ShapeError);
   });
-  // the printed result differs (false)
-  //   assert not SparseMatrix()
-  //   => False
-  it.todo("test_len:597");
+  it("test_len:597", () => {
+    expect(pyTruthy(new MutableSparseMatrix())).toBe(false);
+  });
   it("test_len:598", () => {
     expect(sympyStr(new MutableSparseMatrix())).toBe('Matrix(0, 0, [])');
   });

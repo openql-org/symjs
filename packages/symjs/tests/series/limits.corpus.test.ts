@@ -1914,10 +1914,10 @@ describe("sympy/series/tests/test_limits.py", () => {
     const [x, a, y, b] = symbols('x a y b');
     expect(sympyStr(limit(new Mul([new Pow(new Add([new Pow(x, a), new Mul([rational(-1), new Pow(y, a)])]), rational(-1)), new Add([new Pow(x, b), new Mul([rational(-1), new Pow(y, b)])])]), x, y, '+'))).toBe('b*y**(-a + b)/a');
   });
-  // the case takes more than 4 seconds
-  //   assert limit(factorial(n + 1)**(1/(n + 1)) - factorial(n)**(1/n), n, oo) == exp(-1)
-  //   => exp(-1)
-  it.todo("test_issue_14556:980");
+  it("test_issue_14556:980", () => {
+    const n = new Sym('n', { integer: true, positive: true });
+    expect(sympyStr(limit(new Add([new Pow(fn('factorial', [new Add([rational(1), n])]), new Pow(new Add([rational(1), n]), rational(-1))), new Mul([rational(-1), new Pow(fn('factorial', [n]), new Pow(n, rational(-1)))])]), n, oo, '+'))).toBe('exp(-1)');
+  });
   it("test_issue_14811:984", () => {
     const x = new Sym('x');
     expect(sympyStr(limit(new Mul([new Pow(rational(2), new Mul([rational(-1), new Pow(rational(4, 3), new Add([rational(-1), x]))])), new Pow(new Add([rational(1), new Pow(rational(2, 3), new Add([rational(1), x]))]), new Pow(rational(2), x))]), x, oo, '+'))).toBe('oo');

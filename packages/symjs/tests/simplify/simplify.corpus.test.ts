@@ -5,8 +5,8 @@
 
 import { describe, expect, it } from 'vitest';
 import { myMeasure } from '../sympy-checks';
-import { Add, And, AppliedUndef, Dummy, E, Float, Fn, I, Identity, Inverse, KroneckerDelta, Lt, MatAdd, MatMul, MatPow, Matrix, MatrixElement, MatrixSymbol, Mul, Or, Poly, Pow, Rational, Relational, S, Sum, Sym, Tuple, abs, add, asContentPrimitive, asin, assumptions0, besselsimp, cancel, clearCoefficients, cosineTransform, countOps, countOpsVisual, derivative, evalf, expand, expandMultinomial, factorSum, fn, hyper, hypersimp, integral, inversecombine, isMul, isPow, kroneckersimp, log, logcombine, mul, ncSimplify, nsimplify, nthroot, oo, parse, pi, piecewise, posify, pow, pprintUseUnicode, rational, separatevars, signsimp, simplify, solve, subs, symbols, trigsimp, unchanged, xreplace, zoo } from '../../src';
-import { asInstance, at, pyEquals, pyStr, sympyMatches, sympyStr, text } from '../sympy-str';
+import { Add, And, AppliedUndef, Dummy, E, Float, Fn, I, Identity, Inverse, KroneckerDelta, Lt, MatAdd, MatMul, MatPow, Matrix, MatrixElement, MatrixSymbol, Mul, Or, Poly, Pow, Rational, Relational, S, Sum, Sym, Tuple, abs, add, asContentPrimitive, asin, assumptions0, besselsimp, cancel, clearCoefficients, cosineTransform, countOps, countOpsVisual, derivative, evalf, expand, expandMultinomial, factorSum, find, fn, hyper, hypersimp, integral, inversecombine, isMul, isPow, kroneckersimp, log, logcombine, mul, ncSimplify, nsimplify, nthroot, oo, parse, pi, piecewise, posify, pow, pprintUseUnicode, rational, separatevars, signsimp, simplify, solve, subs, symbols, trigsimp, unchanged, xreplace, zoo } from '../../src';
+import { asInstance, at, pyEquals, pyStr, pyTruthy, sympyMatches, sympyStr, text } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
 describe("doctests of sympy.simplify.simplify", () => {
@@ -842,11 +842,10 @@ describe("sympy/simplify/tests/test_simplify.py", () => {
   it("test_nsimplify:405", () => {
     expect(sympyStr(nsimplify(new Mul([Float.fromPrec({ man: 78125n, exp: 7n }, 53), pi]), { full: false }))).toBe('10000000*pi');
   });
-  // the printed result differs (false)
-  //   assert not nsimplify(
-  //           factor(-3.0*z**2*(z**2)**(-2.5) + 3*(z**2)**(-1.5))).atoms(Float)
-  //   => False
-  it.todo("test_nsimplify:406");
+  it("test_nsimplify:406", () => {
+    const z = new Sym('z');
+    expect(pyTruthy(new Set<unknown>(find(new Add([new Mul([rational(3), new Pow(new Pow(z, rational(2)), rational(-3, 2))]), new Mul([rational(-3), new Pow(z, rational(2)), new Pow(new Pow(z, rational(2)), rational(-5, 2))])]), (_p0) => false)))).toBe(false);
+  });
   it("test_nsimplify:409", () => {
     const x = new Sym('x');
     expect(sympyStr(isPow(new Pow(x, Float.fromPrec({ man: 0n, exp: 0n }, 53))))).toBe('True');

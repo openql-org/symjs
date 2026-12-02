@@ -5,8 +5,8 @@
 
 import { describe, expect, it } from 'vitest';
 import { MyClass, derivativeAsFiniteDifference } from '../sympy-checks';
-import { AccumBounds, Add, AppliedUndef, Array, ArrayDerivative, BadArgumentsError, BadSignatureError, CRootOf, Derivative, Dummy, E, Expr, Float, Fn, FunctionHead, I, ImageSet, IndexedBase, Integers, Lambda, Lt, Matrix, Mul, Naturals0, NoMatch, O, PoleError, Pow, Rational, Relational, SetOp, Subs, Sum, Sym, SymFunction, SympifyError, Tuple, UndefFn, WildFunction, add, arity, asDummy, asFiniteDifference, countOps, countOpsVisual, defineFunction, derivative, diff, doit, evalf, expand, expandComplex, expandFunc, expandLog, expandMul, expandMultinomial, expandPowerExp, expandTrig, finiteSet, fn, funcName, isComplex, isInstance, isReal, isSame, match, mul, nan, nargs, nfloat, nseries, parse, pi, pow, pprintUseUnicode, rational, replace, separate, series, simplify, slice, srepr, sstr, subsFunction, symbol, symbols, sympify, unchanged, variables, xreplace } from '../../src';
-import { asInstance, asItems, at, pyLen, pyStr, sympyMatches, sympyStr, text } from '../sympy-str';
+import { AccumBounds, Add, AppliedUndef, Array, ArrayDerivative, BadArgumentsError, BadSignatureError, CRootOf, Derivative, Dummy, E, Expr, Float, Fn, FunctionHead, I, ImageSet, IndexedBase, Integers, Lambda, Lt, Matrix, Mul, Naturals0, NoMatch, O, PoleError, Pow, Rational, Relational, SetOp, Subs, Sum, Sym, SymFunction, SympifyError, Tuple, UndefFn, WildFunction, add, arity, asDummy, asFiniteDifference, countOps, countOpsVisual, defineFunction, derivative, diff, doit, evalf, expand, expandComplex, expandFunc, expandLog, expandMul, expandMultinomial, expandPowerExp, expandTrig, find, finiteSet, fn, freeSymbols, funcName, isComplex, isInstance, isReal, isSame, match, mul, nan, nargs, nfloat, nseries, parse, pi, pow, pprintUseUnicode, rational, replace, separate, series, simplify, slice, srepr, sstr, subsFunction, symbol, symbols, sympify, unchanged, variables, xreplace } from '../../src';
+import { asInstance, asItems, at, pyLen, pyStr, pyTruthy, sympyMatches, sympyStr, text } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
 describe("doctests of sympy.core.function", () => {
@@ -1169,10 +1169,10 @@ describe("sympy/core/tests/test_function.py", () => {
     const x = new Sym('x');
     expect(sympyStr(Subs(x, [x], [rational(0)]).has(x))).toBe('True');
   });
-  // the printed result differs (false)
-  //   assert not Subs(x, x, 0).free_symbols
-  //   => False
-  it.todo("test_Subs:346");
+  it("test_Subs:346", () => {
+    const x = new Sym('x');
+    expect(pyTruthy(freeSymbols(Subs(x, [x], [rational(0)])))).toBe(false);
+  });
   it("test_Subs:347", () => {
     const [x, y] = symbols('x y');
     expect(equivalent(sympyStr(Subs(Subs(new Add([x, y]), [x], [rational(2)]), y, rational(1))), 'Subs(x + y, (x, y), (2, 1))', [x, y], { fn: 'Subs', input: 'Subs(x + y, x, 2)' })).toBe(true);
@@ -2205,18 +2205,15 @@ describe("sympy/core/tests/test_function.py", () => {
     const x = new Sym('x');
     expect(sympyStr(nfloat(fn('cos', [new Add([x, new Pow(rational(2), rational(1, 2))])], { evaluate: false }), 15, false))).toBe('cos(x + 1.4142135623731)');
   });
-  // the printed result differs (false)
-  //   assert not any(a.free_symbols for a in solveset(f.subs(x, -0.139)))
-  //   => False
-  it.todo("test_nfloat:936");
-  // the printed result differs (false)
-  //   assert not any(a.free_symbols for a in solveset(f.subs(x, -0.139)))
-  //   => False
-  it.todo("test_nfloat:936 (2)");
-  // the printed result differs (false)
-  //   assert not any(a.free_symbols for a in solveset(f.subs(x, -0.139)))
-  //   => False
-  it.todo("test_nfloat:936 (3)");
+  it("test_nfloat:936", () => {
+    expect(pyTruthy(freeSymbols(Float.fromPrec({ man: -1429898116158703n, exp: -49n }, 53)))).toBe(false);
+  });
+  it("test_nfloat:936 (2)", () => {
+    expect(pyTruthy(freeSymbols(new Add([Float.fromPrec({ man: 977861753031537n, exp: -53n }, 53), new Mul([Float.fromPrec({ man: -8388655267845703n, exp: -54n }, 53), I])])))).toBe(false);
+  });
+  it("test_nfloat:936 (3)", () => {
+    expect(pyTruthy(freeSymbols(new Add([Float.fromPrec({ man: 977861753031537n, exp: -53n }, 53), new Mul([Float.fromPrec({ man: 8388655267845703n, exp: -54n }, 53), I])])))).toBe(false);
+  });
   it("test_nfloat:939", () => {
     expect(equivalent(sympyStr(nfloat(new Add([rational(5000000001), new Mul([rational(-100000), new Pow(rational(2500000001), rational(1, 2))])]), 15, false)), '9.999999998e-11', [], { fn: 'nfloat', input: '5000000001 - 100000*sqrt(2500000001)' })).toBe(true);
   });
@@ -2248,10 +2245,10 @@ describe("sympy/core/tests/test_function.py", () => {
     const x = new Sym('x');
     expect(sympyStr([new Map([[nfloat(rational(1, 2), 15, false), nfloat(x, 15, false)]])])).toBe('[{0.500000000000000: x}]');
   });
-  // the printed result differs (false)
-  //   assert not nfloat(f(2)).atoms(Float)
-  //   => False
-  it.todo("test_nfloat:982");
+  it("test_nfloat:982", () => {
+    expect(pyTruthy(freeSymbols(new AppliedUndef('f', [rational(2)])))).toBe(false);
+    expect(sympyStr(find(new AppliedUndef('f', [rational(2)]), (_p0) => false))).toBe('[]');
+  });
   it("test_issue_7068:994", () => {
     const [a, b] = symbols('a b');
     expect(diff(new AppliedUndef('f', [new Add([a, new Mul([b, new Dummy('y', {}, 1000000)])])]), new Dummy('y', {}, 1000000), 1).equals(new Mul([b, Subs(derivative(new AppliedUndef('f', [new Dummy('xi_1', {}, 1000001)]), [[new Dummy('xi_1', {}, 1000001), 1]]), [new Dummy('xi_1', {}, 1000001)], [new Add([a, new Mul([b, new Dummy('y', {}, 1000002)])])])]))).toBe(false);

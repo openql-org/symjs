@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { pyHas } from '../sympy-checks';
 import { Add, AppliedUndef, Derivative, Dummy, E, Expr, FirstLinear, Fn, I, Mul, NotImplementedError, NthAlgebraic, O, ODEMatchError, Poly, Pow, Rational, Rel, Relational, SingleODEProblem, SingleODESolver, Subs, Sym, Tuple, UndefFn, add, cancel, checkNecessaryConds, checkodesol, checksysodesol, classifyOde, classifySysode, constantRenumber, constantsimp, constructCCase1, constructCCase2, constructCCase3, constructDCase4, constructDCase5, constructDCase6, derivative, dsolve, dummyEq, expand, filldedent, fn, getNumberedConstants, homogeneousOrder, hyper, integral, integrate, limitAtInf, matchRiccati, mul, odeOrder, odeSolSimplicity, oo, pi, pow, pprint, pprintUseUnicode, rational, rationalLaurentSeries, solveIcs, subs, symbols, valAtInf } from '../../src';
-import { asInstance, asItems, asMap, at, pyLen, pySet, sympyMatches, sympyStr, text } from '../sympy-str';
+import { asInstance, asItems, asMap, at, pyLen, pySet, pyTruthy, sympyMatches, sympyStr, text } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
 describe("doctests of sympy.solvers.ode.ode", () => {
@@ -635,7 +635,7 @@ describe("sympy/solvers/ode/tests/test_ode.py", () => {
   });
   it("test_dsolve_options:126", () => {
     const x = new Sym('x', { real: true });
-    expect(sympyStr(pyHas([asInstance(asMap(dsolve(new Add([new Mul([x, asInstance(derivative(new AppliedUndef('f', [x]), [[x, 1]]), Derivative)]), new AppliedUndef('f', [x])]), undefined, { hint: 'all' })).get('best'), Rel)], [{ type: 'Integral' }]))).toBe('False');
+    expect(sympyStr(pyHas([asInstance(asMap(dsolve(new Add([new Mul([x, asInstance(derivative(new AppliedUndef('f', [x]), [[x, 1]]), Derivative)]), new AppliedUndef('f', [x])]), undefined, { hint: 'all' })).get('separable'), Rel)], [{ type: 'Integral' }]))).toBe('False');
   });
   it("test_dsolve_options:127", () => {
     const x = new Sym('x', { real: true });
@@ -699,7 +699,7 @@ describe("sympy/solvers/ode/tests/test_ode.py", () => {
   it.todo("test_dsolve_options:141");
   it("test_dsolve_options:142", () => {
     const x = new Sym('x', { real: true });
-    expect(sympyStr(dsolve(new Add([new Mul([x, derivative(new AppliedUndef('f', [x]), [[x, 1]])]), new AppliedUndef('f', [x])]), undefined, { hint: 'all' }).get('best'))).not.toBe('Eq(log(f(x)), C1 - log(x))');
+    expect(sympyStr(dsolve(new Add([new Mul([x, derivative(new AppliedUndef('f', [x]), [[x, 1]])]), new AppliedUndef('f', [x])]), undefined, { hint: 'all' }).get('separable'))).not.toBe('Eq(log(f(x)), C1 - log(x))');
   });
   it("test_dsolve_options:143", () => {
     const x = new Sym('x', { real: true });
@@ -715,7 +715,7 @@ describe("sympy/solvers/ode/tests/test_ode.py", () => {
   });
   it("test_dsolve_options:148", () => {
     const x = new Sym('x', { real: true });
-    expect(sympyStr(pyHas([asInstance(asMap(dsolve(new Add([new Mul([x, asInstance(derivative(new AppliedUndef('f', [x]), [[x, 1]]), Derivative)]), new AppliedUndef('f', [x])]), undefined, { hint: 'all' })).get('best'), Rel)], [{ type: 'Integral' }]))).toBe('False');
+    expect(sympyStr(pyHas([asInstance(asMap(dsolve(new Add([new Mul([x, asInstance(derivative(new AppliedUndef('f', [x]), [[x, 1]]), Derivative)]), new AppliedUndef('f', [x])]), undefined, { hint: 'all' })).get('separable'), Rel)], [{ type: 'Integral' }]))).toBe('False');
   });
   it("test_dsolve_options:149", () => {
     const x = new Sym('x', { real: true });
@@ -753,10 +753,10 @@ describe("sympy/solvers/ode/tests/test_ode.py", () => {
     const x = new Sym('x', { real: true });
     expect(sympyStr(pyHas([asInstance(asMap(dsolve(new Add([new Mul([x, asInstance(derivative(new AppliedUndef('f', [x]), [[x, 1]]), Derivative)]), new AppliedUndef('f', [x])]), undefined, { hint: 'all' })).get('separable_Integral'), Rel)], [{ type: 'Integral' }]))).toBe('True');
   });
-  it.fails("test_dsolve_options:158", () => {
-    const x = new Sym('x', { real: true });
-    expect(sympyStr(dsolve(new Add([new Mul([x, derivative(new AppliedUndef('f', [x]), [[x, 1]])]), new AppliedUndef('f', [x])]), undefined, { hint: 'all_Integral' }))).toBe('[\'1st_exact_Integral\', \'1st_homogeneous_coeff_subs_dep_div_indep_Integral\', \'1st_homogeneous_coeff_subs_indep_div_dep_Integral\', \'1st_linear_Integral\', \'Bernoulli_Integral\', \'almost_linear_Integral\', \'best\', \'best_hint\', \'default\', \'factorable\', \'nth_linear_euler_eq_homogeneous\', \'order\', \'separable_Integral\']');
-  });
+  // a result object that did not come from the library
+  //   assert sorted(c.keys()) == Integral_keys
+  //   => ['1st_exact_Integral', '1st_homogeneous_coeff_subs_dep_div_indep_Integral', '1st_homogeneous_coeff_subs_indep_div_dep_Integral', '1st_linear_Integral', 'Bernoulli_Integral', 'almost_linear_Integral', 'best', 'best_hint', 'default', 'factorable', 'nth_linear_euler_eq_homogeneous', 'order', 'separable_Integral']
+  it.todo("test_dsolve_options:158");
   it("test_dsolve_options:159", () => {
     const x = new Sym('x', { real: true });
     expect(() => dsolve(new Add([new Mul([x, derivative(new AppliedUndef('f', [x]), [[x, 1]])]), new AppliedUndef('f', [x])]), undefined, { hint: 'notarealhint' })).toThrow(RangeError);
@@ -2122,10 +2122,10 @@ describe("sympy/solvers/ode/tests/test_single.py", () => {
     const [x, C1, C2, C3, C4, C5] = symbols('x C1 C2 C3 C4 C5');
     expect(sympyStr(checkodesol(new Add([new Mul([rational(-1), new Pow(E, new Mul([I, x]))]), new Mul([rational(-2), x]), new Mul([rational(2), derivative(new AppliedUndef('f', [x]), [[x, 3]])]), derivative(new AppliedUndef('f', [x]), [[x, 1]]), derivative(new AppliedUndef('f', [x]), [[x, 5]])]), Relational(new AppliedUndef('f', [x]), new Add([C1, new Pow(x, rational(2)), new Mul([new Add([C2, new Mul([rational(5, 16), new Pow(E, new Mul([rational(2), I, x]))]), new Mul([x, new Add([C3, new Mul([rational(-1, 8), x]), new Mul([rational(3, 2), new Pow(E, new Mul([I, x]))]), new Mul([rational(3, 2), new Pow(E, new Mul([rational(-1), I, x]))])])]), new Mul([rational(-2), I, new Pow(E, new Mul([rational(-1), I, x]))]), new Mul([rational(2), I, new Pow(E, new Mul([I, x]))])]), fn('sin', [x], { evaluate: false })]), new Mul([new Add([C4, new Mul([rational(-2), new Pow(E, new Mul([I, x]))]), new Mul([rational(-2), new Pow(E, new Mul([rational(-1), I, x]))]), new Mul([x, new Add([C5, new Mul([rational(-3, 2), I, new Pow(E, new Mul([rational(-1), I, x]))]), new Mul([rational(1, 8), I, x]), new Mul([rational(3, 2), I, new Pow(E, new Mul([I, x]))])])]), new Mul([rational(5, 16), I, new Pow(E, new Mul([rational(2), I, x]))])]), fn('cos', [x], { evaluate: false })]), new Mul([rational(-1), I, new Pow(E, new Mul([I, x]))])]), '==', { evaluate: false })), 't')).toBe('(True, 0)');
   });
-  // the printed result differs (false)
-  //   assert checkodesol(eq, sol_1, order=1, solve_for_func=False)
-  //   => True
-  it.todo("test_1st_exact_integral:498");
+  it("test_1st_exact_integral:498", () => {
+    const [x, C1] = symbols('x C1');
+    expect(pyTruthy(checkodesol(new Add([new Mul([rational(-1), new Add([new Mul([rational(-1), new Pow(new AppliedUndef('f', [x]), rational(2))]), new Mul([x, fn('sin', [new AppliedUndef('f', [x])], { evaluate: false })])]), derivative(new AppliedUndef('f', [x]), [[x, 1]])]), fn('cos', [new AppliedUndef('f', [x])], { evaluate: false })]), Relational(Subs(new Add([integral(new Add([new Pow(new Dummy('y', {}, 1000000), rational(2)), new Mul([rational(-1), integral(new Mul([rational(-1), fn('sin', [new Dummy('y', {}, 1000000)], { evaluate: false })]), [x])]), new Mul([rational(-1), x, fn('sin', [new Dummy('y', {}, 1000000)], { evaluate: false })])]), [new Dummy('y', {}, 1000000)]), integral(fn('cos', [new Dummy('y', {}, 1000000)], { evaluate: false }), [x])]), [new Dummy('y', {}, 1000000)], [new AppliedUndef('f', [x])]), C1, '==', { evaluate: false })))).toBe(true);
+  });
   // a primitive result that no library call returned
   //   assert our_hint in classify_ode(eq)
   //   => True

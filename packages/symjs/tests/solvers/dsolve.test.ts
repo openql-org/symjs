@@ -418,6 +418,8 @@ describe('dsolve', () => {
     expect(ds('Derivative(f(x), x) - 1/(x + f(x))')).toBe('Eq(f(x), -x - LambertW(C1*exp(-x - 1)) - 1)');
     // factorable: the separable equation f' = -LambertW(f)
     expect(ds('Derivative(f(x), x)*exp(Derivative(f(x), x)) + f(x)')).toBe('Eq(Integral(1/LambertW(-_y), (_y, f(x))), C1 + x)');
+    // lie_group gives the same implicit solution with _r = -_y (a coordinate pair it cannot invert is skipped)
+    expect(sj.sstr(dsolve(parse('Derivative(f(x), x)*exp(Derivative(f(x), x)) + f(x)'), undefined, { hint: 'lie_group' }) as sj.Expr)).toBe('Eq(C1 + x - Integral(-1/LambertW(_r), (_r, -f(x))), 0)');
     // SymPy: NotImplementedError as well
     expect(() => ds('Derivative(f(x), x, 2)*Derivative(f(x), x) + f(x)')).toThrow(NotImplementedError);
   });

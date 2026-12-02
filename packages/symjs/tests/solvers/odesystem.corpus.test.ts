@@ -1106,7 +1106,7 @@ describe("sympy/solvers/ode/tests/test_systems.py", () => {
     const [t, k1, k2, C1, C2] = symbols('t k1 k2 C1 C2');
     expect(sympyStr(checksysodesol([Relational(derivative(new AppliedUndef('f', [t]), [[t, 1]]), k1, '==', { evaluate: false }), Relational(derivative(new AppliedUndef('g', [t]), [[t, 1]]), k2, '==', { evaluate: false })], [Relational(new AppliedUndef('f', [t]), new Add([C1, new Mul([k1, t])]), '==', { evaluate: false }), Relational(new AppliedUndef('g', [t]), new Add([C2, new Mul([k2, t])]), '==', { evaluate: false })]), 't')).toBe('(True, [0, 0])');
   });
-  // the case takes more than 4 seconds
+  // an equivalent form that the declared symbols do not confirm
   //   assert dsolve(eq17) == sol17
   //   => [Eq(f(t), C1), Eq(g(t), C2*c + t*(C1*c + k2))]
   it.todo("test_sysode_linear_neq_order1_type2:1204");
@@ -1570,12 +1570,12 @@ describe("sympy/solvers/ode/tests/test_systems.py", () => {
     const [x, C1, C2, C3, C4] = symbols('x C1 C2 C3 C4');
     expect(sympyStr(checksysodesol([Relational(derivative(new AppliedUndef('f', [x]), [[x, 1]]), new Add([new Mul([rational(2), new AppliedUndef('g', [x])]), new Mul([x, new AppliedUndef('f', [x])])]), '==', { evaluate: false }), Relational(derivative(new AppliedUndef('g', [x]), [[x, 1]]), new Add([new Mul([x, new AppliedUndef('g', [x])]), new AppliedUndef('f', [x])]), '==', { evaluate: false }), Relational(derivative(new AppliedUndef('h', [x]), [[x, 1]]), new AppliedUndef('h', [x]), '==', { evaluate: false }), Relational(derivative(new AppliedUndef('k', [x]), [[x, 1]]), new Add([new Pow(new AppliedUndef('f', [x]), rational(4)), new AppliedUndef('k', [x])]), '==', { evaluate: false })], [Relational(new AppliedUndef('f', [x]), new Add([new Mul([new Add([new Mul([rational(1, 2), C1]), new Mul([rational(1, 2), C2, new Pow(rational(2), rational(1, 2))])]), new Pow(E, new Add([new Mul([rational(1, 2), new Pow(x, rational(2))]), new Mul([x, new Pow(rational(2), rational(1, 2))])]))]), new Mul([new Add([new Mul([rational(1, 2), C1]), new Mul([rational(-1, 2), C2, new Pow(rational(2), rational(1, 2))])]), new Pow(E, new Add([new Mul([rational(1, 2), new Pow(x, rational(2))]), new Mul([rational(-1), x, new Pow(rational(2), rational(1, 2))])]))])]), '==', { evaluate: false }), Relational(new AppliedUndef('g', [x]), new Add([new Mul([new Add([new Mul([rational(1, 2), C2]), new Mul([rational(-1, 4), C1, new Pow(rational(2), rational(1, 2))])]), new Pow(E, new Add([new Mul([rational(1, 2), new Pow(x, rational(2))]), new Mul([rational(-1), x, new Pow(rational(2), rational(1, 2))])]))]), new Mul([new Add([new Mul([rational(1, 2), C2]), new Mul([rational(1, 4), C1, new Pow(rational(2), rational(1, 2))])]), new Pow(E, new Add([new Mul([rational(1, 2), new Pow(x, rational(2))]), new Mul([x, new Pow(rational(2), rational(1, 2))])]))])]), '==', { evaluate: false }), Relational(new AppliedUndef('h', [x]), new Mul([C3, new Pow(E, x)]), '==', { evaluate: false }), Relational(new AppliedUndef('k', [x]), new Add([new Mul([C4, new Pow(E, x)]), new Mul([integral(new Mul([new Pow(new Add([new Mul([rational(1, 2), C1, new Pow(E, new Add([new Mul([rational(1, 2), new Pow(x, rational(2))]), new Mul([x, new Pow(rational(2), rational(1, 2))])]))]), new Mul([rational(1, 2), C1, new Pow(E, new Add([new Mul([rational(1, 2), new Pow(x, rational(2))]), new Mul([rational(-1), x, new Pow(rational(2), rational(1, 2))])]))]), new Mul([rational(1, 2), C2, new Pow(rational(2), rational(1, 2)), new Pow(E, new Add([new Mul([rational(1, 2), new Pow(x, rational(2))]), new Mul([x, new Pow(rational(2), rational(1, 2))])]))]), new Mul([rational(-1, 2), C2, new Pow(rational(2), rational(1, 2)), new Pow(E, new Add([new Mul([rational(1, 2), new Pow(x, rational(2))]), new Mul([rational(-1), x, new Pow(rational(2), rational(1, 2))])]))])]), rational(4)), new Pow(E, new Mul([rational(-1), x]))]), [x]), new Pow(E, x)])]), '==', { evaluate: false })]), 't')).toBe('(True, [0, 0, 0, 0])');
   });
-  it.fails("test_linodesolve:1911", () => {
+  it("test_linodesolve:1911", () => {
     const t = new Sym('t');
     // @ts-expect-error -- the public types reject the call as well
     expect(() => linodesolve(rational(1), t)).toThrow(RangeError);
   });
-  it.fails("test_linodesolve:1912", () => {
+  it("test_linodesolve:1912", () => {
     const [a, t] = symbols('a t');
     // @ts-expect-error -- the public types reject the call as well
     expect(() => linodesolve(a, t)).toThrow(RangeError);
@@ -1592,12 +1592,12 @@ describe("sympy/solvers/ode/tests/test_systems.py", () => {
     const t = new Sym('t');
     expect(sympyStr(constantRenumber(new Tuple([new Add([new Mul([new Add([rational(-1, 2), new Mul([rational(1, 2), new Pow(rational(5), rational(1, 2))])]), new Dummy('Dummy_136545941174812', {}, 1000000), new Pow(E, new Mul([t, new Add([rational(-1, 2), new Mul([rational(1, 2), new Pow(rational(5), rational(1, 2))])])]))]), new Mul([new Add([rational(-1, 2), new Mul([rational(-1, 2), new Pow(rational(5), rational(1, 2))])]), new Dummy('Dummy_136545941174813', {}, 1000001), new Pow(E, new Mul([t, new Add([rational(-1, 2), new Mul([rational(-1, 2), new Pow(rational(5), rational(1, 2))])])]))])]), new Add([new Mul([new Dummy('Dummy_136545941174812', {}, 1000000), new Pow(E, new Mul([t, new Add([rational(-1, 2), new Mul([rational(1, 2), new Pow(rational(5), rational(1, 2))])])]))]), new Mul([new Dummy('Dummy_136545941174813', {}, 1000001), new Pow(E, new Mul([t, new Add([rational(-1, 2), new Mul([rational(-1, 2), new Pow(rational(5), rational(1, 2))])])]))])])]), [t]).args)).toBe('[C1*(-1/2 + sqrt(5)/2)*exp(t*(-1/2 + sqrt(5)/2)) + C2*(-sqrt(5)/2 - 1/2)*exp(t*(-sqrt(5)/2 - 1/2)), C1*exp(t*(-1/2 + sqrt(5)/2)) + C2*exp(t*(-sqrt(5)/2 - 1/2))]');
   });
-  it.fails("test_linodesolve:1932", () => {
+  it("test_linodesolve:1932", () => {
     const t = new Sym('t');
     // @ts-expect-error -- the public types reject the call as well
     expect(() => linodesolve(rational(1), t, { b: asInstance(Matrix.of([[new Add([rational(1), t])]]), Matrix) })).toThrow(RangeError);
   });
-  it.fails("test_linodesolve:1933", () => {
+  it("test_linodesolve:1933", () => {
     const [a, t] = symbols('a t');
     // @ts-expect-error -- the public types reject the call as well
     expect(() => linodesolve(a, t, { b: asInstance(Matrix.of([[new Add([asInstance(fn('log', [t], { evaluate: false }), Fn), asInstance(fn('sin', [t], { evaluate: false }), Fn)])]]), Matrix) })).toThrow(RangeError);
@@ -1612,12 +1612,12 @@ describe("sympy/solvers/ode/tests/test_systems.py", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => linodesolve(asInstance(Matrix.of([[new Add([rational(10), a])]]), Matrix), t, { b: new Mul([asInstance(fn('cos', [t], { evaluate: false }), Fn), asInstance(fn('log', [t], { evaluate: false }), Fn)]) })).toThrow(RangeError);
   });
-  it.fails("test_linodesolve:1938", () => {
+  it("test_linodesolve:1938", () => {
     const t = new Sym('t');
     // @ts-expect-error -- the public types reject the call as well
     expect(() => linodesolve(rational(7), t, { b: new Pow(t, rational(2)) })).toThrow(RangeError);
   });
-  it.fails("test_linodesolve:1939", () => {
+  it("test_linodesolve:1939", () => {
     const [a, t] = symbols('a t');
     // @ts-expect-error -- the public types reject the call as well
     expect(() => linodesolve(a, t, { b: new Add([asInstance(fn('log', [t], { evaluate: false }), Fn), asInstance(fn('sin', [t], { evaluate: false }), Fn)]) })).toThrow(RangeError);
@@ -1651,12 +1651,12 @@ describe("sympy/solvers/ode/tests/test_systems.py", () => {
     const t = new Sym('t');
     expect(sympyStr(constantRenumber(new Tuple([new Add([new Mul([rational(-1, 2), new Dummy('Dummy_136545941174848', {}, 1000000), new Pow(E, new Add([new Mul([rational(-1, 2), t]), new Mul([rational(1, 2), t, new Pow(rational(5), rational(1, 2))])]))]), new Mul([rational(-1, 2), new Dummy('Dummy_136545941174849', {}, 1000001), new Pow(E, new Add([new Mul([rational(-1, 2), t]), new Mul([rational(-1, 2), t, new Pow(rational(5), rational(1, 2))])]))]), new Mul([rational(1, 2), new Pow(rational(5), rational(1, 2)), new Dummy('Dummy_136545941174848', {}, 1000000), new Pow(E, new Add([new Mul([rational(-1, 2), t]), new Mul([rational(1, 2), t, new Pow(rational(5), rational(1, 2))])]))]), new Mul([rational(-1, 2), new Pow(rational(5), rational(1, 2)), new Dummy('Dummy_136545941174849', {}, 1000001), new Pow(E, new Add([new Mul([rational(-1, 2), t]), new Mul([rational(-1, 2), t, new Pow(rational(5), rational(1, 2))])]))])]), new Add([new Mul([new Dummy('Dummy_136545941174848', {}, 1000000), new Pow(E, new Add([new Mul([rational(-1, 2), t]), new Mul([rational(1, 2), t, new Pow(rational(5), rational(1, 2))])]))]), new Mul([new Dummy('Dummy_136545941174849', {}, 1000001), new Pow(E, new Add([new Mul([rational(-1, 2), t]), new Mul([rational(-1, 2), t, new Pow(rational(5), rational(1, 2))])]))])])]), [t]).args)).toBe('[-C1*exp(-t/2 + sqrt(5)*t/2)/2 + sqrt(5)*C1*exp(-t/2 + sqrt(5)*t/2)/2 - sqrt(5)*C2*exp(-sqrt(5)*t/2 - t/2)/2 - C2*exp(-sqrt(5)*t/2 - t/2)/2, C1*exp(-t/2 + sqrt(5)*t/2) + C2*exp(-sqrt(5)*t/2 - t/2)]');
   });
-  it.fails("test_linodesolve:1985", () => {
+  it("test_linodesolve:1985", () => {
     const t = new Sym('t');
     // @ts-expect-error -- the public types reject the call as well
     expect(() => linodesolve(new Add([rational(10), t]), t)).toThrow(RangeError);
   });
-  it.fails("test_linodesolve:1986", () => {
+  it("test_linodesolve:1986", () => {
     const [a, t] = symbols('a t');
     // @ts-expect-error -- the public types reject the call as well
     expect(() => linodesolve(new Mul([a, t]), t)).toThrow(RangeError);
@@ -1665,7 +1665,7 @@ describe("sympy/solvers/ode/tests/test_systems.py", () => {
     const t = new Sym('t');
     expect(() => linodesolve(Matrix.of([[rational(1)], [new Mul([rational(-1), t])]]), t, { B: Matrix.of([[t, new Mul([rational(1, 2), new Pow(t, rational(2))])], [new Mul([rational(-1, 2), new Pow(t, rational(2))]), t]]) })).toThrow(NonSquareMatrixError);
   });
-  it.fails("test_linodesolve:1991", () => {
+  it("test_linodesolve:1991", () => {
     const t = new Sym('t');
     // @ts-expect-error -- the public types reject the call as well
     expect(() => linodesolve(asInstance(Matrix.of([[rational(1), t], [new Mul([rational(-1), t]), rational(1)]]), Matrix), t, { B: rational(1) })).toThrow(RangeError);
@@ -1674,7 +1674,7 @@ describe("sympy/solvers/ode/tests/test_systems.py", () => {
     const t = new Sym('t');
     expect(() => linodesolve(Matrix.of([[t, t, t], [t, t, t], [t, t, t]]), t, { B: Matrix.of([[new Mul([rational(1, 2), new Pow(t, rational(2))]), new Mul([rational(1, 2), new Pow(t, rational(2))]), new Mul([rational(1, 2), new Pow(t, rational(2))])], [new Mul([rational(1, 2), new Pow(t, rational(2))]), new Mul([rational(1, 2), new Pow(t, rational(2))]), new Mul([rational(1, 2), new Pow(t, rational(2))])]]) })).toThrow(NonSquareMatrixError);
   });
-  it.fails("test_linodesolve:1996", () => {
+  it("test_linodesolve:1996", () => {
     const t = new Sym('t');
     // @ts-expect-error -- the public types reject the call as well
     expect(() => linodesolve(asInstance(Matrix.of([[t, t, t], [t, t, t], [t, t, t]]), Matrix), t, { B: rational(2) })).toThrow(RangeError);
@@ -1704,12 +1704,12 @@ describe("sympy/solvers/ode/tests/test_systems.py", () => {
     const t = new Sym('t');
     expect(() => linodesolve(Matrix.of([[t, rational(1)], [t, rational(-1)]]), t)).toThrow(NotImplementedError);
   });
-  it.fails("test_linodesolve:2017", () => {
+  it("test_linodesolve:2017", () => {
     const t = new Sym('t');
     // @ts-expect-error -- the public types reject the call as well
     expect(() => linodesolve(new Add([rational(10), t]), t, { b: asInstance(Matrix.of([[new Add([rational(1), t])]]), Matrix) })).toThrow(RangeError);
   });
-  it.fails("test_linodesolve:2018", () => {
+  it("test_linodesolve:2018", () => {
     const [a, t] = symbols('a t');
     // @ts-expect-error -- the public types reject the call as well
     expect(() => linodesolve(new Mul([a, t]), t, { b: asInstance(Matrix.of([[new Add([asInstance(fn('log', [t], { evaluate: false }), Fn), asInstance(fn('sin', [t], { evaluate: false }), Fn)])]]), Matrix) })).toThrow(RangeError);
@@ -1724,12 +1724,12 @@ describe("sympy/solvers/ode/tests/test_systems.py", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => linodesolve(asInstance(Matrix.of([[new Add([a, new Mul([rational(10), asInstance(fn('log', [t], { evaluate: false }), Fn)])])]]), Matrix), t, { b: new Mul([asInstance(fn('cos', [t], { evaluate: false }), Fn), asInstance(fn('log', [t], { evaluate: false }), Fn)]) })).toThrow(RangeError);
   });
-  it.fails("test_linodesolve:2023", () => {
+  it("test_linodesolve:2023", () => {
     const t = new Sym('t');
     // @ts-expect-error -- the public types reject the call as well
     expect(() => linodesolve(new Mul([rational(7), t]), t, { b: new Pow(t, rational(2)) })).toThrow(RangeError);
   });
-  it.fails("test_linodesolve:2024", () => {
+  it("test_linodesolve:2024", () => {
     const [a, t] = symbols('a t');
     // @ts-expect-error -- the public types reject the call as well
     expect(() => linodesolve(new Mul([a, new Pow(t, rational(2))]), t, { b: new Add([asInstance(fn('log', [t], { evaluate: false }), Fn), asInstance(fn('sin', [t], { evaluate: false }), Fn)]) })).toThrow(RangeError);
@@ -1802,7 +1802,7 @@ describe("sympy/solvers/ode/tests/test_systems.py", () => {
     const x = new Sym('x');
     expect(sympyStr(dsolveSystem([Relational(derivative(new AppliedUndef('f', [x]), [[x, 1]]), new Add([new AppliedUndef('f', [x]), new AppliedUndef('g', [x])]), '==', { evaluate: false }), Relational(derivative(new AppliedUndef('g', [x]), [[x, 1]]), new Add([new AppliedUndef('f', [x]), new AppliedUndef('g', [x])]), '==', { evaluate: false })], [new AppliedUndef('f', [x]), new AppliedUndef('g', [x])], x, undefined, { simplify: true, doit: true }))).toBe('[[Eq(f(x), -C1 + C2*exp(2*x)), Eq(g(x), C1 + C2*exp(2*x))]]');
   });
-  it.fails("test_dsolve_system:2284", () => {
+  it("test_dsolve_system:2284", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => dsolveSystem(rational(1))).toThrow(RangeError);
   });

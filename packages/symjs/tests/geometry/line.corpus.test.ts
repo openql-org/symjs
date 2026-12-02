@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { basicEq } from '../sympy-checks';
 import { Add, And, Circle, Float, Ge, GeometryError, Le, Line, Line2D, Line3D, Mod, Mul, Plane, Point, Point2D, Point3D, Pow, Rational, Ray, Ray2D, Ray3D, Relational, S, Segment, Segment2D, Segment3D, Sym, Undecidable, add, asEquation, exprEquals, fn, intersection, linearEqToMatrix, mul, oo, pi, piecewise, pprintUseUnicode, rational, solveSystem, symbols } from '../../src';
-import { asInstance, asItems, at, pyEquals, pyStr, sympyMatches, sympyStr } from '../sympy-str';
+import { asInstance, asItems, at, pyEquals, pyStr, pyTruthy, sympyMatches, sympyStr } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
 describe("doctests of sympy.geometry.line", () => {
@@ -1891,8 +1891,7 @@ describe("sympy/geometry/tests/test_line.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the printed result differs (false)
-  //   assert not l1.intersection(l2)
-  //   => False
-  it.todo("test_issue_12598:861");
+  it("test_issue_12598:861", () => {
+    expect(pyTruthy(Line2D(Point2D(rational(0), rational(0), { evaluate: false }), Point2D(rational(1), rational(1), { evaluate: false })).intersection(Segment2D(Point2D(Float.fromPrec({ man: -1n, exp: 0n }, 10), Float.fromPrec({ man: 1n, exp: 0n }, 10), { evaluate: false }), Point2D(Float.fromPrec({ man: -1n, exp: -1n }, 10), Float.fromPrec({ man: 1n, exp: -1n }, 10), { evaluate: false }))))).toBe(false);
+  });
 });

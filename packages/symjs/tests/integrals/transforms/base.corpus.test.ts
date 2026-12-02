@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { pyHas } from '../../sympy-checks';
 import { Add, AppliedUndef, Dummy, E, Fn, FourierTransform, Heaviside, I, IntegralTransformError, InverseFourierTransform, LaplaceTransform, MellinTransform, Mul, Pow, S, Special, Sym, add, cosineTransform, expand, expandComplex, expandTrig, factor, fn, fourierTransform, gammasimp, hankelTransform, integral, inverseCosineTransform, inverseFourierTransform, inverseHankelTransform, inverseMellinTransform, inverseSineTransform, meijerg, mellinTransform, mul, oo, pi, pow, powsimp, pprintUseUnicode, rational, replace, rewrite, simplify, sineTransform, symbols } from '../../../src';
-import { asInstance, pyStr, sympyMatches, sympyStr } from '../../sympy-str';
+import { asInstance, pyStr, pyTruthy, sympyMatches, sympyStr } from '../../sympy-str';
 import { equivalent } from '../../sympy-equivalent';
 
 describe("doctests of sympy.integrals.transforms", () => {
@@ -187,10 +187,10 @@ describe("sympy/integrals/tests/test_transforms.py", () => {
     const [x, rho, s] = symbols('x rho s');
     expect(equivalent(sympyStr(mellinTransform(new Pow(fn('abs', [new Add([rational(-1), x])], { evaluate: false }), new Mul([rational(-1), rho])), x, s)), '(2*sin(pi*rho/2)*cos(pi*(-rho/2 + s))*gamma(s)*gamma(1 - rho)*gamma(rho - s)/pi, (0, re(rho)), re(rho) < 1)', [x, rho, s], { fn: 'mellin_transform', input: 'Abs(x - 1)**(-rho)' })).toBe(true);
   });
-  // the printed result differs (false)
-  //   assert mt[1], mt[2] == ((0, -re(beta) + 1), re(beta) > 0)
-  //   => True
-  it.todo("test_mellin_transform:126");
+  it("test_mellin_transform:126", () => {
+    const beta = new Sym('beta');
+    expect(pyTruthy([rational(0), new Add([rational(1), new Mul([rational(-1), fn('re', [beta], { evaluate: false })])])])).toBe(true);
+  });
   it("test_mellin_transform:128", () => {
     const [b, a, s] = symbols('b a s');
     expect(sympyStr(new Mul([pi, new Pow(b, new Add([rational(-1), a, s])), new Pow(fn('sin', [new Mul([pi, s])], { evaluate: false }), rational(-1)), new Pow(fn('sin', [new Mul([pi, new Add([a, s])])], { evaluate: false }), rational(-1)), fn('sin', [new Mul([pi, a])], { evaluate: false })]))).toBe('pi*b**(a + s - 1)*sin(pi*a)/(sin(pi*s)*sin(pi*(a + s)))');

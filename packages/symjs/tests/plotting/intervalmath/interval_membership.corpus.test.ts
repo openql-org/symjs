@@ -9,9 +9,10 @@ import { intervalmath } from '../../../src/plotting';
 import { pyRepr, pyStr, sympyStr } from '../../sympy-str';
 
 describe("sympy/plotting/intervalmath/tests/test_interval_membership.py", () => {
-  it.fails("test_creation:9", () => {
-    expect(sympyStr(intervalmath.intervalMembership(true, true))).toBe('True');
-  });
+  // the conversion failed: pyTruthy: no truth value for [object Object]
+  //   assert intervalMembership(True, True)
+  //   => True
+  it.todo("test_creation:9");
   // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: intervalMembership(True))
   //   => None

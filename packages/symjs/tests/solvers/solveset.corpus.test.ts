@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { allClose, dumeq } from '../sympy-checks';
 import { Add, And, AppliedUndef, CRootOf, Complexes, ConditionSet, Contains, Dummy, E, Expr, FiniteSet, Float, Ge, I, ImageSet, IndexedBase, Integers, Le, Lt, Matrix, Mod, Mul, Naturals0, NonlinearError, NotImplementedError, Pow, ProductSet, Range, Rational, Reals, Rel, Relational, S, SetOp, Sym, Tuple, add, asEquation, atoms, cos, domainCheck, dummyEq, finiteSet, fn, freeSymbols, gaussJordanSolve, interval, invertComplex, invertReal, isZeroDimensional, linearCoeffs, linearEqToMatrix, linsolve, linsolveAugmented, mul, nfloat, nonlinsolve, oo, pi, piecewise, pow, pprint, pprintUseUnicode, rational, simplify, solve, solveDecomposition, solveSystem, solveset, solvesetComplex, solvesetReal, solvify, sub, subs, substitution, symbols, sympify, xreplace } from '../../src';
-import { asInstance, asItems, at, pyItems, pyLen, pySet, sympyMatches, sympyStr, text } from '../sympy-str';
+import { asInstance, asItems, at, pyItems, pyLen, pySet, pyTruthy, sympyMatches, sympyStr, text } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
 describe("doctests of sympy.solvers.solveset", () => {
@@ -726,7 +726,7 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
     const x = new Sym('x');
     expect(sympyStr(solveset(new Add([new Pow(rational(2), rational(1, 2)), new Pow(new Add([rational(1), new Pow(x, rational(1, 2))]), rational(2)), new Pow(new Add([rational(-1), new Pow(x, rational(1, 2))]), rational(2)), new Mul([rational(-2), new Pow(x, rational(2))])]), x, Reals))).toBe('{1/2 - sqrt(2*sqrt(2) + 5)/2, 1/2 + sqrt(2*sqrt(2) + 5)/2}');
   });
-  it.fails("test_garbage_input:395", () => {
+  it("test_garbage_input:395", () => {
     const y = new Sym('y');
     // @ts-expect-error -- the public types reject the call as well
     expect(() => solvesetReal([y], y)).toThrow(RangeError);
@@ -747,7 +747,7 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
     const x = new Sym('x', { real: true });
     expect(sympyStr(solvesetReal(x, new Pow(x, rational(2))))).toBe('EmptySet');
   });
-  it.fails("test_garbage_input:402", () => {
+  it("test_garbage_input:402", () => {
     const x = new Sym('x', { real: true });
     // @ts-expect-error -- the public types reject the call as well
     expect(() => solvesetComplex([x], x)).toThrow(RangeError);
@@ -756,7 +756,7 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
     const x = new Sym('x', { real: true });
     expect(sympyStr(solvesetComplex(x, pi))).toBe('EmptySet');
   });
-  it.fails("test_garbage_input:405", () => {
+  it("test_garbage_input:405", () => {
     const y = new Sym('y');
     const x = new Sym('x', { real: true });
     // @ts-expect-error -- the public types reject the call as well
@@ -766,7 +766,7 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
     const x = new Sym('x', { real: true });
     expect(() => solveset(new Add([rational(1), x]), Reals, Complexes)).toThrow(RangeError);
   });
-  it.fails("test_garbage_input:407", () => {
+  it("test_garbage_input:407", () => {
     const x = new Sym('x', { real: true });
     // @ts-expect-error -- the public types reject the call as well
     expect(() => solveset(new Add([rational(1), x]), x, rational(2))).toThrow(RangeError);
@@ -1218,22 +1218,22 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
     const [x, b, a] = symbols('x b a');
     expect(sympyStr(new ConditionSet(x, And(new Contains(b, interval(rational(0), oo, false, true)), new Contains(new Add([a, b]), interval(rational(0), oo, false, true)), new Contains(new Add([a, new Mul([rational(-1), b])]), interval(rational(0), oo, false, true))), finiteSet(new Add([rational(-3), a, b]), new Add([rational(-3), b, new Mul([rational(-1), a])]), new Add([rational(-3), a, new Mul([rational(-1), b])]), new Add([rational(-3), new Mul([rational(-1), a]), new Mul([rational(-1), b])]))))).toBe('ConditionSet(x, Contains(b, Interval(0, oo)) & Contains(a + b, Interval(0, oo)) & Contains(a - b, Interval(0, oo)), {-a - b - 3, -a + b - 3, a - b - 3, a + b - 3})');
   });
-  // the printed result differs (false)
-  //   assert not eqab.subs(x, si)
-  //   => False
-  it.todo("test_solve_abs:754");
-  // the printed result differs (false)
-  //   assert not eqab.subs(x, si)
-  //   => False
-  it.todo("test_solve_abs:754 (2)");
-  // the printed result differs (false)
-  //   assert not eqab.subs(x, si)
-  //   => False
-  it.todo("test_solve_abs:754 (3)");
-  // the printed result differs (false)
-  //   assert not eqab.subs(x, si)
-  //   => False
-  it.todo("test_solve_abs:754 (4)");
+  it("test_solve_abs:754", () => {
+    const x = new Sym('x');
+    expect(pyTruthy(new Add([rational(-1), fn('abs', [new Add([rational(-3), fn('abs', [new Add([rational(3), x])], { evaluate: false })])], { evaluate: false })]).subs(x, rational(-7)))).toBe(false);
+  });
+  it("test_solve_abs:754 (2)", () => {
+    const x = new Sym('x');
+    expect(pyTruthy(new Add([rational(-1), fn('abs', [new Add([rational(-3), fn('abs', [new Add([rational(3), x])], { evaluate: false })])], { evaluate: false })]).subs(x, rational(-5)))).toBe(false);
+  });
+  it("test_solve_abs:754 (3)", () => {
+    const x = new Sym('x');
+    expect(pyTruthy(new Add([rational(-1), fn('abs', [new Add([rational(-3), fn('abs', [new Add([rational(3), x])], { evaluate: false })])], { evaluate: false })]).subs(x, rational(-1)))).toBe(false);
+  });
+  it("test_solve_abs:754 (4)", () => {
+    const x = new Sym('x');
+    expect(pyTruthy(new Add([rational(-1), fn('abs', [new Add([rational(-3), fn('abs', [new Add([rational(3), x])], { evaluate: false })])], { evaluate: false })]).subs(x, rational(1)))).toBe(false);
+  });
   it.fails("test_solve_abs:755", () => {
     const x = new Sym('x');
     expect(sympyStr(dumeq(solveset(Relational(fn('sin', [fn('abs', [x], { evaluate: false })], { evaluate: false }), rational(1), '==', { evaluate: false }), x, Reals), finiteSet(rational(0))))).toBe('True');
@@ -2154,12 +2154,12 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
     const [x, y] = symbols('x y');
     expect(() => linearEqToMatrix([new Mul([x, y])], [x, y])).toThrow(NonlinearError);
   });
-  it.fails("test_linear_eq_to_matrix:1618", () => {
+  it("test_linear_eq_to_matrix:1618", () => {
     const x = new Sym('x');
     // @ts-expect-error -- the public types reject the call as well
     expect(() => linearEqToMatrix(true, x)).toThrow(RangeError);
   });
-  it.fails("test_linear_eq_to_matrix:1619", () => {
+  it("test_linear_eq_to_matrix:1619", () => {
     const x = new Sym('x');
     // @ts-expect-error -- the public types reject the call as well
     expect(() => linearEqToMatrix(false, x)).toThrow(RangeError);
@@ -2190,7 +2190,7 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => linearEqToMatrix([new Add([x, y])], new Set([y, x]))).toThrow(TypeError);
   });
-  it.fails("test_linear_eq_to_matrix:1639", () => {
+  it("test_linear_eq_to_matrix:1639", () => {
     const [x, y] = symbols('x y');
     // @ts-expect-error -- the public types reject the call as well
     expect(() => linearEqToMatrix(new Set([new Add([x, y])]), [x, y])).toThrow(RangeError);
@@ -2241,19 +2241,19 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
     const [x1, x3, x4, x2] = symbols('x1 x3 x4 x2');
     expect(() => linsolve([new Add([rational(-7), x1, x3, x4, new Mul([rational(2), x2])]), new Add([rational(-12), x1, new Mul([rational(-1), x4]), new Mul([rational(2), x2]), new Mul([rational(2), x3])]), new Add([rational(-4), new Mul([rational(2), x1]), new Mul([rational(4), x2]), new Mul([rational(6), x4])])], [])).toThrow(RangeError);
   });
-  it.fails("test_linsolve:1673", () => {
+  it("test_linsolve:1673", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => linsolve(new Dummy('x0', {}, 1000000))).toThrow(RangeError);
   });
-  it.fails("test_linsolve:1674", () => {
+  it("test_linsolve:1674", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => linsolve(new Dummy('x0', {}, 1000000), new Dummy('x1', {}, 1000001))).toThrow(RangeError);
   });
-  it.fails("test_linsolve:1675", () => {
+  it("test_linsolve:1675", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => linsolve([asInstance(Matrix.of([[rational(1), rational(2), rational(1), rational(1)], [rational(1), rational(2), rational(2), rational(-1)], [rational(2), rational(4), rational(0), rational(6)]]), Matrix)], new Dummy('x0', {}, 1000000), new Dummy('x1', {}, 1000001))).toThrow(RangeError);
   });
-  it.fails("test_linsolve:1676", () => {
+  it("test_linsolve:1676", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => linsolve(asInstance(Matrix.of([[rational(1), rational(2), rational(1), rational(1)], [rational(1), rational(2), rational(2), rational(-1)], [rational(2), rational(4), rational(0), rational(6)]]), Matrix), asInstance(Matrix.of([[rational(7)], [rational(12)], [rational(4)]]), Matrix), new Dummy('x0', {}, 1000000), new Dummy('x1', {}, 1000001))).toThrow(RangeError);
   });
@@ -3244,10 +3244,10 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
     const x = new Sym('x');
     expect(() => invertReal(new CRootOf(new Add([rational(-1), x, new Pow(x, rational(4))]), 2), rational(0), x)).toThrow(RangeError);
   });
-  // the printed result differs (false)
-  //   assert invert_real(x**2, number, x)
-  //   => True
-  it.todo("test_issue_14454:2789");
+  it("test_issue_14454:2789", () => {
+    const x = new Sym('x');
+    expect(pyTruthy(invertReal(new Pow(x, rational(2)), new CRootOf(new Add([rational(-1), x, new Pow(x, rational(4))]), 2), x))).toBe(true);
+  });
   it("test_issue_17882:2793", () => {
     const x = new Sym('x');
     expect(sympyStr(solveset(new Add([new Mul([rational(4, 3), new Pow(new Add([rational(-1), new Pow(x, rational(2))]), rational(-1, 3))]), new Mul([rational(-8, 9), new Pow(x, rational(2)), new Pow(new Add([rational(-1), new Pow(x, rational(2))]), rational(-4, 3))])]), x, Complexes))).toBe('{-sqrt(3), sqrt(3)}');

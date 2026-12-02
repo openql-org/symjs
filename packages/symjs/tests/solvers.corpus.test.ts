@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, AppliedUndef, E, Float, I, Lt, MPContext, Matrix, Mul, MutableDenseMatrix, Pow, Rational, Rel, Relational, Sym, add, constantRenumber, constantsimp, fn, integral, isInstance, mul, nsolve, parse, pi, piecewise, pow, rational, solve, symbols } from '../src';
-import { asInstance, asItems, at, pyEquals, sympyMatches, sympyStr } from './sympy-str';
+import { asInstance, asItems, at, pyEquals, pyTruthy, sympyMatches, sympyStr } from './sympy-str';
 
 describe("doctests of sympy.solvers", () => {
   it("solve(((x + 1)**5).expand(), x)", () => {
@@ -439,11 +439,10 @@ describe("sympy/solvers/tests/test_numeric.py", () => {
     v1.prec = 53;
     expect(sympyStr(v1.mpf({ man: 5566820900897591n, exp: -105n }).le(new Float(1e-8)))).toBe('True');
   });
-  // the printed result differs (false)
-  //   assert nsolve([Eq(
-  //           f1, 0), Eq(f2, 0), Eq(f3, 0)], [x, y, z], (1, 1, 1))
-  //   => True
-  it.todo("test_nsolve:67");
+  it("test_nsolve:67", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(pyTruthy(nsolve([Relational(new Add([new Mul([rational(-1), x]), new Mul([rational(2), y])]), rational(0), '==', { evaluate: false }), Relational(new Mul([new Pow(new Add([rational(4), x]), rational(-1)), new Add([new Pow(x, rational(2)), new Mul([rational(-4), y]), new Mul([x, new Add([rational(-2), new Pow(y, rational(2))])])])]), rational(0), '==', { evaluate: false }), Relational(new Mul([z, new Pow(new Add([new Pow(x, rational(2)), new Pow(y, rational(2))]), rational(1, 2))]), rational(0), '==', { evaluate: false })], [x, y, z], [rational(1), rational(1), rational(1)], {}))).toBe(true);
+  });
   it("test_nsolve:70", () => {
     expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -54n }, 53), new Float(1e-15)))).toBe('True');
   });

@@ -417,7 +417,7 @@ describe("sympy/core/tests/test_containers.py", () => {
   it("test_Dict:201", () => {
     expect(sympyStr(S.Zero)).toBe('0');
   });
-  // the printed result differs (false)
+  // the conversion failed: pyTruthy: no truth value for [object Object]
   //   assert Dict(d)
   //   => True
   it.todo("test_Dict:202");

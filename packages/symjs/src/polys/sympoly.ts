@@ -4417,6 +4417,8 @@ export function factor(ex: ExprLike, ...args: Variadic<Expr, FactorOptions>): Ex
   const [gens, given = {}] = splitVariadic(args, isExpr);
   const opts: FactorOptions = gens.length ? { ...given, gens } : given;
   const e = sympify(ex);
+  // a truth value or a logic operation is returned as it is (SymPy factor(False) is False)
+  if (e.kind === 'Bool' || e.kind === 'BoolOp') return e;
   if (e instanceof Concrete && e.kind2 === 'Sum') return factorConcreteSum(e, factor);
   if (e instanceof Rel) return new Rel(e.op, factor(e.lhs, opts), factor(e.rhs, opts));
   if (!e.args.length && !e.isCommutative) return e;
@@ -4437,7 +4439,8 @@ export function factor(ex: ExprLike, ...args: Variadic<Expr, FactorOptions>): Ex
     // SymPy deep=True: factor bottom up (keeping the products and powers), then the sums and products inside
     const sub = { ...opts, deep: false };
     const tryFactor = (t: Expr): Expr => {
-      if (t instanceof Fn || t.args.length === 0) return t;
+      // (a condition is not factored: its sides were factored before it)
+      if (t instanceof Fn || t.args.length === 0 || t.kind === 'Rel' || t.kind === 'BoolOp') return t;
       const opaque = new Map<string, [Expr, Expr]>();
       const visit = (e: Expr): void => {
         if (e instanceof Fn) {

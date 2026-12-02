@@ -170,6 +170,9 @@ describe('factor options', () => {
   });
   it('deep and fraction', () => {
     expect(F('sin(x**2 + 2*x + 1)', { deep: true })).toBe('sin((x + 1)**2)');
+    expect(F('False')).toBe('False');
+    // the conditions of a Piecewise stay as they are; their sides are factored
+    expect(F('Piecewise((x**2 - 1, (x > y**2 - 1) | (x < -1)), (0, True))', { deep: true })).toBe('Piecewise(((x - 1)*(x + 1), (x < -1) | (x > (y - 1)*(y + 1))), (0, True))');
     expect(F('exp(x - y)*(x + 1)', { deep: true })).toBe('(x + 1)*exp(x)*exp(-y)');
     expect(F('exp(x - y)*(x + 1)', { deep: true, fraction: false })).toBe('(x + 1)*exp(x)*exp(-y)');
     expect(F('sin(x**2 + 2*x + 1)', { deep: true, fraction: false })).toBe('sin((x + 1)**2)');

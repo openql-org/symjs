@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { allClose, complexClose, isInstanceOf } from '../sympy-checks';
 import { Add, AlgebraicNumber, AppliedFunction, AppliedUndef, CRootOf, CoordSys3D, DefinedFunctionCall, Dummy, E, Eq, Expr, Float, Fn, I, ITE, Idx, IndexedBase, Integral, Lambda, Le, Lt, MPContext, Matrix, MatrixSymbol, Mod, Mul, Pow, PrecisionExhausted, Product, Rational, Reals, Relational, S, SetOp, Sum, Sym, add, assocLegendre, comp, complexAccuracy, derivative, doit, evalf, evalfPrec, evalfRaw, expandLog, fastlog, finiteSet, fn, getIntegerPart, integral, isAdd, isEven, isInstance, isMul, isPow, lambdastr, lambdify, mul, nan, nfloat, oo, parse, pi, piecewise, pow, pprintUseUnicode, pureComplex, rational, rebuild, round, scaledZero, simplify, srepr, sstr, subs, symbols, unchanged, xreplace, zoo } from '../../src';
-import { asInstance, at, pyEquals, pyLen, pyStr, sympyMatches, sympyStr, text } from '../sympy-str';
+import { asInstance, at, pyEquals, pyLen, pyStr, pyTruthy, sympyMatches, sympyStr, text } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
 describe("doctests of sympy.core.evalf", () => {
@@ -1203,445 +1203,336 @@ describe("sympy/core/tests/test_evalf.py", () => {
   //   raises(ValueError, lambda: scaled_zero((1, 5, 1, 3)))
   //   => None
   it.todo("test_scaled_zero:489");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (2)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (3)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (4)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (5)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (6)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (7)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (8)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (9)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (10)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (11)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (12)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (13)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (14)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (15)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (16)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (17)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (18)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (19)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (20)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (21)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (22)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (23)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (24)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (25)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (26)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (27)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (28)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (29)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (30)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (31)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (32)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (33)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (34)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (35)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (36)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (37)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (38)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (39)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (40)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (41)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (42)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (43)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (44)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (45)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (46)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (47)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (48)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (49)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (50)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (51)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (52)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (53)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (54)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (55)");
-  it.fails("test_chop_value:494 (56)", () => {
-    expect(sympyStr(rational(1).evalf(15, { chop: 1 }))).toBe('False');
+  it("test_chop_value:494", () => {
+    expect(pyTruthy(rational(1, 500000000000000000000000000n).evalf(15, { chop: 1e-27 }))).toBe(true);
   });
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (57)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (58)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (59)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (60)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (61)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (62)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (63)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (64)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (65)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (66)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (67)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (68)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (69)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (70)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (71)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (72)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (73)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (74)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (75)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (76)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (77)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (78)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (79)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (80)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (81)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (82)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (83)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (84)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (85)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (86)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (87)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (88)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (89)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (90)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (91)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (92)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (93)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (94)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (95)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (96)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (97)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (98)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (99)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (100)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (101)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (102)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (103)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (104)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (105)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (106)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (107)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (108)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => True
-  it.todo("test_chop_value:494 (109)");
-  // the printed result differs (false)
-  //   assert (Pow(10, i)*2).n(chop=10**i) and not (Pow(10, i)).n(chop=10**i)
-  //   => False
-  it.todo("test_chop_value:494 (110)");
+  it("test_chop_value:494 (2)", () => {
+    expect(pyTruthy(rational(1, 1000000000000000000000000000n).evalf(15, { chop: 1e-27 }))).toBe(false);
+  });
+  it("test_chop_value:494 (3)", () => {
+    expect(pyTruthy(rational(1, 50000000000000000000000000n).evalf(15, { chop: 1e-26 }))).toBe(true);
+  });
+  it("test_chop_value:494 (4)", () => {
+    expect(pyTruthy(rational(1, 100000000000000000000000000n).evalf(15, { chop: 1e-26 }))).toBe(false);
+  });
+  it("test_chop_value:494 (5)", () => {
+    expect(pyTruthy(rational(1, 5000000000000000000000000n).evalf(15, { chop: 1e-25 }))).toBe(true);
+  });
+  it("test_chop_value:494 (6)", () => {
+    expect(pyTruthy(rational(1, 10000000000000000000000000n).evalf(15, { chop: 1e-25 }))).toBe(false);
+  });
+  it("test_chop_value:494 (7)", () => {
+    expect(pyTruthy(rational(1, 500000000000000000000000n).evalf(15, { chop: 1e-24 }))).toBe(true);
+  });
+  it("test_chop_value:494 (8)", () => {
+    expect(pyTruthy(rational(1, 1000000000000000000000000n).evalf(15, { chop: 1e-24 }))).toBe(false);
+  });
+  it("test_chop_value:494 (9)", () => {
+    expect(pyTruthy(rational(1, 50000000000000000000000n).evalf(15, { chop: 1e-23 }))).toBe(true);
+  });
+  it("test_chop_value:494 (10)", () => {
+    expect(pyTruthy(rational(1, 100000000000000000000000n).evalf(15, { chop: 1e-23 }))).toBe(false);
+  });
+  it("test_chop_value:494 (11)", () => {
+    expect(pyTruthy(rational(1, 5000000000000000000000n).evalf(15, { chop: 1e-22 }))).toBe(true);
+  });
+  it("test_chop_value:494 (12)", () => {
+    expect(pyTruthy(rational(1, 10000000000000000000000n).evalf(15, { chop: 1e-22 }))).toBe(false);
+  });
+  it("test_chop_value:494 (13)", () => {
+    expect(pyTruthy(rational(1, 500000000000000000000n).evalf(15, { chop: 1e-21 }))).toBe(true);
+  });
+  it("test_chop_value:494 (14)", () => {
+    expect(pyTruthy(rational(1, 1000000000000000000000n).evalf(15, { chop: 1e-21 }))).toBe(false);
+  });
+  it("test_chop_value:494 (15)", () => {
+    expect(pyTruthy(rational(1, 50000000000000000000n).evalf(15, { chop: 1e-20 }))).toBe(true);
+  });
+  it("test_chop_value:494 (16)", () => {
+    expect(pyTruthy(rational(1, 100000000000000000000n).evalf(15, { chop: 1e-20 }))).toBe(false);
+  });
+  it("test_chop_value:494 (17)", () => {
+    expect(pyTruthy(rational(1, 5000000000000000000n).evalf(15, { chop: 1e-19 }))).toBe(true);
+  });
+  it("test_chop_value:494 (18)", () => {
+    expect(pyTruthy(rational(1, 10000000000000000000n).evalf(15, { chop: 1e-19 }))).toBe(false);
+  });
+  it("test_chop_value:494 (19)", () => {
+    expect(pyTruthy(rational(1, 500000000000000000n).evalf(15, { chop: 1e-18 }))).toBe(true);
+  });
+  it("test_chop_value:494 (20)", () => {
+    expect(pyTruthy(rational(1, 1000000000000000000n).evalf(15, { chop: 1e-18 }))).toBe(false);
+  });
+  it("test_chop_value:494 (21)", () => {
+    expect(pyTruthy(rational(1, 50000000000000000n).evalf(15, { chop: 1e-17 }))).toBe(true);
+  });
+  it("test_chop_value:494 (22)", () => {
+    expect(pyTruthy(rational(1, 100000000000000000n).evalf(15, { chop: 1e-17 }))).toBe(false);
+  });
+  it("test_chop_value:494 (23)", () => {
+    expect(pyTruthy(rational(1, 5000000000000000).evalf(15, { chop: 1e-16 }))).toBe(true);
+  });
+  it("test_chop_value:494 (24)", () => {
+    expect(pyTruthy(rational(1, 10000000000000000n).evalf(15, { chop: 1e-16 }))).toBe(false);
+  });
+  it("test_chop_value:494 (25)", () => {
+    expect(pyTruthy(rational(1, 500000000000000).evalf(15, { chop: 1e-15 }))).toBe(true);
+  });
+  it("test_chop_value:494 (26)", () => {
+    expect(pyTruthy(rational(1, 1000000000000000).evalf(15, { chop: 1e-15 }))).toBe(false);
+  });
+  it("test_chop_value:494 (27)", () => {
+    expect(pyTruthy(rational(1, 50000000000000).evalf(15, { chop: 1e-14 }))).toBe(true);
+  });
+  it("test_chop_value:494 (28)", () => {
+    expect(pyTruthy(rational(1, 100000000000000).evalf(15, { chop: 1e-14 }))).toBe(false);
+  });
+  it("test_chop_value:494 (29)", () => {
+    expect(pyTruthy(rational(1, 5000000000000).evalf(15, { chop: 1e-13 }))).toBe(true);
+  });
+  it("test_chop_value:494 (30)", () => {
+    expect(pyTruthy(rational(1, 10000000000000).evalf(15, { chop: 1e-13 }))).toBe(false);
+  });
+  it("test_chop_value:494 (31)", () => {
+    expect(pyTruthy(rational(1, 500000000000).evalf(15, { chop: 1e-12 }))).toBe(true);
+  });
+  it("test_chop_value:494 (32)", () => {
+    expect(pyTruthy(rational(1, 1000000000000).evalf(15, { chop: 1e-12 }))).toBe(false);
+  });
+  it("test_chop_value:494 (33)", () => {
+    expect(pyTruthy(rational(1, 50000000000).evalf(15, { chop: 1e-11 }))).toBe(true);
+  });
+  it("test_chop_value:494 (34)", () => {
+    expect(pyTruthy(rational(1, 100000000000).evalf(15, { chop: 1e-11 }))).toBe(false);
+  });
+  it("test_chop_value:494 (35)", () => {
+    expect(pyTruthy(rational(1, 5000000000).evalf(15, { chop: 1e-10 }))).toBe(true);
+  });
+  it("test_chop_value:494 (36)", () => {
+    expect(pyTruthy(rational(1, 10000000000).evalf(15, { chop: 1e-10 }))).toBe(false);
+  });
+  it("test_chop_value:494 (37)", () => {
+    expect(pyTruthy(rational(1, 500000000).evalf(15, { chop: 1e-9 }))).toBe(true);
+  });
+  it("test_chop_value:494 (38)", () => {
+    expect(pyTruthy(rational(1, 1000000000).evalf(15, { chop: 1e-9 }))).toBe(false);
+  });
+  it("test_chop_value:494 (39)", () => {
+    expect(pyTruthy(rational(1, 50000000).evalf(15, { chop: 1e-8 }))).toBe(true);
+  });
+  it("test_chop_value:494 (40)", () => {
+    expect(pyTruthy(rational(1, 100000000).evalf(15, { chop: 1e-8 }))).toBe(false);
+  });
+  it("test_chop_value:494 (41)", () => {
+    expect(pyTruthy(rational(1, 5000000).evalf(15, { chop: 1e-7 }))).toBe(true);
+  });
+  it("test_chop_value:494 (42)", () => {
+    expect(pyTruthy(rational(1, 10000000).evalf(15, { chop: 1e-7 }))).toBe(false);
+  });
+  it("test_chop_value:494 (43)", () => {
+    expect(pyTruthy(rational(1, 500000).evalf(15, { chop: 0.000001 }))).toBe(true);
+  });
+  it("test_chop_value:494 (44)", () => {
+    expect(pyTruthy(rational(1, 1000000).evalf(15, { chop: 0.000001 }))).toBe(false);
+  });
+  it("test_chop_value:494 (45)", () => {
+    expect(pyTruthy(rational(1, 50000).evalf(15, { chop: 0.00001 }))).toBe(true);
+  });
+  it("test_chop_value:494 (46)", () => {
+    expect(pyTruthy(rational(1, 100000).evalf(15, { chop: 0.00001 }))).toBe(false);
+  });
+  it("test_chop_value:494 (47)", () => {
+    expect(pyTruthy(rational(1, 5000).evalf(15, { chop: 0.0001 }))).toBe(true);
+  });
+  it("test_chop_value:494 (48)", () => {
+    expect(pyTruthy(rational(1, 10000).evalf(15, { chop: 0.0001 }))).toBe(false);
+  });
+  it("test_chop_value:494 (49)", () => {
+    expect(pyTruthy(rational(1, 500).evalf(15, { chop: 0.001 }))).toBe(true);
+  });
+  it("test_chop_value:494 (50)", () => {
+    expect(pyTruthy(rational(1, 1000).evalf(15, { chop: 0.001 }))).toBe(false);
+  });
+  it("test_chop_value:494 (51)", () => {
+    expect(pyTruthy(rational(1, 50).evalf(15, { chop: 0.01 }))).toBe(true);
+  });
+  it("test_chop_value:494 (52)", () => {
+    expect(pyTruthy(rational(1, 100).evalf(15, { chop: 0.01 }))).toBe(false);
+  });
+  it("test_chop_value:494 (53)", () => {
+    expect(pyTruthy(rational(1, 5).evalf(15, { chop: 0.1 }))).toBe(true);
+  });
+  it("test_chop_value:494 (54)", () => {
+    expect(pyTruthy(rational(1, 10).evalf(15, { chop: 0.1 }))).toBe(false);
+  });
+  it("test_chop_value:494 (55)", () => {
+    expect(pyTruthy(rational(2).evalf(15, { chop: 1 }))).toBe(true);
+  });
+  it.fails("test_chop_value:494 (56)", () => {
+    expect(pyTruthy(rational(1).evalf(15, { chop: 1 }))).toBe(false);
+  });
+  it("test_chop_value:494 (57)", () => {
+    expect(pyTruthy(rational(20).evalf(15, { chop: 10 }))).toBe(true);
+  });
+  it("test_chop_value:494 (58)", () => {
+    expect(pyTruthy(rational(10).evalf(15, { chop: 10 }))).toBe(false);
+  });
+  it("test_chop_value:494 (59)", () => {
+    expect(pyTruthy(rational(200).evalf(15, { chop: 100 }))).toBe(true);
+  });
+  it("test_chop_value:494 (60)", () => {
+    expect(pyTruthy(rational(100).evalf(15, { chop: 100 }))).toBe(false);
+  });
+  it("test_chop_value:494 (61)", () => {
+    expect(pyTruthy(rational(2000).evalf(15, { chop: 1000 }))).toBe(true);
+  });
+  it("test_chop_value:494 (62)", () => {
+    expect(pyTruthy(rational(1000).evalf(15, { chop: 1000 }))).toBe(false);
+  });
+  it("test_chop_value:494 (63)", () => {
+    expect(pyTruthy(rational(20000).evalf(15, { chop: 10000 }))).toBe(true);
+  });
+  it("test_chop_value:494 (64)", () => {
+    expect(pyTruthy(rational(10000).evalf(15, { chop: 10000 }))).toBe(false);
+  });
+  it("test_chop_value:494 (65)", () => {
+    expect(pyTruthy(rational(200000).evalf(15, { chop: 100000 }))).toBe(true);
+  });
+  it("test_chop_value:494 (66)", () => {
+    expect(pyTruthy(rational(100000).evalf(15, { chop: 100000 }))).toBe(false);
+  });
+  it("test_chop_value:494 (67)", () => {
+    expect(pyTruthy(rational(2000000).evalf(15, { chop: 1000000 }))).toBe(true);
+  });
+  it("test_chop_value:494 (68)", () => {
+    expect(pyTruthy(rational(1000000).evalf(15, { chop: 1000000 }))).toBe(false);
+  });
+  it("test_chop_value:494 (69)", () => {
+    expect(pyTruthy(rational(20000000).evalf(15, { chop: 10000000 }))).toBe(true);
+  });
+  it("test_chop_value:494 (70)", () => {
+    expect(pyTruthy(rational(10000000).evalf(15, { chop: 10000000 }))).toBe(false);
+  });
+  it("test_chop_value:494 (71)", () => {
+    expect(pyTruthy(rational(200000000).evalf(15, { chop: 100000000 }))).toBe(true);
+  });
+  it("test_chop_value:494 (72)", () => {
+    expect(pyTruthy(rational(100000000).evalf(15, { chop: 100000000 }))).toBe(false);
+  });
+  it("test_chop_value:494 (73)", () => {
+    expect(pyTruthy(rational(2000000000).evalf(15, { chop: 1000000000 }))).toBe(true);
+  });
+  it("test_chop_value:494 (74)", () => {
+    expect(pyTruthy(rational(1000000000).evalf(15, { chop: 1000000000 }))).toBe(false);
+  });
+  it("test_chop_value:494 (75)", () => {
+    expect(pyTruthy(rational(20000000000).evalf(15, { chop: 10000000000 }))).toBe(true);
+  });
+  it("test_chop_value:494 (76)", () => {
+    expect(pyTruthy(rational(10000000000).evalf(15, { chop: 10000000000 }))).toBe(false);
+  });
+  it("test_chop_value:494 (77)", () => {
+    expect(pyTruthy(rational(200000000000).evalf(15, { chop: 100000000000 }))).toBe(true);
+  });
+  it("test_chop_value:494 (78)", () => {
+    expect(pyTruthy(rational(100000000000).evalf(15, { chop: 100000000000 }))).toBe(false);
+  });
+  it("test_chop_value:494 (79)", () => {
+    expect(pyTruthy(rational(2000000000000).evalf(15, { chop: 1000000000000 }))).toBe(true);
+  });
+  it("test_chop_value:494 (80)", () => {
+    expect(pyTruthy(rational(1000000000000).evalf(15, { chop: 1000000000000 }))).toBe(false);
+  });
+  it("test_chop_value:494 (81)", () => {
+    expect(pyTruthy(rational(20000000000000).evalf(15, { chop: 10000000000000 }))).toBe(true);
+  });
+  it("test_chop_value:494 (82)", () => {
+    expect(pyTruthy(rational(10000000000000).evalf(15, { chop: 10000000000000 }))).toBe(false);
+  });
+  it("test_chop_value:494 (83)", () => {
+    expect(pyTruthy(rational(200000000000000).evalf(15, { chop: 100000000000000 }))).toBe(true);
+  });
+  it("test_chop_value:494 (84)", () => {
+    expect(pyTruthy(rational(100000000000000).evalf(15, { chop: 100000000000000 }))).toBe(false);
+  });
+  it("test_chop_value:494 (85)", () => {
+    expect(pyTruthy(rational(2000000000000000).evalf(15, { chop: 1000000000000000 }))).toBe(true);
+  });
+  it("test_chop_value:494 (86)", () => {
+    expect(pyTruthy(rational(1000000000000000).evalf(15, { chop: 1000000000000000 }))).toBe(false);
+  });
+  it("test_chop_value:494 (87)", () => {
+    expect(pyTruthy(rational(20000000000000000n).evalf(15, { chop: 10000000000000000 }))).toBe(true);
+  });
+  it("test_chop_value:494 (88)", () => {
+    expect(pyTruthy(rational(10000000000000000n).evalf(15, { chop: 10000000000000000 }))).toBe(false);
+  });
+  it("test_chop_value:494 (89)", () => {
+    expect(pyTruthy(rational(200000000000000000n).evalf(15, { chop: 100000000000000000 }))).toBe(true);
+  });
+  it("test_chop_value:494 (90)", () => {
+    expect(pyTruthy(rational(100000000000000000n).evalf(15, { chop: 100000000000000000 }))).toBe(false);
+  });
+  it("test_chop_value:494 (91)", () => {
+    expect(pyTruthy(rational(2000000000000000000n).evalf(15, { chop: 1000000000000000000 }))).toBe(true);
+  });
+  it("test_chop_value:494 (92)", () => {
+    expect(pyTruthy(rational(1000000000000000000n).evalf(15, { chop: 1000000000000000000 }))).toBe(false);
+  });
+  it("test_chop_value:494 (93)", () => {
+    expect(pyTruthy(rational(20000000000000000000n).evalf(15, { chop: 10000000000000000000 }))).toBe(true);
+  });
+  it("test_chop_value:494 (94)", () => {
+    expect(pyTruthy(rational(10000000000000000000n).evalf(15, { chop: 10000000000000000000 }))).toBe(false);
+  });
+  it("test_chop_value:494 (95)", () => {
+    expect(pyTruthy(rational(200000000000000000000n).evalf(15, { chop: 100000000000000000000 }))).toBe(true);
+  });
+  it("test_chop_value:494 (96)", () => {
+    expect(pyTruthy(rational(100000000000000000000n).evalf(15, { chop: 100000000000000000000 }))).toBe(false);
+  });
+  it("test_chop_value:494 (97)", () => {
+    expect(pyTruthy(rational(2000000000000000000000n).evalf(15, { chop: 1e+21 }))).toBe(true);
+  });
+  it("test_chop_value:494 (98)", () => {
+    expect(pyTruthy(rational(1000000000000000000000n).evalf(15, { chop: 1e+21 }))).toBe(false);
+  });
+  it("test_chop_value:494 (99)", () => {
+    expect(pyTruthy(rational(20000000000000000000000n).evalf(15, { chop: 1e+22 }))).toBe(true);
+  });
+  it("test_chop_value:494 (100)", () => {
+    expect(pyTruthy(rational(10000000000000000000000n).evalf(15, { chop: 1e+22 }))).toBe(false);
+  });
+  it("test_chop_value:494 (101)", () => {
+    expect(pyTruthy(rational(200000000000000000000000n).evalf(15, { chop: 1e+23 }))).toBe(true);
+  });
+  it("test_chop_value:494 (102)", () => {
+    expect(pyTruthy(rational(100000000000000000000000n).evalf(15, { chop: 1e+23 }))).toBe(false);
+  });
+  it("test_chop_value:494 (103)", () => {
+    expect(pyTruthy(rational(2000000000000000000000000n).evalf(15, { chop: 1e+24 }))).toBe(true);
+  });
+  it("test_chop_value:494 (104)", () => {
+    expect(pyTruthy(rational(1000000000000000000000000n).evalf(15, { chop: 1e+24 }))).toBe(false);
+  });
+  it("test_chop_value:494 (105)", () => {
+    expect(pyTruthy(rational(20000000000000000000000000n).evalf(15, { chop: 1e+25 }))).toBe(true);
+  });
+  it("test_chop_value:494 (106)", () => {
+    expect(pyTruthy(rational(10000000000000000000000000n).evalf(15, { chop: 1e+25 }))).toBe(false);
+  });
+  it("test_chop_value:494 (107)", () => {
+    expect(pyTruthy(rational(200000000000000000000000000n).evalf(15, { chop: 1e+26 }))).toBe(true);
+  });
+  it("test_chop_value:494 (108)", () => {
+    expect(pyTruthy(rational(100000000000000000000000000n).evalf(15, { chop: 1e+26 }))).toBe(false);
+  });
+  it("test_chop_value:494 (109)", () => {
+    expect(pyTruthy(rational(2000000000000000000000000000n).evalf(15, { chop: 1e+27 }))).toBe(true);
+  });
+  it("test_chop_value:494 (110)", () => {
+    expect(pyTruthy(rational(1000000000000000000000000000n).evalf(15, { chop: 1e+27 }))).toBe(false);
+  });
   // the printed result differs (false)
   //   assert oo.evalf(chop=True) == inf
   //   => +inf

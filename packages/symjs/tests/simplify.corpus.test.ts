@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, AppliedUndef, CRootOf, Dummy, E, Float, Ge, Hyper_Function, ITE, Idx, ImmutableDenseMatrix, ImmutableSparseMatrix, IndexedBase, Inverse, Lt, MatAdd, MatMul, MatPow, Matrix, MatrixElement, MatrixSymbol, Mul, MutableDenseMatrix, MutableSparseMatrix, O, Pow, Relational, Subs, Sym, Transpose, Tuple, UnevaluatedExpr, cse, cseSeparate, fn, freeSymbols, isAdd, isMul, jacobian, meijerg, parse, piecewise, postprocessForCse, preprocessForCse, rational, signsimp, simplify, slice, subPost, subPre, subs, symbol, symbols, trigsimp } from '../src';
-import { at, pyEquals, pyLen, sympyMatches, sympyStr } from './sympy-str';
+import { at, pyEquals, pyLen, pyTruthy, sympyMatches, sympyStr } from './sympy-str';
 import { equivalent } from './sympy-equivalent';
 
 describe("sympy/simplify/tests/test_cse.py", () => {
@@ -367,14 +367,12 @@ describe("sympy/simplify/tests/test_cse.py", () => {
   it("test_cse_MatrixExpr:372", () => {
     expect(pyLen(at(cse([MatMul(Inverse(new MatrixSymbol('A', rational(3), rational(3)), rational(-1)), Inverse(Transpose(new MatrixSymbol('A', rational(3), rational(3))), rational(-1)), new MatrixSymbol('A', rational(3), rational(3)), new MatrixSymbol('y', rational(3), rational(1))), MatMul(Transpose(new MatrixSymbol('A', rational(3), rational(3))), MatPow(new MatrixSymbol('A', rational(3), rational(3)), rational(2)), new MatrixSymbol('y', rational(3), rational(1)))]), 0)) > 0).toBe(true);
   });
-  // the printed result differs (false)
-  //   assert replacements
-  //   => True
-  it.todo("test_cse_MatrixExpr:375");
-  // the printed result differs (false)
-  //   assert replacements
-  //   => True
-  it.todo("test_cse_MatrixExpr:378");
+  it("test_cse_MatrixExpr:375", () => {
+    expect(pyTruthy(at(cse([MatAdd(MatMul(Transpose(new MatrixSymbol('A', rational(3), rational(3))), MatPow(new MatrixSymbol('A', rational(3), rational(3)), rational(2)), new MatrixSymbol('y', rational(3), rational(1))), MatMul(Inverse(new MatrixSymbol('A', rational(3), rational(3)), rational(-1)), Inverse(Transpose(new MatrixSymbol('A', rational(3), rational(3))), rational(-1)), new MatrixSymbol('A', rational(3), rational(3)), new MatrixSymbol('y', rational(3), rational(1)))), MatMul(Inverse(new MatrixSymbol('A', rational(3), rational(3)), rational(-1)), Inverse(Transpose(new MatrixSymbol('A', rational(3), rational(3))), rational(-1)), new MatrixSymbol('A', rational(3), rational(3)), new MatrixSymbol('y', rational(3), rational(1)))]), 0))).toBe(true);
+  });
+  it("test_cse_MatrixExpr:378", () => {
+    expect(pyTruthy(at(cse([MatPow(new MatrixSymbol('A', rational(3), rational(3)), rational(2)), MatAdd(MatPow(new MatrixSymbol('A', rational(3), rational(3)), rational(2)), new MatrixSymbol('A', rational(3), rational(3)))]), 0))).toBe(true);
+  });
   it("test_Piecewise:386", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyMatches(cse(piecewise([new Add([new Mul([rational(-1), z]), new Mul([x, y])]), Relational(y, rational(0), '==', { evaluate: false })], [new Add([new Mul([rational(-1), z]), new Mul([rational(-1), x, y])]), true], { evaluate: false })), '([(x0, x*y)], [Piecewise((x0 - z, Eq(y, 0)), (-x0 - z, True))])')).toBe(true);

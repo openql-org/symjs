@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { iterdicteq, testUnify, unifyResultsEqual } from './sympy-checks';
 import { Add, And, Basic, Compound, Expr, MatrixSymbol, Mul, Pow, Rational, Rel, Relational, Str, Sym, Variable, finiteSet, fn, rational, symbols, unify, usympy } from '../src';
-import { pyItems, pySet, sympyMatches, sympyStr } from './sympy-str';
+import { pyItems, pySet, pyTruthy, sympyMatches, sympyStr } from './sympy-str';
 
 describe("sympy/unify/tests/test_sympy.py", () => {
   it("test_deconstruct:16", () => {
@@ -118,10 +118,10 @@ describe("sympy/unify/tests/test_sympy.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(usympy.isCommutative(usympy.deconstruct(new Pow(x, y))))).toBe('None');
   });
-  // the printed result differs (false)
-  //   assert next(unify(eq, pat, variables=(a,b,c,d)))
-  //   => True
-  it.todo("test_commutative_in_commutative:162");
+  it("test_commutative_in_commutative:162", () => {
+    const [a, b, c, d] = symbols('a b c d');
+    expect(pyTruthy(unify(new Add([new Mul([rational(4), fn('cos', [rational(3)], { evaluate: false }), fn('cos', [rational(4)], { evaluate: false })]), new Mul([fn('sin', [rational(3)], { evaluate: false }), fn('sin', [rational(4)], { evaluate: false }), fn('sin', [rational(5)], { evaluate: false })])]), new Add([new Mul([a, fn('cos', [b], { evaluate: false }), fn('cos', [c], { evaluate: false })]), new Mul([d, fn('sin', [b], { evaluate: false }), fn('sin', [c], { evaluate: false })])]), null, [a, b, c, d]).next().value)).toBe(true);
+  });
 });
 
 describe("sympy/unify/tests/test_unify.py", () => {

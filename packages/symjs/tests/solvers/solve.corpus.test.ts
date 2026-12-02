@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { guessSolveStrategy, unradCheck } from '../sympy-checks';
 import { Add, And, AppliedUndef, BoolAtom, CRootOf, Constant, Derivative, Dummy, E, Expr, Float, Fn, I, ImmutableDenseMatrix, Indexed, IndexedBase, LambertW, Lt, MatAdd, MatMul, Matrix, MatrixSymbol, Mod, Mul, MutableDenseMatrix, MutableSparseMatrix, Not, NotImplementedError, Or, Poly, Pow, Rational, Rel, Relational, S, Sym, TableForm, Transpose, UndefFn, Wild, add, asEquation, asNumerDenom, checksol, comp, countOps, denoms, derivative, detMinor, detPerm, evalf, expand, fn, integral, invertEquation, isFloat, isLinearSolveSystem, isNumber, isRational, limit, linearEqToMatrix, linsolveAugmented, mul, nan, nfloat, nsolve, oo, ordered, parse, pi, piecewise, pow, pprintUseUnicode, rational, recastToSymbols, reduceInequalities, simplify, solve, solveComplexComponents, solveForSymbols, solveLinear, solveRelation, solveSystem, solveUndeterminedCoeffs, solveVariables, sortKey, subs, symbols, unrad, xreplace } from '../../src';
-import { asInstance, asItems, at, pyItems, pyLen, pySet, pyStr, sympyMatches, sympyStr, text } from '../sympy-str';
+import { asInstance, asItems, at, pyItems, pyLen, pySet, pyStr, pyTruthy, sympyMatches, sympyStr, text } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
 describe("doctests of sympy.solvers.solvers", () => {
@@ -1637,11 +1637,11 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const [x, y] = symbols('x y');
     expect(() => solve(new Add([new Mul([rational(-1), new AppliedUndef('f', [new Add([rational(2), new Mul([rational(-1), x])]), rational(2)])]), new AppliedUndef('f', [x, y])]), x, { check: true, implicit: false, simplify: true, cubics: true })).toThrow(NotImplementedError);
   });
-  it.fails("test_solve_transcendental:616", () => {
+  it("test_solve_transcendental:616", () => {
     const [x, y] = symbols('x y');
     expect(() => solve(new Add([new Mul([rational(-1), new AppliedUndef('f', [new Add([rational(1), new Mul([rational(-1), x])])])]), new AppliedUndef('f', [x, y])]), x, { check: true, implicit: false, simplify: true, cubics: true })).toThrow(RangeError);
   });
-  it.fails("test_solve_transcendental:617", () => {
+  it("test_solve_transcendental:617", () => {
     const [x, y] = symbols('x y');
     expect(() => solve(new Add([new Mul([rational(-1), new AppliedUndef('f', [rational(1)])]), new AppliedUndef('f', [x, y])]), x, { check: true, implicit: false, simplify: true, cubics: true })).toThrow(RangeError);
   });
@@ -3057,7 +3057,7 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const x = new Sym('x');
     expect(sympyStr(checksol(new Pow(x, rational(-5)), new Map([[x, rational(1000)]]), { numerical: true }))).toBe('False');
   });
-  it.fails("test_checksol:1454", () => {
+  it("test_checksol:1454", () => {
     const x = new Sym('x');
     // @ts-expect-error -- the public types reject the call as well
     expect(() => checksol(x, rational(1))).toThrow(RangeError);
@@ -4081,7 +4081,7 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
   it("test_issue_7322:2205", () => {
     expect(equivalent(sympyStr(Float.fromPrec({ man: 5261658441874181n, exp: -166n }, 53)), '5.62527e-35', [], { fn: '.__getitem__', input: '[5.62527000000000e-35]' })).toBe(true);
   });
-  it.fails("test_nsolve:2209", () => {
+  it("test_nsolve:2209", () => {
     const x = new Sym('x');
     // @ts-expect-error -- the public types reject the call as well
     expect(() => nsolve(x, [-1, 1], undefined, { method: 'bisect' })).toThrow(RangeError);
@@ -4500,14 +4500,15 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const b = new Sym('b', { positive: true });
     expect(sympyStr(solve(new Add([new Pow(b, x), new Mul([rational(-1), new Pow(b, rational(-1))])]), x, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[-1]');
   });
-  // the printed result differs (false)
-  //   assert solve(x**4 + y*(x + 0.1), x)
-  //   => True
-  it.todo("test_issue_10933:2474");
-  // the printed result differs (false)
-  //   assert solve(I*x**4 + x**3 + x**2 + 1.)
-  //   => True
-  it.todo("test_issue_10933:2475");
+  it("test_issue_10933:2474", () => {
+    const [x, y] = symbols('x y');
+    expect(pyTruthy(solve(new Add([new Pow(x, rational(4)), new Mul([y, new Add([Float.fromPrec({ man: 3602879701896397n, exp: -55n }, 53), x])])]), x, { check: true, implicit: false, simplify: true, cubics: true }))).toBe(true);
+  });
+  it("test_issue_10933:2475", () => {
+    const x = new Sym('x');
+    const v1 = x;
+    expect(pyTruthy(solve(new Add([Float.fromPrec({ man: 1n, exp: 0n }, 53), new Pow(x, rational(2)), new Pow(x, rational(3)), new Mul([I, new Pow(v1, rational(4))])]), v1, { check: true, implicit: false, simplify: true, cubics: true }))).toBe(true);
+  });
   it("test_Abs_handling:2480", () => {
     const y = new Sym('y');
     const x = new Sym('x', { real: true });
@@ -4734,38 +4735,38 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const v6 = solveSystem([v3, v4], [at(v5, 0), at(v5, 1)], { check: true, manual: false, rational: true });
     expect(sympyMatches([new Map<Sym, Expr>([[v1, E], [v2, at(at(v6, 0), 1)]]), new Map<Sym, Expr>([[v1, E], [v2, at(at(v6, 1), 1)]])], '[{y: -1, x: E}, {y: 1, x: E}]')).toBe(true);
   });
-  // the printed result differs (false)
-  //   assert not any(eq.subs(x, i) for i in sol)
-  //   => False
-  it.todo("test_issue_25176:2664");
-  // the printed result differs (false)
-  //   assert not any(eq.subs(x, i) for i in sol)
-  //   => False
-  it.todo("test_issue_25176:2664 (2)");
-  // the printed result differs (false)
-  //   assert not any(eq.subs(x, i) for i in sol)
-  //   => False
-  it.todo("test_issue_25176:2664 (3)");
-  // the printed result differs (false)
-  //   assert not any(eq.subs(x, i) for i in sol)
-  //   => False
-  it.todo("test_issue_25176:2664 (4)");
-  // the printed result differs (false)
-  //   assert not any(eq.subs(x, i) for i in sol)
-  //   => False
-  it.todo("test_issue_25176:2664 (5)");
-  // the printed result differs (false)
-  //   assert not any(eq.subs(x, i) for i in sol)
-  //   => False
-  it.todo("test_issue_25176:2664 (6)");
-  // the printed result differs (false)
-  //   assert not any(eq.subs(x, i) for i in sol)
-  //   => False
-  it.todo("test_issue_25176:2664 (7)");
-  // the printed result differs (false)
-  //   assert not any(eq.subs(x, i) for i in sol)
-  //   => False
-  it.todo("test_issue_25176:2664 (8)");
+  it("test_issue_25176:2664", () => {
+    const x = new Sym('x');
+    expect(pyTruthy(new Add([rational(-3), new Pow(new Add([rational(-5), x]), rational(-8))]).subs(x, new Add([rational(5), new Mul([rational(-1, 3), new Pow(rational(3), rational(7, 8))])])))).toBe(false);
+  });
+  it("test_issue_25176:2664 (2)", () => {
+    const x = new Sym('x');
+    expect(pyTruthy(new Add([rational(-3), new Pow(new Add([rational(-5), x]), rational(-8))]).subs(x, new Add([rational(5), new Mul([rational(-1, 3), new Pow(rational(3), rational(7, 8)), new Pow(I, rational(1, 2))])])))).toBe(false);
+  });
+  it("test_issue_25176:2664 (3)", () => {
+    const x = new Sym('x');
+    expect(pyTruthy(new Add([rational(-3), new Pow(new Add([rational(-5), x]), rational(-8))]).subs(x, new Add([rational(5), new Mul([rational(1, 3), new Pow(rational(3), rational(7, 8)), new Pow(I, rational(1, 2))])])))).toBe(false);
+  });
+  it("test_issue_25176:2664 (4)", () => {
+    const x = new Sym('x');
+    expect(pyTruthy(new Add([rational(-3), new Pow(new Add([rational(-5), x]), rational(-8))]).subs(x, new Add([rational(5), new Mul([rational(-1, 3), I, new Pow(rational(3), rational(7, 8))])])))).toBe(false);
+  });
+  it("test_issue_25176:2664 (5)", () => {
+    const x = new Sym('x');
+    expect(pyTruthy(new Add([rational(-3), new Pow(new Add([rational(-5), x]), rational(-8))]).subs(x, new Add([rational(5), new Mul([rational(1, 3), I, new Pow(rational(3), rational(7, 8))])])))).toBe(false);
+  });
+  it("test_issue_25176:2664 (6)", () => {
+    const x = new Sym('x');
+    expect(pyTruthy(new Add([rational(-3), new Pow(new Add([rational(-5), x]), rational(-8))]).subs(x, new Add([rational(5), new Mul([rational(-1, 3), new Pow(rational(3), rational(7, 8)), new Pow(new Mul([rational(-1), I]), rational(1, 2))])])))).toBe(false);
+  });
+  it("test_issue_25176:2664 (7)", () => {
+    const x = new Sym('x');
+    expect(pyTruthy(new Add([rational(-3), new Pow(new Add([rational(-5), x]), rational(-8))]).subs(x, new Add([rational(5), new Mul([rational(1, 3), new Pow(rational(3), rational(7, 8)), new Pow(new Mul([rational(-1), I]), rational(1, 2))])])))).toBe(false);
+  });
+  it("test_issue_25176:2664 (8)", () => {
+    const x = new Sym('x');
+    expect(pyTruthy(new Add([rational(-3), new Pow(new Add([rational(-5), x]), rational(-8))]).subs(x, new Add([rational(5), new Mul([rational(1, 3), new Pow(rational(3), rational(7, 8))])])))).toBe(false);
+  });
   it("test_issue_10169:2674", () => {
     const [a, x, b, d, k, c, e] = symbols('a x b d k c e');
     const v1 = a;

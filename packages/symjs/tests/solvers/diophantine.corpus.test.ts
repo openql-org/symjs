@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { diopSimplify, normalTransformationOk, pellTransformationOk } from '../sympy-checks';
 import { Add, BinaryQuadratic, CubicThue, DiophantineSolutionSet, Float, GeneralPythagorean, GeneralSumOfEvenPowers, GeneralSumOfSquares, HomogeneousTernaryQuadratic, HomogeneousTernaryQuadraticNormal, Linear, Matrix, Mul, NotImplementedError, PQa, Pow, Rational, S, Sym, Tuple, Univariate, add, baseSolutionLinear, classifyDiop, cornacchia, descent, diopBfDN, diopDN, diopGeneralPythagorean, diopGeneralSumOfEvenPowers, diopGeneralSumOfSquares, diopLinear, diopPartition, diopQuadratic, diopSolve, diopTernaryQuadratic, diopTernaryQuadraticNormal, diopUnivariate, diophantine, equivalent, findDN, fn, freeSymbols, gaussianReduce, holzer, ldescent, length, mul, parametrizeTernaryQuadratic, parse, permuteSigns, pi, pow, powerRepresentation, primeAsSumOfTwoSquares, rational, reconstruct, signedPermutations, simplify, sortKey, sqfNormal, squareFactor, subs, sumOfFourSquares, sumOfSquares, sumOfThreeSquares, symbols, transformationToDN } from '../../src';
-import { asInstance, asItems, at, pyItems, pyLen, pySet, sympyMatches, sympyStr } from '../sympy-str';
+import { asInstance, asItems, at, pyItems, pyLen, pySet, pyTruthy, sympyMatches, sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.solvers.diophantine.diophantine", () => {
   it("b1.matches()", () => {
@@ -713,10 +713,11 @@ describe("sympy/solvers/diophantine/tests/test_diophantine.py", () => {
     const y = new Sym('y', { integer: true });
     expect(sympyMatches(pySet(new Set<unknown>(asItems(diopSolve(new Add([rational(1), x, y, new Mul([x, y])]))))), '{(t, -1), (-1, t)}', 'tt')).toBe(true);
   });
-  // the printed result differs (false)
-  //   assert diophantine(48*x*y)
-  //   => True
-  it.todo("test_quadratic_simple_hyperbolic_case:126");
+  it("test_quadratic_simple_hyperbolic_case:126", () => {
+    const x = new Sym('x', { integer: true });
+    const y = new Sym('y', { integer: true });
+    expect(pyTruthy(new Set<unknown>(diophantine(new Mul([rational(48), x, y]), { permute: false })))).toBe(true);
+  });
   it("test_quadratic_elliptical_case:132", () => {
     const y = new Sym('y', { integer: true });
     const x = new Sym('x', { integer: true });

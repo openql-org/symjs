@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, And, AppliedUndef, BadSignatureError, CRootOf, Complement, Complexes, ConditionSet, Contains, DisjointUnion, Dummy, EmptySet, Eq, Expr, FiniteSet, Float, Gt, I, ImageSet, ImmutableDenseMatrix, Integers, Intersection, Interval, Lambda, MatMul, Matrix, Mod, Mul, Naturals, Naturals0, NotImplementedError, NumberKind, Or, Pow, PowerSet, PowerSetNode, ProductSet, ProductSetNode, Range, Rationals, Reals, Relational, S, SetOp, Special, Sum, Sym, SymmetricDifference, SymmetricDifferenceNode, Tuple, UndefFn, Union, UniversalSet, add, asRelational, contains, containsQ, doit, dummyEq, finiteSet, fn, funcName, imageset, inf, interval, isDisjoint, isProperSubset, isProperSuperset, isSubset, kindOf, mul, nan, oo, parse, pi, piecewise, pow, powerset, rational, rewrite, simplify, sup, symbol, symbols, symmetricDifference, sympify, unchanged, xreplace, zoo } from '../../src';
-import { asInstance, at, pyItems, pyLen, pySet, sympyMatches, sympyStr } from '../sympy-str';
+import { asInstance, at, pyItems, pyLen, pySet, pyTruthy, sympyMatches, sympyStr } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
 describe("doctests of sympy.sets.sets", () => {
@@ -3403,10 +3403,10 @@ describe("sympy/sets/tests/test_sets.py", () => {
   it("test_finite_basic:1035", () => {
     expect(sympyStr(finiteSet(Tuple(rational(1), rational(2), rational(3))))).not.toBe('{1, 2, 3}');
   });
-  // the printed result differs (false)
-  //   assert FiniteSet((1, 2), A, -5, x, 'eggs', x**2)
-  //   => True
-  it.todo("test_finite_basic:1038");
+  it("test_finite_basic:1038", () => {
+    const x = new Sym('x');
+    expect(pyTruthy(finiteSet(Tuple(rational(1), rational(2)), finiteSet(rational(1), rational(2), rational(3)), rational(-5), x, parse('eggs'), new Pow(x, rational(2))))).toBe(true);
+  });
   it("test_finite_basic:1040", () => {
     expect(sympyStr(finiteSet(rational(1), rational(2), rational(3)).gt(finiteSet(rational(3), rational(4), rational(5))))).toBe('False');
   });
@@ -3994,7 +3994,7 @@ describe("sympy/sets/tests/test_sets.py", () => {
     const x = new Sym('x');
     expect(sympyStr(Intersection(finiteSet(rational(1), fn('sin', [x], { evaluate: false }), new Pow(x, rational(2))), finiteSet(rational(2), fn('sin', [x], { evaluate: false }), new Pow(x, rational(2))), Reals))).toBe('Intersection({x**2, sin(x)}, Reals)');
   });
-  // the printed result differs (false)
+  // the conversion failed: pyTruthy: no truth value for [object Object]
   //   assert S.Naturals0**4
   //   => True
   it.todo("test_issue_11827:1398");

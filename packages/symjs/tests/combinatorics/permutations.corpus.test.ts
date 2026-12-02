@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { CustomPermutation, joinStr, pyLower } from '../sympy-checks';
 import { AppliedPermutation, Cycle, Eq, NotImplementedError, Perm, PermutationGroup, Rational, Relational, Sym, afParity, afRmul, afRmuln, isInstance, latex, pow, pprintUseUnicode, pretty, rational, srepr, sstr, unchanged } from '../../src';
-import { asInstance, at, pyItems, pyLen, pyRepr, pyStr, sympyMatches, sympyStr, text } from '../sympy-str';
+import { asInstance, at, pyItems, pyLen, pyRepr, pyStr, pyTruthy, sympyMatches, sympyStr, text } from '../sympy-str';
 
 describe("doctests of sympy.combinatorics.permutations", () => {
   it("p.apply(x)", () => {
@@ -1895,10 +1895,9 @@ describe("sympy/combinatorics/tests/test_permutations.py", () => {
   it("test_Cycle:422", () => {
     expect(sympyStr(new Cycle().call(1, 3, 2).call(4, 5))).toBe('(1 3 2)(4 5)');
   });
-  // the printed result differs (false)
-  //   assert Permutation(Cycle(1, 2)(2, 1, 0, 3)).cyclic_form, Cycle(0, 2, 1)
-  //   => True
-  it.todo("test_Cycle:423");
+  it("test_Cycle:423", () => {
+    expect(pyTruthy(new Perm([3, 1, 0, 2]).cyclicForm)).toBe(true);
+  });
   it("test_Cycle:424", () => {
     expect(() => new Cycle().list()).toThrow(RangeError);
   });

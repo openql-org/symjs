@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, And, BoolAtom, EncodedCNF, Equivalent, Implies, Mul, Or, Pow, PropKB, Q, S, Sym, dpll, dpllSatisfiable, entails, findPureSymbol, findPureSymbolIntRepr, findUnitClause, findUnitClauseIntRepr, literalSymbol, not, pi, plTrue, rational, satisfiable, symbols, unitPropagate, unitPropagateIntRepr, valid } from '../../src';
-import { pyItems, sympyMatches, sympyStr } from '../sympy-str';
+import { pyItems, pyTruthy, sympyMatches, sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.logic.inference", () => {
   it("l.tell(x & ~y)", () => {
@@ -735,46 +735,100 @@ describe("sympy/logic/tests/test_inference.py", () => {
     const [A, B] = symbols('A B');
     expect(sympyStr(pyItems(satisfiable(Equivalent(A, B), { allModels: true })))).toBe('[{A: False, B: False}, {A: True, B: True}]');
   });
-  // the printed result differs (false)
-  //   assert next(result)
-  //   => True
-  it.todo("test_satisfiable_all_models:323");
-  // the printed result differs (false)
-  //   assert next(result)
-  //   => True
-  it.todo("test_satisfiable_all_models:323 (2)");
-  // the printed result differs (false)
-  //   assert next(result)
-  //   => True
-  it.todo("test_satisfiable_all_models:323 (3)");
-  // the printed result differs (false)
-  //   assert next(result)
-  //   => True
-  it.todo("test_satisfiable_all_models:323 (4)");
-  // the printed result differs (false)
-  //   assert next(result)
-  //   => True
-  it.todo("test_satisfiable_all_models:323 (5)");
-  // the printed result differs (false)
-  //   assert next(result)
-  //   => True
-  it.todo("test_satisfiable_all_models:323 (6)");
-  // the printed result differs (false)
-  //   assert next(result)
-  //   => True
-  it.todo("test_satisfiable_all_models:323 (7)");
-  // the printed result differs (false)
-  //   assert next(result)
-  //   => True
-  it.todo("test_satisfiable_all_models:323 (8)");
-  // the printed result differs (false)
-  //   assert next(result)
-  //   => True
-  it.todo("test_satisfiable_all_models:323 (9)");
-  // the printed result differs (false)
-  //   assert next(result)
-  //   => True
-  it.todo("test_satisfiable_all_models:323 (10)");
+  it("test_satisfiable_all_models:323", () => {
+    const [x0, x1, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x2, x20, x21, x22, x23, x24, x25, x26, x27, x28, x29, x3, x30, x31, x32, x33, x34, x35, x36, x37, x38, x39, x4, x40, x41, x42, x43, x44, x45, x46, x47, x48, x49, x5, x50, x51, x52, x53, x54, x55, x56, x57, x58, x59, x6, x60, x61, x62, x63, x64, x65, x66, x67, x68, x69, x7, x70, x71, x72, x73, x74, x75, x76, x77, x78, x79, x8, x80, x81, x82, x83, x84, x85, x86, x87, x88, x89, x9, x90, x91, x92, x93, x94, x95, x96, x97, x98, x99] = symbols('x0 x1 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x2 x20 x21 x22 x23 x24 x25 x26 x27 x28 x29 x3 x30 x31 x32 x33 x34 x35 x36 x37 x38 x39 x4 x40 x41 x42 x43 x44 x45 x46 x47 x48 x49 x5 x50 x51 x52 x53 x54 x55 x56 x57 x58 x59 x6 x60 x61 x62 x63 x64 x65 x66 x67 x68 x69 x7 x70 x71 x72 x73 x74 x75 x76 x77 x78 x79 x8 x80 x81 x82 x83 x84 x85 x86 x87 x88 x89 x9 x90 x91 x92 x93 x94 x95 x96 x97 x98 x99');
+    expect(pyTruthy(satisfiable(Or(x0, x1, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x2, x20, x21, x22, x23, x24, x25, x26, x27, x28, x29, x3, x30, x31, x32, x33, x34, x35, x36, x37, x38, x39, x4, x40, x41, x42, x43, x44, x45, x46, x47, x48, x49, x5, x50, x51, x52, x53, x54, x55, x56, x57, x58, x59, x6, x60, x61, x62, x63, x64, x65, x66, x67, x68, x69, x7, x70, x71, x72, x73, x74, x75, x76, x77, x78, x79, x8, x80, x81, x82, x83, x84, x85, x86, x87, x88, x89, x9, x90, x91, x92, x93, x94, x95, x96, x97, x98, x99), { allModels: true }).next().value)).toBe(true);
+  });
+  it("test_satisfiable_all_models:323 (2)", () => {
+    const [x0, x1, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x2, x20, x21, x22, x23, x24, x25, x26, x27, x28, x29, x3, x30, x31, x32, x33, x34, x35, x36, x37, x38, x39, x4, x40, x41, x42, x43, x44, x45, x46, x47, x48, x49, x5, x50, x51, x52, x53, x54, x55, x56, x57, x58, x59, x6, x60, x61, x62, x63, x64, x65, x66, x67, x68, x69, x7, x70, x71, x72, x73, x74, x75, x76, x77, x78, x79, x8, x80, x81, x82, x83, x84, x85, x86, x87, x88, x89, x9, x90, x91, x92, x93, x94, x95, x96, x97, x98, x99] = symbols('x0 x1 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x2 x20 x21 x22 x23 x24 x25 x26 x27 x28 x29 x3 x30 x31 x32 x33 x34 x35 x36 x37 x38 x39 x4 x40 x41 x42 x43 x44 x45 x46 x47 x48 x49 x5 x50 x51 x52 x53 x54 x55 x56 x57 x58 x59 x6 x60 x61 x62 x63 x64 x65 x66 x67 x68 x69 x7 x70 x71 x72 x73 x74 x75 x76 x77 x78 x79 x8 x80 x81 x82 x83 x84 x85 x86 x87 x88 x89 x9 x90 x91 x92 x93 x94 x95 x96 x97 x98 x99');
+    const v1 = satisfiable(Or(x0, x1, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x2, x20, x21, x22, x23, x24, x25, x26, x27, x28, x29, x3, x30, x31, x32, x33, x34, x35, x36, x37, x38, x39, x4, x40, x41, x42, x43, x44, x45, x46, x47, x48, x49, x5, x50, x51, x52, x53, x54, x55, x56, x57, x58, x59, x6, x60, x61, x62, x63, x64, x65, x66, x67, x68, x69, x7, x70, x71, x72, x73, x74, x75, x76, x77, x78, x79, x8, x80, x81, x82, x83, x84, x85, x86, x87, x88, x89, x9, x90, x91, x92, x93, x94, x95, x96, x97, x98, x99), { allModels: true });
+    v1.next();
+    expect(pyTruthy(v1.next().value)).toBe(true);
+  });
+  it("test_satisfiable_all_models:323 (3)", () => {
+    const [x0, x1, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x2, x20, x21, x22, x23, x24, x25, x26, x27, x28, x29, x3, x30, x31, x32, x33, x34, x35, x36, x37, x38, x39, x4, x40, x41, x42, x43, x44, x45, x46, x47, x48, x49, x5, x50, x51, x52, x53, x54, x55, x56, x57, x58, x59, x6, x60, x61, x62, x63, x64, x65, x66, x67, x68, x69, x7, x70, x71, x72, x73, x74, x75, x76, x77, x78, x79, x8, x80, x81, x82, x83, x84, x85, x86, x87, x88, x89, x9, x90, x91, x92, x93, x94, x95, x96, x97, x98, x99] = symbols('x0 x1 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x2 x20 x21 x22 x23 x24 x25 x26 x27 x28 x29 x3 x30 x31 x32 x33 x34 x35 x36 x37 x38 x39 x4 x40 x41 x42 x43 x44 x45 x46 x47 x48 x49 x5 x50 x51 x52 x53 x54 x55 x56 x57 x58 x59 x6 x60 x61 x62 x63 x64 x65 x66 x67 x68 x69 x7 x70 x71 x72 x73 x74 x75 x76 x77 x78 x79 x8 x80 x81 x82 x83 x84 x85 x86 x87 x88 x89 x9 x90 x91 x92 x93 x94 x95 x96 x97 x98 x99');
+    const v1 = satisfiable(Or(x0, x1, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x2, x20, x21, x22, x23, x24, x25, x26, x27, x28, x29, x3, x30, x31, x32, x33, x34, x35, x36, x37, x38, x39, x4, x40, x41, x42, x43, x44, x45, x46, x47, x48, x49, x5, x50, x51, x52, x53, x54, x55, x56, x57, x58, x59, x6, x60, x61, x62, x63, x64, x65, x66, x67, x68, x69, x7, x70, x71, x72, x73, x74, x75, x76, x77, x78, x79, x8, x80, x81, x82, x83, x84, x85, x86, x87, x88, x89, x9, x90, x91, x92, x93, x94, x95, x96, x97, x98, x99), { allModels: true });
+    v1.next();
+    v1.next();
+    expect(pyTruthy(v1.next().value)).toBe(true);
+  });
+  it("test_satisfiable_all_models:323 (4)", () => {
+    const [x0, x1, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x2, x20, x21, x22, x23, x24, x25, x26, x27, x28, x29, x3, x30, x31, x32, x33, x34, x35, x36, x37, x38, x39, x4, x40, x41, x42, x43, x44, x45, x46, x47, x48, x49, x5, x50, x51, x52, x53, x54, x55, x56, x57, x58, x59, x6, x60, x61, x62, x63, x64, x65, x66, x67, x68, x69, x7, x70, x71, x72, x73, x74, x75, x76, x77, x78, x79, x8, x80, x81, x82, x83, x84, x85, x86, x87, x88, x89, x9, x90, x91, x92, x93, x94, x95, x96, x97, x98, x99] = symbols('x0 x1 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x2 x20 x21 x22 x23 x24 x25 x26 x27 x28 x29 x3 x30 x31 x32 x33 x34 x35 x36 x37 x38 x39 x4 x40 x41 x42 x43 x44 x45 x46 x47 x48 x49 x5 x50 x51 x52 x53 x54 x55 x56 x57 x58 x59 x6 x60 x61 x62 x63 x64 x65 x66 x67 x68 x69 x7 x70 x71 x72 x73 x74 x75 x76 x77 x78 x79 x8 x80 x81 x82 x83 x84 x85 x86 x87 x88 x89 x9 x90 x91 x92 x93 x94 x95 x96 x97 x98 x99');
+    const v1 = satisfiable(Or(x0, x1, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x2, x20, x21, x22, x23, x24, x25, x26, x27, x28, x29, x3, x30, x31, x32, x33, x34, x35, x36, x37, x38, x39, x4, x40, x41, x42, x43, x44, x45, x46, x47, x48, x49, x5, x50, x51, x52, x53, x54, x55, x56, x57, x58, x59, x6, x60, x61, x62, x63, x64, x65, x66, x67, x68, x69, x7, x70, x71, x72, x73, x74, x75, x76, x77, x78, x79, x8, x80, x81, x82, x83, x84, x85, x86, x87, x88, x89, x9, x90, x91, x92, x93, x94, x95, x96, x97, x98, x99), { allModels: true });
+    v1.next();
+    v1.next();
+    v1.next();
+    expect(pyTruthy(v1.next().value)).toBe(true);
+  });
+  it("test_satisfiable_all_models:323 (5)", () => {
+    const [x0, x1, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x2, x20, x21, x22, x23, x24, x25, x26, x27, x28, x29, x3, x30, x31, x32, x33, x34, x35, x36, x37, x38, x39, x4, x40, x41, x42, x43, x44, x45, x46, x47, x48, x49, x5, x50, x51, x52, x53, x54, x55, x56, x57, x58, x59, x6, x60, x61, x62, x63, x64, x65, x66, x67, x68, x69, x7, x70, x71, x72, x73, x74, x75, x76, x77, x78, x79, x8, x80, x81, x82, x83, x84, x85, x86, x87, x88, x89, x9, x90, x91, x92, x93, x94, x95, x96, x97, x98, x99] = symbols('x0 x1 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x2 x20 x21 x22 x23 x24 x25 x26 x27 x28 x29 x3 x30 x31 x32 x33 x34 x35 x36 x37 x38 x39 x4 x40 x41 x42 x43 x44 x45 x46 x47 x48 x49 x5 x50 x51 x52 x53 x54 x55 x56 x57 x58 x59 x6 x60 x61 x62 x63 x64 x65 x66 x67 x68 x69 x7 x70 x71 x72 x73 x74 x75 x76 x77 x78 x79 x8 x80 x81 x82 x83 x84 x85 x86 x87 x88 x89 x9 x90 x91 x92 x93 x94 x95 x96 x97 x98 x99');
+    const v1 = satisfiable(Or(x0, x1, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x2, x20, x21, x22, x23, x24, x25, x26, x27, x28, x29, x3, x30, x31, x32, x33, x34, x35, x36, x37, x38, x39, x4, x40, x41, x42, x43, x44, x45, x46, x47, x48, x49, x5, x50, x51, x52, x53, x54, x55, x56, x57, x58, x59, x6, x60, x61, x62, x63, x64, x65, x66, x67, x68, x69, x7, x70, x71, x72, x73, x74, x75, x76, x77, x78, x79, x8, x80, x81, x82, x83, x84, x85, x86, x87, x88, x89, x9, x90, x91, x92, x93, x94, x95, x96, x97, x98, x99), { allModels: true });
+    v1.next();
+    v1.next();
+    v1.next();
+    v1.next();
+    expect(pyTruthy(v1.next().value)).toBe(true);
+  });
+  it("test_satisfiable_all_models:323 (6)", () => {
+    const [x0, x1, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x2, x20, x21, x22, x23, x24, x25, x26, x27, x28, x29, x3, x30, x31, x32, x33, x34, x35, x36, x37, x38, x39, x4, x40, x41, x42, x43, x44, x45, x46, x47, x48, x49, x5, x50, x51, x52, x53, x54, x55, x56, x57, x58, x59, x6, x60, x61, x62, x63, x64, x65, x66, x67, x68, x69, x7, x70, x71, x72, x73, x74, x75, x76, x77, x78, x79, x8, x80, x81, x82, x83, x84, x85, x86, x87, x88, x89, x9, x90, x91, x92, x93, x94, x95, x96, x97, x98, x99] = symbols('x0 x1 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x2 x20 x21 x22 x23 x24 x25 x26 x27 x28 x29 x3 x30 x31 x32 x33 x34 x35 x36 x37 x38 x39 x4 x40 x41 x42 x43 x44 x45 x46 x47 x48 x49 x5 x50 x51 x52 x53 x54 x55 x56 x57 x58 x59 x6 x60 x61 x62 x63 x64 x65 x66 x67 x68 x69 x7 x70 x71 x72 x73 x74 x75 x76 x77 x78 x79 x8 x80 x81 x82 x83 x84 x85 x86 x87 x88 x89 x9 x90 x91 x92 x93 x94 x95 x96 x97 x98 x99');
+    const v1 = satisfiable(Or(x0, x1, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x2, x20, x21, x22, x23, x24, x25, x26, x27, x28, x29, x3, x30, x31, x32, x33, x34, x35, x36, x37, x38, x39, x4, x40, x41, x42, x43, x44, x45, x46, x47, x48, x49, x5, x50, x51, x52, x53, x54, x55, x56, x57, x58, x59, x6, x60, x61, x62, x63, x64, x65, x66, x67, x68, x69, x7, x70, x71, x72, x73, x74, x75, x76, x77, x78, x79, x8, x80, x81, x82, x83, x84, x85, x86, x87, x88, x89, x9, x90, x91, x92, x93, x94, x95, x96, x97, x98, x99), { allModels: true });
+    v1.next();
+    v1.next();
+    v1.next();
+    v1.next();
+    v1.next();
+    expect(pyTruthy(v1.next().value)).toBe(true);
+  });
+  it("test_satisfiable_all_models:323 (7)", () => {
+    const [x0, x1, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x2, x20, x21, x22, x23, x24, x25, x26, x27, x28, x29, x3, x30, x31, x32, x33, x34, x35, x36, x37, x38, x39, x4, x40, x41, x42, x43, x44, x45, x46, x47, x48, x49, x5, x50, x51, x52, x53, x54, x55, x56, x57, x58, x59, x6, x60, x61, x62, x63, x64, x65, x66, x67, x68, x69, x7, x70, x71, x72, x73, x74, x75, x76, x77, x78, x79, x8, x80, x81, x82, x83, x84, x85, x86, x87, x88, x89, x9, x90, x91, x92, x93, x94, x95, x96, x97, x98, x99] = symbols('x0 x1 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x2 x20 x21 x22 x23 x24 x25 x26 x27 x28 x29 x3 x30 x31 x32 x33 x34 x35 x36 x37 x38 x39 x4 x40 x41 x42 x43 x44 x45 x46 x47 x48 x49 x5 x50 x51 x52 x53 x54 x55 x56 x57 x58 x59 x6 x60 x61 x62 x63 x64 x65 x66 x67 x68 x69 x7 x70 x71 x72 x73 x74 x75 x76 x77 x78 x79 x8 x80 x81 x82 x83 x84 x85 x86 x87 x88 x89 x9 x90 x91 x92 x93 x94 x95 x96 x97 x98 x99');
+    const v1 = satisfiable(Or(x0, x1, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x2, x20, x21, x22, x23, x24, x25, x26, x27, x28, x29, x3, x30, x31, x32, x33, x34, x35, x36, x37, x38, x39, x4, x40, x41, x42, x43, x44, x45, x46, x47, x48, x49, x5, x50, x51, x52, x53, x54, x55, x56, x57, x58, x59, x6, x60, x61, x62, x63, x64, x65, x66, x67, x68, x69, x7, x70, x71, x72, x73, x74, x75, x76, x77, x78, x79, x8, x80, x81, x82, x83, x84, x85, x86, x87, x88, x89, x9, x90, x91, x92, x93, x94, x95, x96, x97, x98, x99), { allModels: true });
+    v1.next();
+    v1.next();
+    v1.next();
+    v1.next();
+    v1.next();
+    v1.next();
+    expect(pyTruthy(v1.next().value)).toBe(true);
+  });
+  it("test_satisfiable_all_models:323 (8)", () => {
+    const [x0, x1, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x2, x20, x21, x22, x23, x24, x25, x26, x27, x28, x29, x3, x30, x31, x32, x33, x34, x35, x36, x37, x38, x39, x4, x40, x41, x42, x43, x44, x45, x46, x47, x48, x49, x5, x50, x51, x52, x53, x54, x55, x56, x57, x58, x59, x6, x60, x61, x62, x63, x64, x65, x66, x67, x68, x69, x7, x70, x71, x72, x73, x74, x75, x76, x77, x78, x79, x8, x80, x81, x82, x83, x84, x85, x86, x87, x88, x89, x9, x90, x91, x92, x93, x94, x95, x96, x97, x98, x99] = symbols('x0 x1 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x2 x20 x21 x22 x23 x24 x25 x26 x27 x28 x29 x3 x30 x31 x32 x33 x34 x35 x36 x37 x38 x39 x4 x40 x41 x42 x43 x44 x45 x46 x47 x48 x49 x5 x50 x51 x52 x53 x54 x55 x56 x57 x58 x59 x6 x60 x61 x62 x63 x64 x65 x66 x67 x68 x69 x7 x70 x71 x72 x73 x74 x75 x76 x77 x78 x79 x8 x80 x81 x82 x83 x84 x85 x86 x87 x88 x89 x9 x90 x91 x92 x93 x94 x95 x96 x97 x98 x99');
+    const v1 = satisfiable(Or(x0, x1, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x2, x20, x21, x22, x23, x24, x25, x26, x27, x28, x29, x3, x30, x31, x32, x33, x34, x35, x36, x37, x38, x39, x4, x40, x41, x42, x43, x44, x45, x46, x47, x48, x49, x5, x50, x51, x52, x53, x54, x55, x56, x57, x58, x59, x6, x60, x61, x62, x63, x64, x65, x66, x67, x68, x69, x7, x70, x71, x72, x73, x74, x75, x76, x77, x78, x79, x8, x80, x81, x82, x83, x84, x85, x86, x87, x88, x89, x9, x90, x91, x92, x93, x94, x95, x96, x97, x98, x99), { allModels: true });
+    v1.next();
+    v1.next();
+    v1.next();
+    v1.next();
+    v1.next();
+    v1.next();
+    v1.next();
+    expect(pyTruthy(v1.next().value)).toBe(true);
+  });
+  it("test_satisfiable_all_models:323 (9)", () => {
+    const [x0, x1, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x2, x20, x21, x22, x23, x24, x25, x26, x27, x28, x29, x3, x30, x31, x32, x33, x34, x35, x36, x37, x38, x39, x4, x40, x41, x42, x43, x44, x45, x46, x47, x48, x49, x5, x50, x51, x52, x53, x54, x55, x56, x57, x58, x59, x6, x60, x61, x62, x63, x64, x65, x66, x67, x68, x69, x7, x70, x71, x72, x73, x74, x75, x76, x77, x78, x79, x8, x80, x81, x82, x83, x84, x85, x86, x87, x88, x89, x9, x90, x91, x92, x93, x94, x95, x96, x97, x98, x99] = symbols('x0 x1 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x2 x20 x21 x22 x23 x24 x25 x26 x27 x28 x29 x3 x30 x31 x32 x33 x34 x35 x36 x37 x38 x39 x4 x40 x41 x42 x43 x44 x45 x46 x47 x48 x49 x5 x50 x51 x52 x53 x54 x55 x56 x57 x58 x59 x6 x60 x61 x62 x63 x64 x65 x66 x67 x68 x69 x7 x70 x71 x72 x73 x74 x75 x76 x77 x78 x79 x8 x80 x81 x82 x83 x84 x85 x86 x87 x88 x89 x9 x90 x91 x92 x93 x94 x95 x96 x97 x98 x99');
+    const v1 = satisfiable(Or(x0, x1, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x2, x20, x21, x22, x23, x24, x25, x26, x27, x28, x29, x3, x30, x31, x32, x33, x34, x35, x36, x37, x38, x39, x4, x40, x41, x42, x43, x44, x45, x46, x47, x48, x49, x5, x50, x51, x52, x53, x54, x55, x56, x57, x58, x59, x6, x60, x61, x62, x63, x64, x65, x66, x67, x68, x69, x7, x70, x71, x72, x73, x74, x75, x76, x77, x78, x79, x8, x80, x81, x82, x83, x84, x85, x86, x87, x88, x89, x9, x90, x91, x92, x93, x94, x95, x96, x97, x98, x99), { allModels: true });
+    v1.next();
+    v1.next();
+    v1.next();
+    v1.next();
+    v1.next();
+    v1.next();
+    v1.next();
+    v1.next();
+    expect(pyTruthy(v1.next().value)).toBe(true);
+  });
+  it("test_satisfiable_all_models:323 (10)", () => {
+    const [x0, x1, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x2, x20, x21, x22, x23, x24, x25, x26, x27, x28, x29, x3, x30, x31, x32, x33, x34, x35, x36, x37, x38, x39, x4, x40, x41, x42, x43, x44, x45, x46, x47, x48, x49, x5, x50, x51, x52, x53, x54, x55, x56, x57, x58, x59, x6, x60, x61, x62, x63, x64, x65, x66, x67, x68, x69, x7, x70, x71, x72, x73, x74, x75, x76, x77, x78, x79, x8, x80, x81, x82, x83, x84, x85, x86, x87, x88, x89, x9, x90, x91, x92, x93, x94, x95, x96, x97, x98, x99] = symbols('x0 x1 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x2 x20 x21 x22 x23 x24 x25 x26 x27 x28 x29 x3 x30 x31 x32 x33 x34 x35 x36 x37 x38 x39 x4 x40 x41 x42 x43 x44 x45 x46 x47 x48 x49 x5 x50 x51 x52 x53 x54 x55 x56 x57 x58 x59 x6 x60 x61 x62 x63 x64 x65 x66 x67 x68 x69 x7 x70 x71 x72 x73 x74 x75 x76 x77 x78 x79 x8 x80 x81 x82 x83 x84 x85 x86 x87 x88 x89 x9 x90 x91 x92 x93 x94 x95 x96 x97 x98 x99');
+    const v1 = satisfiable(Or(x0, x1, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x2, x20, x21, x22, x23, x24, x25, x26, x27, x28, x29, x3, x30, x31, x32, x33, x34, x35, x36, x37, x38, x39, x4, x40, x41, x42, x43, x44, x45, x46, x47, x48, x49, x5, x50, x51, x52, x53, x54, x55, x56, x57, x58, x59, x6, x60, x61, x62, x63, x64, x65, x66, x67, x68, x69, x7, x70, x71, x72, x73, x74, x75, x76, x77, x78, x79, x8, x80, x81, x82, x83, x84, x85, x86, x87, x88, x89, x9, x90, x91, x92, x93, x94, x95, x96, x97, x98, x99), { allModels: true });
+    v1.next();
+    v1.next();
+    v1.next();
+    v1.next();
+    v1.next();
+    v1.next();
+    v1.next();
+    v1.next();
+    v1.next();
+    expect(pyTruthy(v1.next().value)).toBe(true);
+  });
   it("test_issue_27733:396", () => {
     const [y, x] = symbols('y x');
     expect(sympyStr(satisfiable(new EncodedCNF([[-3, -2, 1], [-8, -6, -4, 5, 7], [-10, -9, -4, 10, 11], [-12, 13, 14], [-10, -6, -4, 9, 11], [-19, -17, -15, 16, 18], [-9, -6, 10, 11], [-10, -9, 9, 11], [-3, -1, 2], [-13, 12], [-17, -15, 3], [-17, -16, -15, 19], [-9, -6, -4, 10, 11], [-2, -1, 20], [-23, -22, -21], [-10, -9, 10, 11], [-10, -4, 9, 11], [-6, -4, 24], [-14, 12], [-10, -9, -6, 9, 11], [-27, -26, 25], [-18, -17, -15, 19], [-7, -6, -4, 5, 8], [-30, -29, 28], [12], [14]], [[Q.gt(y, rational(1)), 1], [Q.gt(y, rational(2)), 2], [Q.gt(y, rational(3)), 3], [Q.gt(y, rational(4)), 4], [Q.gt(y, rational(5)), 5], [Q.gt(y, rational(6)), 6], [Q.gt(y, rational(7)), 7], [Q.gt(y, rational(8)), 8], [Q.gt(y, rational(9)), 9], [Q.gt(y, rational(10)), 10], [Q.gt(y, rational(13)), 13], [Q.gt(y, rational(14)), 14], [Q.gt(y, rational(15)), 15], [Q.gt(y, rational(16)), 16], [Q.gt(y, rational(17)), 17], [Q.gt(y, rational(18)), 18], [Q.gt(y, rational(19)), 19], [Q.gt(y, rational(20)), 20], [Q.gt(y, rational(21)), 21], [Q.gt(y, rational(22)), 22], [Q.gt(y, rational(23)), 23], [Q.gt(y, rational(24)), 24], [Q.gt(y, rational(25)), 25], [Q.gt(y, rational(26)), 26], [Q.gt(y, rational(27)), 27], [Q.gt(y, rational(28)), 28], [Q.gt(y, rational(29)), 29], [Q.gt(y, rational(30)), 30], [Q.gt(x, rational(0)), 11], [Q.lt(x, rational(0)), 12]]), { useLraTheory: true }))).toBe('False');

@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { isInstanceOf, pyHas } from '../../sympy-checks';
 import { AccumBounds, Add, ArgumentIndexError, CRootOf, Dummy, E, Expr, Float, Ge, Gt, I, ImageSet, Integers, Intersection, Le, Lt, MPContext, Mod, Mul, NotImplementedError, Piecewise, Poly, Pow, Product, Rational, Rel, Relational, S, Sum, Sym, UndefFn, add, andre, asLeadingTerm, bell, binomialMod, cancel, catalan, ceiling, combsimp, diff, discreteLog, divisorSigma, doit, dummyEq, evalf, expand, expandFunc, factor, fdiff, ff, findCarmichaelNumbersInRange, findFirstNCarmichaels, firstMotzkins, floor, fn, frac, funcName, genocchi, interval, isCarmichael, isComposite, isEven, isFinite, isInstance, isIntegerValued, isMotzkin, isNegative, isNonnegative, isNonpositive, isOdd, isPositive, isPrime, isPrimitiveRoot, isQuadResidue, isReal, isZero, isprime, jacobiSymbol, kroneckerSymbol, legendreSymbol, limit, mobius, motzkin, motzkinNumbersInRange, mul, multisetCombinations, multisetPartitions, multisetPermutations, nC, nD, nOrder, nP, nT, nan, nseries, nthrootMod, oo, parse, partition, pi, piecewise, polynomialCongruence, pow, pprintUseUnicode, prevprime, prime, primenu, primeomega, primepi, primitiveRoot, quadraticCongruence, quadraticResidues, rational, reducedTotient, rewrite, rf, series, simplify, sqrtMod, sqrtModIter, stirling, subfactorial, subs, symbols, totient, udivisorSigma, unchanged, xreplace, zoo } from '../../../src';
-import { asInstance, asItems, pyItems, pyStr, sympyStr } from '../../sympy-str';
+import { asInstance, asItems, pyItems, pyStr, pyTruthy, sympyStr } from '../../sympy-str';
 import { equivalent } from '../../sympy-equivalent';
 
 describe("doctests of sympy.functions.elementary.integers", () => {
@@ -17077,10 +17077,9 @@ describe("sympy/functions/combinatorial/tests/test_comb_numbers.py", () => {
   it("test_deprecated_ntheory_symbolic_functions:1248", () => {
     expect(equivalent(sympyStr(findCarmichaelNumbersInRange(rational(10), rational(20)), 't'), '[]', [], { fn: '.find_carmichael_numbers_in_range', input: 'carmichael' })).toBe(true);
   });
-  // the printed result differs (false)
-  //   assert carmichael.find_first_n_carmichaels(1)
-  //   => True
-  it.todo("test_deprecated_ntheory_symbolic_functions:1250");
+  it("test_deprecated_ntheory_symbolic_functions:1250", () => {
+    expect(pyTruthy(findFirstNCarmichaels(1))).toBe(true);
+  });
 });
 
 describe("sympy/functions/elementary/tests/test_integers.py", () => {

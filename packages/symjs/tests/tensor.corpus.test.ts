@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, Array, Expr, ExtensionExpr, I, ImmutableDenseNDimArray, Matrix, Mul, PartialDerivative, PartialDerivativeNode, Pow, Rational, S, Sym, TensAdd, TensMul, Tensor, TensorElement, TensorHead, TensorIndex, TensorIndexType, TensorSymmetry, doit, fn, mul, pprintUseUnicode, rational, symbols } from '../src';
-import { asInstance, asItems, pyRepr, sympyMatches, sympyStr } from './sympy-str';
+import { asInstance, asItems, pyRepr, pyTruthy, sympyMatches, sympyStr } from './sympy-str';
 import { equivalent } from './sympy-equivalent';
 
 describe("sympy/tensor/tests/test_printing.py", () => {
@@ -401,10 +401,10 @@ describe("sympy/tensor/tests/test_tensor_operators.py", () => {
     const dim_L = new Sym('dim_L');
     expect(sympyStr(PartialDerivative(mul(rational(-288, 259), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])), new Tensor(TensorHead('D', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])).expandPartialDerivative())).toBe('-(288/259)*PartialDerivative(A(i), D(j))');
   });
-  // the printed result differs (false)
-  //   assert p and not p._expand_partial_derivative()
-  //   => False
-  it.todo("test_expand_partial_derivative_full_linearity:249");
+  it("test_expand_partial_derivative_full_linearity:249", () => {
+    const dim_L = new Sym('dim_L');
+    expect(pyTruthy(PartialDerivative(42, new Tensor(TensorHead('D', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])).expandPartialDerivative())).toBe(false);
+  });
   it("test_expand_partial_derivative_full_linearity:252", () => {
     const dim_L = new Sym('dim_L');
     expect(sympyStr(PartialDerivative(new TensAdd([mul(395, new Tensor(TensorHead('B', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])), mul(864, new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]))]), new Tensor(TensorHead('D', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])).expandPartialDerivative())).toBe('395*PartialDerivative(B(i), D(j)) + 864*PartialDerivative(A(i), D(j))');
