@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { isInstanceOf, pyHas } from '../../sympy-checks';
-import { AccumBounds, Add, ArgumentIndexError, CRootOf, Dummy, E, Expr, Float, Ge, Gt, I, ImageSet, Integers, Intersection, Le, Lt, MPContext, Mod, Mul, NotImplementedError, Piecewise, Poly, Pow, Product, Rational, Rel, Relational, S, Sum, Sym, UndefFn, add, andre, asLeadingTerm, bell, binomialMod, cancel, catalan, ceiling, combsimp, diff, discreteLog, divisorSigma, doit, dummyEq, evalf, expand, expandFunc, factor, fdiff, ff, findCarmichaelNumbersInRange, findFirstNCarmichaels, firstMotzkins, floor, fn, frac, funcName, genocchi, interval, isCarmichael, isComposite, isEven, isFinite, isInstance, isIntegerValued, isMotzkin, isNegative, isNonnegative, isNonpositive, isOdd, isPositive, isPrime, isPrimitiveRoot, isQuadResidue, isReal, isZero, isprime, jacobiSymbol, kroneckerSymbol, legendreSymbol, limit, mobius, motzkin, motzkinNumbersInRange, mul, multisetCombinations, multisetPartitions, multisetPermutations, nC, nD, nOrder, nP, nT, nan, nseries, nthrootMod, oo, parse, partition, pi, piecewise, polynomialCongruence, pow, pprintUseUnicode, prevprime, prime, primenu, primeomega, primepi, primitiveRoot, quadraticCongruence, quadraticResidues, rational, reducedTotient, rewrite, rf, series, simplify, sqrtMod, sqrtModIter, stirling, subfactorial, subs, symbols, totient, udivisorSigma, unchanged, xreplace, zoo } from '../../../src';
+import { AccumBounds, Add, ArgumentIndexError, CRootOf, Dummy, E, Expr, Float, Ge, Gt, I, ImageSet, Integers, Intersection, Le, Lt, MPContext, Mod, Mul, NotImplementedError, Piecewise, Poly, Pow, Product, Rational, Rel, Relational, S, Sum, Sym, UndefFn, add, andre, asLeadingTerm, bell, binomial, binomialMod, cancel, catalan, ceiling, combsimp, diff, discreteLog, divisorSigma, doit, dummyEq, evalf, expand, expandFunc, factor, factorial, fdiff, ff, findCarmichaelNumbersInRange, findFirstNCarmichaels, firstMotzkins, floor, fn, frac, funcName, genocchi, interval, isCarmichael, isComposite, isEven, isFinite, isInstance, isIntegerValued, isMotzkin, isNegative, isNonnegative, isNonpositive, isOdd, isPositive, isPrime, isPrimitiveRoot, isQuadResidue, isReal, isZero, isprime, jacobiSymbol, kroneckerSymbol, legendreSymbol, limit, mobius, motzkin, motzkinNumbersInRange, mul, multisetCombinations, multisetPartitions, multisetPermutations, nC, nD, nOrder, nP, nT, nan, nseries, nthrootMod, oo, parse, partition, pi, piecewise, polynomialCongruence, pow, pprintUseUnicode, prevprime, prime, primenu, primeomega, primepi, primitiveRoot, quadraticCongruence, quadraticResidues, rational, reducedTotient, rewrite, rf, series, simplify, sqrtMod, sqrtModIter, stirling, subfactorial, subs, symbols, totient, udivisorSigma, unchanged, xreplace, zoo } from '../../../src';
 import { asInstance, asItems, pyItems, pyStr, pyTruthy, sympyStr } from '../../sympy-str';
 import { equivalent } from '../../sympy-equivalent';
 
@@ -3403,14 +3403,14 @@ describe("sympy/functions/combinatorial/tests/test_comb_factorials.py", () => {
   it("test_factorial:240", () => {
     expect(sympyStr(fn('factorial', [rational(31)], { evaluate: true }))).toBe('8222838654177922817725562880000000');
   });
-  // a result object that did not come from the library
-  //   assert factorial(n).func == factorial
-  //   => factorial
-  it.todo("test_factorial:241");
-  // a result object that did not come from the library
-  //   assert factorial(2*n).func == factorial
-  //   => factorial
-  it.todo("test_factorial:242");
+  it("test_factorial:241", () => {
+    const n = new Sym('n', { integer: true });
+    expect(fn('factorial', [n]).func === factorial).toBe(true);
+  });
+  it("test_factorial:242", () => {
+    const n = new Sym('n', { integer: true });
+    expect(fn('factorial', [new Mul([rational(2), n])]).func === factorial).toBe(true);
+  });
   it("test_factorial:244", () => {
     const x = new Sym('x');
     expect(sympyStr(isIntegerValued(fn('factorial', [x])))).toBe('None');
@@ -3851,10 +3851,10 @@ describe("sympy/functions/combinatorial/tests/test_comb_factorials.py", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(expandFunc(fn('binomial', [n, new Add([rational(-1), n])])))).toBe('n');
   });
-  // a result object that did not come from the library
-  //   assert binomial(n, 3).func == binomial
-  //   => binomial
-  it.todo("test_binomial:439");
+  it("test_binomial:439", () => {
+    const n = new Sym('n', { integer: true });
+    expect(fn('binomial', [n, rational(3)]).func === binomial).toBe(true);
+  });
   it("test_binomial:440", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(expand(fn('binomial', [n, rational(3)]), { func: true }))).toBe('n**3/6 - n**2/2 + n/3');
@@ -3863,14 +3863,14 @@ describe("sympy/functions/combinatorial/tests/test_comb_factorials.py", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(expandFunc(fn('binomial', [n, rational(3)])))).toBe('n*(n - 2)*(n - 1)/6');
   });
-  // a result object that did not come from the library
-  //   assert binomial(n, n).func == binomial
-  //   => binomial
-  it.todo("test_binomial:442");
-  // a result object that did not come from the library
-  //   assert binomial(n, n + 1).func == binomial
-  //   => binomial
-  it.todo("test_binomial:443");
+  it("test_binomial:442", () => {
+    const n = new Sym('n', { integer: true });
+    expect(fn('binomial', [n, n]).func === binomial).toBe(true);
+  });
+  it("test_binomial:443", () => {
+    const n = new Sym('n', { integer: true });
+    expect(fn('binomial', [n, new Add([rational(1), n])]).func === binomial).toBe(true);
+  });
   it("test_binomial:444", () => {
     const kp = new Sym('kp', { integer: true, positive: true });
     expect(sympyStr(fn('binomial', [kp, new Add([rational(1), kp])], { evaluate: true }))).toBe('0');
@@ -3879,30 +3879,36 @@ describe("sympy/functions/combinatorial/tests/test_comb_factorials.py", () => {
     const kn = new Sym('kn', { integer: true, negative: true });
     expect(sympyStr(fn('binomial', [kn, kn], { evaluate: true }))).toBe('0');
   });
-  // a result object that did not come from the library
-  //   assert binomial(n, u).func == binomial
-  //   => binomial
-  it.todo("test_binomial:446");
-  // a result object that did not come from the library
-  //   assert binomial(kp, u).func == binomial
-  //   => binomial
-  it.todo("test_binomial:447");
-  // a result object that did not come from the library
-  //   assert binomial(n, p).func == binomial
-  //   => binomial
-  it.todo("test_binomial:448");
-  // a result object that did not come from the library
-  //   assert binomial(n, k).func == binomial
-  //   => binomial
-  it.todo("test_binomial:449");
-  // a result object that did not come from the library
-  //   assert binomial(n, n + p).func == binomial
-  //   => binomial
-  it.todo("test_binomial:450");
-  // a result object that did not come from the library
-  //   assert binomial(kp, kp + p).func == binomial
-  //   => binomial
-  it.todo("test_binomial:451");
+  it("test_binomial:446", () => {
+    const n = new Sym('n', { integer: true });
+    const u = new Sym('u', { negative: true });
+    expect(fn('binomial', [n, u]).func === binomial).toBe(true);
+  });
+  it("test_binomial:447", () => {
+    const kp = new Sym('kp', { integer: true, positive: true });
+    const u = new Sym('u', { negative: true });
+    expect(fn('binomial', [kp, u]).func === binomial).toBe(true);
+  });
+  it("test_binomial:448", () => {
+    const n = new Sym('n', { integer: true });
+    const p = new Sym('p', { positive: true });
+    expect(fn('binomial', [n, p]).func === binomial).toBe(true);
+  });
+  it("test_binomial:449", () => {
+    const n = new Sym('n', { integer: true });
+    const k = new Sym('k', { integer: true });
+    expect(fn('binomial', [n, k]).func === binomial).toBe(true);
+  });
+  it("test_binomial:450", () => {
+    const n = new Sym('n', { integer: true });
+    const p = new Sym('p', { positive: true });
+    expect(fn('binomial', [n, new Add([n, p])]).func === binomial).toBe(true);
+  });
+  it("test_binomial:451", () => {
+    const kp = new Sym('kp', { integer: true, positive: true });
+    const p = new Sym('p', { positive: true });
+    expect(fn('binomial', [kp, new Add([p, kp])]).func === binomial).toBe(true);
+  });
   it("test_binomial:453", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(expandFunc(fn('binomial', [n, new Add([rational(-3), n])])))).toBe('n*(n - 2)*(n - 1)/6');
@@ -4064,10 +4070,11 @@ describe("sympy/functions/combinatorial/tests/test_comb_factorials.py", () => {
     const kt = new Sym('kt', { integer: false });
     expect(sympyStr(fn('binomial', [kn, kt], { evaluate: true }))).toBe('zoo');
   });
-  // a result object that did not come from the library
-  //   assert binomial(nt, kt).func == binomial
-  //   => binomial
-  it.todo("test_binomial:501");
+  it("test_binomial:501", () => {
+    const nt = new Sym('nt', { integer: false });
+    const kt = new Sym('kt', { integer: false });
+    expect(fn('binomial', [nt, kt]).func === binomial).toBe(true);
+  });
   it("test_binomial:502", () => {
     const nt = new Sym('nt', { integer: false });
     expect(sympyStr(fn('binomial', [nt, rational(5, 2)], { evaluate: true }))).toBe('8*gamma(nt + 1)/(15*sqrt(pi)*gamma(nt - 3/2))');
@@ -17177,10 +17184,10 @@ describe("sympy/functions/elementary/tests/test_integers.py", () => {
   it("test_floor:72", () => {
     expect(sympyStr(fn('floor', [new Mul([rational(-1), I])], { evaluate: true }))).toBe('-I');
   });
-  // a result object that did not come from the library
-  //   assert e.func is floor and e.args[0] == i
-  //   => floor
-  it.todo("test_floor:74");
+  it("test_floor:74", () => {
+    const i = new Sym('i', { imaginary: true });
+    expect(fn('floor', [i]).func === floor).toBe(true);
+  });
   it("test_floor:74 (2)", () => {
     const i = new Sym('i', { imaginary: true });
     expect(sympyStr(i)).toBe('i');
@@ -17693,10 +17700,10 @@ describe("sympy/functions/elementary/tests/test_integers.py", () => {
   it("test_ceiling:271", () => {
     expect(sympyStr(fn('ceiling', [new Mul([rational(-1), I])], { evaluate: true }))).toBe('-I');
   });
-  // a result object that did not come from the library
-  //   assert e.func is ceiling and e.args[0] == i
-  //   => ceiling
-  it.todo("test_ceiling:273");
+  it("test_ceiling:273", () => {
+    const i = new Sym('i', { imaginary: true });
+    expect(fn('ceiling', [i]).func === ceiling).toBe(true);
+  });
   it("test_ceiling:273 (2)", () => {
     const i = new Sym('i', { imaginary: true });
     expect(sympyStr(i)).toBe('i');

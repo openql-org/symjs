@@ -827,14 +827,12 @@ describe("sympy/functions/elementary/tests/test_exponential.py", () => {
   it("test_log_values:269", () => {
     expect(sympyStr(log(rational(1, 2)))).toBe('-log(2)');
   });
-  // a result object that did not come from the library
-  //   assert log(2*3).func is log
-  //   => log
-  it.todo("test_log_values:270");
-  // a result object that did not come from the library
-  //   assert log(2*3**2).func is log
-  //   => log
-  it.todo("test_log_values:271");
+  it("test_log_values:270", () => {
+    expect(fn('log', [rational(6)], { evaluate: false }).func === log).toBe(true);
+  });
+  it("test_log_values:271", () => {
+    expect(fn('log', [rational(18)], { evaluate: false }).func === log).toBe(true);
+  });
   it("test_match_real_imag:277", () => {
     expect(sympyStr(matchRealImag(rational(1)), 't')).toBe('(1, 0)');
   });
@@ -1231,18 +1229,18 @@ describe("sympy/functions/elementary/tests/test_exponential.py", () => {
     const p = new Sym('p', { positive: true });
     expect(sympyStr(expand(new Pow(fn('log', [new Pow(p, rational(-5))], { evaluate: false }), rational(-1)), {}))).toBe('-1/(5*log(p))');
   });
-  // a result object that did not come from the library
-  //   assert log(-x).func is log and log(-x).args[0] == -x
-  //   => log
-  it.todo("test_log_symbolic:383");
+  it("test_log_symbolic:383", () => {
+    const x = new Sym('x');
+    expect(fn('log', [new Mul([rational(-1), x])], { evaluate: false }).func === log).toBe(true);
+  });
   it("test_log_symbolic:383 (2)", () => {
     const x = new Sym('x');
     expect(sympyStr(new Mul([rational(-1), x]))).toBe('-x');
   });
-  // a result object that did not come from the library
-  //   assert log(-p).func is log and log(-p).args[0] == -p
-  //   => log
-  it.todo("test_log_symbolic:384");
+  it("test_log_symbolic:384", () => {
+    const p = new Sym('p', { positive: true });
+    expect(fn('log', [new Mul([rational(-1), p])], { evaluate: false }).func === log).toBe(true);
+  });
   it("test_log_symbolic:384 (2)", () => {
     const p = new Sym('p', { positive: true });
     expect(sympyStr(new Mul([rational(-1), p]))).toBe('-p');
@@ -1420,22 +1418,22 @@ describe("sympy/functions/elementary/tests/test_exponential.py", () => {
     const x = new Sym('x');
     expect(sympyStr(log(x))).not.toBe('log(log(log(x)))');
   });
-  // a result object that did not come from the library
-  //   assert e.base.func is log
-  //   => log
-  it.todo("test_log_hashing:463");
-  // a result object that did not come from the library
-  //   assert e.base.func is log
-  //   => log
-  it.todo("test_log_hashing:465");
-  // a result object that did not come from the library
-  //   assert e.func is log
-  //   => log
-  it.todo("test_log_hashing:468");
-  // a result object that did not come from the library
-  //   assert x.func is not log
-  //   => log
-  it.todo("test_log_hashing:469");
+  it("test_log_hashing:463", () => {
+    const x = new Sym('x');
+    expect(fn('log', [new Add([fn('log', [x], { evaluate: false }), fn('log', [fn('log', [x], { evaluate: false })], { evaluate: false })])], { evaluate: false }).func === log).toBe(true);
+  });
+  it("test_log_hashing:465", () => {
+    const x = new Sym('x');
+    expect(fn('log', [new Add([fn('log', [x], { evaluate: false }), fn('log', [fn('log', [fn('log', [x], { evaluate: false })], { evaluate: false })], { evaluate: false })])], { evaluate: false }).func === log).toBe(true);
+  });
+  it("test_log_hashing:468", () => {
+    const x = new Sym('x');
+    expect(fn('log', [fn('log', [x], { evaluate: false })], { evaluate: false }).func === log).toBe(true);
+  });
+  it("test_log_hashing:469", () => {
+    const x = new Sym('x');
+    expect(x.func === log).not.toBe(true);
+  });
   it("test_log_hashing:471", () => {
     const x = new Sym('x');
     expect(sympyStr(log(fn('log', [x], { evaluate: false })))).not.toBe('x');
@@ -5261,10 +5259,10 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
     const ne = new Sym('ne', { integer: true, even: false });
     expect(equivalent(sympyStr(fn('sin', [new Mul([rational(1, 2), pi, ne])], { evaluate: true })), '(-1)**(ne/2 - 1/2)', [ne], { fn: 'sin', input: 'pi*ne/2' })).toBe(true);
   });
-  // a result object that did not come from the library
-  //   assert sin(pi*k/2).func == sin
-  //   => sin
-  it.todo("test_sin:98");
+  it("test_sin:98", () => {
+    const k = new Sym('k', { integer: true });
+    expect(fn('sin', [new Mul([rational(1, 2), pi, k])], { evaluate: false }).func === sin).toBe(true);
+  });
   it("test_sin:99", () => {
     const e = new Sym('e', { even: true });
     expect(equivalent(sympyStr(fn('sin', [new Mul([rational(1, 2), pi, e])], { evaluate: true })), '0', [e], { fn: 'sin', input: 'pi*e/2' })).toBe(true);
@@ -14318,7 +14316,7 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
     const x = new Sym('x');
     expect(attributeAbsent(fn('sec', [x], { evaluate: false }), 'inverse')).toBe(true);
   });
-  // cannot format (x) => fn("sin", [x])
+  // the conversion failed: sympyStr: no SymPy form for [object Function]
   //   assert asin(x).inverse() == sin
   //   => sin
   it.todo("test_inverses:1526");

@@ -746,7 +746,7 @@ describe("sympy/functions/special/tests/test_singularity_functions.py", () => {
   });
   it("test_eval:45", () => {
     const [x, a, n] = symbols('x a n');
-    expect(sympyStr(SingularityFunction(x, a, n).func)).toBe('SingularityFunction');
+    expect(SingularityFunction(x, a, n).func === SingularityFunction).toBe(true);
   });
   it("test_eval:46", () => {
     const [x, n] = symbols('x n');

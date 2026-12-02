@@ -246,12 +246,15 @@ export class FnClass {
 }
 
 /** The SymPy classes of the public constructors that are heads (SymPy expr.func), by their printed path. */
-const HEAD_CLASSES = new Map<unknown, string>([
+export const HEAD_CLASSES = new Map<unknown, string>([
   [sj.Add, 'core.add.Add'], [sj.Mul, 'core.mul.Mul'], [sj.Pow, 'core.power.Pow'], [sj.Sym, 'core.symbol.Symbol'], [sj.Dummy, 'core.symbol.Dummy'],
   [sj.Sum, 'concrete.summations.Sum'], [sj.Product, 'concrete.products.Product'],
   [sj.Eq, 'core.relational.Equality'], [sj.Ne, 'core.relational.Unequality'], [sj.Lt, 'core.relational.StrictLessThan'],
   [sj.Le, 'core.relational.LessThan'], [sj.Gt, 'core.relational.StrictGreaterThan'], [sj.Ge, 'core.relational.GreaterThan'],
 ]);
+
+/** The SymPy names of the built-in function heads that `expr.func` returned. */
+const HEAD_NAMES = new WeakMap<object, string>();
 
 /** A disjunction of unapplied predicates (`Q.negative | Q.zero`). */
 class PredicateDisjunction {
@@ -375,6 +378,8 @@ export function fmt(v: unknown): string {
   if (v instanceof JsFrozenSet) return `frozenset(${fmt(new JsSet(v.items))})`;
   if (v instanceof JsSet) return v.items.length === 0 ? 'set()' : `{${v.items.map(fmtItem).join(', ')}}`;
   if (v instanceof UFnClass || v instanceof FnClass) return v.name;
+  const headName = typeof v === 'function' ? HEAD_NAMES.get(v) : undefined;
+  if (headName !== undefined) return headName;
   // a function class (expm1, isnan): its name
   if (typeof v === 'function' && 'functionName' in v && typeof v.functionName === 'string') return v.functionName;
   // an unapplied predicate (Q.even)
@@ -1145,13 +1150,6 @@ function replayCosetTable(tree: Tree, c?: FixtureCase): sj.CosetTable {
 let tensorRuleRestorations: (() => void)[] | undefined;
 
 /** Compare numerical coefficients and recurse through the ordered symbolic arguments. */
-/** r = f(x) has no f left, and |f(x.n()).n() - r.n()| < 1e-10. */
-function closedFormAgrees(f: (x: Expr) => Expr, x: Expr): boolean {
-  const r = f(x);
-  const head = sj.funcName(f(sj.symbol('t')));
-  if (sj.atoms(r, (node) => node instanceof Expr && sj.funcName(node) === head).length) return false;
-  return sj.evalf(sj.Abs(sj.evalf(f(sj.evalf(x))).sub(sj.evalf(r)))).toNumber() < 1e-10;
-}
 
 /** verify_numerically(f.subs(values), g.subs(values), z) at the recorded point: comp of both evaluations. */
 /** The recorded substitution pairs and tolerance of a numerical check, as the public test helpers take them. */
@@ -1240,16 +1238,12 @@ function derivativeVerifiedAtDraw(f: Expr, z: Expr, draws: RecordedDraws): boole
   return sj.comp(symbolic, sj.evalf(numeric), pythonNumber(tol));
 }
 
-/**
- * The jump of a function across its branch cut at the recorded -c: fn(c*exp_polar(I*pi)) - fn(c*exp_polar(-I*pi))
- * against side(-c + 1e-15*I) - side(-c - 1e-15*I), within 1e-10 (the tn_branch helpers of SymPy's tests).
- */
-function branchJumpAgrees(fn: (x: Expr) => Expr, side: (x: Expr) => Expr, draws: RecordedDraws): boolean {
-  const c = new sj.Float(pythonNumber(at(draws.take('uniform'), 0)));
-  const polar = sj.sub(fn(sj.mul(c, sj.expPolar(sj.mul(S.I, S.Pi)))), fn(sj.mul(c, sj.expPolar(sj.mul(-1, S.I, S.Pi)))));
-  const eps = sj.mul(new sj.Float(1e-15), S.I);
-  const sides = sj.sub(side(sj.add(sj.neg(c), eps)), side(sj.sub(sj.neg(c), eps)));
-  return sj.Lt(sj.evalf(sj.Abs(sj.sub(sj.evalf(polar), sj.evalf(sides)))), new sj.Float(1e-10)) === S.true;
+/** The library function of a SymPy function class that a branch check applies (besselj, lowergamma, Ei). */
+function branchFunction(func: unknown): sympyChecks.BranchFunction {
+  if (!(func instanceof FnClass)) throw new Unsupported('function class');
+  const f: unknown = Reflect.get(sj, func.name) ?? Reflect.get(sj, camel(func.name));
+  if (typeof f !== 'function') throw new Unsupported(`function ${func.name}`);
+  return f as sympyChecks.BranchFunction;
 }
 
 /** The items of a recorded Python list or tuple. */
@@ -1344,7 +1338,7 @@ function strictPolyEqual(a: unknown, b: unknown): boolean {
 const sameTree = (a: unknown, b: unknown): boolean => pyEquals(a, b) || (a instanceof Expr && b instanceof Expr && sj.srepr(a) === sj.srepr(b));
 
 /** Python's abs(x) < tol for a SymPy difference and a Python tolerance. */
-const absBelow = (x: Expr, tol: unknown): boolean => sj.Lt(sj.Abs(x), pythonOperand(tol)) === S.true;
+const absBelow = (x: Expr, tol: unknown): boolean => sympyChecks.holds(sj.Lt(sj.Abs(x), pythonOperand(tol)));
 
 /** A Python int or float operand as SymPy sympifies it. */
 function pythonOperand(v: unknown): Expr {
@@ -3216,21 +3210,17 @@ const plotSeriesValue: Adapter = ([constructor, index, field, ...args], kw) => {
   switch (field) {
     case 'expressions': return series.expressions.length === 1 ? series.expressions[0] : new JsTuple(series.expressions);
     case 'label': return series.getLabel(false);
-    case 'label-has-dummy': return series.getLabel(false).includes('Dummy');
-    case 'rendering': return new JsDict(Object.entries(series.renderingKw));
+    case 'label-has-dummy': return sympyChecks.labelHasDummy(series);
+    case 'rendering': return sympyChecks.renderingItems(series);
     case 'ranges': return new JsList(series.ranges.map(r => new JsTuple(r)));
     case 'callable': return series.expressions.length === 1 && typeof series.expressions[0] === 'function';
     case 'all-callable': return series.expressions.every(e => typeof e === 'function');
     case 'start': return at(series.ranges, 0)[1];
     case 'end': return at(series.ranges, 0)[2];
     case 'at-least-30-samples': return at(series.getData(), 0).length >= 30;
-    case 'data-length': return series.getData().length;
-    case 'points-length': case 'meshes-length': {
-      const method = field === 'points-length' ? 'getPoints' : 'getMeshes';
-      const result = callMethod(series, [method], [])?.value;
-      if (!Array.isArray(result)) throw new Unsupported(method);
-      return result.length;
-    }
+    case 'data-length': return sympyChecks.seriesLength(series, 'data');
+    case 'points-length': return sympyChecks.seriesLength(series, 'points');
+    case 'meshes-length': return sympyChecks.seriesLength(series, 'meshes');
     case 'LineOver1DRangeSeries': return series instanceof plotting.LineOver1DRangeSeries;
     case 'Parametric2DLineSeries': return series instanceof plotting.Parametric2DLineSeries;
     case 'Parametric3DLineSeries': return series instanceof plotting.Parametric3DLineSeries;
@@ -3340,15 +3330,11 @@ export const ADAPTERS: Record<string, Adapter> = {
     const sum = sj.add(...divisors.map(i => sj.mul(sj.divisorSigma(i), sj.totient(n / i))));
     return sum.equals(sj.Rational.of(n * BigInt(divisors.length)));
   },
-  totient_upper_bound: ([v], kw) => (noKw(kw), sj.Le(sj.totient(asExpr(v)), asExpr(v)) === S.true),
+  totient_upper_bound: ([v], kw) => (noKw(kw), sympyChecks.holds(sj.Le(sj.totient(asExpr(v)), asExpr(v)))),
   totient_divisor_sum: ([v], kw) => (noKw(kw), sj.add(...sj.divisors(integerBigArg(v)).map(i => sj.totient(i))).equals(asExpr(v))),
   gcd_symmetric: ([f, g], kw) => (noKw(kw), asPoly(f).gcd(asPoly(g)).equals(asPoly(g).gcd(asPoly(f)))),
   gcd_add_multiple: ([f, g, r], kw) => (noKw(kw), asPoly(f).gcd(asPoly(g)).equals(asPoly(g).gcd(asPoly(f).add(asPoly(r).mul(asPoly(g)))))),
-  remainder_degree: ([f, g], kw) => {
-    noKw(kw);
-    const degree = asPoly(f).rem(asPoly(g)).degree();
-    return asPoly(g).degree() >= degree || degree === 0;
-  },
+  remainder_degree: ([f, g], kw) => (noKw(kw), sympyChecks.remainderDegreeBounded(asPoly(f), asPoly(g))),
   // lambdify(params, expression, modules): the modules given by position are the `modules` option
   lambdify: ([vars, expression, modules, ...rest], kw) => {
     if (rest.length > 0 || (modules !== undefined && kw['modules'] !== undefined)) throw new Unsupported('lambdify arguments');
@@ -3483,6 +3469,7 @@ export const ADAPTERS: Record<string, Adapter> = {
   // SymPy's test_args: the expression is rebuilt from its head and arguments (an atom is itself)
   _test_args: (args, kw) => {
     noKw(kw);
+    if (typeof args[0] === 'function' && 'predicateName' in args[0]) return sympyChecks.rebuildsPredicate(args[0] as sj.Predicate);
     const obj = asExpr(args[0]);
     return sj.rebuild(obj, obj.args).equals(obj);
   },
@@ -3519,7 +3506,7 @@ export const ADAPTERS: Record<string, Adapter> = {
   compare_scalars: ([left, right, op]) => {
     const a = asExpr(left), b = asExpr(right);
     const compare = op === 'Gt' ? sj.Gt : op === 'LtE' ? sj.Le : sj.Lt;
-    return compare(a, b) === S.true;
+    return sympyChecks.holds(compare(a, b));
   },
   checkinfsol: ([eq, candidates]) => {
     if (!(candidates instanceof JsTuple)) throw new TypeError('expected infinitesimal candidates');
@@ -3587,8 +3574,8 @@ export const ADAPTERS: Record<string, Adapter> = {
     asExpr(relative).toNumber(), asExpr(absolute).toNumber()),
   hyperexpanded_without_hyper: ([ap, bq, z], kw) => (noKw(kw), sympyChecks.hyperexpandsWithoutHyper(asExprList(ap), asExprList(bq), asExpr(z))),
   // test_polygamma's and test_digamma's t(m, n): the value at m/n evaluates in closed form and agrees numerically
-  polygamma_closed_form: ([m, n], kw) => (noKw(kw), closedFormAgrees(x => sj.polygamma(0, x), asExpr(m).div(asExpr(n)))),
-  digamma_closed_form: ([m, n], kw) => (noKw(kw), closedFormAgrees(x => sj.digamma(x), asExpr(m).div(asExpr(n)))),
+  polygamma_closed_form: ([m, n], kw) => (noKw(kw), sympyChecks.polygammaClosedForm(asExpr(m), asExpr(n))),
+  digamma_closed_form: ([m, n], kw) => (noKw(kw), sympyChecks.digammaClosedForm(asExpr(m), asExpr(n))),
   // can_do(ap, bq): hyperexpand removes the hypergeometric function and agrees with it at the recorded values
   hyperexpand_numerically: ([ap, bq, z, values, point, tol], kw) => {
     noKw(kw);
@@ -3632,50 +3619,28 @@ export const ADAPTERS: Record<string, Adapter> = {
     noKw(kw);
     const [func, ...rest] = args;
     const draws = new RecordedDraws(at(rest, -1));
-    const s = rest.length > 1 ? asExpr(rest[0]) : undefined;
-    if (!(func instanceof FnClass)) throw new Unsupported('function class');
-    const fn = (x: Expr) => applyFn(func.name, s === undefined ? [x] : [s, x]);
-    return branchJumpAgrees(fn, fn, draws);
+    const c = pythonNumber(at(draws.take('uniform'), 0));
+    return rest.length > 1 ? sympyChecks.branchJump(branchFunction(func), c, asExpr(rest[0])) : sympyChecks.branchJump(branchFunction(func), c);
   },
   // test_gamma_functions' tn_branch(s, func) and test_bessel's test_branching tn(func, s): the same jump, with the
   // parameter s + 1e-15 on the side of the cut
   parameter_branch_jump: ([first, second, recorded], kw) => {
     noKw(kw);
     const [func, s] = first instanceof FnClass ? [first, asExpr(second)] : [second, asExpr(first)];
-    if (!(func instanceof FnClass)) throw new Unsupported('function class');
-    const shifted = sj.add(s, new sj.Float(1e-15));
-    return branchJumpAgrees((x) => applyFn(func.name, [s, x]), (x) => applyFn(func.name, [shifted, x]), new RecordedDraws(recorded));
+    const c = pythonNumber(at(new RecordedDraws(recorded).take('uniform'), 0));
+    return sympyChecks.parameterBranchJump(branchFunction(func), s, c);
   },
   // test_error_functions' tn_arg(func): func(arg*x) at the recorded x = v agrees with func(e1*v + e2*1e-15) for the
   // four polar arguments of the helper
   polar_argument_agrees: ([func, recorded], kw) => {
     noKw(kw);
-    if (!(func instanceof FnClass)) throw new Unsupported('function class');
     const draws = new RecordedDraws(recorded);
-    const x = sj.symbol('x');
-    const quarter = sj.mul(S.I, S.Pi, sj.Rational.of(1n, 2n));
-    const cases: [Expr, Expr, Expr][] = [
-      [sj.expPolar(quarter), S.I, S.One], [sj.expPolar(sj.neg(quarter)), sj.neg(S.I), S.One],
-      [sj.expPolar(sj.mul(S.I, S.Pi)), S.NegOne, S.I], [sj.expPolar(sj.mul(-1, S.I, S.Pi)), S.NegOne, sj.neg(S.I)],
-    ];
-    return cases.every(([arg, e1, e2]) => {
-      const v = new sj.Float(pythonNumber(at(draws.take('uniform'), 0)));
-      const v1 = sj.evalf(sj.subs(applyFn(func.name, [sj.mul(arg, x)]), [[x, v]]));
-      const v2 = sj.evalf(applyFn(func.name, [sj.add(sj.mul(e1, v), sj.mul(e2, new sj.Float(1e-15)))]));
-      return sj.Lt(sj.evalf(sj.Abs(sj.sub(v1, v2))), new sj.Float(1e-10)) === S.true;
-    });
+    const values = [0, 1, 2, 3].map(() => pythonNumber(at(draws.take('uniform'), 0)));
+    return sympyChecks.polarArgumentAgrees(branchFunction(func), values);
   },
   // test_zeta_functions' myexpand(func, None): expand_func changes func, and both agree within 1e-10 at the recorded
   // values of the free symbols (exp_polar read as exp in the expansion)
-  expansion_agrees_numerically: ([func, _target, recorded], kw) => {
-    noKw(kw);
-    const f = asExpr(func);
-    const expanded = sj.expandFunc(f);
-    if (sameTree(expanded, f)) return false;
-    const values = new RecordedDraws(recorded).substitutions();
-    const unbranched = sj.replace(expanded, { fn: 'exp_polar' }, { fn: 'exp' }, { apply: (_name, [x]) => sj.exp(definedOr(x, 'exp_polar argument')) }) as Expr;
-    return absBelow(sj.sub(sj.evalf(sj.subs(f, values)), sj.evalf(sj.subs(unbranched, values))), 1e-10);
-  },
+  expansion_agrees_numerically: ([func, _target, recorded], kw) => (noKw(kw), sympyChecks.expansionAgrees(asExpr(func), new RecordedDraws(recorded).substitutions())),
   // test_trigsimp's valid(a, b) and test_bessel's test_slow_expand check(eq, ans): verify_numerically(a, b) at the
   // recorded values and a == b
   equal_and_agrees_numerically: ([b, recorded], kw, a) => {
@@ -3896,11 +3861,7 @@ export const ADAPTERS: Record<string, Adapter> = {
     const replacements = sj.atoms(expr, sj.Dummy).flatMap(d => d instanceof sj.Dummy ? [[d, new Sym(d.name)] as const] : []);
     return sj.xreplace(expr, replacements);
   },
-  same_float_count: ([a, b], kw) => {
-    noKw(kw);
-    const count = (x: unknown) => sj.atoms(asExpr(x), e => e instanceof sj.Float).length;
-    return count(a) === count(b);
-  },
+  same_float_count: ([a, b], kw) => (noKw(kw), sympyChecks.sameFloatCount(asExpr(a), asExpr(b))),
   count_zero_values: ([dict], kw) => {
     noKw(kw);
     if (!(dict instanceof JsDict)) throw new Unsupported('expected a solution dictionary');
@@ -3928,7 +3889,7 @@ export const ADAPTERS: Record<string, Adapter> = {
     if (matrix instanceof Matrix && answer instanceof sj.DomainMatrix) return sj.toDM(matrix, { domain: answer.domain }).toDense();
     throw new Unsupported('domain matrix conversion');
   },
-  tensor_args_are_basic: ([obj], kw) => (noKw(kw), expressionContainer(obj).args.every(arg => arg instanceof Expr)),
+  tensor_args_are_basic: ([obj], kw) => (noKw(kw), sympyChecks.argsAreExpressions(expressionContainer(obj))),
   guess_solve_strategy: ([equation, variable], kw) => (noKw(kw), sympyChecks.guessSolveStrategy(asExpr(equation), asExpr(variable))),
   mmrv: ([expression, variable], kw) => {
     noKw(kw);
@@ -8516,6 +8477,9 @@ export function pyEquals(a0: unknown, b0: unknown): boolean {
   if (a instanceof sj.OmegaPowerNode && !(b instanceof sj.OmegaPowerNode) && typeof b !== 'number' && typeof b !== 'bigint') return false;
   if (a instanceof sj.Poly) return (b instanceof sj.Poly || isScalar(b)) && a.eq(b);
   if (a instanceof Expr && b instanceof Expr) return a.equals(b);
+  // an expression and a Python bool: Basic.__eq__ sympifies the bool to S.true or S.false
+  if (a instanceof Expr && typeof b === 'boolean') return a.equals(b ? S.true : S.false);
+  if (typeof a === 'boolean' && b instanceof Expr) return b.equals(a ? S.true : S.false);
   // an expression and a string: Basic.__eq__ does not parse the string
   if (a instanceof Expr && typeof b === 'string') return a.equals(b);
   if (a instanceof Expr && !isScalar(b)) return false;
@@ -10421,6 +10385,11 @@ function autoAdapter(c: Case): Adapter | undefined {
         const cls = HEAD_CLASSES.get(head);
         if (cls !== undefined) return new TypeRef(cls);
         if (typeof (head as { functionName?: unknown }).functionName === 'string') return head;
+        // a built-in function whose head is the public export of its name (factorial(n).func is factorial)
+        if (self instanceof sj.Fn && (sj as unknown as Record<string, unknown>)[self.name] === head) {
+          HEAD_NAMES.set(head, self.name);
+          return head;
+        }
         if (self instanceof sj.AppliedFunction || self instanceof sj.Hyper || self instanceof sj.MeijerG) return new FnClass(self.name);
       }
       // expr.func(*expr.args): a Lambda argument stays the same Lambda node (SymPy passes the arg itself)

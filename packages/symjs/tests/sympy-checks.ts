@@ -22,6 +22,17 @@ function hasInstance(e: sj.Expr, cls: abstract new (...args: never[]) => unknown
   return e instanceof cls || e.args.some((a) => hasInstance(a, cls));
 }
 
+/**
+ * SymPy's `_test_args` for a predicate: `Q.real.func(*Q.real.args) == Q.real`. A symjs predicate has no arguments, so it
+ * is rebuilt from its name: a predicate of `Q` is the same object, and a user predicate (SymPy `Predicate('test')`, which
+ * compares by name) applies as the rebuilt one does.
+ */
+export function rebuildsPredicate(p: sj.Predicate): boolean {
+  if (sj.predicateNamed(p.predicateName) === p) return true;
+  const d = sj.Dummy('d');
+  return sj.Predicate(p.predicateName)(d).equals(p(d));
+}
+
 /** Python's `isinstance(value, classes)` (SymPy `expr.func == Mul`, `expr.is_Piecewise`, `isinstance(r, Piecewise)`). */
 export function isInstanceOf(value: unknown, ...classes: Function[]): boolean {
   return classes.some((cls) => value instanceof cls);
@@ -124,8 +135,10 @@ export function meijergConfluenceBranches(g: sj.Expr, a: sj.Expr, b: sj.Expr, z:
  * The complex value a lambdified function returned lies within `tolerance` of the reference `[re, im]`
  * (SymPy's tests compare the numerical results of `lambdify` with `abs(f(x) - reference) < tolerance`).
  */
-export function complexClose(value: { readonly re: number; readonly im: number }, reference: readonly [number, number], tolerance: number): boolean {
-  return Math.hypot(value.re - reference[0], value.im - reference[1]) < tolerance;
+export function complexClose(value: sj.LambdifyValue, reference: readonly [number, number], tolerance: number): boolean {
+  const z = typeof value === 'number' ? { re: value, im: 0 } : value;
+  if (typeof z !== 'object' || !('re' in z) || typeof z.re !== 'number' || typeof z.im !== 'number') throw new TypeError('expected a number');
+  return Math.hypot(z.re - reference[0], z.im - reference[1]) < tolerance;
 }
 
 /**
@@ -1165,4 +1178,123 @@ export class NewExpr extends sj.ExtensionExpr {
   get shape(): sj.Dimension[] {
     return sj.shape(this.args[0]);
   }
+}
+
+/** Python's `bool(rel)` for a relation that the library decides (`assert x < y`, `assert totient(n) <= n`). */
+export function holds(rel: sj.Expr): boolean {
+  return rel === sj.S.true;
+}
+
+/** test_polytools' hypothesis test of `rem`: the remainder has a lower degree than the divisor, or is a constant. */
+export function remainderDegreeBounded(f: sj.Poly, g: sj.Poly): boolean {
+  const degree = f.rem(g).degree();
+  return g.degree() >= degree || degree === 0;
+}
+
+/** test_solvers' test_float_handling test(e1, e2): both expressions have the same number of Floats. */
+export function sameFloatCount(a: sj.Expr, b: sj.Expr): boolean {
+  const count = (e: sj.Expr): number => sj.atoms(e, (node) => node instanceof sj.Float).length;
+  return count(a) === count(b);
+}
+
+/** test_tensor's test_hash check_all(obj): every argument is an expression (SymPy `isinstance(arg, Basic)`). */
+export function argsAreExpressions(obj: sj.Expr): boolean {
+  return obj.args.every((arg) => arg instanceof sj.Expr);
+}
+
+/** r = f(x) has no f left, and |f(x.n()).n() - r.n()| < 1e-10. */
+function closedFormAgrees(f: (x: sj.Expr) => sj.Expr, x: sj.Expr): boolean {
+  const r = f(x);
+  const head = sj.funcName(f(sj.symbol('t')));
+  if (sj.atoms(r, (node) => node instanceof sj.Expr && sj.funcName(node) === head).length) return false;
+  return sj.evalf(sj.Abs(sj.evalf(f(sj.evalf(x))).sub(sj.evalf(r)))).toNumber() < 1e-10;
+}
+
+/** test_polygamma's t(m, n): polygamma(0, m/n) evaluates in closed form and agrees numerically. */
+export function polygammaClosedForm(m: sj.Expr, n: sj.Expr): boolean {
+  return closedFormAgrees((x) => sj.polygamma(0, x), m.div(n));
+}
+
+/** test_digamma's t(m, n): digamma(m/n) evaluates in closed form and agrees numerically. */
+export function digammaClosedForm(m: sj.Expr, n: sj.Expr): boolean {
+  return closedFormAgrees((x) => sj.digamma(x), m.div(n));
+}
+
+/** A function of SymPy's tests that the branch checks apply (`besselj`, `lowergamma`, `expint`, `Ei`). */
+export type BranchFunction = (...args: sj.Expr[]) => sj.Expr;
+
+/**
+ * The jump of a function across its branch cut at -c: fn(c*exp_polar(I*pi)) - fn(c*exp_polar(-I*pi)) against
+ * side(-c + 1e-15*I) - side(-c - 1e-15*I), within 1e-10.
+ */
+function branchJumpAgrees(fn: (x: sj.Expr) => sj.Expr, side: (x: sj.Expr) => sj.Expr, c: number): boolean {
+  const cut = new sj.Float(c);
+  const polar = sj.sub(fn(sj.mul(cut, sj.expPolar(sj.mul(sj.S.I, sj.S.Pi)))), fn(sj.mul(cut, sj.expPolar(sj.mul(-1, sj.S.I, sj.S.Pi)))));
+  const eps = sj.mul(new sj.Float(1e-15), sj.S.I);
+  const sides = sj.sub(side(sj.add(sj.neg(cut), eps)), side(sj.sub(sj.neg(cut), eps)));
+  return holds(sj.Lt(sj.evalf(sj.Abs(sj.sub(sj.evalf(polar), sj.evalf(sides)))), new sj.Float(1e-10)));
+}
+
+/** test_error_functions' tn_branch(func, s=None) at the drawn c: the jump of func(x) (or func(s, x)) across its cut. */
+export function branchJump(f: BranchFunction, c: number, s?: sj.Expr): boolean {
+  const fn = (x: sj.Expr): sj.Expr => (s === undefined ? f(x) : f(s, x));
+  return branchJumpAgrees(fn, fn, c);
+}
+
+/**
+ * test_gamma_functions' tn_branch(s, func) and test_bessel's tn(func, s) at the drawn c: the jump of func(s, x),
+ * with the parameter s + 1e-15 on the side of the cut.
+ */
+export function parameterBranchJump(f: BranchFunction, s: sj.Expr, c: number): boolean {
+  const shifted = sj.add(s, new sj.Float(1e-15));
+  return branchJumpAgrees((x) => f(s, x), (x) => f(shifted, x), c);
+}
+
+/**
+ * test_error_functions' tn_arg(func) at the four drawn values v: func(arg*x) at x = v agrees with
+ * func(e1*v + e2*1e-15) for the polar arguments exp_polar(±I*pi/2) and exp_polar(±I*pi).
+ */
+export function polarArgumentAgrees(f: (x: sj.Expr) => sj.Expr, draws: readonly number[]): boolean {
+  const x = sj.symbol('x');
+  const quarter = sj.mul(sj.S.I, sj.S.Pi, sj.Rational.of(1n, 2n));
+  const cases: [sj.Expr, sj.Expr, sj.Expr][] = [
+    [sj.expPolar(quarter), sj.S.I, sj.S.One], [sj.expPolar(sj.neg(quarter)), sj.neg(sj.S.I), sj.S.One],
+    [sj.expPolar(sj.mul(sj.S.I, sj.S.Pi)), sj.S.NegOne, sj.S.I], [sj.expPolar(sj.mul(-1, sj.S.I, sj.S.Pi)), sj.S.NegOne, sj.neg(sj.S.I)],
+  ];
+  if (draws.length !== cases.length) throw new RangeError('tn_arg draws one value for each polar argument');
+  return cases.every(([arg, e1, e2], i) => {
+    const v = new sj.Float(at(draws, i));
+    const v1 = sj.evalf(sj.subs(f(sj.mul(arg, x)), [[x, v]]));
+    const v2 = sj.evalf(f(sj.add(sj.mul(e1, v), sj.mul(e2, new sj.Float(1e-15)))));
+    return holds(sj.Lt(sj.evalf(sj.Abs(sj.sub(v1, v2))), new sj.Float(1e-10)));
+  });
+}
+
+/**
+ * test_zeta_functions' myexpand(func, None) at the drawn values: expand_func changes func, and both agree within
+ * 1e-10 (exp_polar read as exp in the expansion).
+ */
+export function expansionAgrees(func: sj.Expr, values: Pairs): boolean {
+  const expanded = sj.expandFunc(func);
+  if (sameTree(expanded, func)) return false;
+  const unbranched = sj.replace(expanded, { fn: 'exp_polar' }, { fn: 'exp' }, { apply: (_name, args) => sj.exp(at(args, 0)) }) as sj.Expr;
+  return holds(sj.Lt(sj.Abs(sj.sub(sj.evalf(sj.subs(func, values)), sj.evalf(sj.subs(unbranched, values)))), new sj.Float(1e-10)));
+}
+
+/** test_plot's lengths of a series: `len(s.get_data())`, `len(s.get_points())` and `len(s.get_meshes())`. */
+export function seriesLength(series: plotting.BaseSeries, of: 'data' | 'points' | 'meshes'): number {
+  if (of === 'data') return series.getData().length;
+  if (of === 'points' && series instanceof plotting.Line2DBaseSeries) return series.getPoints().length;
+  if (of === 'meshes' && series instanceof plotting.SurfaceBaseSeries) return series.getMeshes().length;
+  throw new TypeError(`the series has no ${of}`);
+}
+
+/** test_plot's `"Dummy" in s.get_label(False)`. */
+export function labelHasDummy(series: plotting.BaseSeries): boolean {
+  return series.getLabel(false).includes('Dummy');
+}
+
+/** test_plot's `s.rendering_kw`, as the dict SymPy prints. */
+export function renderingItems(series: plotting.BaseSeries): Map<string, unknown> {
+  return new Map(Object.entries(series.renderingKw));
 }

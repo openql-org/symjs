@@ -1388,14 +1388,12 @@ describe("sympy/logic/tests/test_boolalg.py", () => {
     const A = new Sym('A');
     expect(sympyStr(Or(A, false))).toBe('A');
   });
-  // a primitive result that no library call returned
-  //   assert (1 == true) is False
-  //   => False
-  it.todo("test_is_boolean:402");
-  // a primitive result that no library call returned
-  //   assert (0 == false) is False
-  //   => False
-  it.todo("test_is_boolean:405");
+  it("test_is_boolean:402", () => {
+    expect(sympyStr(rational(1).equals(S['true']))).toBe('False');
+  });
+  it("test_is_boolean:405", () => {
+    expect(sympyStr(rational(0).equals(S['false']))).toBe('False');
+  });
   // a primitive result that no library call returned
   //   assert true.is_Boolean is True
   //   => True

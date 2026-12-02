@@ -1231,14 +1231,14 @@ describe("sympy/core/tests/test_symbol.py", () => {
     const [x, z, y] = symbols('x z y');
     expect(sympyStr(!Relational(rational(-1), x, '>=', { evaluate: false }).equals(Relational(new Add([z, new Mul([rational(-1), pi])]), new Add([x, y]), '<', { evaluate: false })))).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert e1 != e2
-  //   => True
-  it.todo("test_ineq_unequal:166 (144)");
-  // a primitive result that no library call returned
-  //   assert e1 != e2
-  //   => True
-  it.todo("test_ineq_unequal:166 (145)");
+  it("test_ineq_unequal:166 (144)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(!Relational(rational(-1), x, '>=', { evaluate: false }).equals(S['true']))).toBe('True');
+  });
+  it("test_ineq_unequal:166 (145)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(!Relational(rational(-1), x, '>=', { evaluate: false }).equals(S['false']))).toBe('True');
+  });
   it("test_ineq_unequal:166 (146)", () => {
     const [y, z] = symbols('y z');
     expect(sympyStr(!Relational(rational(-1), y, '>=', { evaluate: false }).equals(Relational(rational(-1), z, '>=', { evaluate: false })))).toBe('True');
@@ -1807,14 +1807,14 @@ describe("sympy/core/tests/test_symbol.py", () => {
     const [y, z, x] = symbols('y z x');
     expect(sympyStr(!Relational(rational(-1), y, '>=', { evaluate: false }).equals(Relational(new Add([z, new Mul([rational(-1), pi])]), new Add([x, y]), '<', { evaluate: false })))).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert e1 != e2
-  //   => True
-  it.todo("test_ineq_unequal:166 (288)");
-  // a primitive result that no library call returned
-  //   assert e1 != e2
-  //   => True
-  it.todo("test_ineq_unequal:166 (289)");
+  it("test_ineq_unequal:166 (288)", () => {
+    const y = new Sym('y');
+    expect(sympyStr(!Relational(rational(-1), y, '>=', { evaluate: false }).equals(S['true']))).toBe('True');
+  });
+  it("test_ineq_unequal:166 (289)", () => {
+    const y = new Sym('y');
+    expect(sympyStr(!Relational(rational(-1), y, '>=', { evaluate: false }).equals(S['false']))).toBe('True');
+  });
   it("test_ineq_unequal:166 (290)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(!Relational(rational(-1), z, '>=', { evaluate: false }).equals(Relational(rational(-1), x, '>', { evaluate: false })))).toBe('True');
@@ -2379,14 +2379,14 @@ describe("sympy/core/tests/test_symbol.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(!Relational(rational(-1), z, '>=', { evaluate: false }).equals(Relational(new Add([z, new Mul([rational(-1), pi])]), new Add([x, y]), '<', { evaluate: false })))).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert e1 != e2
-  //   => True
-  it.todo("test_ineq_unequal:166 (431)");
-  // a primitive result that no library call returned
-  //   assert e1 != e2
-  //   => True
-  it.todo("test_ineq_unequal:166 (432)");
+  it("test_ineq_unequal:166 (431)", () => {
+    const z = new Sym('z');
+    expect(sympyStr(!Relational(rational(-1), z, '>=', { evaluate: false }).equals(S['true']))).toBe('True');
+  });
+  it("test_ineq_unequal:166 (432)", () => {
+    const z = new Sym('z');
+    expect(sympyStr(!Relational(rational(-1), z, '>=', { evaluate: false }).equals(S['false']))).toBe('True');
+  });
   it("test_ineq_unequal:166 (433)", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(!Relational(rational(-1), x, '>', { evaluate: false }).equals(Relational(rational(-1), y, '>', { evaluate: false })))).toBe('True');
@@ -2947,14 +2947,14 @@ describe("sympy/core/tests/test_symbol.py", () => {
     const [x, z, y] = symbols('x z y');
     expect(sympyStr(!Relational(rational(-1), x, '>', { evaluate: false }).equals(Relational(new Add([z, new Mul([rational(-1), pi])]), new Add([x, y]), '<', { evaluate: false })))).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert e1 != e2
-  //   => True
-  it.todo("test_ineq_unequal:166 (573)");
-  // a primitive result that no library call returned
-  //   assert e1 != e2
-  //   => True
-  it.todo("test_ineq_unequal:166 (574)");
+  it("test_ineq_unequal:166 (573)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(!Relational(rational(-1), x, '>', { evaluate: false }).equals(S['true']))).toBe('True');
+  });
+  it("test_ineq_unequal:166 (574)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(!Relational(rational(-1), x, '>', { evaluate: false }).equals(S['false']))).toBe('True');
+  });
   it("test_ineq_unequal:166 (575)", () => {
     const [y, z] = symbols('y z');
     expect(sympyStr(!Relational(rational(-1), y, '>', { evaluate: false }).equals(Relational(rational(-1), z, '>', { evaluate: false })))).toBe('True');
@@ -3511,14 +3511,14 @@ describe("sympy/core/tests/test_symbol.py", () => {
     const [y, z, x] = symbols('y z x');
     expect(sympyStr(!Relational(rational(-1), y, '>', { evaluate: false }).equals(Relational(new Add([z, new Mul([rational(-1), pi])]), new Add([x, y]), '<', { evaluate: false })))).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert e1 != e2
-  //   => True
-  it.todo("test_ineq_unequal:166 (714)");
-  // a primitive result that no library call returned
-  //   assert e1 != e2
-  //   => True
-  it.todo("test_ineq_unequal:166 (715)");
+  it("test_ineq_unequal:166 (714)", () => {
+    const y = new Sym('y');
+    expect(sympyStr(!Relational(rational(-1), y, '>', { evaluate: false }).equals(S['true']))).toBe('True');
+  });
+  it("test_ineq_unequal:166 (715)", () => {
+    const y = new Sym('y');
+    expect(sympyStr(!Relational(rational(-1), y, '>', { evaluate: false }).equals(S['false']))).toBe('True');
+  });
   it("test_ineq_unequal:166 (716)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(!Relational(rational(-1), z, '>', { evaluate: false }).equals(Relational(rational(-1), x, '<=', { evaluate: false })))).toBe('True');
@@ -4071,14 +4071,14 @@ describe("sympy/core/tests/test_symbol.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(!Relational(rational(-1), z, '>', { evaluate: false }).equals(Relational(new Add([z, new Mul([rational(-1), pi])]), new Add([x, y]), '<', { evaluate: false })))).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert e1 != e2
-  //   => True
-  it.todo("test_ineq_unequal:166 (854)");
-  // a primitive result that no library call returned
-  //   assert e1 != e2
-  //   => True
-  it.todo("test_ineq_unequal:166 (855)");
+  it("test_ineq_unequal:166 (854)", () => {
+    const z = new Sym('z');
+    expect(sympyStr(!Relational(rational(-1), z, '>', { evaluate: false }).equals(S['true']))).toBe('True');
+  });
+  it("test_ineq_unequal:166 (855)", () => {
+    const z = new Sym('z');
+    expect(sympyStr(!Relational(rational(-1), z, '>', { evaluate: false }).equals(S['false']))).toBe('True');
+  });
   it("test_ineq_unequal:166 (856)", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(!Relational(rational(-1), x, '<=', { evaluate: false }).equals(Relational(rational(-1), y, '<=', { evaluate: false })))).toBe('True');
@@ -4627,14 +4627,14 @@ describe("sympy/core/tests/test_symbol.py", () => {
     const [x, z, y] = symbols('x z y');
     expect(sympyStr(!Relational(rational(-1), x, '<=', { evaluate: false }).equals(Relational(new Add([z, new Mul([rational(-1), pi])]), new Add([x, y]), '<', { evaluate: false })))).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert e1 != e2
-  //   => True
-  it.todo("test_ineq_unequal:166 (993)");
-  // a primitive result that no library call returned
-  //   assert e1 != e2
-  //   => True
-  it.todo("test_ineq_unequal:166 (994)");
+  it("test_ineq_unequal:166 (993)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(!Relational(rational(-1), x, '<=', { evaluate: false }).equals(S['true']))).toBe('True');
+  });
+  it("test_ineq_unequal:166 (994)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(!Relational(rational(-1), x, '<=', { evaluate: false }).equals(S['false']))).toBe('True');
+  });
   it("test_ineq_unequal:166 (995)", () => {
     const [y, z] = symbols('y z');
     expect(sympyStr(!Relational(rational(-1), y, '<=', { evaluate: false }).equals(Relational(rational(-1), z, '<=', { evaluate: false })))).toBe('True');

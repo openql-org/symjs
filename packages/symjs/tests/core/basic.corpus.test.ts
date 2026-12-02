@@ -191,7 +191,7 @@ describe("doctests of sympy.core.basic", () => {
   });
   it("a.func", () => {
     const x = new Sym('x');
-    expect(mul(2, x).func.prototype === Mul.prototype).toBe(true);
+    expect(mul(2, x).func === Mul).toBe(true);
   });
   it("a.args", () => {
     const x = new Sym('x');
@@ -1246,7 +1246,7 @@ describe("sympy/core/tests/test_basic.py", () => {
     expect(asDummy(x).equals(x)).toBe(false);
   });
   it("test_as_dummy:282 (2)", () => {
-    expect(new Dummy('x', {}, 1000000).func.prototype === Dummy.prototype).toBe(true);
+    expect(new Dummy('x', {}, 1000000).func === Dummy).toBe(true);
   });
   it("test_as_dummy:282 (3)", () => {
     expect(sympyStr(isReal(new Dummy('x', {}, 1000000)))).toBe('None');

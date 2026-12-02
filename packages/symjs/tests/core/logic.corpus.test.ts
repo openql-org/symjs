@@ -5728,10 +5728,10 @@ describe("sympy/core/tests/test_relational.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(replace(Relational(x, new Mul([pi, new Pow(y, rational(3)), new Add([rational(1, 6), new Mul([rational(1, 4), z, new Pow(y, rational(-1))])])]), '==', { evaluate: false }), new Pow(y, rational(3)), z))).toBe('Eq(x, pi*z*(1/6 + z/(4*y)))');
   });
-  // a result object that did not come from the library
-  //   assert Eq(1/(1/x + 1), 1).func is Eq
-  //   => <class 'sympy.core.relational.Equality'>
-  it.todo("test_issue_10401:910");
+  it("test_issue_10401:910", () => {
+    const x = new Sym('x');
+    expect(Relational(new Pow(new Add([rational(1), new Pow(x, rational(-1))]), rational(-1)), rational(1), '==', { evaluate: false }).func === Eq).toBe(true);
+  });
   it("test_issue_10401:911", () => {
     const x = new Sym('x');
     expect(sympyStr(Relational(new Pow(new Add([rational(1), new Pow(x, rational(-1))]), rational(-1)), rational(1), '==', { evaluate: false }).subs(x, zoo))).toBe('True');
@@ -5745,17 +5745,19 @@ describe("sympy/core/tests/test_relational.py", () => {
     const inf_ = new Sym('inf', { infinite: true });
     expect(sympyStr(Relational(inf, inf_, '==', { evaluate: true }))).toBe('False');
   });
-  // a primitive result that no library call returned
-  //   assert Eq(inf, inf2) not in (T, F) and inf != inf2
-  //   => False
-  it.todo("test_issue_10401:916");
+  it("test_issue_10401:916", () => {
+    const inf = new Sym('inf', { infinite: true });
+    const inf2 = new Sym('inf2', { infinite: true });
+    expect(sympyStr(Relational(inf, inf2, '==', { evaluate: false }).equals(S['false']))).toBe('False');
+  });
   it("test_issue_10401:916 (2)", () => {
     expect(sympyStr(symbols('inf', { infinite: true }))).not.toBe('inf2');
   });
-  // a primitive result that no library call returned
-  //   assert Eq(1 + inf, 2 + inf2) not in (T, F) and inf != inf2
-  //   => False
-  it.todo("test_issue_10401:917");
+  it("test_issue_10401:917", () => {
+    const inf = new Sym('inf', { infinite: true });
+    const inf2 = new Sym('inf2', { infinite: true });
+    expect(sympyStr(Relational(new Add([rational(1), inf]), new Add([rational(2), inf2]), '==', { evaluate: false }).equals(S['false']))).toBe('False');
+  });
   it("test_issue_10401:917 (2)", () => {
     expect(sympyStr(symbols('inf', { infinite: true }))).not.toBe('inf2');
   });
@@ -5792,19 +5794,21 @@ describe("sympy/core/tests/test_relational.py", () => {
   it("test_issue_10401:930", () => {
     expect(sympyStr(Relational(zoo, oo, '==', { evaluate: true }))).toBe('False');
   });
-  // a primitive result that no library call returned
-  //   assert Eq(i*I, r) not in (T, F)
-  //   => False
-  it.todo("test_issue_10401:933");
+  it("test_issue_10401:933", () => {
+    const i = new Sym('i', { imaginary: true });
+    const r = new Sym('r', { real: true });
+    expect(sympyStr(Relational(new Mul([I, i]), r, '==', { evaluate: false }).equals(S['false']))).toBe('False');
+  });
   it("test_issue_10401:934", () => {
     const infx = new Sym('infx', { infinite: true, extendedReal: true });
     const sym1 = new Sym('inf~x', { infinite: true, extendedReal: false });
     expect(sympyStr(Relational(infx, sym1, '==', { evaluate: true }))).toBe('False');
   });
-  // a primitive result that no library call returned
-  //   assert Eq(infnx, infnx2) not in (T, F) and infnx != infnx2
-  //   => False
-  it.todo("test_issue_10401:935");
+  it("test_issue_10401:935", () => {
+    const sym0 = new Sym('inf~x', { infinite: true, extendedReal: false });
+    const sym1 = new Sym('inf~x2', { infinite: true, extendedReal: false });
+    expect(sympyStr(Relational(sym0, sym1, '==', { evaluate: false }).equals(S['false']))).toBe('False');
+  });
   it("test_issue_10401:935 (2)", () => {
     expect(sympyStr(symbols('inf~x', { infinite: true, extendedReal: false }))).not.toBe('inf~x2');
   });
@@ -5845,10 +5849,10 @@ describe("sympy/core/tests/test_relational.py", () => {
   it("test_issue_10401:944", () => {
     expect(sympyStr(Relational(oo, S.NegativeInfinity, '==', { evaluate: true }))).toBe('False');
   });
-  // a primitive result that no library call returned
-  //   assert Eq(inf, -inf) not in (T, F)
-  //   => False
-  it.todo("test_issue_10401:945");
+  it("test_issue_10401:945", () => {
+    const inf = new Sym('inf', { infinite: true });
+    expect(sympyStr(Relational(inf, new Mul([rational(-1), inf]), '==', { evaluate: false }).equals(S['false']))).toBe('False');
+  });
   it("test_issue_10401:947", () => {
     const inf = new Sym('inf', { finite: true });
     expect(sympyStr(Relational(new Mul([inf, new Pow(new Add([rational(1), inf]), rational(-1))]), rational(1), '==', { evaluate: true }))).toBe('False');

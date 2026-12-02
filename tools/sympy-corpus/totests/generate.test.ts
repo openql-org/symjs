@@ -191,9 +191,9 @@ it('converts the corpora', async () => {
    */
   const typeName = (values: unknown[], tuples = false): string | undefined => {
     const real = values.map((v) => (v instanceof tr.Snap ? tr.valueAt.get(v.node) ?? v : v instanceof P.ResultOf ? valueOf.get(v.node) : tr.unwrap(v)));
-    // arrays of one length as tuples (map keys such as ('x', 'y'))
+    // array literals of one length as tuples (map keys such as ('x', 'y')); a library result is typed as an array
     const length = Array.isArray(real[0]) ? real[0].length : -1;
-    if (tuples && length > 0 && length <= 4 && real.every((v) => Array.isArray(v) && v.length === length)) {
+    if (tuples && values.every((v) => Array.isArray(v)) && length > 0 && length <= 4 && real.every((v) => Array.isArray(v) && v.length === length)) {
       const items = Array.from({ length }, (_, i) => typeName(real.map((v) => (v as unknown[])[i])));
       if (items.every((t) => t !== undefined)) return `[${items.join(', ')}]`;
     }
@@ -204,7 +204,8 @@ it('converts the corpora', async () => {
     if (arrays.length > 0) {
       const item = typeName(arrays.flat());
       if (item === undefined) return undefined;
-      parts.add(item.includes('|') ? `(${item})[]` : `${item}[]`);
+      // (a map key array is typed readonly: the library returns monomials as readonly arrays)
+      parts.add(`${tuples ? 'readonly ' : ''}${item.includes('|') ? `(${item})[]` : `${item}[]`}`);
     }
     const objects = real.filter((v): v is object => typeof v === 'object' && v !== null && !Array.isArray(v));
     if (objects.length > 0) {
@@ -449,6 +450,20 @@ it('converts the corpora', async () => {
     const prototype: unknown = Reflect.get(exported, 'prototype');
     const last = [...tr.results].reverse().find((r) => { const v: unknown = tr.unwrap(r.value); return !isAbsenceTest(r.node) && typeof v === 'function' && typeof prototype === 'object' && prototype !== null && Reflect.get(v, 'prototype') === prototype; });
     return last === undefined ? undefined : { result: new P.ResultOf(last.node), name };
+  };
+  /**
+   * SymPy's `expr.func == name` (or `is`): the head that the replay read last and the export it is compared with, the
+   * function of the printed name or the constructor of the printed class (`<class 'sympy.core.relational.Equality'>` is Eq).
+   */
+  const comparedHead = (expected: string): { result: ResultOf; name: string; same: boolean } | undefined => {
+    const printed = /^(?:<class '(?:\w+\.)*(\w+)'>|(\w+))$/.exec(expected);
+    const last = [...tr.results].reverse().find((r) => r.node.k === 'get' && r.node.name === 'func' && typeof tr.unwrap(r.value) === 'function');
+    if (printed === null || last === undefined) return undefined;
+    const named = printed[1] ?? printed[2] ?? '';
+    const constructor = [...H.HEAD_CLASSES].find(([, path]) => path.endsWith(`.${named}`))?.[0];
+    const target = tr.quiet(() => tr.unwrap(constructor ?? Reflect.get(sj, named)));
+    const name = typeof target === 'function' ? tr.quiet(() => Object.keys(sj).find((k) => tr.unwrap(Reflect.get(sj, k)) === target)) : undefined;
+    return name === undefined ? undefined : { result: new P.ResultOf(last.node), name, same: tr.unwrap(last.value) === target };
   };
   /** The diagonalLength that the replay read last, when it is an unevaluated Min (SymPy gives None for it). */
   const undecidedLength = (): ResultOf | undefined => {
@@ -781,8 +796,11 @@ it('converts the corpora', async () => {
           ? [...tr.results].reverse().find((r) => r.node.k === 'method' && r.node.name === c.fn.slice(1).replace(/_([a-z])/g, (_, ch: string) => ch.toUpperCase()) && isObjectLike(tr.unwrap(r.value))) : undefined;
         const returned = changed === undefined ? undefined : new P.ResultOf(changed.node);
         // a class that the library returned (classof): the exported class of the name SymPy printed
-        const classResult = pub instanceof H.TypeRef ? returnedClass(c.expected) : undefined;
-        const pv = table !== undefined ? new P.ResultOf(table.node) : classResult?.result ?? returned ?? undecided ?? iterated ?? fromCase();
+        // (a head that is not the export: the class test below, which compares prototypes)
+        const compared = c.fn === '.func' && !c.args?.length && c.post === undefined ? comparedHead(c.expected) : undefined;
+        const head = compared?.same === false && (c.op ?? '==') !== '!=' && c.op !== 'is not' ? undefined : compared;
+        const classResult = head === undefined && pub instanceof H.TypeRef ? returnedClass(c.expected) : undefined;
+        const pv = table !== undefined ? new P.ResultOf(table.node) : head?.result ?? classResult?.result ?? returned ?? undecided ?? iterated ?? fromCase();
         const value = deepUnwrap(iterated !== undefined ? pub : pv);
         const op = c.op ?? '==';
         const positive = !(op === '!=' || op === 'is not');
@@ -925,8 +943,9 @@ it('converts the corpora', async () => {
           p.helpers.add('equivalent');
         } else {
           const k = kinds.join('').replace(/l+$/, '');
-          const exact = classResult === undefined && tr.quiet(() => helpers.sympyStr(value, kinds.join(''))) === c.expected;
-          if (classResult !== undefined) check = { call: (e) => `${e}.prototype === ${p.importName('index', classResult.name)}.prototype`, actual: () => true, expected: true };
+          const exact = classResult === undefined && head === undefined && tr.quiet(() => helpers.sympyStr(value, kinds.join(''))) === c.expected;
+          if (head !== undefined) check = { call: (e) => `Object.is(${e}, ${p.importName('index', head.name)})`, actual: () => head.same, expected: true };
+          else if (classResult !== undefined) check = { call: (e) => `${e}.prototype === ${p.importName('index', classResult.name)}.prototype`, actual: () => true, expected: true };
           else if (returned !== undefined) check = { call: (e) => `sympyStr(${e})`, actual: () => helpers.sympyStr(value), expected: c.selfAfter };
           else if (undecided !== undefined) check = { call: (e) => `sympyStr(${e})`, actual: () => helpers.sympyStr(value), expected: tr.quiet(() => helpers.sympyStr(value)) };
           // SymPy's None for "no solution" where the library returned EmptySet: the test checks the EmptySet
@@ -982,7 +1001,7 @@ it('converts the corpora', async () => {
         // Python's != and `is not` compare structure: a different printed form satisfies them
         if (!positive && !c.text && c.post === undefined && !equivalentForm) passing = actual !== check.expected;
         // Python compares a finite field element with an int by value, which its printed form ("4 mod 7") does not show
-        if (byValue || returned !== undefined || classResult !== undefined) passing = actual === check.expected;
+        if (byValue || returned !== undefined || classResult !== undefined || (head !== undefined && positive)) passing = actual === check.expected;
         if (passing && (positive ? actual !== check.expected : actual === check.expected)) throw new P.Unprintable(equivalentForm ? 'an equivalent form that the declared symbols do not confirm' : `the printed result differs (${String(actual).slice(0, 40)})`);
         const lit = typeof check.expected === 'number' || typeof check.expected === 'boolean' ? String(check.expected) : P.quote(String(check.expected));
         const assertion = `expect(${check.call(e)})${positive ? '' : '.not'}.toBe(${lit});`;

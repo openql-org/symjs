@@ -1842,22 +1842,18 @@ describe("sympy/core/tests/test_numbers.py", () => {
   it("test_Float:642 (5)", () => {
     expect(sympyStr(float('+inf'))).toBe('oo');
   });
-  // a primitive result that no library call returned
-  //   assert (S(0.0) == S.false) is False
-  //   => False
-  it.todo("test_zero_not_false:647");
-  // a primitive result that no library call returned
-  //   assert (S.false == S(0.0)) is False
-  //   => False
-  it.todo("test_zero_not_false:648");
-  // a primitive result that no library call returned
-  //   assert (S(0) == S.false) is False
-  //   => False
-  it.todo("test_zero_not_false:649");
-  // a primitive result that no library call returned
-  //   assert (S.false == S(0)) is False
-  //   => False
-  it.todo("test_zero_not_false:650");
+  it("test_zero_not_false:647", () => {
+    expect(sympyStr(Float.fromPrec({ man: 0n, exp: 0n }, 53).equals(S['false']))).toBe('False');
+  });
+  it("test_zero_not_false:648", () => {
+    expect(sympyStr(Float.fromPrec({ man: 0n, exp: 0n }, 53).equals(S['false']))).toBe('False');
+  });
+  it("test_zero_not_false:649", () => {
+    expect(sympyStr(rational(0).equals(S['false']))).toBe('False');
+  });
+  it("test_zero_not_false:650", () => {
+    expect(sympyStr(rational(0).equals(S['false']))).toBe('False');
+  });
   it("test_float_mpf:659", () => {
     const v1 = new MPContext(336);
     v1.pretty = false;

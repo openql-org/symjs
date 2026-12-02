@@ -664,14 +664,18 @@ describe("sympy/polys/tests/test_polyclasses.py", () => {
   it("test_DMP_exclude:309", () => {
     expect(sympyMatches(new DMPJs([[rational(1)], [rational(1), rational(0)]], ZZ, 1).exclude(), '([], DMP_Python([[1], [1, 0]], ZZ))')).toBe(true);
   });
-  // the arguments do not type-check against the public API
-  //   assert f.num == [[1, 2], [3]]
-  //   => [[1, 2], [3]]
-  it.todo("test_DMF__init__:316");
-  // the arguments do not type-check against the public API
-  //   assert f.den == [[1, 2, 3]]
-  //   => [[1, 2, 3]]
-  it.todo("test_DMF__init__:317");
+  it("test_DMF__init__:316", () => {
+    const [_x0, _x1] = symbols('_x0 _x1');
+    const v1 = new FracField([_x0, _x1], ZZ);
+    const v2 = new FracElement(v1, v1.ring.fromList([[ZZ.toSympy(rational(1)), ZZ.toSympy(rational(2))], [ZZ.toSympy(rational(3))]]), v1.ring.fromList([[ZZ.toSympy(rational(1)), ZZ.toSympy(rational(2)), ZZ.toSympy(rational(3))]])).numer.terms();
+    expect(sympyStr(dmpFromDict(new Map<readonly number[], bigint>([[at(at(v2, 0), 0), 1n], [at(at(v2, 1), 0), 2n], [at(at(v2, 2), 0), 3n]]), 1, ZZ))).toBe('[[1, 2], [3]]');
+  });
+  it("test_DMF__init__:317", () => {
+    const [_x0, _x1] = symbols('_x0 _x1');
+    const v1 = new FracField([_x0, _x1], ZZ);
+    const v2 = new FracElement(v1, v1.ring.fromList([[ZZ.toSympy(rational(1)), ZZ.toSympy(rational(2))], [ZZ.toSympy(rational(3))]]), v1.ring.fromList([[ZZ.toSympy(rational(1)), ZZ.toSympy(rational(2)), ZZ.toSympy(rational(3))]])).denom.terms();
+    expect(sympyStr(dmpFromDict(new Map<readonly number[], bigint>([[at(at(v2, 0), 0), 1n], [at(at(v2, 1), 0), 2n], [at(at(v2, 2), 0), 3n]]), 1, ZZ))).toBe('[[1, 2, 3]]');
+  });
   // a primitive result that no library call returned
   //   assert f.lev == 1
   //   => 1
@@ -679,14 +683,18 @@ describe("sympy/polys/tests/test_polyclasses.py", () => {
   it("test_DMF__init__:319", () => {
     expect(sympyStr(ZZ)).toBe('ZZ');
   });
-  // the arguments do not type-check against the public API
-  //   assert f.num == [[1, 2], [3]]
-  //   => [[1, 2], [3]]
-  it.todo("test_DMF__init__:323");
-  // the arguments do not type-check against the public API
-  //   assert f.den == [[1, 2, 3]]
-  //   => [[1, 2, 3]]
-  it.todo("test_DMF__init__:324");
+  it("test_DMF__init__:323", () => {
+    const [_x0, _x1] = symbols('_x0 _x1');
+    const v1 = new FracField([_x0, _x1], ZZ);
+    const v2 = new FracElement(v1, v1.ring.fromList([[ZZ.toSympy(rational(1)), ZZ.toSympy(rational(2))], [ZZ.toSympy(rational(3))]]), v1.ring.fromList([[ZZ.toSympy(rational(1)), ZZ.toSympy(rational(2)), ZZ.toSympy(rational(3))]])).numer.terms();
+    expect(sympyStr(dmpFromDict(new Map<readonly number[], bigint>([[at(at(v2, 0), 0), 1n], [at(at(v2, 1), 0), 2n], [at(at(v2, 2), 0), 3n]]), 1, ZZ))).toBe('[[1, 2], [3]]');
+  });
+  it("test_DMF__init__:324", () => {
+    const [_x0, _x1] = symbols('_x0 _x1');
+    const v1 = new FracField([_x0, _x1], ZZ);
+    const v2 = new FracElement(v1, v1.ring.fromList([[ZZ.toSympy(rational(1)), ZZ.toSympy(rational(2))], [ZZ.toSympy(rational(3))]]), v1.ring.fromList([[ZZ.toSympy(rational(1)), ZZ.toSympy(rational(2)), ZZ.toSympy(rational(3))]])).denom.terms();
+    expect(sympyStr(dmpFromDict(new Map<readonly number[], bigint>([[at(at(v2, 0), 0), 1n], [at(at(v2, 1), 0), 2n], [at(at(v2, 2), 0), 3n]]), 1, ZZ))).toBe('[[1, 2, 3]]');
+  });
   // a primitive result that no library call returned
   //   assert f.lev == 1
   //   => 1
@@ -694,14 +702,18 @@ describe("sympy/polys/tests/test_polyclasses.py", () => {
   it("test_DMF__init__:326", () => {
     expect(sympyStr(ZZ)).toBe('ZZ');
   });
-  // the arguments do not type-check against the public API
-  //   assert f.num == [[-1], [-2]]
-  //   => [[-1], [-2]]
-  it.todo("test_DMF__init__:330");
-  // the arguments do not type-check against the public API
-  //   assert f.den == [[3], [-4]]
-  //   => [[3], [-4]]
-  it.todo("test_DMF__init__:331");
+  it("test_DMF__init__:330", () => {
+    const [_x0, _x1] = symbols('_x0 _x1');
+    const v1 = new FracField([_x0, _x1], ZZ);
+    const v2 = new FracElement(v1, v1.ring.fromList([[ZZ.toSympy(rational(-1))], [ZZ.toSympy(rational(-2))]]), v1.ring.fromList([[ZZ.toSympy(rational(3))], [ZZ.toSympy(rational(-4))]])).numer.terms();
+    expect(sympyStr(dmpFromDict(new Map<readonly number[], bigint>([[at(at(v2, 0), 0), -1n], [at(at(v2, 1), 0), -2n]]), 1, ZZ))).toBe('[[-1], [-2]]');
+  });
+  it("test_DMF__init__:331", () => {
+    const [_x0, _x1] = symbols('_x0 _x1');
+    const v1 = new FracField([_x0, _x1], ZZ);
+    const v2 = new FracElement(v1, v1.ring.fromList([[ZZ.toSympy(rational(-1))], [ZZ.toSympy(rational(-2))]]), v1.ring.fromList([[ZZ.toSympy(rational(3))], [ZZ.toSympy(rational(-4))]])).denom.terms();
+    expect(sympyStr(dmpFromDict(new Map<readonly number[], bigint>([[at(at(v2, 0), 0), 3n], [at(at(v2, 1), 0), -4n]]), 1, ZZ))).toBe('[[3], [-4]]');
+  });
   // a primitive result that no library call returned
   //   assert f.lev == 1
   //   => 1
@@ -709,14 +721,18 @@ describe("sympy/polys/tests/test_polyclasses.py", () => {
   it("test_DMF__init__:333", () => {
     expect(sympyStr(ZZ)).toBe('ZZ');
   });
-  // the arguments do not type-check against the public API
-  //   assert f.num == [[-1], [-2]]
-  //   => [[-1], [-2]]
-  it.todo("test_DMF__init__:337");
-  // the arguments do not type-check against the public API
-  //   assert f.den == [[3], [-4]]
-  //   => [[3], [-4]]
-  it.todo("test_DMF__init__:338");
+  it("test_DMF__init__:337", () => {
+    const [_x0, _x1] = symbols('_x0 _x1');
+    const v1 = new FracField([_x0, _x1], ZZ);
+    const v2 = new FracElement(v1, v1.ring.fromList([[ZZ.toSympy(rational(-1))], [ZZ.toSympy(rational(-2))]]), v1.ring.fromList([[ZZ.toSympy(rational(3))], [ZZ.toSympy(rational(-4))]])).numer.terms();
+    expect(sympyStr(dmpFromDict(new Map<readonly number[], bigint>([[at(at(v2, 0), 0), -1n], [at(at(v2, 1), 0), -2n]]), 1, ZZ))).toBe('[[-1], [-2]]');
+  });
+  it("test_DMF__init__:338", () => {
+    const [_x0, _x1] = symbols('_x0 _x1');
+    const v1 = new FracField([_x0, _x1], ZZ);
+    const v2 = new FracElement(v1, v1.ring.fromList([[ZZ.toSympy(rational(-1))], [ZZ.toSympy(rational(-2))]]), v1.ring.fromList([[ZZ.toSympy(rational(3))], [ZZ.toSympy(rational(-4))]])).denom.terms();
+    expect(sympyStr(dmpFromDict(new Map<readonly number[], bigint>([[at(at(v2, 0), 0), 3n], [at(at(v2, 1), 0), -4n]]), 1, ZZ))).toBe('[[3], [-4]]');
+  });
   // a primitive result that no library call returned
   //   assert f.lev == 1
   //   => 1
@@ -724,14 +740,18 @@ describe("sympy/polys/tests/test_polyclasses.py", () => {
   it("test_DMF__init__:340", () => {
     expect(sympyStr(ZZ)).toBe('ZZ');
   });
-  // the arguments do not type-check against the public API
-  //   assert f.num == [[-1], [-2]]
-  //   => [[-1], [-2]]
-  it.todo("test_DMF__init__:344");
-  // the arguments do not type-check against the public API
-  //   assert f.den == [[3], [-4]]
-  //   => [[3], [-4]]
-  it.todo("test_DMF__init__:345");
+  it("test_DMF__init__:344", () => {
+    const [_x0, _x1] = symbols('_x0 _x1');
+    const v1 = new FracField([_x0, _x1], ZZ);
+    const v2 = new FracElement(v1, v1.ring.fromList([[ZZ.toSympy(rational(-1))], [ZZ.toSympy(rational(-2))]]), v1.ring.fromList([[ZZ.toSympy(rational(3))], [ZZ.toSympy(rational(-4))]])).numer.terms();
+    expect(sympyStr(dmpFromDict(new Map<readonly number[], bigint>([[at(at(v2, 0), 0), -1n], [at(at(v2, 1), 0), -2n]]), 1, ZZ))).toBe('[[-1], [-2]]');
+  });
+  it("test_DMF__init__:345", () => {
+    const [_x0, _x1] = symbols('_x0 _x1');
+    const v1 = new FracField([_x0, _x1], ZZ);
+    const v2 = new FracElement(v1, v1.ring.fromList([[ZZ.toSympy(rational(-1))], [ZZ.toSympy(rational(-2))]]), v1.ring.fromList([[ZZ.toSympy(rational(3))], [ZZ.toSympy(rational(-4))]])).denom.terms();
+    expect(sympyStr(dmpFromDict(new Map<readonly number[], bigint>([[at(at(v2, 0), 0), 3n], [at(at(v2, 1), 0), -4n]]), 1, ZZ))).toBe('[[3], [-4]]');
+  });
   // a primitive result that no library call returned
   //   assert f.lev == 1
   //   => 1
@@ -773,10 +793,12 @@ describe("sympy/polys/tests/test_polyclasses.py", () => {
   it("test_DMF__init__:361", () => {
     expect(sympyStr(ZZ)).toBe('ZZ');
   });
-  // the arguments do not type-check against the public API
-  //   assert f.num == [[1], [2]]
-  //   => [[1], [2]]
-  it.todo("test_DMF__init__:365");
+  it("test_DMF__init__:365", () => {
+    const [_x0, _x1] = symbols('_x0 _x1');
+    const v1 = new FracField([_x0, _x1], ZZ);
+    const v2 = new FracElement(v1, v1.ring.fromList([[ZZ.toSympy(rational(1))], [ZZ.toSympy(rational(2))]]), v1.ring.fromList([[ZZ.toSympy(rational(1))]])).numer.terms();
+    expect(sympyStr(dmpFromDict(new Map<readonly number[], bigint>([[at(at(v2, 0), 0), 1n], [at(at(v2, 1), 0), 2n]]), 1, ZZ))).toBe('[[1], [2]]');
+  });
   it("test_DMF__init__:366", () => {
     const [_x0, _x1] = symbols('_x0 _x1');
     const v1 = new FracField([_x0, _x1], ZZ);
@@ -789,10 +811,12 @@ describe("sympy/polys/tests/test_polyclasses.py", () => {
   it("test_DMF__init__:368", () => {
     expect(sympyStr(ZZ)).toBe('ZZ');
   });
-  // the arguments do not type-check against the public API
-  //   assert f.num == [[1, 2], [3]]
-  //   => [[1, 2], [3]]
-  it.todo("test_DMF__init__:372");
+  it("test_DMF__init__:372", () => {
+    const [_x0, _x1] = symbols('_x0 _x1');
+    const v1 = new FracField([_x0, _x1], ZZ);
+    const v2 = new FracElement(v1, v1.ring.fromList([[ZZ.toSympy(rational(1)), ZZ.toSympy(rational(2))], [ZZ.toSympy(rational(3))]]), v1.ring.fromList([[ZZ.toSympy(rational(1))]])).numer.terms();
+    expect(sympyStr(dmpFromDict(new Map<readonly number[], bigint>([[at(at(v2, 0), 0), 1n], [at(at(v2, 1), 0), 2n], [at(at(v2, 2), 0), 3n]]), 1, ZZ))).toBe('[[1, 2], [3]]');
+  });
   it("test_DMF__init__:373", () => {
     const [_x0, _x1] = symbols('_x0 _x1');
     const v1 = new FracField([_x0, _x1], ZZ);
@@ -805,10 +829,12 @@ describe("sympy/polys/tests/test_polyclasses.py", () => {
   it("test_DMF__init__:375", () => {
     expect(sympyStr(ZZ)).toBe('ZZ');
   });
-  // the arguments do not type-check against the public API
-  //   assert f.num == [[1, 0], [2]]
-  //   => [[1, 0], [2]]
-  it.todo("test_DMF__init__:379");
+  it("test_DMF__init__:379", () => {
+    const [_x0, _x1] = symbols('_x0 _x1');
+    const v1 = new FracField([_x0, _x1], ZZ);
+    const v2 = new FracElement(v1, v1.ring.fromList([[ZZ.toSympy(rational(1)), ZZ.toSympy(rational(0))], [ZZ.toSympy(rational(2))]]), v1.ring.fromList([[ZZ.toSympy(rational(1))]])).numer.terms();
+    expect(sympyStr(dmpFromDict(new Map<readonly number[], bigint>([[at(at(v2, 0), 0), 1n], [at(at(v2, 1), 0), 2n]]), 1, ZZ))).toBe('[[1, 0], [2]]');
+  });
   it("test_DMF__init__:380", () => {
     const [_x0, _x1] = symbols('_x0 _x1');
     const v1 = new FracField([_x0, _x1], ZZ);
@@ -821,14 +847,18 @@ describe("sympy/polys/tests/test_polyclasses.py", () => {
   it("test_DMF__init__:382", () => {
     expect(sympyStr(ZZ)).toBe('ZZ');
   });
-  // the arguments do not type-check against the public API
-  //   assert f.num == [[-QQ(1)], [-QQ(2)]]
-  //   => [[MPQ(-1,1)], [MPQ(-2,1)]]
-  it.todo("test_DMF__init__:386");
-  // the arguments do not type-check against the public API
-  //   assert f.den == [[QQ(3)], [-QQ(4)]]
-  //   => [[MPQ(3,1)], [MPQ(-4,1)]]
-  it.todo("test_DMF__init__:387");
+  it("test_DMF__init__:386", () => {
+    const [_x0, _x1] = symbols('_x0 _x1');
+    const v1 = new FracField([_x0, _x1], QQ);
+    const v2 = new FracElement(v1, v1.ring.fromList([[QQ.toSympy(new PythonMPQ(-1n, 1n))], [QQ.toSympy(new PythonMPQ(-2n, 1n))]]), v1.ring.fromList([[QQ.toSympy(new PythonMPQ(3n, 1n))], [QQ.toSympy(new PythonMPQ(-4n, 1n))]])).numer.terms();
+    expect(sympyStr(dmpFromDict(new Map<readonly number[], PythonMPQ>([[at(at(v2, 0), 0), QQ.convert(at(at(v2, 0), 1))], [at(at(v2, 1), 0), QQ.convert(at(at(v2, 1), 1))]]), 1, QQ))).toBe('[[MPQ(-1,1)], [MPQ(-2,1)]]');
+  });
+  it("test_DMF__init__:387", () => {
+    const [_x0, _x1] = symbols('_x0 _x1');
+    const v1 = new FracField([_x0, _x1], QQ);
+    const v2 = new FracElement(v1, v1.ring.fromList([[QQ.toSympy(new PythonMPQ(-1n, 1n))], [QQ.toSympy(new PythonMPQ(-2n, 1n))]]), v1.ring.fromList([[QQ.toSympy(new PythonMPQ(3n, 1n))], [QQ.toSympy(new PythonMPQ(-4n, 1n))]])).denom.terms();
+    expect(sympyStr(dmpFromDict(new Map<readonly number[], PythonMPQ>([[at(at(v2, 0), 0), QQ.convert(at(at(v2, 0), 1))], [at(at(v2, 1), 0), QQ.convert(at(at(v2, 1), 1))]]), 1, QQ))).toBe('[[MPQ(3,1)], [MPQ(-4,1)]]');
+  });
   // a primitive result that no library call returned
   //   assert f.lev == 1
   //   => 1
@@ -836,14 +866,18 @@ describe("sympy/polys/tests/test_polyclasses.py", () => {
   it("test_DMF__init__:389", () => {
     expect(sympyStr(QQ)).toBe('QQ');
   });
-  // the arguments do not type-check against the public API
-  //   assert f.num == [[-QQ(7)], [-QQ(14)]]
-  //   => [[MPQ(-7,1)], [MPQ(-14,1)]]
-  it.todo("test_DMF__init__:393");
-  // the arguments do not type-check against the public API
-  //   assert f.den == [[QQ(15)], [-QQ(20)]]
-  //   => [[MPQ(15,1)], [MPQ(-20,1)]]
-  it.todo("test_DMF__init__:394");
+  it("test_DMF__init__:393", () => {
+    const [_x0, _x1] = symbols('_x0 _x1');
+    const v1 = new FracField([_x0, _x1], QQ);
+    const v2 = new FracElement(v1, v1.ring.fromList([[QQ.toSympy(new PythonMPQ(-7n, 1n))], [QQ.toSympy(new PythonMPQ(-14n, 1n))]]), v1.ring.fromList([[QQ.toSympy(new PythonMPQ(15n, 1n))], [QQ.toSympy(new PythonMPQ(-20n, 1n))]])).numer.terms();
+    expect(sympyStr(dmpFromDict(new Map<readonly number[], PythonMPQ>([[at(at(v2, 0), 0), QQ.convert(at(at(v2, 0), 1))], [at(at(v2, 1), 0), QQ.convert(at(at(v2, 1), 1))]]), 1, QQ))).toBe('[[MPQ(-7,1)], [MPQ(-14,1)]]');
+  });
+  it("test_DMF__init__:394", () => {
+    const [_x0, _x1] = symbols('_x0 _x1');
+    const v1 = new FracField([_x0, _x1], QQ);
+    const v2 = new FracElement(v1, v1.ring.fromList([[QQ.toSympy(new PythonMPQ(-7n, 1n))], [QQ.toSympy(new PythonMPQ(-14n, 1n))]]), v1.ring.fromList([[QQ.toSympy(new PythonMPQ(15n, 1n))], [QQ.toSympy(new PythonMPQ(-20n, 1n))]])).denom.terms();
+    expect(sympyStr(dmpFromDict(new Map<readonly number[], PythonMPQ>([[at(at(v2, 0), 0), QQ.convert(at(at(v2, 0), 1))], [at(at(v2, 1), 0), QQ.convert(at(at(v2, 1), 1))]]), 1, QQ))).toBe('[[MPQ(15,1)], [MPQ(-20,1)]]');
+  });
   // a primitive result that no library call returned
   //   assert f.lev == 1
   //   => 1

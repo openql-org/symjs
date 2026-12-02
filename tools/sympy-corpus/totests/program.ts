@@ -187,7 +187,7 @@ export class Program {
       const k = v.size > 1 ? this.options.typeName?.([...v.keys()], true) : undefined;
       const x = k !== undefined ? this.options.typeName?.([...v.values()]) : undefined;
       // the class names in a type (Expr[][] | Sym) are imported
-      const type = (t: string): string => t.replace(/[A-Za-z_$][\w$]*/g, (name) => (['number', 'bigint', 'string', 'boolean'].includes(name) ? name : this.ref('index', name)));
+      const type = (t: string): string => t.replace(/[A-Za-z_$][\w$]*/g, (name) => (['number', 'bigint', 'string', 'boolean', 'readonly'].includes(name) ? name : this.ref('index', name)));
       // a map from classes to functions (the joins of a strategy tree): the classes have no common instance type
       const callable = (a: unknown): boolean => typeof a === 'function' || (a instanceof Snap && (a.node.k === 'ref' || a.node.k === 'get'));
       const callables = v.size > 1 && [...v.keys()].some((a) => typeof a === 'function') && [...v].every(([a, b]) => callable(a) && callable(b));

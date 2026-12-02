@@ -323,13 +323,13 @@ describe("sympy/codegen/tests/test_cfunctions.py", () => {
   it("test_isnan_isinf:174", () => {
     expect(sympyStr(isinf(pi))).toBe('False');
   });
-  // a primitive result that no library call returned
-  //   assert isinfx not in (False, True)
-  //   => False
-  it.todo("test_isnan_isinf:176");
+  it("test_isnan_isinf:176", () => {
+    const x = new Sym('x');
+    expect(sympyStr(isinf(x).equals(S['true']))).toBe('False');
+  });
   it("test_isnan_isinf:177", () => {
     const x = new Sym('x');
-    expect(sympyStr(isinf(x).func)).toBe('isinf');
+    expect(isinf(x).func === isinf).toBe(true);
   });
   it("test_isnan_isinf:178", () => {
     const x = new Sym('x');
@@ -341,13 +341,13 @@ describe("sympy/codegen/tests/test_cfunctions.py", () => {
   it("test_isnan_isinf:182", () => {
     expect(sympyStr(isnan(pi))).toBe('False');
   });
-  // a primitive result that no library call returned
-  //   assert isnanx not in (False, True)
-  //   => False
-  it.todo("test_isnan_isinf:184");
+  it("test_isnan_isinf:184", () => {
+    const x = new Sym('x');
+    expect(sympyStr(isnan(x).equals(S['true']))).toBe('False');
+  });
   it("test_isnan_isinf:185", () => {
     const x = new Sym('x');
-    expect(sympyStr(isnan(x).func)).toBe('isnan');
+    expect(isnan(x).func === isnan).toBe(true);
   });
   it("test_isnan_isinf:186", () => {
     const x = new Sym('x');

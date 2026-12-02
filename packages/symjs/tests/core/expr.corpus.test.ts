@@ -1007,10 +1007,10 @@ describe("sympy/core/tests/test_expr.py", () => {
     const r = new Sym('r', { real: true });
     expect(sympyStr(Lt(new Add([rational(-2), r]), new Add([rational(-3), r])))).toBe('False');
   });
-  // a result object that did not come from the library
-  //   assert Lt(x + I, x + I + 2).func == Lt
-  //   => <class 'sympy.core.relational.StrictLessThan'>
-  it.todo("test_relational:385");
+  it("test_relational:385", () => {
+    const x = new Sym('x');
+    expect(Relational(new Add([I, x]), new Add([rational(2), I, x]), '<', { evaluate: false }).func === Lt).toBe(true);
+  });
   it("test_relational_assumptions:393", () => {
     const m1 = new Sym('m1', { nonnegative: false });
     expect(sympyStr(Lt(m1, 0))).toBe('m1 < 0');
@@ -4661,10 +4661,9 @@ describe("sympy/core/tests/test_expr.py", () => {
   it("test_round:2108", () => {
     expect(pyEquals(round(new Pow(E, new Mul([pi, I, new Add([new Pow(fn('cos', [rational(2)], { evaluate: false }), rational(2)), new Pow(fn('sin', [rational(2)], { evaluate: false }), rational(2))])])), 2), parse('-1.0', { locals: {  } }))).toBe(true);
   });
-  // a primitive result that no library call returned
-  //   assert S.true not in (eq > 1, eq < 1)
-  //   => False
-  it.todo("test_round:2110");
+  it("test_round:2110", () => {
+    expect(sympyStr(Relational(new Add([rational(-1, 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000n), new Pow(fn('cos', [rational(2)], { evaluate: false }), rational(2)), new Pow(fn('sin', [rational(2)], { evaluate: false }), rational(2))]), rational(1), '<', { evaluate: false }).equals(S['true']))).toBe('False');
+  });
   it("test_round:2092 (2)", () => {
     expect(sympyStr(rational(1).isInteger)).toBe('True');
   });

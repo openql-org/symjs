@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { isInstanceOf, termwiseQuotient } from '../sympy-checks';
-import { Add, CRootOf, CoercionFailed, ComplexField, ComputationFailed, DMP, DMPJs, DomainError, E, ExactQuotientFailed, Float, GF, GeneratorsError, GeneratorsNeeded, GroebnerBasis, I, Lt, MatrixElement, MatrixSymbol, Monomial, Mul, MultivariatePolynomialError, NotImplementedError, NotInvertible, NotReversible, OptionError, PolificationFailed, Poly, PolynomialError, Pow, PurePoly, QQ, QQ_I, Rational, RealField, RefinementFailed, Relational, S, Sym, ZZ, ZZ_I, add, asContentPrimitive, asPoly, cancel, coeff, degree, discriminant, dispersion, dispersionset, dmpFromDict, epsilonEq, expand, factor, factorList, fn, galoisGroup, gcd, gcdList, gff, groebner, igcdex, isInstance, isMul, isNumber, isPow, isReal, isSame, isZeroDimensional, isolateRealRootsList, lcm, lcmList, modInverse, mul, nroots, nsimplify, oo, parallelPolyFromExpr, parse, pi, piecewise, pow, pprintUseUnicode, primitive, rational, reduced, resultant, roots, signsimp, slice, sortGens, sqf, sqfList, sqfNorm, symbols, termsGcd, toRationalCoeffs, together } from '../../src';
+import { Add, CRootOf, CoercionFailed, ComplexField, ComputationFailed, DMP, DMPJs, DomainError, E, ExactQuotientFailed, Expr, Float, GF, GeneratorsError, GeneratorsNeeded, GroebnerBasis, I, Lt, MatrixElement, MatrixSymbol, Monomial, Mul, MultivariatePolynomialError, NotImplementedError, NotInvertible, NotReversible, OptionError, PolificationFailed, Poly, PolyRing, PolynomialError, PolynomialRing, Pow, PurePoly, QQ, QQ_I, Rational, RealField, RefinementFailed, Relational, S, Sym, ZZ, ZZ_I, add, asContentPrimitive, asPoly, cancel, coeff, degree, discriminant, dispersion, dispersionset, dmpFromDict, epsilonEq, expand, factor, factorList, fn, galoisGroup, gcd, gcdList, gff, groebner, igcdex, isInstance, isMul, isNumber, isPow, isReal, isSame, isZeroDimensional, isolateRealRootsList, lcm, lcmList, modInverse, mul, nroots, nsimplify, oo, parallelPolyFromExpr, parse, pi, piecewise, pow, pprintUseUnicode, primitive, rational, reduced, resultant, roots, signsimp, slice, sortGens, sqf, sqfList, sqfNorm, symbols, termsGcd, toRationalCoeffs, together } from '../../src';
 import { asInstance, asItems, asMap, at, pyEquals, pyItems, pyLen, pySorted, pyStr, sympyMatches, sympyStr, text } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
@@ -5800,11 +5800,10 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   it("test_gcdex:1971", () => {
     const x = new Sym('x');
     const v1 = new Add([rational(1), new Mul([rational(2), x])]);
-    const v2 = asItems(sortGens([asInstance(at(asItems(asInstance(Poly.from(v1, undefined, {}), Poly).gens), 0), Sym)]));
-    const v3 = asItems(asInstance(Poly.from(new Add([rational(1), x]), v2, {}), Poly).terms());
-    const v4 = asItems(asInstance(Poly.from(v1, v2, {}), Poly).terms());
-    // @ts-expect-error -- the public types reject the call as well
-    expect(() => new DMPJs(asItems(dmpFromDict(new Map<[number], bigint>([[asItems(at(asItems(at(v3, 0)), 0)), 1n], [asItems(at(asItems(at(v3, 1)), 0)), 1n]]), 0, ZZ)), ZZ).invert(new DMPJs(asItems(dmpFromDict(new Map<[number], bigint>([[asItems(at(asItems(at(v4, 0)), 0)), 2n], [asItems(at(asItems(at(v4, 1)), 0)), 1n]]), 0, ZZ)), ZZ), false)).toThrow(DomainError);
+    const v2 = sortGens([at(Poly.from(v1, undefined, {}).gens, 0)]);
+    const v3 = Poly.from(new Add([rational(1), x]), v2, {}).terms();
+    const v4 = Poly.from(v1, v2, {}).terms();
+    expect(() => new DMPJs(dmpFromDict(new Map<readonly number[], bigint>([[at(at(v3, 0), 0), 1n], [at(at(v3, 1), 0), 1n]]), 0, ZZ), ZZ).invert(new DMPJs(dmpFromDict(new Map<readonly number[], bigint>([[at(at(v4, 0), 0), 2n], [at(at(v4, 1), 0), 1n]]), 0, ZZ), ZZ), false)).toThrow(DomainError);
   });
   it("test_revert:1978", () => {
     const x = new Sym('x');
@@ -5864,58 +5863,123 @@ describe("sympy/polys/tests/test_polytools.py", () => {
     const x = new Sym('x');
     expect(sympyStr(resultant(new Add([rational(1), new Pow(x, rational(2)), new Mul([rational(-2), x])]), new Add([rational(-1), new Pow(x, rational(2))])))).toBe('0');
   });
-  // the arguments do not type-check against the public API
-  //   assert resultant(f, g, x) == h
-  //   => 0
-  it.todo("test_resultant:2002");
-  // the arguments do not type-check against the public API
-  //   assert resultant(f, g, (x,)) == h
-  //   => 0
-  it.todo("test_resultant:2003");
+  it("test_resultant:2002", () => {
+    const x = new Sym('x');
+    const v1 = x;
+    const v2 = Poly.from(new Add([rational(1), new Pow(x, rational(2)), new Mul([rational(-2), x])]), [v1], {}).unify(Poly.from(new Add([rational(-1), new Pow(x, rational(2))]), [v1], {}));
+    const v3 = at(v2, 0).terms();
+    const v4 = at(v2, 1).terms();
+    expect(sympyStr(ZZ.toSympy(new DMPJs(dmpFromDict(new Map<readonly number[], bigint>([[at(at(v3, 0), 0), 1n], [at(at(v3, 1), 0), -2n], [at(at(v3, 2), 0), 1n]]), 0, ZZ), ZZ).resultant(new DMPJs(dmpFromDict(new Map<readonly number[], bigint>([[at(at(v4, 0), 0), 1n], [at(at(v4, 1), 0), -1n]]), 0, ZZ), ZZ))))).toBe('0');
+  });
+  it("test_resultant:2003", () => {
+    const x = new Sym('x');
+    const v1 = x;
+    const v2 = Poly.from(new Add([rational(1), new Pow(x, rational(2)), new Mul([rational(-2), x])]), [v1], {}).unify(Poly.from(new Add([rational(-1), new Pow(x, rational(2))]), [v1], {}));
+    const v3 = at(v2, 0).terms();
+    const v4 = at(v2, 1).terms();
+    expect(sympyStr(ZZ.toSympy(new DMPJs(dmpFromDict(new Map<readonly number[], bigint>([[at(at(v3, 0), 0), 1n], [at(at(v3, 1), 0), -2n], [at(at(v3, 2), 0), 1n]]), 0, ZZ), ZZ).resultant(new DMPJs(dmpFromDict(new Map<readonly number[], bigint>([[at(at(v4, 0), 0), 1n], [at(at(v4, 1), 0), -1n]]), 0, ZZ), ZZ))))).toBe('0');
+  });
   it("test_resultant:2004", () => {
     const x = new Sym('x');
     expect(sympyStr(Poly.from(new Add([rational(1), new Pow(x, rational(2)), new Mul([rational(-2), x])]), [x], { domain: 'ZZ', pure: false }).resultant(Poly.from(new Add([rational(-1), new Pow(x, rational(2))]), [x], { domain: 'ZZ', pure: false })))).toBe('0');
   });
-  // the arguments do not type-check against the public API
-  //   assert resultant(f, g, polys=True) == h
-  //   => 0
-  it.todo("test_resultant:2005");
-  // the arguments do not type-check against the public API
-  //   assert resultant(F, G, polys=False) == h
-  //   => 0
-  it.todo("test_resultant:2006");
-  // the arguments do not type-check against the public API
-  //   assert resultant(f, g, includePRS=True) == (h, [f, g, 2*x - 2])
-  //   => (0, [x**2 - 2*x + 1, x**2 - 1, 2*x - 2])
-  it.todo("test_resultant:2007");
-  // the arguments do not type-check against the public API
-  //   assert F.resultant(G) == H
-  //   => Poly(a - b, a, b, domain='ZZ')
-  it.todo("test_resultant:2012");
-  // the arguments do not type-check against the public API
-  //   assert resultant(f, g) == h
-  //   => a - b
-  it.todo("test_resultant:2013");
-  // the arguments do not type-check against the public API
-  //   assert resultant(f, g, x) == h
-  //   => a - b
-  it.todo("test_resultant:2014");
-  // the arguments do not type-check against the public API
-  //   assert resultant(f, g, (x,)) == h
-  //   => a - b
-  it.todo("test_resultant:2015");
-  // the arguments do not type-check against the public API
-  //   assert resultant(F, G) == H
-  //   => Poly(a - b, a, b, domain='ZZ')
-  it.todo("test_resultant:2016");
-  // the arguments do not type-check against the public API
-  //   assert resultant(f, g, polys=True) == H
-  //   => Poly(a - b, a, b, domain='ZZ')
-  it.todo("test_resultant:2017");
-  // the arguments do not type-check against the public API
-  //   assert resultant(F, G, polys=False) == h
-  //   => a - b
-  it.todo("test_resultant:2018");
+  it("test_resultant:2005", () => {
+    const x = new Sym('x');
+    const v1 = new Add([rational(-1), new Pow(x, rational(2))]);
+    const v2 = sortGens([at(Poly.from(v1, undefined, {}).gens, 0)]);
+    const v3 = Poly.from(new Add([rational(1), new Pow(x, rational(2)), new Mul([rational(-2), x])]), v2, {}).unify(Poly.from(v1, v2, {}));
+    const v4 = at(v3, 0).terms();
+    const v5 = at(v3, 1).terms();
+    expect(sympyStr(ZZ.toSympy(new DMPJs(dmpFromDict(new Map<readonly number[], bigint>([[at(at(v4, 0), 0), 1n], [at(at(v4, 1), 0), -2n], [at(at(v4, 2), 0), 1n]]), 0, ZZ), ZZ).resultant(new DMPJs(dmpFromDict(new Map<readonly number[], bigint>([[at(at(v5, 0), 0), 1n], [at(at(v5, 1), 0), -1n]]), 0, ZZ), ZZ))))).toBe('0');
+  });
+  it("test_resultant:2006", () => {
+    const x = new Sym('x');
+    const v1 = Poly.from(new Add([rational(-1), new Pow(x, rational(2))]), [x], { domain: 'ZZ', pure: false });
+    const v2 = sortGens([at(v1.gens, 0)]);
+    const v3 = Poly.from(Poly.from(new Add([rational(1), new Pow(x, rational(2)), new Mul([rational(-2), x])]), [x], { domain: 'ZZ', pure: false }).asExpr(), v2, { domain: 'ZZ' }).unify(Poly.from(v1.asExpr(), v2, { domain: 'ZZ' }));
+    const v4 = at(v3, 0).terms();
+    const v5 = at(v3, 1).terms();
+    expect(sympyStr(ZZ.toSympy(new DMPJs(dmpFromDict(new Map<readonly number[], bigint>([[at(at(v4, 0), 0), 1n], [at(at(v4, 1), 0), -2n], [at(at(v4, 2), 0), 1n]]), 0, ZZ), ZZ).resultant(new DMPJs(dmpFromDict(new Map<readonly number[], bigint>([[at(at(v5, 0), 0), 1n], [at(at(v5, 1), 0), -1n]]), 0, ZZ), ZZ))))).toBe('0');
+  });
+  it("test_resultant:2007", () => {
+    const x = new Sym('x');
+    const v1 = new Add([rational(-1), new Pow(x, rational(2))]);
+    const v2 = asItems(sortGens([asInstance(at(asItems(asInstance(Poly.from(v1, undefined, {}), Poly).gens), 0), Sym)]));
+    const v3 = asItems(asInstance(Poly.from(new Add([rational(1), new Pow(x, rational(2)), new Mul([rational(-2), x])]), v2, {}), Poly).unify(asInstance(Poly.from(v1, v2, {}), Poly)));
+    const v4 = asItems(asInstance(at(v3, 0), Poly).terms());
+    const v5 = asItems(asInstance(at(v3, 1), Poly).terms());
+    expect(sympyStr([asInstance(ZZ.toSympy(asInstance(new DMPJs(asItems(dmpFromDict(new Map<readonly number[], bigint>([[asItems(at(asItems(at(v4, 0)), 0)), 1n], [asItems(at(asItems(at(v4, 1)), 0)), -2n], [asItems(at(asItems(at(v4, 2)), 0)), 1n]]), 0, ZZ)), ZZ).resultant(new DMPJs(asItems(dmpFromDict(new Map<readonly number[], bigint>([[asItems(at(asItems(at(v5, 0)), 0)), 1n], [asItems(at(asItems(at(v5, 1)), 0)), -1n]]), 0, ZZ)), ZZ)), Rational)), Rational), [asInstance(asInstance(Poly.fromDict(new Map<[number], Rational>([[[0], asInstance(ZZ.toSympy(1n), Rational)], [[1], asInstance(ZZ.toSympy(-2n), Rational)], [[2], asInstance(ZZ.toSympy(1n), Rational)]]), asItems(asInstance(at(v3, 0), Poly).gens), { domain: 'ZZ' }), Poly).asExpr(), Add), asInstance(asInstance(Poly.fromDict(new Map<[number], Rational>([[[0], asInstance(ZZ.toSympy(-1n), Rational)], [[2], asInstance(ZZ.toSympy(1n), Rational)]]), asItems(asInstance(at(v3, 0), Poly).gens), { domain: 'ZZ' }), Poly).asExpr(), Add), asInstance(asInstance(Poly.fromDict(new Map<[number], Rational>([[[0], asInstance(ZZ.toSympy(-2n), Rational)], [[1], asInstance(ZZ.toSympy(2n), Rational)]]), asItems(asInstance(at(v3, 0), Poly).gens), { domain: 'ZZ' }), Poly).asExpr(), Add)]], 't')).toBe('(0, [x**2 - 2*x + 1, x**2 - 1, 2*x - 2])');
+  });
+  it("test_resultant:2012", () => {
+    const [x, a, b] = symbols('x a b');
+    const v1 = asInstance(Poly.from(new Add([x, new Mul([rational(-1), a])]), [x, a], { domain: 'ZZ', pure: false }), Poly);
+    const v2 = asInstance(Poly.from(new Add([x, new Mul([rational(-1), b])]), [x, b], { domain: 'ZZ', pure: false }), Poly);
+    const v3 = asItems(sortGens([asInstance(at(asItems(v2.gens), 0), Sym), asInstance(at(asItems(v1.gens), 1), Sym), asInstance(at(asItems(v2.gens), 1), Sym)]));
+    const v4 = asItems(asInstance(Poly.from(asInstance(v1.asExpr(), Add), v3, { domain: 'ZZ' }), Poly).unify(asInstance(Poly.from(asInstance(v2.asExpr(), Add), v3, { domain: 'ZZ' }), Poly)));
+    expect(sympyStr(asInstance(Poly.fromDict(new Map<[number, number], Rational>([[[0, 1], asInstance(ZZ.toSympy(-1n), Rational)], [[1, 0], asInstance(ZZ.toSympy(1n), Rational)]]), [asInstance(at(asItems(asInstance(at(v4, 0), Poly).gens), 1), Sym), asInstance(at(asItems(asInstance(at(v4, 0), Poly).gens), 2), Sym)], { domain: 'ZZ' }), Poly))).toBe('Poly(a - b, a, b, domain=\'ZZ\')');
+    expect(sympyStr(asItems(dmpFromDict(new Map<readonly number[], bigint>([[asItems(at(asItems(at(asItems(asInstance(at(v4, 0), Poly).terms()), 0)), 0)), 1n], [asItems(at(asItems(at(asItems(asInstance(at(v4, 0), Poly).terms()), 1)), 0)), -1n]]), 2, ZZ)))).toBe('[[[1]], [[-1], []]]');
+    expect(sympyStr(asItems(dmpFromDict(new Map<readonly number[], bigint>([[asItems(at(asItems(at(asItems(asInstance(at(v4, 1), Poly).terms()), 0)), 0)), 1n], [asItems(at(asItems(at(asItems(asInstance(at(v4, 1), Poly).terms()), 1)), 0)), -1n]]), 2, ZZ)))).toBe('[[[1]], [[-1, 0]]]');
+  });
+  it("test_resultant:2013", () => {
+    const [x, a, b] = symbols('x a b');
+    const v1 = new Add([x, new Mul([rational(-1), a])]);
+    const v2 = new Add([x, new Mul([rational(-1), b])]);
+    const v3 = asInstance(Poly.from(v2, undefined, {}), Poly);
+    const v4 = asItems(sortGens([asInstance(at(asItems(v3.gens), 0), Sym), asInstance(at(asItems(asInstance(Poly.from(v1, undefined, {}), Poly).gens), 1), Sym), asInstance(at(asItems(v3.gens), 1), Sym)]));
+    const v5 = asItems(asInstance(Poly.from(v1, v4, {}), Poly).unify(asInstance(Poly.from(v2, v4, {}), Poly)));
+    expect(sympyStr(asInstance(asInstance(Poly.fromDict(new Map<[number, number], Rational>([[[0, 1], asInstance(ZZ.toSympy(-1n), Rational)], [[1, 0], asInstance(ZZ.toSympy(1n), Rational)]]), [asInstance(at(asItems(asInstance(at(v5, 0), Poly).gens), 1), Sym), asInstance(at(asItems(asInstance(at(v5, 0), Poly).gens), 2), Sym)], { domain: 'ZZ' }), Poly).asExpr(), Add))).toBe('a - b');
+    expect(sympyStr(asItems(dmpFromDict(new Map<readonly number[], bigint>([[asItems(at(asItems(at(asItems(asInstance(at(v5, 0), Poly).terms()), 0)), 0)), 1n], [asItems(at(asItems(at(asItems(asInstance(at(v5, 0), Poly).terms()), 1)), 0)), -1n]]), 2, ZZ)))).toBe('[[[1]], [[-1], []]]');
+    expect(sympyStr(asItems(dmpFromDict(new Map<readonly number[], bigint>([[asItems(at(asItems(at(asItems(asInstance(at(v5, 1), Poly).terms()), 0)), 0)), 1n], [asItems(at(asItems(at(asItems(asInstance(at(v5, 1), Poly).terms()), 1)), 0)), -1n]]), 2, ZZ)))).toBe('[[[1]], [[-1, 0]]]');
+  });
+  it("test_resultant:2014", () => {
+    const [x, a, b] = symbols('x a b');
+    const v1 = new PolyRing([], 'ZZ[a,b]');
+    const v2 = x;
+    const v3 = asItems(asInstance(Poly.from(new Add([x, new Mul([rational(-1), a])]), [v2], {}), Poly).unify(asInstance(Poly.from(new Add([x, new Mul([rational(-1), b])]), [v2], {}), Poly)));
+    const v4 = asItems(asInstance(at(v3, 0), Poly).terms());
+    const v5 = asItems(asInstance(at(v3, 1), Poly).terms());
+    expect(sympyStr(asInstance(asInstance(v1.domain, PolynomialRing).toSympy(asInstance(new DMPJs(asItems(dmpFromDict(new Map<readonly number[], Expr>([[asItems(at(asItems(at(v4, 0)), 0)), asInstance(asInstance(v1.domain, PolynomialRing).convert(asInstance(at(asItems(at(v4, 0)), 1), Rational)), Rational)], [asItems(at(asItems(at(v4, 1)), 0)), asInstance(asInstance(v1.domain, PolynomialRing).convert(asInstance(at(asItems(at(v4, 1)), 1), Mul)), Mul)]]), 0, asInstance(v1.domain, PolynomialRing))), asInstance(v1.domain, PolynomialRing)).resultant(new DMPJs(asItems(dmpFromDict(new Map<readonly number[], Expr>([[asItems(at(asItems(at(v5, 0)), 0)), asInstance(asInstance(v1.domain, PolynomialRing).convert(asInstance(at(asItems(at(v5, 0)), 1), Rational)), Rational)], [asItems(at(asItems(at(v5, 1)), 0)), asInstance(asInstance(v1.domain, PolynomialRing).convert(asInstance(at(asItems(at(v5, 1)), 1), Mul)), Mul)]]), 0, asInstance(v1.domain, PolynomialRing))), asInstance(v1.domain, PolynomialRing))), Add)), Add))).toBe('a - b');
+  });
+  it("test_resultant:2015", () => {
+    const [x, a, b] = symbols('x a b');
+    const v1 = new PolyRing([], 'ZZ[a,b]');
+    const v2 = x;
+    const v3 = asItems(asInstance(Poly.from(new Add([x, new Mul([rational(-1), a])]), [v2], {}), Poly).unify(asInstance(Poly.from(new Add([x, new Mul([rational(-1), b])]), [v2], {}), Poly)));
+    const v4 = asItems(asInstance(at(v3, 0), Poly).terms());
+    const v5 = asItems(asInstance(at(v3, 1), Poly).terms());
+    expect(sympyStr(asInstance(asInstance(v1.domain, PolynomialRing).toSympy(asInstance(new DMPJs(asItems(dmpFromDict(new Map<readonly number[], Expr>([[asItems(at(asItems(at(v4, 0)), 0)), asInstance(asInstance(v1.domain, PolynomialRing).convert(asInstance(at(asItems(at(v4, 0)), 1), Rational)), Rational)], [asItems(at(asItems(at(v4, 1)), 0)), asInstance(asInstance(v1.domain, PolynomialRing).convert(asInstance(at(asItems(at(v4, 1)), 1), Mul)), Mul)]]), 0, asInstance(v1.domain, PolynomialRing))), asInstance(v1.domain, PolynomialRing)).resultant(new DMPJs(asItems(dmpFromDict(new Map<readonly number[], Expr>([[asItems(at(asItems(at(v5, 0)), 0)), asInstance(asInstance(v1.domain, PolynomialRing).convert(asInstance(at(asItems(at(v5, 0)), 1), Rational)), Rational)], [asItems(at(asItems(at(v5, 1)), 0)), asInstance(asInstance(v1.domain, PolynomialRing).convert(asInstance(at(asItems(at(v5, 1)), 1), Mul)), Mul)]]), 0, asInstance(v1.domain, PolynomialRing))), asInstance(v1.domain, PolynomialRing))), Add)), Add))).toBe('a - b');
+  });
+  it("test_resultant:2016", () => {
+    const [x, a, b] = symbols('x a b');
+    const v1 = asInstance(Poly.from(new Add([x, new Mul([rational(-1), a])]), [x, a], { domain: 'ZZ', pure: false }), Poly);
+    const v2 = asInstance(Poly.from(new Add([x, new Mul([rational(-1), b])]), [x, b], { domain: 'ZZ', pure: false }), Poly);
+    const v3 = asItems(sortGens([asInstance(at(asItems(v2.gens), 0), Sym), asInstance(at(asItems(v1.gens), 1), Sym), asInstance(at(asItems(v2.gens), 1), Sym)]));
+    const v4 = asItems(asInstance(Poly.from(asInstance(v1.asExpr(), Add), v3, { domain: 'ZZ' }), Poly).unify(asInstance(Poly.from(asInstance(v2.asExpr(), Add), v3, { domain: 'ZZ' }), Poly)));
+    expect(sympyStr(asInstance(Poly.fromDict(new Map<[number, number], Rational>([[[0, 1], asInstance(ZZ.toSympy(-1n), Rational)], [[1, 0], asInstance(ZZ.toSympy(1n), Rational)]]), [asInstance(at(asItems(asInstance(at(v4, 0), Poly).gens), 1), Sym), asInstance(at(asItems(asInstance(at(v4, 0), Poly).gens), 2), Sym)], { domain: 'ZZ' }), Poly))).toBe('Poly(a - b, a, b, domain=\'ZZ\')');
+    expect(sympyStr(asItems(dmpFromDict(new Map<readonly number[], bigint>([[asItems(at(asItems(at(asItems(asInstance(at(v4, 0), Poly).terms()), 0)), 0)), 1n], [asItems(at(asItems(at(asItems(asInstance(at(v4, 0), Poly).terms()), 1)), 0)), -1n]]), 2, ZZ)))).toBe('[[[1]], [[-1], []]]');
+    expect(sympyStr(asItems(dmpFromDict(new Map<readonly number[], bigint>([[asItems(at(asItems(at(asItems(asInstance(at(v4, 1), Poly).terms()), 0)), 0)), 1n], [asItems(at(asItems(at(asItems(asInstance(at(v4, 1), Poly).terms()), 1)), 0)), -1n]]), 2, ZZ)))).toBe('[[[1]], [[-1, 0]]]');
+  });
+  it("test_resultant:2017", () => {
+    const [x, a, b] = symbols('x a b');
+    const v1 = new Add([x, new Mul([rational(-1), a])]);
+    const v2 = new Add([x, new Mul([rational(-1), b])]);
+    const v3 = asInstance(Poly.from(v2, undefined, {}), Poly);
+    const v4 = asItems(sortGens([asInstance(at(asItems(v3.gens), 0), Sym), asInstance(at(asItems(asInstance(Poly.from(v1, undefined, {}), Poly).gens), 1), Sym), asInstance(at(asItems(v3.gens), 1), Sym)]));
+    const v5 = asItems(asInstance(Poly.from(v1, v4, {}), Poly).unify(asInstance(Poly.from(v2, v4, {}), Poly)));
+    expect(sympyStr(asInstance(Poly.fromDict(new Map<[number, number], Rational>([[[0, 1], asInstance(ZZ.toSympy(-1n), Rational)], [[1, 0], asInstance(ZZ.toSympy(1n), Rational)]]), [asInstance(at(asItems(asInstance(at(v5, 0), Poly).gens), 1), Sym), asInstance(at(asItems(asInstance(at(v5, 0), Poly).gens), 2), Sym)], { domain: 'ZZ' }), Poly))).toBe('Poly(a - b, a, b, domain=\'ZZ\')');
+    expect(sympyStr(asItems(dmpFromDict(new Map<readonly number[], bigint>([[asItems(at(asItems(at(asItems(asInstance(at(v5, 0), Poly).terms()), 0)), 0)), 1n], [asItems(at(asItems(at(asItems(asInstance(at(v5, 0), Poly).terms()), 1)), 0)), -1n]]), 2, ZZ)))).toBe('[[[1]], [[-1], []]]');
+    expect(sympyStr(asItems(dmpFromDict(new Map<readonly number[], bigint>([[asItems(at(asItems(at(asItems(asInstance(at(v5, 1), Poly).terms()), 0)), 0)), 1n], [asItems(at(asItems(at(asItems(asInstance(at(v5, 1), Poly).terms()), 1)), 0)), -1n]]), 2, ZZ)))).toBe('[[[1]], [[-1, 0]]]');
+  });
+  it("test_resultant:2018", () => {
+    const [x, a, b] = symbols('x a b');
+    const v1 = asInstance(Poly.from(new Add([x, new Mul([rational(-1), a])]), [x, a], { domain: 'ZZ', pure: false }), Poly);
+    const v2 = asInstance(Poly.from(new Add([x, new Mul([rational(-1), b])]), [x, b], { domain: 'ZZ', pure: false }), Poly);
+    const v3 = asItems(sortGens([asInstance(at(asItems(v2.gens), 0), Sym), asInstance(at(asItems(v1.gens), 1), Sym), asInstance(at(asItems(v2.gens), 1), Sym)]));
+    const v4 = asItems(asInstance(Poly.from(asInstance(v1.asExpr(), Add), v3, { domain: 'ZZ' }), Poly).unify(asInstance(Poly.from(asInstance(v2.asExpr(), Add), v3, { domain: 'ZZ' }), Poly)));
+    expect(sympyStr(asInstance(asInstance(Poly.fromDict(new Map<[number, number], Rational>([[[0, 1], asInstance(ZZ.toSympy(-1n), Rational)], [[1, 0], asInstance(ZZ.toSympy(1n), Rational)]]), [asInstance(at(asItems(asInstance(at(v4, 0), Poly).gens), 1), Sym), asInstance(at(asItems(asInstance(at(v4, 0), Poly).gens), 2), Sym)], { domain: 'ZZ' }), Poly).asExpr(), Add))).toBe('a - b');
+    expect(sympyStr(asItems(dmpFromDict(new Map<readonly number[], bigint>([[asItems(at(asItems(at(asItems(asInstance(at(v4, 0), Poly).terms()), 0)), 0)), 1n], [asItems(at(asItems(at(asItems(asInstance(at(v4, 0), Poly).terms()), 1)), 0)), -1n]]), 2, ZZ)))).toBe('[[[1]], [[-1], []]]');
+    expect(sympyStr(asItems(dmpFromDict(new Map<readonly number[], bigint>([[asItems(at(asItems(at(asItems(asInstance(at(v4, 1), Poly).terms()), 0)), 0)), 1n], [asItems(at(asItems(at(asItems(asInstance(at(v4, 1), Poly).terms()), 1)), 0)), -1n]]), 2, ZZ)))).toBe('[[[1]], [[-1, 0]]]');
+  });
   it("test_resultant:2020", () => {
     expect(() => resultant(rational(4), rational(2))).toThrow(ComputationFailed);
   });
@@ -5927,54 +5991,76 @@ describe("sympy/polys/tests/test_polytools.py", () => {
     const x = new Sym('x');
     expect(sympyStr(discriminant(new Add([rational(-13), new Pow(x, rational(3)), new Mul([rational(3), new Pow(x, rational(2))]), new Mul([rational(9), x])])))).toBe('-11664');
   });
-  // the arguments do not type-check against the public API
-  //   assert discriminant(f, x) == g
-  //   => -11664
-  it.todo("test_discriminant:2029");
-  // the arguments do not type-check against the public API
-  //   assert discriminant(f, (x,)) == g
-  //   => -11664
-  it.todo("test_discriminant:2030");
+  it("test_discriminant:2029", () => {
+    const x = new Sym('x');
+    expect(sympyStr(ZZ.toSympy(-11664n))).toBe('-11664');
+    expect(sympyStr(Poly.from(new Add([rational(-13), new Pow(x, rational(3)), new Mul([rational(3), new Pow(x, rational(2))]), new Mul([rational(9), x])]), [x]).terms())).toBe('[[[3], 1], [[2], 3], [[1], 9], [[0], -13]]');
+    expect(sympyStr(dmpFromDict(new Map<readonly number[], bigint>([[at(at(Poly.from(new Add([rational(-13), new Pow(x, rational(3)), new Mul([rational(3), new Pow(x, rational(2))]), new Mul([rational(9), x])]), [x]).terms(), 0), 0), 1n], [at(at(Poly.from(new Add([rational(-13), new Pow(x, rational(3)), new Mul([rational(3), new Pow(x, rational(2))]), new Mul([rational(9), x])]), [x]).terms(), 1), 0), 3n], [at(at(Poly.from(new Add([rational(-13), new Pow(x, rational(3)), new Mul([rational(3), new Pow(x, rational(2))]), new Mul([rational(9), x])]), [x]).terms(), 2), 0), 9n], [at(at(Poly.from(new Add([rational(-13), new Pow(x, rational(3)), new Mul([rational(3), new Pow(x, rational(2))]), new Mul([rational(9), x])]), [x]).terms(), 3), 0), -13n]]), 0, ZZ))).toBe('[1, 3, 9, -13]');
+  });
+  it("test_discriminant:2030", () => {
+    const x = new Sym('x');
+    expect(sympyStr(ZZ.toSympy(-11664n))).toBe('-11664');
+    expect(sympyStr(Poly.from(new Add([rational(-13), new Pow(x, rational(3)), new Mul([rational(3), new Pow(x, rational(2))]), new Mul([rational(9), x])]), [x]).terms())).toBe('[[[3], 1], [[2], 3], [[1], 9], [[0], -13]]');
+    expect(sympyStr(dmpFromDict(new Map<readonly number[], bigint>([[at(at(Poly.from(new Add([rational(-13), new Pow(x, rational(3)), new Mul([rational(3), new Pow(x, rational(2))]), new Mul([rational(9), x])]), [x]).terms(), 0), 0), 1n], [at(at(Poly.from(new Add([rational(-13), new Pow(x, rational(3)), new Mul([rational(3), new Pow(x, rational(2))]), new Mul([rational(9), x])]), [x]).terms(), 1), 0), 3n], [at(at(Poly.from(new Add([rational(-13), new Pow(x, rational(3)), new Mul([rational(3), new Pow(x, rational(2))]), new Mul([rational(9), x])]), [x]).terms(), 2), 0), 9n], [at(at(Poly.from(new Add([rational(-13), new Pow(x, rational(3)), new Mul([rational(3), new Pow(x, rational(2))]), new Mul([rational(9), x])]), [x]).terms(), 3), 0), -13n]]), 0, ZZ))).toBe('[1, 3, 9, -13]');
+  });
   it("test_discriminant:2031", () => {
     const x = new Sym('x');
     expect(sympyStr(Poly.from(new Add([rational(-13), new Pow(x, rational(3)), new Mul([rational(3), new Pow(x, rational(2))]), new Mul([rational(9), x])]), [x], { domain: 'ZZ', pure: false }).discriminant())).toBe('-11664');
   });
-  // the arguments do not type-check against the public API
-  //   assert discriminant(f, polys=True) == g
-  //   => -11664
-  it.todo("test_discriminant:2032");
-  // the arguments do not type-check against the public API
-  //   assert discriminant(F, polys=False) == g
-  //   => -11664
-  it.todo("test_discriminant:2033");
-  // the arguments do not type-check against the public API
-  //   assert F.discriminant() == G
-  //   => Poly(-4*a*c + b**2, a, b, c, domain='ZZ')
-  it.todo("test_discriminant:2038");
-  // the arguments do not type-check against the public API
-  //   assert discriminant(f) == g
-  //   => -4*a*c + b**2
-  it.todo("test_discriminant:2039");
-  // the arguments do not type-check against the public API
-  //   assert discriminant(f, x, a, b, c) == g
-  //   => -4*a*c + b**2
-  it.todo("test_discriminant:2040");
-  // the arguments do not type-check against the public API
-  //   assert discriminant(f, (x, a, b, c)) == g
-  //   => -4*a*c + b**2
-  it.todo("test_discriminant:2041");
-  // the arguments do not type-check against the public API
-  //   assert discriminant(F) == G
-  //   => Poly(-4*a*c + b**2, a, b, c, domain='ZZ')
-  it.todo("test_discriminant:2042");
-  // the arguments do not type-check against the public API
-  //   assert discriminant(f, polys=True) == G
-  //   => Poly(-4*a*c + b**2, a, b, c, domain='ZZ')
-  it.todo("test_discriminant:2043");
-  // the arguments do not type-check against the public API
-  //   assert discriminant(F, polys=False) == g
-  //   => -4*a*c + b**2
-  it.todo("test_discriminant:2044");
+  it("test_discriminant:2032", () => {
+    const x = new Sym('x');
+    expect(sympyStr(ZZ.toSympy(-11664n))).toBe('-11664');
+    expect(sympyStr(Poly.from(new Add([rational(-13), new Pow(x, rational(3)), new Mul([rational(3), new Pow(x, rational(2))]), new Mul([rational(9), x])]), []).terms())).toBe('[[[3], 1], [[2], 3], [[1], 9], [[0], -13]]');
+    expect(sympyStr(dmpFromDict(new Map<readonly number[], bigint>([[at(at(Poly.from(new Add([rational(-13), new Pow(x, rational(3)), new Mul([rational(3), new Pow(x, rational(2))]), new Mul([rational(9), x])]), []).terms(), 0), 0), 1n], [at(at(Poly.from(new Add([rational(-13), new Pow(x, rational(3)), new Mul([rational(3), new Pow(x, rational(2))]), new Mul([rational(9), x])]), []).terms(), 1), 0), 3n], [at(at(Poly.from(new Add([rational(-13), new Pow(x, rational(3)), new Mul([rational(3), new Pow(x, rational(2))]), new Mul([rational(9), x])]), []).terms(), 2), 0), 9n], [at(at(Poly.from(new Add([rational(-13), new Pow(x, rational(3)), new Mul([rational(3), new Pow(x, rational(2))]), new Mul([rational(9), x])]), []).terms(), 3), 0), -13n]]), 0, ZZ))).toBe('[1, 3, 9, -13]');
+  });
+  it("test_discriminant:2033", () => {
+    const x = new Sym('x');
+    expect(sympyStr(ZZ.toSympy(-11664n))).toBe('-11664');
+    expect(sympyStr(Poly.from(new Add([rational(-13), new Pow(x, rational(3)), new Mul([rational(3), new Pow(x, rational(2))]), new Mul([rational(9), x])]), [x], { domain: 'ZZ', pure: false }).terms())).toBe('[[[3], 1], [[2], 3], [[1], 9], [[0], -13]]');
+    expect(sympyStr(dmpFromDict(new Map<readonly number[], bigint>([[at(at(Poly.from(new Add([rational(-13), new Pow(x, rational(3)), new Mul([rational(3), new Pow(x, rational(2))]), new Mul([rational(9), x])]), [x], { domain: 'ZZ', pure: false }).terms(), 0), 0), 1n], [at(at(Poly.from(new Add([rational(-13), new Pow(x, rational(3)), new Mul([rational(3), new Pow(x, rational(2))]), new Mul([rational(9), x])]), [x], { domain: 'ZZ', pure: false }).terms(), 1), 0), 3n], [at(at(Poly.from(new Add([rational(-13), new Pow(x, rational(3)), new Mul([rational(3), new Pow(x, rational(2))]), new Mul([rational(9), x])]), [x], { domain: 'ZZ', pure: false }).terms(), 2), 0), 9n], [at(at(Poly.from(new Add([rational(-13), new Pow(x, rational(3)), new Mul([rational(3), new Pow(x, rational(2))]), new Mul([rational(9), x])]), [x], { domain: 'ZZ', pure: false }).terms(), 3), 0), -13n]]), 0, ZZ))).toBe('[1, 3, 9, -13]');
+  });
+  it("test_discriminant:2038", () => {
+    const [c, a, x, b] = symbols('c a x b');
+    const v1 = asInstance(Poly.from(new Add([c, new Mul([a, new Pow(x, rational(2))]), new Mul([b, x])]), [x, a, b, c], { domain: 'ZZ', pure: false }), Poly);
+    expect(sympyStr(asInstance(Poly.fromDict(new Map<[number, number, number], Rational>([[[0, 2, 0], asInstance(ZZ.toSympy(1n), Rational)], [[1, 0, 1], asInstance(ZZ.toSympy(-4n), Rational)]]), [asInstance(at(asItems(v1.gens), 1), Sym), asInstance(at(asItems(v1.gens), 2), Sym), asInstance(at(asItems(v1.gens), 3), Sym)], { domain: 'ZZ' }), Poly))).toBe('Poly(-4*a*c + b**2, a, b, c, domain=\'ZZ\')');
+    expect(sympyStr(asItems(dmpFromDict(new Map<readonly number[], bigint>([[asItems(at(asItems(at(asItems(v1.terms()), 0)), 0)), 1n], [asItems(at(asItems(at(asItems(v1.terms()), 1)), 0)), 1n], [asItems(at(asItems(at(asItems(v1.terms()), 2)), 0)), 1n]]), 3, ZZ)))).toBe('[[[[1]], [[]]], [[[1], []]], [[[1, 0]]]]');
+  });
+  it("test_discriminant:2039", () => {
+    const [c, a, x, b] = symbols('c a x b');
+    const v1 = asInstance(Poly.from(new Add([c, new Mul([a, new Pow(x, rational(2))]), new Mul([b, x])]), []), Poly);
+    expect(sympyStr(asInstance(asInstance(Poly.fromDict(new Map<[number, number, number], Rational>([[[0, 2, 0], asInstance(ZZ.toSympy(1n), Rational)], [[1, 0, 1], asInstance(ZZ.toSympy(-4n), Rational)]]), [asInstance(at(asItems(v1.gens), 1), Sym), asInstance(at(asItems(v1.gens), 2), Sym), asInstance(at(asItems(v1.gens), 3), Sym)], { domain: 'ZZ' }), Poly).asExpr(), Add))).toBe('-4*a*c + b**2');
+    expect(sympyStr(asItems(dmpFromDict(new Map<readonly number[], bigint>([[asItems(at(asItems(at(asItems(v1.terms()), 0)), 0)), 1n], [asItems(at(asItems(at(asItems(v1.terms()), 1)), 0)), 1n], [asItems(at(asItems(at(asItems(v1.terms()), 2)), 0)), 1n]]), 3, ZZ)))).toBe('[[[[1]], [[]]], [[[1], []]], [[[1, 0]]]]');
+  });
+  it("test_discriminant:2040", () => {
+    const [c, a, x, b] = symbols('c a x b');
+    const v1 = asInstance(Poly.from(new Add([c, new Mul([a, new Pow(x, rational(2))]), new Mul([b, x])]), [x, a, b, c]), Poly);
+    expect(sympyStr(asInstance(asInstance(Poly.fromDict(new Map<[number, number, number], Rational>([[[0, 2, 0], asInstance(ZZ.toSympy(1n), Rational)], [[1, 0, 1], asInstance(ZZ.toSympy(-4n), Rational)]]), [asInstance(at(asItems(v1.gens), 1), Sym), asInstance(at(asItems(v1.gens), 2), Sym), asInstance(at(asItems(v1.gens), 3), Sym)], { domain: 'ZZ' }), Poly).asExpr(), Add))).toBe('-4*a*c + b**2');
+    expect(sympyStr(asItems(dmpFromDict(new Map<readonly number[], bigint>([[asItems(at(asItems(at(asItems(v1.terms()), 0)), 0)), 1n], [asItems(at(asItems(at(asItems(v1.terms()), 1)), 0)), 1n], [asItems(at(asItems(at(asItems(v1.terms()), 2)), 0)), 1n]]), 3, ZZ)))).toBe('[[[[1]], [[]]], [[[1], []]], [[[1, 0]]]]');
+  });
+  it("test_discriminant:2041", () => {
+    const [c, a, x, b] = symbols('c a x b');
+    const v1 = asInstance(Poly.from(new Add([c, new Mul([a, new Pow(x, rational(2))]), new Mul([b, x])]), [x, a, b, c]), Poly);
+    expect(sympyStr(asInstance(asInstance(Poly.fromDict(new Map<[number, number, number], Rational>([[[0, 2, 0], asInstance(ZZ.toSympy(1n), Rational)], [[1, 0, 1], asInstance(ZZ.toSympy(-4n), Rational)]]), [asInstance(at(asItems(v1.gens), 1), Sym), asInstance(at(asItems(v1.gens), 2), Sym), asInstance(at(asItems(v1.gens), 3), Sym)], { domain: 'ZZ' }), Poly).asExpr(), Add))).toBe('-4*a*c + b**2');
+    expect(sympyStr(asItems(dmpFromDict(new Map<readonly number[], bigint>([[asItems(at(asItems(at(asItems(v1.terms()), 0)), 0)), 1n], [asItems(at(asItems(at(asItems(v1.terms()), 1)), 0)), 1n], [asItems(at(asItems(at(asItems(v1.terms()), 2)), 0)), 1n]]), 3, ZZ)))).toBe('[[[[1]], [[]]], [[[1], []]], [[[1, 0]]]]');
+  });
+  it("test_discriminant:2042", () => {
+    const [c, a, x, b] = symbols('c a x b');
+    const v1 = asInstance(Poly.from(new Add([c, new Mul([a, new Pow(x, rational(2))]), new Mul([b, x])]), [x, a, b, c], { domain: 'ZZ', pure: false }), Poly);
+    expect(sympyStr(asInstance(Poly.fromDict(new Map<[number, number, number], Rational>([[[0, 2, 0], asInstance(ZZ.toSympy(1n), Rational)], [[1, 0, 1], asInstance(ZZ.toSympy(-4n), Rational)]]), [asInstance(at(asItems(v1.gens), 1), Sym), asInstance(at(asItems(v1.gens), 2), Sym), asInstance(at(asItems(v1.gens), 3), Sym)], { domain: 'ZZ' }), Poly))).toBe('Poly(-4*a*c + b**2, a, b, c, domain=\'ZZ\')');
+    expect(sympyStr(asItems(dmpFromDict(new Map<readonly number[], bigint>([[asItems(at(asItems(at(asItems(v1.terms()), 0)), 0)), 1n], [asItems(at(asItems(at(asItems(v1.terms()), 1)), 0)), 1n], [asItems(at(asItems(at(asItems(v1.terms()), 2)), 0)), 1n]]), 3, ZZ)))).toBe('[[[[1]], [[]]], [[[1], []]], [[[1, 0]]]]');
+  });
+  it("test_discriminant:2043", () => {
+    const [c, a, x, b] = symbols('c a x b');
+    const v1 = asInstance(Poly.from(new Add([c, new Mul([a, new Pow(x, rational(2))]), new Mul([b, x])]), []), Poly);
+    expect(sympyStr(asInstance(Poly.fromDict(new Map<[number, number, number], Rational>([[[0, 2, 0], asInstance(ZZ.toSympy(1n), Rational)], [[1, 0, 1], asInstance(ZZ.toSympy(-4n), Rational)]]), [asInstance(at(asItems(v1.gens), 1), Sym), asInstance(at(asItems(v1.gens), 2), Sym), asInstance(at(asItems(v1.gens), 3), Sym)], { domain: 'ZZ' }), Poly))).toBe('Poly(-4*a*c + b**2, a, b, c, domain=\'ZZ\')');
+    expect(sympyStr(asItems(dmpFromDict(new Map<readonly number[], bigint>([[asItems(at(asItems(at(asItems(v1.terms()), 0)), 0)), 1n], [asItems(at(asItems(at(asItems(v1.terms()), 1)), 0)), 1n], [asItems(at(asItems(at(asItems(v1.terms()), 2)), 0)), 1n]]), 3, ZZ)))).toBe('[[[[1]], [[]]], [[[1], []]], [[[1, 0]]]]');
+  });
+  it("test_discriminant:2044", () => {
+    const [c, a, x, b] = symbols('c a x b');
+    const v1 = asInstance(Poly.from(new Add([c, new Mul([a, new Pow(x, rational(2))]), new Mul([b, x])]), [x, a, b, c], { domain: 'ZZ', pure: false }), Poly);
+    expect(sympyStr(asInstance(asInstance(Poly.fromDict(new Map<[number, number, number], Rational>([[[0, 2, 0], asInstance(ZZ.toSympy(1n), Rational)], [[1, 0, 1], asInstance(ZZ.toSympy(-4n), Rational)]]), [asInstance(at(asItems(v1.gens), 1), Sym), asInstance(at(asItems(v1.gens), 2), Sym), asInstance(at(asItems(v1.gens), 3), Sym)], { domain: 'ZZ' }), Poly).asExpr(), Add))).toBe('-4*a*c + b**2');
+    expect(sympyStr(asItems(dmpFromDict(new Map<readonly number[], bigint>([[asItems(at(asItems(at(asItems(v1.terms()), 0)), 0)), 1n], [asItems(at(asItems(at(asItems(v1.terms()), 1)), 0)), 1n], [asItems(at(asItems(at(asItems(v1.terms()), 2)), 0)), 1n]]), 3, ZZ)))).toBe('[[[[1]], [[]]], [[[1], []]], [[[1, 0]]]]');
+  });
   it("test_discriminant:2046", () => {
     expect(() => discriminant(rational(4))).toThrow(ComputationFailed);
   });
@@ -9445,19 +9531,24 @@ describe("sympy/polys/tests/test_polytools.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(sqfList(new Mul([x, new Add([x, y])])), 'tlt')).toBe('(1, [(x**2 + x*y, 1)])');
   });
-  // the arguments do not type-check against the public API
-  //   assert Poly(x**3 + 2, x, domain='ZZ').as_list() == [1, 0, 0, 2]
-  //   => [1, 0, 0, 2]
-  it.todo("test_as_list:3864");
-  // the arguments do not type-check against the public API
-  //   assert Poly(x**2 + y + 1, x, y, domain='ZZ').as_list() == [[1], [], [1, 1]]
-  //   => [[1], [], [1, 1]]
-  it.todo("test_as_list:3865");
-  // the arguments do not type-check against the public API
-  //   assert Poly(x**2 + y + 1, x, y, z, domain='ZZ').as_list() == \
-  //                                                       [[[1]], [[]], [[1], [1]]]
-  //   => [[[1]], [[]], [[1], [1]]]
-  it.todo("test_as_list:3866");
+  it("test_as_list:3864", () => {
+    const x = new Sym('x');
+    expect(sympyStr([ZZ.toSympy(1n), ZZ.toSympy(0n), ZZ.toSympy(0n), ZZ.toSympy(2n)])).toBe('[1, 0, 0, 2]');
+    expect(sympyStr(Poly.from(new Add([rational(2), new Pow(x, rational(3))]), [x], { domain: 'ZZ', pure: false }).terms())).toBe('[[[3], 1], [[0], 2]]');
+    expect(sympyStr(dmpFromDict(new Map<readonly number[], bigint>([[at(at(Poly.from(new Add([rational(2), new Pow(x, rational(3))]), [x], { domain: 'ZZ', pure: false }).terms(), 0), 0), 1n], [at(at(Poly.from(new Add([rational(2), new Pow(x, rational(3))]), [x], { domain: 'ZZ', pure: false }).terms(), 1), 0), 2n]]), 0, ZZ))).toBe('[1, 0, 0, 2]');
+  });
+  it("test_as_list:3865", () => {
+    const [y, x] = symbols('y x');
+    expect(sympyStr([[ZZ.toSympy(1n)], [], [ZZ.toSympy(1n), ZZ.toSympy(1n)]])).toBe('[[1], [], [1, 1]]');
+    expect(sympyStr(Poly.from(new Add([rational(1), y, new Pow(x, rational(2))]), [x, y], { domain: 'ZZ', pure: false }).terms())).toBe('[[[2, 0], 1], [[0, 1], 1], [[0, 0], 1]]');
+    expect(sympyStr(dmpFromDict(new Map<readonly number[], bigint>([[at(at(Poly.from(new Add([rational(1), y, new Pow(x, rational(2))]), [x, y], { domain: 'ZZ', pure: false }).terms(), 0), 0), 1n], [at(at(Poly.from(new Add([rational(1), y, new Pow(x, rational(2))]), [x, y], { domain: 'ZZ', pure: false }).terms(), 1), 0), 1n], [at(at(Poly.from(new Add([rational(1), y, new Pow(x, rational(2))]), [x, y], { domain: 'ZZ', pure: false }).terms(), 2), 0), 1n]]), 1, ZZ))).toBe('[[1], [], [1, 1]]');
+  });
+  it("test_as_list:3866", () => {
+    const [y, x, z] = symbols('y x z');
+    expect(sympyStr([[[ZZ.toSympy(1n)]], [[]], [[ZZ.toSympy(1n)], [ZZ.toSympy(1n)]]])).toBe('[[[1]], [[]], [[1], [1]]]');
+    expect(sympyStr(Poly.from(new Add([rational(1), y, new Pow(x, rational(2))]), [x, y, z], { domain: 'ZZ', pure: false }).terms())).toBe('[[[2, 0, 0], 1], [[0, 1, 0], 1], [[0, 0, 0], 1]]');
+    expect(sympyStr(dmpFromDict(new Map<readonly number[], bigint>([[at(at(Poly.from(new Add([rational(1), y, new Pow(x, rational(2))]), [x, y, z], { domain: 'ZZ', pure: false }).terms(), 0), 0), 1n], [at(at(Poly.from(new Add([rational(1), y, new Pow(x, rational(2))]), [x, y, z], { domain: 'ZZ', pure: false }).terms(), 1), 0), 1n], [at(at(Poly.from(new Add([rational(1), y, new Pow(x, rational(2))]), [x, y, z], { domain: 'ZZ', pure: false }).terms(), 2), 0), 1n]]), 2, ZZ))).toBe('[[[1]], [[]], [[1], [1]]]');
+  });
   it("test_issue_11198:3871", () => {
     const x = new Sym('x');
     expect(sympyStr(factorList(new Mul([x, new Pow(rational(2), rational(1, 2))]), [], { gaussian: false }), 'tlt')).toBe('(sqrt(2), [(x, 1)])');

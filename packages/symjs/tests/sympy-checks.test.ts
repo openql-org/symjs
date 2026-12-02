@@ -4,10 +4,11 @@
 /** The helper functions of SymPy's test modules that the generated corpus tests call (tests/sympy-checks.ts). */
 
 import { describe, expect, it } from 'vitest';
-import { Add, Compound, ImmutableMatrix, Line3D, Matrix, Point3D, shape, DM, Dummy, Float, I, ImageSet, Integers, MathMLContentPrinter, Mul, Poly, QQ, TensorIndexType, TensorManager, TensorSymmetry, Variable, ZZ, add, cos, exp, fn, lambdify, log, mul, pi, pow, rational, sin, sqrt, symbols } from '../src';
+import { Ei, Gt, Lt, lerchphi, lowergamma, Predicate, Q, Add, Compound, ImmutableMatrix, Line3D, Matrix, Point3D, shape, DM, Dummy, Float, I, ImageSet, Integers, MathMLContentPrinter, Mul, Poly, QQ, TensorIndexType, TensorManager, TensorSymmetry, Variable, ZZ, add, cos, exp, fn, lambdify, log, mul, pi, pow, rational, sin, sqrt, symbols } from '../src';
 import { LineOver1DRangeSeries } from '../src/plotting';
 import {
-  agreeAt, allClose, applyPairsDoctestH, denseRelations, allRootsInvariant, commutingTensorHead, complexClose, diopSimplify, dumeq, iterdicteq, normalTransformationOk, pellTransformationOk, testUnify, unradCheck, hyperexpandNumerically, hyperexpandsWithoutHyper, isInstanceOf, mathmlDom, mathmlSameXml, meijergExpandNumerically, meijergExpandsWithoutMeijerg, numpySample, pollardRhoDoctestF, pyHas, rrefPivots, sameTree, sampleChecks, termwiseQuotient, NewExpr, addOneInt, basicEq, joinStr, pyFloatFirsts, pyFloatValues, pyLower, pyReplace,
+  agreeAt, allClose, applyPairsDoctestH, denseRelations, allRootsInvariant, commutingTensorHead, complexClose, diopSimplify, dumeq, iterdicteq, normalTransformationOk, pellTransformationOk, testUnify, unradCheck, hyperexpandNumerically, hyperexpandsWithoutHyper, isInstanceOf, mathmlDom, mathmlSameXml, meijergExpandNumerically, meijergExpandsWithoutMeijerg, numpySample, pollardRhoDoctestF, pyHas, rrefPivots, sameTree, sampleChecks, termwiseQuotient, NewExpr, addOneInt, basicEq, joinStr, pyFloatFirsts, pyFloatValues, pyLower, pyReplace, rebuildsPredicate,
+  argsAreExpressions, branchJump, digammaClosedForm, expansionAgrees, holds, labelHasDummy, parameterBranchJump, polarArgumentAgrees, polygammaClosedForm, remainderDegreeBounded, renderingItems, sameFloatCount, seriesLength,
 } from './sympy-checks';
 
 const [x, y, z] = symbols('x y z');
@@ -20,6 +21,40 @@ describe('sympy-checks', () => {
     expect(pyReplace('aXbXc', 'X', 'YY')).toBe('aYYbYYc');
     expect(pyLower('SymPy')).toBe('sympy');
     expect(addOneInt(2)).toBe(3);
+  });
+
+  it('checks the numerical helpers of the special function tests', () => {
+    expect(holds(Lt(1, 2))).toBe(true);
+    expect(holds(Gt(1, 2))).toBe(false);
+    expect(polygammaClosedForm(rational(1), rational(3))).toBe(true);
+    expect(digammaClosedForm(rational(1), rational(4))).toBe(true);
+    expect(branchJump(Ei, 1.5)).toBe(true);
+    expect(parameterBranchJump(lowergamma, rational(1, 3), 2.5)).toBe(true);
+    expect(polarArgumentAgrees(Ei, [0.5, 1.5, 2.5, 3.5])).toBe(true);
+    expect(() => polarArgumentAgrees(Ei, [0.5])).toThrow(RangeError);
+    expect(expansionAgrees(lerchphi(z, 1, rational(1, 2)), [[z, rational(1, 3)]])).toBe(true);
+    expect(expansionAgrees(x, [])).toBe(false);
+  });
+
+  it('checks polynomials, Floats and arguments', () => {
+    expect(remainderDegreeBounded(Poly.from(add(pow(x, 3), 1), [x]), Poly.from(add(x, 2), [x]))).toBe(true);
+    expect(sameFloatCount(add(x, Float(0.5)), add(y, Float(1.5)))).toBe(true);
+    expect(sameFloatCount(x, Float(0.5))).toBe(false);
+    expect(argsAreExpressions(add(x, y))).toBe(true);
+  });
+
+  it('reads the series of a plot', () => {
+    const series = new LineOver1DRangeSeries(sin(x), [x, -1, 1], 'f', { adaptive: false, n: 5, renderingKw: { color: 'r' } });
+    expect(seriesLength(series, 'data')).toBe(2);
+    expect(seriesLength(series, 'points')).toBe(2);
+    expect(() => seriesLength(series, 'meshes')).toThrow(TypeError);
+    expect(labelHasDummy(series)).toBe(false);
+    expect(renderingItems(series)).toEqual(new Map([['color', 'r']]));
+  });
+
+  it('rebuilds a predicate from its name', () => {
+    expect(rebuildsPredicate(Q.real)).toBe(true);
+    expect(rebuildsPredicate(Predicate('test'))).toBe(true);
   });
 
   it('compares objects by class and arguments', () => {

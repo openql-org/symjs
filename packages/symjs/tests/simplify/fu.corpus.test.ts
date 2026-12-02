@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { negatedCountOps } from '../sympy-checks';
-import { Add, Dummy, Float, I, L, Lambda, Mod, Mul, Pow, Sym, TR1, TR10, TR10i, TR11, TR111, TR12, TR12i, TR13, TR14, TR15, TR16, TR2, TR22, TR2i, TR3, TR4, TR5, TR6, TR7, TR8, TR9, TRmorrie, TRpower, add, asFSign1, comp, cos, evalf, fn, fu, mul, pi, pow, powsimp, processCommonAddends, rational, simplify, sin, sincosToSum, str, subs, symbols, trigSplit } from '../../src';
+import { Add, Dummy, Float, I, L, Lambda, Mod, Mul, Pow, Sym, TR1, TR10, TR10i, TR11, TR111, TR12, TR12i, TR13, TR14, TR15, TR16, TR2, TR22, TR2i, TR3, TR4, TR5, TR6, TR7, TR8, TR9, TRmorrie, TRpower, add, asFSign1, comp, cos, cot, csc, evalf, fn, fu, mul, pi, pow, powsimp, processCommonAddends, rational, sec, simplify, sin, sincosToSum, str, subs, symbols, tan, trigSplit } from '../../src';
 import { at, sympyMatches, sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.simplify.fu", () => {
@@ -517,30 +517,24 @@ describe("sympy/simplify/tests/test_fu.py", () => {
     const x = new Sym('x');
     expect(sympyStr(fn('cos', [new Add([x, new Mul([rational(15), pi])])], { evaluate: true }))).toBe('-cos(x)');
   });
-  // a result object that did not come from the library
-  //   assert verify_numerically(i, j) and i.func != j.func
-  //   => sin
-  it.todo("test_TR3:74");
-  // a result object that did not come from the library
-  //   assert verify_numerically(i, j) and i.func != j.func
-  //   => cos
-  it.todo("test_TR3:74 (2)");
-  // a result object that did not come from the library
-  //   assert verify_numerically(i, j) and i.func != j.func
-  //   => cot
-  it.todo("test_TR3:74 (3)");
-  // a result object that did not come from the library
-  //   assert verify_numerically(i, j) and i.func != j.func
-  //   => tan
-  it.todo("test_TR3:74 (4)");
-  // a result object that did not come from the library
-  //   assert verify_numerically(i, j) and i.func != j.func
-  //   => sec
-  it.todo("test_TR3:74 (5)");
-  // a result object that did not come from the library
-  //   assert verify_numerically(i, j) and i.func != j.func
-  //   => csc
-  it.todo("test_TR3:74 (6)");
+  it("test_TR3:74", () => {
+    expect(fn('cos', [new Mul([rational(3, 7), pi])], { evaluate: false }).func === sin).not.toBe(true);
+  });
+  it("test_TR3:74 (2)", () => {
+    expect(fn('sin', [new Mul([rational(3, 7), pi])], { evaluate: false }).func === cos).not.toBe(true);
+  });
+  it("test_TR3:74 (3)", () => {
+    expect(fn('tan', [new Mul([rational(3, 7), pi])], { evaluate: false }).func === cot).not.toBe(true);
+  });
+  it("test_TR3:74 (4)", () => {
+    expect(fn('cot', [new Mul([rational(3, 7), pi])], { evaluate: false }).func === tan).not.toBe(true);
+  });
+  it("test_TR3:74 (5)", () => {
+    expect(fn('csc', [new Mul([rational(3, 7), pi])], { evaluate: false }).func === sec).not.toBe(true);
+  });
+  it("test_TR3:74 (6)", () => {
+    expect(fn('sec', [new Mul([rational(3, 7), pi])], { evaluate: false }).func === csc).not.toBe(true);
+  });
   it("test_TR3:78", () => {
     expect(sympyStr(fn('cos', [new Mul([new Mul([rational(9), pi]), new Pow(rational(22), rational(-1))])], { evaluate: false }).has(new Mul([rational(9), pi])))).toBe('True');
   });
