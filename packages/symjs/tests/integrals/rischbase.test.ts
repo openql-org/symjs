@@ -11,7 +11,6 @@ import { Lambda, Sym, parse, str } from '../../src';
 import type { Expr } from '../../src/core/nodes';
 import { NotImplementedError } from '../../src/core/errors';
 import { cancel } from '../../src/simplify/rational';
-import { DifferentialExtension } from '../../src/integrals/risch';
 import {
   DiffExtension,
   asPoly1t,
@@ -36,7 +35,7 @@ const i = new Sym('i');
 const P = (s: string, g: Sym = t): KPoly => KPoly.of(parse(s), g);
 const E = (p: KPoly | Expr): string => str(p instanceof KPoly ? p.asExpr() : p);
 const F = ([a, b]: readonly [KPoly, KPoly]): string => str(cancel(a.asExpr().div(b.asExpr())));
-const DE = (...D: KPoly[]): DifferentialExtension => new DifferentialExtension({ D });
+const DE = (...D: KPoly[]): DiffExtension => new DiffExtension({ D });
 
 describe('gcdex_diophantine', () => {
   it('solves s*a + t*b = c (SymPy test_gcdex_diophantine)', () => {
@@ -63,8 +62,8 @@ describe('derivation', () => {
     const p = P('4*x**4*t**5 + (-4*x**3 - 4*x**4)*t**4 + (-3*x**2 + 2*x**3)*t**3 + (2*x + 7*x**2 + 2*x**3)*t**2 + (1 - 4*x - 4*x**2)*t - 1 + 2*x');
     expect(derivation(p, de).equals(P('-20*x**4*t**6 + (2*x**3 + 16*x**4)*t**5 + (21*x**2 + 12*x**3)*t**4 + (7*x/2 - 25*x**2 - 12*x**3)*t**3 + (-5 - 15*x/2 + 7*x**2)*t**2 - (3 - 8*x - 10*x**2 - 4*x**3)/(2*x)*t + (1 - 4*x**2)/(2*x)'))).toBe(true);
     expect(derivation(P('1'), de).isZero).toBe(true);
-    expect(derivation(P('t'), de).equals(de.d)).toBe(true);
-    const de2 = new DifferentialExtension({ D: [P('1', x), P('1/x', t1), P('t')] });
+    expect(derivation(P('t'), de).equals(de.kd)).toBe(true);
+    const de2 = new DiffExtension({ D: [P('1', x), P('1/x', t1), P('t')] });
     expect(E(derivation(P('x*t*t1'), de2))).toBe('t*(t1*x + t1 + 1)');
     expect(E(derivation(P('x*t*t1'), de2, true))).toBe('t*(t1 + 1)');
     const de3 = DE(P('1', x));
@@ -120,7 +119,7 @@ describe('canonical_representation and hermite_reduce', () => {
   it('SymPy test_hermite_reduce', () => {
     const de = DE(P('1', x), P('t**2 + 1'));
     expect(hermiteReduce(P('x - t'), P('t**2'), de).map(F)).toEqual(['-x/t', '0', '-x']);
-    const den = new DifferentialExtension({ D: [P('1', x), P('-t**2 - t/x - (1 - nu**2/x**2)')] });
+    const den = new DiffExtension({ D: [P('1', x), P('-t**2 - t/x - (1 - nu**2/x**2)')] });
     const r = hermiteReduce(P('x**2*t**5 + x*t**4 - nu**2*t**3 - x*(x**2 + 1)*t**2 - (x**2 - nu**2)*t - x**5/4'), P('x**2*t**4 + x**2*(x**2 + 2)*t**2 + x**2 + x**4 + x**6/4'), den);
     expect(r.map(F)).toEqual(['(-x**2 - 4)/(4*t**2 + 2*x**2 + 4)', '(-2*nu**2*t - t*x**4 - 2*x**3 - 2*x)/(2*t**2*x**2 + x**4 + 2*x**2)', '(t*x + 1)/x']);
   });
@@ -148,7 +147,7 @@ describe('canonical_representation and hermite_reduce', () => {
 
 describe('residue_reduce', () => {
   it('SymPy test_residue_reduce', () => {
-    const de = new DifferentialExtension({ D: [P('1', x), P('1/x')], Tfuncs: [Lambda(i, parse('log(i)', { symbols: [i] }))] });
+    const de = new DiffExtension({ D: [P('1', x), P('1/x')], Tfuncs: [Lambda(i, parse('log(i)', { symbols: [i] }))] });
     const show = ([H, b]: [[KPoly, KPoly][], boolean]) => [H.map(([s, h]) => [E(s), E(h)]), b];
     const a = P('2*t**2 - t - x**2');
     const d = P('t**3 - x**2*t');
@@ -161,7 +160,7 @@ describe('residue_reduce', () => {
     expect(E(residueReduceToBasic(ans[0], de, z))).toBe('-log(log(x) - 1) + log(log(x) + 1)');
     // sum of z*D(t + z)/(t + z) over z = 1, -1 = -2/(x*(t**2 - 1))
     expect(E(residueReduceDerivation(ans[0], de, z))).toBe('-2/(t**2*x - x)');
-    const den = new DifferentialExtension({ D: [P('1', x), P('-t**2 - t/x - (1 - nu**2/x**2)')] });
+    const den = new DiffExtension({ D: [P('1', x), P('-t**2 - t/x - (1 - nu**2/x**2)')] });
     expect(show(residueReduce(P('(-2*nu**2 - x**4)/(2*x**2)*t - (1 + x**2)/x'), P('t**2 + 1 + x**2/2'), den, z))).toEqual([[['z + 1/2', 't**2 + x**2/2 + 1']], true]);
     const dt = DE(P('1', x), P('1 + t**2'));
     expect(show(residueReduce(P('-2*x*t + 1 - x**2'), P('t**2 + 2*x*t + 1 + x**2'), dt, z))).toEqual([[['z**2 + 1/4', 't + x + 2*z']], true]);

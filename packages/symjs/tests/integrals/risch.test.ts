@@ -12,17 +12,17 @@ import { Integral, Pow, Rational } from '../../src/core/nodes';
 import { NotImplementedError } from '../../src/core/errors';
 import { DifferentialExtension, NonElementaryIntegral, integerPowers, integratePrimitive, integrateHyperexponential, integrateHyperexponentialPolynomial, rischIntegrate } from '../../src/integrals/risch';
 import { decrementLevel } from '../../src/integrals/rischbase';
-import { KPoly } from '../../src/integrals/rischpoly';
+import { Poly } from '../../src/polys/sympoly';
 import * as sjRisch from '../../src';
 
 const [x, y, t, t0, t1, z, a, b] = [new Sym('x'), new Sym('y'), new Sym('t'), new Sym('t0'), new Sym('t1'), new Sym('z'), new Sym('a'), new Sym('b')];
 const i = new Sym('i');
-const P = (s: string, g: Sym = t): KPoly => KPoly.of(parse(s), g);
-const E = (e: Expr | KPoly): string => str(e instanceof KPoly ? e.asExpr() : e);
+const P = (s: string, g: Sym = t): Poly => Poly.from(parse(s), [g]);
+const E = (e: Expr | Poly): string => str(e instanceof Poly ? e.asExpr() : e);
 const attrs = (de: DifferentialExtension): string[] => [
   E(de.fa),
   E(de.fd),
-  de.D.map((d) => `${E(d)}|${d.gen.name}`).join(', '),
+  de.D.map((d) => `${E(d)}|${String(d.gens[0])}`).join(', '),
   de.T.map((s) => s.name).join(','),
   de.Tfuncs.map(String).join(', '),
   de.backsubs.map(([p, q]) => `(${E(p)}, ${E(q)})`).join(', '),
@@ -156,11 +156,11 @@ describe('integrate_hyperexponential', () => {
     expect(show(new DifferentialExtension(parse('x*exp(a*x)'), x))).toEqual(['Piecewise(((a*x - 1)*exp(a*x)/a**2, Ne(a**2, 0)), (x**2/2, True))', '0', true]);
     expect(show(new DifferentialExtension(parse('x**y + z'), y))).toEqual(['Piecewise((exp(y*log(x))/log(x), Ne(log(x), 0)), (y, True))', 'z', true]);
     const de = new DifferentialExtension(parse('exp(a*x)'), x);
-    expect(E(integrateHyperexponential(de.fa, de.fd, de, undefined, 'none')[0])).toBe('exp(a*x)/a');
+    expect(E(integrateHyperexponential(de.fa, de.fd, de, undefined, { conds: 'none' })[0])).toBe('exp(a*x)/a');
   });
   it('integrate_hyperexponential_polynomial with a zero polynomial', () => {
     const de = new DifferentialExtension({ D: [P('1', x), P('t0', t0)] });
-    expect(integrateHyperexponentialPolynomial(P('0', t0), P('0', z), de).map((v) => (typeof v === 'boolean' ? v : E(v)))).toEqual(['0', '1', true]);
+    expect(integrateHyperexponentialPolynomial(P('0', t0), de, z).map((v) => (typeof v === 'boolean' ? v : E(v)))).toEqual(['0', '1', true]);
   });
   it('a nonelementary Laurent polynomial part', () => {
     // exp(x)/x + exp(-x)/x: neither term has an elementary integral
@@ -222,9 +222,7 @@ describe('risch_integrate', () => {
   });
   it('raises for the cases it does not support', () => {
     expect(() => rischIntegrate(parse('sqrt(x)'), x)).toThrow(NotImplementedError);
-    const tan = new DifferentialExtension({ D: [P('1', x), P('t**2 + 1')] });
-    tan.fa = P('t');
-    tan.fd = P('1');
+    const tan = new DifferentialExtension({ D: [P('1', x), P('t**2 + 1')], fa: P('t'), fd: P('1') });
     expect(() => rischIntegrate(parse('tan(x)'), x, { extension: tan })).toThrow(NotImplementedError);
   });
   it('integrates the rational base case using cubic radicals', () => {
@@ -298,4 +296,115 @@ it('represents the ordered differential extension attributes', () => {
   const withDummies = new DifferentialExtension(parse('sqrt(exp(x))'), x, { dummy: true });
   expect(withDummies.repr()).toContain("('dummy', True)");
   expect(withDummies.repr()).toContain("('backsubs', [(exp(x/2), sqrt(exp(x)))])");
+});
+
+describe('the public functions of sympy.integrals.risch on polynomials (SymPy test_risch)', () => {
+  const s = (v: unknown): string => sjRisch.sstr(v as Expr);
+  const PL = (e: string, g: Sym = t): Poly => Poly.from(parse(e), [g]);
+  const DE = (...D: Poly[]): DifferentialExtension => new DifferentialExtension({ D });
+  const lam = (e: string) => Lambda(i, parse(e, { symbols: [i] }));
+  it('exposes the attributes of the extension as polynomials', () => {
+    const de = new DifferentialExtension({ D: [PL('1', x), PL('t0', t0), PL('1/x', t1)], f: parse('exp(x)*log(x)'), newf: parse('t0*t1'), fa: PL('t0*t1', t1), fd: PL('1', t1), backsubs: [[x, y]] });
+    expect([s(de.d), s(de.fa), s(de.fd), s(de.D), s(de.f), s(de.newf), s(de.backsubs)]).toEqual([
+      "Poly(1/x, t1, domain='ZZ(x)')", "Poly(t0*t1, t1, domain='ZZ[t0]')", "Poly(1, t1, domain='ZZ')",
+      "[Poly(1, x, domain='ZZ'), Poly(t0, t0, domain='ZZ'), Poly(1/x, t1, domain='ZZ(x)')]", 'exp(x)*log(x)', 't0*t1', '[[x, y]]',
+    ]);
+    de.decrementLevel();
+    expect([s(de.d), de.case, de.level]).toEqual(["Poly(t0, t0, domain='ZZ')", 'exp', -2]);
+  });
+  it('derivation', () => {
+    const de = DE(PL('1', x), PL('-t**2 - 3/(2*x)*t + 1/(2*x)'));
+    expect(s(sjRisch.derivation(PL('t'), de))).toBe(s(de.d));
+    expect(s(sjRisch.derivation(PL('1'), de))).toBe("Poly(0, t, domain='ZZ')");
+    const de2 = DE(PL('1', x), PL('1/x', t1), PL('t'));
+    expect(s(sjRisch.derivation(PL('x*t*t1'), de2))).toBe("Poly((t1*x + t1 + 1)*t, t, domain='ZZ[x,t1]')");
+    expect(s(sjRisch.derivation(PL('x*t*t1'), de2, { coefficientD: true }))).toBe("Poly((t1 + 1)*t, t, domain='ZZ[t1]')");
+    const de3 = DE(PL('1', x), PL('t'));
+    expect(s(sjRisch.derivation(parse('(t + 1)/(t - 1)'), de3, { basic: true }))).toBe('-2*t/(t**2 - 2*t + 1)');
+    expect(s(sjRisch.derivation(PL('t + 1'), de3, { basic: true }))).toBe('t');
+    expect(s(sjRisch.derivation(parse('t**2'), de3))).toBe("Poly(2*t**2, t, domain='ZZ')");
+  });
+  it('splitfactor and splitfactor_sqf', () => {
+    const de = DE(PL('1', x), PL('1/x'));
+    const r = PL('-4*x**4*z**2 + 4*x**6*z**2 - z*x**3 - 4*x**5*z**3 + 4*x**3*z**3 + x**4 + z*x**5 - x**6');
+    expect(s(sjRisch.splitfactor(r, de, { coefficientD: true }))).toBe("[Poly(x**4 - x**3*z - x**2 + x*z, t, domain='ZZ[x,z]'), Poly(4*x**2*z**2 - x**2, t, domain='ZZ[x,z]')]");
+    expect(s(sjRisch.splitfactorSqf(r, de, { coefficientD: true }))).toBe("[[[Poly(x**4 - x**3*z - x**2 + x*z, t, domain='ZZ[x,z]'), 1]], [[Poly(4*x**2*z**2 - x**2, t, domain='ZZ[x,z]'), 1]]]");
+    expect(s(sjRisch.splitfactor(PL('0'), de))).toBe("[Poly(0, t, domain='ZZ'), Poly(1, t, domain='ZZ')]");
+    expect(s(sjRisch.splitfactorSqf(PL('0'), de))).toBe("[[[Poly(0, t, domain='ZZ'), 1]], []]");
+  });
+  it('canonical_representation, hermite_reduce and polynomial_reduce', () => {
+    const de = DE(PL('1', x), PL('t**2 + 1'));
+    expect(s(sjRisch.canonicalRepresentation(PL('t**5 + t**3 + x**2*t + 1'), PL('(t**2 + 1)**3'), de))).toBe(
+      "[Poly(0, t, domain='ZZ'), [Poly(t**5 + t**3 + x**2*t + 1, t, domain='ZZ[x]'), Poly(t**6 + 3*t**4 + 3*t**2 + 1, t, domain='ZZ')], [Poly(0, t, domain='ZZ'), Poly(1, t, domain='ZZ')]]",
+    );
+    const de2 = DE(PL('1', x), PL('1/x'));
+    expect(s(sjRisch.hermiteReduce(PL('x - t'), PL('t**2'), de2))).toBe(
+      "[[Poly(-x**2, t, domain='ZZ[x]'), Poly(t, t, domain='ZZ')], [Poly(2*x - 1, t, domain='ZZ[x]'), Poly(t, t, domain='ZZ')], [Poly(0, t, domain='ZZ'), Poly(1, t, domain='ZZ')]]",
+    );
+    expect(s(sjRisch.polynomialReduce(PL('1 + x*t + t**2'), de))).toBe("[Poly(t, t, domain='ZZ'), Poly(x*t, t, domain='ZZ[x]')]");
+  });
+  it('laurent_series and recognize_derivative', () => {
+    const de = DE(PL('1', x), PL('1'));
+    const d = PL('(t - 2)*(t**2 - 1)**2');
+    expect(s(sjRisch.laurentSeries(PL('36'), d, PL('t**2 - 1'), 2, de))).toBe(
+      "[Poly(-3*t**3 + 3*t**2 - 6*t - 8, t, domain='ZZ'), Poly(t**5 + t**4 - 2*t**3 - 2*t**2 + t + 1, t, domain='ZZ'), [Poly(-3*t**3 - 6*t**2, t, domain='QQ'), Poly(2*t**6 + 6*t**5 - 8*t**3, t, domain='QQ')]]",
+    );
+    expect(sjRisch.laurentSeries(PL('36'), d, PL('3'), 1, de)).toBe(S.Zero);
+    // a zero numerator has no principal parts
+    expect(s(sjRisch.laurentSeries(PL('0'), PL('t**2 - 1'), PL('t**2 - 1'), 1, de))).toBe("[Poly(0, t, domain='ZZ'), Poly(1, t, domain='ZZ'), []]");
+    expect(sjRisch.recognizeDerivative(PL('36'), d, DE(PL('1')))).toBe(false);
+    const de2 = DE(PL('1', x), PL('1/x'));
+    expect(sjRisch.recognizeDerivative(PL('2'), PL('t**2 - 1'), de2)).toBe(false);
+    expect(sjRisch.recognizeDerivative(PL('x*t'), PL('1'), de2)).toBe(true);
+    expect(sjRisch.recognizeDerivative(PL('t'), PL('1'), DE(PL('1', x), PL('t**2 + 1')))).toBe(true);
+    // SymPy raises the same error: the special factor of multiplicity 2 is expanded as one of multiplicity 1
+    expect(() => sjRisch.recognizeDerivative(PL('-1'), PL('(t - 1)**2'), DE(PL('1')))).toThrow(sjRisch.ExactQuotientFailed);
+  });
+  it('recognize_log_derivative', () => {
+    const de = DE(PL('1', x), PL('t'));
+    expect(sjRisch.recognizeLogDerivative(PL('2*x**2 + 4*x*t - 2*t - x**2*t'), PL('(2*x + t)*(t + x**2)'), de, z)).toBe(true);
+    const de2 = DE(PL('1', x), PL('1/x'));
+    expect(sjRisch.recognizeLogDerivative(PL('2'), PL('t**2 - 1'), de2)).toBe(true);
+    const de3 = DE(PL('1', x));
+    expect(sjRisch.recognizeLogDerivative(PL('1', x), PL('x**2 - 2', x), de3)).toBe(false);
+    expect(sjRisch.recognizeLogDerivative(PL('1', x), PL('x**2 + x', x), de3)).toBe(true);
+    const de4 = DE(PL('1', x), PL('t**2 + 1'));
+    expect(sjRisch.recognizeLogDerivative(PL('1'), PL('t**2 - 2'), de4)).toBe(false);
+  });
+  it('residue_reduce and residue_reduce_to_basic', () => {
+    const de = new DifferentialExtension({ D: [PL('1', x), PL('1/x')], Tfuncs: [lam('log(i)')] });
+    expect(s(sjRisch.residueReduce(PL('2*t**2 - t - x**2'), PL('t**3 - x**2*t'), de, z, { invert: true }))).toBe(
+      "[[[Poly(z**2 - 1/4, z, domain='QQ'), Poly(t + 2*x*z, t, domain='ZZ[x,z]')]], False]",
+    );
+    const [H] = sjRisch.residueReduce(PL('-2/x'), PL('t**2 - 1'), de, z);
+    expect(s(sjRisch.residueReduceToBasic(H, de, z))).toBe('-log(log(x) - 1) + log(log(x) + 1)');
+    expect(s(sjRisch.residueReduce(PL('-2/x'), PL('t**2 - 1'), de, z, { invert: false })[0])).toBe("[[Poly(z**2 - 1, z, domain='ZZ'), Poly(-2*z/x*t - 2/x, t, domain='ZZ(x,z)')]]");
+    expect(sjRisch.residueReduce(PL('0'), PL('t'), de)).toEqual([[], true]);
+  });
+  it('integrate_primitive, integrate_hyperexponential and its polynomial part', () => {
+    const de = new DifferentialExtension({ D: [PL('1', x), PL('1/x')], Tfuncs: [lam('log(i)')] });
+    expect(s(sjRisch.integratePrimitive(PL('t'), PL('1'), de))).toBe('[x*log(x), -1, True]');
+    expect(s(sjRisch.integratePrimitive(PL('x'), PL('t'), de, z))).toBe('[0, Integral(x/log(x), x), False]');
+    const de2 = new DifferentialExtension({ D: [PL('1', x), PL('t')], Tfuncs: [lam('exp(i)')] });
+    expect(s(sjRisch.integrateHyperexponential(PL('x**2/2*t'), PL('1'), de2))).toBe('[(x**2 - 2*x + 2)*exp(x)/2, 0, True]');
+    const de3 = new DifferentialExtension(parse('exp(a*x)'), x);
+    expect(s(sjRisch.integrateHyperexponential(de3.fa, de3.fd, de3, undefined, { conds: 'none' })[0])).toBe('exp(a*x)/a');
+    expect(s(sjRisch.integrateHyperexponentialPolynomial(Poly.from(parse('x*t + 1/x*z'), [t, z]), DE(PL('1', x), PL('t')), z))).toBe("[Poly((x - 1)*t, t, domain='ZZ[x]'), Poly(1, t, domain='ZZ'), False]");
+    expect(s(sjRisch.integrateHyperexponentialPolynomial(PL('0', t0), DE(PL('1', x), PL('t0', t0)), z))).toBe("[Poly(0, t0, domain='ZZ'), Poly(1, t0, domain='ZZ'), True]");
+  });
+  it('integrate_hypertangent_polynomial and integrate_nonlinear_no_specials', () => {
+    expect(s(sjRisch.integrateHypertangentPolynomial(PL('t**2 + x*t + 1'), DE(PL('1', x), PL('t**2 + 1'))))).toBe("[Poly(t, t, domain='ZZ'), Poly(x/2, t, domain='QQ[x]')]");
+    expect(s(sjRisch.integrateHypertangentPolynomial(PL('t**5'), DE(PL('1', x), PL('a*(t**2 + 1)'))))).toBe("[Poly(1/(4*a)*t**4 - 1/(2*a)*t**2, t, domain='ZZ(a)'), Poly(1/(2*a), t, domain='ZZ(a)')]");
+    const phi = sjRisch.Function('phi_nu');
+    const de = new DifferentialExtension({ D: [PL('1', x), PL('-t**2 - t/x - (1 - nu**2/x**2)')], Tfuncs: [Lambda(i, phi(i))] });
+    const [g, b] = sjRisch.integrateNonlinearNoSpecials(
+      PL('x**2*t**5 + x*t**4 - nu**2*t**3 - x*(x**2 + 1)*t**2 - (x**2 - nu**2)*t - x**5/4'),
+      PL('x**2*t**4 + x**2*(x**2 + 2)*t**2 + x**2 + x**4 + x**6/4'),
+      de,
+    );
+    expect([s(g), b]).toEqual(['(-x**2 - 4)/(2*x**2 + 4*phi_nu(x)**2 + 4) - log(x**2/2 + phi_nu(x)**2 + 1)/2', true]);
+    expect(s(sjRisch.integrateNonlinearNoSpecials(PL('t'), PL('1'), de))).toBe('[0, False]');
+    const tan = new DifferentialExtension({ D: [PL('1', x), PL('t**2 + 1')], Tfuncs: [lam('tan(i)')] });
+    expect(s(sjRisch.integrateNonlinearNoSpecials(PL('1'), PL('t - x'), tan, z))).toBe('[0, False]');
+  });
 });

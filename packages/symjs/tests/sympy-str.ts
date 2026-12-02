@@ -51,7 +51,7 @@ export function pyIsClose(x: sj.Expr, y: sj.Expr): boolean {
 /** Items of containers print by their repr where it differs from their str. */
 function item(v: unknown, kinds: Kinds): string {
   if (v instanceof sj.Permutation) return sj.permutationRepr(v);
-  if (v instanceof sj.TransitiveSubgroup || v instanceof sj.PrimeIdeal) return v.repr();
+  if (v instanceof sj.TransitiveSubgroup || v instanceof sj.PrimeIdeal || v instanceof sj.DifferentialExtension) return v.repr();
   if (v instanceof sj.PythonMPQ || v instanceof sj.GaussianElement || v instanceof sj.ModularInteger || v instanceof sj.ANP) return v.repr();
   if (v instanceof sj.DDM || v instanceof sj.SDM) return v.repr();
   return format(v, kinds);

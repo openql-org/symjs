@@ -130,7 +130,7 @@ export function specialDenom(a: KPoly, ba: KPoly, bd: KPoly, ca: KPoly, cd: KPol
   const nc = orderAt(ca, p, t) - orderAt(cd, p, t);
   let n = Math.min(0, nc - Math.min(0, nb));
   if (nb === 0) {
-    const dcoeff = DE.d.quo(p);
+    const dcoeff = DE.kd.quo(p);
     const A = decrementLevel(DE, () => {
       const [alphaa, alphad] = fracIn(mul(-1, ba.eval(0), pow(bd.eval(0), -1), pow(a.eval(0), -1)), DE.t);
       const [etaa, etad] = fracIn(dcoeff.asExpr(), DE.t);
@@ -160,7 +160,7 @@ export function boundDegree(a: KPoly, b: KPoly, cQ: KPoly | readonly KPoly[], DE
     if (db === da - 1 && alpha instanceof Rational && alpha.isInteger) n = Math.max(0, alpha.toNumber(), dc - db);
   } else if (kase === 'primitive') {
     n = db > da ? Math.max(0, dc - db) : Math.max(0, dc - da + 1);
-    const [etaa, etad] = fracIn(DE.d.asExpr(), at(DE.T, DE.T.length + DE.level - 1));
+    const [etaa, etad] = fracIn(DE.kd.asExpr(), at(DE.T, DE.T.length + DE.level - 1));
     const t1 = DE.t;
     n = decrementLevel(DE, () => {
       const [alphaa, alphad] = fracIn(alpha, DE.t);
@@ -185,7 +185,7 @@ export function boundDegree(a: KPoly, b: KPoly, cQ: KPoly | readonly KPoly[], DE
   } else if (kase === 'exp') {
     n = Math.max(0, dc - Math.max(db, da));
     if (da === db) {
-      const [etaa, etad] = fracIn(DE.d.quo(KPoly.monomial(1, 1, DE.t)).asExpr(), at(DE.T, DE.T.length + DE.level - 1));
+      const [etaa, etad] = fracIn(DE.kd.quo(KPoly.monomial(1, 1, DE.t)).asExpr(), at(DE.T, DE.T.length + DE.level - 1));
       const A = decrementLevel(DE, () => {
         const [alphaa, alphad] = fracIn(alpha, DE.t);
         return hook('parametricLogDeriv')(alphaa, alphad, etaa, etad, DE);
@@ -193,8 +193,8 @@ export function boundDegree(a: KPoly, b: KPoly, cQ: KPoly | readonly KPoly[], DE
       if (A !== undefined && A[0].key === S.One.key) n = Math.max(n, num(A[1]));
     }
   } else if (kase === 'tan' || kase === 'other_nonlinear') {
-    const delta = DE.d.degree;
-    const alpha2 = cancel(mul(alpha, pow(DE.d.LC(), -1)));
+    const delta = DE.kd.degree;
+    const alpha2 = cancel(mul(alpha, pow(DE.kd.LC(), -1)));
     n = Math.max(0, dc - Math.max(da + delta - 1, db));
     if (db === da + delta - 1 && alpha2 instanceof Rational && alpha2.isInteger) n = Math.max(0, alpha2.toNumber(), dc - db);
   } else {
@@ -258,10 +258,10 @@ export function noCancelBSmall(b: KPoly, c0: KPoly, n0: number, DE: DiffExtensio
   let q = KPoly.zero(DE.t);
   let [c, n] = [c0, n0];
   while (!c.isZero) {
-    const m = n === 0 ? 0 : c.degree - DE.d.degree + 1;
+    const m = n === 0 ? 0 : c.degree - DE.kd.degree + 1;
     if (!(m >= 0 && m <= n)) throw new NonElementaryIntegralException('no_cancel_b_small: no solution');
     let p: KPoly;
-    if (m > 0) p = KPoly.monomial(mul(c.LC(), pow(mul(m, DE.d.LC()), -1)), m, DE.t);
+    if (m > 0) p = KPoly.monomial(mul(c.LC(), pow(mul(m, DE.kd.LC()), -1)), m, DE.t);
     else {
       if (b.degree !== c.degree) throw new NonElementaryIntegralException('no_cancel_b_small: no solution');
       if (b.degree === 0) return [q, b.asExpr(), c.asExpr()];
@@ -278,12 +278,12 @@ export function noCancelBSmall(b: KPoly, c0: KPoly, n0: number, DE: DiffExtensio
 export function noCancelEqual(b: KPoly, c0: KPoly, n0: number, DE: DiffExtension): KPoly | [KPoly, number, KPoly] {
   let q = KPoly.zero(DE.t);
   let [c, n] = [c0, n0];
-  const lc = cancel(mul(-1, b.LC(), pow(DE.d.LC(), -1)));
+  const lc = cancel(mul(-1, b.LC(), pow(DE.kd.LC(), -1)));
   const M = lc instanceof Rational && lc.isInteger && lc.isPositive ? lc.toNumber() : -1;
   while (!c.isZero) {
-    const m = Math.max(M, c.degree - DE.d.degree + 1);
+    const m = Math.max(M, c.degree - DE.kd.degree + 1);
     if (!(m >= 0 && m <= n)) throw new NonElementaryIntegralException('no_cancel_equal: no solution');
-    const uu = cancel(add(mul(m, DE.d.LC()), b.LC()));
+    const uu = cancel(add(mul(m, DE.kd.LC()), b.LC()));
     if (uu instanceof Rational && uu.isZero) return [q, m, c];
     // (m = 0 only when deg c = deg Dt - 1, which SymPy checks again)
     const p = m > 0 ? KPoly.monomial(mul(c.LC(), pow(uu, -1)), m, DE.t) : KPoly.monomial(mul(c.LC(), pow(b.LC(), -1)), 0, DE.t);
@@ -323,7 +323,7 @@ export function cancelPrimitive(b: KPoly, c0: KPoly, n0: number, DE: DiffExtensi
 
 /** Dq + b*q = c in the hyperexponential cancellation case (SymPy cancel_exp). */
 export function cancelExp(b: KPoly, c0: KPoly, n0: number, DE: DiffExtension): KPoly {
-  const eta = DE.d.quo(KPoly.monomial(1, 1, DE.t)).asExpr();
+  const eta = DE.kd.quo(KPoly.monomial(1, 1, DE.t)).asExpr();
   const [etaa, etad] = decrementLevel(DE, () => {
     const [ea, ed] = fracIn(eta, DE.t);
     const [ba, bd] = fracIn(b.asExpr(), DE.t);
@@ -355,7 +355,7 @@ export function cancelExp(b: KPoly, c0: KPoly, n0: number, DE: DiffExtension): K
 
 /** A polynomial solution of Dq + b*q = c of degree at most n (SymPy solve_poly_rde). */
 export function solvePolyRde(b: KPoly, cQ: KPoly, n: number, DE: DiffExtension): KPoly {
-  const dd = DE.d.degree;
+  const dd = DE.kd.degree;
   if (!b.isZero && (DE.case === 'base' || b.degree > Math.max(0, dd - 1))) return noCancelBLarge(b, cQ, n, DE);
   if ((b.isZero || b.degree < dd - 1) && (DE.case === 'base' || dd >= 2)) {
     const R = noCancelBSmall(b, cQ, n, DE);
@@ -364,7 +364,7 @@ export function solvePolyRde(b: KPoly, cQ: KPoly, n: number, DE: DiffExtension):
     const y = decrementLevel(DE, () => solvePolyRde(KPoly.of(b0, DE.t), KPoly.of(c0, DE.t), n, DE).asExpr());
     return h.add(KPoly.of(y, DE.t));
   }
-  if (dd >= 2 && b.degree === dd - 1 && n > num(cancel(mul(-1, b.LC(), pow(DE.d.LC(), -1))))) {
+  if (dd >= 2 && b.degree === dd - 1 && n > num(cancel(mul(-1, b.LC(), pow(DE.kd.LC(), -1))))) {
     const R = noCancelEqual(b, cQ, n, DE);
     if (R instanceof KPoly) return R;
     const [h, m, C] = R;

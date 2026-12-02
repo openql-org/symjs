@@ -59,9 +59,9 @@ export class DiffExtension {
   f: Expr = S.Zero;
   x: Sym;
   T: Sym[];
-  D: KPoly[];
-  fa: KPoly;
-  fd: KPoly;
+  kD: KPoly[];
+  kfa: KPoly;
+  kfd: KPoly;
   Tfuncs: LambdaNode[];
   backsubs: [Expr, Expr][] = [];
   exts: ExtensionKind[];
@@ -70,30 +70,30 @@ export class DiffExtension {
   cases: RischCase[] = [];
   case: RischCase = 'base';
   t: Sym;
-  d: KPoly;
+  kd: KPoly;
   newf: Expr = S.Zero;
   level = -1;
 
   constructor(extension: ExtensionSpec) {
-    this.D = [...extension.D];
-    this.T = extension.T ? [...extension.T] : this.D.map((d) => d.gen);
+    this.kD = [...extension.D];
+    this.T = extension.T ? [...extension.T] : this.kD.map((d) => d.gen);
     this.x = extension.x ?? first(this.T);
     this.exts = extension.exts ? [...extension.exts] : [];
     this.extargs = extension.extargs ? [...extension.extargs] : [];
     this.Tfuncs = extension.Tfuncs ? [...extension.Tfuncs] : [];
     this.t = this.x;
-    this.d = first(this.D);
-    this.fa = KPoly.zero(this.x);
-    this.fd = KPoly.one(this.x);
+    this.kd = first(this.kD);
+    this.kfa = KPoly.zero(this.x);
+    this.kfd = KPoly.one(this.x);
     this.autoAttrs();
   }
 
   /** The cases and the top level (SymPy _auto_attrs). */
   protected autoAttrs(): void {
-    this.cases = this.D.map((d, i) => getCase(d, at(this.T, i)));
+    this.cases = this.kD.map((d, i) => getCase(d, at(this.T, i)));
     this.level = -1;
     this.t = at(this.T, -1);
-    this.d = at(this.D, -1);
+    this.kd = at(this.kD, -1);
     this.case = at(this.cases, -1);
   }
 
@@ -105,7 +105,7 @@ export class DiffExtension {
   private setLevel(level: number): void {
     this.level = level;
     this.t = at(this.T, level);
-    this.d = at(this.D, level);
+    this.kd = at(this.kD, level);
     this.case = at(this.cases, level);
   }
 
@@ -171,7 +171,7 @@ export function getCase(d: KPoly, t: Sym): RischCase {
 /** The sum of D(v)*dp/dv over the monomials up to the current level. */
 function derivSum(p: Expr, DE: DiffExtension): Expr {
   const n = DE.T.length + DE.level + 1;
-  return add(...DE.T.slice(0, n).map((v, i) => mul(at(DE.D, i).asExpr(), exprDiff(p, v))));
+  return add(...DE.T.slice(0, n).map((v, i) => mul(at(DE.kD, i).asExpr(), exprDiff(p, v))));
 }
 
 /**
@@ -320,9 +320,9 @@ export function hermiteReduce(a0: KPoly, d0: KPoly, DE: DiffExtension): [[KPoly,
 export function polynomialReduce(p0: KPoly, DE: DiffExtension): [KPoly, KPoly] {
   let q = KPoly.zero(DE.t);
   let p = p0;
-  while (p.degree >= DE.d.degree) {
-    const m = p.degree - DE.d.degree + 1;
-    const q0 = KPoly.monomial(mul(p.LC(), pow(mul(m, DE.d.LC()), -1)), m, DE.t);
+  while (p.degree >= DE.kd.degree) {
+    const m = p.degree - DE.kd.degree + 1;
+    const q0 = KPoly.monomial(mul(p.LC(), pow(mul(m, DE.kd.LC()), -1)), m, DE.t);
     q = q.add(q0);
     p = p.sub(derivation(q0, DE));
   }

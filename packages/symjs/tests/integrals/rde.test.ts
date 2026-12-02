@@ -7,7 +7,7 @@
 import { describe, expect, it } from 'vitest';
 import { Sym, parse, str } from '../../src';
 import { NotImplementedError } from '../../src/core/errors';
-import { DifferentialExtension } from '../../src/integrals/risch';
+import { DiffExtension } from '../../src/integrals/rischbase';
 import {
   boundDegree,
   cancelExp,
@@ -32,7 +32,7 @@ import { KPoly } from '../../src/integrals/rischpoly';
 const [x, t, z, t0, t1s] = [new Sym('x'), new Sym('t'), new Sym('z'), new Sym('t0'), new Sym('t1')];
 const P = (s: string, g: Sym = t): KPoly => KPoly.of(parse(s), g);
 const E = (p: KPoly): string => str(p.asExpr());
-const DE = (...D: KPoly[]): DifferentialExtension => new DifferentialExtension({ D });
+const DE = (...D: KPoly[]): DiffExtension => new DiffExtension({ D });
 
 describe('order_at', () => {
   it('orders at t, at t**2 + 1 and at infinity', () => {
@@ -113,7 +113,7 @@ describe('bound_degree', () => {
     expect(boundDegree(P('t'), P('(t - 1)*(t**2 + 1)'), P('1'), DE(P('1', x), P('t**2 + 1')))).toBe(0);
     expect(boundDegree(P('t'), P('-2*t**2'), P('t**5'), DE(P('1', x), P('t**2 + 1')))).toBe(3);
     const t1 = new Sym('t');
-    expect(boundDegree(P('t**2'), P('-(1/x**2*t**2 + 1/x)'), P('(2*x - 1)*t**4 + (t0 + x)/x*t**3 - (t0 + 4*x**2)/2*x*t**2 + x*t'), new DifferentialExtension({ D: [P('1', x), P('t0/x**2', t0), KPoly.of(parse('1/x'), t1)] }))).toBe(3);
+    expect(boundDegree(P('t**2'), P('-(1/x**2*t**2 + 1/x)'), P('(2*x - 1)*t**4 + (t0 + x)/x*t**3 - (t0 + 4*x**2)/2*x*t**2 + x*t'), new DiffExtension({ D: [P('1', x), P('t0/x**2', t0), KPoly.of(parse('1/x'), t1)] }))).toBe(3);
     expect(() => boundDegree(P('1'), P('1'), P('1'), DE(P('1', x), P('t')), 'unknown')).toThrow(RangeError);
   });
   it('primitive case with db = da and db = da - 1', () => {
@@ -139,7 +139,7 @@ describe('spde', () => {
     expect(() => spde(P('t'), P('(t - 1)*(t**2 + 1)'), P('1'), 0, DE(P('1', x), P('t**2 + 1')))).toThrow(NonElementaryIntegralException);
     const r1 = spde(P('t**2 + x*t*2 + x**2'), P('t**2/x**2 + (2/x - 1)*t'), P('t**2/x**2 + (2/x - 1)*t'), 0, DE(P('1', x), P('t')));
     expect([E(r1[0]), E(r1[1]), r1[2], E(r1[3]), E(r1[4])]).toEqual(['0', '0', 0, '0', '1']);
-    const de2 = new DifferentialExtension({ D: [P('1', x), P('t0/x**2', t0), P('1/x')] });
+    const de2 = new DiffExtension({ D: [P('1', x), P('t0/x**2', t0), P('1/x')] });
     const r2 = spde(P('t**2'), P('-t**2/x**2 - 1/x'), P('(2*x - 1)*t**4 + (t0 + x)/x*t**3 - (t0 + 4*x**2)/(2*x)*t**2 + x*t'), 3, de2);
     expect([E(r2[0]), E(r2[1]), r2[2], E(r2[3])]).toEqual(['0', '0', 0, '0']);
     expect(r2[4].sub(P('t0*t**2/2 + x**2*t**2 - x**2*t')).isZero).toBe(true);
@@ -266,7 +266,7 @@ describe('more polynomial cases (Dt = t**2 + 1)', () => {
   it('rischDE falls back to an infinite bound when bound_degree is not implemented', () => {
     // bound_degree needs is_log_deriv_k_t_radical_in_field over a hypertangent monomial
     // (and then cancel_primitive needs it again)
-    const de = new DifferentialExtension({ D: [P('1', x), KPoly.of(parse('t1**2 + 1'), t1s), P('1/x')] });
+    const de = new DiffExtension({ D: [P('1', x), KPoly.of(parse('t1**2 + 1'), t1s), P('1/x')] });
     expect(() => rischDE(P('1/x'), P('1'), P('t'), P('1'), de)).toThrow(NotImplementedError);
   });
 });

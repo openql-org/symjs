@@ -684,6 +684,8 @@ it('converts the corpora', async () => {
         if (home === undefined) throw new P.Unprintable(`the error class ${cls} is not public`);
         const r = new P.ResultOf(node);
         p.count(r);
+        // the mutating methods (returning nothing) that brought the receiver to its state before the call
+        for (const x of tr.results) if (x.node !== node && x.node.k === 'method' && x.value === undefined && p.uses_(x.node.obj)) p.effect(x.node);
         const e = p.expr(r);
         const statement = `expect(() => ${e}).toThrow(${global ? cls : p.importName(String(home), cls)});`;
         body = p.finish([...p.lines, ...(rejected.has(id) ? ['// @ts-expect-error -- the public types reject the call as well'] : []), statement]);

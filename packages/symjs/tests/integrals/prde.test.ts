@@ -11,7 +11,7 @@ import { Sym, parse, str } from '../../src';
 import type { Expr } from '../../src/core/nodes';
 import { NotImplementedError } from '../../src/core/errors';
 import { cancel } from '../../src/simplify/rational';
-import { DifferentialExtension } from '../../src/integrals/risch';
+import { DiffExtension } from '../../src/integrals/rischbase';
 import type { ExtensionKind } from '../../src/integrals/rischbase';
 import { derivation } from '../../src/integrals/rischbase';
 import {
@@ -39,9 +39,9 @@ import { KPoly, kNullspace } from '../../src/integrals/rischpoly';
 const [x, t, t0, t1, t2] = [new Sym('x'), new Sym('t'), new Sym('t0'), new Sym('t1'), new Sym('t2')];
 const P = (s: string, g: Sym = t): KPoly => KPoly.of(parse(s), g);
 const E = (p: KPoly | Expr): string => str(p instanceof KPoly ? p.asExpr() : p);
-const DE = (...D: KPoly[]): DifferentialExtension => new DifferentialExtension({ D });
-const DEx = (D: KPoly[], exts: ExtensionKind[], extargs: string[]): DifferentialExtension =>
-  new DifferentialExtension({ D, exts, extargs: extargs.map((a) => parse(a)) });
+const DE = (...D: KPoly[]): DiffExtension => new DiffExtension({ D });
+const DEx = (D: KPoly[], exts: ExtensionKind[], extargs: string[]): DiffExtension =>
+  new DiffExtension({ D, exts, extargs: extargs.map((a) => parse(a)) });
 /** a/b equals the expression e. */
 const frac = ([a, b]: readonly [KPoly, KPoly]): string => str(cancel(a.asExpr().div(b.asExpr())));
 const M = (A: Expr[][]): string[][] => A.map((r) => r.map((v) => str(v)));
@@ -417,7 +417,7 @@ describe('degenerate cases', () => {
   });
   it('param_rischDE falls back to the bound 5 (bound_degree not implemented over tan)', () => {
     const t1 = new Sym('t1');
-    const de = new DifferentialExtension({ D: [P('1', x), KPoly.of(parse('t1**2 + 1'), t1), P('1/x')] });
+    const de = new DiffExtension({ D: [P('1', x), KPoly.of(parse('t1**2 + 1'), t1), P('1/x')] });
     expect(() => paramRischDE(P('1/x'), P('1'), [[P('t'), P('1')]], de)).toThrow(NotImplementedError);
   });
 });

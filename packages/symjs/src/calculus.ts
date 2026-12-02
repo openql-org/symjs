@@ -31,6 +31,26 @@ export type { ParametricCurve } from './integrals/transform';
 export * from './integrals/transforms/index';
 export { asPoly1t, fracIn, gcdexDiophantine } from './integrals/risch';
 export { DifferentialExtension, NonElementaryIntegral, integerPowers, rischIntegrate } from './integrals/risch';
+export {
+  canonicalRepresentation,
+  derivation,
+  hermiteReduce,
+  integrateHyperexponential,
+  integrateHyperexponentialPolynomial,
+  integrateHypertangentPolynomial,
+  integrateNonlinearNoSpecials,
+  integratePrimitive,
+  laurentSeries,
+  polynomialReduce,
+  recognizeDerivative,
+  recognizeLogDerivative,
+  residueReduce,
+  residueReduceToBasic,
+  splitfactor,
+  splitfactorSqf,
+} from './integrals/risch';
+export type { DerivationOptions, DifferentialExtensionOptions, DifferentialExtensionSpec, RischIntegrateOptions } from './integrals/risch';
+export type { ExtensionKind, RischCase } from './integrals/rischbase';
 export { manualintegrate, manualSubs, findSubstitutions, integralSteps } from './integrals/manualintegrate';
 export {
   AddRule, AlternativeRule, ArcsinRule, ArcsinhRule, ArctanRule, AtomicRule, CompleteSquareRule, ConstantRule, ConstantTimesRule, CosRule, CoshRule,

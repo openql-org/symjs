@@ -1613,7 +1613,9 @@ export function deserialize(tree: Tree): unknown {
     case 'DifferentialExtension': {
       type Polynomial = { gen: Tree; coeffs: Tree[] };
       const expr = (t: Tree) => asExpr(deserialize(t));
-      const poly = (p: Polynomial) => KPoly.fromCoeffs(p.coeffs.map(expr), deserialize(p.gen) as Sym);
+      // the coefficients are serialized lowest degree first
+      const poly = (p: Polynomial) => sj.Poly.fromList(p.coeffs.map(expr).reverse(), [deserialize(p.gen) as Sym]);
+      const backsubs = (tree['backsubs'] as [Tree, Tree][]).map(([a, b]): [Expr, Expr] => [expr(a), expr(b)]);
       const de = new sj.DifferentialExtension({
         x: deserialize(tree['x'] as Tree) as Sym,
         T: (tree['T'] as Tree[]).map(t => deserialize(t) as Sym),
@@ -1621,10 +1623,10 @@ export function deserialize(tree: Tree): unknown {
         exts: tree['exts'] as ('none' | 'exp' | 'log')[],
         extargs: (tree['extargs'] as Tree[]).map(expr),
         Tfuncs: (tree['Tfuncs'] as Tree[]).map(t => lambdaAsNode(deserialize(t)) as sj.Lambda),
+        ...(backsubs.length ? { backsubs } : {}),
+        ...Object.fromEntries((['f', 'newf'] as const).flatMap((key) => tree[key] ? [[key, expr(tree[key] as Tree)]] : [])),
+        ...Object.fromEntries((['fa', 'fd'] as const).flatMap((key) => tree[key] ? [[key, poly(tree[key] as Polynomial)]] : [])),
       }, undefined, { dummy: Boolean(tree['dummy']) });
-      for (const key of ['f', 'newf'] as const) if (tree[key]) de[key] = expr(tree[key] as Tree);
-      for (const key of ['fa', 'fd'] as const) if (tree[key]) de[key] = poly(tree[key] as Polynomial);
-      de.backsubs = (tree['backsubs'] as [Tree, Tree][]).map(([a, b]) => [expr(a), expr(b)]);
       while (de.level > Number(tree['level'])) de.decrementLevel();
       return de;
     }
@@ -9090,6 +9092,14 @@ function denseFractionExpr(fraction: sj.DMF | sj.FracElement, symbols: readonly 
 
 const rischFunctions: Readonly<Record<string, unknown>> = { ...risch, ...rde, ...prde, ...rischBase };
 
+/** The functions of sympy.integrals.risch that the public API exports with SymPy's polynomial arguments. */
+const RISCH_PUBLIC = new Set([
+  'derivation', 'splitfactor', 'splitfactorSqf', 'canonicalRepresentation', 'hermiteReduce', 'polynomialReduce',
+  'laurentSeries', 'recognizeDerivative', 'recognizeLogDerivative', 'residueReduce', 'residueReduceToBasic',
+  'integratePrimitive', 'integrateHyperexponentialPolynomial', 'integrateHyperexponential',
+  'integrateHypertangentPolynomial', 'integrateNonlinearNoSpecials',
+]);
+
 /** Translate SymPy's polynomial and matrix arguments to the Risch algorithms' public representations. */
 function rischAdapter(c: Case): Adapter | undefined {
   if (!c.args?.some(t => t.t === 'DifferentialExtension')) return undefined;
@@ -9107,13 +9117,21 @@ function rischAdapter(c: Case): Adapter | undefined {
     return toJs(v, true);
   };
   const result = (v: unknown): unknown => v instanceof KPoly ? sj.Poly.from(v.asExpr(), [v.gen]) : Array.isArray(v) ? new JsTuple(v.map(result)) : v ?? null;
+  // Nested polynomial sequences have list semantics in the Python signatures.
+  const listFields: Record<string, number[]> = {
+    prdeNormalDenom: [2], prdeSpecialDenom: [2], prdeSpde: [2, 3],
+    limitedIntegrateReduce: [5], limitedIntegrate: [1], residueReduce: [0], laurentSeries: [2],
+  };
+  const output = (value: unknown): unknown => Array.isArray(value)
+    ? new JsTuple(value.map((item, index) => Array.isArray(item) && listFields[name]?.includes(index) ? new JsList(item.map(result)) : result(item)))
+    : result(value);
+  if (RISCH_PUBLIC.has(name)) {
+    // the public functions take and return public polynomials
+    const g = Reflect.get(sj, name) as (...a: unknown[]) => unknown;
+    const plainArgs = (v: unknown): unknown => v instanceof JsTuple || v instanceof JsList ? v.items.map(plainArgs) : toJs(v, true);
+    return (args, kw) => output(g(...placeArgs(g, args, kw, plainArgs)));
+  }
   return (args, kw) => {
-    if (name === 'integrateHyperexponentialPolynomial') {
-      const [p, de, z] = args as [sj.Poly, sj.DifferentialExtension, Sym];
-      const e = p.asExpr();
-      const [num, den, elementary] = risch.integrateHyperexponentialPolynomial(KPoly.of(e, de.t), KPoly.of(e, z), de);
-      return new JsTuple([sj.Poly.from(num, [de.t]), sj.Poly.from(den, [de.t]), elementary]);
-    }
     if (name === 'constantSystem') {
       const [matrix, column, de] = args.map(convert) as [Expr[][], Expr[][], sj.DifferentialExtension];
       const [A, u] = prde.constantSystem(matrix, column.flat(), de);
@@ -9125,10 +9143,10 @@ function rischAdapter(c: Case): Adapter | undefined {
     }
     const { basic, ...options } = kw;
     const g = name === 'derivation' && basic === true ? rischBase.derivationBasic : f;
-    const output: unknown = g(...placeArgs(g as (...a: unknown[]) => unknown, args, options, convert));
-    if (!Array.isArray(output)) return result(output);
+    const value: unknown = g(...placeArgs(g as (...a: unknown[]) => unknown, args, options, convert));
+    if (!Array.isArray(value)) return result(value);
     if (['prdeLinearConstraints', 'prdeNoCancelBLarge', 'prdeNoCancelBSmall', 'prdeCancelLiouvillian'].includes(name)) {
-      const [solutions, entries] = output as [KPoly[], Expr[][]];
+      const [solutions, entries] = value as [KPoly[], Expr[][]];
       const de = args[args.length - 1] as sj.DifferentialExtension;
       const linear = name === 'prdeLinearConstraints';
       const polynomials = solutions.map(p => sj.Poly.from(p.asExpr(), [p.gen], linear ? { field: true } : {}));
@@ -9136,13 +9154,7 @@ function rischAdapter(c: Case): Adapter | undefined {
       const matrix = sj.PolyMatrix.fromList(entries.length, columns, entries.flat(), [de.t]);
       return new JsTuple([linear ? new JsTuple(polynomials) : new JsList(polynomials), matrix]);
     }
-    // Nested polynomial sequences have list semantics in the Python signatures.
-    const listFields: Record<string, number[]> = {
-      prdeNormalDenom: [2], prdeSpecialDenom: [2], prdeSpde: [2, 3],
-      limitedIntegrateReduce: [5], limitedIntegrate: [1], residueReduce: [0],
-    };
-    return new JsTuple(output.map((item, index) => Array.isArray(item) && listFields[name]?.includes(index)
-      ? new JsList(item.map(result)) : result(item)));
+    return output(value);
   };
 }
 
@@ -10816,14 +10828,13 @@ function projectResult(value: unknown, post: NonNullable<Case['post']>, brackets
   // Python's str() and repr() of a SymPy object are its sstr form, printed by symjs's str printer;
   // inside containers (and for repr) items print by repr: quoted strings, Permutation(1, 2), ...
   if ((post === 'str' || post === 'repr') && value instanceof sj.DifferentialExtension) {
-    const poly = (p: typeof value.fa) => sj.Poly.from(p.asExpr(), [p.gen]);
-    const fa = poly(value.fa), fd = poly(value.fd), D = new JsList(value.D.map(poly));
+    const fa = value.fa, fd = value.fd, D = new JsList(value.D);
     if (post === 'str') return `DifferentialExtension({fa=${fmt(fa)}, fd=${fmt(fd)}, D=${fmt(D)}})`;
     const attributes = {
       f: value.f, x: value.x, T: new JsList(value.T), D, fa, fd, Tfuncs: new JsList(value.Tfuncs),
       backsubs: new JsList(value.backsubs), exts: new JsList(value.exts.map((k) => k === 'none' ? null : k)),
       extargs: new JsList(value.extargs.map((v, i) => value.exts[i] === 'none' ? null : v)),
-      cases: new JsList(value.cases), case: value.case, t: value.t, d: poly(value.d),
+      cases: new JsList(value.cases), case: value.case, t: value.t, d: value.d,
       newf: value.newf, level: value.level, dummy: value.dummy,
     };
     return `DifferentialExtension(dict(${fmt(new JsList(Object.entries(attributes)))}))`;

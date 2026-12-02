@@ -56,7 +56,7 @@ export function prdeSpecialDenom(a: KPoly, ba: KPoly, bd: KPoly, G: readonly [KP
   const nc = Math.min(...G.map(([Ga, Gd]) => orderAt(Ga, p, t) - orderAt(Gd, p, t)));
   let n = Math.min(0, nc - Math.min(0, nb));
   if (nb === 0) {
-    const dcoeff = DE.d.quo(p);
+    const dcoeff = DE.kd.quo(p);
     const A = decrementLevel(DE, () => {
       const [alphaa, alphad] = fracIn(mul(-1, ba.eval(0), pow(bd.eval(0), -1), pow(a.eval(0), -1)), DE.t);
       const [etaa, etad] = fracIn(dcoeff.asExpr(), DE.t);
@@ -170,7 +170,7 @@ export function prdeNoCancelBSmall(b: KPoly, Q0: readonly KPoly[], n: number, DE
   const H = Q.map(() => KPoly.zero(DE.t));
   for (let N = n; N > 0; N--) {
     for (let i = 0; i < m; i++) {
-      const si = mul(at(Q, i).nth(N + DE.d.degree - 1), pow(mul(N, DE.d.LC()), -1));
+      const si = mul(at(Q, i).nth(N + DE.kd.degree - 1), pow(mul(N, DE.kd.LC()), -1));
       const sitn = KPoly.monomial(si, N, DE.t);
       H[i] = at(H, i).add(sitn);
       Q[i] = at(Q, i).sub(derivation(sitn, DE)).sub(b.mul(sitn));
@@ -266,7 +266,7 @@ export function paramPolyRischDE(a0: KPoly, b0: KPoly, q0: readonly KPoly[], n0:
     const ac = a0.LC();
     const b = b0.quoGround(ac);
     const q = q0.map((qi) => qi.quoGround(ac));
-    const dd = DE.d.degree;
+    const dd = DE.kd.degree;
     if (!b.isZero && (DE.case === 'base' || b.degree > Math.max(0, dd - 1))) return prdeNoCancelBLarge(b, q, n0, DE);
     if ((b.isZero || b.degree < dd - 1) && (DE.case === 'base' || dd >= 2)) return prdeNoCancelBSmall(b, q, n0, DE);
     if (dd >= 2 && b.degree === dd - 1) throw new NotImplementedError('prde_no_cancel_b_equal() is not yet implemented.');
@@ -352,7 +352,7 @@ export function limitedIntegrateReduce(fa: KPoly, fd: KPoly, G: readonly [KPoly,
   const a = hn.mul(hs);
   const b = derivation(hn, DE).neg().sub(hn.mul(derivation(hs, DE)).quo(hs));
   const mu = Math.min(orderAtOo(fa, fd), ...G.map(([ga, gd]) => orderAtOo(ga, gd)));
-  const N = hn.degree + hs.degree + Math.max(0, 1 - DE.d.degree - mu);
+  const N = hn.degree + hs.degree + Math.max(0, 1 - DE.kd.degree - mu);
   const V = G.map(([ga, gd]) => kCancel(a.mul(hn).mul(ga).neg(), gd));
   return [a, b, a, N, kCancel(a.mul(hn).mul(fa), fd), V];
 }
@@ -439,14 +439,14 @@ export function parametricLogDeriv(fa: KPoly, fd: KPoly, wa: KPoly, wd: KPoly, D
 
 /** The exp and log parts of the structure-theorem system and its constant solution u. */
 function structureSystem(dfa: KPoly, dfd: KPoly, DE: DiffExtension): Expr[] | undefined {
-  if (DE.exts.length !== DE.D.length) {
+  if (DE.exts.length !== DE.kD.length) {
     if (DE.cases.includes('tan') || DE.cases.some((c, i) => c === 'primitive' && !DE.indices('log').includes(i))) {
       throw new NotImplementedError('Real version of the structure theorems with hypertangent support is not yet implemented.');
     }
     throw new NotImplementedError('Nonelementary extensions not supported in the structure theorems.');
   }
-  const E = DE.indices('exp').map((i) => at(DE.D, i).quo(KPoly.monomial(1, 1, at(DE.T, i))).asExpr());
-  const L = DE.indices('log').map((i) => at(DE.D, i).asExpr());
+  const E = DE.indices('exp').map((i) => at(DE.kD, i).quo(KPoly.monomial(1, 1, at(DE.T, i))).asExpr());
+  const L = DE.indices('log').map((i) => at(DE.kD, i).asExpr());
   const lhs = [[...E, ...L]];
   const rhs = [kNorm(mul(dfa.asExpr(), pow(dfd.asExpr(), -1)))];
   const [A, u] = constantSystem(lhs, rhs, DE);
@@ -531,7 +531,7 @@ export function isLogDerivKTRadicalInField(fa0: KPoly, fd0: KPoly, DE: DiffExten
   const pe = cancel(add(mul(fa.asExpr(), pow(fd.asExpr(), -1)), mul(-1, residueReduceDerivation(H, DE, z))));
   const p = KPoly.tryOf(pe, DE.t);
   if (p === undefined) return undefined;
-  if (p.degree >= Math.max(1, DE.d.degree)) return undefined;
+  if (p.degree >= Math.max(1, DE.kd.degree)) return undefined;
   const kase = caseIn === 'auto' ? DE.case : caseIn;
   let n: Expr;
   let u: Expr;
