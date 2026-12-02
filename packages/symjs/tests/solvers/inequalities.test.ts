@@ -464,6 +464,11 @@ describe('maximum and minimum', () => {
     expect(String(CU.maximum(p('x*y'), x, interval(0, 1)))).toBe('Max(0, y)');
     expect(String(CU.minimum(p('x*y'), x, interval(0, 1)))).toBe('Min(0, y)');
     expect(String(CU.maximum(p('x**2+y'), x, interval(-1, 2)))).toBe('y + 4');
+    // a periodic function with a parameter is checked on one period; the derivative is solved after simplification
+    expect(String(CU.maximum(p('cos(x)**2-sin(x)**2+y'), x))).toBe('y + 1');
+    expect(String(CU.minimum(p('x**2-2*x+y'), x))).toBe('y - 1');
+    expect(String(CU.maximum(p('y*z'), x))).toBe('y*z');
+    expect(() => CU.maximum(p('sin(2*x)*cos(x)+y'), x, interval(0, 4))).toThrow(NotImplementedError);
     expect(String(CU.minimum(p('x**2+y'), x, interval(-1, 2)))).toBe('y');
   });
 });
