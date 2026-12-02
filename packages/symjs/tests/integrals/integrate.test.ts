@@ -1102,3 +1102,14 @@ describe('the manual rules inside integrate', () => {
     expect(sstr(integrate(parse('sin(x)*cos(7*x)'), x, [sj.mul(-1, sj.pi), sj.pi]))).toContain('Integral');
   });
 });
+
+it('integrates where a coefficient linear in a parameter vanishes', () => {
+  const [x] = symbols('x');
+  expect(sstr(integrate(parse('sin(x + x*y)'), x))).toBe('Piecewise((-cos(x*y + x)/(y + 1), Ne(y, -1)), (0, True))');
+  expect(sstr(integrate(parse('cos(x*(y*z + 2))'), x))).toBe('Piecewise((sin(x*(y*z + 2))/(y*z + 2), Ne(y*z, -2)), (x, True))');
+  expect(sstr(integrate(parse('sin(x + x*y)'), x, [-1, 1]))).toBe('0');
+  expect(sstr(integrate(parse('sin(x*y*z)'), x))).toBe('Piecewise((-cos(x*y*z)/(y*z), Ne(y*z, 0)), (0, True))');
+  // SymPy states the condition by solving for y: Piecewise((0, Eq(y, sqrt(-1/z)) | Eq(y, -sqrt(-1/z))), (-cos(x*y**2*z + x)/(y**2*z + 1), True))
+  expect(sstr(integrate(parse('sin(x*y**2*z + x)'), x))).toBe('Piecewise((-cos(x*y**2*z + x)/(y**2*z + 1), Ne(y**2*z, -1)), (0, True))');
+  expect(sstr(integrate(parse('exp(x*y**2*z + x)'), x))).toBe('Piecewise((exp(x*y**2*z + x)/(y**2*z + 1), Ne(y**2*z, -1)), (x, True))');
+});

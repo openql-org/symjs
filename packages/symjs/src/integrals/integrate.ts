@@ -120,7 +120,18 @@ class Integrator {
     const cond = mul(...factors);
     const main = F();
     // with the coefficient 0 the integrand is simpler (a constant or a polynomial): it has an antiderivative
-    const rest = defined(this.integrate(subs(f, [[cond, S.Zero]])), 'integral with a zero coefficient');
+    let zeroed = subs(f, [[cond, S.Zero]]);
+    if (zeroed.equals(f)) {
+      // a coefficient linear in one of its symbols vanishes where that symbol is the root (y + 1 at y = -1)
+      const symbolsByName = [...cond.freeSymbols()].sort((u, v) => (u.key < v.key ? -1 : 1));
+      for (const s of symbolsByName) {
+        const coefficients = polyCoefficients(cond, s);
+        if (coefficients === undefined || Math.max(...coefficients.keys()) !== 1) continue;
+        zeroed = subs(f, [[s, mul(-1, coefficients.get(0) ?? S.Zero, pow(defined(coefficients.get(1), 'linear coefficient'), -1))]]);
+        break;
+      }
+    }
+    const rest = defined(this.integrate(zeroed), 'integral with a zero coefficient');
     return piecewise([main, Ne(cond, 0)], [rest, true]);
   }
 
