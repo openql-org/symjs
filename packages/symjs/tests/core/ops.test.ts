@@ -578,6 +578,10 @@ describe('SymPy Mul.flatten and Pow rules for numeric bases, I and infinite coef
     expect(() => add(eq, 1)).toThrow(new TypeError('Relational cannot be used in Add'));
     expect(() => mul(eq, 2)).toThrow(new TypeError('Relational cannot be used in Mul'));
     expect(() => pow(eq, 2)).toThrow(new TypeError('Relational cannot be used in Pow'));
+    // Booleans are not numbers either (SymPy: BooleanAtom not allowed in this context)
+    expect(() => add(S.true, 1)).toThrow(new TypeError('a Boolean cannot be used in Add'));
+    expect(() => mul(2, sj.and(sj.symbol('A'), sj.symbol('B')))).toThrow(new TypeError('a Boolean cannot be used in Mul'));
+    expect(() => pow(S.false, 2)).toThrow(new TypeError('a Boolean cannot be used in Pow'));
     expect(() => pow(2, eq)).toThrow(new TypeError('Relational cannot be used in Pow'));
   });
   it('decides a tie of couldExtractMinusSign by sort_key', () => {

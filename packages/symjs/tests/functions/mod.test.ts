@@ -33,6 +33,7 @@ describe('Mod', () => {
     expect(String(Mod(new Float(7.5), new Float(2)))).toBe('1.50000000000000');
     expect(String(Mod(5, new Float(2.5)))).toBe('0.0');
     expect(() => Mod(x, 0)).toThrow('Modulo by zero');
+    expect(() => Mod(S.Zero, S.true)).toThrow(new TypeError('a Boolean cannot be used in Mod'));
   });
   it('symbolic rules', () => {
     expect(String(Mod(mul(n, x), x))).toBe('0');

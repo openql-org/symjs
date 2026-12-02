@@ -45,6 +45,8 @@ interface CorpusCase {
   test?: string;
   line?: number;
   op?: string;
+  /** `assert f(x)` / `assert not f(x)`: the kind of truth value Python takes. */
+  truthTest?: string;
   raises?: string;
   post?: string;
   text?: boolean;
@@ -215,8 +217,16 @@ it('converts the corpora', async () => {
           break;
         }
       }
-      if (shared === undefined) return undefined;
-      parts.add(shared);
+      if (shared !== undefined) parts.add(shared);
+      else {
+        // objects of classes without a shared exported class: the union of their own classes
+        for (const v of objects) {
+          let own: string | undefined;
+          for (let proto: unknown = Object.getPrototypeOf(v); own === undefined && typeof proto === 'object' && proto !== null; proto = Object.getPrototypeOf(proto)) own = exportedClasses.get(proto);
+          if (own === undefined) return undefined;
+          parts.add(own);
+        }
+      }
     }
     return parts.size > 0 ? [...parts].join(' | ') : undefined;
   };
@@ -873,6 +883,10 @@ it('converts the corpora', async () => {
         } else if (byValue) {
           check = { call: (e) => `pyEquals(${e}, ${c.expected})`, actual: () => helpers.pyEquals(value, Number(c.expected)), expected: true };
           p.helpers.add('pyEquals');
+        } else if (c.truthTest !== undefined && (c.op === 'truthy' || c.op === 'falsy')) {
+          // `assert f(x)` / `assert not f(x)`: Python's truth value of the result
+          check = { call: (e) => `pyTruthy(${e})`, actual: () => helpers.pyTruthy(value), expected: c.op === 'truthy' };
+          p.helpers.add('pyTruthy');
         } else if (c.text && !(equivalentForm && typeof value !== 'string')) {
           // (print() of a result in an equivalent form is compared as the same statement without print is)
           const ws = Boolean(c.ws);

@@ -2908,6 +2908,13 @@ function idxList(v: unknown): (number | boolean)[] {
   return v.items.map((x) => (typeof x === 'boolean' ? x : Number((x as sj.Rational).p)));
 }
 
+/** An integer argument as a bigint, and any other value as it is (the library rejects it). */
+function integerOrValue(v: unknown): unknown {
+  if (v instanceof sj.Rational && v.q === 1n) return v.p;
+  if (v instanceof sj.Float) return v.toNumber();
+  return v;
+}
+
 function integerBigArg(v: unknown): bigint {
   if (v instanceof sj.Rational && v.q === 1n) return v.p;
   if (typeof v === 'bigint') return v;
@@ -4332,7 +4339,7 @@ export const ADAPTERS: Record<string, Adapter> = {
   },
   integer_log: (args, kw) => {
     noKw(kw);
-    return sj.integerLog(integerBigArg(args[0]), integerBigArg(args[1]));
+    return sj.integerLog(integerOrValue(args[0]) as bigint, integerOrValue(args[1]) as bigint);
   },
   Symbol: (args, kw) => {
     if (typeof args[0] !== 'string') throw new TypeError('Symbol requires a string name');
@@ -5192,7 +5199,7 @@ export const ADAPTERS: Record<string, Adapter> = {
   igcd: (args, kw) => {
     noKw(kw);
     if (args.length < 2) throw new TypeError('igcd requires at least two arguments');
-    return sj.igcd(...args.map(integerBigArg));
+    return sj.igcd(...(args.map(integerOrValue) as bigint[]));
   },
   igcd_lehmer: (args, kw) => (noKw(kw), sj.igcdLehmer(integerBigArg(args[0]), integerBigArg(args[1]))),
   int_valued: (args, kw) => (noKw(kw), sj.intValued(args[0])),
@@ -5201,7 +5208,7 @@ export const ADAPTERS: Record<string, Adapter> = {
   ilcm: (args, kw) => {
     noKw(kw);
     if (args.length < 2) throw new TypeError('ilcm requires at least two arguments');
-    return sj.Rational.of(sj.ilcm(...args.map(integerBigArg)));
+    return sj.Rational.of(sj.ilcm(...(args.map(integerOrValue) as bigint[])));
   },
   integer_nthroot: (args, kw) => {
     noKw(kw);
@@ -9543,7 +9550,7 @@ function autoAdapter(c: Case): Adapter | undefined {
   if (c.fn === 'igcd' || c.fn === 'ilcm') return (args, kw) => {
     noKw(kw);
     if (args.length < 2) throw new TypeError('at least two integers required');
-    return (c.fn === 'igcd' ? sj.igcd : sj.ilcm)(...args.map(integerBigArg));
+    return (c.fn === 'igcd' ? sj.igcd : sj.ilcm)(...(args.map(integerOrValue) as bigint[]));
   };
   if (c.fn === 'uniquely_named_symbol') return (args, kw) => {
     const name = args[0] instanceof JsTuple ? args[0].items as [string | Sym, Sym] : args[0] as string | Sym;
@@ -10355,8 +10362,16 @@ function autoAdapter(c: Case): Adapter | undefined {
       return lambda.call(...args.map(expressionContainer));
     }
     const arithmetic = ['.__add__', '.__sub__', '.__mul__', '.__truediv__', '.__pow__', '.__mod__', '.__neg__'];
-    if (arithmetic.includes(c.fn) && [self0, ...args].some((v) => typeof v === 'boolean' || v instanceof sj.BoolAtom)) {
-      throw new TypeError('Boolean atoms do not support arithmetic');
+    // arithmetic with a Boolean (S.true, recorded as a JS boolean, or And(...)): the library's operation, which raises
+    // TypeError like SymPy
+    const booleanOperand = (v: unknown): boolean => typeof v === 'boolean' || v instanceof sj.BoolAtom || v instanceof sj.BoolOp;
+    if (arithmetic.includes(c.fn) && [self0, ...args].some(booleanOperand)) {
+      const [a, b] = [asExpr(self0), args.length ? asExpr(args[0]) : sj.S.Zero];
+      const operations: Readonly<Record<string, () => Expr>> = {
+        '.__add__': () => sj.add(a, b), '.__sub__': () => sj.sub(a, b), '.__mul__': () => sj.mul(a, b),
+        '.__truediv__': () => sj.mul(a, sj.pow(b, -1)), '.__pow__': () => sj.pow(a, b), '.__mod__': () => sj.Mod(a, b), '.__neg__': () => sj.neg(a),
+      };
+      return (operations[c.fn] ?? (() => unsupportedOp(c.fn)))();
     }
     if (self0 instanceof JsDefaultDict) return fromJs(dunder(self0, args.map(conv)));
     if (c.fn === '.__mul__' && self0 instanceof sj.Rational && self0.isInteger && typeof args[0] === 'string') {

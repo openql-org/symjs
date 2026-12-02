@@ -747,10 +747,13 @@ export class PermutationGroupNode extends ExtensionExpr {
   /**
    * Retrieves a group element by its rank in coset order.
    * @param rankIn - The zero-based position in the enumeration.
-   * @returns The permutation of that rank, or `NoMatch` if the rank is outside the group.
+   * @param opts - `af` returns the array form of the permutation.
+   * @returns The permutation of that rank (its array form with `af`), or `NoMatch` if the rank is outside the group.
    * @see SymPy `sympy.combinatorics.perm_groups.PermutationGroup.coset_unrank`
    */
-  cosetUnrank(rankIn: bigint | number): Permutation | NoMatchResult {
+  cosetUnrank(rankIn: bigint | number, opts?: { af?: false }): Permutation | NoMatchResult;
+  cosetUnrank(rankIn: bigint | number, opts: { af: true }): number[] | NoMatchResult;
+  cosetUnrank(rankIn: bigint | number, opts: { af?: boolean } = {}): Permutation | number[] | NoMatchResult {
     let rank = BigInt(rankIn);
     if (rank < 0n || rank >= this.order()) return NoMatch;
     const { transversals, basicOrbits } = this.#ensureBsgs();
@@ -760,7 +763,8 @@ export class PermutationGroupNode extends ExtensionExpr {
       rank /= n;
       return getOrThrow(t, at(at(basicOrbits, i), c)).arrayForm;
     });
-    return afNew(afRmuln(...a));
+    const form = afRmuln(...a);
+    return opts.af === true ? form : afNew(form);
   }
 
   /**

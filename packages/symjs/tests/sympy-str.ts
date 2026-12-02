@@ -161,6 +161,22 @@ export function pyRepr(v: unknown, brackets = ''): string {
   return item(v, new Kinds(brackets));
 }
 
+/**
+ * Python's truth value of a result (`assert f(x)`, `assert not f(x)`): a number is true when nonzero, a
+ * container or a set when it has items.
+ */
+export function pyTruthy(v: unknown): boolean {
+  if (typeof v === 'boolean') return v;
+  if (typeof v === 'number' || typeof v === 'bigint') return v !== 0 && v !== 0n;
+  if (v instanceof sj.Rational || v instanceof sj.Float) return !v.isZero;
+  if (v === sj.EmptySet) return false;
+  if (v instanceof sj.FiniteSet || v instanceof sj.TupleNode) return v.args.length > 0;
+  if (v instanceof sj.Matrix) return v.rows * v.cols > 0;
+  if (typeof v === 'string' || Array.isArray(v)) return v.length > 0;
+  if (v instanceof Map || v instanceof Set) return v.size > 0;
+  throw new TypeError(`pyTruthy: no truth value for ${Object.prototype.toString.call(v)}`);
+}
+
 /** The items Python iterates in a result (list(...), tuple(...), len(...)). */
 export function pyItems(v: unknown): unknown[] {
   if (typeof v === 'string') return Array.from(v);

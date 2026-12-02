@@ -181,6 +181,9 @@ function exprEquivalent(a: Expr, b: Expr): boolean {
   }
   if (agree >= Math.min(2, trials)) return true;
   try {
+    // Booleans are not numbers: two conditions agree when they simplify to the same one
+    const isBoolean = (e: Expr): boolean => e.kind === 'Bool' || e.kind === 'BoolOp' || e.kind === 'Rel';
+    if (isBoolean(a) || isBoolean(b)) return isBoolean(a) && isBoolean(b) && sj.simplify(a).key === sj.simplify(b).key;
     const d = sj.simplify(sj.add(a, sj.mul(-1, b)));
     return d instanceof sj.Rational && d.isZero;
   } catch {

@@ -90,7 +90,10 @@ describe('Schreier-Sims', () => {
   });
   it('ranks and unranks, NoMatch outside the group', () => {
     const D = DihedralGroup(6);
-    expect([D.cosetRank(P(0, 1).mul(P(2, 5))), D.cosetUnrank(-1), D.cosetUnrank(12), D.index(pg(P(0, 1).mul(P(2, 5))))]).toEqual([NoMatch, NoMatch, NoMatch, NoMatch]);    const r = D.cosetUnrank(5);
+    expect([D.cosetRank(P(0, 1).mul(P(2, 5))), D.cosetUnrank(-1), D.cosetUnrank(12), D.index(pg(P(0, 1).mul(P(2, 5))))]).toEqual([NoMatch, NoMatch, NoMatch, NoMatch]);
+    // the array form (SymPy af=True)
+    const fifth = D.cosetUnrank(5);
+    expect(D.cosetUnrank(5, { af: true })).toEqual(isNoMatch(fifth) ? undefined : fifth.arrayForm);    const r = D.cosetUnrank(5);
     expect(isNoMatch(r) ? r : D.cosetRank(r.arrayForm)).toBe(5n);
   });
 });

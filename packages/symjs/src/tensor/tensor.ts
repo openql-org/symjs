@@ -1974,7 +1974,9 @@ export class TensMul extends TensExpr {
    */
   override matchInternal(expr: Expr, initial: ExprMap<Expr>): ExprMap<Expr> | NoMatchResult {
     if (!wildsOf(this).length) return super.matchInternal(expr, initial);
-    const args = expr instanceof TensMul ? expr.args : [expr];
+    // a product with tensor wildcards matches tensor expressions only (not the flags inside an index)
+    if (!(expr instanceof TensMul) && !isTens(expr)) return NoMatch;
+    const args: readonly Expr[] = expr instanceof TensMul ? expr.args : [expr];
     if (args.some((f) => f instanceof Tensor && f.head.comm !== 0)) throw new NotImplementedError('wild tensor products require commuting factors');
     const concrete = this.args.filter(isTens).filter((factor) => !(factor instanceof WildTensor));
     const wild = this.args.filter((a): a is WildTensor => a instanceof WildTensor);

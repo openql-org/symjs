@@ -261,6 +261,8 @@ function lowestPowerShifted(term: Expr, base: Expr): number | undefined {
 /** SymPy raises TypeError for a relational operand of Add, Mul or Pow. */
 function rejectRel(args: readonly Expr[], op: string): void {
   if (args.some((e) => e instanceof Rel)) throw new TypeError(`Relational cannot be used in ${op}`);
+  // SymPy: BooleanAtom not allowed in this context (true, false and logic operations are not numbers)
+  if (args.some((e) => e.kind === 'Bool' || e.kind === 'BoolOp')) throw new TypeError(`a Boolean cannot be used in ${op}`);
 }
 
 /** oo*t or -oo*t: [the infinity, t]; undefined for other terms. */

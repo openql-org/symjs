@@ -38,6 +38,8 @@ const mayBeInfinite = (e: Expr): boolean =>
 const symbolFact = (e: Expr, name: string): boolean | undefined => e instanceof Sym ? e.assumptions0.get(name) : undefined;
 
 function evalMod(p: Expr, q: Expr): Expr | undefined {
+  // a Boolean is not a number (SymPy raises TypeError for true % 2)
+  if ([p, q].some((e) => e.kind === 'Bool' || e.kind === 'BoolOp')) throw new TypeError('a Boolean cannot be used in Mod');
   if (q instanceof Rational && q.isZero) throw new RangeError('Modulo by zero');
   // an infinite or undefined operand (SymPy Mod.eval)
   if ([p, q].some((e) => e === S.NaN || mayBeInfinite(e) && impl.fact?.(e, 'finite') === false)) return S.NaN;

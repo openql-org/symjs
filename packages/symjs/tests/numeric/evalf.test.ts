@@ -453,8 +453,8 @@ describe('lambdify in SymPy argument order (SymPy test_lambdify)', () => {
     expect(() => L(x, sj.sin(x), { modules: 'math' })(x)).toThrow(TypeError);
     expect(String(L(x, mul(x, y))(z))).toBe('y*z');
     expect(String(L([x, y], add(x, y, z))(1, 2))).toBe('z + 3');
-    expect(String(L([x, y], add(x, y), { modules: 'sympy' })(true, { re: 1, im: 2 }))).toBe('True + 1 + 2*I');
-    expect(String(L([x, y], add(x, y), { modules: 'sympy' })(false, 1))).toBe('False + 1');
+    // a Boolean is not a number
+    expect(() => L([x, y], add(x, y), { modules: 'sympy' })(true, { re: 1, im: 2 })).toThrow(TypeError);
     const a = new sj.IndexedBase('a');
     expect(String(L([a, x], add(a.at(0), x), { modules: 'sympy' })([1], y))).toBe('y + a[0]');
     expect(() => L([x, y], add(x, y), { modules: 'sympy' })([1], 2)).toThrow(TypeError);

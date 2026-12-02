@@ -58,6 +58,8 @@ describe('integerLog / integerNthroot', () => {
     for (const [n, b, r] of cases) expect(sj.integerLog(n, b)).toEqual(r);
     expect(() => sj.integerLog(5n, 1n)).toThrow(RangeError);
     expect(() => sj.integerLog(0n, 2n)).toThrow(RangeError);
+    // @ts-expect-error -- a non-integer argument is rejected at run time too
+    expect(() => sj.integerLog(1.1, 2n)).toThrow(RangeError);
   });
   it('integer_nthroot', () => {
     const cases: [bigint, number, [bigint, boolean]][] = [
@@ -79,6 +81,8 @@ describe('igcd, ilcm, trailing, numDigits, modInverse, limitDenominator', () => 
     expect(sj.igcd(12n, -18n, 8n)).toBe(2n);
     expect(sj.ilcm(4n, 6n, -10n)).toBe(60n);
     expect(sj.ilcm(3n, 0n, 5n)).toBe(0n);
+    // @ts-expect-error -- a non-integer argument is rejected at run time too
+    expect(() => sj.ilcm(8.1, 7n)).toThrow(RangeError);
     expect([sj.trailing(0n), sj.trailing(-12n), sj.trailing(40n)]).toEqual([0, 2, 3]);
     expect([sj.numDigits(-12345n), sj.numDigits(255n, 16), sj.numDigits(0n)]).toEqual([5, 2, 1]);
     // bases above 36 (beyond Number#toString), as SymPy

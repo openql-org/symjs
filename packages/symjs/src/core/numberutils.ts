@@ -112,6 +112,7 @@ export function rationalFromString(s0: string): Rational {
  * ```
  */
 export function integerLog(n: bigint, b: bigint): [bigint, boolean] {
+  if (typeof n !== 'bigint' || typeof b !== 'bigint') throw new RangeError('integer_log: expected integers');
   if (b < 0n) {
     const [e, t] = integerLog(n < 0n ? -n : n, -b);
     return [e, t && e % 2n === (n < 0n ? 1n : 0n)];
@@ -245,6 +246,7 @@ export function igcd(...xs: bigint[]): bigint {
  * ```
  */
 export function ilcm(...xs: bigint[]): bigint {
+  if (xs.some((x) => typeof x !== 'bigint')) throw new RangeError('ilcm: expected integers');
   let l = 1n;
   for (const x of xs) {
     if (x === 0n) return 0n;
