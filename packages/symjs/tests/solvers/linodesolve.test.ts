@@ -32,12 +32,12 @@ it('uses variation of parameters with evaluated or unevaluated forcing', () => {
 
 it('validates dimensions, argument types and commutativity', () => {
   const A = Matrix.eye(2);
-  expect(() => linodesolve(S.One as unknown as Matrix, t)).toThrow(TypeError);
+  expect(() => linodesolve(S.One as unknown as Matrix, t)).toThrow(RangeError);
   expect(() => linodesolve(Matrix.col(1, 2), t)).toThrow(NonSquareMatrixError);
   expect(() => linodesolve(A, t, { b: S.One as unknown as Matrix })).toThrow(RangeError);
   expect(() => linodesolve(A, t, { b: Matrix.col(1) })).toThrow(RangeError);
   expect(() => linodesolve(A, t, { b: A })).toThrow(RangeError);
-  expect(() => linodesolve(A, t, { B: S.One as unknown as Matrix })).toThrow(TypeError);
+  expect(() => linodesolve(A, t, { B: S.One as unknown as Matrix })).toThrow(RangeError);
   expect(() => linodesolve(A, t, { B: Matrix.col(1, 2) })).toThrow(NonSquareMatrixError);
   expect(() => linodesolve(A, t, { B: Matrix.eye(3) })).toThrow(RangeError);
   expect(() => linodesolve(A, t, { type: 'invalid' as LinodesolveOptions['type'] })).toThrow(RangeError);

@@ -66,7 +66,7 @@ const isOne = (e: Expr) => e instanceof Rational && e.p === 1n && e.q === 1n;
  * @param ics - Set of initial boundary/conditions for the system of ODEs.
  * @param options - `simplify` simplifies the result, `doit` evaluates integrals.
  * @returns Families of solution equations, one equation per dependent function.
- * @throws RangeError when the dependent functions use different independent variables.
+ * @throws RangeError when the equations are not a list or the dependent functions use different independent variables.
  * @see SymPy `sympy.solvers.ode.systems.dsolve_system`
  * @example
  * ```ts
@@ -75,6 +75,8 @@ const isOne = (e: Expr) => e instanceof Rational && e.p === 1n && e.q === 1n;
  * ```
  */
 export function dsolveSystem(eqsIn: readonly ExprLike[], funcsIn?: readonly UndefFn[], t?: Sym, ics?: ReadonlyMap<Expr, ExprLike>, options: { simplify?: boolean; doit?: boolean } = {}): Expr[][] {
+  // SymPy raises ValueError when the equations are not given as a list
+  if (!Array.isArray(eqsIn)) throw new RangeError('dsolveSystem: the equations must be a list');
   // SymPy dsolve_system renumbers the constants of each solution in order of appearance
   const variables = [...new Map(eqsIn.flatMap((e) => [...sympify(e).freeSymbols()]).map((s) => [s.key, s])).values()];
   // the constants are numbered on the solution with the terms of each exponential collected, as in SymPy's P*exp(J*t)*C

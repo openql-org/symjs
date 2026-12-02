@@ -332,6 +332,8 @@ it('exposes all system families and applies initial conditions', () => {
   const initial = sj.dsolveSystem(equations,[ft,gt],t,new Map([[f(0),1],[g(0),0]]));
   expect(initial[0]!.map(String)).toEqual(['Eq(f(t), exp(t)/2 + exp(-t)/2)','Eq(g(t), exp(t)/2 - exp(-t)/2)']);
   expect(() => sj.dsolveSystem(equations,[ft,gt],new sj.Sym('q'))).toThrow(RangeError);
+  // SymPy raises ValueError for equations that are not a list
+  expect(() => Reflect.apply(sj.dsolveSystem, undefined, [sj.S.One])).toThrow(RangeError);
   expect(String(sj.dsolve(equations,[ft,gt],{ics:[[f(0),1],[g(0),0]]}))).toBe(String(initial[0]));
 });
 it('canonicalizes linear and nonlinear systems by their highest derivatives', () => {
