@@ -1732,9 +1732,7 @@ export function isConvex(fIn: ExprLike, x: Sym, domainOrVariable: SetExpr | Sym 
 }
 
 /** Range of f over a real domain: [min, max] candidates at critical points and ends. */
-function extremeValues(f: Expr, x: Sym, domain: SetExpr): Expr[] {
-  if (!(x instanceof Sym)) throw new RangeError('The variable must be a symbol');
-  if (domain === EmptySet) throw new RangeError('Cannot find extrema on an empty domain');
+export function extremeValues(f: Expr, x: Sym, domain: SetExpr): Expr[] {
   if (f instanceof Fn && f.name === 'abs') {
     const values = extremeValues(first(f.args), x, domain);
     const signs = values.map((value) => {
@@ -1787,7 +1785,7 @@ function extremeValues(f: Expr, x: Sym, domain: SetExpr): Expr[] {
  * The greatest (sign 1) or least (sign -1) of the values; values that do not
  * compare, directly or through their difference, stay in Max / Min.
  */
-function extremum(vals: readonly Expr[], sign: 1 | -1): Expr {
+export function extremum(vals: readonly Expr[], sign: 1 | -1): Expr {
   const cmp = (a: Expr, b: Expr) => cmpReal(a, b) ?? cmpReal(simplify(add(a, mul(-1, b))), S.Zero);
   // a value at least as good as v (for the maximum: k >= v)
   const covers = (k: Expr, v: Expr) => {
@@ -1802,44 +1800,6 @@ function extremum(vals: readonly Expr[], sign: 1 | -1): Expr {
   return kept.length === 1 ? first(kept) : sign === 1 ? Max(...kept) : Min(...kept);
 }
 
-/**
- * Returns the maximum value of a function in the given domain.
- *
- * @param fIn - The function or expression to analyze.
- * @param x - The independent variable.
- * @param domain - The domain over which the maximum have to be checked.
- * @returns The extremal function value on the domain.
- * @see SymPy `sympy.calculus.util.maximum`
- * @example
- * ```ts
- * import { ex, maximum, symbols } from '@symjs/symjs';
- *
- * const [x] = symbols('x');
- * maximum(ex`sin(x)*cos(x)`, x); // => 1/2
- * ```
- */
-export function maximum(fIn: ExprLike, x: Sym, domain: SetExpr = Reals): Expr {
-  return extremum(extremeValues(sympify(fIn), x, domain), 1);
-}
-/**
- * Returns the minimum value of a function in the given domain.
- *
- * @param fIn - The function or expression to analyze.
- * @param x - The independent variable.
- * @param domain - The domain over which the minimum have to be checked.
- * @returns The extremal function value on the domain.
- * @see SymPy `sympy.calculus.util.minimum`
- * @example
- * ```ts
- * import { ex, minimum, symbols } from '@symjs/symjs';
- *
- * const [x] = symbols('x');
- * minimum(ex`sin(x)*cos(x)`, x); // => -1/2
- * ```
- */
-export function minimum(fIn: ExprLike, x: Sym, domain: SetExpr = Reals): Expr {
-  return extremum(extremeValues(sympify(fIn), x, domain), -1);
-}
 
 
 
