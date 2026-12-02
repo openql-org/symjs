@@ -120,7 +120,18 @@ class Integrator {
     const cond = mul(...factors);
     const main = F();
     // with the coefficient 0 the integrand is simpler (a constant or a polynomial): it has an antiderivative
-    const rest = defined(this.integrate(subs(f, [[cond, S.Zero]])), 'integral with a zero coefficient');
+    let zeroed = subs(f, [[cond, S.Zero]]);
+    if (zeroed.equals(f)) {
+      // a coefficient linear in one of its symbols vanishes where that symbol is the root (y + 1 at y = -1)
+      const symbolsByName = [...cond.freeSymbols()].sort((u, v) => (u.key < v.key ? -1 : 1));
+      for (const s of symbolsByName) {
+        const coefficients = polyCoefficients(cond, s);
+        if (coefficients === undefined || Math.max(...coefficients.keys()) !== 1) continue;
+        zeroed = subs(f, [[s, mul(-1, coefficients.get(0) ?? S.Zero, pow(defined(coefficients.get(1), 'linear coefficient'), -1))]]);
+        break;
+      }
+    }
+    const rest = defined(this.integrate(zeroed), 'integral with a zero coefficient');
     return piecewise([main, Ne(cond, 0)], [rest, true]);
   }
 
@@ -1291,6 +1302,21 @@ function trigIntervalSign(base: Fn, a: Expr, b: Expr): number {
   return end === undefined || end > 0 ? 0 : k.p % 2n === 0n ? 1 : -1;
 }
 
+/**
+ * The zeros of sin(x) or cos(x) on the finite interval [a, b], (n - 1/2)*pi for cos and n*pi for
+ * sin; undefined when the interval is infinite or holds many periods.
+ */
+function trigZeros(base: Fn, a: Expr, b: Expr): Expr[] | undefined {
+  const offset = base.name === 'cos' ? S.Half : S.Zero;
+  const phase = (v: Expr) => add(mul(v, pow(S.Pi, -1)), offset);
+  const lo = mul(-1, floor(mul(-1, phase(a))));
+  const hi = floor(phase(b));
+  if (!(lo instanceof Rational && hi instanceof Rational) || hi.p - lo.p > 64n) return undefined;
+  const zeros: Expr[] = [];
+  for (let n = lo.p; n <= hi.p; n++) zeros.push(mul(add(Rational.of(n), mul(-1, offset)), S.Pi));
+  return zeros;
+}
+
 /** Polynomial singularities of an integrand; undefined means their location is unresolved. */
 function singularPoints(f: Expr, x: Sym, a: Expr, b: Expr): Expr[] | undefined {
   // Expr._eval_interval checks interior singularities only between comparable endpoints.
@@ -1317,7 +1343,11 @@ function singularPoints(f: Expr, x: Sym, a: Expr, b: Expr): Expr[] | undefined {
     const realBase = subs(base, [[x, realX]]);
     if (fact(realBase, 'positive') === true || fact(realBase, 'negative') === true) continue;
     if (base instanceof Fn && (base.name === 'sin' || base.name === 'cos') && at(base.args, 0).equals(x) && cmpReal(a, b) === -1) {
-      if (trigIntervalSign(base, a, b) && cmpReal(subs(base, [[x, a]]), S.Zero) && cmpReal(subs(base, [[x, b]]), S.Zero)) continue;
+      const zeros = trigZeros(base, a, b);
+      if (zeros !== undefined) {
+        for (const z of zeros) points.set(z.key, z);
+        continue;
+      }
     }
     if (!polyCoefficients(base, x)) {
       // Bound real sine/cosine factors before declaring the poles unresolved:

@@ -80,3 +80,28 @@ it('removes the poles of a power with a symbolic exponent', () => {
   // the zeros of sin(x) are not a finite set
   expect(s(continuousDomain(P('sin(x)**x'), x, sj.interval(1, 2)))).toBe('Interval(1, 2)');
 });
+
+describe('maximum and minimum', () => {
+  it('take the bounds of the function range', () => {
+    expect(s(functionRange(P('tan(x)'), x, Reals))).toBe('Reals');
+    expect(s(sj.maximum(P('tan(x)'), x))).toBe('oo');
+    expect(s(sj.minimum(P('tan(x)'), x))).toBe('-oo');
+    // log(x) - x is real for x > 0 only
+    expect(s(sj.maximum(P('log(x) - x'), x, Reals))).toBe('-1');
+    const domain = sj.union(sj.Interval.of(0, 5), sj.Interval.of(-6, -3));
+    expect(s(sj.maximum(P('cos(x)'), x, domain))).toBe('1');
+    expect(s(sj.minimum(P('cos(x)'), x, domain))).toBe('-1');
+  });
+  it('fall back to the critical values when the range has parameters or cannot be found', () => {
+    const y = sj.symbol('y');
+    expect(s(sj.maximum(sj.mul(x, y), x, sj.Interval.of(0, 1)))).toBe('Max(0, y)');
+    expect(s(sj.maximum(P('x**x'), x, sj.Interval.of(1, 4)))).toBe('256');
+  });
+  it('reject a non-symbol and an empty domain', () => {
+    expect(() => Reflect.apply(sj.maximum, undefined, [x, sj.S.One])).toThrow(RangeError);
+    expect(() => sj.minimum(x, x, EmptySet)).toThrow(RangeError);
+    expect(() => sj.maximum(sj.parse('gamma(x)'), x, sj.Interval.of(1, 4))).toThrow(sj.NotImplementedError);
+    // a complex function: Min and Max raise for values that do not compare (SymPy ValueError)
+    expect(() => sj.maximum(P('I*x'), x, sj.Interval.of(0, 1))).toThrow(RangeError);
+  });
+});

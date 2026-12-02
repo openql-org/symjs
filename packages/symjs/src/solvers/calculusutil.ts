@@ -4,12 +4,12 @@
 /**
  * @file The domain of continuity and the range of a real function and the
  * least common multiple of periods (SymPy sympy.calculus.util:
- * continuous_domain, function_range, lcim). Their other functions are in
+ * continuous_domain, function_range, lcim, maximum, minimum). Their other functions are in
  * solvers/inequalities.ts.
  */
 
-import type { Expr, ExprLike, Sym } from '../core/nodes';
-import { Fn, Pow, Rational, S, Special } from '../core/nodes';
+import type { Expr, ExprLike } from '../core/nodes';
+import { Fn, Pow, Rational, S, Special, Sym } from '../core/nodes';
 import { add, mul, splitCoeff, sympify } from '../core/ops';
 import { at, expectType } from '../core/guard';
 import { isNegative } from '../core/assumptions';
@@ -26,7 +26,7 @@ import { limit } from '../series/limits';
 import { factor, lcmList } from '../polys/sympoly';
 import { Q, ask } from '../core/refine';
 import { NotImplementedError } from '../core/errors';
-import { periodicity, singularities, solveUnivariateInequality, solveset } from './inequalities';
+import { extremeValues, extremum, periodicity, singularities, solveUnivariateInequality, solveset } from './inequalities';
 
 /** The function nodes in e (SymPy atoms(Function)). */
 function fnAtoms(e: Expr, out: Map<string, Fn> = new Map()): Fn[] {
@@ -152,7 +152,7 @@ export function functionRange(fIn: ExprLike, symbol: Sym, domainIn: SetExpr): Se
   // a periodic function takes its values on one period
   if (period !== undefined) {
     const parts = domain instanceof SetOp && domain.op === 'Union' ? domain.args : [domain];
-    if (parts.some((d) => d instanceof Interval && (inf(d) instanceof Special || sup(d) instanceof Special))) domain = interval(0, period);
+    if (parts.some((d) => d === Reals || (d instanceof Interval && (inf(d) instanceof Special || sup(d) instanceof Special)))) domain = interval(0, period);
   }
   let range: SetExpr = EmptySet;
   for (const piece of pieces(domain).flatMap((part) => pieces(continuousDomain(f, symbol, part)))) {
@@ -210,3 +210,60 @@ export function lcim(numbersIn: readonly ExprLike[]): Expr | NoMatchResult {
   return NoMatch;
 }
 
+/**
+ * The supremum (sign 1) or infimum (sign -1) of the range of f on the domain (SymPy maximum and
+ * minimum); a range with parameters, or one that cannot be found, falls back to the values at the
+ * critical points and the ends of the domain, kept in Max / Min when they do not compare.
+ */
+function rangeExtreme(f: Expr, x: Sym, domain: SetExpr, sign: 1 | -1): Expr {
+  if (!(x instanceof Sym)) throw new RangeError('The variable must be a symbol');
+  if (domain === EmptySet) throw new RangeError('Cannot find extrema on an empty domain');
+  if (f.freeSymbols().size <= 1) {
+    try {
+      const range = functionRange(f, x, domain);
+      return sign === 1 ? sup(range) : inf(range);
+    } catch (err) {
+      if (!(err instanceof NotImplementedError)) throw err;
+    }
+  }
+  return extremum(extremeValues(f, x, domain), sign);
+}
+
+/**
+ * Returns the maximum value of a function in the given domain.
+ *
+ * @param fIn - The function or expression to analyze.
+ * @param x - The independent variable.
+ * @param domain - The domain over which the maximum have to be checked.
+ * @returns The extremal function value on the domain.
+ * @see SymPy `sympy.calculus.util.maximum`
+ * @example
+ * ```ts
+ * import { ex, maximum, symbols } from '@symjs/symjs';
+ *
+ * const [x] = symbols('x');
+ * maximum(ex`sin(x)*cos(x)`, x); // => 1/2
+ * ```
+ */
+export function maximum(fIn: ExprLike, x: Sym, domain: SetExpr = Reals): Expr {
+  return rangeExtreme(sympify(fIn), x, domain, 1);
+}
+/**
+ * Returns the minimum value of a function in the given domain.
+ *
+ * @param fIn - The function or expression to analyze.
+ * @param x - The independent variable.
+ * @param domain - The domain over which the minimum have to be checked.
+ * @returns The extremal function value on the domain.
+ * @see SymPy `sympy.calculus.util.minimum`
+ * @example
+ * ```ts
+ * import { ex, minimum, symbols } from '@symjs/symjs';
+ *
+ * const [x] = symbols('x');
+ * minimum(ex`sin(x)*cos(x)`, x); // => -1/2
+ * ```
+ */
+export function minimum(fIn: ExprLike, x: Sym, domain: SetExpr = Reals): Expr {
+  return rangeExtreme(sympify(fIn), x, domain, -1);
+}

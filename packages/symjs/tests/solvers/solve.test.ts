@@ -70,6 +70,8 @@ it('checks a numerical Lambert W residual and finite real inequalities', () => {
   expect(checksol(expression, x, 2, { numerical: false })).toBe('unknown');
   expect(checksol(parse('exp(x)+sin(x)-1'), new Map())).toBe('unknown');
   expect(checksol(parse('f(x)-1'), x, 2)).toBe('unknown');
+  // SymPy raises ValueError for a value without a symbol
+  expect(() => Reflect.apply(checksol, undefined, [x, S.One])).toThrow(RangeError);
   const above = new Rel('Gt', parse('exp(2*x+2)*(exp(x)+x**2+2)/(exp(x)+2)**2'), S.Zero);
   expect(String(solveRelation(above))).toBe('(-oo < x) & (x < oo)');
   expect(String(solveRelation(new Rel('Ne', S.One, x), x))).toContain('Ne(x, 1)');
@@ -1256,4 +1258,13 @@ describe('nsolve by the secant method (mpmath findroot)', () => {
     const rhs = sj.parse('-3**(1/3) - (-1)**(3/5)*3**(1/5)');
     expect(sj.solve(sj.Eq(sj.parse('x**(1/3) - x**(1/5)'), rhs), new sj.Sym('x'), { check: false })).toEqual([]);
   });
+});
+
+it('raises ValueError as SymPy for mismatched applied functions and the mpmath keyword method', () => {
+  const f = SymFunction('f');
+  // f(x, y) = f(1 - x): a different number of arguments
+  expect(() => solve(parse('f(x, y) - f(1 - x)', { locals: { f } }), x)).toThrow(RangeError);
+  expect(sstr(solve(parse('f(x) - f(1 - x)', { locals: { f } }), x))).toBe('[1/2]');
+  expect(() => solve(parse('f(x, y) - f(2 - x, 2)', { locals: { f } }), x)).toThrow(NotImplementedError);
+  expect(() => Reflect.apply(nsolve, undefined, [x, [-1, 1], undefined, { method: 'bisect' }])).toThrow(RangeError);
 });

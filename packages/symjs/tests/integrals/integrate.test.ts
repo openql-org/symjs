@@ -368,10 +368,19 @@ describe('unresolved singularities stay unevaluated', () => {
   // SymPy 1.14 computes these with stronger domain/root analysis. Until that
   // analysis is available, do not cross a possible pole with an endpoint subtraction.
   it.each([
-    ['tan(x)', '0', 'pi'], // nan (the interior pole cannot be crossed)
     ['(5*x**4-1)/(x**5-x-1)', '0', '1'], // SymPy: 0; quintic root isolation is not used here
   ])('%s on [%s, %s]', (f, lo, hi) => {
     expect(integrate(P(f), x, [P(lo), P(hi)])).toBeInstanceOf(sj.Integral);
+  });
+  it('splits at the zeros of a cosine denominator', () => {
+    // the interior pole of tan(x) at pi/2 gives oo - oo
+    expect(String(integrate(P('tan(x)'), x, [0, sj.pi]))).toBe('nan');
+    expect(String(integrate(P('tan(x)'), x, [0, P('pi/2')]))).toBe('oo');
+    expect(String(integrate(P('1/cos(x)'), x, [0, P('pi/2')]))).toBe('oo + I*pi/2');
+    // more than 64 periods are not enumerated
+    expect(integrate(P('tan(x)'), x, [1, 300])).toBeInstanceOf(sj.Integral);
+    // a radicand sin(x)**2 has no fixed sign on an infinite interval
+    expect(String(integrate(P('sqrt(1 - cos(x)**2)'), x, [P('-oo'), 0]))).toBe('Integral(sqrt(1 - cos(x)**2), (x, -oo, 0))');
   });
   it('integrates a logarithmic derivative between consecutive sine zeros', () => {
     expect(String(integrate(P('cos(x)/sin(x)'), x, [1, 2]))).toBe('log(sin(2)) - log(sin(1))');
@@ -1101,4 +1110,15 @@ describe('the manual rules inside integrate', () => {
   it('keeps trigonometric functions of several arguments away from the manual rules', () => {
     expect(sstr(integrate(parse('sin(x)*cos(7*x)'), x, [sj.mul(-1, sj.pi), sj.pi]))).toContain('Integral');
   });
+});
+
+it('integrates where a coefficient linear in a parameter vanishes', () => {
+  const [x] = symbols('x');
+  expect(sstr(integrate(parse('sin(x + x*y)'), x))).toBe('Piecewise((-cos(x*y + x)/(y + 1), Ne(y, -1)), (0, True))');
+  expect(sstr(integrate(parse('cos(x*(y*z + 2))'), x))).toBe('Piecewise((sin(x*(y*z + 2))/(y*z + 2), Ne(y*z, -2)), (x, True))');
+  expect(sstr(integrate(parse('sin(x + x*y)'), x, [-1, 1]))).toBe('0');
+  expect(sstr(integrate(parse('sin(x*y*z)'), x))).toBe('Piecewise((-cos(x*y*z)/(y*z), Ne(y*z, 0)), (0, True))');
+  // SymPy states the condition by solving for y: Piecewise((0, Eq(y, sqrt(-1/z)) | Eq(y, -sqrt(-1/z))), (-cos(x*y**2*z + x)/(y**2*z + 1), True))
+  expect(sstr(integrate(parse('sin(x*y**2*z + x)'), x))).toBe('Piecewise((-cos(x*y**2*z + x)/(y**2*z + 1), Ne(y**2*z, -1)), (0, True))');
+  expect(sstr(integrate(parse('exp(x*y**2*z + x)'), x))).toBe('Piecewise((exp(x*y**2*z + x)/(y**2*z + 1), Ne(y**2*z, -1)), (x, True))');
 });

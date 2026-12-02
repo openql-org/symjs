@@ -40,6 +40,12 @@ it('extracts linear matrices without cancelling nonlinear structure', () => {
   expect(() => sj.linearEqToMatrix([x], [])).toThrow(RangeError);
   expect(() => sj.linearEqToMatrix([x], [x, x])).toThrow(RangeError);
   expect(() => sj.linearEqToMatrix([sj.S.true], [x])).toThrow(TypeError);
+  // a single expression, equation or Matrix stands for the list; other values raise as SymPy's ValueError
+  expect(Reflect.apply(sj.linearEqToMatrix, undefined, [sj.add(x, 2), [x]]).map(String)).toEqual(['Matrix([[1]])', 'Matrix([[-2]])']);
+  expect(Reflect.apply(sj.linearEqToMatrix, undefined, [Matrix.of([[sj.add(x, 1), y]]), [x, y]]).map(String)).toEqual(['Matrix([[1, 0], [0, 1]])', 'Matrix([[-1], [0]])']);
+  expect(() => Reflect.apply(sj.linearEqToMatrix, undefined, [true, x])).toThrow(RangeError);
+  expect(() => Reflect.apply(sj.linearEqToMatrix, undefined, [sj.S.true, x])).toThrow(RangeError);
+  expect(() => Reflect.apply(sj.linearEqToMatrix, undefined, [new Set([x]), [x]])).toThrow(RangeError);
   expect(() => sj.linearEqToMatrix([sj.Gt(x, 0)], [x])).toThrow(TypeError);
   expect(() => sj.linearEqToMatrix([new sj.Rel('Eq', sj.add(sj.pow(x, -1), x), sj.pow(x, -1))], [x])).toThrow(sj.NonlinearError);
   expect(() => sj.linearEqToMatrix([sj.parseExpr('(x+1)**3-x**3-3*x**2+7')], [x])).toThrow(sj.NonlinearError);
@@ -54,6 +60,11 @@ it('solves linear systems with expression unknowns and rejects ambiguous unknown
   expect(sj.linsolve([], [])).toBe(EmptySet);
   expect(() => sj.linsolve([x], [])).toThrow(RangeError);
   expect(() => sj.linsolve([x], [x, x])).toThrow(RangeError);
+  // SymPy raises ValueError("Invalid arguments") for other forms
+  const M = Matrix.of([[1, 2], [3, 4]]);
+  expect(() => Reflect.apply(sj.linsolve, undefined, [x])).toThrow(RangeError);
+  expect(() => Reflect.apply(sj.linsolve, undefined, [[M], x])).toThrow(RangeError);
+  expect(() => Reflect.apply(sj.linsolve, undefined, [M, Matrix.of([[1], [2]]), x])).toThrow(RangeError);
 });
 
 it('exposes periodicity, monotonicity and recurrence results through public wrappers', () => {

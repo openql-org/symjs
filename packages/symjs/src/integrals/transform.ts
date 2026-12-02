@@ -100,8 +100,7 @@ export function transformIntegral(integral: Integral, x: Expr, gIn: ExprLike, uI
  *
  * @param integral - The integral to transform or evaluate.
  * @returns The Cauchy principal value.
- * @throws TypeError when the integral has no definite bounds.
- * @throws RangeError when an integration endpoint is singular.
+ * @throws RangeError when the integral has no definite bounds or an integration endpoint is singular.
  * @see SymPy `sympy.integrals.integrals.Integral.principal_value`
  * @example
  * ```ts
@@ -114,7 +113,8 @@ export function transformIntegral(integral: Integral, x: Expr, gIn: ExprLike, uI
 export function principalValue(integral: Integral): Expr {
   const lim = integral.limits;
   const x = integral.variable;
-  if (!lim || !(x instanceof Sym)) throw new TypeError('principal_value: a definite integral is required');
+  // SymPy raises ValueError for an integral without a variable, lower limit and upper limit
+  if (!lim || !(x instanceof Sym)) throw new RangeError('principal_value: a definite integral is required');
   const [a, b] = lim;
   if (a.key === b.key) return S.Zero;
   const f = integral.integrand;

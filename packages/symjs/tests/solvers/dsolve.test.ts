@@ -416,9 +416,8 @@ describe('dsolve', () => {
     expect(ds('Derivative(f(x), x) + sin(f(x))')).toBe('[Eq(f(x), -acos((-C1 - exp(2*x))/(C1 - exp(2*x))) + 2*pi), Eq(f(x), acos((-C1 - exp(2*x))/(C1 - exp(2*x))))]');
     // lie_group (SymPy): Eq(f(x), -x - LambertW(C1*exp(-x - 1)) - 1)
     expect(ds('Derivative(f(x), x) - 1/(x + f(x))')).toBe('Eq(f(x), -x - LambertW(C1*exp(-x - 1)) - 1)');
-    // SymPy (nth_algebraic): Eq(Integral(1/LambertW(-_y), (_y, f(x))), C1 + x); lie_group gives the same
-    // implicit solution with _r = -_y
-    expect(ds('Derivative(f(x), x)*exp(Derivative(f(x), x)) + f(x)')).toBe('Eq(C1 + x - Integral(-1/LambertW(_r), (_r, -f(x))), 0)');
+    // factorable: the separable equation f' = -LambertW(f)
+    expect(ds('Derivative(f(x), x)*exp(Derivative(f(x), x)) + f(x)')).toBe('Eq(Integral(1/LambertW(-_y), (_y, f(x))), C1 + x)');
     // SymPy: NotImplementedError as well
     expect(() => ds('Derivative(f(x), x, 2)*Derivative(f(x), x) + f(x)')).toThrow(NotImplementedError);
   });
@@ -545,4 +544,16 @@ it('retains the quadrature for the independent-over-dependent substitution', () 
 
 it('rejects a Liouville integral hint for a first-order equation', () => {
   expect(() => dsolve(diff(fx, x), fx, { hint: 'Liouville_Integral' })).toThrow(RangeError);
+});
+
+it('solves with every hint, or with the integral form of each hint (all_Integral)', () => {
+  const x = new sj.Sym('x', { real: true });
+  const eq = parse('x*Derivative(f(x), x) + f(x)', { symbols: [x] });
+  const all = dsolve(eq, undefined, { hint: 'all' });
+  expect(all.has('separable')).toBe(true);
+  expect(all.has('lie_group')).toBe(true);
+  const integral = dsolve(eq, undefined, { hint: 'all_Integral' });
+  expect([...integral.keys()].sort()).toEqual(['1st_exact_Integral', '1st_homogeneous_coeff_subs_dep_div_indep_Integral', '1st_homogeneous_coeff_subs_indep_div_dep_Integral', '1st_linear_Integral', 'Bernoulli_Integral', 'almost_linear_Integral', 'best', 'best_hint', 'default', 'factorable', 'nth_linear_euler_eq_homogeneous', 'order', 'separable_Integral']);
+  expect(integral.get('best_hint')).toBe('factorable');
+  expect(sj.sstr(integral.get('factorable') as sj.Expr)).toBe('Eq(f(x), C1/x)');
 });

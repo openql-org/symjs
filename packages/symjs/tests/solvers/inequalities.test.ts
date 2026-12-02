@@ -12,6 +12,7 @@ import { Piecewise as PW, Sym } from '../../src/core/nodes';
 import { add, mul, pow } from '../../src/core/ops';
 import { Complexes, ConditionSet, finiteSet, Integers, intersection, interval, union } from '../../src/sets/sets';
 import * as Q from '../../src/solvers/inequalities';
+import * as CU from '../../src/solvers/calculusutil';
 import * as AlgebraicSolver from '../../src/solvers/solve';
 
 const [x, y] = symbols('x y');
@@ -286,21 +287,21 @@ describe('isConvex', () => {
 
 describe('maximum and minimum', () => {
   it('follows SymPy', () => {
-    expect(show(Q.maximum(p('sin(x)'), x))).toBe('1');
-    expect(show(Q.minimum(p('x**2-2*x'), x))).toBe('-1');
-    expect(show(Q.maximum(p('x**2'), x, interval(-1, 2)))).toBe('4');
-    expect(show(Q.minimum(p('x**3-3*x'), x, interval(-3, 3)))).toBe('-18');
-    expect(show(Q.maximum(p('cos(x)**2-sin(x)**2'), x))).toBe('1');
-    expect(show(Q.minimum(p('exp(-x**2)'), x))).toBe('0');
-    expect(show(Q.maximum(p('exp(x)*sin(x)'), x, interval(0, 4)))).toBe('sqrt(2)*exp(3*pi/4)/2');
-    expect(show(Q.maximum(p('x*log(x)'), x))).toBe('oo');
+    expect(show(CU.maximum(p('sin(x)'), x))).toBe('1');
+    expect(show(CU.minimum(p('x**2-2*x'), x))).toBe('-1');
+    expect(show(CU.maximum(p('x**2'), x, interval(-1, 2)))).toBe('4');
+    expect(show(CU.minimum(p('x**3-3*x'), x, interval(-3, 3)))).toBe('-18');
+    expect(show(CU.maximum(p('cos(x)**2-sin(x)**2'), x))).toBe('1');
+    expect(show(CU.minimum(p('exp(-x**2)'), x))).toBe('0');
+    expect(show(CU.maximum(p('exp(x)*sin(x)'), x, interval(0, 4)))).toBe('sqrt(2)*exp(3*pi/4)/2');
+    expect(show(CU.maximum(p('x*log(x)'), x))).toBe('oo');
     // SymPy returns a large closed form; symjs cannot solve cos(x) + 3*cos(3*x) = 0
-    expect(() => Q.maximum(p('sin(2*x)*cos(x)'), x, interval(0, 4))).toThrow(NotImplementedError);
+    expect(() => CU.maximum(p('sin(2*x)*cos(x)'), x, interval(0, 4))).toThrow(NotImplementedError);
     // SymPy raises NotImplementedError; x**x is increasing on [1, 4]
-    expect(show(Q.maximum(p('x**x'), x, interval(1, 4)))).toBe('256');
+    expect(show(CU.maximum(p('x**x'), x, interval(1, 4)))).toBe('256');
     // SymPy raises NotImplementedError; the minimum of x**x is at x = 1/e
-    expect(show(Q.minimum(p('x**x'), x, interval(p('1/10'), 4)))).toBe('exp(-exp(-1))');
-    expect(() => Q.maximum(p('gamma(x)'), x, interval(1, 4))).toThrow(NotImplementedError);
+    expect(show(CU.minimum(p('x**x'), x, interval(p('1/10'), 4)))).toBe('exp(-exp(-1))');
+    expect(() => CU.maximum(p('gamma(x)'), x, interval(1, 4))).toThrow(NotImplementedError);
   });
 });
 
@@ -456,14 +457,19 @@ describe('monotonicity', () => {
 
 describe('maximum and minimum', () => {
   it('a rational period', () => {
-    expect(String(Q.maximum(p('sin(pi*x)'), x))).toBe('1');
-    expect(String(Q.minimum(p('sin(pi*x)'), x))).toBe('-1');
+    expect(String(CU.maximum(p('sin(pi*x)'), x))).toBe('1');
+    expect(String(CU.minimum(p('sin(pi*x)'), x))).toBe('-1');
   });
   it('values with parameters', () => {
-    expect(String(Q.maximum(p('x*y'), x, interval(0, 1)))).toBe('Max(0, y)');
-    expect(String(Q.minimum(p('x*y'), x, interval(0, 1)))).toBe('Min(0, y)');
-    expect(String(Q.maximum(p('x**2+y'), x, interval(-1, 2)))).toBe('y + 4');
-    expect(String(Q.minimum(p('x**2+y'), x, interval(-1, 2)))).toBe('y');
+    expect(String(CU.maximum(p('x*y'), x, interval(0, 1)))).toBe('Max(0, y)');
+    expect(String(CU.minimum(p('x*y'), x, interval(0, 1)))).toBe('Min(0, y)');
+    expect(String(CU.maximum(p('x**2+y'), x, interval(-1, 2)))).toBe('y + 4');
+    // a periodic function with a parameter is checked on one period; the derivative is solved after simplification
+    expect(String(CU.maximum(p('cos(x)**2-sin(x)**2+y'), x))).toBe('y + 1');
+    expect(String(CU.minimum(p('x**2-2*x+y'), x))).toBe('y - 1');
+    expect(String(CU.maximum(p('y*z'), x))).toBe('y*z');
+    expect(() => CU.maximum(p('sin(2*x)*cos(x)+y'), x, interval(0, 4))).toThrow(NotImplementedError);
+    expect(String(CU.minimum(p('x**2+y'), x, interval(-1, 2)))).toBe('y');
   });
 });
 
@@ -615,14 +621,14 @@ it('handles modulo periods, unsupported variables and singular powers', () => {
   expect(() => Q.periodicity(x, sj.S.One)).toThrow(NotImplementedError);
   expect(() => Q.singularities(sj.pow(x, sj.S.NegativeInfinity), x)).toThrow(NotImplementedError);
   // @ts-expect-error Invalid scalar variable.
-  expect(() => Q.maximum(x, sj.S.One)).toThrow(RangeError);
-  expect(() => Q.maximum(x, x, sj.EmptySet)).toThrow(RangeError);
+  expect(() => CU.maximum(x, sj.S.One)).toThrow(RangeError);
+  expect(() => CU.maximum(x, x, sj.EmptySet)).toThrow(RangeError);
 });
 
 it('finds extrema of absolute values including a zero crossing', () => {
-  expect(String(Q.minimum(p('Abs(x)'), x, interval(-1, 2)))).toBe('0');
-  expect(String(Q.minimum(p('Abs(x)'), x, interval(1, 2)))).toBe('1');
-  expect(String(Q.minimum(p('Abs(x)'), x, interval(-2, -1)))).toBe('1');
+  expect(String(CU.minimum(p('Abs(x)'), x, interval(-1, 2)))).toBe('0');
+  expect(String(CU.minimum(p('Abs(x)'), x, interval(1, 2)))).toBe('1');
+  expect(String(CU.minimum(p('Abs(x)'), x, interval(-2, -1)))).toBe('1');
 });
 
 it('finds nonempty domains for finite sets, empty sets and unions', () => {
@@ -638,7 +644,7 @@ it('finds nonempty domains for finite sets, empty sets and unions', () => {
 });
 
 it('leaves absolute-value extrema with undecidable zero crossings unsupported', () => {
-  expect(() => Q.minimum(p('Abs(x*y)'), x, interval(1, 2))).toThrow(NotImplementedError);
+  expect(() => CU.minimum(p('Abs(x*y)'), x, interval(1, 2))).toThrow(NotImplementedError);
 });
 
 it('inverts real hyperbolic functions within their ranges', () => {
@@ -778,7 +784,11 @@ it('solves real equations by their outer function', () => {
 
 it('validates the domain and tests candidate points in a finite set', () => {
   // @ts-expect-error A scalar is an invalid domain.
-  expect(() => solveset(x, x, SS.One)).toThrow(TypeError);
+  expect(() => solveset(x, x, SS.One)).toThrow(RangeError);
+  // @ts-expect-error A list is not an expression.
+  expect(() => solveset([x], x)).toThrow(RangeError);
+  // @ts-expect-error A list is not a symbol.
+  expect(() => solveset(x, [x])).toThrow(RangeError);
   expect(() => solveset(x, Reals)).toThrow(RangeError);
   expect(solveset(1)).toBe(sj.EmptySet);
   expect(String(solveset(p('Eq(x,1)'), x, finiteSet(1, 2)))).toBe('{1}');
@@ -974,16 +984,16 @@ it('uses the Hessian for multivariate convexity', () => {
 });
 
 it('evaluates products containing absolute value on one-sided intervals', () => {
-  expect(String(Q.maximum(p('(1+x**2)*abs(x)'), x, interval(-3, 0)))).toBe('30');
-  expect(String(Q.minimum(p('(1+x**2)*abs(x)'), x, interval(0, 2)))).toBe('0');
+  expect(String(CU.maximum(p('(1+x**2)*abs(x)'), x, interval(-3, 0)))).toBe('30');
+  expect(String(CU.minimum(p('(1+x**2)*abs(x)'), x, interval(0, 2)))).toBe('0');
 });
 
 it('keeps an undecided parameter sign and checks extrema across zero', () => {
   expect(Q.isIncreasing(p('x**2*y'), interval(1, 2), x)).toBeUndefined();
   const f = p('abs(x)+x');
-  expect(String(Q.maximum(f, x, interval(-1, 2)))).toBe('4');
-  expect(() => Q.maximum(f, x, interval(y, 2))).toThrow(NotImplementedError);
-  expect(() => Q.maximum(f, x, interval(-1, y))).toThrow(NotImplementedError);
+  expect(String(CU.maximum(f, x, interval(-1, 2)))).toBe('4');
+  expect(() => CU.maximum(f, x, interval(y, 2))).toThrow(NotImplementedError);
+  expect(() => CU.maximum(f, x, interval(-1, y))).toThrow(NotImplementedError);
 });
 
 it('checks solveset candidates and prefilters reduce_inequalities like SymPy', () => {

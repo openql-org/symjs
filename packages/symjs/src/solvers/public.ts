@@ -8,11 +8,11 @@
  * a nonlinear system a NonlinearError.
  */
 
-import type { Expr, ExprLike, Sym } from '../core/nodes';
+import type { ExprLike, Sym } from '../core/nodes';
 import { at, defined } from '../core/guard';
 import { add, mul, sympify } from '../core/ops';
 import { NotImplementedError } from '../core/errors';
-import { BoolAtom, Rel } from '../core/nodes';
+import { BoolAtom, Expr, Rel } from '../core/nodes';
 import type { NoMatchResult, Truth, UnsolvedResult } from '../core/truth';
 import { orNoMatch, orUnsolved, toTruth } from '../core/truth';
 import { EmptySet, Reals, type SetExpr } from '../sets/sets';
@@ -52,7 +52,11 @@ export function linearEqToMatrix(eqs: readonly ExprLike[], ...symsIn: (Expr | re
   const syms = symsIn.flat();
   if (!syms.length) throw new RangeError('linearEqToMatrix: symbols are required');
   if (new Set(syms.map((s) => s.key)).size !== syms.length) throw new RangeError('linearEqToMatrix: duplicate symbols');
-  const rows = eqs.map((eq) => {
+  // SymPy accepts one expression or equation, or a Matrix of them, in place of the list
+  const given: unknown = eqs;
+  const list: readonly ExprLike[] = Array.isArray(given) ? eqs : given instanceof Matrix ? given.toArray().flat() : given instanceof Expr && !(given instanceof BoolAtom) ? [given] : [];
+  if (!Array.isArray(given) && !list.length) throw new RangeError('linearEqToMatrix: the equations must be a sequence, an expression, an equation or a Matrix');
+  const rows = list.map((eq) => {
     const e = sympify(eq);
     if (e instanceof BoolAtom || (e instanceof Rel && e.op !== 'Eq')) throw new TypeError('linearEqToMatrix: an expression or equality is required');
     if (e instanceof Rel) {
@@ -95,6 +99,9 @@ const isMatrixPair = (s: readonly ExprLike[] | readonly [Matrix, Matrix]): s is 
  */
 export function linsolve(system: readonly ExprLike[] | Matrix | readonly [Matrix, Matrix], ...symbols: readonly (Expr | readonly Expr[])[]): Expr[] | typeof EmptySet {
   const syms = symbols.flatMap((s) => (isExprList(s) ? s : [s]));
+  // SymPy raises ValueError("Invalid arguments") when neither a list of equations, an augmented matrix nor [A, b] is given
+  const invalid = Array.isArray(system) ? system[0] instanceof Matrix && !isMatrixPair(system) : !(system instanceof Matrix) || syms[0] instanceof Matrix;
+  if (invalid) throw new RangeError('linsolve: invalid arguments');
   if (system instanceof Matrix || isMatrixPair(system)) {
     const augmented = system instanceof Matrix ? system : system[0].hstack(system[1]);
     if (!syms.length) throw new RangeError('linsolve: symbols are required');

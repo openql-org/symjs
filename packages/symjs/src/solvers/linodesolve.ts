@@ -47,7 +47,7 @@ function exponential(A: Matrix, scale: Expr = S.One): Matrix {
  * @param t - The independent variable.
  * @param opts - The linodesolve settings.
  * @returns The solution components in dependent-variable order.
- * @throws TypeError when the coefficient input is not a matrix.
+ * @throws RangeError when the coefficients or the antiderivative are not matrices.
  * @throws NonSquareMatrixError when the coefficient matrix is not square.
  * @throws RangeError when the forcing vector has incompatible dimensions.
  * @throws NotImplementedError when the matrix does not commute with its antiderivative.
@@ -61,12 +61,12 @@ function exponential(A: Matrix, scale: Expr = S.One): Matrix {
  * ```
  */
 export function linodesolve(A: Matrix, t: Sym, opts: LinodesolveOptions = {}): Expr[] {
-  if (!(A instanceof Matrix)) throw new TypeError('linodesolve: coefficients must be a matrix');
+  if (!(A instanceof Matrix)) throw new RangeError('linodesolve: coefficients must be a matrix');
   if (A.rows !== A.cols) throw new NonSquareMatrixError('linodesolve: coefficients must be square');
   const { b, B, type = 'auto' } = opts;
   if (b !== undefined && (!(b instanceof Matrix) || b.rows !== A.rows || b.cols !== 1)) throw new RangeError('linodesolve: incompatible forcing vector');
   if (B !== undefined) {
-    if (!(B instanceof Matrix)) throw new TypeError('linodesolve: antiderivative must be a matrix');
+    if (!(B instanceof Matrix)) throw new RangeError('linodesolve: antiderivative must be a matrix');
     if (B.rows !== B.cols) throw new NonSquareMatrixError('linodesolve: antiderivative must be square');
     if (B.rows !== A.rows) throw new RangeError('linodesolve: incompatible antiderivative');
   }

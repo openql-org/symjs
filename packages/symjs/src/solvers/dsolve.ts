@@ -1066,8 +1066,9 @@ const factorable: Solver = (p) => {
     } catch {
       rs = [];
     }
-    if (rs.length < 2) return undefined;
     eqs = rs.map((r) => add(df, mul(-1, r)));
+    // SymPy Factorable._matches: a single equation f' = r that is the equation itself would recurse
+    if (!eqs.length || (eqs.length === 1 && first(eqs).equals(eq0))) return undefined;
   }
   // SymPy iterates the factors in Mul argument order
   const argCmp = (a: Expr, b: Expr): number => {
@@ -1555,19 +1556,24 @@ export function classifyOde(eqIn: ExprLike, fx: UndefFn): string[] {
   return ALL_HINTS.filter((h) => matched.has(h));
 }
 
+/** The hints that SymPy's all_Integral leaves out. */
+const NO_INTEGRAL_FORM = new Set(['1st_homogeneous_coeff_best', '1st_power_series', 'lie_group', '2nd_power_series_ordinary', '2nd_power_series_regular']);
+
 /**
  * Applies every matching ODE solution hint and returns the results by hint, together with the
  * simplest solution, its hint, the default hint, and the equation's order.
  *
  * @see SymPy `sympy.solvers.ode.ode.dsolve`
  */
-export function allOdeHints(eq: Expr, fx: UndefFn): Map<string, Expr | Expr[] | string | number | typeof Unsolved> {
+export function allOdeHints(eq: Expr, fx: UndefFn, integral = false): Map<string, Expr | Expr[] | string | number | typeof Unsolved> {
   const hints = classifyOde(eq, fx);
+  // SymPy all_Integral: the _Integral form of a hint that has one, and no hint whose solution is never an integral
+  const applied = integral ? hints.filter((h) => !hints.includes(`${h}_Integral`) && !NO_INTEGRAL_FORM.has(h)) : hints;
   const results = new Map<string, Expr | Expr[] | string | number | typeof Unsolved>();
   let best: Expr | Expr[] | typeof Unsolved = Unsolved;
   let bestHint = '';
   let score = Infinity;
-  for (const hint of hints) {
+  for (const hint of applied) {
     const solutions = dsolveRaw(eq, fx, hint);
     if (!solutions.length) {
       results.set(hint, Unsolved);

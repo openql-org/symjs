@@ -132,8 +132,6 @@ export {
   singularities,
   stationaryPoints,
   isConvex,
-  maximum,
-  minimum,
   asExprSetPairs,
   notEmptyIn,
   piecewiseExclusive,
@@ -172,7 +170,7 @@ export const asEquation = _asEquation_;
 export const invertEquation = _invertEquation_;
 export { pdsolve, classifyPde, checkpdesol, pdeSeparate, pdeSeparateAdd, pdeSeparateMul } from './solvers/pde';
 export { decompogen, compogen } from './solvers/decompogen';
-export { continuousDomain, functionRange, lcim } from './solvers/calculusutil';
+export { continuousDomain, functionRange, lcim, maximum, minimum } from './solvers/calculusutil';
 export { lpmin, lpmax, linprog, showLinprog, UnboundedLPError, InfeasibleLPError } from './solvers/simplex';
 export type { LPMatrixLike, LPBound, LPBounds } from './solvers/simplex';
 export { bivariateType } from './solvers/bivariate';
