@@ -92,7 +92,7 @@ describe('Integral.principal_value (SymPy 1.14)', () => {
     expect(() => principalValue(new Integral([parse('1/x'), x, S.Zero, S.One]))).toThrow(RangeError);
     const i = new Integral([parse('sin(sin(x))/x'), x, Rational.of(-1), S.One]);
     expect(sstr(principalValue(i))).toBe('Integral(sin(sin(x))/x, (x, -1, 1))');
-    expect(() => principalValue(new Integral([parse('1/x'), x]))).toThrow(TypeError);
+    expect(() => principalValue(new Integral([parse('1/x'), x]))).toThrow(RangeError);
   });
 });
 
