@@ -251,6 +251,7 @@ export const HEAD_CLASSES = new Map<unknown, string>([
   [sj.Sum, 'concrete.summations.Sum'], [sj.Product, 'concrete.products.Product'],
   [sj.Eq, 'core.relational.Equality'], [sj.Ne, 'core.relational.Unequality'], [sj.Lt, 'core.relational.StrictLessThan'],
   [sj.Le, 'core.relational.LessThan'], [sj.Gt, 'core.relational.StrictGreaterThan'], [sj.Ge, 'core.relational.GreaterThan'],
+  [sj.CRootOf, 'polys.rootoftools.ComplexRootOf'],
 ]);
 
 /** The SymPy names of the built-in function heads that `expr.func` returned. */
@@ -10378,7 +10379,6 @@ function autoAdapter(c: Case): Adapter | undefined {
       if (name === 'name' && self instanceof sj.Indexed) return String(self);
       if (name === 'ranges' && self instanceof sj.Indexed) return new JsList(sj.ranges(self).map((r, i) => sj.isNoMatch(r) ? self.indices[i] instanceof sj.Idx ? new JsTuple([null, null]) : null : new JsTuple(r)));
       if (name === 'func' && args.length > 0 && self instanceof sj.IndexedBase) return new sj.IndexedBase(asSym(args[0]), args[1] === undefined ? {} : { shape: asExprList(args[1]) });
-      if (name === 'func' && self instanceof sj.CRootOf) return new TypeRef('polys.rootoftools.ComplexRootOf');
       // SymPy expr.func read as a value: the class or function, printed as SymPy prints it
       if (name === 'func' && args.length === 0 && self instanceof sj.Expr) {
         const head = self.func;
@@ -10835,7 +10835,7 @@ function projectResult(value: unknown, post: NonNullable<Case['post']>, brackets
     return post === 'one-of-text' ? textOperands.includes(value) : value.includes(definedOr(textOperands[0], 'substring'));
   }
   if (post === 'isinstance:BlockMatrix') return value instanceof sj.BlockMatrix;
-  if (post === 'sum-squares') return sj.add(...resultItems(value, post).map(v => asExpr(v).pow(2)));
+  if (post === 'sum-squares') return sympyChecks.sumOfSquares(resultItems(value, post));
   if (post === 'inequality') return value instanceof sj.Rel && !['Eq', 'Ne'].includes(value.op);
   if (post === 'or-xor') return value instanceof sj.BoolOp && ['Or', 'Xor'].includes(value.className);
   if (post === 'pure-poly') return value instanceof sj.Poly && value.pure;

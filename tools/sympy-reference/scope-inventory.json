@@ -82784,7 +82784,6 @@
     "publicApi": {
      "pass": false,
      "missingNames": [
-      "FracElement.sort_key",
       "FracField.domain",
       "FracField.gens",
       "FracField.ngens",
@@ -82792,12 +82791,7 @@
       "FracField.ring",
       "FracField.symbols"
      ],
-     "pythonSpecificNames": [
-      "FracElement.__ge__",
-      "FracElement.__gt__",
-      "FracElement.__le__",
-      "FracElement.__lt__"
-     ],
+     "pythonSpecificNames": [],
      "internalNames": [],
      "unresolvedBases": []
     },
@@ -88094,7 +88088,6 @@
       "PolyElement.itermonoms",
       "PolyElement.iterterms",
       "PolyElement.new",
-      "PolyElement.sort_key",
       "PolyElement.str",
       "PolyElement.strip_zero",
       "PolyRing.dmp_LC",
@@ -88222,12 +88215,7 @@
       "PolyRing.to_domain",
       "PolyRing.to_gf_dense"
      ],
-     "pythonSpecificNames": [
-      "PolyElement.__ge__",
-      "PolyElement.__gt__",
-      "PolyElement.__le__",
-      "PolyElement.__lt__"
-     ],
+     "pythonSpecificNames": [],
      "internalNames": [],
      "unresolvedBases": []
     },

@@ -673,6 +673,26 @@ export type GenLike = PolyElement | IntLike | string;
  *
  * @see SymPy `sympy.polys.rings.PolyElement`
  */
+/**
+ * Python's ordering of sort keys: tuples and lists item by item (a proper prefix first), numbers by value.
+ * Coefficients that are not rational numbers are not ordered, as Python's `<` of SymPy expressions is not a truth value.
+ */
+export function compareSortKeys(a: unknown, b: unknown): number {
+  if (Array.isArray(a) && Array.isArray(b)) {
+    for (let i = 0; i < Math.min(a.length, b.length); i++) {
+      const c = compareSortKeys(a[i], b[i]);
+      if (c !== 0) return c;
+    }
+    return a.length - b.length;
+  }
+  if (typeof a === 'number' && typeof b === 'number') return Math.sign(a - b);
+  if (a instanceof Rational && b instanceof Rational) {
+    const d = a.p * b.q - b.p * a.q;
+    return d < 0n ? -1 : d > 0n ? 1 : 0;
+  }
+  throw new TypeError('the sort keys are not ordered');
+}
+
 export class PolyElement {
   /**
    * The polynomial ring to which the elements belong.
@@ -720,6 +740,70 @@ export class PolyElement {
    */
   get length(): number {
     return this.map.size;
+  }
+
+  /**
+   * The key that orders polynomials of a ring: the number of terms, then the terms from the largest.
+   *
+   * @returns The term count and the ordered terms.
+   * @see SymPy `sympy.polys.rings.PolyElement.sort_key`
+   */
+  sortKey(): [number, [Monom, Expr][]] {
+    return [this.length, this.terms()];
+  }
+
+  /** The order of two elements of one ring by their sort keys (SymPy `PolyElement._cmp`). */
+  private compareTo(other: unknown): number {
+    if (!(other instanceof PolyElement) || !this.ring.isElement(other)) throw new TypeError('polynomials of different rings are not ordered');
+    return compareSortKeys(this.sortKey(), other.sortKey());
+  }
+
+  /**
+   * Tests whether this polynomial comes before another of the ring by their sort keys.
+   *
+   * @param other - A polynomial of the same ring.
+   * @returns Whether this sort key is smaller.
+   * @throws TypeError when the operands are not of one ring.
+   * @see SymPy `sympy.polys.rings.PolyElement.__lt__`
+   */
+  lt(other: PolyElement): boolean {
+    return this.compareTo(other) < 0;
+  }
+
+  /**
+   * Tests whether this polynomial comes before another of the ring or is the same.
+   *
+   * @param other - A polynomial of the same ring.
+   * @returns Whether this sort key is not larger.
+   * @throws TypeError when the operands are not of one ring.
+   * @see SymPy `sympy.polys.rings.PolyElement.__le__`
+   */
+  le(other: PolyElement): boolean {
+    return this.compareTo(other) <= 0;
+  }
+
+  /**
+   * Tests whether this polynomial comes after another of the ring by their sort keys.
+   *
+   * @param other - A polynomial of the same ring.
+   * @returns Whether this sort key is larger.
+   * @throws TypeError when the operands are not of one ring.
+   * @see SymPy `sympy.polys.rings.PolyElement.__gt__`
+   */
+  gt(other: PolyElement): boolean {
+    return this.compareTo(other) > 0;
+  }
+
+  /**
+   * Tests whether this polynomial comes after another of the ring or is the same.
+   *
+   * @param other - A polynomial of the same ring.
+   * @returns Whether this sort key is not smaller.
+   * @throws TypeError when the operands are not of one ring.
+   * @see SymPy `sympy.polys.rings.PolyElement.__ge__`
+   */
+  ge(other: PolyElement): boolean {
+    return this.compareTo(other) >= 0;
   }
 
   /**

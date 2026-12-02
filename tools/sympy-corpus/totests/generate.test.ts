@@ -25,6 +25,7 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { expect, it, vi } from 'vitest';
 import { readCases } from '../corpus';
+import { sumOfSquares } from '../../../packages/symjs/tests/sympy-checks';
 import type { Tree } from '../harness';
 import { indexNames, type ResultOf } from './program';
 import type { Node as TraceNode } from './trace';
@@ -60,6 +61,8 @@ interface CorpusCase {
   comparisonTree?: Tree;
   fieldResult?: Tree[];
   memberCall?: { fn: string; args?: Tree[]; kwargs?: Record<string, unknown>; self?: Tree };
+  orderRelation?: '__lt__' | '__gt__' | '__le__' | '__ge__';
+  orderBound?: Tree;
   ws?: boolean;
   unsupportedArg?: string;
   integerInputs?: { start: number; bits: string; position?: number };
@@ -764,6 +767,20 @@ it('converts the corpora', async () => {
         p.helpers.add('pyContains');
         const item = p.expr(element);
         body = p.finish([...p.lines, `expect(pyContains(${p.expr(collection)}, ${item})).toBe(${expected});`]);
+      } else if (c.orderRelation !== undefined && c.orderBound !== undefined && c.post === undefined && observation !== undefined && 'value' in observation) {
+        // `a <= f(...) < b`: one comparison of the result with a bound, decided by the library's relation
+        indexResults();
+        const left = fromLibrary(toPublic(observation['value'], []));
+        const right = H.deserialize(c.orderBound);
+        const name = ({ __lt__: 'Lt', __le__: 'Le', __gt__: 'Gt', __ge__: 'Ge' } as const)[c.orderRelation];
+        const relation = tr.quiet(() => tr.unwrap(Reflect.get(sj, name))) as (a: unknown, b: unknown) => unknown;
+        const expected = c.op === 'truthy';
+        const actual = tr.quiet(() => relation(deepUnwrap(left), tr.unwrap(right)) === sj.S.true);
+        if (passing && actual !== expected) throw new P.Unprintable(`the printed result differs (${String(actual)})`);
+        p.count(left);
+        p.count(right);
+        const lhs = p.expr(left);
+        body = p.finish([...p.lines, `expect(${p.importName('checks', 'ordered')}(${P.quote(name)}, ${lhs}, ${p.expr(right)})).toBe(${expected});`]);
       } else if (libraryError) {
         if (passing) throw new P.Unprintable('an error for a passing case');
         const r = new P.ResultOf(thrown.node);
@@ -849,6 +866,7 @@ it('converts the corpora', async () => {
             if (!(value instanceof sj.Expr)) throw new P.Unprintable(`printed with ${post}`);
             check = flag((b) => `${cls('isInstance')}(${b}, ${P.quote(name)})`, (v) => tr.quiet(() => sj.isInstance(v as never, name)));
           } else switch (post) {
+            case 'sum-squares': check = { call: (e) => `sympyStr(${p.importName('checks', 'sumOfSquares')}(pyItems(${e})))`, actual: () => helpers.sympyStr(tr.quiet(() => sumOfSquares(helpers.pyItems(value)))), expected: c.expected }; break;
             case 'iterated-length': check = { call: (e) => `pyItems(${e}).length`, actual: () => helpers.pyItems(value).length, expected: Number(c.expected) }; break;
             case 'positive-length': check = { call: (e) => `pyLen(${e}) > 0`, actual: () => helpers.pyLen(value) > 0, expected: truth() }; break;
             case 'sorted': check = { call: (e) => `sympyStr(pySorted(${e})${q(ks)})`, actual: () => helpers.sympyStr(helpers.pySorted(value), ks), expected: c.expected }; break;
@@ -895,7 +913,7 @@ it('converts the corpora', async () => {
             }
             default: throw new P.Unprintable(`printed with ${post}`);
           }
-          const HELPERS: Readonly<Record<string, string[]>> = { str: ['pyStr'], repr: ['pyRepr'], len: ['pyLen'], 'positive-length': ['pyLen'], 'str-items': ['strItems'],
+          const HELPERS: Readonly<Record<string, string[]>> = { 'sum-squares': ['pyItems'], str: ['pyStr'], repr: ['pyRepr'], len: ['pyLen'], 'positive-length': ['pyLen'], 'str-items': ['strItems'],
             list: ['pyItems'], tuple: ['pyItems'], 'iterated-length': ['pyItems'], sorted: ['pySorted'], set: ['pySet', 'sympyMatches'], dict: ['pyDict', 'sympyMatches'] };
           for (const h of HELPERS[post] ?? []) p.helpers.add(h);
         } else if (byValue) {

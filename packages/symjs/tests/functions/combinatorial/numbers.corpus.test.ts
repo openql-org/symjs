@@ -3405,11 +3405,11 @@ describe("sympy/functions/combinatorial/tests/test_comb_factorials.py", () => {
   });
   it("test_factorial:241", () => {
     const n = new Sym('n', { integer: true });
-    expect(fn('factorial', [n]).func === factorial).toBe(true);
+    expect(Object.is(fn('factorial', [n]).func, factorial)).toBe(true);
   });
   it("test_factorial:242", () => {
     const n = new Sym('n', { integer: true });
-    expect(fn('factorial', [new Mul([rational(2), n])]).func === factorial).toBe(true);
+    expect(Object.is(fn('factorial', [new Mul([rational(2), n])]).func, factorial)).toBe(true);
   });
   it("test_factorial:244", () => {
     const x = new Sym('x');
@@ -3853,7 +3853,7 @@ describe("sympy/functions/combinatorial/tests/test_comb_factorials.py", () => {
   });
   it("test_binomial:439", () => {
     const n = new Sym('n', { integer: true });
-    expect(fn('binomial', [n, rational(3)]).func === binomial).toBe(true);
+    expect(Object.is(fn('binomial', [n, rational(3)]).func, binomial)).toBe(true);
   });
   it("test_binomial:440", () => {
     const n = new Sym('n', { integer: true });
@@ -3865,11 +3865,11 @@ describe("sympy/functions/combinatorial/tests/test_comb_factorials.py", () => {
   });
   it("test_binomial:442", () => {
     const n = new Sym('n', { integer: true });
-    expect(fn('binomial', [n, n]).func === binomial).toBe(true);
+    expect(Object.is(fn('binomial', [n, n]).func, binomial)).toBe(true);
   });
   it("test_binomial:443", () => {
     const n = new Sym('n', { integer: true });
-    expect(fn('binomial', [n, new Add([rational(1), n])]).func === binomial).toBe(true);
+    expect(Object.is(fn('binomial', [n, new Add([rational(1), n])]).func, binomial)).toBe(true);
   });
   it("test_binomial:444", () => {
     const kp = new Sym('kp', { integer: true, positive: true });
@@ -3882,32 +3882,32 @@ describe("sympy/functions/combinatorial/tests/test_comb_factorials.py", () => {
   it("test_binomial:446", () => {
     const n = new Sym('n', { integer: true });
     const u = new Sym('u', { negative: true });
-    expect(fn('binomial', [n, u]).func === binomial).toBe(true);
+    expect(Object.is(fn('binomial', [n, u]).func, binomial)).toBe(true);
   });
   it("test_binomial:447", () => {
     const kp = new Sym('kp', { integer: true, positive: true });
     const u = new Sym('u', { negative: true });
-    expect(fn('binomial', [kp, u]).func === binomial).toBe(true);
+    expect(Object.is(fn('binomial', [kp, u]).func, binomial)).toBe(true);
   });
   it("test_binomial:448", () => {
     const n = new Sym('n', { integer: true });
     const p = new Sym('p', { positive: true });
-    expect(fn('binomial', [n, p]).func === binomial).toBe(true);
+    expect(Object.is(fn('binomial', [n, p]).func, binomial)).toBe(true);
   });
   it("test_binomial:449", () => {
     const n = new Sym('n', { integer: true });
     const k = new Sym('k', { integer: true });
-    expect(fn('binomial', [n, k]).func === binomial).toBe(true);
+    expect(Object.is(fn('binomial', [n, k]).func, binomial)).toBe(true);
   });
   it("test_binomial:450", () => {
     const n = new Sym('n', { integer: true });
     const p = new Sym('p', { positive: true });
-    expect(fn('binomial', [n, new Add([n, p])]).func === binomial).toBe(true);
+    expect(Object.is(fn('binomial', [n, new Add([n, p])]).func, binomial)).toBe(true);
   });
   it("test_binomial:451", () => {
     const kp = new Sym('kp', { integer: true, positive: true });
     const p = new Sym('p', { positive: true });
-    expect(fn('binomial', [kp, new Add([p, kp])]).func === binomial).toBe(true);
+    expect(Object.is(fn('binomial', [kp, new Add([p, kp])]).func, binomial)).toBe(true);
   });
   it("test_binomial:453", () => {
     const n = new Sym('n', { integer: true });
@@ -4073,7 +4073,7 @@ describe("sympy/functions/combinatorial/tests/test_comb_factorials.py", () => {
   it("test_binomial:501", () => {
     const nt = new Sym('nt', { integer: false });
     const kt = new Sym('kt', { integer: false });
-    expect(fn('binomial', [nt, kt]).func === binomial).toBe(true);
+    expect(Object.is(fn('binomial', [nt, kt]).func, binomial)).toBe(true);
   });
   it("test_binomial:502", () => {
     const nt = new Sym('nt', { integer: false });
@@ -17186,7 +17186,7 @@ describe("sympy/functions/elementary/tests/test_integers.py", () => {
   });
   it("test_floor:74", () => {
     const i = new Sym('i', { imaginary: true });
-    expect(fn('floor', [i]).func === floor).toBe(true);
+    expect(Object.is(fn('floor', [i]).func, floor)).toBe(true);
   });
   it("test_floor:74 (2)", () => {
     const i = new Sym('i', { imaginary: true });
@@ -17702,7 +17702,7 @@ describe("sympy/functions/elementary/tests/test_integers.py", () => {
   });
   it("test_ceiling:273", () => {
     const i = new Sym('i', { imaginary: true });
-    expect(fn('ceiling', [i]).func === ceiling).toBe(true);
+    expect(Object.is(fn('ceiling', [i]).func, ceiling)).toBe(true);
   });
   it("test_ceiling:273 (2)", () => {
     const i = new Sym('i', { imaginary: true });

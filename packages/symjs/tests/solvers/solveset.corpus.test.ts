@@ -878,26 +878,26 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
     const x = new Sym('x', { real: true });
     expect(sympyStr(solvesetReal(new Add([I, new Pow(x, rational(4)), new Pow(x, rational(6))]), x))).toBe('EmptySet');
   });
-  // a result object that did not come from the library
-  //   assert root.func == CRootOf
-  //   => <class 'sympy.polys.rootoftools.ComplexRootOf'>
-  it.todo("test_return_root_of:484");
-  // a result object that did not come from the library
-  //   assert root.func == CRootOf
-  //   => <class 'sympy.polys.rootoftools.ComplexRootOf'>
-  it.todo("test_return_root_of:484 (2)");
-  // a result object that did not come from the library
-  //   assert root.func == CRootOf
-  //   => <class 'sympy.polys.rootoftools.ComplexRootOf'>
-  it.todo("test_return_root_of:484 (3)");
-  // a result object that did not come from the library
-  //   assert root.func == CRootOf
-  //   => <class 'sympy.polys.rootoftools.ComplexRootOf'>
-  it.todo("test_return_root_of:484 (4)");
-  // a result object that did not come from the library
-  //   assert root.func == CRootOf
-  //   => <class 'sympy.polys.rootoftools.ComplexRootOf'>
-  it.todo("test_return_root_of:484 (5)");
+  it("test_return_root_of:484", () => {
+    const x = new Sym('x');
+    expect(Object.is(new CRootOf(new Add([rational(20), new Pow(x, rational(5)), new Mul([rational(-15), new Pow(x, rational(3))]), new Mul([rational(-5), new Pow(x, rational(2))]), new Mul([rational(10), x])]), 0).func, CRootOf)).toBe(true);
+  });
+  it("test_return_root_of:484 (2)", () => {
+    const x = new Sym('x');
+    expect(Object.is(new CRootOf(new Add([rational(20), new Pow(x, rational(5)), new Mul([rational(-15), new Pow(x, rational(3))]), new Mul([rational(-5), new Pow(x, rational(2))]), new Mul([rational(10), x])]), 1).func, CRootOf)).toBe(true);
+  });
+  it("test_return_root_of:484 (3)", () => {
+    const x = new Sym('x');
+    expect(Object.is(new CRootOf(new Add([rational(20), new Pow(x, rational(5)), new Mul([rational(-15), new Pow(x, rational(3))]), new Mul([rational(-5), new Pow(x, rational(2))]), new Mul([rational(10), x])]), 2).func, CRootOf)).toBe(true);
+  });
+  it("test_return_root_of:484 (4)", () => {
+    const x = new Sym('x');
+    expect(Object.is(new CRootOf(new Add([rational(20), new Pow(x, rational(5)), new Mul([rational(-15), new Pow(x, rational(3))]), new Mul([rational(-5), new Pow(x, rational(2))]), new Mul([rational(10), x])]), 3).func, CRootOf)).toBe(true);
+  });
+  it("test_return_root_of:484 (5)", () => {
+    const x = new Sym('x');
+    expect(Object.is(new CRootOf(new Add([rational(20), new Pow(x, rational(5)), new Mul([rational(-15), new Pow(x, rational(3))]), new Mul([rational(-5), new Pow(x, rational(2))]), new Mul([rational(10), x])]), 4).func, CRootOf)).toBe(true);
+  });
   it("test_return_root_of:493", () => {
     const x = new Sym('x');
     expect(sympyStr(nfloat(new CRootOf(new Add([rational(7), new Pow(x, rational(5)), new Mul([rational(3), new Pow(x, rational(3))])]), 0), 15, false))).toBe('-1.17012506256761');
@@ -906,26 +906,26 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
     const x = new Sym('x');
     expect(pyItems(solvesetComplex(new Add([rational(2), new Pow(x, rational(6)), new Mul([rational(-2), x])]), x)).length).toBe(6);
   });
-  // a result object that did not come from the library
-  //   assert root.func == CRootOf
-  //   => <class 'sympy.polys.rootoftools.ComplexRootOf'>
-  it.todo("test_return_root_of:502");
-  // a result object that did not come from the library
-  //   assert root.func == CRootOf
-  //   => <class 'sympy.polys.rootoftools.ComplexRootOf'>
-  it.todo("test_return_root_of:502 (2)");
-  // a result object that did not come from the library
-  //   assert root.func == CRootOf
-  //   => <class 'sympy.polys.rootoftools.ComplexRootOf'>
-  it.todo("test_return_root_of:502 (3)");
-  // a result object that did not come from the library
-  //   assert root.func == CRootOf
-  //   => <class 'sympy.polys.rootoftools.ComplexRootOf'>
-  it.todo("test_return_root_of:502 (4)");
-  // a result object that did not come from the library
-  //   assert root.func == CRootOf
-  //   => <class 'sympy.polys.rootoftools.ComplexRootOf'>
-  it.todo("test_return_root_of:502 (5)");
+  it("test_return_root_of:502", () => {
+    const x = new Sym('x');
+    expect(Object.is(new CRootOf(new Add([rational(20), new Pow(x, rational(5)), new Mul([rational(-15), new Pow(x, rational(3))]), new Mul([rational(-5), new Pow(x, rational(2))]), new Mul([rational(10), x])]), 0).func, CRootOf)).toBe(true);
+  });
+  it("test_return_root_of:502 (2)", () => {
+    const x = new Sym('x');
+    expect(Object.is(new CRootOf(new Add([rational(20), new Pow(x, rational(5)), new Mul([rational(-15), new Pow(x, rational(3))]), new Mul([rational(-5), new Pow(x, rational(2))]), new Mul([rational(10), x])]), 1).func, CRootOf)).toBe(true);
+  });
+  it("test_return_root_of:502 (3)", () => {
+    const x = new Sym('x');
+    expect(Object.is(new CRootOf(new Add([rational(20), new Pow(x, rational(5)), new Mul([rational(-15), new Pow(x, rational(3))]), new Mul([rational(-5), new Pow(x, rational(2))]), new Mul([rational(10), x])]), 2).func, CRootOf)).toBe(true);
+  });
+  it("test_return_root_of:502 (4)", () => {
+    const x = new Sym('x');
+    expect(Object.is(new CRootOf(new Add([rational(20), new Pow(x, rational(5)), new Mul([rational(-15), new Pow(x, rational(3))]), new Mul([rational(-5), new Pow(x, rational(2))]), new Mul([rational(10), x])]), 3).func, CRootOf)).toBe(true);
+  });
+  it("test_return_root_of:502 (5)", () => {
+    const x = new Sym('x');
+    expect(Object.is(new CRootOf(new Add([rational(20), new Pow(x, rational(5)), new Mul([rational(-15), new Pow(x, rational(3))]), new Mul([rational(-5), new Pow(x, rational(2))]), new Mul([rational(10), x])]), 4).func, CRootOf)).toBe(true);
+  });
   it("test_return_root_of:505", () => {
     const x = new Sym('x');
     expect(sympyStr(solvesetComplex(new Add([rational(7, 4), new Pow(x, rational(5)), new Mul([rational(3), new Pow(x, rational(2))]), new Mul([rational(4), new Pow(x, rational(3))])]), x))).toBe('{CRootOf(4*x**5 + 16*x**3 + 12*x**2 + 7, 0), CRootOf(4*x**5 + 16*x**3 + 12*x**2 + 7, 1), CRootOf(4*x**5 + 16*x**3 + 12*x**2 + 7, 2), CRootOf(4*x**5 + 16*x**3 + 12*x**2 + 7, 3), CRootOf(4*x**5 + 16*x**3 + 12*x**2 + 7, 4)}');

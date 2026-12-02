@@ -562,7 +562,7 @@ describe("sympy/concrete/tests/test_products.py", () => {
   });
   it("test_simple_products:203", () => {
     const n = new Sym('n', { integer: true });
-    expect(Product(rational(-1), [n, rational(1), oo]).func.prototype === Product.prototype).toBe(true);
+    expect(Object.is(Product(rational(-1), [n, rational(1), oo]).func, Product)).toBe(true);
   });
   it("test_multiple_products:207", () => {
     const x = new Sym('x', { integer: true });

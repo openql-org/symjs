@@ -329,7 +329,7 @@ describe("sympy/codegen/tests/test_cfunctions.py", () => {
   });
   it("test_isnan_isinf:177", () => {
     const x = new Sym('x');
-    expect(isinf(x).func === isinf).toBe(true);
+    expect(Object.is(isinf(x).func, isinf)).toBe(true);
   });
   it("test_isnan_isinf:178", () => {
     const x = new Sym('x');
@@ -347,7 +347,7 @@ describe("sympy/codegen/tests/test_cfunctions.py", () => {
   });
   it("test_isnan_isinf:185", () => {
     const x = new Sym('x');
-    expect(isnan(x).func === isnan).toBe(true);
+    expect(Object.is(isnan(x).func, isnan)).toBe(true);
   });
   it("test_isnan_isinf:186", () => {
     const x = new Sym('x');

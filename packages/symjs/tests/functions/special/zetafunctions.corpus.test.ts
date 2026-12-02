@@ -189,14 +189,14 @@ describe("sympy/functions/special/tests/test_zeta_functions.py", () => {
     expect(sympyStr(fn('zeta', [rational(7), rational(4)], { evaluate: true }))).toBe('-282251/279936 + zeta(7)');
   });
   it("test_zeta_eval:47", () => {
-    expect(fn('zeta', [rational(1, 2), rational(2)]).func === zeta).toBe(true);
+    expect(Object.is(fn('zeta', [rational(1, 2), rational(2)]).func, zeta)).toBe(true);
   });
   it("test_zeta_eval:48", () => {
     expect(sympyStr(expandFunc(fn('zeta', [rational(1, 2), rational(2)])))).toBe('zeta(1/2) - 1');
   });
   it("test_zeta_eval:49", () => {
     const x = new Sym('x');
-    expect(fn('zeta', [x, rational(3)]).func === zeta).toBe(true);
+    expect(Object.is(fn('zeta', [x, rational(3)]).func, zeta)).toBe(true);
   });
   it("test_zeta_eval:50", () => {
     const x = new Sym('x');

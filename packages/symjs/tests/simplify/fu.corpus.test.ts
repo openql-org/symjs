@@ -518,22 +518,22 @@ describe("sympy/simplify/tests/test_fu.py", () => {
     expect(sympyStr(fn('cos', [new Add([x, new Mul([rational(15), pi])])], { evaluate: true }))).toBe('-cos(x)');
   });
   it("test_TR3:74", () => {
-    expect(fn('cos', [new Mul([rational(3, 7), pi])], { evaluate: false }).func === sin).not.toBe(true);
+    expect(Object.is(fn('cos', [new Mul([rational(3, 7), pi])], { evaluate: false }).func, sin)).not.toBe(true);
   });
   it("test_TR3:74 (2)", () => {
-    expect(fn('sin', [new Mul([rational(3, 7), pi])], { evaluate: false }).func === cos).not.toBe(true);
+    expect(Object.is(fn('sin', [new Mul([rational(3, 7), pi])], { evaluate: false }).func, cos)).not.toBe(true);
   });
   it("test_TR3:74 (3)", () => {
-    expect(fn('tan', [new Mul([rational(3, 7), pi])], { evaluate: false }).func === cot).not.toBe(true);
+    expect(Object.is(fn('tan', [new Mul([rational(3, 7), pi])], { evaluate: false }).func, cot)).not.toBe(true);
   });
   it("test_TR3:74 (4)", () => {
-    expect(fn('cot', [new Mul([rational(3, 7), pi])], { evaluate: false }).func === tan).not.toBe(true);
+    expect(Object.is(fn('cot', [new Mul([rational(3, 7), pi])], { evaluate: false }).func, tan)).not.toBe(true);
   });
   it("test_TR3:74 (5)", () => {
-    expect(fn('csc', [new Mul([rational(3, 7), pi])], { evaluate: false }).func === sec).not.toBe(true);
+    expect(Object.is(fn('csc', [new Mul([rational(3, 7), pi])], { evaluate: false }).func, sec)).not.toBe(true);
   });
   it("test_TR3:74 (6)", () => {
-    expect(fn('sec', [new Mul([rational(3, 7), pi])], { evaluate: false }).func === csc).not.toBe(true);
+    expect(Object.is(fn('sec', [new Mul([rational(3, 7), pi])], { evaluate: false }).func, csc)).not.toBe(true);
   });
   it("test_TR3:78", () => {
     expect(sympyStr(fn('cos', [new Mul([new Mul([rational(9), pi]), new Pow(rational(22), rational(-1))])], { evaluate: false }).has(new Mul([rational(9), pi])))).toBe('True');

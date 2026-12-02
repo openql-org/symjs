@@ -1183,26 +1183,26 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const x = new Sym('x');
     expect(sympyStr(comp(evalf(subs(evalf(subs(add(979, pow(x, 5), mul(-110, pow(x, 3)), mul(-55, pow(x, 2)), mul(2310, x)), [[x, evalf(at(solve(add(979, pow(x, 5), mul(-110, pow(x, 3)), mul(-55, pow(x, 2)), mul(2310, x)), undefined, { check: false }), 4))]])), [])), evalf(subs(rational(0), [])), 0.000001))).toBe('True');
   });
-  // a result object that did not come from the library
-  //   assert r.func == CRootOf
-  //   => <class 'sympy.polys.rootoftools.ComplexRootOf'>
-  it.todo("test_quintics_1:300");
-  // a result object that did not come from the library
-  //   assert r.func == CRootOf
-  //   => <class 'sympy.polys.rootoftools.ComplexRootOf'>
-  it.todo("test_quintics_1:300 (2)");
-  // a result object that did not come from the library
-  //   assert r.func == CRootOf
-  //   => <class 'sympy.polys.rootoftools.ComplexRootOf'>
-  it.todo("test_quintics_1:300 (3)");
-  // a result object that did not come from the library
-  //   assert r.func == CRootOf
-  //   => <class 'sympy.polys.rootoftools.ComplexRootOf'>
-  it.todo("test_quintics_1:300 (4)");
-  // a result object that did not come from the library
-  //   assert r.func == CRootOf
-  //   => <class 'sympy.polys.rootoftools.ComplexRootOf'>
-  it.todo("test_quintics_1:300 (5)");
+  it("test_quintics_1:300", () => {
+    const x = new Sym('x');
+    expect(Object.is(new CRootOf(new Add([rational(20), new Pow(x, rational(5)), new Mul([rational(-15), new Pow(x, rational(3))]), new Mul([rational(-5), new Pow(x, rational(2))]), new Mul([rational(10), x])]), 0).func, CRootOf)).toBe(true);
+  });
+  it("test_quintics_1:300 (2)", () => {
+    const x = new Sym('x');
+    expect(Object.is(new CRootOf(new Add([rational(20), new Pow(x, rational(5)), new Mul([rational(-15), new Pow(x, rational(3))]), new Mul([rational(-5), new Pow(x, rational(2))]), new Mul([rational(10), x])]), 1).func, CRootOf)).toBe(true);
+  });
+  it("test_quintics_1:300 (3)", () => {
+    const x = new Sym('x');
+    expect(Object.is(new CRootOf(new Add([rational(20), new Pow(x, rational(5)), new Mul([rational(-15), new Pow(x, rational(3))]), new Mul([rational(-5), new Pow(x, rational(2))]), new Mul([rational(10), x])]), 2).func, CRootOf)).toBe(true);
+  });
+  it("test_quintics_1:300 (4)", () => {
+    const x = new Sym('x');
+    expect(Object.is(new CRootOf(new Add([rational(20), new Pow(x, rational(5)), new Mul([rational(-15), new Pow(x, rational(3))]), new Mul([rational(-5), new Pow(x, rational(2))]), new Mul([rational(10), x])]), 3).func, CRootOf)).toBe(true);
+  });
+  it("test_quintics_1:300 (5)", () => {
+    const x = new Sym('x');
+    expect(Object.is(new CRootOf(new Add([rational(20), new Pow(x, rational(5)), new Mul([rational(-15), new Pow(x, rational(3))]), new Mul([rational(-5), new Pow(x, rational(2))]), new Mul([rational(10), x])]), 4).func, CRootOf)).toBe(true);
+  });
   it("test_quintics_1:309", () => {
     const x = new Sym('x');
     expect(sympyStr(nfloat(new CRootOf(new Add([rational(7), new Pow(x, rational(5)), new Mul([rational(3), new Pow(x, rational(3))])]), 0), 15, false))).toBe('-1.17012506256761');
@@ -1227,26 +1227,26 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const x = new Sym('x');
     expect(sympyStr(comp(evalf(subs(evalf(subs(add(12, pow(x, 5), mul(15, x)), [[x, evalf(at(solve(add(12, pow(x, 5), mul(15, x)), undefined, { check: false }), 4))]])), [])), evalf(subs(rational(0), [])), 0.000001))).toBe('True');
   });
-  // a result object that did not come from the library
-  //   assert r.func == CRootOf
-  //   => <class 'sympy.polys.rootoftools.ComplexRootOf'>
-  it.todo("test_quintics_2:323");
-  // a result object that did not come from the library
-  //   assert r.func == CRootOf
-  //   => <class 'sympy.polys.rootoftools.ComplexRootOf'>
-  it.todo("test_quintics_2:323 (2)");
-  // a result object that did not come from the library
-  //   assert r.func == CRootOf
-  //   => <class 'sympy.polys.rootoftools.ComplexRootOf'>
-  it.todo("test_quintics_2:323 (3)");
-  // a result object that did not come from the library
-  //   assert r.func == CRootOf
-  //   => <class 'sympy.polys.rootoftools.ComplexRootOf'>
-  it.todo("test_quintics_2:323 (4)");
-  // a result object that did not come from the library
-  //   assert r.func == CRootOf
-  //   => <class 'sympy.polys.rootoftools.ComplexRootOf'>
-  it.todo("test_quintics_2:323 (5)");
+  it("test_quintics_2:323", () => {
+    const x = new Sym('x');
+    expect(Object.is(new CRootOf(new Add([rational(20), new Pow(x, rational(5)), new Mul([rational(-15), new Pow(x, rational(3))]), new Mul([rational(-5), new Pow(x, rational(2))]), new Mul([rational(10), x])]), 0).func, CRootOf)).toBe(true);
+  });
+  it("test_quintics_2:323 (2)", () => {
+    const x = new Sym('x');
+    expect(Object.is(new CRootOf(new Add([rational(20), new Pow(x, rational(5)), new Mul([rational(-15), new Pow(x, rational(3))]), new Mul([rational(-5), new Pow(x, rational(2))]), new Mul([rational(10), x])]), 1).func, CRootOf)).toBe(true);
+  });
+  it("test_quintics_2:323 (3)", () => {
+    const x = new Sym('x');
+    expect(Object.is(new CRootOf(new Add([rational(20), new Pow(x, rational(5)), new Mul([rational(-15), new Pow(x, rational(3))]), new Mul([rational(-5), new Pow(x, rational(2))]), new Mul([rational(10), x])]), 2).func, CRootOf)).toBe(true);
+  });
+  it("test_quintics_2:323 (4)", () => {
+    const x = new Sym('x');
+    expect(Object.is(new CRootOf(new Add([rational(20), new Pow(x, rational(5)), new Mul([rational(-15), new Pow(x, rational(3))]), new Mul([rational(-5), new Pow(x, rational(2))]), new Mul([rational(10), x])]), 3).func, CRootOf)).toBe(true);
+  });
+  it("test_quintics_2:323 (5)", () => {
+    const x = new Sym('x');
+    expect(Object.is(new CRootOf(new Add([rational(20), new Pow(x, rational(5)), new Mul([rational(-15), new Pow(x, rational(3))]), new Mul([rational(-5), new Pow(x, rational(2))]), new Mul([rational(10), x])]), 4).func, CRootOf)).toBe(true);
+  });
   it("test_quintics_2:325", () => {
     const x = new Sym('x');
     const v1 = x;

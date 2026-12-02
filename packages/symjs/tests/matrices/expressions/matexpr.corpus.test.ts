@@ -1369,7 +1369,7 @@ describe("sympy/matrices/expressions/tests/test_matexpr.py", () => {
     expect(sympyStr(Relational(new MatrixSymbol('A', rational(3), rational(1)), new MatrixSymbol('B', rational(2), rational(1)), '==', { evaluate: true }))).toBe('False');
   });
   it("test_issue_7842:401", () => {
-    expect(Relational(MatrixElement(new MatrixSymbol('A', rational(3), rational(1)), rational(1), rational(0)), MatrixElement(new MatrixSymbol('B', rational(2), rational(1)), rational(1), rational(0)), '==', { evaluate: false }).func === Eq).toBe(true);
+    expect(Object.is(Relational(MatrixElement(new MatrixSymbol('A', rational(3), rational(1)), rational(1), rational(0)), MatrixElement(new MatrixSymbol('B', rational(2), rational(1)), rational(1), rational(0)), '==', { evaluate: false }).func, Eq)).toBe(true);
   });
   it("test_issue_7842:404", () => {
     expect(sympyStr(Relational(ZeroMatrix(rational(2), rational(3)), ZeroMatrix(rational(2), rational(3)), '==', { evaluate: true }))).toBe('True');

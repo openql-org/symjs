@@ -286,118 +286,174 @@ describe("sympy/polys/tests/test_fields.py", () => {
     const v1 = new FracField([x], ZZ.polyRing(a, b), 'lex');
     expect(sympyStr(v1['new'](v1.ring.fromExpr(new Add([a, b])), v1.ring.fromExpr(rational(1))).denom)).toBe('1');
   });
-  // no adapter for the operator <
-  //   assert F(1) < 1/x < 1/x**2 < 1/x**3
-  //   => True
-  it.todo("test_FracElement__lt_le_gt_ge__:163");
-  // no adapter for the operator <
-  //   assert F(1) < 1/x < 1/x**2 < 1/x**3
-  //   => True
-  it.todo("test_FracElement__lt_le_gt_ge__:163 (2)");
-  // no adapter for the operator <
-  //   assert F(1) < 1/x < 1/x**2 < 1/x**3
-  //   => True
-  it.todo("test_FracElement__lt_le_gt_ge__:163 (3)");
-  // no adapter for the operator <=
-  //   assert F(1) <= 1/x <= 1/x**2 <= 1/x**3
-  //   => True
-  it.todo("test_FracElement__lt_le_gt_ge__:164");
-  // no adapter for the operator <=
-  //   assert F(1) <= 1/x <= 1/x**2 <= 1/x**3
-  //   => True
-  it.todo("test_FracElement__lt_le_gt_ge__:164 (2)");
-  // no adapter for the operator <=
-  //   assert F(1) <= 1/x <= 1/x**2 <= 1/x**3
-  //   => True
-  it.todo("test_FracElement__lt_le_gt_ge__:164 (3)");
-  // no adapter for the operator <
-  //   assert -7/x < 1/x < 3/x < y/x < 1/x**2
-  //   => True
-  it.todo("test_FracElement__lt_le_gt_ge__:166");
-  // no adapter for the operator <
-  //   assert -7/x < 1/x < 3/x < y/x < 1/x**2
-  //   => True
-  it.todo("test_FracElement__lt_le_gt_ge__:166 (2)");
-  // no adapter for the operator <
-  //   assert -7/x < 1/x < 3/x < y/x < 1/x**2
-  //   => True
-  it.todo("test_FracElement__lt_le_gt_ge__:166 (3)");
-  // no adapter for the operator <
-  //   assert -7/x < 1/x < 3/x < y/x < 1/x**2
-  //   => True
-  it.todo("test_FracElement__lt_le_gt_ge__:166 (4)");
-  // no adapter for the operator <=
-  //   assert -7/x <= 1/x <= 3/x <= y/x <= 1/x**2
-  //   => True
-  it.todo("test_FracElement__lt_le_gt_ge__:167");
-  // no adapter for the operator <=
-  //   assert -7/x <= 1/x <= 3/x <= y/x <= 1/x**2
-  //   => True
-  it.todo("test_FracElement__lt_le_gt_ge__:167 (2)");
-  // no adapter for the operator <=
-  //   assert -7/x <= 1/x <= 3/x <= y/x <= 1/x**2
-  //   => True
-  it.todo("test_FracElement__lt_le_gt_ge__:167 (3)");
-  // no adapter for the operator <=
-  //   assert -7/x <= 1/x <= 3/x <= y/x <= 1/x**2
-  //   => True
-  it.todo("test_FracElement__lt_le_gt_ge__:167 (4)");
-  // no adapter for the operator >
-  //   assert 1/x**3 > 1/x**2 > 1/x > F(1)
-  //   => True
-  it.todo("test_FracElement__lt_le_gt_ge__:169");
-  // no adapter for the operator >
-  //   assert 1/x**3 > 1/x**2 > 1/x > F(1)
-  //   => True
-  it.todo("test_FracElement__lt_le_gt_ge__:169 (2)");
-  // no adapter for the operator >
-  //   assert 1/x**3 > 1/x**2 > 1/x > F(1)
-  //   => True
-  it.todo("test_FracElement__lt_le_gt_ge__:169 (3)");
-  // no adapter for the operator >=
-  //   assert 1/x**3 >= 1/x**2 >= 1/x >= F(1)
-  //   => True
-  it.todo("test_FracElement__lt_le_gt_ge__:170");
-  // no adapter for the operator >=
-  //   assert 1/x**3 >= 1/x**2 >= 1/x >= F(1)
-  //   => True
-  it.todo("test_FracElement__lt_le_gt_ge__:170 (2)");
-  // no adapter for the operator >=
-  //   assert 1/x**3 >= 1/x**2 >= 1/x >= F(1)
-  //   => True
-  it.todo("test_FracElement__lt_le_gt_ge__:170 (3)");
-  // no adapter for the operator >
-  //   assert 1/x**2 > y/x > 3/x > 1/x > -7/x
-  //   => True
-  it.todo("test_FracElement__lt_le_gt_ge__:172");
-  // no adapter for the operator >
-  //   assert 1/x**2 > y/x > 3/x > 1/x > -7/x
-  //   => True
-  it.todo("test_FracElement__lt_le_gt_ge__:172 (2)");
-  // no adapter for the operator >
-  //   assert 1/x**2 > y/x > 3/x > 1/x > -7/x
-  //   => True
-  it.todo("test_FracElement__lt_le_gt_ge__:172 (3)");
-  // no adapter for the operator >
-  //   assert 1/x**2 > y/x > 3/x > 1/x > -7/x
-  //   => True
-  it.todo("test_FracElement__lt_le_gt_ge__:172 (4)");
-  // no adapter for the operator >=
-  //   assert 1/x**2 >= y/x >= 3/x >= 1/x >= -7/x
-  //   => True
-  it.todo("test_FracElement__lt_le_gt_ge__:173");
-  // no adapter for the operator >=
-  //   assert 1/x**2 >= y/x >= 3/x >= 1/x >= -7/x
-  //   => True
-  it.todo("test_FracElement__lt_le_gt_ge__:173 (2)");
-  // no adapter for the operator >=
-  //   assert 1/x**2 >= y/x >= 3/x >= 1/x >= -7/x
-  //   => True
-  it.todo("test_FracElement__lt_le_gt_ge__:173 (3)");
-  // no adapter for the operator >=
-  //   assert 1/x**2 >= y/x >= 3/x >= 1/x >= -7/x
-  //   => True
-  it.todo("test_FracElement__lt_le_gt_ge__:173 (4)");
+  it("test_FracElement__lt_le_gt_ge__:163", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new FracField([x, y], ZZ, 'lex');
+    const v2 = new FracField([x, y], ZZ, 'lex');
+    expect(sympyStr(v1['new'](v1.ring.fromExpr(rational(1)), v1.ring.fromExpr(rational(1))).lt(v2['new'](v2.ring.fromExpr(rational(1)), v2.ring.fromExpr(x))))).toBe('True');
+  });
+  it("test_FracElement__lt_le_gt_ge__:163 (2)", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new FracField([x, y], ZZ, 'lex');
+    const v2 = new FracField([x, y], ZZ, 'lex');
+    expect(sympyStr(v1['new'](v1.ring.fromExpr(rational(1)), v1.ring.fromExpr(x)).lt(v2['new'](v2.ring.fromExpr(rational(1)), v2.ring.fromExpr(new Pow(x, rational(2))))))).toBe('True');
+  });
+  it("test_FracElement__lt_le_gt_ge__:163 (3)", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new FracField([x, y], ZZ, 'lex');
+    const v2 = new FracField([x, y], ZZ, 'lex');
+    expect(sympyStr(v1['new'](v1.ring.fromExpr(rational(1)), v1.ring.fromExpr(new Pow(x, rational(2)))).lt(v2['new'](v2.ring.fromExpr(rational(1)), v2.ring.fromExpr(new Pow(x, rational(3))))))).toBe('True');
+  });
+  it("test_FracElement__lt_le_gt_ge__:164", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new FracField([x, y], ZZ, 'lex');
+    const v2 = new FracField([x, y], ZZ, 'lex');
+    expect(sympyStr(v1['new'](v1.ring.fromExpr(rational(1)), v1.ring.fromExpr(rational(1))).le(v2['new'](v2.ring.fromExpr(rational(1)), v2.ring.fromExpr(x))))).toBe('True');
+  });
+  it("test_FracElement__lt_le_gt_ge__:164 (2)", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new FracField([x, y], ZZ, 'lex');
+    const v2 = new FracField([x, y], ZZ, 'lex');
+    expect(sympyStr(v1['new'](v1.ring.fromExpr(rational(1)), v1.ring.fromExpr(x)).le(v2['new'](v2.ring.fromExpr(rational(1)), v2.ring.fromExpr(new Pow(x, rational(2))))))).toBe('True');
+  });
+  it("test_FracElement__lt_le_gt_ge__:164 (3)", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new FracField([x, y], ZZ, 'lex');
+    const v2 = new FracField([x, y], ZZ, 'lex');
+    expect(sympyStr(v1['new'](v1.ring.fromExpr(rational(1)), v1.ring.fromExpr(new Pow(x, rational(2)))).le(v2['new'](v2.ring.fromExpr(rational(1)), v2.ring.fromExpr(new Pow(x, rational(3))))))).toBe('True');
+  });
+  it("test_FracElement__lt_le_gt_ge__:166", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new FracField([x, y], ZZ, 'lex');
+    const v2 = new FracField([x, y], ZZ, 'lex');
+    expect(sympyStr(v1['new'](v1.ring.fromExpr(rational(-7)), v1.ring.fromExpr(x)).lt(v2['new'](v2.ring.fromExpr(rational(1)), v2.ring.fromExpr(x))))).toBe('True');
+  });
+  it("test_FracElement__lt_le_gt_ge__:166 (2)", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new FracField([x, y], ZZ, 'lex');
+    const v2 = new FracField([x, y], ZZ, 'lex');
+    expect(sympyStr(v1['new'](v1.ring.fromExpr(rational(1)), v1.ring.fromExpr(x)).lt(v2['new'](v2.ring.fromExpr(rational(3)), v2.ring.fromExpr(x))))).toBe('True');
+  });
+  it("test_FracElement__lt_le_gt_ge__:166 (3)", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new FracField([x, y], ZZ, 'lex');
+    const v2 = new FracField([x, y], ZZ, 'lex');
+    expect(sympyStr(v1['new'](v1.ring.fromExpr(rational(3)), v1.ring.fromExpr(x)).lt(v2['new'](v2.ring.fromExpr(y), v2.ring.fromExpr(x))))).toBe('True');
+  });
+  it("test_FracElement__lt_le_gt_ge__:166 (4)", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new FracField([x, y], ZZ, 'lex');
+    const v2 = new FracField([x, y], ZZ, 'lex');
+    expect(sympyStr(v1['new'](v1.ring.fromExpr(y), v1.ring.fromExpr(x)).lt(v2['new'](v2.ring.fromExpr(rational(1)), v2.ring.fromExpr(new Pow(x, rational(2))))))).toBe('True');
+  });
+  it("test_FracElement__lt_le_gt_ge__:167", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new FracField([x, y], ZZ, 'lex');
+    const v2 = new FracField([x, y], ZZ, 'lex');
+    expect(sympyStr(v1['new'](v1.ring.fromExpr(rational(-7)), v1.ring.fromExpr(x)).le(v2['new'](v2.ring.fromExpr(rational(1)), v2.ring.fromExpr(x))))).toBe('True');
+  });
+  it("test_FracElement__lt_le_gt_ge__:167 (2)", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new FracField([x, y], ZZ, 'lex');
+    const v2 = new FracField([x, y], ZZ, 'lex');
+    expect(sympyStr(v1['new'](v1.ring.fromExpr(rational(1)), v1.ring.fromExpr(x)).le(v2['new'](v2.ring.fromExpr(rational(3)), v2.ring.fromExpr(x))))).toBe('True');
+  });
+  it("test_FracElement__lt_le_gt_ge__:167 (3)", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new FracField([x, y], ZZ, 'lex');
+    const v2 = new FracField([x, y], ZZ, 'lex');
+    expect(sympyStr(v1['new'](v1.ring.fromExpr(rational(3)), v1.ring.fromExpr(x)).le(v2['new'](v2.ring.fromExpr(y), v2.ring.fromExpr(x))))).toBe('True');
+  });
+  it("test_FracElement__lt_le_gt_ge__:167 (4)", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new FracField([x, y], ZZ, 'lex');
+    const v2 = new FracField([x, y], ZZ, 'lex');
+    expect(sympyStr(v1['new'](v1.ring.fromExpr(y), v1.ring.fromExpr(x)).le(v2['new'](v2.ring.fromExpr(rational(1)), v2.ring.fromExpr(new Pow(x, rational(2))))))).toBe('True');
+  });
+  it("test_FracElement__lt_le_gt_ge__:169", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new FracField([x, y], ZZ, 'lex');
+    const v2 = new FracField([x, y], ZZ, 'lex');
+    expect(sympyStr(v1['new'](v1.ring.fromExpr(rational(1)), v1.ring.fromExpr(new Pow(x, rational(3)))).gt(v2['new'](v2.ring.fromExpr(rational(1)), v2.ring.fromExpr(new Pow(x, rational(2))))))).toBe('True');
+  });
+  it("test_FracElement__lt_le_gt_ge__:169 (2)", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new FracField([x, y], ZZ, 'lex');
+    const v2 = new FracField([x, y], ZZ, 'lex');
+    expect(sympyStr(v1['new'](v1.ring.fromExpr(rational(1)), v1.ring.fromExpr(new Pow(x, rational(2)))).gt(v2['new'](v2.ring.fromExpr(rational(1)), v2.ring.fromExpr(x))))).toBe('True');
+  });
+  it("test_FracElement__lt_le_gt_ge__:169 (3)", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new FracField([x, y], ZZ, 'lex');
+    const v2 = new FracField([x, y], ZZ, 'lex');
+    expect(sympyStr(v1['new'](v1.ring.fromExpr(rational(1)), v1.ring.fromExpr(x)).gt(v2['new'](v2.ring.fromExpr(rational(1)), v2.ring.fromExpr(rational(1)))))).toBe('True');
+  });
+  it("test_FracElement__lt_le_gt_ge__:170", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new FracField([x, y], ZZ, 'lex');
+    const v2 = new FracField([x, y], ZZ, 'lex');
+    expect(sympyStr(v1['new'](v1.ring.fromExpr(rational(1)), v1.ring.fromExpr(new Pow(x, rational(3)))).ge(v2['new'](v2.ring.fromExpr(rational(1)), v2.ring.fromExpr(new Pow(x, rational(2))))))).toBe('True');
+  });
+  it("test_FracElement__lt_le_gt_ge__:170 (2)", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new FracField([x, y], ZZ, 'lex');
+    const v2 = new FracField([x, y], ZZ, 'lex');
+    expect(sympyStr(v1['new'](v1.ring.fromExpr(rational(1)), v1.ring.fromExpr(new Pow(x, rational(2)))).ge(v2['new'](v2.ring.fromExpr(rational(1)), v2.ring.fromExpr(x))))).toBe('True');
+  });
+  it("test_FracElement__lt_le_gt_ge__:170 (3)", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new FracField([x, y], ZZ, 'lex');
+    const v2 = new FracField([x, y], ZZ, 'lex');
+    expect(sympyStr(v1['new'](v1.ring.fromExpr(rational(1)), v1.ring.fromExpr(x)).ge(v2['new'](v2.ring.fromExpr(rational(1)), v2.ring.fromExpr(rational(1)))))).toBe('True');
+  });
+  it("test_FracElement__lt_le_gt_ge__:172", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new FracField([x, y], ZZ, 'lex');
+    const v2 = new FracField([x, y], ZZ, 'lex');
+    expect(sympyStr(v1['new'](v1.ring.fromExpr(rational(1)), v1.ring.fromExpr(new Pow(x, rational(2)))).gt(v2['new'](v2.ring.fromExpr(y), v2.ring.fromExpr(x))))).toBe('True');
+  });
+  it("test_FracElement__lt_le_gt_ge__:172 (2)", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new FracField([x, y], ZZ, 'lex');
+    const v2 = new FracField([x, y], ZZ, 'lex');
+    expect(sympyStr(v1['new'](v1.ring.fromExpr(y), v1.ring.fromExpr(x)).gt(v2['new'](v2.ring.fromExpr(rational(3)), v2.ring.fromExpr(x))))).toBe('True');
+  });
+  it("test_FracElement__lt_le_gt_ge__:172 (3)", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new FracField([x, y], ZZ, 'lex');
+    const v2 = new FracField([x, y], ZZ, 'lex');
+    expect(sympyStr(v1['new'](v1.ring.fromExpr(rational(3)), v1.ring.fromExpr(x)).gt(v2['new'](v2.ring.fromExpr(rational(1)), v2.ring.fromExpr(x))))).toBe('True');
+  });
+  it("test_FracElement__lt_le_gt_ge__:172 (4)", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new FracField([x, y], ZZ, 'lex');
+    const v2 = new FracField([x, y], ZZ, 'lex');
+    expect(sympyStr(v1['new'](v1.ring.fromExpr(rational(1)), v1.ring.fromExpr(x)).gt(v2['new'](v2.ring.fromExpr(rational(-7)), v2.ring.fromExpr(x))))).toBe('True');
+  });
+  it("test_FracElement__lt_le_gt_ge__:173", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new FracField([x, y], ZZ, 'lex');
+    const v2 = new FracField([x, y], ZZ, 'lex');
+    expect(sympyStr(v1['new'](v1.ring.fromExpr(rational(1)), v1.ring.fromExpr(new Pow(x, rational(2)))).ge(v2['new'](v2.ring.fromExpr(y), v2.ring.fromExpr(x))))).toBe('True');
+  });
+  it("test_FracElement__lt_le_gt_ge__:173 (2)", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new FracField([x, y], ZZ, 'lex');
+    const v2 = new FracField([x, y], ZZ, 'lex');
+    expect(sympyStr(v1['new'](v1.ring.fromExpr(y), v1.ring.fromExpr(x)).ge(v2['new'](v2.ring.fromExpr(rational(3)), v2.ring.fromExpr(x))))).toBe('True');
+  });
+  it("test_FracElement__lt_le_gt_ge__:173 (3)", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new FracField([x, y], ZZ, 'lex');
+    const v2 = new FracField([x, y], ZZ, 'lex');
+    expect(sympyStr(v1['new'](v1.ring.fromExpr(rational(3)), v1.ring.fromExpr(x)).ge(v2['new'](v2.ring.fromExpr(rational(1)), v2.ring.fromExpr(x))))).toBe('True');
+  });
+  it("test_FracElement__lt_le_gt_ge__:173 (4)", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new FracField([x, y], ZZ, 'lex');
+    const v2 = new FracField([x, y], ZZ, 'lex');
+    expect(sympyStr(v1['new'](v1.ring.fromExpr(rational(1)), v1.ring.fromExpr(x)).ge(v2['new'](v2.ring.fromExpr(rational(-7)), v2.ring.fromExpr(x))))).toBe('True');
+  });
   it("test_FracElement___neg__:181", () => {
     const [x, y] = symbols('x y');
     const v1 = new FracField([x, y], QQ, 'lex');

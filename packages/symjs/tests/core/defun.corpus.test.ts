@@ -1481,7 +1481,7 @@ describe("sympy/core/tests/test_function.py", () => {
     expect(fn('sin', [rational(0)], { evaluate: false }).equals(rational(0))).toBe(false);
   });
   it("test_suppressed_evaluation:497", () => {
-    expect(fn('sin', [rational(0)], { evaluate: false }).func === sin).toBe(true);
+    expect(Object.is(fn('sin', [rational(0)], { evaluate: false }).func, sin)).toBe(true);
   });
   it("test_suppressed_evaluation:498", () => {
     expect(sympyStr(fn('sin', [rational(0)], { evaluate: false }).args, 't')).toBe('(0,)');

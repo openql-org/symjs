@@ -906,7 +906,7 @@ describe("sympy/functions/elementary/tests/test_complexes.py", () => {
   });
   it("test_Abs:387", () => {
     const [x, y] = symbols('x y');
-    expect(fn('sign', [new Mul([x, y])]).func === sign).toBe(true);
+    expect(Object.is(fn('sign', [new Mul([x, y])]).func, sign)).toBe(true);
   });
   it("test_Abs:388", () => {
     expect(sympyStr(abs(rational(0)))).toBe('0');
@@ -1502,7 +1502,7 @@ describe("sympy/functions/elementary/tests/test_complexes.py", () => {
     expect(equivalent(sympyStr(fn('arg', [new Add([new Mul([rational(-2), x, new AppliedUndef('f', [rational(0)])]), new Mul([rational(2), x, new Add([rational(-1), new AppliedUndef('f', [rational(0)])])])])], { evaluate: true })), 'arg(-x)', [x], { fn: 'arg', input: '2*x*(f(0) - 1) - 2*x*f(0)' })).toBe(true);
   });
   it("test_arg:663", () => {
-    expect(fn('arg', [new AppliedUndef('f', [rational(0)])], { evaluate: false }).func === arg).toBe(true);
+    expect(Object.is(fn('arg', [new AppliedUndef('f', [rational(0)])], { evaluate: false }).func, arg)).toBe(true);
   });
   it("test_arg:663 (2)", () => {
     expect(sympyStr(fn('arg', [new AppliedUndef('f', [rational(0)])], { evaluate: false }).args, 't')).toBe('(f(0),)');

@@ -1298,3 +1298,21 @@ export function labelHasDummy(series: plotting.BaseSeries): boolean {
 export function renderingItems(series: plotting.BaseSeries): Map<string, unknown> {
   return new Map(Object.entries(series.renderingKw));
 }
+
+/** test_diophantine's `a**2 + b**2 + c**2` of the items of a result (sum_of_three_squares, prime_as_sum_of_two_squares). */
+export function sumOfSquares(items: readonly unknown[]): sj.Expr {
+  return sj.add(...items.map((v) => {
+    if (typeof v !== 'bigint' && typeof v !== 'number' && !(v instanceof sj.Expr)) throw new TypeError('expected numbers');
+    return sj.pow(v, 2);
+  }));
+}
+
+/** Python's `a < b` (`<=`, `>`, `>=`) of a result that the library decides: `a <= randprime(a, b) < b`. */
+export function ordered(relation: 'Lt' | 'Le' | 'Gt' | 'Ge', a: unknown, b: unknown): boolean {
+  const operand = (v: unknown): sj.ExprLike => {
+    if (typeof v !== 'bigint' && typeof v !== 'number' && !(v instanceof sj.Expr)) throw new TypeError('expected a number');
+    return v;
+  };
+  const compare = { Lt: sj.Lt, Le: sj.Le, Gt: sj.Gt, Ge: sj.Ge }[relation];
+  return holds(compare(operand(a), operand(b)));
+}

@@ -10,7 +10,7 @@ import { at, defined, expectType, first, getOrThrow, pair } from '../core/guard'
 import { ordered } from '../core/match';
 import { gcd as igcd, lcm as ilcm } from '../core/numbers';
 import type { Expr, ExprLike } from '../core/nodes';
-import { ExtensionExpr, Float, Rational, S, Sym, impl } from '../core/nodes';
+import { ExtensionExpr, Float, Rational, S, Sym, impl, registerHead } from '../core/nodes';
 import { isReal, isZero } from '../core/assumptions';
 import { rel } from '../core/logic';
 import { isFinite, isImaginary } from '../core/public';
@@ -447,6 +447,7 @@ export function rootOf(f: ExprLike | Poly, index: number | Rational, opts: RootO
  * ```
  */
 export const CRootOf = callableClass(CRootOfNode, (f: ExprLike | Poly, index: number | Rational, opts: RootOfOptions = {}): Expr => rootOf(f, index, { radicals: false, ...opts }));
+registerHead(CRootOfNode, CRootOf);
 export type CRootOf = CRootOfNode;
 /**
  * Selects a real or complex root of a univariate polynomial by index.

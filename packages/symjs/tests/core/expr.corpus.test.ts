@@ -1009,7 +1009,7 @@ describe("sympy/core/tests/test_expr.py", () => {
   });
   it("test_relational:385", () => {
     const x = new Sym('x');
-    expect(Relational(new Add([I, x]), new Add([rational(2), I, x]), '<', { evaluate: false }).func === Lt).toBe(true);
+    expect(Object.is(Relational(new Add([I, x]), new Add([rational(2), I, x]), '<', { evaluate: false }).func, Lt)).toBe(true);
   });
   it("test_relational_assumptions:393", () => {
     const m1 = new Sym('m1', { nonnegative: false });

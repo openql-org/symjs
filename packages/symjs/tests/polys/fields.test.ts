@@ -296,3 +296,19 @@ it('converts powers of power and exponential generators (SymPy _rebuild_expr)', 
   const H = new FracField([parse('2**x')], ZZ);
   expect(H.fromExpr(parse('2**(-x)')).equals(at(H.gens, 0).pow(-1))).toBe(true);
 });
+
+it('orders fractions of a field by their sort keys (SymPy test_FracElement___lt_le_gt_ge__)', () => {
+  const [F, gens] = xfield('x y', ZZ);
+  const [x0, y0] = [at(gens, 0), at(gens, 1)];
+  const one = F.one;
+  const inv = (e: FracElement): FracElement => one.div(e) as FracElement;
+  expect(one.lt(inv(x0)) && inv(x0).lt(inv(x0.pow(2)))).toBe(true);
+  expect(one.le(inv(x0)) && inv(x0).le(inv(x0))).toBe(true);
+  expect(inv(x0.pow(2)).gt(inv(x0)) && inv(x0).ge(inv(x0)) && inv(x0).ge(one)).toBe(true);
+  expect(y0.div(x0).lt(inv(x0.pow(2)))).toBe(true);
+  expect(x0.sortKey()[0][0]).toBe(1);
+  const [G] = xfield('z', ZZ);
+  expect(() => x0.lt(G.one)).toThrow(TypeError);
+  // @ts-expect-error -- a number is not an element
+  expect(() => x0.lt(1)).toThrow(TypeError);
+});

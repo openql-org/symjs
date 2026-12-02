@@ -20,7 +20,7 @@ import type { Domain } from './domains';
 import { GaussianDomain } from './domains/gaussiandomains';
 import { lex } from './orderings';
 import type { MonomialOrdering } from './orderings';
-import { PolyElement, PolyRing, ringHooks, sring } from './rings';
+import { PolyElement, PolyRing, compareSortKeys, ringHooks, sring } from './rings';
 import type { DomainLike, OrderLike, RingSymbols, SringOptions } from './rings';
 import { sortGens } from './sympoly';
 
@@ -390,6 +390,56 @@ export class FracElement {
       ? this.numer.equals(other.numer) && this.denom.equals(other.denom)
       : this.denom.equals(1) && this.numer.equals(other);
   }
+  /**
+   * The key that orders fractions of a field: the sort key of the denominator, then that of the numerator.
+   *
+   * @returns The sort keys of the denominator and the numerator.
+   * @see SymPy `sympy.polys.fields.FracElement.sort_key`
+   */
+  sortKey(): [ReturnType<PolyElement['sortKey']>, ReturnType<PolyElement['sortKey']>] {
+    return [this.denom.sortKey(), this.numer.sortKey()];
+  }
+  /** The order of two elements of one field by their sort keys (SymPy `FracElement._cmp`). */
+  private compareTo(other: unknown): number {
+    if (!(other instanceof FracElement) || !this.field.equals(other.field)) throw new TypeError('fractions of different fields are not ordered');
+    return compareSortKeys(this.sortKey(), other.sortKey());
+  }
+  /**
+   * Tests whether this fraction comes before another of the field by their sort keys.
+   *
+   * @param other - A fraction of the same field.
+   * @returns Whether this sort key is smaller.
+   * @throws TypeError when the operands are not of one field.
+   * @see SymPy `sympy.polys.fields.FracElement.__lt__`
+   */
+  lt(other: FracElement): boolean { return this.compareTo(other) < 0; }
+  /**
+   * Tests whether this fraction comes before another of the field or is the same.
+   *
+   * @param other - A fraction of the same field.
+   * @returns Whether this sort key is not larger.
+   * @throws TypeError when the operands are not of one field.
+   * @see SymPy `sympy.polys.fields.FracElement.__le__`
+   */
+  le(other: FracElement): boolean { return this.compareTo(other) <= 0; }
+  /**
+   * Tests whether this fraction comes after another of the field by their sort keys.
+   *
+   * @param other - A fraction of the same field.
+   * @returns Whether this sort key is larger.
+   * @throws TypeError when the operands are not of one field.
+   * @see SymPy `sympy.polys.fields.FracElement.__gt__`
+   */
+  gt(other: FracElement): boolean { return this.compareTo(other) > 0; }
+  /**
+   * Tests whether this fraction comes after another of the field or is the same.
+   *
+   * @param other - A fraction of the same field.
+   * @returns Whether this sort key is not smaller.
+   * @throws TypeError when the operands are not of one field.
+   * @see SymPy `sympy.polys.fields.FracElement.__ge__`
+   */
+  ge(other: FracElement): boolean { return this.compareTo(other) >= 0; }
   /**
    * Formats this object as text.
    *

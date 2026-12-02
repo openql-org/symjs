@@ -618,7 +618,7 @@ describe("sympy/functions/special/tests/test_hyper.py", () => {
   });
   it("test_appellf1:379", () => {
     const [a, b1, b2, c] = symbols('a b1 b2 c');
-    expect(fn('appellf1', [a, b1, b2, c, rational(0), rational(0)], { evaluate: false }).func === appellf1).toBe(true);
+    expect(Object.is(fn('appellf1', [a, b1, b2, c, rational(0), rational(0)], { evaluate: false }).func, appellf1)).toBe(true);
   });
   it("test_appellf1:380", () => {
     const [a, b1, b2, c] = symbols('a b1 b2 c');

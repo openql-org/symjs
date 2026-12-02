@@ -602,54 +602,54 @@ describe("sympy/polys/tests/test_rings.py", () => {
     const [x, y, t] = symbols('x y t');
     expect(sympyStr(new PolyRing([x, y], ZZ.polyRing(t), 'lex').fromExpr(xreplace(new Pow(t, rational(3)), [])).equals(new PolyRing([t], ZZ, 'lex').fromExpr(xreplace(new Pow(t, rational(4)), []))))).toBe('False');
   });
-  // no adapter for the operator <
-  //   assert R(1) < x < x**2 < x**3
-  //   => True
-  it.todo("test_PolyElement__lt_le_gt_ge__:229");
-  // no adapter for the operator <
-  //   assert R(1) < x < x**2 < x**3
-  //   => True
-  it.todo("test_PolyElement__lt_le_gt_ge__:229 (2)");
-  // no adapter for the operator <
-  //   assert R(1) < x < x**2 < x**3
-  //   => True
-  it.todo("test_PolyElement__lt_le_gt_ge__:229 (3)");
-  // no adapter for the operator <=
-  //   assert R(1) <= x <= x**2 <= x**3
-  //   => True
-  it.todo("test_PolyElement__lt_le_gt_ge__:230");
-  // no adapter for the operator <=
-  //   assert R(1) <= x <= x**2 <= x**3
-  //   => True
-  it.todo("test_PolyElement__lt_le_gt_ge__:230 (2)");
-  // no adapter for the operator <=
-  //   assert R(1) <= x <= x**2 <= x**3
-  //   => True
-  it.todo("test_PolyElement__lt_le_gt_ge__:230 (3)");
-  // no adapter for the operator >
-  //   assert x**3 > x**2 > x > R(1)
-  //   => True
-  it.todo("test_PolyElement__lt_le_gt_ge__:232");
-  // no adapter for the operator >
-  //   assert x**3 > x**2 > x > R(1)
-  //   => True
-  it.todo("test_PolyElement__lt_le_gt_ge__:232 (2)");
-  // no adapter for the operator >
-  //   assert x**3 > x**2 > x > R(1)
-  //   => True
-  it.todo("test_PolyElement__lt_le_gt_ge__:232 (3)");
-  // no adapter for the operator >=
-  //   assert x**3 >= x**2 >= x >= R(1)
-  //   => True
-  it.todo("test_PolyElement__lt_le_gt_ge__:233");
-  // no adapter for the operator >=
-  //   assert x**3 >= x**2 >= x >= R(1)
-  //   => True
-  it.todo("test_PolyElement__lt_le_gt_ge__:233 (2)");
-  // no adapter for the operator >=
-  //   assert x**3 >= x**2 >= x >= R(1)
-  //   => True
-  it.todo("test_PolyElement__lt_le_gt_ge__:233 (3)");
+  it("test_PolyElement__lt_le_gt_ge__:229", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(rational(1), [])).lt(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(x, []))))).toBe('True');
+  });
+  it("test_PolyElement__lt_le_gt_ge__:229 (2)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(x, [])).lt(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Pow(x, rational(2)), []))))).toBe('True');
+  });
+  it("test_PolyElement__lt_le_gt_ge__:229 (3)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Pow(x, rational(2)), [])).lt(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Pow(x, rational(3)), []))))).toBe('True');
+  });
+  it("test_PolyElement__lt_le_gt_ge__:230", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(rational(1), [])).le(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(x, []))))).toBe('True');
+  });
+  it("test_PolyElement__lt_le_gt_ge__:230 (2)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(x, [])).le(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Pow(x, rational(2)), []))))).toBe('True');
+  });
+  it("test_PolyElement__lt_le_gt_ge__:230 (3)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Pow(x, rational(2)), [])).le(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Pow(x, rational(3)), []))))).toBe('True');
+  });
+  it("test_PolyElement__lt_le_gt_ge__:232", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Pow(x, rational(3)), [])).gt(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Pow(x, rational(2)), []))))).toBe('True');
+  });
+  it("test_PolyElement__lt_le_gt_ge__:232 (2)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Pow(x, rational(2)), [])).gt(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(x, []))))).toBe('True');
+  });
+  it("test_PolyElement__lt_le_gt_ge__:232 (3)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(x, [])).gt(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(rational(1), []))))).toBe('True');
+  });
+  it("test_PolyElement__lt_le_gt_ge__:233", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Pow(x, rational(3)), [])).ge(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Pow(x, rational(2)), []))))).toBe('True');
+  });
+  it("test_PolyElement__lt_le_gt_ge__:233 (2)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Pow(x, rational(2)), [])).ge(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(x, []))))).toBe('True');
+  });
+  it("test_PolyElement__lt_le_gt_ge__:233 (3)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(x, [])).ge(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(rational(1), []))))).toBe('True');
+  });
   it("test_PolyElement__str__:240", () => {
     const t = new Sym('t');
     const unicode = pprintUseUnicode(false);

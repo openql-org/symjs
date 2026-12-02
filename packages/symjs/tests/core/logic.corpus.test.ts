@@ -5730,7 +5730,7 @@ describe("sympy/core/tests/test_relational.py", () => {
   });
   it("test_issue_10401:910", () => {
     const x = new Sym('x');
-    expect(Relational(new Pow(new Add([rational(1), new Pow(x, rational(-1))]), rational(-1)), rational(1), '==', { evaluate: false }).func === Eq).toBe(true);
+    expect(Object.is(Relational(new Pow(new Add([rational(1), new Pow(x, rational(-1))]), rational(-1)), rational(1), '==', { evaluate: false }).func, Eq)).toBe(true);
   });
   it("test_issue_10401:911", () => {
     const x = new Sym('x');

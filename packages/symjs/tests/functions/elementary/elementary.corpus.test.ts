@@ -828,10 +828,10 @@ describe("sympy/functions/elementary/tests/test_exponential.py", () => {
     expect(sympyStr(log(rational(1, 2)))).toBe('-log(2)');
   });
   it("test_log_values:270", () => {
-    expect(fn('log', [rational(6)], { evaluate: false }).func === log).toBe(true);
+    expect(Object.is(fn('log', [rational(6)], { evaluate: false }).func, log)).toBe(true);
   });
   it("test_log_values:271", () => {
-    expect(fn('log', [rational(18)], { evaluate: false }).func === log).toBe(true);
+    expect(Object.is(fn('log', [rational(18)], { evaluate: false }).func, log)).toBe(true);
   });
   it("test_match_real_imag:277", () => {
     expect(sympyStr(matchRealImag(rational(1)), 't')).toBe('(1, 0)');
@@ -1231,7 +1231,7 @@ describe("sympy/functions/elementary/tests/test_exponential.py", () => {
   });
   it("test_log_symbolic:383", () => {
     const x = new Sym('x');
-    expect(fn('log', [new Mul([rational(-1), x])], { evaluate: false }).func === log).toBe(true);
+    expect(Object.is(fn('log', [new Mul([rational(-1), x])], { evaluate: false }).func, log)).toBe(true);
   });
   it("test_log_symbolic:383 (2)", () => {
     const x = new Sym('x');
@@ -1239,7 +1239,7 @@ describe("sympy/functions/elementary/tests/test_exponential.py", () => {
   });
   it("test_log_symbolic:384", () => {
     const p = new Sym('p', { positive: true });
-    expect(fn('log', [new Mul([rational(-1), p])], { evaluate: false }).func === log).toBe(true);
+    expect(Object.is(fn('log', [new Mul([rational(-1), p])], { evaluate: false }).func, log)).toBe(true);
   });
   it("test_log_symbolic:384 (2)", () => {
     const p = new Sym('p', { positive: true });
@@ -1420,19 +1420,19 @@ describe("sympy/functions/elementary/tests/test_exponential.py", () => {
   });
   it("test_log_hashing:463", () => {
     const x = new Sym('x');
-    expect(fn('log', [new Add([fn('log', [x], { evaluate: false }), fn('log', [fn('log', [x], { evaluate: false })], { evaluate: false })])], { evaluate: false }).func === log).toBe(true);
+    expect(Object.is(fn('log', [new Add([fn('log', [x], { evaluate: false }), fn('log', [fn('log', [x], { evaluate: false })], { evaluate: false })])], { evaluate: false }).func, log)).toBe(true);
   });
   it("test_log_hashing:465", () => {
     const x = new Sym('x');
-    expect(fn('log', [new Add([fn('log', [x], { evaluate: false }), fn('log', [fn('log', [fn('log', [x], { evaluate: false })], { evaluate: false })], { evaluate: false })])], { evaluate: false }).func === log).toBe(true);
+    expect(Object.is(fn('log', [new Add([fn('log', [x], { evaluate: false }), fn('log', [fn('log', [fn('log', [x], { evaluate: false })], { evaluate: false })], { evaluate: false })])], { evaluate: false }).func, log)).toBe(true);
   });
   it("test_log_hashing:468", () => {
     const x = new Sym('x');
-    expect(fn('log', [fn('log', [x], { evaluate: false })], { evaluate: false }).func === log).toBe(true);
+    expect(Object.is(fn('log', [fn('log', [x], { evaluate: false })], { evaluate: false }).func, log)).toBe(true);
   });
   it("test_log_hashing:469", () => {
     const x = new Sym('x');
-    expect(x.func === log).not.toBe(true);
+    expect(Object.is(x.func, log)).not.toBe(true);
   });
   it("test_log_hashing:471", () => {
     const x = new Sym('x');
@@ -5261,7 +5261,7 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
   });
   it("test_sin:98", () => {
     const k = new Sym('k', { integer: true });
-    expect(fn('sin', [new Mul([rational(1, 2), pi, k])], { evaluate: false }).func === sin).toBe(true);
+    expect(Object.is(fn('sin', [new Mul([rational(1, 2), pi, k])], { evaluate: false }).func, sin)).toBe(true);
   });
   it("test_sin:99", () => {
     const e = new Sym('e', { even: true });

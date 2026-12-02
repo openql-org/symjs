@@ -1214,7 +1214,7 @@ describe("sympy/core/tests/test_power.py", () => {
   });
   it("test_issue_6100_12942_4473:328", () => {
     const [x, y] = symbols('x y');
-    expect(new Pow(new Mul([x, y]), Float.fromPrec({ man: 1n, exp: 0n }, 53)).func === Pow).toBe(true);
+    expect(Object.is(new Pow(new Mul([x, y]), Float.fromPrec({ man: 1n, exp: 0n }, 53)).func, Pow)).toBe(true);
   });
   it("test_issue_6208:333", () => {
     expect(sympyStr(sqrt(new Pow(rational(33), new Mul([rational(9, 10), I]))))).toBe('-33**(9*I/20)');
@@ -2688,22 +2688,22 @@ describe("sympy/functions/elementary/tests/test_miscellaneous.py", () => {
   it("test_Min:83", () => {
     const n = new Sym('n', { negative: true });
     const n_ = new Sym('n_', { negative: true });
-    expect(fn('Min', [n, n_], { evaluate: false }).func === Min).toBe(true);
+    expect(Object.is(fn('Min', [n, n_], { evaluate: false }).func, Min)).toBe(true);
   });
   it("test_Min:84", () => {
     const nn = new Sym('nn', { nonnegative: true });
     const nn_ = new Sym('nn_', { nonnegative: true });
-    expect(fn('Min', [nn, nn_], { evaluate: false }).func === Min).toBe(true);
+    expect(Object.is(fn('Min', [nn, nn_], { evaluate: false }).func, Min)).toBe(true);
   });
   it("test_Min:85", () => {
     const np = new Sym('np', { nonpositive: true });
     const np_ = new Sym('np_', { nonpositive: true });
-    expect(fn('Min', [np, np_], { evaluate: false }).func === Min).toBe(true);
+    expect(Object.is(fn('Min', [np, np_], { evaluate: false }).func, Min)).toBe(true);
   });
   it("test_Min:86", () => {
     const p = new Sym('p', { positive: true });
     const p_ = new Sym('p_', { positive: true });
-    expect(fn('Min', [p, p_], { evaluate: false }).func === Min).toBe(true);
+    expect(Object.is(fn('Min', [p, p_], { evaluate: false }).func, Min)).toBe(true);
   });
   it("test_Min:89", () => {
     expect(sympyStr(fn('Min', [], { evaluate: true }))).toBe('oo');

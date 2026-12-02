@@ -1108,7 +1108,7 @@ describe("sympy/functions/special/tests/test_gamma_functions.py", () => {
   });
   it("test_polygamma:323", () => {
     const x = new Sym('x');
-    expect(fn('polygamma', [rational(-2), x]).func === polygamma).toBe(true);
+    expect(Object.is(fn('polygamma', [rational(-2), x]).func, polygamma)).toBe(true);
   });
   it("test_polygamma:326", () => {
     const x = new Sym('x');

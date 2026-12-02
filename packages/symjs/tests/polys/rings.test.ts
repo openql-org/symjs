@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import * as sj from '../../src';
 import { EX, QQ, RR, ZZ } from '../../src/polys/domains';
 import { grlex, lex } from '../../src/polys/orderings';
-import { PolyElement, PolyRing, ring, sring, vring, xring } from '../../src/polys/rings';
+import { PolyElement, PolyRing, compareSortKeys, ring, sring, vring, xring } from '../../src/polys/rings';
 
 /** Python's str of a value (lists for tuples, -oo for the degree of zero). */
 function show(v: unknown): string {
@@ -750,4 +750,28 @@ it('copies an element so that in-place operations on the original leave the copy
   p.imulNum(3);
   expect(String(p)).toBe('3*x**2 + 6*x*y + 3*y**2');
   expect(String(copy)).toBe('x**2 + 2*x*y + y**2');
+});
+
+it('orders polynomials of a ring by their sort keys (SymPy test_PolyElement___lt_le_gt_ge__)', () => {
+  const [R, [x0, y0]] = xring('x y', ZZ);
+  if (x0 === undefined || y0 === undefined) throw new RangeError('two generators');
+  const one = R.one;
+  expect(one.lt(x0) && x0.lt(x0.pow(2)) && x0.pow(2).lt(x0.pow(3))).toBe(true);
+  expect(one.le(x0) && x0.le(x0)).toBe(true);
+  expect(x0.pow(3).gt(x0.pow(2)) && x0.ge(x0) && x0.pow(2).ge(x0)).toBe(true);
+  expect(x0.mul(-7).lt(x0) && x0.lt(x0.mul(3)) && x0.mul(3).lt(y0.mul(x0))).toBe(true);
+  expect(x0.sortKey()[0]).toBe(1);
+  const [S] = xring('z', ZZ);
+  expect(() => x0.lt(S.one)).toThrow(TypeError);
+  // @ts-expect-error -- a number is not an element
+  expect(() => x0.lt(1)).toThrow(TypeError);
+});
+
+it('compares sort keys as Python compares tuples', () => {
+  expect(compareSortKeys([1, [2]], [1, [2, 3]])).toBeLessThan(0);
+  expect(compareSortKeys([2], [1, 5])).toBe(1);
+  expect(compareSortKeys(sj.Rational.of(1n, 2n), sj.Rational.of(1n, 3n))).toBe(1);
+  expect(compareSortKeys(sj.Rational.of(1n, 2n), sj.Rational.of(1n, 2n))).toBe(0);
+  expect(compareSortKeys(sj.Rational.of(-1n), sj.Rational.of(0n))).toBe(-1);
+  expect(() => compareSortKeys(sj.symbol('a'), sj.Rational.of(1n))).toThrow(TypeError);
 });
