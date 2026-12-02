@@ -368,10 +368,19 @@ describe('unresolved singularities stay unevaluated', () => {
   // SymPy 1.14 computes these with stronger domain/root analysis. Until that
   // analysis is available, do not cross a possible pole with an endpoint subtraction.
   it.each([
-    ['tan(x)', '0', 'pi'], // nan (the interior pole cannot be crossed)
     ['(5*x**4-1)/(x**5-x-1)', '0', '1'], // SymPy: 0; quintic root isolation is not used here
   ])('%s on [%s, %s]', (f, lo, hi) => {
     expect(integrate(P(f), x, [P(lo), P(hi)])).toBeInstanceOf(sj.Integral);
+  });
+  it('splits at the zeros of a cosine denominator', () => {
+    // the interior pole of tan(x) at pi/2 gives oo - oo
+    expect(String(integrate(P('tan(x)'), x, [0, sj.pi]))).toBe('nan');
+    expect(String(integrate(P('tan(x)'), x, [0, P('pi/2')]))).toBe('oo');
+    expect(String(integrate(P('1/cos(x)'), x, [0, P('pi/2')]))).toBe('oo + I*pi/2');
+    // more than 64 periods are not enumerated
+    expect(integrate(P('tan(x)'), x, [1, 300])).toBeInstanceOf(sj.Integral);
+    // a radicand sin(x)**2 has no fixed sign on an infinite interval
+    expect(String(integrate(P('sqrt(1 - cos(x)**2)'), x, [P('-oo'), 0]))).toBe('Integral(sqrt(1 - cos(x)**2), (x, -oo, 0))');
   });
   it('integrates a logarithmic derivative between consecutive sine zeros', () => {
     expect(String(integrate(P('cos(x)/sin(x)'), x, [1, 2]))).toBe('log(sin(2)) - log(sin(1))');
