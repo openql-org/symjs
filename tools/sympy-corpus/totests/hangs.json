@@ -1,0 +1,9 @@
+[
+ "sympy.polys.tests.test_groebnertools:test_benchmark_czichowski_buchberger:284",
+ "sympy.series.tests.test_fourier:test_FourierSeries_finite:156",
+ "sympy.series.tests.test_fourier:test_FourierSeries_finite:158",
+ "sympy.series.tests.test_fourier:test_FourierSeries_finite:160",
+ "sympy.series.tests.test_fourier:test_FourierSeries_finite:162",
+ "sympy.series.tests.test_fourier:test_FourierSeries_finite:163",
+ "sympy.series.tests.test_fourier:test_FourierSeries_finite:164"
+]

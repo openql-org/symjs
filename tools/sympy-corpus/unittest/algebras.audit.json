@@ -1,0 +1,24 @@
+{"omitted":[
+{"module":"sympy.algebras.tests.test_quaternion","category":"algebras","test":"test_to_euler_options","line":424,"src":"assert angle_error < 10e-7","reason":"duplicate","count":5752}
+],"tests":[
+{"module":"sympy.algebras.tests.test_quaternion","test":"test_quaternion_construction","parameter":0,"status":"completed"},
+{"module":"sympy.algebras.tests.test_quaternion","test":"test_quaternion_construction_norm","parameter":0,"status":"completed"},
+{"module":"sympy.algebras.tests.test_quaternion","test":"test_issue_25254","parameter":0,"status":"completed"},
+{"module":"sympy.algebras.tests.test_quaternion","test":"test_to_and_from_Matrix","parameter":0,"status":"completed"},
+{"module":"sympy.algebras.tests.test_quaternion","test":"test_product_matrices","parameter":0,"status":"completed"},
+{"module":"sympy.algebras.tests.test_quaternion","test":"test_quaternion_axis_angle","parameter":0,"status":"completed"},
+{"module":"sympy.algebras.tests.test_quaternion","test":"test_quaternion_axis_angle_simplification","parameter":0,"status":"completed"},
+{"module":"sympy.algebras.tests.test_quaternion","test":"test_quaternion_complex_real_addition","parameter":0,"status":"completed"},
+{"module":"sympy.algebras.tests.test_quaternion","test":"test_quaternion_subs","parameter":0,"status":"completed"},
+{"module":"sympy.algebras.tests.test_quaternion","test":"test_quaternion_evalf","parameter":0,"status":"completed"},
+{"module":"sympy.algebras.tests.test_quaternion","test":"test_quaternion_functions","parameter":0,"status":"completed"},
+{"module":"sympy.algebras.tests.test_quaternion","test":"test_quaternion_conversions","parameter":0,"status":"completed"},
+{"module":"sympy.algebras.tests.test_quaternion","test":"test_rotation_matrix_homogeneous","parameter":0,"status":"completed"},
+{"module":"sympy.algebras.tests.test_quaternion","test":"test_quaternion_rotation_iss1593","parameter":0,"status":"completed"},
+{"module":"sympy.algebras.tests.test_quaternion","test":"test_quaternion_multiplication","parameter":0,"status":"completed"},
+{"module":"sympy.algebras.tests.test_quaternion","test":"test_issue_16318","parameter":0,"status":"completed"},
+{"module":"sympy.algebras.tests.test_quaternion","test":"test_to_euler","parameter":0,"status":"completed"},
+{"module":"sympy.algebras.tests.test_quaternion","test":"test_to_euler_iss24504","parameter":0,"status":"completed"},
+{"module":"sympy.algebras.tests.test_quaternion","test":"test_to_euler_numerical_singilarities","parameter":0,"status":"completed"},
+{"module":"sympy.algebras.tests.test_quaternion","test":"test_to_euler_options","parameter":0,"status":"completed"}
+]}

@@ -1,0 +1,79 @@
+# Runs the static checks of CONTRIBUTING.md (types, lint, side effects, package, sizes and the API
+# reference) on one commit. A v* tag that passes them publishes the HTML API reference to GitHub Pages.
+# The tests, coverage and compatibility reports run in compat.yml, started by hand.
+name: verify
+
+on:
+  push:
+    branches: [main, 'develop/**', 'feature/**']
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+env:
+  BUN_VERSION: 1.4.2
+  NODE_VERSION: 26
+
+jobs:
+  static:
+    name: typecheck, lint, package and size
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck
+      - run: bun run lint
+      - run: node scripts/side-effects.mjs --check
+      - run: bun run test:package
+      - run: node scripts/size.mjs --check
+      - run: node scripts/size.mjs --json > size.json
+      # the API reference builds from the declarations and documentation comments
+      - run: bun tools/api-docs/generate.ts --check
+      - uses: actions/upload-artifact@v7
+        with:
+          name: size-${{ github.sha }}
+          path: size.json
+
+  pages:
+    name: publish the API reference
+    needs: [static]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+      - run: bun install --frozen-lockfile
+      - run: bun run docs:build
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site/api
+      - id: deployment
+        uses: actions/deploy-pages@v5

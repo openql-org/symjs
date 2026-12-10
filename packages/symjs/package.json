@@ -1,0 +1,766 @@
+{
+  "name": "@symjs/symjs",
+  "description": "A computer algebra system for TypeScript compatible with SymPy (base module)",
+  "publishConfig": {
+    "access": "public"
+  },
+  "version": "0.0.1",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/openql-org/symjs.git",
+    "directory": "packages/symjs"
+  },
+  "homepage": "https://github.com/openql-org/symjs/tree/main/packages/symjs#readme",
+  "bugs": "https://github.com/openql-org/symjs/issues",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./plotting": {
+      "import": {
+        "types": "./dist/plotting.d.ts",
+        "default": "./dist/plotting.js"
+      },
+      "require": {
+        "types": "./dist/plotting.d.cts",
+        "default": "./dist/plotting.cjs"
+      }
+    },
+    "./core": {
+      "import": {
+        "types": "./dist/core.d.ts",
+        "default": "./dist/core.js"
+      },
+      "require": {
+        "types": "./dist/core.d.cts",
+        "default": "./dist/core.cjs"
+      }
+    },
+    "./special": {
+      "import": {
+        "types": "./dist/special.d.ts",
+        "default": "./dist/special.js"
+      },
+      "require": {
+        "types": "./dist/special.d.cts",
+        "default": "./dist/special.cjs"
+      }
+    },
+    "./simplify": {
+      "import": {
+        "types": "./dist/simplify.d.ts",
+        "default": "./dist/simplify.js"
+      },
+      "require": {
+        "types": "./dist/simplify.d.cts",
+        "default": "./dist/simplify.cjs"
+      }
+    },
+    "./polys": {
+      "import": {
+        "types": "./dist/polys.d.ts",
+        "default": "./dist/polys.js"
+      },
+      "require": {
+        "types": "./dist/polys.d.cts",
+        "default": "./dist/polys.cjs"
+      }
+    },
+    "./calculus": {
+      "import": {
+        "types": "./dist/calculus.d.ts",
+        "default": "./dist/calculus.js"
+      },
+      "require": {
+        "types": "./dist/calculus.d.cts",
+        "default": "./dist/calculus.cjs"
+      }
+    },
+    "./solvers": {
+      "import": {
+        "types": "./dist/solvers.d.ts",
+        "default": "./dist/solvers.js"
+      },
+      "require": {
+        "types": "./dist/solvers.d.cts",
+        "default": "./dist/solvers.cjs"
+      }
+    },
+    "./sets": {
+      "import": {
+        "types": "./dist/sets.d.ts",
+        "default": "./dist/sets.js"
+      },
+      "require": {
+        "types": "./dist/sets.d.cts",
+        "default": "./dist/sets.cjs"
+      }
+    },
+    "./ntheory": {
+      "import": {
+        "types": "./dist/ntheory.d.ts",
+        "default": "./dist/ntheory.js"
+      },
+      "require": {
+        "types": "./dist/ntheory.d.cts",
+        "default": "./dist/ntheory.cjs"
+      }
+    },
+    "./printing": {
+      "import": {
+        "types": "./dist/printing.d.ts",
+        "default": "./dist/printing.js"
+      },
+      "require": {
+        "types": "./dist/printing.d.cts",
+        "default": "./dist/printing.cjs"
+      }
+    },
+    "./logic": {
+      "import": {
+        "types": "./dist/logic.d.ts",
+        "default": "./dist/logic.js"
+      },
+      "require": {
+        "types": "./dist/logic.d.cts",
+        "default": "./dist/logic.cjs"
+      }
+    },
+    "./combinatorics": {
+      "import": {
+        "types": "./dist/combinatorics.d.ts",
+        "default": "./dist/combinatorics.js"
+      },
+      "require": {
+        "types": "./dist/combinatorics.d.cts",
+        "default": "./dist/combinatorics.cjs"
+      }
+    },
+    "./utilities": {
+      "import": {
+        "types": "./dist/utilities.d.ts",
+        "default": "./dist/utilities.js"
+      },
+      "require": {
+        "types": "./dist/utilities.d.cts",
+        "default": "./dist/utilities.cjs"
+      }
+    },
+    "./tensor": {
+      "import": {
+        "types": "./dist/tensor.d.ts",
+        "default": "./dist/tensor.js"
+      },
+      "require": {
+        "types": "./dist/tensor.d.cts",
+        "default": "./dist/tensor.cjs"
+      }
+    },
+    "./matrices": {
+      "import": {
+        "types": "./dist/matrices.d.ts",
+        "default": "./dist/matrices.js"
+      },
+      "require": {
+        "types": "./dist/matrices.d.cts",
+        "default": "./dist/matrices.cjs"
+      }
+    },
+    "./discrete": {
+      "import": {
+        "types": "./dist/discrete.d.ts",
+        "default": "./dist/discrete.js"
+      },
+      "require": {
+        "types": "./dist/discrete.d.cts",
+        "default": "./dist/discrete.cjs"
+      }
+    },
+    "./algebras": {
+      "import": {
+        "types": "./dist/algebras.d.ts",
+        "default": "./dist/algebras.js"
+      },
+      "require": {
+        "types": "./dist/algebras.d.cts",
+        "default": "./dist/algebras.cjs"
+      }
+    },
+    "./strategies": {
+      "import": {
+        "types": "./dist/strategies.d.ts",
+        "default": "./dist/strategies.js"
+      },
+      "require": {
+        "types": "./dist/strategies.d.cts",
+        "default": "./dist/strategies.cjs"
+      }
+    },
+    "./unify": {
+      "import": {
+        "types": "./dist/unify.d.ts",
+        "default": "./dist/unify.js"
+      },
+      "require": {
+        "types": "./dist/unify.d.cts",
+        "default": "./dist/unify.cjs"
+      }
+    },
+    "./holonomic": {
+      "import": {
+        "types": "./dist/holonomic.d.ts",
+        "default": "./dist/holonomic.js"
+      },
+      "require": {
+        "types": "./dist/holonomic.d.cts",
+        "default": "./dist/holonomic.cjs"
+      }
+    },
+    "./geometry": {
+      "import": {
+        "types": "./dist/geometry.d.ts",
+        "default": "./dist/geometry.js"
+      },
+      "require": {
+        "types": "./dist/geometry.d.cts",
+        "default": "./dist/geometry.cjs"
+      }
+    },
+    "./vector": {
+      "import": {
+        "types": "./dist/vector.d.ts",
+        "default": "./dist/vector.js"
+      },
+      "require": {
+        "types": "./dist/vector.d.cts",
+        "default": "./dist/vector.cjs"
+      }
+    },
+    "./stats": {
+      "import": {
+        "types": "./dist/stats.d.ts",
+        "default": "./dist/stats.js"
+      },
+      "require": {
+        "types": "./dist/stats.d.cts",
+        "default": "./dist/stats.cjs"
+      }
+    },
+    "./package.json": "./package.json",
+    "./categories": {
+      "import": {
+        "types": "./dist/categories.d.ts",
+        "default": "./dist/categories.js"
+      },
+      "require": {
+        "types": "./dist/categories.d.cts",
+        "default": "./dist/categories.cjs"
+      }
+    },
+    "./crypto": {
+      "import": {
+        "types": "./dist/crypto.d.ts",
+        "default": "./dist/crypto.js"
+      },
+      "require": {
+        "types": "./dist/crypto.d.cts",
+        "default": "./dist/crypto.cjs"
+      }
+    },
+    "./liealgebras": {
+      "import": {
+        "types": "./dist/liealgebras.d.ts",
+        "default": "./dist/liealgebras.js"
+      },
+      "require": {
+        "types": "./dist/liealgebras.d.cts",
+        "default": "./dist/liealgebras.cjs"
+      }
+    },
+    "./codegen": {
+      "import": {
+        "types": "./dist/codegen.d.ts",
+        "default": "./dist/codegen.js"
+      },
+      "require": {
+        "types": "./dist/codegen.d.cts",
+        "default": "./dist/codegen.cjs"
+      }
+    },
+    "./diffgeom": {
+      "import": {
+        "types": "./dist/diffgeom.d.ts",
+        "default": "./dist/diffgeom.js"
+      },
+      "require": {
+        "types": "./dist/diffgeom.d.cts",
+        "default": "./dist/diffgeom.cjs"
+      }
+    },
+    "./parsing": {
+      "import": {
+        "types": "./dist/parsing.d.ts",
+        "default": "./dist/parsing.js"
+      },
+      "require": {
+        "types": "./dist/parsing.d.cts",
+        "default": "./dist/parsing.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup && tsc -p tsconfig.build.json && node ../../scripts/declarations.mjs dist",
+    "side-effects": "node ../../scripts/side-effects.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "sideEffects": [
+    "./src/algebras.ts",
+    "./dist/algebras.js",
+    "./dist/algebras.cjs",
+    "./src/algebras/quaternion.ts",
+    "./dist/algebras/quaternion.js",
+    "./dist/algebras/quaternion.cjs",
+    "./src/assumptions/handlers/matrices.ts",
+    "./dist/assumptions/handlers/matrices.js",
+    "./dist/assumptions/handlers/matrices.cjs",
+    "./src/assumptions/lrasatask.ts",
+    "./dist/assumptions/lrasatask.js",
+    "./dist/assumptions/lrasatask.cjs",
+    "./src/assumptions/refine.ts",
+    "./dist/assumptions/refine.js",
+    "./dist/assumptions/refine.cjs",
+    "./src/assumptions/sathandlers.ts",
+    "./dist/assumptions/sathandlers.js",
+    "./dist/assumptions/sathandlers.cjs",
+    "./src/calculus.ts",
+    "./dist/calculus.js",
+    "./dist/calculus.cjs",
+    "./src/calculus/diff.ts",
+    "./dist/calculus/diff.js",
+    "./dist/calculus/diff.cjs",
+    "./src/calculus/doit.ts",
+    "./dist/calculus/doit.js",
+    "./dist/calculus/doit.cjs",
+    "./src/categories.ts",
+    "./dist/categories.js",
+    "./dist/categories.cjs",
+    "./src/codegen.ts",
+    "./dist/codegen.js",
+    "./dist/codegen.cjs",
+    "./src/combinatorics.ts",
+    "./dist/combinatorics.js",
+    "./dist/combinatorics.cjs",
+    "./src/combinatorics/permutations.ts",
+    "./dist/combinatorics/permutations.js",
+    "./dist/combinatorics/permutations.cjs",
+    "./src/concrete/exprwithlimits.ts",
+    "./dist/concrete/exprwithlimits.js",
+    "./dist/concrete/exprwithlimits.cjs",
+    "./src/concrete/summations.ts",
+    "./dist/concrete/summations.js",
+    "./dist/concrete/summations.cjs",
+    "./src/core.ts",
+    "./dist/core.js",
+    "./dist/core.cjs",
+    "./src/core/accumbounds.ts",
+    "./dist/core/accumbounds.js",
+    "./dist/core/accumbounds.cjs",
+    "./src/core/assumptions.ts",
+    "./dist/core/assumptions.js",
+    "./dist/core/assumptions.cjs",
+    "./src/core/concrete.ts",
+    "./dist/core/concrete.js",
+    "./dist/core/concrete.cjs",
+    "./src/core/containers.ts",
+    "./dist/core/containers.js",
+    "./dist/core/containers.cjs",
+    "./src/core/defun.ts",
+    "./dist/core/defun.js",
+    "./dist/core/defun.cjs",
+    "./src/core/exprfacts.ts",
+    "./dist/core/exprfacts.js",
+    "./dist/core/exprfacts.cjs",
+    "./src/core/logic.ts",
+    "./dist/core/logic.js",
+    "./dist/core/logic.cjs",
+    "./src/core/match.ts",
+    "./dist/core/match.js",
+    "./dist/core/match.cjs",
+    "./src/core/methods.ts",
+    "./dist/core/methods.js",
+    "./dist/core/methods.cjs",
+    "./src/core/numberutils.ts",
+    "./dist/core/numberutils.js",
+    "./dist/core/numberutils.cjs",
+    "./src/core/ops.ts",
+    "./dist/core/ops.js",
+    "./dist/core/ops.cjs",
+    "./src/core/refine.ts",
+    "./dist/core/refine.js",
+    "./dist/core/refine.cjs",
+    "./src/core/traverse.ts",
+    "./dist/core/traverse.js",
+    "./dist/core/traverse.cjs",
+    "./src/crypto.ts",
+    "./dist/crypto.js",
+    "./dist/crypto.cjs",
+    "./src/diffgeom.ts",
+    "./dist/diffgeom.js",
+    "./dist/diffgeom.cjs",
+    "./src/discrete.ts",
+    "./dist/discrete.js",
+    "./dist/discrete.cjs",
+    "./src/functions/combinatorial/factorials.ts",
+    "./dist/functions/combinatorial/factorials.js",
+    "./dist/functions/combinatorial/factorials.cjs",
+    "./src/functions/combinatorial/numbers.ts",
+    "./dist/functions/combinatorial/numbers.js",
+    "./dist/functions/combinatorial/numbers.cjs",
+    "./src/functions/elementary/complexes.ts",
+    "./dist/functions/elementary/complexes.js",
+    "./dist/functions/elementary/complexes.cjs",
+    "./src/functions/elementary/elementary.ts",
+    "./dist/functions/elementary/elementary.js",
+    "./dist/functions/elementary/elementary.cjs",
+    "./src/functions/elementary/trigext.ts",
+    "./dist/functions/elementary/trigext.js",
+    "./dist/functions/elementary/trigext.cjs",
+    "./src/functions/mod.ts",
+    "./dist/functions/mod.js",
+    "./dist/functions/mod.cjs",
+    "./src/functions/special/bessel.ts",
+    "./dist/functions/special/bessel.js",
+    "./dist/functions/special/bessel.cjs",
+    "./src/functions/special/ellipticintegrals.ts",
+    "./dist/functions/special/ellipticintegrals.js",
+    "./dist/functions/special/ellipticintegrals.cjs",
+    "./src/functions/special/errorfunctions.ts",
+    "./dist/functions/special/errorfunctions.js",
+    "./dist/functions/special/errorfunctions.cjs",
+    "./src/functions/special/hyper.ts",
+    "./dist/functions/special/hyper.js",
+    "./dist/functions/special/hyper.cjs",
+    "./src/functions/special/mathieufunctions.ts",
+    "./dist/functions/special/mathieufunctions.js",
+    "./dist/functions/special/mathieufunctions.cjs",
+    "./src/functions/special/polynomials.ts",
+    "./dist/functions/special/polynomials.js",
+    "./dist/functions/special/polynomials.cjs",
+    "./src/functions/special/special.ts",
+    "./dist/functions/special/special.js",
+    "./dist/functions/special/special.cjs",
+    "./src/functions/special/sphericalbessel.ts",
+    "./dist/functions/special/sphericalbessel.js",
+    "./dist/functions/special/sphericalbessel.cjs",
+    "./src/functions/special/sphericalharmonics.ts",
+    "./dist/functions/special/sphericalharmonics.js",
+    "./dist/functions/special/sphericalharmonics.cjs",
+    "./src/functions/special/tensorfunctions.ts",
+    "./dist/functions/special/tensorfunctions.js",
+    "./dist/functions/special/tensorfunctions.cjs",
+    "./src/functions/special/zetafunctions.ts",
+    "./dist/functions/special/zetafunctions.js",
+    "./dist/functions/special/zetafunctions.cjs",
+    "./src/geometry.ts",
+    "./dist/geometry.js",
+    "./dist/geometry.cjs",
+    "./src/geometry/plane.ts",
+    "./dist/geometry/plane.js",
+    "./dist/geometry/plane.cjs",
+    "./src/geometry/point.ts",
+    "./dist/geometry/point.js",
+    "./dist/geometry/point.cjs",
+    "./src/geometry/polygon.ts",
+    "./dist/geometry/polygon.js",
+    "./dist/geometry/polygon.cjs",
+    "./src/holonomic.ts",
+    "./dist/holonomic.js",
+    "./dist/holonomic.cjs",
+    "./src/integrals/integrate.ts",
+    "./dist/integrals/integrate.js",
+    "./dist/integrals/integrate.cjs",
+    "./src/integrals/prde.ts",
+    "./dist/integrals/prde.js",
+    "./dist/integrals/prde.cjs",
+    "./src/integrals/transforms/delta.ts",
+    "./dist/integrals/transforms/delta.js",
+    "./dist/integrals/transforms/delta.cjs",
+    "./src/liealgebras.ts",
+    "./dist/liealgebras.js",
+    "./dist/liealgebras.cjs",
+    "./src/logic.ts",
+    "./dist/logic.js",
+    "./dist/logic.cjs",
+    "./src/logic/algorithms/dpll.ts",
+    "./dist/logic/algorithms/dpll.js",
+    "./dist/logic/algorithms/dpll.cjs",
+    "./src/logic/boolalg.ts",
+    "./dist/logic/boolalg.js",
+    "./dist/logic/boolalg.cjs",
+    "./src/logic/normalforms.ts",
+    "./dist/logic/normalforms.js",
+    "./dist/logic/normalforms.cjs",
+    "./src/matrices.ts",
+    "./dist/matrices.js",
+    "./dist/matrices.cjs",
+    "./src/matrices/expressions/matexpr.ts",
+    "./dist/matrices/expressions/matexpr.js",
+    "./dist/matrices/expressions/matexpr.cjs",
+    "./src/matrices/expressions/predicates.ts",
+    "./dist/matrices/expressions/predicates.js",
+    "./dist/matrices/expressions/predicates.cjs",
+    "./src/matrices/linalg.ts",
+    "./dist/matrices/linalg.js",
+    "./dist/matrices/linalg.cjs",
+    "./src/methods/forms.ts",
+    "./dist/methods/forms.js",
+    "./dist/methods/forms.cjs",
+    "./src/ntheory.ts",
+    "./dist/ntheory.js",
+    "./dist/ntheory.cjs",
+    "./src/numeric/evalf.ts",
+    "./dist/numeric/evalf.js",
+    "./dist/numeric/evalf.cjs",
+    "./src/numeric/mpspecialfns.ts",
+    "./dist/numeric/mpspecialfns.js",
+    "./dist/numeric/mpspecialfns.cjs",
+    "./src/parsing.ts",
+    "./dist/parsing.js",
+    "./dist/parsing.cjs",
+    "./src/parsing/sympifytext.ts",
+    "./dist/parsing/sympifytext.js",
+    "./dist/parsing/sympifytext.cjs",
+    "./src/plotting.ts",
+    "./dist/plotting.js",
+    "./dist/plotting.cjs",
+    "./src/polys.ts",
+    "./dist/polys.js",
+    "./dist/polys.cjs",
+    "./src/polys/agca/ideals.ts",
+    "./dist/polys/agca/ideals.js",
+    "./dist/polys/agca/ideals.cjs",
+    "./src/polys/agca/modules.ts",
+    "./dist/polys/agca/modules.js",
+    "./dist/polys/agca/modules.cjs",
+    "./src/polys/constructor.ts",
+    "./dist/polys/constructor.js",
+    "./dist/polys/constructor.cjs",
+    "./src/polys/densetools.ts",
+    "./dist/polys/densetools.js",
+    "./dist/polys/densetools.cjs",
+    "./src/polys/domains/algebraicfield.ts",
+    "./dist/polys/domains/algebraicfield.js",
+    "./dist/polys/domains/algebraicfield.cjs",
+    "./src/polys/domains/complexfield.ts",
+    "./dist/polys/domains/complexfield.js",
+    "./dist/polys/domains/complexfield.cjs",
+    "./src/polys/domains/compositedomain.ts",
+    "./dist/polys/domains/compositedomain.js",
+    "./dist/polys/domains/compositedomain.cjs",
+    "./src/polys/domains/oldpolynomialring.ts",
+    "./dist/polys/domains/oldpolynomialring.js",
+    "./dist/polys/domains/oldpolynomialring.cjs",
+    "./src/polys/domains/quotientring.ts",
+    "./dist/polys/domains/quotientring.js",
+    "./dist/polys/domains/quotientring.cjs",
+    "./src/polys/fields.ts",
+    "./dist/polys/fields.js",
+    "./dist/polys/fields.cjs",
+    "./src/polys/groebner.ts",
+    "./dist/polys/groebner.js",
+    "./dist/polys/groebner.cjs",
+    "./src/polys/matrices/sdm.ts",
+    "./dist/polys/matrices/sdm.js",
+    "./dist/polys/matrices/sdm.cjs",
+    "./src/polys/nroots.ts",
+    "./dist/polys/nroots.js",
+    "./dist/polys/nroots.cjs",
+    "./src/polys/numberfields/basis.ts",
+    "./dist/polys/numberfields/basis.js",
+    "./dist/polys/numberfields/basis.cjs",
+    "./src/polys/numberfields/galoisgroups.ts",
+    "./dist/polys/numberfields/galoisgroups.js",
+    "./dist/polys/numberfields/galoisgroups.cjs",
+    "./src/polys/numberfields/primes.ts",
+    "./dist/polys/numberfields/primes.js",
+    "./dist/polys/numberfields/primes.cjs",
+    "./src/polys/polyclasses.ts",
+    "./dist/polys/polyclasses.js",
+    "./dist/polys/polyclasses.cjs",
+    "./src/polys/polyroots.ts",
+    "./dist/polys/polyroots.js",
+    "./dist/polys/polyroots.cjs",
+    "./src/polys/rootof.ts",
+    "./dist/polys/rootof.js",
+    "./dist/polys/rootof.cjs",
+    "./src/polys/sympoly.ts",
+    "./dist/polys/sympoly.js",
+    "./dist/polys/sympoly.cjs",
+    "./src/printing.ts",
+    "./dist/printing.js",
+    "./dist/printing.cjs",
+    "./src/printing/latex.ts",
+    "./dist/printing/latex.js",
+    "./dist/printing/latex.cjs",
+    "./src/printing/str.ts",
+    "./dist/printing/str.js",
+    "./dist/printing/str.cjs",
+    "./src/series/limits.ts",
+    "./dist/series/limits.js",
+    "./dist/series/limits.cjs",
+    "./src/series/limitseq.ts",
+    "./dist/series/limitseq.js",
+    "./dist/series/limitseq.cjs",
+    "./src/series/lseries.ts",
+    "./dist/series/lseries.js",
+    "./dist/series/lseries.cjs",
+    "./src/series/sequences.ts",
+    "./dist/series/sequences.js",
+    "./dist/series/sequences.cjs",
+    "./src/series/series.ts",
+    "./dist/series/series.js",
+    "./dist/series/series.cjs",
+    "./src/sets.ts",
+    "./dist/sets.js",
+    "./dist/sets.cjs",
+    "./src/sets/setexpr.ts",
+    "./dist/sets/setexpr.js",
+    "./dist/sets/setexpr.cjs",
+    "./src/sets/sets.ts",
+    "./dist/sets/sets.js",
+    "./dist/sets/sets.cjs",
+    "./src/simplify.ts",
+    "./dist/simplify.js",
+    "./dist/simplify.cjs",
+    "./src/simplify/expand.ts",
+    "./dist/simplify/expand.js",
+    "./dist/simplify/expand.cjs",
+    "./src/simplify/exprtools.ts",
+    "./dist/simplify/exprtools.js",
+    "./dist/simplify/exprtools.cjs",
+    "./src/simplify/hyperexpand.ts",
+    "./dist/simplify/hyperexpand.js",
+    "./dist/simplify/hyperexpand.cjs",
+    "./src/simplify/public.ts",
+    "./dist/simplify/public.js",
+    "./dist/simplify/public.cjs",
+    "./src/simplify/radsimp.ts",
+    "./dist/simplify/radsimp.js",
+    "./dist/simplify/radsimp.cjs",
+    "./src/simplify/rational.ts",
+    "./dist/simplify/rational.js",
+    "./dist/simplify/rational.cjs",
+    "./src/simplify/rewrite.ts",
+    "./dist/simplify/rewrite.js",
+    "./dist/simplify/rewrite.cjs",
+    "./src/simplify/simplify.ts",
+    "./dist/simplify/simplify.js",
+    "./dist/simplify/simplify.cjs",
+    "./src/simplify/sqrtdenest.ts",
+    "./dist/simplify/sqrtdenest.js",
+    "./dist/simplify/sqrtdenest.cjs",
+    "./src/solvers.ts",
+    "./dist/solvers.js",
+    "./dist/solvers.cjs",
+    "./src/solvers/inequalities.ts",
+    "./dist/solvers/inequalities.js",
+    "./dist/solvers/inequalities.cjs",
+    "./src/solvers/ode.ts",
+    "./dist/solvers/ode.js",
+    "./dist/solvers/ode.cjs",
+    "./src/special.ts",
+    "./dist/special.js",
+    "./dist/special.cjs",
+    "./src/stats.ts",
+    "./dist/stats.js",
+    "./dist/stats.cjs",
+    "./src/stats/compoundrv.ts",
+    "./dist/stats/compoundrv.js",
+    "./dist/stats/compoundrv.cjs",
+    "./src/stats/crv.ts",
+    "./dist/stats/crv.js",
+    "./dist/stats/crv.cjs",
+    "./src/stats/crvtypes.ts",
+    "./dist/stats/crvtypes.js",
+    "./dist/stats/crvtypes.cjs",
+    "./src/stats/drv.ts",
+    "./dist/stats/drv.js",
+    "./dist/stats/drv.cjs",
+    "./src/stats/drvtypes.ts",
+    "./dist/stats/drvtypes.js",
+    "./dist/stats/drvtypes.cjs",
+    "./src/stats/frv.ts",
+    "./dist/stats/frv.js",
+    "./dist/stats/frv.cjs",
+    "./src/stats/jointrvtypes.ts",
+    "./dist/stats/jointrvtypes.js",
+    "./dist/stats/jointrvtypes.cjs",
+    "./src/stats/randommatrixmodels.ts",
+    "./dist/stats/randommatrixmodels.js",
+    "./dist/stats/randommatrixmodels.cjs",
+    "./src/stats/rvinterface.ts",
+    "./dist/stats/rvinterface.js",
+    "./dist/stats/rvinterface.cjs",
+    "./src/stats/symbolicmultivariateprobability.ts",
+    "./dist/stats/symbolicmultivariateprobability.js",
+    "./dist/stats/symbolicmultivariateprobability.cjs",
+    "./src/stats/symbolicprobability.ts",
+    "./dist/stats/symbolicprobability.js",
+    "./dist/stats/symbolicprobability.cjs",
+    "./src/strategies.ts",
+    "./dist/strategies.js",
+    "./dist/strategies.cjs",
+    "./src/tensor.ts",
+    "./dist/tensor.js",
+    "./dist/tensor.cjs",
+    "./src/tensor/array/arrayderivatives.ts",
+    "./dist/tensor/array/arrayderivatives.js",
+    "./dist/tensor/array/arrayderivatives.cjs",
+    "./src/tensor/tensor.ts",
+    "./dist/tensor/tensor.js",
+    "./dist/tensor/tensor.cjs",
+    "./src/unify.ts",
+    "./dist/unify.js",
+    "./dist/unify.cjs",
+    "./src/utilities.ts",
+    "./dist/utilities.js",
+    "./dist/utilities.cjs",
+    "./src/vector.ts",
+    "./dist/vector.js",
+    "./dist/vector.cjs",
+    "./src/vector/basisdependent.ts",
+    "./dist/vector/basisdependent.js",
+    "./dist/vector/basisdependent.cjs",
+    "./src/vector/dyadic.ts",
+    "./dist/vector/dyadic.js",
+    "./dist/vector/dyadic.cjs",
+    "./src/vector/functions.ts",
+    "./dist/vector/functions.js",
+    "./dist/vector/functions.cjs",
+    "./src/vector/operators.ts",
+    "./dist/vector/operators.js",
+    "./dist/vector/operators.cjs",
+    "./src/vector/vector.ts",
+    "./dist/vector/vector.js",
+    "./dist/vector/vector.cjs"
+  ]
+}

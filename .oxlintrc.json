@@ -1,0 +1,1131 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [
+    "typescript",
+    "import"
+  ],
+  "ignorePatterns": [
+    "**/dist/**",
+    "**/coverage/**"
+  ],
+  "rules": {
+    "typescript/no-this-alias": "off"
+  },
+  "overrides": [
+    {
+      "files": [
+        "packages/*/src/**/*.ts"
+      ],
+      "rules": {
+        "typescript/explicit-module-boundary-types": "error",
+        "typescript/strict-boolean-expressions": [
+          "error",
+          {
+            "allowString": true,
+            "allowNumber": true,
+            "allowNullableObject": true,
+            "allowNullableBoolean": true,
+            "allowNullableString": true,
+            "allowNullableNumber": true,
+            "allowNullableEnum": true,
+            "allowAny": true
+          }
+        ],
+        "typescript/switch-exhaustiveness-check": [
+          "error",
+          {
+            "considerDefaultExhaustiveForUnions": true
+          }
+        ],
+        "import/no-cycle": "error",
+        "typescript/consistent-type-imports": "error",
+        "typescript/no-deprecated": "error",
+        "typescript/no-unnecessary-condition": "error",
+        "typescript/no-unnecessary-type-assertion": "error",
+        "typescript/no-explicit-any": "error",
+        "typescript/ban-ts-comment": "error",
+        "typescript/only-throw-error": "error",
+        "typescript/prefer-nullish-coalescing": [
+          "error",
+          {
+            "ignorePrimitives": {
+              "string": true
+            }
+          }
+        ],
+        "typescript/prefer-optional-chain": "error",
+        "no-console": "error",
+        "no-param-reassign": "error",
+        "no-restricted-globals": [
+          "error",
+          {
+            "name": "Error",
+            "message": "throw a specific error class (TypeError, RangeError, NotImplementedError, PolynomialError, ... in core/errors.ts), see docs/api-policy.md"
+          }
+        ],
+        "typescript/no-non-null-assertion": "error",
+        "typescript/no-unsafe-type-assertion": "error"
+      }
+    },
+    {
+      "files": [
+        "packages/*/tests/**/*.ts"
+      ],
+      "rules": {
+        "typescript/restrict-template-expressions": "off"
+      }
+    },
+    {
+      "files": [
+        "packages/symjs/src/core/**",
+        "packages/symjs/src/printing/**"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "../ntheory/**",
+                  "../discrete/**",
+                  "../tensor/**",
+                  "../combinatorics/**",
+                  "../algebras/**",
+                  "../logic/**",
+                  "../utilities/**",
+                  "../strategies/**",
+                  "../strategies/branch/**",
+                  "../unify/**",
+                  "../functions/**",
+                  "../parsing/**",
+                  "../calculus/**",
+                  "../simplify/**",
+                  "../concrete/**",
+                  "../numeric/**",
+                  "!../numeric/mpf",
+                  "!../numeric/mpfun",
+                  "!../numeric/mpconst",
+                  "!../numeric/complex",
+                  "../polys/**",
+                  "../matrices/**",
+                  "../sets/**",
+                  "../series/**",
+                  "../simplify/**",
+                  "!../simplify/expand",
+                  "!../simplify/rewrite",
+                  "../calculus/**",
+                  "!../calculus/diff",
+                  "!../calculus/finitediff",
+                  "../concrete/**",
+                  "!../concrete/node",
+                  "../solvers/**",
+                  "../integrals/**",
+                  "../holonomic/**",
+                  "../calculus/doit",
+                  "../series/formal",
+                  "../series/fourier",
+                  "../../ntheory/**",
+                  "../../discrete/**",
+                  "../../tensor/**",
+                  "../../combinatorics/**",
+                  "../../algebras/**",
+                  "../../logic/**",
+                  "../../utilities/**",
+                  "../../strategies/**",
+                  "../../strategies/branch/**",
+                  "../../unify/**",
+                  "../../functions/**",
+                  "../../parsing/**",
+                  "../../calculus/**",
+                  "../../simplify/**",
+                  "../../concrete/**",
+                  "../../numeric/**",
+                  "!../../numeric/mpf",
+                  "!../../numeric/mpfun",
+                  "!../../numeric/mpconst",
+                  "!../../numeric/complex",
+                  "../../polys/**",
+                  "../../matrices/**",
+                  "../../sets/**",
+                  "../../series/**",
+                  "../../simplify/**",
+                  "!../../simplify/expand",
+                  "!../../simplify/rewrite",
+                  "../../calculus/**",
+                  "!../../calculus/diff",
+                  "!../../calculus/finitediff",
+                  "../../concrete/**",
+                  "!../../concrete/node",
+                  "../../solvers/**",
+                  "../../integrals/**",
+                  "../../holonomic/**",
+                  "../../calculus/doit",
+                  "../../series/formal",
+                  "../../series/fourier",
+                  "../geometry/**",
+                  "../../geometry/**",
+                  "../vector/**",
+                  "../../vector/**",
+                  "../stats/**",
+                  "../../stats/**",
+                  "../categories/**",
+                  "../../categories/**",
+                  "../assumptions/**",
+                  "../../assumptions/**",
+                  "../crypto/**",
+                  "../../crypto/**",
+                  "../liealgebras/**",
+                  "../../liealgebras/**",
+                  "../diffgeom/**",
+                  "../../diffgeom/**"
+                ],
+                "allowTypeImports": true,
+                "message": "layering: see docs/architecture.md (use impl in core/nodes.ts for higher layers)"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "packages/symjs/src/numeric/mpf.ts",
+        "packages/symjs/src/numeric/mpfun.ts",
+        "packages/symjs/src/numeric/mpconst.ts",
+        "packages/symjs/src/numeric/complex.ts"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "../ntheory/**",
+                  "../discrete/**",
+                  "../tensor/**",
+                  "../combinatorics/**",
+                  "../algebras/**",
+                  "../logic/**",
+                  "../utilities/**",
+                  "../strategies/**",
+                  "../strategies/branch/**",
+                  "../unify/**",
+                  "../functions/**",
+                  "../parsing/**",
+                  "../calculus/**",
+                  "../simplify/**",
+                  "../concrete/**",
+                  "../numeric/**",
+                  "!../numeric/mpf",
+                  "!../numeric/mpfun",
+                  "!../numeric/mpconst",
+                  "!../numeric/complex",
+                  "../polys/**",
+                  "../matrices/**",
+                  "../sets/**",
+                  "../series/**",
+                  "../simplify/**",
+                  "!../simplify/expand",
+                  "!../simplify/rewrite",
+                  "../calculus/**",
+                  "!../calculus/diff",
+                  "!../calculus/finitediff",
+                  "../concrete/**",
+                  "!../concrete/node",
+                  "../solvers/**",
+                  "../integrals/**",
+                  "../holonomic/**",
+                  "../calculus/doit",
+                  "../series/formal",
+                  "../series/fourier",
+                  "./**",
+                  "!./mpf",
+                  "!./mpfun",
+                  "!./mpconst",
+                  "!./complex",
+                  "../../ntheory/**",
+                  "../../discrete/**",
+                  "../../tensor/**",
+                  "../../combinatorics/**",
+                  "../../algebras/**",
+                  "../../logic/**",
+                  "../../utilities/**",
+                  "../../strategies/**",
+                  "../../strategies/branch/**",
+                  "../../unify/**",
+                  "../../functions/**",
+                  "../../parsing/**",
+                  "../../calculus/**",
+                  "../../simplify/**",
+                  "../../concrete/**",
+                  "../../numeric/**",
+                  "!../../numeric/mpf",
+                  "!../../numeric/mpfun",
+                  "!../../numeric/mpconst",
+                  "!../../numeric/complex",
+                  "../../polys/**",
+                  "../../matrices/**",
+                  "../../sets/**",
+                  "../../series/**",
+                  "../../simplify/**",
+                  "!../../simplify/expand",
+                  "!../../simplify/rewrite",
+                  "../../calculus/**",
+                  "!../../calculus/diff",
+                  "!../../calculus/finitediff",
+                  "../../concrete/**",
+                  "!../../concrete/node",
+                  "../../solvers/**",
+                  "../../integrals/**",
+                  "../../holonomic/**",
+                  "../../calculus/doit",
+                  "../../series/formal",
+                  "../../series/fourier",
+                  "../geometry/**",
+                  "../../geometry/**",
+                  "../vector/**",
+                  "../../vector/**",
+                  "../stats/**",
+                  "../../stats/**",
+                  "../categories/**",
+                  "../../categories/**",
+                  "../assumptions/**",
+                  "../../assumptions/**",
+                  "../crypto/**",
+                  "../../crypto/**",
+                  "../liealgebras/**",
+                  "../../liealgebras/**",
+                  "../diffgeom/**",
+                  "../../diffgeom/**"
+                ],
+                "allowTypeImports": true,
+                "message": "layering: see docs/architecture.md (use impl in core/nodes.ts for higher layers)"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "packages/symjs/src/functions/**",
+        "packages/symjs/src/parsing/*.ts",
+        "packages/symjs/src/concrete/node.ts",
+        "packages/symjs/src/calculus/diff.ts",
+        "packages/symjs/src/calculus/finitediff.ts",
+        "packages/symjs/src/simplify/expand.ts",
+        "packages/symjs/src/simplify/rewrite.ts",
+        "packages/symjs/src/utilities/**",
+        "packages/symjs/src/logic/**",
+        "packages/symjs/src/ntheory/**",
+        "packages/symjs/src/discrete/**",
+        "packages/symjs/src/strategies/**",
+        "packages/symjs/src/unify/**"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "../tensor/**",
+                  "../combinatorics/**",
+                  "../algebras/**",
+                  "../polys/**",
+                  "../matrices/**",
+                  "../sets/**",
+                  "../series/**",
+                  "../simplify/**",
+                  "!../simplify/expand",
+                  "!../simplify/rewrite",
+                  "../calculus/**",
+                  "!../calculus/diff",
+                  "!../calculus/finitediff",
+                  "../concrete/**",
+                  "!../concrete/node",
+                  "../solvers/**",
+                  "../integrals/**",
+                  "../holonomic/**",
+                  "../calculus/doit",
+                  "../series/formal",
+                  "../series/fourier",
+                  "./doit",
+                  "./summations",
+                  "../../tensor/**",
+                  "../../combinatorics/**",
+                  "../../algebras/**",
+                  "../../polys/**",
+                  "../../matrices/**",
+                  "../../sets/**",
+                  "../../series/**",
+                  "../../simplify/**",
+                  "!../../simplify/expand",
+                  "!../../simplify/rewrite",
+                  "../../calculus/**",
+                  "!../../calculus/diff",
+                  "!../../calculus/finitediff",
+                  "../../concrete/**",
+                  "!../../concrete/node",
+                  "../../solvers/**",
+                  "../../integrals/**",
+                  "../../holonomic/**",
+                  "../../calculus/doit",
+                  "../../series/formal",
+                  "../../series/fourier",
+                  "../geometry/**",
+                  "../../geometry/**",
+                  "../vector/**",
+                  "../../vector/**",
+                  "../stats/**",
+                  "../../stats/**",
+                  "../categories/**",
+                  "../../categories/**",
+                  "../assumptions/**",
+                  "../../assumptions/**",
+                  "../crypto/**",
+                  "../../crypto/**",
+                  "../liealgebras/**",
+                  "../../liealgebras/**",
+                  "../diffgeom/**",
+                  "../../diffgeom/**"
+                ],
+                "allowTypeImports": true,
+                "message": "layering: see docs/architecture.md (use impl in core/nodes.ts for higher layers)"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "packages/symjs/src/numeric/**"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "../tensor/**",
+                  "../combinatorics/**",
+                  "../algebras/**",
+                  "../polys/**",
+                  "../matrices/**",
+                  "../sets/**",
+                  "../series/**",
+                  "../simplify/**",
+                  "!../simplify/expand",
+                  "!../simplify/rewrite",
+                  "../calculus/**",
+                  "!../calculus/diff",
+                  "!../calculus/finitediff",
+                  "../concrete/**",
+                  "!../concrete/node",
+                  "../solvers/**",
+                  "../integrals/**",
+                  "../holonomic/**",
+                  "../calculus/doit",
+                  "../series/formal",
+                  "../series/fourier",
+                  "../../tensor/**",
+                  "../../combinatorics/**",
+                  "../../algebras/**",
+                  "../../polys/**",
+                  "../../matrices/**",
+                  "../../sets/**",
+                  "../../series/**",
+                  "../../simplify/**",
+                  "!../../simplify/expand",
+                  "!../../simplify/rewrite",
+                  "../../calculus/**",
+                  "!../../calculus/diff",
+                  "!../../calculus/finitediff",
+                  "../../concrete/**",
+                  "!../../concrete/node",
+                  "../../solvers/**",
+                  "../../integrals/**",
+                  "../../holonomic/**",
+                  "../../calculus/doit",
+                  "../../series/formal",
+                  "../../series/fourier",
+                  "../geometry/**",
+                  "../../geometry/**",
+                  "../vector/**",
+                  "../../vector/**",
+                  "../stats/**",
+                  "../../stats/**",
+                  "../categories/**",
+                  "../../categories/**",
+                  "../assumptions/**",
+                  "../../assumptions/**",
+                  "../crypto/**",
+                  "../../crypto/**",
+                  "../liealgebras/**",
+                  "../../liealgebras/**",
+                  "../diffgeom/**",
+                  "../../diffgeom/**"
+                ],
+                "allowTypeImports": true,
+                "message": "layering: see docs/architecture.md (use impl in core/nodes.ts for higher layers)"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "packages/symjs/src/numeric/mpf.ts",
+        "packages/symjs/src/numeric/mpfun.ts",
+        "packages/symjs/src/numeric/mpconst.ts",
+        "packages/symjs/src/numeric/complex.ts"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "../ntheory/**",
+                  "../discrete/**",
+                  "../tensor/**",
+                  "../combinatorics/**",
+                  "../algebras/**",
+                  "../logic/**",
+                  "../utilities/**",
+                  "../strategies/**",
+                  "../strategies/branch/**",
+                  "../unify/**",
+                  "../functions/**",
+                  "../parsing/**",
+                  "../calculus/**",
+                  "../simplify/**",
+                  "../concrete/**",
+                  "../numeric/**",
+                  "!../numeric/mpf",
+                  "!../numeric/mpfun",
+                  "!../numeric/mpconst",
+                  "!../numeric/complex",
+                  "../polys/**",
+                  "../matrices/**",
+                  "../sets/**",
+                  "../series/**",
+                  "../simplify/**",
+                  "!../simplify/expand",
+                  "!../simplify/rewrite",
+                  "../calculus/**",
+                  "!../calculus/diff",
+                  "!../calculus/finitediff",
+                  "../concrete/**",
+                  "!../concrete/node",
+                  "../solvers/**",
+                  "../integrals/**",
+                  "../holonomic/**",
+                  "../calculus/doit",
+                  "../series/formal",
+                  "../series/fourier",
+                  "./**",
+                  "!./mpf",
+                  "!./mpfun",
+                  "!./mpconst",
+                  "!./complex",
+                  "../../ntheory/**",
+                  "../../discrete/**",
+                  "../../tensor/**",
+                  "../../combinatorics/**",
+                  "../../algebras/**",
+                  "../../logic/**",
+                  "../../utilities/**",
+                  "../../strategies/**",
+                  "../../strategies/branch/**",
+                  "../../unify/**",
+                  "../../functions/**",
+                  "../../parsing/**",
+                  "../../calculus/**",
+                  "../../simplify/**",
+                  "../../concrete/**",
+                  "../../numeric/**",
+                  "!../../numeric/mpf",
+                  "!../../numeric/mpfun",
+                  "!../../numeric/mpconst",
+                  "!../../numeric/complex",
+                  "../../polys/**",
+                  "../../matrices/**",
+                  "../../sets/**",
+                  "../../series/**",
+                  "../../simplify/**",
+                  "!../../simplify/expand",
+                  "!../../simplify/rewrite",
+                  "../../calculus/**",
+                  "!../../calculus/diff",
+                  "!../../calculus/finitediff",
+                  "../../concrete/**",
+                  "!../../concrete/node",
+                  "../../solvers/**",
+                  "../../integrals/**",
+                  "../../holonomic/**",
+                  "../../calculus/doit",
+                  "../../series/formal",
+                  "../../series/fourier",
+                  "../geometry/**",
+                  "../../geometry/**",
+                  "../vector/**",
+                  "../../vector/**",
+                  "../stats/**",
+                  "../../stats/**",
+                  "../categories/**",
+                  "../../categories/**",
+                  "../assumptions/**",
+                  "../../assumptions/**",
+                  "../crypto/**",
+                  "../../crypto/**",
+                  "../liealgebras/**",
+                  "../../liealgebras/**",
+                  "../diffgeom/**",
+                  "../../diffgeom/**"
+                ],
+                "allowTypeImports": true,
+                "message": "layering: see docs/architecture.md (use impl in core/nodes.ts for higher layers)"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "packages/symjs/src/simplify/expand.ts",
+        "packages/symjs/src/simplify/rewrite.ts"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "../tensor/**",
+                  "../combinatorics/**",
+                  "../algebras/**",
+                  "../polys/**",
+                  "../matrices/**",
+                  "../sets/**",
+                  "../series/**",
+                  "../simplify/**",
+                  "!../simplify/expand",
+                  "!../simplify/rewrite",
+                  "../calculus/**",
+                  "!../calculus/diff",
+                  "!../calculus/finitediff",
+                  "../concrete/**",
+                  "!../concrete/node",
+                  "../solvers/**",
+                  "../integrals/**",
+                  "../holonomic/**",
+                  "../calculus/doit",
+                  "../series/formal",
+                  "../series/fourier",
+                  "./**",
+                  "!./expand",
+                  "!./rewrite",
+                  "../../tensor/**",
+                  "../../combinatorics/**",
+                  "../../algebras/**",
+                  "../../polys/**",
+                  "../../matrices/**",
+                  "../../sets/**",
+                  "../../series/**",
+                  "../../simplify/**",
+                  "!../../simplify/expand",
+                  "!../../simplify/rewrite",
+                  "../../calculus/**",
+                  "!../../calculus/diff",
+                  "!../../calculus/finitediff",
+                  "../../concrete/**",
+                  "!../../concrete/node",
+                  "../../solvers/**",
+                  "../../integrals/**",
+                  "../../holonomic/**",
+                  "../../calculus/doit",
+                  "../../series/formal",
+                  "../../series/fourier",
+                  "../geometry/**",
+                  "../../geometry/**",
+                  "../vector/**",
+                  "../../vector/**",
+                  "../stats/**",
+                  "../../stats/**",
+                  "../categories/**",
+                  "../../categories/**",
+                  "../assumptions/**",
+                  "../../assumptions/**",
+                  "../crypto/**",
+                  "../../crypto/**",
+                  "../liealgebras/**",
+                  "../../liealgebras/**",
+                  "../diffgeom/**",
+                  "../../diffgeom/**"
+                ],
+                "allowTypeImports": true,
+                "message": "layering: see docs/architecture.md (use impl in core/nodes.ts for higher layers)"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "packages/symjs/src/calculus/diff.ts",
+        "packages/symjs/src/calculus/finitediff.ts"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "../tensor/**",
+                  "../combinatorics/**",
+                  "../algebras/**",
+                  "../polys/**",
+                  "../matrices/**",
+                  "../sets/**",
+                  "../series/**",
+                  "../simplify/**",
+                  "!../simplify/expand",
+                  "!../simplify/rewrite",
+                  "../calculus/**",
+                  "!../calculus/diff",
+                  "!../calculus/finitediff",
+                  "../concrete/**",
+                  "!../concrete/node",
+                  "../solvers/**",
+                  "../integrals/**",
+                  "../holonomic/**",
+                  "../calculus/doit",
+                  "../series/formal",
+                  "../series/fourier",
+                  "./**",
+                  "!./diff",
+                  "!./finitediff",
+                  "../../tensor/**",
+                  "../../combinatorics/**",
+                  "../../algebras/**",
+                  "../../polys/**",
+                  "../../matrices/**",
+                  "../../sets/**",
+                  "../../series/**",
+                  "../../simplify/**",
+                  "!../../simplify/expand",
+                  "!../../simplify/rewrite",
+                  "../../calculus/**",
+                  "!../../calculus/diff",
+                  "!../../calculus/finitediff",
+                  "../../concrete/**",
+                  "!../../concrete/node",
+                  "../../solvers/**",
+                  "../../integrals/**",
+                  "../../holonomic/**",
+                  "../../calculus/doit",
+                  "../../series/formal",
+                  "../../series/fourier",
+                  "../geometry/**",
+                  "../../geometry/**",
+                  "../vector/**",
+                  "../../vector/**",
+                  "../stats/**",
+                  "../../stats/**",
+                  "../categories/**",
+                  "../../categories/**",
+                  "../assumptions/**",
+                  "../../assumptions/**",
+                  "../crypto/**",
+                  "../../crypto/**",
+                  "../liealgebras/**",
+                  "../../liealgebras/**",
+                  "../diffgeom/**",
+                  "../../diffgeom/**"
+                ],
+                "allowTypeImports": true,
+                "message": "layering: see docs/architecture.md (use impl in core/nodes.ts for higher layers)"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "packages/symjs/src/polys/**",
+        "packages/symjs/src/simplify/**",
+        "packages/symjs/src/matrices/**",
+        "packages/symjs/src/series/**",
+        "packages/symjs/src/sets/**",
+        "packages/symjs/src/calculus/**",
+        "packages/symjs/src/concrete/summations.ts",
+        "packages/symjs/src/combinatorics/**",
+        "packages/symjs/src/algebras/**",
+        "packages/symjs/src/tensor/**",
+        "packages/symjs/src/categories/**",
+        "packages/symjs/src/assumptions/**",
+        "packages/symjs/src/crypto/**",
+        "packages/symjs/src/liealgebras/**",
+        "packages/symjs/src/parsing/latex/**"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "../solvers/**",
+                  "../integrals/**",
+                  "../holonomic/**",
+                  "../calculus/doit",
+                  "../series/formal",
+                  "../series/fourier",
+                  "./doit",
+                  "./formal",
+                  "./fourier",
+                  "../../solvers/**",
+                  "../../integrals/**",
+                  "../../holonomic/**",
+                  "../../calculus/doit",
+                  "../../series/formal",
+                  "../../series/fourier",
+                  "../geometry/**",
+                  "../../geometry/**",
+                  "../vector/**",
+                  "../../vector/**",
+                  "../stats/**",
+                  "../../stats/**",
+                  "./delta",
+                  "./gosper",
+                  "../concrete/delta",
+                  "../concrete/gosper",
+                  "../../concrete/delta",
+                  "../../concrete/gosper",
+                  "../diffgeom/**",
+                  "../../diffgeom/**",
+                  "../../../solvers/**",
+                  "../../../integrals/**",
+                  "../../../holonomic/**",
+                  "../../../calculus/doit",
+                  "../../../series/formal",
+                  "../../../series/fourier",
+                  "../../../geometry/**",
+                  "../../../diffgeom/**",
+                  "../../../vector/**",
+                  "../../../stats/**",
+                  "../../../concrete/delta",
+                  "../../../concrete/gosper",
+                  "../../../../solvers/**",
+                  "../../../../integrals/**",
+                  "../../../../holonomic/**",
+                  "../../../../calculus/doit",
+                  "../../../../series/formal",
+                  "../../../../series/fourier",
+                  "../../../../geometry/**",
+                  "../../../../diffgeom/**",
+                  "../../../../vector/**",
+                  "../../../../stats/**",
+                  "../../../../concrete/delta",
+                  "../../../../concrete/gosper"
+                ],
+                "allowTypeImports": true,
+                "message": "layering: see docs/architecture.md (use impl in core/nodes.ts for higher layers)"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "packages/symjs/src/simplify/expand.ts",
+        "packages/symjs/src/simplify/rewrite.ts"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "../tensor/**",
+                  "../combinatorics/**",
+                  "../algebras/**",
+                  "../polys/**",
+                  "../matrices/**",
+                  "../sets/**",
+                  "../series/**",
+                  "../simplify/**",
+                  "!../simplify/expand",
+                  "!../simplify/rewrite",
+                  "../calculus/**",
+                  "!../calculus/diff",
+                  "!../calculus/finitediff",
+                  "../concrete/**",
+                  "!../concrete/node",
+                  "../solvers/**",
+                  "../integrals/**",
+                  "../holonomic/**",
+                  "../calculus/doit",
+                  "../series/formal",
+                  "../series/fourier",
+                  "./**",
+                  "!./expand",
+                  "!./rewrite",
+                  "../../tensor/**",
+                  "../../combinatorics/**",
+                  "../../algebras/**",
+                  "../../polys/**",
+                  "../../matrices/**",
+                  "../../sets/**",
+                  "../../series/**",
+                  "../../simplify/**",
+                  "!../../simplify/expand",
+                  "!../../simplify/rewrite",
+                  "../../calculus/**",
+                  "!../../calculus/diff",
+                  "!../../calculus/finitediff",
+                  "../../concrete/**",
+                  "!../../concrete/node",
+                  "../../solvers/**",
+                  "../../integrals/**",
+                  "../../holonomic/**",
+                  "../../calculus/doit",
+                  "../../series/formal",
+                  "../../series/fourier",
+                  "../geometry/**",
+                  "../../geometry/**",
+                  "../vector/**",
+                  "../../vector/**",
+                  "../stats/**",
+                  "../../stats/**",
+                  "../categories/**",
+                  "../../categories/**",
+                  "../assumptions/**",
+                  "../../assumptions/**",
+                  "../crypto/**",
+                  "../../crypto/**",
+                  "../liealgebras/**",
+                  "../../liealgebras/**",
+                  "../diffgeom/**",
+                  "../../diffgeom/**"
+                ],
+                "allowTypeImports": true,
+                "message": "layering: see docs/architecture.md (use impl in core/nodes.ts for higher layers)"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "packages/symjs/src/calculus/diff.ts",
+        "packages/symjs/src/calculus/finitediff.ts"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "../tensor/**",
+                  "../combinatorics/**",
+                  "../algebras/**",
+                  "../polys/**",
+                  "../matrices/**",
+                  "../sets/**",
+                  "../series/**",
+                  "../simplify/**",
+                  "!../simplify/expand",
+                  "!../simplify/rewrite",
+                  "../calculus/**",
+                  "!../calculus/diff",
+                  "!../calculus/finitediff",
+                  "../concrete/**",
+                  "!../concrete/node",
+                  "../solvers/**",
+                  "../integrals/**",
+                  "../holonomic/**",
+                  "../calculus/doit",
+                  "../series/formal",
+                  "../series/fourier",
+                  "./**",
+                  "!./diff",
+                  "!./finitediff",
+                  "../../tensor/**",
+                  "../../combinatorics/**",
+                  "../../algebras/**",
+                  "../../polys/**",
+                  "../../matrices/**",
+                  "../../sets/**",
+                  "../../series/**",
+                  "../../simplify/**",
+                  "!../../simplify/expand",
+                  "!../../simplify/rewrite",
+                  "../../calculus/**",
+                  "!../../calculus/diff",
+                  "!../../calculus/finitediff",
+                  "../../concrete/**",
+                  "!../../concrete/node",
+                  "../../solvers/**",
+                  "../../integrals/**",
+                  "../../holonomic/**",
+                  "../../calculus/doit",
+                  "../../series/formal",
+                  "../../series/fourier",
+                  "../geometry/**",
+                  "../../geometry/**",
+                  "../vector/**",
+                  "../../vector/**",
+                  "../stats/**",
+                  "../../stats/**",
+                  "../categories/**",
+                  "../../categories/**",
+                  "../assumptions/**",
+                  "../../assumptions/**",
+                  "../crypto/**",
+                  "../../crypto/**",
+                  "../liealgebras/**",
+                  "../../liealgebras/**",
+                  "../diffgeom/**",
+                  "../../diffgeom/**"
+                ],
+                "allowTypeImports": true,
+                "message": "layering: see docs/architecture.md (use impl in core/nodes.ts for higher layers)"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "packages/symjs/src/calculus/doit.ts",
+        "packages/symjs/src/series/formal.ts",
+        "packages/symjs/src/series/fourier.ts",
+        "packages/symjs/src/solvers/**",
+        "packages/symjs/src/integrals/**",
+        "packages/symjs/src/holonomic/**",
+        "packages/symjs/src/concrete/delta.ts",
+        "packages/symjs/src/concrete/gosper.ts"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "../geometry/**",
+                  "../../geometry/**",
+                  "../vector/**",
+                  "../../vector/**",
+                  "../stats/**",
+                  "../../stats/**",
+                  "../diffgeom/**",
+                  "../../diffgeom/**"
+                ],
+                "message": "layering: see docs/architecture.md (use impl in core/nodes.ts for higher layers)",
+                "allowTypeImports": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "packages/symjs/src/geometry/**",
+        "packages/symjs/src/diffgeom/**"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "../vector/**",
+                  "../../vector/**",
+                  "../stats/**",
+                  "../../stats/**"
+                ],
+                "message": "layering: see docs/architecture.md (use impl in core/nodes.ts for higher layers)",
+                "allowTypeImports": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "packages/symjs/src/vector/**"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "../stats/**",
+                  "../../stats/**"
+                ],
+                "message": "layering: see docs/architecture.md (use impl in core/nodes.ts for higher layers)",
+                "allowTypeImports": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "packages/physics-quantum/src/**",
+        "packages/mathjs/src/**"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "../../symjs/*",
+                  "../../symjs/**",
+                  "@symjs/symjs/src/*",
+                  "@symjs/symjs/src/**"
+                ],
+                "message": "extend modules use the public entry points of @symjs/symjs only"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "packages/symjs/src/core/errors.ts"
+      ],
+      "rules": {
+        "no-restricted-globals": "off"
+      }
+    }
+  ]
+}
