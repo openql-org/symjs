@@ -265,9 +265,11 @@ identifier completion and boilerplate, purely mechanical renaming, and
 formatting. If in doubt, assume they apply.
 
 - **Responsibility.** A person submits every change and is responsible for all
-  of it. The submitter reviews everything a tool produced, checks that it can be
-  released under the project's licenses (see Copyright below), and must
-  understand the change and be able to explain and defend it in review. Do not
+  of it. The submitter is responsible for reviewing what a tool produced, by
+  reading it or through tests and checks that cover it, and says in the
+  disclosure how it was reviewed. The submitter checks that it can be released
+  under the project's licenses (see Copyright below), and must understand the
+  change and be able to explain and defend it in review. Do not
   submit what you cannot explain; maintainers may close such a change without a
   detailed review.
 - **Authorship.** A tool is not an author. Commits are authored by the person
@@ -280,6 +282,8 @@ formatting. If in doubt, assume they apply.
   - what they were asked to do: the prompts, or for a longer session a summary
     of them and of the help the tools gave;
   - which parts of the change (files, functions, tests, text) they produced;
+  - how the submitter reviewed those parts (read, or covered by which tests,
+    checks and reports);
   - how the change was tested, and which tools were used for testing;
   - if a tool found the problem the change fixes, say so.
 

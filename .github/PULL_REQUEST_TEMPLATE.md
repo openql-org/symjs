@@ -35,6 +35,8 @@ Required. See "AI-assisted contributions" in CONTRIBUTING.md.
 - Tools used.
 - What they were asked to do: the prompts, or a summary for a longer session.
 - Which parts of this change (files, functions, tests, text) they produced.
+- How you reviewed those parts: read them, or through which tests, checks and
+  reports.
 - How the change was tested, and with which tools.
 - Whether a tool found the problem this change fixes.
 Write "None" if no tool did more than spelling, grammar, completion,

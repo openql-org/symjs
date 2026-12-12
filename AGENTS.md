@@ -37,7 +37,8 @@ Prepare such steps and show them; the person runs them or tells you to.
 - Keep every heading of `.github/PULL_REQUEST_TEMPLATE.md`, and fill in the
   "AI disclosure" section as "AI-assisted contributions" in CONTRIBUTING.md
   describes: the tools, a summary of what they were asked to do, the parts of
-  the change they produced, and how the change was tested.
+  the change they produced, how the person reviewed them, and how the change
+  was tested.
 - Add the `CHANGELOG.md` entry when users can notice the change (see
   "Changelog" in CONTRIBUTING.md).
 
