@@ -1,0 +1,352 @@
+{
+ "omitted": [
+  {
+   "module": "sympy.ntheory.factor_",
+   "src": "_perfect_power(16)",
+   "reason": "private-api",
+   "detail": "sympy.ntheory.factor_._perfect_power"
+  },
+  {
+   "module": "sympy.ntheory.factor_",
+   "src": "_perfect_power(17)",
+   "reason": "private-api",
+   "detail": "sympy.ntheory.factor_._perfect_power"
+  },
+  {
+   "module": "sympy.ntheory.factor_",
+   "src": "for base, exp in sorted(factors.items()):\n    print('%s %s' % (base, exp))",
+   "reason": "statement-or-setup",
+   "detail": "Python string formatting of several values"
+  },
+  {
+   "module": "sympy.ntheory.factor_",
+   "src": "[(i, is2pow(i)) for i in range(5)]",
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
+  },
+  {
+   "module": "sympy.ntheory.factor_",
+   "src": "set([igcd(pow(a, M, n) - 1, n) for a in range(2, 256) if\n     igcd(pow(a, M, n) - 1, n) != n])",
+   "reason": "not-exported-api",
+   "detail": "builtins.set: the operand is a Python expression, not the result of a call"
+  },
+  {
+   "module": "sympy.ntheory.factor_",
+   "src": "for s in range(5):\n    print('loop length = %4i; leader length = %3i' % next(cycle_length(F, s)))",
+   "reason": "statement-or-setup",
+   "detail": "next() draws from a Python iterator whose position earlier statements set"
+  },
+  {
+   "module": "sympy.ntheory.factor_",
+   "src": "for i in range(9):\n    print(x)\n    x=(x**2+12)%17",
+   "reason": "statement-or-setup",
+   "detail": "Python control flow or statements compute the printed value"
+  },
+  {
+   "module": "sympy.ntheory.factor_",
+   "src": "sorted(factorint(123456).items())",
+   "reason": "not-exported-api",
+   "detail": "builtins.sorted: Python ordering of items other than integers or strings"
+  },
+  {
+   "module": "sympy.ntheory.factor_",
+   "src": "sorted(factorint(10000000001, limit=200).items())",
+   "reason": "not-exported-api",
+   "detail": "builtins.sorted: Python ordering of items other than integers or strings"
+  },
+  {
+   "module": "sympy.ntheory.primetest",
+   "src": "_lucas_extrastrong_params(101)",
+   "reason": "private-api",
+   "detail": "sympy.ntheory.primetest._lucas_extrastrong_params"
+  },
+  {
+   "module": "sympy.ntheory.primetest",
+   "src": "_lucas_extrastrong_params(15)",
+   "reason": "private-api",
+   "detail": "sympy.ntheory.primetest._lucas_extrastrong_params"
+  },
+  {
+   "module": "sympy.ntheory.primetest",
+   "src": "_lucas_lehmer_primality_test(5) # 2**5 - 1 = 31 is prime",
+   "reason": "private-api",
+   "detail": "sympy.ntheory.primetest._lucas_lehmer_primality_test"
+  },
+  {
+   "module": "sympy.ntheory.primetest",
+   "src": "_lucas_lehmer_primality_test(11) # 2**11 - 1 = 2047 is not prime",
+   "reason": "private-api",
+   "detail": "sympy.ntheory.primetest._lucas_lehmer_primality_test"
+  },
+  {
+   "module": "sympy.ntheory.primetest",
+   "src": "int(1e3) == 1e3 == 10**3",
+   "reason": "non-call-expression",
+   "detail": "a part is omitted: non-call-expression: the Python builtin int() computes the displayed value"
+  },
+  {
+   "module": "sympy.ntheory.primetest",
+   "src": "int(1e23) == 1e23",
+   "reason": "non-call-expression",
+   "detail": "the Python builtin int() computes the displayed value"
+  },
+  {
+   "module": "sympy.ntheory.primetest",
+   "src": "int(1e23) == 10**23",
+   "reason": "non-call-expression",
+   "detail": "the Python builtin int() computes the displayed value"
+  },
+  {
+   "module": "sympy.ntheory.generate",
+   "src": "sieve._list",
+   "reason": "non-call-expression",
+   "detail": "private-attribute:_list"
+  },
+  {
+   "module": "sympy.ntheory.generate",
+   "src": "s._list[-1]",
+   "reason": "non-call-expression",
+   "detail": "Python operators, comparisons or attributes of Python values, not a SymPy operation"
+  },
+  {
+   "module": "sympy.ntheory.generate",
+   "src": "list(s._primerange(18, 31))",
+   "reason": "private-api",
+   "detail": "sympy.ntheory.generate.Sieve._primerange"
+  },
+  {
+   "module": "sympy.ntheory.generate",
+   "src": "sieve[10] == 29",
+   "reason": "non-call-expression",
+   "detail": "Python operators, comparisons or attributes of Python values, not a SymPy operation"
+  },
+  {
+   "module": "sympy.ntheory.generate",
+   "src": "sieve._list",
+   "reason": "non-call-expression",
+   "detail": "private-attribute:_list"
+  },
+  {
+   "module": "sympy.ntheory.generate",
+   "src": "print([i for i in sieve.mobiusrange(7, 18)])",
+   "reason": "not-exported-api",
+   "detail": "builtins.print: the printed value is not the result of a call"
+  },
+  {
+   "module": "sympy.ntheory.generate",
+   "src": "print([i for i in sieve.primerange(19)])",
+   "reason": "not-exported-api",
+   "detail": "builtins.print: the printed value is not the result of a call"
+  },
+  {
+   "module": "sympy.ntheory.generate",
+   "src": "print([i for i in sieve.primerange(7, 19)])",
+   "reason": "not-exported-api",
+   "detail": "builtins.print: the printed value is not the result of a call"
+  },
+  {
+   "module": "sympy.ntheory.generate",
+   "src": "print([i for i in sieve.totientrange(7, 18)])",
+   "reason": "not-exported-api",
+   "detail": "builtins.print: the printed value is not the result of a call"
+  },
+  {
+   "module": "sympy.ntheory.generate",
+   "src": "sorted(set(primefactors(Mul(*p) + 1)).difference(set(p)))",
+   "reason": "not-exported-api",
+   "detail": "builtins.set.difference: a method of a Python set"
+  },
+  {
+   "module": "sympy.ntheory.generate",
+   "src": "randprime(1, 30) #doctest: +SKIP",
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
+  },
+  {
+   "module": "sympy.ntheory.residue_ntheory",
+   "src": "_binomial_mod_prime_power(10, 2, 3, 2)  # binomial(10, 2) = 45",
+   "reason": "private-api",
+   "detail": "sympy.ntheory.residue_ntheory._binomial_mod_prime_power"
+  },
+  {
+   "module": "sympy.ntheory.residue_ntheory",
+   "src": "_binomial_mod_prime_power(17, 9, 2, 4)  # binomial(17, 9) = 24310",
+   "reason": "private-api",
+   "detail": "sympy.ntheory.residue_ntheory._binomial_mod_prime_power"
+  },
+  {
+   "module": "sympy.ntheory.residue_ntheory",
+   "src": "_discrete_log_index_calculus(24570203447, 23859756228, 2, 12285101723)",
+   "reason": "private-api",
+   "detail": "sympy.ntheory.residue_ntheory._discrete_log_index_calculus"
+  },
+  {
+   "module": "sympy.ntheory.residue_ntheory",
+   "src": "_discrete_log_pohlig_hellman(251, 210, 71)",
+   "reason": "private-api",
+   "detail": "sympy.ntheory.residue_ntheory._discrete_log_pohlig_hellman"
+  },
+  {
+   "module": "sympy.ntheory.residue_ntheory",
+   "src": "_discrete_log_pollard_rho(227, 3**7, 3)",
+   "reason": "private-api",
+   "detail": "sympy.ntheory.residue_ntheory._discrete_log_pollard_rho"
+  },
+  {
+   "module": "sympy.ntheory.residue_ntheory",
+   "src": "_discrete_log_shanks_steps(41, 15, 7)",
+   "reason": "private-api",
+   "detail": "sympy.ntheory.residue_ntheory._discrete_log_shanks_steps"
+  },
+  {
+   "module": "sympy.ntheory.residue_ntheory",
+   "src": "_discrete_log_trial_mul(41, 15, 7)",
+   "reason": "private-api",
+   "detail": "sympy.ntheory.residue_ntheory._discrete_log_trial_mul"
+  },
+  {
+   "module": "sympy.ntheory.residue_ntheory",
+   "src": "_nthroot_mod1(5, 3, 13, False)",
+   "reason": "private-api",
+   "detail": "sympy.ntheory.residue_ntheory._nthroot_mod1"
+  },
+  {
+   "module": "sympy.ntheory.residue_ntheory",
+   "src": "_nthroot_mod1(13, 4, 17, True)",
+   "reason": "private-api",
+   "detail": "sympy.ntheory.residue_ntheory._nthroot_mod1"
+  },
+  {
+   "module": "sympy.ntheory.residue_ntheory",
+   "src": "sorted(_primitive_root_prime_iter(19))",
+   "reason": "private-api",
+   "detail": "sympy.ntheory.residue_ntheory._primitive_root_prime_iter"
+  },
+  {
+   "module": "sympy.ntheory.residue_ntheory",
+   "src": "sorted(_primitive_root_prime_power2_iter(5, 2))",
+   "reason": "private-api",
+   "detail": "sympy.ntheory.residue_ntheory._primitive_root_prime_power2_iter"
+  },
+  {
+   "module": "sympy.ntheory.residue_ntheory",
+   "src": "sorted(_primitive_root_prime_power_iter(5, 2))",
+   "reason": "private-api",
+   "detail": "sympy.ntheory.residue_ntheory._primitive_root_prime_power_iter"
+  },
+  {
+   "module": "sympy.ntheory.residue_ntheory",
+   "src": "_sqrt_mod_prime_power(11, 43, 1)",
+   "reason": "private-api",
+   "detail": "sympy.ntheory.residue_ntheory._sqrt_mod_prime_power"
+  },
+  {
+   "module": "sympy.ntheory.residue_ntheory",
+   "src": "_sqrt_mod_tonelli_shanks(2, 17) in [6, 11]",
+   "reason": "non-call-expression",
+   "detail": "Python membership (in) of the result in a Python collection of alternatives"
+  },
+  {
+   "module": "sympy.ntheory.residue_ntheory",
+   "src": "sorted(set([i**2 % 7 for i in range(7)]))",
+   "reason": "not-exported-api",
+   "detail": "builtins.set"
+  },
+  {
+   "module": "sympy.ntheory.residue_ntheory",
+   "src": "sorted(set([i**2 % 7 for i in range(7)]))",
+   "reason": "not-exported-api",
+   "detail": "builtins.set"
+  },
+  {
+   "module": "sympy.ntheory.continued_fraction",
+   "src": "for n in range(7):\n    print(next(it))",
+   "reason": "statement-or-setup",
+   "detail": "next() draws from a Python iterator whose position earlier statements set"
+  },
+  {
+   "module": "sympy.ntheory.continued_fraction",
+   "src": "for n in range(7):\n    print(next(it))",
+   "reason": "statement-or-setup",
+   "detail": "next() draws from a Python iterator whose position earlier statements set"
+  },
+  {
+   "module": "sympy.ntheory.continued_fraction",
+   "src": "for i, v in enumerate(continued_fraction_iterator(pi)):\n    if i > 7:\n        break\n    print(v)",
+   "reason": "statement-or-setup",
+   "detail": "Python control flow or statements compute the printed value"
+  },
+  {
+   "module": "sympy.ntheory.modular",
+   "src": "[639985 % m for m in [99, 97, 95]]",
+   "reason": "non-call-expression",
+   "detail": "Python operators, comparisons or attributes of Python values, not a SymPy operation"
+  },
+  {
+   "module": "sympy.ntheory.modular",
+   "src": "[954 % m for m in [12, 6, 17]]",
+   "reason": "non-call-expression",
+   "detail": "Python operators, comparisons or attributes of Python values, not a SymPy operation"
+  },
+  {
+   "module": "sympy.ntheory.modular",
+   "src": "[23 % m for m in [3, 5, 7]]",
+   "reason": "non-call-expression",
+   "detail": "Python operators, comparisons or attributes of Python values, not a SymPy operation"
+  },
+  {
+   "module": "sympy.ntheory.modular",
+   "src": "solve_congruence(*zip((2, 3, 2), (3, 5, 7)))",
+   "reason": "non-call-expression",
+   "detail": "a call unpacks a Python iterator into its arguments"
+  },
+  {
+   "module": "sympy.ntheory.multinomial",
+   "src": "m53[(0,0,0,1,2)] == m53[(0,0,1,0,2)] == m53[(1,0,2,0,0)] == m33[(0,1,2)]",
+   "reason": "non-call-expression",
+   "detail": "Python operators, comparisons or attributes of Python values, not a SymPy operation"
+  },
+  {
+   "module": "sympy.ntheory.digits",
+   "src": "n = 0xFA; n",
+   "reason": "non-call-expression",
+   "detail": "unbound-name: the name holds a Python value"
+  },
+  {
+   "module": "sympy.ntheory.digits",
+   "src": "[i for i in range(10) if c77[i] == 7]",
+   "reason": "non-call-expression",
+   "detail": "Python operators, comparisons or attributes of Python values, not a SymPy operation"
+  },
+  {
+   "module": "sympy.ntheory.digits",
+   "src": "all(is_palindromic(i) for i in (-11, 1, 22, 121))",
+   "reason": "not-exported-api",
+   "detail": "builtins.all"
+  },
+  {
+   "module": "sympy.ntheory.digits",
+   "src": "oct(121), is_palindromic(121, 8) and is_palindromic(121)",
+   "reason": "non-call-expression",
+   "detail": "the Python builtin oct() computes the displayed value"
+  },
+  {
+   "module": "sympy.ntheory.bbp_pi",
+   "src": "hex(int(math.pi * 2**((14-1)*4)))",
+   "reason": "not-exported-api",
+   "detail": "builtins.hex"
+  },
+  {
+   "module": "sympy.ntheory.bbp_pi",
+   "src": "hex(int(math.pi * 2**((3-1)*4)))",
+   "reason": "not-exported-api",
+   "detail": "builtins.hex"
+  },
+  {
+   "module": "sympy.ntheory.elliptic_curve",
+   "src": "sorted(e2.torsion_points())",
+   "reason": "not-exported-api",
+   "detail": "builtins.sorted: Python ordering of items other than integers or strings"
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "omitted": [
+  {
+   "module": "sympy.geometry.line",
+   "src": "sum(i**2 for i in _)",
+   "reason": "not-exported-api",
+   "detail": "builtins.sum"
+  },
+  {
+   "module": "sympy.geometry.polygon",
+   "src": "square._do_poly_distance(triangle)",
+   "reason": "private-api",
+   "detail": "sympy.geometry.polygon.Polygon._do_poly_distance"
+  },
+  {
+   "module": "sympy.geometry.polygon",
+   "src": "Polygon._is_clockwise(a, b, c)",
+   "reason": "private-api",
+   "detail": "sympy.geometry.polygon.Polygon._is_clockwise"
+  },
+  {
+   "module": "sympy.geometry.polygon",
+   "src": "Polygon._is_clockwise(a, c, b)",
+   "reason": "private-api",
+   "detail": "sympy.geometry.polygon.Polygon._is_clockwise"
+  },
+  {
+   "module": "sympy.geometry.ellipse",
+   "src": "e1.random_point() # gives some random point",
+   "reason": "illustrative-output",
+   "detail": "the documented output elides the value (a random result shown as Class(...))"
+  },
+  {
+   "module": "sympy.geometry.util",
+   "src": "closest_points(*_)",
+   "reason": "non-call-expression",
+   "detail": "a call unpacks a Python iterator into its arguments"
+  },
+  {
+   "module": "sympy.geometry.util",
+   "src": "farthest_points(*_)",
+   "reason": "non-call-expression",
+   "detail": "a call unpacks a Python iterator into its arguments"
+  }
+ ]
+}

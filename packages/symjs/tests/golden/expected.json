@@ -1,0 +1,2826 @@
+{
+  "sympy": "1.14.0",
+  "results": [
+    {
+      "expr": "x + x + 1 + 2",
+      "out": {
+        "str": "2*x + 3",
+        "latex": "2 x + 3"
+      }
+    },
+    {
+      "expr": "x**2*y",
+      "out": {
+        "str": "x**2*y",
+        "latex": "x^{2} y"
+      }
+    },
+    {
+      "expr": "y*x**2*3",
+      "out": {
+        "str": "3*x**2*y",
+        "latex": "3 x^{2} y"
+      }
+    },
+    {
+      "expr": "x/2",
+      "out": {
+        "str": "x/2",
+        "latex": "\\frac{x}{2}"
+      }
+    },
+    {
+      "expr": "-x/2",
+      "out": {
+        "str": "-x/2",
+        "latex": "- \\frac{x}{2}"
+      }
+    },
+    {
+      "expr": "3*x/(4*y)",
+      "out": {
+        "str": "3*x/(4*y)",
+        "latex": "\\frac{3 x}{4 y}"
+      }
+    },
+    {
+      "expr": "x*y/(2*z)",
+      "out": {
+        "str": "x*y/(2*z)",
+        "latex": "\\frac{x y}{2 z}"
+      }
+    },
+    {
+      "expr": "1/x",
+      "out": {
+        "str": "1/x",
+        "latex": "\\frac{1}{x}"
+      }
+    },
+    {
+      "expr": "1/(x + 1)",
+      "out": {
+        "str": "1/(x + 1)",
+        "latex": "\\frac{1}{x + 1}"
+      }
+    },
+    {
+      "expr": "x**(-2)",
+      "out": {
+        "str": "x**(-2)",
+        "latex": "\\frac{1}{x^{2}}"
+      }
+    },
+    {
+      "expr": "x**(1/3)",
+      "out": {
+        "str": "x**(1/3)",
+        "latex": "\\sqrt[3]{x}"
+      }
+    },
+    {
+      "expr": "x**y",
+      "out": {
+        "str": "x**y",
+        "latex": "x^{y}"
+      }
+    },
+    {
+      "expr": "(x + 1)**2",
+      "out": {
+        "str": "(x + 1)**2",
+        "latex": "\\left(x + 1\\right)^{2}",
+        "expand": "x**2 + 2*x + 1"
+      }
+    },
+    {
+      "expr": "(x + y)**3",
+      "out": {
+        "expand": "x**3 + 3*x**2*y + 3*x*y**2 + y**3"
+      }
+    },
+    {
+      "expr": "(x + 1)*(x - 1)",
+      "out": {
+        "str": "(x - 1)*(x + 1)",
+        "expand": "x**2 - 1"
+      }
+    },
+    {
+      "expr": "(x - y)*(x + y)*(x**2 + y**2)",
+      "out": {
+        "expand": "x**4 - y**4"
+      }
+    },
+    {
+      "expr": "2*(x + 1)",
+      "out": {
+        "str": "2*x + 2"
+      }
+    },
+    {
+      "expr": "x*(y + 1)",
+      "out": {
+        "str": "x*(y + 1)",
+        "expand": "x*y + x"
+      }
+    },
+    {
+      "expr": "x**2 + 2*x + 1",
+      "out": {
+        "str": "x**2 + 2*x + 1",
+        "factor": "(x + 1)**2"
+      }
+    },
+    {
+      "expr": "x**3 - x",
+      "out": {
+        "factor": "x*(x - 1)*(x + 1)"
+      }
+    },
+    {
+      "expr": "2*x + 2",
+      "out": {
+        "factor": "2*(x + 1)"
+      }
+    },
+    {
+      "expr": "x**2 - 2",
+      "out": {
+        "factor": "x**2 - 2"
+      }
+    },
+    {
+      "expr": "x**3 - 6*x**2 + 11*x - 6",
+      "out": {
+        "factor": "(x - 3)*(x - 2)*(x - 1)"
+      }
+    },
+    {
+      "expr": "sqrt(8)",
+      "out": {
+        "str": "2*sqrt(2)",
+        "latex": "2 \\sqrt{2}"
+      }
+    },
+    {
+      "expr": "1/sqrt(2)",
+      "out": {
+        "str": "sqrt(2)/2",
+        "latex": "\\frac{\\sqrt{2}}{2}"
+      }
+    },
+    {
+      "expr": "sqrt(2)*sqrt(3)",
+      "out": {
+        "str": "sqrt(6)"
+      }
+    },
+    {
+      "expr": "sqrt(12)/6",
+      "out": {
+        "str": "sqrt(3)/3"
+      }
+    },
+    {
+      "expr": "sqrt(-4)",
+      "out": {
+        "str": "2*I"
+      }
+    },
+    {
+      "expr": "(1/4)**(1/2)",
+      "out": {
+        "str": "1/2"
+      }
+    },
+    {
+      "expr": "2**(1/3)*2**(2/3)",
+      "out": {
+        "str": "2"
+      }
+    },
+    {
+      "expr": "sqrt(x**2)",
+      "out": {
+        "str": "sqrt(x**2)"
+      }
+    },
+    {
+      "expr": "sqrt(a**2)",
+      "out": {
+        "str": "Abs(a)"
+      }
+    },
+    {
+      "expr": "sqrt(p**2)",
+      "out": {
+        "str": "p"
+      }
+    },
+    {
+      "expr": "sqrt(4*x)",
+      "out": {
+        "str": "2*sqrt(x)"
+      }
+    },
+    {
+      "expr": "I*I",
+      "out": {
+        "str": "-1"
+      }
+    },
+    {
+      "expr": "I**3",
+      "out": {
+        "str": "-I"
+      }
+    },
+    {
+      "expr": "1 - 2*I",
+      "out": {
+        "str": "1 - 2*I",
+        "latex": "1 - 2 i",
+        "conjugate": "1 + 2*I"
+      }
+    },
+    {
+      "expr": "(1 + I)**2",
+      "out": {
+        "expand": "2*I"
+      }
+    },
+    {
+      "expr": "(1 + I)/(1 - I)",
+      "out": {
+        "str": "(1 + I)**2/2",
+        "simplify": "I"
+      }
+    },
+    {
+      "expr": "x + 1 + I",
+      "out": {
+        "str": "x + 1 + I"
+      }
+    },
+    {
+      "expr": "pi + 1",
+      "out": {
+        "str": "1 + pi",
+        "latex": "1 + \\pi"
+      }
+    },
+    {
+      "expr": "x + pi",
+      "out": {
+        "str": "x + pi"
+      }
+    },
+    {
+      "expr": "2*I*x",
+      "out": {
+        "str": "2*I*x",
+        "latex": "2 i x"
+      }
+    },
+    {
+      "expr": "-I*x",
+      "out": {
+        "str": "-I*x"
+      }
+    },
+    {
+      "expr": "I*pi/2",
+      "out": {
+        "str": "I*pi/2",
+        "latex": "\\frac{i \\pi}{2}"
+      }
+    },
+    {
+      "expr": "exp(x)*exp(y)",
+      "out": {
+        "str": "exp(x)*exp(y)",
+        "latex": "e^{x} e^{y}"
+      }
+    },
+    {
+      "expr": "exp(I*theta)",
+      "out": {
+        "str": "exp(I*theta)",
+        "latex": "e^{i \\theta}",
+        "conjugate": "exp(-I*theta)",
+        "trigsimp": "exp(I*theta)",
+        "simplify": "exp(I*theta)"
+      }
+    },
+    {
+      "expr": "exp(I*pi)",
+      "out": {
+        "str": "-1"
+      }
+    },
+    {
+      "expr": "exp(I*pi/2)",
+      "out": {
+        "str": "I"
+      }
+    },
+    {
+      "expr": "exp(x + I*pi)",
+      "out": {
+        "str": "-exp(x)"
+      }
+    },
+    {
+      "expr": "exp(log(x))",
+      "out": {
+        "str": "x"
+      }
+    },
+    {
+      "expr": "log(exp(a))",
+      "out": {
+        "str": "a"
+      }
+    },
+    {
+      "expr": "log(1)",
+      "out": {
+        "str": "0"
+      }
+    },
+    {
+      "expr": "log(E)",
+      "out": {
+        "str": "1"
+      }
+    },
+    {
+      "expr": "log(-1)",
+      "out": {
+        "str": "I*pi"
+      }
+    },
+    {
+      "expr": "exp(-x)",
+      "out": {
+        "str": "exp(-x)",
+        "latex": "e^{- x}"
+      }
+    },
+    {
+      "expr": "x*exp(x)",
+      "out": {
+        "str": "x*exp(x)",
+        "latex": "x e^{x}"
+      }
+    },
+    {
+      "expr": "2**x",
+      "out": {
+        "str": "2**x",
+        "latex": "2^{x}"
+      }
+    },
+    {
+      "expr": "E",
+      "out": {
+        "str": "E",
+        "latex": "e"
+      }
+    },
+    {
+      "expr": "sin(pi)",
+      "out": {
+        "str": "0"
+      }
+    },
+    {
+      "expr": "cos(pi)",
+      "out": {
+        "str": "-1"
+      }
+    },
+    {
+      "expr": "sin(pi/4)",
+      "out": {
+        "str": "sqrt(2)/2"
+      }
+    },
+    {
+      "expr": "cos(pi/3)",
+      "out": {
+        "str": "1/2"
+      }
+    },
+    {
+      "expr": "sin(5*pi/6)",
+      "out": {
+        "str": "1/2"
+      }
+    },
+    {
+      "expr": "cos(7*pi/6)",
+      "out": {
+        "str": "-sqrt(3)/2"
+      }
+    },
+    {
+      "expr": "sin(pi/12)",
+      "out": {
+        "str": "-sqrt(2)/4 + sqrt(6)/4"
+      }
+    },
+    {
+      "expr": "tan(pi/3)",
+      "out": {
+        "str": "sqrt(3)"
+      }
+    },
+    {
+      "expr": "sin(-x)",
+      "out": {
+        "str": "-sin(x)"
+      }
+    },
+    {
+      "expr": "cos(-x)",
+      "out": {
+        "str": "cos(x)"
+      }
+    },
+    {
+      "expr": "sin(x + pi)",
+      "out": {
+        "str": "-sin(x)"
+      }
+    },
+    {
+      "expr": "cos(x + pi/2)",
+      "out": {
+        "str": "-sin(x)"
+      }
+    },
+    {
+      "expr": "sin(x + 2*pi)",
+      "out": {
+        "str": "sin(x)"
+      }
+    },
+    {
+      "expr": "asin(1/2)",
+      "out": {
+        "str": "pi/6"
+      }
+    },
+    {
+      "expr": "atan(1)",
+      "out": {
+        "str": "pi/4"
+      }
+    },
+    {
+      "expr": "sin(x)**2",
+      "out": {
+        "str": "sin(x)**2",
+        "latex": "\\sin^{2}{\\left(x \\right)}",
+        "diff_x": "2*sin(x)*cos(x)"
+      }
+    },
+    {
+      "expr": "sin(x)**2 + cos(x)**2",
+      "out": {
+        "simplify": "1",
+        "trigsimp": "1"
+      }
+    },
+    {
+      "expr": "cos(a)*cos(b) - sin(a)*sin(b)",
+      "out": {
+        "simplify": "cos(a + b)"
+      }
+    },
+    {
+      "expr": "sin(a)*cos(b) + cos(a)*sin(b)",
+      "out": {
+        "simplify": "sin(a + b)"
+      }
+    },
+    {
+      "expr": "cos(theta) + I*sin(theta)",
+      "out": {
+        "simplify": "exp(I*theta)"
+      }
+    },
+    {
+      "expr": "cos(theta/2)**2 - sin(theta/2)**2",
+      "out": {
+        "simplify": "cos(theta)"
+      }
+    },
+    {
+      "expr": "2*sin(theta/2)*cos(theta/2)",
+      "out": {
+        "simplify": "sin(theta)"
+      }
+    },
+    {
+      "expr": "cos(x)**2",
+      "out": {
+        "simplify": "cos(x)**2"
+      }
+    },
+    {
+      "expr": "(x**2 - 1)/(x - 1)",
+      "out": {
+        "simplify": "x + 1",
+        "cancel": "x + 1"
+      }
+    },
+    {
+      "expr": "1/x + 1/y",
+      "out": {
+        "together": "(x + y)/(x*y)"
+      }
+    },
+    {
+      "expr": "x/(x + 1) + 1/(x + 1)",
+      "out": {
+        "simplify": "1",
+        "together": "1",
+        "cancel": "1"
+      }
+    },
+    {
+      "expr": "Abs(x)",
+      "out": {
+        "str": "Abs(x)",
+        "latex": "\\left|{x}\\right|"
+      }
+    },
+    {
+      "expr": "Abs(-3)",
+      "out": {
+        "str": "3"
+      }
+    },
+    {
+      "expr": "Abs(p)",
+      "out": {
+        "str": "p"
+      }
+    },
+    {
+      "expr": "Abs(a*b)",
+      "out": {
+        "str": "Abs(a*b)"
+      }
+    },
+    {
+      "expr": "Abs(3 + 4*I)",
+      "out": {
+        "str": "5"
+      }
+    },
+    {
+      "expr": "Abs(exp(I*theta))",
+      "out": {
+        "str": "1"
+      }
+    },
+    {
+      "expr": "conjugate(x)",
+      "out": {
+        "str": "conjugate(x)",
+        "latex": "\\overline{x}"
+      }
+    },
+    {
+      "expr": "re(x + I*y)",
+      "out": {
+        "str": "re(x) - im(y)"
+      }
+    },
+    {
+      "expr": "im(a + I*b)",
+      "out": {
+        "str": "b"
+      }
+    },
+    {
+      "expr": "re(a + I*b)",
+      "out": {
+        "str": "a"
+      }
+    },
+    {
+      "expr": "x**3",
+      "out": {
+        "diff_x": "3*x**2"
+      }
+    },
+    {
+      "expr": "sin(2*x)",
+      "out": {
+        "diff_x": "2*cos(2*x)"
+      }
+    },
+    {
+      "expr": "exp(I*x)",
+      "out": {
+        "diff_x": "I*exp(I*x)"
+      }
+    },
+    {
+      "expr": "x*log(x)",
+      "out": {
+        "diff_x": "log(x) + 1"
+      }
+    },
+    {
+      "expr": "2**x",
+      "out": {
+        "diff_x": "2**x*log(2)"
+      }
+    },
+    {
+      "expr": "x**x",
+      "out": {
+        "diff_x": "x**x*(log(x) + 1)",
+        "fps_x": "x**x"
+      }
+    },
+    {
+      "expr": "tan(x)",
+      "out": {
+        "diff_x": "tan(x)**2 + 1"
+      }
+    },
+    {
+      "expr": "atan(x)",
+      "out": {
+        "diff_x": "1/(x**2 + 1)"
+      }
+    },
+    {
+      "expr": "1/(x**2 + 1)",
+      "out": {
+        "diff_x": "-2*x/(x**2 + 1)**2"
+      }
+    },
+    {
+      "expr": "sqrt(x)",
+      "out": {
+        "str": "sqrt(x)",
+        "latex": "\\sqrt{x}",
+        "diff_x": "1/(2*sqrt(x))"
+      }
+    },
+    {
+      "expr": "theta_1 + phi_2",
+      "out": {
+        "latex": "\\phi_{2} + \\theta_{1}"
+      }
+    },
+    {
+      "expr": "alpha*beta",
+      "out": {
+        "latex": "\\alpha \\beta"
+      }
+    },
+    {
+      "expr": "x**2 - 1",
+      "out": {
+        "roots_x": [
+          "-1",
+          "1"
+        ]
+      }
+    },
+    {
+      "expr": "x**2 + 1",
+      "out": {
+        "roots_x": [
+          "-I",
+          "I"
+        ]
+      }
+    },
+    {
+      "expr": "x**2 - 2",
+      "out": {
+        "roots_x": [
+          "-sqrt(2)",
+          "sqrt(2)"
+        ]
+      }
+    },
+    {
+      "expr": "x**3 - 6*x**2 + 11*x - 6",
+      "out": {
+        "roots_x": [
+          "1",
+          "2",
+          "3"
+        ]
+      }
+    },
+    {
+      "expr": "(x - 1)**2*(x + 2)",
+      "out": {
+        "roots_x": [
+          "-2",
+          "1",
+          "1"
+        ]
+      }
+    },
+    {
+      "expr": "x**2 + x + 1",
+      "out": {
+        "roots_x": [
+          "-1/2 + sqrt(3)*I/2",
+          "-1/2 - sqrt(3)*I/2"
+        ]
+      }
+    },
+    {
+      "expr": "1",
+      "out": {
+        "integrate:x": "x"
+      }
+    },
+    {
+      "expr": "x",
+      "out": {
+        "integrate:x": "x**2/2",
+        "fps_x": "FormalPowerSeries(x, x, 0, 1, (SeqFormula(Coeff(x, x, _k), (_k, 1, oo)), SeqFormula(x**_k, (_k, 0, oo)), 0))"
+      }
+    },
+    {
+      "expr": "x**2 + 2*x",
+      "out": {
+        "integrate:x": "x**3/3 + x**2"
+      }
+    },
+    {
+      "expr": "x**n",
+      "out": {
+        "integrate:x": "Piecewise((x**(n + 1)/(n + 1), Ne(n, -1)), (log(x), True))"
+      }
+    },
+    {
+      "expr": "1/x",
+      "out": {
+        "integrate:x": "log(x)"
+      }
+    },
+    {
+      "expr": "1/x**2",
+      "out": {
+        "integrate:x": "-1/x"
+      }
+    },
+    {
+      "expr": "sqrt(x)",
+      "out": {
+        "integrate:x": "2*x**(3/2)/3"
+      }
+    },
+    {
+      "expr": "1/sqrt(x)",
+      "out": {
+        "integrate:x": "2*sqrt(x)"
+      }
+    },
+    {
+      "expr": "exp(x)",
+      "out": {
+        "integrate:x": "exp(x)",
+        "fps_x": "FormalPowerSeries(exp(x), x, 0, 1, (SeqFormula(Piecewise((1/factorial(_k), Eq(Mod(_k, 1), 0)), (0, True)), (_k, 1, oo)), SeqFormula(x**_k, (_k, 0, oo)), 1))"
+      }
+    },
+    {
+      "expr": "exp(2*x)",
+      "out": {
+        "integrate:x": "exp(2*x)/2"
+      }
+    },
+    {
+      "expr": "exp(a*x)",
+      "out": {
+        "integrate:x": "Piecewise((exp(a*x)/a, Ne(a, 0)), (x, True))"
+      }
+    },
+    {
+      "expr": "exp(I*x)",
+      "out": {
+        "integrate:x": "-I*exp(I*x)"
+      }
+    },
+    {
+      "expr": "exp(-x)",
+      "out": {
+        "integrate:x": "-exp(-x)"
+      }
+    },
+    {
+      "expr": "2**x",
+      "out": {
+        "integrate:x": "2**x/log(2)"
+      }
+    },
+    {
+      "expr": "sin(x)",
+      "out": {
+        "integrate:x": "-cos(x)",
+        "fps_x": "FormalPowerSeries(sin(x), x, 0, 1, (SeqFormula(Piecewise(((-1/4)**(_k/2 - 1/2)/(RisingFactorial(3/2, _k/2 - 1/2)*factorial(_k/2 - 1/2)), Eq(Mod(_k, 2), 1)), (0, True)), (_k, 2, oo)), SeqFormula(x**_k, (_k, 0, oo)), x))"
+      }
+    },
+    {
+      "expr": "cos(x)",
+      "out": {
+        "integrate:x": "sin(x)",
+        "fps_x": "FormalPowerSeries(cos(x), x, 0, 1, (SeqFormula(Piecewise(((-1/4)**(_k/2)/(RisingFactorial(1/2, _k/2)*factorial(_k/2)), Eq(Mod(_k, 2), 0)), (0, True)), (_k, 1, oo)), SeqFormula(x**_k, (_k, 0, oo)), 1))"
+      }
+    },
+    {
+      "expr": "sin(2*x)",
+      "out": {
+        "integrate:x": "-cos(2*x)/2"
+      }
+    },
+    {
+      "expr": "cos(3*x + 1)",
+      "out": {
+        "integrate:x": "sin(3*x + 1)/3"
+      }
+    },
+    {
+      "expr": "tan(x)",
+      "out": {
+        "integrate:x": "-log(cos(x))"
+      }
+    },
+    {
+      "expr": "sinh(x)",
+      "out": {
+        "integrate:x": "cosh(x)"
+      }
+    },
+    {
+      "expr": "cosh(x)",
+      "out": {
+        "integrate:x": "sinh(x)"
+      }
+    },
+    {
+      "expr": "log(x)",
+      "out": {
+        "integrate:x": "x*log(x) - x",
+        "fps_x": "log(x)"
+      }
+    },
+    {
+      "expr": "x*log(x)",
+      "out": {
+        "integrate:x": "x**2*log(x)/2 - x**2/4"
+      }
+    },
+    {
+      "expr": "x*exp(x)",
+      "out": {
+        "integrate:x": "(x - 1)*exp(x)"
+      }
+    },
+    {
+      "expr": "x**2*exp(x)",
+      "out": {
+        "integrate:x": "(x**2 - 2*x + 2)*exp(x)"
+      }
+    },
+    {
+      "expr": "x*exp(2*x)",
+      "out": {
+        "integrate:x": "(2*x - 1)*exp(2*x)/4"
+      }
+    },
+    {
+      "expr": "x*sin(x)",
+      "out": {
+        "integrate:x": "-x*cos(x) + sin(x)"
+      }
+    },
+    {
+      "expr": "x*cos(x)",
+      "out": {
+        "integrate:x": "x*sin(x) + cos(x)"
+      }
+    },
+    {
+      "expr": "x**2*cos(x)",
+      "out": {
+        "integrate:x": "x**2*sin(x) + 2*x*cos(x) - 2*sin(x)"
+      }
+    },
+    {
+      "expr": "exp(x)*sin(x)",
+      "out": {
+        "integrate:x": "exp(x)*sin(x)/2 - exp(x)*cos(x)/2"
+      }
+    },
+    {
+      "expr": "sin(x)**2",
+      "out": {
+        "integrate:x": "x/2 - sin(x)*cos(x)/2"
+      }
+    },
+    {
+      "expr": "cos(x)**2",
+      "out": {
+        "integrate:x": "x/2 + sin(x)*cos(x)/2"
+      }
+    },
+    {
+      "expr": "sin(x)*cos(x)",
+      "out": {
+        "integrate:x": "sin(x)**2/2"
+      }
+    },
+    {
+      "expr": "sin(x)**3",
+      "out": {
+        "integrate:x": "cos(x)**3/3 - cos(x)"
+      }
+    },
+    {
+      "expr": "1/(x**2 + 1)",
+      "out": {
+        "integrate:x": "atan(x)"
+      }
+    },
+    {
+      "expr": "1/(x**2 - 1)",
+      "out": {
+        "integrate:x": "log(x - 1)/2 - log(x + 1)/2"
+      }
+    },
+    {
+      "expr": "1/(x + 1)",
+      "out": {
+        "integrate:x": "log(x + 1)"
+      }
+    },
+    {
+      "expr": "x/(x**2 + 1)",
+      "out": {
+        "integrate:x": "log(x**2 + 1)/2"
+      }
+    },
+    {
+      "expr": "(2*x + 1)/(x**2 + x + 1)",
+      "out": {
+        "integrate:x": "log(x**2 + x + 1)"
+      }
+    },
+    {
+      "expr": "1/(x**2 + 4)",
+      "out": {
+        "integrate:x": "atan(x/2)/2"
+      }
+    },
+    {
+      "expr": "1/sqrt(1 - x**2)",
+      "out": {
+        "integrate:x": "asin(x)"
+      }
+    },
+    {
+      "expr": "atan(x)",
+      "out": {
+        "integrate:x": "x*atan(x) - log(x**2 + 1)/2"
+      }
+    },
+    {
+      "expr": "y*x**2 + z",
+      "out": {
+        "integrate:x": "x**3*y/3 + x*z"
+      }
+    },
+    {
+      "expr": "exp(I*y*x)",
+      "out": {
+        "integrate:x": "Piecewise((-I*exp(I*x*y)/y, Ne(y, 0)), (x, True))"
+      }
+    },
+    {
+      "expr": "sin(y*x)*cos(y*x)",
+      "out": {
+        "integrate:x": "Piecewise((sin(x*y)**2/(2*y), Ne(y, 0)), (0, True))"
+      }
+    },
+    {
+      "expr": "1/(x*(x+1))",
+      "out": {
+        "integrate:x": "log(x) - log(x + 1)"
+      }
+    },
+    {
+      "expr": "(x+1)**3",
+      "out": {
+        "integrate:x": "x**4/4 + x**3 + 3*x**2/2 + x"
+      }
+    },
+    {
+      "expr": "cos(x)*exp(I*x)",
+      "out": {
+        "integrate:x": "x/2 - I*exp(2*I*x)/4"
+      }
+    },
+    {
+      "expr": "x**3*exp(-x)",
+      "out": {
+        "integrate:x": "(-x**3 - 3*x**2 - 6*x - 6)*exp(-x)"
+      }
+    },
+    {
+      "expr": "exp(x)/(1+exp(x))",
+      "out": {
+        "integrate:x": "log(exp(x) + 1)"
+      }
+    },
+    {
+      "expr": "log(x)**2",
+      "out": {
+        "integrate:x": "x*log(x)**2 - 2*x*log(x) + 2*x"
+      }
+    },
+    {
+      "expr": "x*sqrt(x**2 + 1)",
+      "out": {
+        "integrate:x": "x**2*sqrt(x**2 + 1)/3 + sqrt(x**2 + 1)/3"
+      }
+    },
+    {
+      "expr": "1/(x - 1)**2",
+      "out": {
+        "integrate:x": "-1/(x - 1)"
+      }
+    },
+    {
+      "expr": "asin(x)",
+      "out": {
+        "integrate:x": "x*asin(x) + sqrt(1 - x**2)"
+      }
+    },
+    {
+      "expr": "sin(x)",
+      "out": {
+        "integrate:x,0,pi": "2"
+      }
+    },
+    {
+      "expr": "x**2",
+      "out": {
+        "integrate:x,0,1": "1/3"
+      }
+    },
+    {
+      "expr": "cos(theta)**2",
+      "out": {
+        "integrate:theta,0,2*pi": "pi"
+      }
+    },
+    {
+      "expr": "1/x",
+      "out": {
+        "integrate:x,1,E": "1"
+      }
+    },
+    {
+      "expr": "exp(x)",
+      "out": {
+        "integrate:x,0,1": "-1 + E"
+      }
+    },
+    {
+      "expr": "x*exp(x)",
+      "out": {
+        "integrate:x,0,1": "1"
+      }
+    },
+    {
+      "expr": "x**2",
+      "out": {
+        "latex_integral": "\\int x^{2}\\, dx | \\int\\limits_{0}^{1} x^{2}\\, dx"
+      }
+    },
+    {
+      "expr": "sin(x)/x",
+      "out": {
+        "limit:x,0": "1"
+      }
+    },
+    {
+      "expr": "(1-cos(x))/x**2",
+      "out": {
+        "limit:x,0": "1/2"
+      }
+    },
+    {
+      "expr": "(1+1/x)**x",
+      "out": {
+        "limit:x,oo": "E"
+      }
+    },
+    {
+      "expr": "1/x",
+      "out": {
+        "limit:x,0": "oo"
+      }
+    },
+    {
+      "expr": "1/x",
+      "out": {
+        "limit:x,oo": "0"
+      }
+    },
+    {
+      "expr": "x*exp(-x)",
+      "out": {
+        "limit:x,oo": "0"
+      }
+    },
+    {
+      "expr": "exp(-x)",
+      "out": {
+        "limit:x,oo": "0"
+      }
+    },
+    {
+      "expr": "x**2",
+      "out": {
+        "limit:x,oo": "oo"
+      }
+    },
+    {
+      "expr": "-x**3",
+      "out": {
+        "limit:x,oo": "-oo"
+      }
+    },
+    {
+      "expr": "log(x)",
+      "out": {
+        "limit:x,0": "-oo"
+      }
+    },
+    {
+      "expr": "x*log(x)",
+      "out": {
+        "limit:x,0": "0"
+      }
+    },
+    {
+      "expr": "(exp(x)-1)/x",
+      "out": {
+        "limit:x,0": "1"
+      }
+    },
+    {
+      "expr": "(x**2-1)/(x-1)",
+      "out": {
+        "limit:x,1": "2"
+      }
+    },
+    {
+      "expr": "sqrt(x**2+x)-x",
+      "out": {
+        "limit:x,oo": "1/2"
+      }
+    },
+    {
+      "expr": "(2*x+1)/(3*x-2)",
+      "out": {
+        "limit:x,oo": "2/3"
+      }
+    },
+    {
+      "expr": "x**x",
+      "out": {
+        "limit:x,0": "1"
+      }
+    },
+    {
+      "expr": "tan(x)/x",
+      "out": {
+        "limit:x,0": "1"
+      }
+    },
+    {
+      "expr": "atan(x)",
+      "out": {
+        "limit:x,oo": "pi/2"
+      }
+    },
+    {
+      "expr": "exp(1/x)",
+      "out": {
+        "limit:x,0": "oo"
+      }
+    },
+    {
+      "expr": "1/x**2",
+      "out": {
+        "limit:x,0": "oo"
+      }
+    },
+    {
+      "expr": "(1+q/x)**x",
+      "out": {
+        "limit:x,oo": "exp(q)"
+      }
+    },
+    {
+      "expr": "sin(1/x)*x",
+      "out": {
+        "limit:x,0": "0"
+      }
+    },
+    {
+      "expr": "log(1+x)/x",
+      "out": {
+        "limit:x,0": "1"
+      }
+    },
+    {
+      "expr": "x/exp(x)",
+      "out": {
+        "limit:x,-oo": "-oo"
+      }
+    },
+    {
+      "expr": "(3*x**2+2)/(x**2+1)",
+      "out": {
+        "limit:x,-oo": "3"
+      }
+    },
+    {
+      "expr": "x - sqrt(x)",
+      "out": {
+        "limit:x,oo": "oo"
+      }
+    },
+    {
+      "expr": "exp(x)/x**10",
+      "out": {
+        "limit:x,oo": "oo"
+      }
+    },
+    {
+      "expr": "y*x",
+      "out": {
+        "limit:x,2": "2*y"
+      }
+    },
+    {
+      "expr": "sin(x)",
+      "out": {
+        "limit:x,pi/2": "1"
+      }
+    },
+    {
+      "expr": "1/x",
+      "out": {
+        "limit:x,0,-": "-oo"
+      }
+    },
+    {
+      "expr": "(x**3 - 3*x)",
+      "out": {
+        "limit:x,oo": "oo"
+      }
+    },
+    {
+      "expr": "sin(x)**2/x**2",
+      "out": {
+        "limit:x,0": "1"
+      }
+    },
+    {
+      "expr": "(1 - cos(x))/x",
+      "out": {
+        "limit:x,0": "0"
+      }
+    },
+    {
+      "expr": "x**2*exp(-x**2)",
+      "out": {
+        "limit:x,oo": "0"
+      }
+    },
+    {
+      "expr": "log(x)/x",
+      "out": {
+        "limit:x,oo": "0"
+      }
+    },
+    {
+      "expr": "(x + 1)**(1/x)",
+      "out": {
+        "limit:x,0": "E"
+      }
+    },
+    {
+      "expr": "(sin(x) - x)/x**3",
+      "out": {
+        "limit:x,0": "-1/6"
+      }
+    },
+    {
+      "expr": "(tan(x) - sin(x))/x**3",
+      "out": {
+        "limit:x,0": "1/2"
+      }
+    },
+    {
+      "expr": "atan(1/x)",
+      "out": {
+        "limit:x,0": "pi/2"
+      }
+    },
+    {
+      "expr": "exp(-1/x)",
+      "out": {
+        "limit:x,0": "0"
+      }
+    },
+    {
+      "expr": "x**(1/x)",
+      "out": {
+        "limit:x,oo": "1"
+      }
+    },
+    {
+      "expr": "(2**x - 1)/x",
+      "out": {
+        "limit:x,0": "log(2)"
+      }
+    },
+    {
+      "expr": "exp(-x)",
+      "out": {
+        "integrate:x,0,oo": "1"
+      }
+    },
+    {
+      "expr": "1/x**2",
+      "out": {
+        "integrate:x,1,oo": "1"
+      }
+    },
+    {
+      "expr": "x*exp(-x)",
+      "out": {
+        "integrate:x,0,oo": "1"
+      }
+    },
+    {
+      "expr": "1/(x**2+1)",
+      "out": {
+        "integrate:x,-oo,oo": "pi"
+      }
+    },
+    {
+      "expr": "sin(x)",
+      "out": {
+        "series:x": "x - x**3/6 + x**5/120 + O(x**6)"
+      }
+    },
+    {
+      "expr": "cos(x)",
+      "out": {
+        "series:x": "1 - x**2/2 + x**4/24 + O(x**6)"
+      }
+    },
+    {
+      "expr": "exp(x)",
+      "out": {
+        "series:x": "1 + x + x**2/2 + x**3/6 + x**4/24 + x**5/120 + O(x**6)"
+      }
+    },
+    {
+      "expr": "log(1+x)",
+      "out": {
+        "series:x": "x - x**2/2 + x**3/3 - x**4/4 + x**5/5 + O(x**6)"
+      }
+    },
+    {
+      "expr": "1/(1-x)",
+      "out": {
+        "series:x": "1 + x + x**2 + x**3 + x**4 + x**5 + O(x**6)"
+      }
+    },
+    {
+      "expr": "tan(x)",
+      "out": {
+        "series:x": "x + x**3/3 + 2*x**5/15 + O(x**6)"
+      }
+    },
+    {
+      "expr": "sqrt(1+x)",
+      "out": {
+        "series:x": "1 + x/2 - x**2/8 + x**3/16 - 5*x**4/128 + 7*x**5/256 + O(x**6)"
+      }
+    },
+    {
+      "expr": "sin(x)/x",
+      "out": {
+        "series:x": "1 - x**2/6 + x**4/120 + O(x**6)"
+      }
+    },
+    {
+      "expr": "1/sin(x)",
+      "out": {
+        "series:x": "1/x + x/6 + 7*x**3/360 + 31*x**5/15120 + O(x**6)"
+      }
+    },
+    {
+      "expr": "exp(x)",
+      "out": {
+        "series:x,1,3": "E + E*(x - 1) + E*(x - 1)**2/2 + O((x - 1)**3, (x, 1))"
+      }
+    },
+    {
+      "expr": "log(x)",
+      "out": {
+        "series:x,1,4": "-1 - (x - 1)**2/2 + (x - 1)**3/3 + x + O((x - 1)**4, (x, 1))"
+      }
+    },
+    {
+      "expr": "x*log(x)",
+      "out": {
+        "series:x": "x*log(x)"
+      }
+    },
+    {
+      "expr": "atan(x)",
+      "out": {
+        "series:x": "x - x**3/3 + x**5/5 + O(x**6)"
+      }
+    },
+    {
+      "expr": "exp(sin(x))",
+      "out": {
+        "series:x": "1 + x + x**2/2 - x**4/8 - x**5/15 + O(x**6)"
+      }
+    },
+    {
+      "expr": "cos(x)",
+      "out": {
+        "series:x,0,4": "1 - x**2/2 + O(x**4)"
+      }
+    },
+    {
+      "expr": "1/x",
+      "out": {
+        "series:x": "1/x"
+      }
+    },
+    {
+      "expr": "sin(x)",
+      "out": {
+        "series:x,0,10": "x - x**3/6 + x**5/120 - x**7/5040 + x**9/362880 + O(x**10)"
+      }
+    },
+    {
+      "expr": "exp(x)*sin(x)",
+      "out": {
+        "series:x": "x + x**2 + x**3/3 - x**5/30 + O(x**6)"
+      }
+    },
+    {
+      "expr": "(1+x)**y",
+      "out": {
+        "series:x,0,3": "1 + x*y + x**2*y*(y - 1)/2 + O(x**3)"
+      }
+    },
+    {
+      "expr": "sqrt(x)",
+      "out": {
+        "series:x": "sqrt(x)"
+      }
+    },
+    {
+      "expr": "x**2+x+1",
+      "out": {
+        "series:x": "x**2 + x + 1"
+      }
+    },
+    {
+      "expr": "1/(x**2+x)",
+      "out": {
+        "series:x": "1/x - 1 + x - x**2 + x**3 - x**4 + x**5 + O(x**6)"
+      }
+    },
+    {
+      "expr": "sin(x)",
+      "out": {
+        "series:x,pi/2,4": "1 - (x - pi/2)**2/2 + O((x - pi/2)**4, (x, pi/2))"
+      }
+    },
+    {
+      "expr": "cosh(x)",
+      "out": {
+        "series:x": "1 + x**2/2 + x**4/24 + O(x**6)"
+      }
+    },
+    {
+      "expr": "1/cos(x)",
+      "out": {
+        "series:x": "1 + x**2/2 + 5*x**4/24 + O(x**6)"
+      }
+    },
+    {
+      "expr": "log(cos(x))",
+      "out": {
+        "series:x": "-x**2/2 - x**4/12 + O(x**6)"
+      }
+    },
+    {
+      "expr": "exp(x)/(1-x)",
+      "out": {
+        "series:x,0,4": "1 + 2*x + 5*x**2/2 + 8*x**3/3 + O(x**4)"
+      }
+    },
+    {
+      "expr": "asin(x)",
+      "out": {
+        "series:x": "x + x**3/6 + 3*x**5/40 + O(x**6)"
+      }
+    },
+    {
+      "expr": "Derivative(f(x), x) - f(x)",
+      "out": {
+        "dsolve": "Eq(f(x), C1*exp(x))"
+      }
+    },
+    {
+      "expr": "Derivative(f(x), x) + 2*f(x)",
+      "out": {
+        "dsolve": "Eq(f(x), C1*exp(-2*x))"
+      }
+    },
+    {
+      "expr": "Derivative(f(x), x) - k*f(x)",
+      "out": {
+        "dsolve": "Eq(f(x), C1*exp(k*x))"
+      }
+    },
+    {
+      "expr": "Derivative(f(x), x) - x",
+      "out": {
+        "dsolve": "Eq(f(x), C1 + x**2/2)"
+      }
+    },
+    {
+      "expr": "Derivative(f(x), x) - x*f(x)",
+      "out": {
+        "dsolve": "Eq(f(x), C1*exp(x**2/2))"
+      }
+    },
+    {
+      "expr": "Derivative(f(x), x) + f(x) - x",
+      "out": {
+        "dsolve": "Eq(f(x), C1*exp(-x) + x - 1)"
+      }
+    },
+    {
+      "expr": "Derivative(f(x), x) - f(x)**2",
+      "out": {
+        "dsolve": "Eq(f(x), -1/(C1 + x))"
+      }
+    },
+    {
+      "expr": "Derivative(f(x), x, 2) + f(x)",
+      "out": {
+        "dsolve": "Eq(f(x), C1*sin(x) + C2*cos(x))"
+      }
+    },
+    {
+      "expr": "Derivative(f(x), x, 2) - f(x)",
+      "out": {
+        "dsolve": "Eq(f(x), C1*exp(-x) + C2*exp(x))"
+      }
+    },
+    {
+      "expr": "Derivative(f(x), x, 2) + 2*Derivative(f(x), x) + f(x)",
+      "out": {
+        "dsolve": "Eq(f(x), (C1 + C2*x)*exp(-x))"
+      }
+    },
+    {
+      "expr": "Derivative(f(x), x, 2) - 3*Derivative(f(x), x) + 2*f(x)",
+      "out": {
+        "dsolve": "Eq(f(x), (C1 + C2*exp(x))*exp(x))"
+      }
+    },
+    {
+      "expr": "Derivative(f(x), x, 2) + 4*f(x)",
+      "out": {
+        "dsolve": "Eq(f(x), C1*sin(2*x) + C2*cos(2*x))"
+      }
+    },
+    {
+      "expr": "Derivative(f(x), x, 2) + f(x) - x",
+      "out": {
+        "dsolve": "Eq(f(x), C1*sin(x) + C2*cos(x) + x)"
+      }
+    },
+    {
+      "expr": "Derivative(f(x), x, 2) - f(x) - exp(2*x)",
+      "out": {
+        "dsolve": "Eq(f(x), C1*exp(-x) + C2*exp(x) + exp(2*x)/3)"
+      }
+    },
+    {
+      "expr": "Derivative(f(x), x) - f(x)*cos(x)",
+      "out": {
+        "dsolve": "Eq(f(x), C1*exp(sin(x)))"
+      }
+    },
+    {
+      "expr": "Derivative(f(x), x, 2)",
+      "out": {
+        "dsolve": "Eq(f(x), C1 + C2*x)"
+      }
+    },
+    {
+      "expr": "Derivative(f(x), x, 3) - f(x)",
+      "out": {
+        "dsolve": "Eq(f(x), C3*exp(x) + (C1*sin(sqrt(3)*x/2) + C2*cos(sqrt(3)*x/2))*exp(-x/2))"
+      }
+    },
+    {
+      "expr": "x*Derivative(f(x), x) - f(x)",
+      "out": {
+        "dsolve": "Eq(f(x), C1*x)"
+      }
+    },
+    {
+      "expr": "Derivative(f(x), x, 2) + Derivative(f(x), x) + f(x)",
+      "out": {
+        "dsolve": "Eq(f(x), (C1*sin(sqrt(3)*x/2) + C2*cos(sqrt(3)*x/2))*exp(-x/2))"
+      }
+    },
+    {
+      "expr": "Derivative(f(x), x) - 2*x*f(x)",
+      "out": {
+        "dsolve": "Eq(f(x), C1*exp(x**2))"
+      }
+    },
+    {
+      "expr": "Derivative(f(x), x) - sin(x)",
+      "out": {
+        "dsolve": "Eq(f(x), C1 - cos(x))"
+      }
+    },
+    {
+      "expr": "Derivative(f(x), x, 2) + 9*f(x) - sin(x)",
+      "out": {
+        "dsolve": "Eq(f(x), C1*sin(3*x) + C2*cos(3*x) + sin(x)/8)"
+      }
+    },
+    {
+      "expr": "Derivative(f(x), x, 2) + 3*Derivative(f(x), x) + 2*f(x)",
+      "out": {
+        "dsolve": "Eq(f(x), (C1 + C2*exp(-x))*exp(-x))"
+      }
+    },
+    {
+      "expr": "Derivative(f(x), x, 2) - 5*Derivative(f(x), x) + 6*f(x)",
+      "out": {
+        "dsolve": "Eq(f(x), (C1 + C2*exp(x))*exp(2*x))"
+      }
+    },
+    {
+      "expr": "Derivative(f(x), x, 2) - Derivative(f(x), x) - 2*f(x)",
+      "out": {
+        "dsolve": "Eq(f(x), C1*exp(-x) + C2*exp(2*x))"
+      }
+    },
+    {
+      "expr": "Derivative(f(x), x, 2) - 2*Derivative(f(x), x)",
+      "out": {
+        "dsolve": "Eq(f(x), C1 + C2*exp(2*x))"
+      }
+    },
+    {
+      "expr": "Derivative(f(x), x, 3) - 6*Derivative(f(x), x, 2) + 11*Derivative(f(x), x) - 6*f(x)",
+      "out": {
+        "dsolve": "Eq(f(x), (C1 + C2*exp(x) + C3*exp(2*x))*exp(x))"
+      }
+    },
+    {
+      "expr": "Derivative(f(x), x, 2) - 2*Derivative(f(x), x) + 5*f(x)",
+      "out": {
+        "dsolve": "Eq(f(x), (C1*sin(2*x) + C2*cos(2*x))*exp(x))"
+      }
+    },
+    {
+      "expr": "Derivative(f(x), x, 3) - Derivative(f(x), x)",
+      "out": {
+        "dsolve": "Eq(f(x), C1 + C2*exp(-x) + C3*exp(x))"
+      }
+    },
+    {
+      "expr": "Derivative(f(x), x, 2) - x**2",
+      "out": {
+        "dsolve": "Eq(f(x), C1 + C2*x + x**4/12)"
+      }
+    },
+    {
+      "expr": "Derivative(f(x), x) - f(x) - 1",
+      "out": {
+        "dsolve": "Eq(f(x), C1*exp(x) - 1)"
+      }
+    },
+    {
+      "expr": "Derivative(f(x), x) - exp(x)*f(x)",
+      "out": {
+        "dsolve": "Eq(f(x), C1*exp(exp(x)))"
+      }
+    },
+    {
+      "expr": "Derivative(f(x), x) + f(x)*tan(x)",
+      "out": {
+        "dsolve": "Eq(f(x), C1*cos(x))"
+      }
+    },
+    {
+      "expr": "pi",
+      "out": {
+        "evalf:15": "3.14159265358979",
+        "evalf:40": "3.141592653589793238462643383279502884197"
+      }
+    },
+    {
+      "expr": "E",
+      "out": {
+        "evalf:15": "2.71828182845905",
+        "evalf:40": "2.718281828459045235360287471352662497757"
+      }
+    },
+    {
+      "expr": "sqrt(2)",
+      "out": {
+        "evalf:15": "1.41421356237310",
+        "evalf:40": "1.414213562373095048801688724209698078570"
+      }
+    },
+    {
+      "expr": "pi + E*I",
+      "out": {
+        "evalf:15": "3.14159265358979 + 2.71828182845905*I",
+        "evalf:40": "3.141592653589793238462643383279502884197 + 2.718281828459045235360287471352662497757*I"
+      }
+    },
+    {
+      "expr": "exp(pi) - pi",
+      "out": {
+        "evalf:15": "19.9990999791895",
+        "evalf:40": "19.99909997918947576726644298466904449607"
+      }
+    },
+    {
+      "expr": "sin(10**30)",
+      "out": {
+        "evalf:15": "-0.0901169019121381",
+        "evalf:40": "-0.09011690191213805803038642895298733027440"
+      }
+    },
+    {
+      "expr": "log(3)/log(2)",
+      "out": {
+        "evalf:15": "1.58496250072116",
+        "evalf:40": "1.584962500721156181453738943947816508760"
+      }
+    },
+    {
+      "expr": "atan(1/3)",
+      "out": {
+        "evalf:15": "0.321750554396642",
+        "evalf:40": "0.3217505543966421934014046143586613190208"
+      }
+    },
+    {
+      "expr": "acos(1/3)",
+      "out": {
+        "evalf:15": "1.23095941734077",
+        "evalf:40": "1.230959417340774682134929178247987375710"
+      }
+    },
+    {
+      "expr": "asin(2)",
+      "out": {
+        "evalf:15": "1.5707963267949 - 1.31695789692482*I",
+        "evalf:40": "1.570796326794896619231321691639751442099 - 1.316957896924816708625046347307968444027*I"
+      }
+    },
+    {
+      "expr": "sinh(1/2)",
+      "out": {
+        "evalf:15": "0.521095305493747",
+        "evalf:40": "0.5210953054937473616224256264114915591059"
+      }
+    },
+    {
+      "expr": "tanh(3)",
+      "out": {
+        "evalf:15": "0.995054753686730",
+        "evalf:40": "0.9950547536867304513318801852554884750978"
+      }
+    },
+    {
+      "expr": "EulerGamma",
+      "out": {
+        "evalf:15": "0.577215664901533",
+        "evalf:40": "0.5772156649015328606065120900824024310422"
+      }
+    },
+    {
+      "expr": "Catalan",
+      "out": {
+        "evalf:15": "0.915965594177219",
+        "evalf:40": "0.9159655941772190150546035149323841107742"
+      }
+    },
+    {
+      "expr": "GoldenRatio",
+      "out": {
+        "evalf:15": "1.61803398874989",
+        "evalf:40": "1.618033988749894848204586834365638117720"
+      }
+    },
+    {
+      "expr": "cos(1)**2 + sin(1)**2",
+      "out": {
+        "evalf:15": "1.00000000000000",
+        "evalf:40": "1.000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "expr": "gamma(1/3)",
+      "out": {
+        "evalf:15": "2.67893853470775",
+        "evalf:40": "2.678938534707747633655692940974677644129"
+      }
+    },
+    {
+      "expr": "gamma(-5/2)",
+      "out": {
+        "evalf:15": "-0.945308720482942",
+        "evalf:40": "-0.9453087204829418812256893244486107641587"
+      }
+    },
+    {
+      "expr": "loggamma(7/2)",
+      "out": {
+        "evalf:15": "1.20097360234707",
+        "evalf:40": "1.200973602347074224816021881450712995770"
+      }
+    },
+    {
+      "expr": "erf(1)",
+      "out": {
+        "evalf:15": "0.842700792949715",
+        "evalf:40": "0.8427007929497148693412206350826092592961"
+      }
+    },
+    {
+      "expr": "erfc(3)",
+      "out": {
+        "evalf:15": "2.20904969985854e-5",
+        "evalf:40": "0.00002209049699858544137277612958232037984771"
+      }
+    },
+    {
+      "expr": "erfi(1/2)",
+      "out": {
+        "evalf:15": "0.614952094696511",
+        "evalf:40": "0.6149520946965109808396811856236413930514"
+      }
+    },
+    {
+      "expr": "Ei(2)",
+      "out": {
+        "evalf:15": "4.95423435600189",
+        "evalf:40": "4.954234356001890163379505130227035275518"
+      }
+    },
+    {
+      "expr": "li(10)",
+      "out": {
+        "evalf:15": "6.16559950478730",
+        "evalf:40": "6.165599504787297937522981752669522749131"
+      }
+    },
+    {
+      "expr": "Si(3)",
+      "out": {
+        "evalf:15": "1.84865252799947",
+        "evalf:40": "1.848652527999468256397730251111973245165"
+      }
+    },
+    {
+      "expr": "Ci(3)",
+      "out": {
+        "evalf:15": "0.119629786008000",
+        "evalf:40": "0.1196297860080003276264722811766778505468"
+      }
+    },
+    {
+      "expr": "Shi(1)",
+      "out": {
+        "evalf:15": "1.05725087537573",
+        "evalf:40": "1.057250875375728514571842354895877959024"
+      }
+    },
+    {
+      "expr": "Chi(1)",
+      "out": {
+        "evalf:15": "0.837866940980208",
+        "evalf:40": "0.8378669409802082408946785794357563099930"
+      }
+    },
+    {
+      "expr": "zeta(3)",
+      "out": {
+        "evalf:15": "1.20205690315959",
+        "evalf:40": "1.202056903159594285399738161511449990765"
+      }
+    },
+    {
+      "expr": "zeta(1/2)",
+      "out": {
+        "evalf:15": "-1.46035450880959",
+        "evalf:40": "-1.460354508809586812889499152515298012467"
+      }
+    },
+    {
+      "expr": "polygamma(1, 3/2)",
+      "out": {
+        "evalf:15": "0.934802200544679",
+        "evalf:40": "0.9348022005446793094172454999380755676569"
+      }
+    },
+    {
+      "expr": "harmonic(1/3)",
+      "out": {
+        "evalf:15": "0.445181884880727",
+        "evalf:40": "0.4451818848807265376100930157951335768867"
+      }
+    },
+    {
+      "expr": "fresnels(1)",
+      "out": {
+        "evalf:15": "0.438259147390355",
+        "evalf:40": "0.4382591473903547660767566966251526374938"
+      }
+    },
+    {
+      "expr": "fresnelc(1)",
+      "out": {
+        "evalf:15": "0.779893400376823",
+        "evalf:40": "0.7798934003768228294742064136526901366306"
+      }
+    },
+    {
+      "expr": "exp(1/1000) - 1",
+      "out": {
+        "evalf:15": "0.00100050016670834",
+        "evalf:40": "0.001000500166708341668055753993058311563076"
+      }
+    },
+    {
+      "expr": "(1 + I)**(1/3)",
+      "out": {
+        "evalf:15": "1.08421508149135 + 0.290514555507251*I",
+        "evalf:40": "1.08421508149135118187966600826108320388 + 0.2905145555072514445038131886249290736842*I"
+      }
+    },
+    {
+      "expr": "I**I",
+      "out": {
+        "evalf:15": "0.207879576350762",
+        "evalf:40": "0.2078795763507619085469556198349787700339"
+      }
+    },
+    {
+      "expr": "log(-2)",
+      "out": {
+        "evalf:15": "0.693147180559945 + 3.14159265358979*I",
+        "evalf:40": "0.6931471805599453094172321214581765680755 + 3.141592653589793238462643383279502884197*I"
+      }
+    },
+    {
+      "expr": "sqrt(-3 + 4*I)",
+      "out": {
+        "evalf:15": "1.0 + 2.0*I",
+        "evalf:40": "1.0 + 2.0*I"
+      }
+    },
+    {
+      "expr": "x*pi + sqrt(2)",
+      "out": {
+        "evalf:15": "3.14159265358979*x + 1.4142135623731",
+        "evalf:40": "3.141592653589793238462643383279502884197*x + 1.41421356237309504880168872420969807857"
+      }
+    },
+    {
+      "expr": "3**(1/7)",
+      "out": {
+        "evalf:15": "1.16993081275869",
+        "evalf:40": "1.169930812758686886462975725513734667699"
+      }
+    },
+    {
+      "expr": "1/7",
+      "out": {
+        "evalf:15": "0.142857142857143",
+        "evalf:40": "0.1428571428571428571428571428571428571429"
+      }
+    },
+    {
+      "expr": "2**100",
+      "out": {
+        "evalf:15": "1.26765060022823e+30",
+        "evalf:40": "1267650600228229401496703205376.000000000"
+      }
+    },
+    {
+      "expr": "atan(-7)",
+      "out": {
+        "evalf:15": "-1.42889927219073",
+        "evalf:40": "-1.428899272190732696418470074537198359091"
+      }
+    },
+    {
+      "expr": "cot(x)",
+      "out": {
+        "str": "cot(x)",
+        "latex": "\\cot{\\left(x \\right)}",
+        "diff_x": "-cot(x)**2 - 1"
+      }
+    },
+    {
+      "expr": "cot(-x) + cot(I*x) + cot(0) + cot(1)",
+      "out": {
+        "str": "-cot(x) - I*coth(x) + zoo"
+      }
+    },
+    {
+      "expr": "cot(2)",
+      "out": {
+        "evalf:30": "-0.457657554360285763750277410432"
+      }
+    },
+    {
+      "expr": "sec(x)",
+      "out": {
+        "str": "sec(x)",
+        "latex": "\\sec{\\left(x \\right)}",
+        "diff_x": "tan(x)*sec(x)"
+      }
+    },
+    {
+      "expr": "sec(-x) + sec(I*x) + sec(0) + sec(1)",
+      "out": {
+        "str": "sec(x) + 1 + sec(1) + 1/cosh(x)"
+      }
+    },
+    {
+      "expr": "sec(2)",
+      "out": {
+        "evalf:30": "-2.40299796172238098975460040142"
+      }
+    },
+    {
+      "expr": "csc(x)",
+      "out": {
+        "str": "csc(x)",
+        "latex": "\\csc{\\left(x \\right)}",
+        "diff_x": "-cot(x)*csc(x)"
+      }
+    },
+    {
+      "expr": "csc(-x) + csc(I*x) + csc(0) + csc(1)",
+      "out": {
+        "str": "-csc(x) + zoo - I/sinh(x)"
+      }
+    },
+    {
+      "expr": "csc(2)",
+      "out": {
+        "evalf:30": "1.09975017029461646675669739703"
+      }
+    },
+    {
+      "expr": "acot(x)",
+      "out": {
+        "str": "acot(x)",
+        "latex": "\\operatorname{acot}{\\left(x \\right)}",
+        "diff_x": "-1/(x**2 + 1)"
+      }
+    },
+    {
+      "expr": "acot(-x) + acot(I*x) + acot(0) + acot(1)",
+      "out": {
+        "str": "-acot(x) - I*acoth(x) + 3*pi/4"
+      }
+    },
+    {
+      "expr": "acot(2)",
+      "out": {
+        "evalf:30": "0.463647609000806116214256231461"
+      }
+    },
+    {
+      "expr": "asec(x)",
+      "out": {
+        "str": "asec(x)",
+        "latex": "\\operatorname{asec}{\\left(x \\right)}",
+        "diff_x": "1/(x**2*sqrt(1 - 1/x**2))"
+      }
+    },
+    {
+      "expr": "asec(-x) + asec(I*x) + asec(0) + asec(1)",
+      "out": {
+        "str": "asec(-x) + asec(I*x) + zoo"
+      }
+    },
+    {
+      "expr": "asec(2)",
+      "out": {
+        "evalf:30": "1.04719755119659774615421446109"
+      }
+    },
+    {
+      "expr": "acsc(x)",
+      "out": {
+        "str": "acsc(x)",
+        "latex": "\\operatorname{acsc}{\\left(x \\right)}",
+        "diff_x": "-1/(x**2*sqrt(1 - 1/x**2))"
+      }
+    },
+    {
+      "expr": "acsc(-x) + acsc(I*x) + acsc(0) + acsc(1)",
+      "out": {
+        "str": "-acsc(x) + acsc(I*x) + zoo"
+      }
+    },
+    {
+      "expr": "acsc(2)",
+      "out": {
+        "evalf:30": "0.523598775598298873077107230547"
+      }
+    },
+    {
+      "expr": "coth(x)",
+      "out": {
+        "str": "coth(x)",
+        "latex": "\\coth{\\left(x \\right)}",
+        "diff_x": "-1/sinh(x)**2"
+      }
+    },
+    {
+      "expr": "coth(-x) + coth(I*x) + coth(0) + coth(1)",
+      "out": {
+        "str": "-I*cot(x) - coth(x) + zoo"
+      }
+    },
+    {
+      "expr": "coth(2)",
+      "out": {
+        "evalf:30": "1.03731472072754809587780976477"
+      }
+    },
+    {
+      "expr": "sech(x)",
+      "out": {
+        "str": "sech(x)",
+        "latex": "\\operatorname{sech}{\\left(x \\right)}",
+        "diff_x": "-tanh(x)*sech(x)"
+      }
+    },
+    {
+      "expr": "sech(-x) + sech(I*x) + sech(0) + sech(1)",
+      "out": {
+        "str": "sech(x) + sech(1) + 1 + 1/cos(x)"
+      }
+    },
+    {
+      "expr": "sech(2)",
+      "out": {
+        "evalf:30": "0.265802228834079692120862739820"
+      }
+    },
+    {
+      "expr": "csch(x)",
+      "out": {
+        "str": "csch(x)",
+        "latex": "\\operatorname{csch}{\\left(x \\right)}",
+        "diff_x": "-coth(x)*csch(x)"
+      }
+    },
+    {
+      "expr": "csch(-x) + csch(I*x) + csch(0) + csch(1)",
+      "out": {
+        "str": "-csch(x) + zoo - I/sin(x)"
+      }
+    },
+    {
+      "expr": "csch(2)",
+      "out": {
+        "evalf:30": "0.275720564771783207758351482163"
+      }
+    },
+    {
+      "expr": "asinh(x)",
+      "out": {
+        "str": "asinh(x)",
+        "latex": "\\operatorname{asinh}{\\left(x \\right)}",
+        "diff_x": "1/sqrt(x**2 + 1)"
+      }
+    },
+    {
+      "expr": "asinh(-x) + asinh(I*x) + asinh(0) + asinh(1)",
+      "out": {
+        "str": "I*asin(x) - asinh(x) + log(1 + sqrt(2))"
+      }
+    },
+    {
+      "expr": "asinh(2)",
+      "out": {
+        "evalf:30": "1.44363547517881034249327674027"
+      }
+    },
+    {
+      "expr": "acosh(x)",
+      "out": {
+        "str": "acosh(x)",
+        "latex": "\\operatorname{acosh}{\\left(x \\right)}",
+        "diff_x": "1/(sqrt(x - 1)*sqrt(x + 1))"
+      }
+    },
+    {
+      "expr": "acosh(-x) + acosh(I*x) + acosh(0) + acosh(1)",
+      "out": {
+        "str": "acosh(-x) + acosh(I*x) + I*pi/2"
+      }
+    },
+    {
+      "expr": "acosh(2)",
+      "out": {
+        "evalf:30": "1.31695789692481670862504634731"
+      }
+    },
+    {
+      "expr": "atanh(x)",
+      "out": {
+        "str": "atanh(x)",
+        "latex": "\\operatorname{atanh}{\\left(x \\right)}",
+        "diff_x": "1/(1 - x**2)"
+      }
+    },
+    {
+      "expr": "atanh(-x) + atanh(I*x) + atanh(0) + atanh(1)",
+      "out": {
+        "str": "I*atan(x) - atanh(x) + oo"
+      }
+    },
+    {
+      "expr": "atanh(2)",
+      "out": {
+        "evalf:30": "0.549306144334054845697622618461 - 1.57079632679489661923132169164*I"
+      }
+    },
+    {
+      "expr": "acoth(x)",
+      "out": {
+        "str": "acoth(x)",
+        "latex": "\\operatorname{acoth}{\\left(x \\right)}",
+        "diff_x": "1/(1 - x**2)"
+      }
+    },
+    {
+      "expr": "acoth(-x) + acoth(I*x) + acoth(0) + acoth(1)",
+      "out": {
+        "str": "-I*acot(x) - acoth(x) + oo + I*pi/2"
+      }
+    },
+    {
+      "expr": "acoth(2)",
+      "out": {
+        "evalf:30": "0.549306144334054845697622618461"
+      }
+    },
+    {
+      "expr": "asech(x)",
+      "out": {
+        "str": "asech(x)",
+        "latex": "\\operatorname{asech}{\\left(x \\right)}",
+        "diff_x": "-1/(x*sqrt(1 - x**2))"
+      }
+    },
+    {
+      "expr": "asech(-x) + asech(I*x) + asech(0) + asech(1)",
+      "out": {
+        "str": "asech(-x) + asech(I*x) + oo"
+      }
+    },
+    {
+      "expr": "asech(2)",
+      "out": {
+        "evalf:30": "1.04719755119659774615421446109*I"
+      }
+    },
+    {
+      "expr": "acsch(x)",
+      "out": {
+        "str": "acsch(x)",
+        "latex": "\\operatorname{acsch}{\\left(x \\right)}",
+        "diff_x": "-1/(x**2*sqrt(1 + x**(-2)))"
+      }
+    },
+    {
+      "expr": "acsch(-x) + acsch(I*x) + acsch(0) + acsch(1)",
+      "out": {
+        "str": "-acsch(x) + acsch(I*x) + zoo"
+      }
+    },
+    {
+      "expr": "acsch(2)",
+      "out": {
+        "evalf:30": "0.481211825059603447497758913424"
+      }
+    },
+    {
+      "expr": "sinc(x)",
+      "out": {
+        "str": "sinc(x)",
+        "latex": "\\operatorname{sinc}{\\left(x \\right)}",
+        "diff_x": "cos(x)/x - sin(x)/x**2"
+      }
+    },
+    {
+      "expr": "sinc(-x) + sinc(I*x) + sinc(0) + sinc(1)",
+      "out": {
+        "str": "sinc(x) + sinc(I*x) + sinc(1) + 1"
+      }
+    },
+    {
+      "expr": "sinc(2)",
+      "out": {
+        "evalf:30": "0.454648713412840847698009932956"
+      }
+    },
+    {
+      "expr": "tan(pi/12)",
+      "out": {
+        "str": "2 - sqrt(3)"
+      }
+    },
+    {
+      "expr": "cot(pi/12)",
+      "out": {
+        "str": "sqrt(3) + 2"
+      }
+    },
+    {
+      "expr": "cot(5*pi/12)",
+      "out": {
+        "str": "2 - sqrt(3)"
+      }
+    },
+    {
+      "expr": "sec(2*pi/3)",
+      "out": {
+        "str": "-2"
+      }
+    },
+    {
+      "expr": "csc(7*pi/6)",
+      "out": {
+        "str": "-2"
+      }
+    },
+    {
+      "expr": "sinh(x + I*pi)",
+      "out": {
+        "str": "-sinh(x)"
+      }
+    },
+    {
+      "expr": "cosh(x + I*pi/2)",
+      "out": {
+        "str": "I*sinh(x)"
+      }
+    },
+    {
+      "expr": "tanh(x + I*pi/2)",
+      "out": {
+        "str": "coth(x)"
+      }
+    },
+    {
+      "expr": "sin(acos(x))",
+      "out": {
+        "str": "sqrt(1 - x**2)"
+      }
+    },
+    {
+      "expr": "cos(atan(x))",
+      "out": {
+        "str": "1/sqrt(x**2 + 1)"
+      }
+    },
+    {
+      "expr": "tan(asin(x))",
+      "out": {
+        "str": "x/sqrt(1 - x**2)"
+      }
+    },
+    {
+      "expr": "sinh(acosh(x))",
+      "out": {
+        "str": "sqrt(x - 1)*sqrt(x + 1)"
+      }
+    },
+    {
+      "expr": "acosh(1/2)",
+      "out": {
+        "str": "I*pi/3"
+      }
+    },
+    {
+      "expr": "asech(2)",
+      "out": {
+        "str": "I*pi/3"
+      }
+    },
+    {
+      "expr": "acsch(I)",
+      "out": {
+        "str": "-I*pi/2"
+      }
+    },
+    {
+      "expr": "x**3 - x + 1",
+      "out": {
+        "roots_x": [
+          "-(-1/2 + sqrt(3)*I/2)*(3*sqrt(69)/2 + 27/2)**(1/3)/3 - 1/((-1/2 + sqrt(3)*I/2)*(3*sqrt(69)/2 + 27/2)**(1/3))",
+          "-(3*sqrt(69)/2 + 27/2)**(1/3)/3 - 1/(3*sqrt(69)/2 + 27/2)**(1/3)",
+          "-1/((-1/2 - sqrt(3)*I/2)*(3*sqrt(69)/2 + 27/2)**(1/3)) - (-1/2 - sqrt(3)*I/2)*(3*sqrt(69)/2 + 27/2)**(1/3)/3"
+        ]
+      }
+    },
+    {
+      "expr": "x**3 + x + 1",
+      "out": {
+        "roots_x": [
+          "-(-1/2 + sqrt(3)*I/2)*(27/2 + 3*sqrt(93)/2)**(1/3)/3 + 1/((-1/2 + sqrt(3)*I/2)*(27/2 + 3*sqrt(93)/2)**(1/3))",
+          "-(27/2 + 3*sqrt(93)/2)**(1/3)/3 + (27/2 + 3*sqrt(93)/2)**(-1/3)",
+          "1/((-1/2 - sqrt(3)*I/2)*(27/2 + 3*sqrt(93)/2)**(1/3)) - (-1/2 - sqrt(3)*I/2)*(27/2 + 3*sqrt(93)/2)**(1/3)/3"
+        ]
+      }
+    },
+    {
+      "expr": "x**3 - 2",
+      "out": {
+        "roots_x": [
+          "-2**(1/3)/2 + 2**(1/3)*sqrt(3)*I/2",
+          "-2**(1/3)/2 - 2**(1/3)*sqrt(3)*I/2",
+          "2**(1/3)"
+        ]
+      }
+    },
+    {
+      "expr": "x**3 + 3*x**2 - 1",
+      "out": {
+        "roots_x": [
+          "-1 - (-1/2 + sqrt(3)*I/2)*(27/2 + 27*sqrt(3)*I/2)**(1/3)/3 - 3/((-1/2 + sqrt(3)*I/2)*(27/2 + 27*sqrt(3)*I/2)**(1/3))",
+          "-1 - (27/2 + 27*sqrt(3)*I/2)**(1/3)/3 - 3/(27/2 + 27*sqrt(3)*I/2)**(1/3)",
+          "-1 - 3/((-1/2 - sqrt(3)*I/2)*(27/2 + 27*sqrt(3)*I/2)**(1/3)) - (-1/2 - sqrt(3)*I/2)*(27/2 + 27*sqrt(3)*I/2)**(1/3)/3"
+        ]
+      }
+    },
+    {
+      "expr": "2*x**3 - 3*x + 5",
+      "out": {
+        "roots_x": [
+          "-(-1/2 + sqrt(3)*I/2)*(27*sqrt(23)/4 + 135/4)**(1/3)/3 - 3/(2*(-1/2 + sqrt(3)*I/2)*(27*sqrt(23)/4 + 135/4)**(1/3))",
+          "-(27*sqrt(23)/4 + 135/4)**(1/3)/3 - 3/(2*(27*sqrt(23)/4 + 135/4)**(1/3))",
+          "-3/(2*(-1/2 - sqrt(3)*I/2)*(27*sqrt(23)/4 + 135/4)**(1/3)) - (-1/2 - sqrt(3)*I/2)*(27*sqrt(23)/4 + 135/4)**(1/3)/3"
+        ]
+      }
+    },
+    {
+      "expr": "x**3 - 3*x + 1",
+      "out": {
+        "roots_x": [
+          "-(-1/2 + sqrt(3)*I/2)*(27/2 + 27*sqrt(3)*I/2)**(1/3)/3 - 3/((-1/2 + sqrt(3)*I/2)*(27/2 + 27*sqrt(3)*I/2)**(1/3))",
+          "-(27/2 + 27*sqrt(3)*I/2)**(1/3)/3 - 3/(27/2 + 27*sqrt(3)*I/2)**(1/3)",
+          "-3/((-1/2 - sqrt(3)*I/2)*(27/2 + 27*sqrt(3)*I/2)**(1/3)) - (-1/2 - sqrt(3)*I/2)*(27/2 + 27*sqrt(3)*I/2)**(1/3)/3"
+        ]
+      }
+    },
+    {
+      "expr": "x**3 + 6*x**2 + 3*x - 1",
+      "out": {
+        "roots_x": [
+          "-2 - (-1/2 + sqrt(3)*I/2)*(243/2 + 81*sqrt(3)*I/2)**(1/3)/3 - 9/((-1/2 + sqrt(3)*I/2)*(243/2 + 81*sqrt(3)*I/2)**(1/3))",
+          "-2 - (243/2 + 81*sqrt(3)*I/2)**(1/3)/3 - 9/(243/2 + 81*sqrt(3)*I/2)**(1/3)",
+          "-2 - 9/((-1/2 - sqrt(3)*I/2)*(243/2 + 81*sqrt(3)*I/2)**(1/3)) - (-1/2 - sqrt(3)*I/2)*(243/2 + 81*sqrt(3)*I/2)**(1/3)/3"
+        ]
+      }
+    },
+    {
+      "expr": "x**3 + 2",
+      "out": {
+        "roots_x": [
+          "-2**(1/3)",
+          "2**(1/3)/2 + 2**(1/3)*sqrt(3)*I/2",
+          "2**(1/3)/2 - 2**(1/3)*sqrt(3)*I/2"
+        ]
+      }
+    },
+    {
+      "expr": "x**4 - 16",
+      "out": {
+        "roots_x": [
+          "-2",
+          "-2*I",
+          "2",
+          "2*I"
+        ]
+      }
+    },
+    {
+      "expr": "x**4 + 1",
+      "out": {
+        "roots_x": [
+          "-sqrt(2)/2 + sqrt(2)*I/2",
+          "-sqrt(2)/2 - sqrt(2)*I/2",
+          "sqrt(2)/2 + sqrt(2)*I/2",
+          "sqrt(2)/2 - sqrt(2)*I/2"
+        ]
+      }
+    },
+    {
+      "expr": "x**6 - 1",
+      "out": {
+        "roots_x": [
+          "-1",
+          "-1/2 + sqrt(3)*I/2",
+          "-1/2 - sqrt(3)*I/2",
+          "1",
+          "1/2 + sqrt(3)*I/2",
+          "1/2 - sqrt(3)*I/2"
+        ]
+      }
+    },
+    {
+      "expr": "2*x**5 - 3",
+      "out": {
+        "roots_x": [
+          "-2**(4/5)*3**(1/5)*sqrt(5)/8 - 2**(4/5)*3**(1/5)/8 + 2**(4/5)*3**(1/5)*I*sqrt(5/8 - sqrt(5)/8)/2",
+          "-2**(4/5)*3**(1/5)*sqrt(5)/8 - 2**(4/5)*3**(1/5)/8 - 2**(4/5)*3**(1/5)*I*sqrt(5/8 - sqrt(5)/8)/2",
+          "-2**(4/5)*3**(1/5)/8 + 2**(4/5)*3**(1/5)*sqrt(5)/8 + 2**(4/5)*3**(1/5)*I*sqrt(sqrt(5)/8 + 5/8)/2",
+          "-2**(4/5)*3**(1/5)/8 + 2**(4/5)*3**(1/5)*sqrt(5)/8 - 2**(4/5)*3**(1/5)*I*sqrt(sqrt(5)/8 + 5/8)/2",
+          "2**(4/5)*3**(1/5)/2"
+        ]
+      }
+    },
+    {
+      "expr": "x**2 + 4",
+      "out": {
+        "roots_x": [
+          "-2*I",
+          "2*I"
+        ]
+      }
+    },
+    {
+      "expr": "-3*x**2 + x",
+      "out": {
+        "factor": "-x*(3*x - 1)"
+      }
+    },
+    {
+      "expr": "-2*x*y - 2*x",
+      "out": {
+        "factor": "-2*x*(y + 1)"
+      }
+    },
+    {
+      "expr": "6 - 3*x**2",
+      "out": {
+        "factor": "-3*(x**2 - 2)"
+      }
+    },
+    {
+      "expr": "-x**3 + x",
+      "out": {
+        "factor": "-x*(x - 1)*(x + 1)"
+      }
+    },
+    {
+      "expr": "-4*x**2 + 4*x - 1",
+      "out": {
+        "factor": "-(2*x - 1)**2"
+      }
+    },
+    {
+      "expr": "-(x - y)*(x + y)*2",
+      "out": {
+        "factor": "-2*(x - y)*(x + y)"
+      }
+    },
+    {
+      "expr": "x*y - x**2*y**2/2",
+      "out": {
+        "factor": "-x*y*(x*y - 2)/2"
+      }
+    },
+    {
+      "expr": "-6*x**2*y + 3*x*y**2",
+      "out": {
+        "factor": "-3*x*y*(2*x - y)"
+      }
+    },
+    {
+      "expr": "x**2/2 - y**2/8",
+      "out": {
+        "factor": "(2*x - y)*(2*x + y)/8"
+      }
+    },
+    {
+      "expr": "-x - 1",
+      "out": {
+        "factor": "-x - 1"
+      }
+    },
+    {
+      "expr": "exp(-x**2)",
+      "out": {
+        "integrate:x": "sqrt(pi)*erf(x)/2",
+        "integrate:x,-oo,oo": "sqrt(pi)"
+      }
+    },
+    {
+      "expr": "exp(x**2)",
+      "out": {
+        "integrate:x": "sqrt(pi)*erfi(x)/2",
+        "fps_x": "FormalPowerSeries(exp(x**2), x, 0, 1, (SeqFormula(Piecewise((1/factorial(_k/2), Eq(Mod(_k, 2), 0)), (0, True)), (_k, 1, oo)), SeqFormula(x**_k, (_k, 0, oo)), 1))"
+      }
+    },
+    {
+      "expr": "exp(-2*x**2 + 3*x)",
+      "out": {
+        "integrate:x": "sqrt(2)*sqrt(pi)*exp(9/8)*erf(sqrt(2)*x - 3*sqrt(2)/4)/4"
+      }
+    },
+    {
+      "expr": "x*exp(-x**2)",
+      "out": {
+        "integrate:x": "-exp(-x**2)/2"
+      }
+    },
+    {
+      "expr": "x**2*exp(x**3)",
+      "out": {
+        "integrate:x": "exp(x**3)/3"
+      }
+    },
+    {
+      "expr": "sign(x)*Abs(x)",
+      "out": {
+        "simplify": "x"
+      }
+    },
+    {
+      "expr": "acos(I)",
+      "out": {
+        "str": "pi/2 - I*log(1 + sqrt(2))"
+      }
+    },
+    {
+      "expr": "acos(-I)",
+      "out": {
+        "str": "pi/2 + I*log(1 + sqrt(2))"
+      }
+    },
+    {
+      "expr": "log(-1-sqrt(2))",
+      "out": {
+        "str": "log(1 + sqrt(2)) + I*pi"
+      }
+    },
+    {
+      "expr": "exp(2*x+1)-3",
+      "out": {
+        "solve_x": [
+          "-1/2 + log(3)/2",
+          "-1/2 + log(3)/2 + I*pi"
+        ]
+      }
+    },
+    {
+      "expr": "log(cosh(x))-1",
+      "out": {
+        "solve_x": [
+          "log(E - sqrt(-1 + exp(2)))",
+          "log(sqrt(-1 + exp(2)) + E)"
+        ]
+      }
+    },
+    {
+      "expr": "asinh(x)-2",
+      "out": {
+        "solve_x": [
+          "sinh(2)"
+        ]
+      }
+    },
+    {
+      "expr": "sinh(x)-2",
+      "out": {
+        "solve_x": [
+          "log(-2 + sqrt(5)) + I*pi",
+          "log(2 + sqrt(5))"
+        ]
+      }
+    },
+    {
+      "expr": "asinh(x)-2*I",
+      "out": {
+        "solve_x": []
+      }
+    },
+    {
+      "expr": "1/(2+cos(x))",
+      "out": {
+        "integrate:x,0,2*pi": "2*sqrt(3)*pi/3"
+      }
+    },
+    {
+      "expr": "1/(x**4+1)",
+      "out": {
+        "integrate:x": "-sqrt(2)*log(x**2 - sqrt(2)*x + 1)/8 + sqrt(2)*log(x**2 + sqrt(2)*x + 1)/8 + sqrt(2)*atan(sqrt(2)*x - 1)/4 + sqrt(2)*atan(sqrt(2)*x + 1)/4"
+      }
+    },
+    {
+      "expr": "1/(x**4-4)",
+      "out": {
+        "integrate:x": "sqrt(2)*log(x - sqrt(2))/16 - sqrt(2)*log(x + sqrt(2))/16 - sqrt(2)*atan(sqrt(2)*x/2)/8"
+      }
+    },
+    {
+      "expr": "Integral(sin(x)**2+cos(x)**2,x)",
+      "out": {
+        "simplify": "Integral(1, x)"
+      }
+    },
+    {
+      "expr": "Sum(k,(k,1,n))",
+      "out": {
+        "simplify": "Sum(k, (k, 1, n))"
+      }
+    },
+    {
+      "expr": "Product(k,(k,1,n))",
+      "out": {
+        "simplify": "factorial(n)"
+      }
+    },
+    {
+      "expr": "Derivative(sin(x),x)",
+      "out": {
+        "simplify": "cos(x)"
+      }
+    },
+    {
+      "expr": "(4*x**3+1)/(x**4+x+1)",
+      "out": {
+        "integrate:x,0,1": "log(3)"
+      }
+    },
+    {
+      "expr": "(5*x**4+1)/(x**5+x+1)",
+      "out": {
+        "integrate:x,0,1": "log(3)"
+      }
+    }
+  ]
+}

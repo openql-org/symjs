@@ -1,0 +1,19 @@
+{"omitted":[
+{"module":"sympy.discrete.tests.test_recurrences","category":"discrete","test":"test_linrec","line":17,"src":"assert linrec(coeffs=[11, 13, 15, 17], init=[1, 2, 3, 4], n=10**4)","reason":"python-runtime-api","detail":"Collections observing a mathematical result: the Python truth value of the int that linrec returns","count":1},
+{"module":"sympy.discrete.tests.test_recurrences","category":"discrete","test":"test_linrec","line":18,"src":"assert linrec(coeffs=[11, 13, 15, 17], init=[1, 2, 3, 4], n=10**5)","reason":"python-runtime-api","detail":"Collections observing a mathematical result: the Python truth value of the int that linrec returns","count":1}
+],"tests":[
+{"module":"sympy.discrete.tests.test_convolutions","test":"test_convolution","parameter":0,"status":"completed"},
+{"module":"sympy.discrete.tests.test_convolutions","test":"test_cyclic_convolution","parameter":0,"status":"completed"},
+{"module":"sympy.discrete.tests.test_convolutions","test":"test_convolution_fft","parameter":0,"status":"completed"},
+{"module":"sympy.discrete.tests.test_convolutions","test":"test_convolution_ntt","parameter":0,"status":"completed"},
+{"module":"sympy.discrete.tests.test_convolutions","test":"test_convolution_fwht","parameter":0,"status":"completed"},
+{"module":"sympy.discrete.tests.test_convolutions","test":"test_convolution_subset","parameter":0,"status":"completed"},
+{"module":"sympy.discrete.tests.test_convolutions","test":"test_covering_product","parameter":0,"status":"completed"},
+{"module":"sympy.discrete.tests.test_convolutions","test":"test_intersecting_product","parameter":0,"status":"completed"},
+{"module":"sympy.discrete.tests.test_convolutions","test":"test_convolution_int","parameter":0,"status":"completed"},
+{"module":"sympy.discrete.tests.test_recurrences","test":"test_linrec","parameter":0,"status":"completed"},
+{"module":"sympy.discrete.tests.test_transforms","test":"test_fft_ifft","parameter":0,"status":"completed"},
+{"module":"sympy.discrete.tests.test_transforms","test":"test_ntt_intt","parameter":0,"status":"completed"},
+{"module":"sympy.discrete.tests.test_transforms","test":"test_fwht_ifwht","parameter":0,"status":"completed"},
+{"module":"sympy.discrete.tests.test_transforms","test":"test_mobius_transform","parameter":0,"status":"completed"}
+]}

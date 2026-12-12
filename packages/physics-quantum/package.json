@@ -1,0 +1,47 @@
+{
+  "name": "@symjs/physics-quantum",
+  "private": true,
+  "description": "Quantum physics for symjs (extend module; sympy.physics.quantum is to be ported, not published yet)",
+  "version": "0.0.1",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/openql-org/symjs.git",
+    "directory": "packages/physics-quantum"
+  },
+  "homepage": "https://github.com/openql-org/symjs/tree/main/packages/physics-quantum#readme",
+  "bugs": "https://github.com/openql-org/symjs/issues",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup && tsc -p tsconfig.build.json && node ../../scripts/declarations.mjs dist"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "peerDependencies": {
+    "@symjs/symjs": "^0.0.1"
+  },
+  "devDependencies": {
+    "@symjs/symjs": "^0.0.1"
+  }
+}

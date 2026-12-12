@@ -1,0 +1,36 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "lib": [
+      "ES2022"
+    ],
+    "moduleResolution": "bundler",
+    "types": [
+      "node"
+    ],
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "declaration": true,
+    "noEmit": true,
+    "paths": {
+      "@symjs/symjs": [
+        "./packages/symjs/src/index.ts"
+      ],
+      "@symjs/symjs/*": [
+        "./packages/symjs/src/*.ts"
+      ]
+    }
+  },
+  "include": [
+    "packages/*/src",
+    "packages/*/tests",
+    "tools"
+  ]
+}

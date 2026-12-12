@@ -1,0 +1,400 @@
+{
+ "omitted": [
+  {
+   "module": "sympy.combinatorics.perm_groups",
+   "src": "check",
+   "reason": "non-call-expression",
+   "detail": "unbound-name: the name holds the result of a private function or method"
+  },
+  {
+   "module": "sympy.combinatorics.perm_groups",
+   "src": "_verify_bsgs(S1, base, gens)",
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.testutil._verify_bsgs"
+  },
+  {
+   "module": "sympy.combinatorics.perm_groups",
+   "src": "len(G)",
+   "reason": "not-exported-api",
+   "detail": "builtins.len: the operand is a saved object, not the result of a call"
+  },
+  {
+   "module": "sympy.combinatorics.perm_groups",
+   "src": "len(G)",
+   "reason": "not-exported-api",
+   "detail": "builtins.len: the operand is a saved object, not the result of a call"
+  },
+  {
+   "module": "sympy.combinatorics.perm_groups",
+   "src": "_verify_bsgs(A, base, strong_gens)",
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.testutil._verify_bsgs"
+  },
+  {
+   "module": "sympy.combinatorics.perm_groups",
+   "src": "base[:2]",
+   "reason": "non-call-expression",
+   "detail": "Python operators, comparisons or attributes of Python values, not a SymPy operation"
+  },
+  {
+   "module": "sympy.combinatorics.perm_groups",
+   "src": "_verify_bsgs(S, base, strong_gens) #doctest: +SKIP",
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
+  },
+  {
+   "module": "sympy.combinatorics.perm_groups",
+   "src": "_verify_bsgs(G, base, G.generators)",
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.testutil._verify_bsgs"
+  },
+  {
+   "module": "sympy.combinatorics.perm_groups",
+   "src": "_orbit(G.degree, G.generators, 0)",
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.perm_groups._orbit"
+  },
+  {
+   "module": "sympy.combinatorics.perm_groups",
+   "src": "_orbit(G.degree, G.generators, [0, 4], 'union')",
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.perm_groups._orbit"
+  },
+  {
+   "module": "sympy.combinatorics.perm_groups",
+   "src": "_orbit_transversal(G.degree, G.generators, 0, False)",
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.perm_groups._orbit_transversal"
+  },
+  {
+   "module": "sympy.combinatorics.perm_groups",
+   "src": "_orbits(a.size, [a, b])",
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.perm_groups._orbits"
+  },
+  {
+   "module": "sympy.combinatorics.perm_groups",
+   "src": "_stabilizer(G.degree, G.generators, 5)",
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.perm_groups._stabilizer"
+  },
+  {
+   "module": "sympy.combinatorics.named_groups",
+   "src": "len(a)",
+   "reason": "not-exported-api",
+   "detail": "builtins.len: the operand is a saved object, not the result of a call"
+  },
+  {
+   "module": "sympy.combinatorics.named_groups",
+   "src": "all(perm.is_even for perm in a)",
+   "reason": "not-exported-api",
+   "detail": "builtins.all"
+  },
+  {
+   "module": "sympy.combinatorics.permutations",
+   "src": "list(a)",
+   "reason": "not-exported-api",
+   "detail": "builtins.list: the operand is a saved object, not the result of a call"
+  },
+  {
+   "module": "sympy.combinatorics.permutations",
+   "src": "print(_)",
+   "reason": "not-exported-api",
+   "detail": "builtins.print: the printed value is not the result of a call"
+  },
+  {
+   "module": "sympy.combinatorics.permutations",
+   "src": "[i^p for i in range(p.size)]",
+   "reason": "non-call-expression",
+   "detail": "reflected operator dispatch: Python calls the reflected method of the right operand"
+  },
+  {
+   "module": "sympy.combinatorics.permutations",
+   "src": "[i^p^q for i in range(3)]",
+   "reason": "non-call-expression",
+   "detail": "reflected operator dispatch: Python calls the reflected method of the right operand"
+  },
+  {
+   "module": "sympy.combinatorics.permutations",
+   "src": "[i^(p*q) for i in range(3)]",
+   "reason": "non-call-expression",
+   "detail": "reflected operator dispatch: Python calls the reflected method of the right operand"
+  },
+  {
+   "module": "sympy.combinatorics.permutations",
+   "src": "all(p == I for p in [\nPermutation(3),\nPermutation(range(4)),\nPermutation([], size=4),\nPermutation(size=4)])",
+   "reason": "not-exported-api",
+   "detail": "builtins.all"
+  },
+  {
+   "module": "sympy.combinatorics.permutations",
+   "src": "[al[bl[i]] for i in range(3)]",
+   "reason": "non-call-expression",
+   "detail": "Python operators, comparisons or attributes of Python values, not a SymPy operation"
+  },
+  {
+   "module": "sympy.combinatorics.permutations",
+   "src": "all(i^p == p(i) for i in range(p.size))",
+   "reason": "not-exported-api",
+   "detail": "builtins.all"
+  },
+  {
+   "module": "sympy.combinatorics.permutations",
+   "src": "p",
+   "reason": "non-call-expression",
+   "detail": "unbound-name: the name holds the result of a private function or method"
+  },
+  {
+   "module": "sympy.combinatorics.permutations",
+   "src": "_(sorted(\"SymPy\"))",
+   "reason": "not-exported-api",
+   "detail": "builtins._"
+  },
+  {
+   "module": "sympy.combinatorics.permutations",
+   "src": "while p:\n    print('%s %s %s' % (p, p.inversion_vector(), p.rank()))\n    p = p.next_lex()",
+   "reason": "statement-or-setup",
+   "detail": "Python control flow or statements compute the printed value"
+  },
+  {
+   "module": "sympy.combinatorics.permutations",
+   "src": "p",
+   "reason": "non-call-expression",
+   "detail": "unbound-name: the name holds the result of a private function or method"
+  },
+  {
+   "module": "sympy.combinatorics.permutations",
+   "src": "[a[b[i]] for i in range(3)]",
+   "reason": "non-call-expression",
+   "detail": "Python operators, comparisons or attributes of Python values, not a SymPy operation"
+  },
+  {
+   "module": "sympy.combinatorics.permutations",
+   "src": "[a[b[i]] for i in range(3)]",
+   "reason": "non-call-expression",
+   "detail": "Python operators, comparisons or attributes of Python values, not a SymPy operation"
+  },
+  {
+   "module": "sympy.combinatorics.partitions",
+   "src": "len(a)",
+   "reason": "not-exported-api",
+   "detail": "builtins.len: the operand is a saved object, not the result of a call"
+  },
+  {
+   "module": "sympy.combinatorics.partitions",
+   "src": "l.sort(key=default_sort_key); l",
+   "reason": "non-call-expression",
+   "detail": "unbound-name: the name holds a value that Python statements build"
+  },
+  {
+   "module": "sympy.combinatorics.graycode",
+   "src": "for i in a.generate_gray():\n    if i == '010':\n        a.skip()\n    print(i)",
+   "reason": "statement-or-setup",
+   "detail": "Python control flow or statements compute the printed value"
+  },
+  {
+   "module": "sympy.combinatorics.graycode",
+   "src": "random_bitstring(3) # doctest: +SKIP",
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
+  },
+  {
+   "module": "sympy.combinatorics.coset_table",
+   "src": "for i in range(len(C.p)):\n    if C.p[i] == i:\n        print(C.table[i])",
+   "reason": "statement-or-setup",
+   "detail": "Python control flow or statements compute the printed value"
+  },
+  {
+   "module": "sympy.combinatorics.coset_table",
+   "src": "for i in range(len(C.p)):\n    if C.p[i] == i:\n        print(C.table[i])",
+   "reason": "statement-or-setup",
+   "detail": "Python control flow or statements compute the printed value"
+  },
+  {
+   "module": "sympy.combinatorics.coset_table",
+   "src": "for i in range(len(C.p)):\n    if C.p[i] == i:\n        print(C.table[i])",
+   "reason": "statement-or-setup",
+   "detail": "Python control flow or statements compute the printed value"
+  },
+  {
+   "module": "sympy.combinatorics.coset_table",
+   "src": "for i in range(len(C.p)):\n    if C.p[i] == i:\n        print(C.table[i])",
+   "reason": "statement-or-setup",
+   "detail": "Python control flow or statements compute the printed value"
+  },
+  {
+   "module": "sympy.combinatorics.coset_table",
+   "src": "for i in range(len(C.p)):\n    if C.p[i] == i:\n        print(C.table[i])",
+   "reason": "statement-or-setup",
+   "detail": "Python control flow or statements compute the printed value"
+  },
+  {
+   "module": "sympy.combinatorics.coset_table",
+   "src": "index",
+   "reason": "non-call-expression",
+   "detail": "reassigned-name: Python statements rebound the name after the call that produced its value"
+  },
+  {
+   "module": "sympy.combinatorics.coset_table",
+   "src": "index",
+   "reason": "non-call-expression",
+   "detail": "reassigned-name: Python statements rebound the name after the call that produced its value"
+  },
+  {
+   "module": "sympy.combinatorics.free_groups",
+   "src": "len(w)",
+   "reason": "not-exported-api",
+   "detail": "builtins.len: the operand is a saved object, not the result of a call"
+  },
+  {
+   "module": "sympy.combinatorics.free_groups",
+   "src": "type(_)",
+   "reason": "not-exported-api",
+   "detail": "builtins.type"
+  },
+  {
+   "module": "sympy.combinatorics.free_groups",
+   "src": "type(_)",
+   "reason": "not-exported-api",
+   "detail": "builtins.type"
+  },
+  {
+   "module": "sympy.combinatorics.free_groups",
+   "src": "type(_)",
+   "reason": "not-exported-api",
+   "detail": "builtins.type"
+  },
+  {
+   "module": "sympy.combinatorics.fp_groups",
+   "src": "_simplify_relators(w1)",
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.fp_groups._simplify_relators"
+  },
+  {
+   "module": "sympy.combinatorics.fp_groups",
+   "src": "_simplify_relators(w2)",
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.fp_groups._simplify_relators"
+  },
+  {
+   "module": "sympy.combinatorics.fp_groups",
+   "src": "_simplify_relators(w3)",
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.fp_groups._simplify_relators"
+  },
+  {
+   "module": "sympy.combinatorics.fp_groups",
+   "src": "_simplify_relators(w4)",
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.fp_groups._simplify_relators"
+  },
+  {
+   "module": "sympy.combinatorics.group_numbers",
+   "src": "_holder_formula({2}) # n = 2",
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.group_numbers._holder_formula"
+  },
+  {
+   "module": "sympy.combinatorics.group_numbers",
+   "src": "_holder_formula({2, 3}) # n = 2*3 = 6",
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.group_numbers._holder_formula"
+  },
+  {
+   "module": "sympy.combinatorics.polyhedron",
+   "src": "tetra.pgroup.make_perm(3) # doctest: +SKIP",
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
+  },
+  {
+   "module": "sympy.combinatorics.polyhedron",
+   "src": "show()",
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
+  },
+  {
+   "module": "sympy.combinatorics.polyhedron",
+   "src": "show()",
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
+  },
+  {
+   "module": "sympy.combinatorics.tensor_can",
+   "src": "_is_minimal_bsgs(*riemann_bsgs)",
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.tensor_can._is_minimal_bsgs"
+  },
+  {
+   "module": "sympy.combinatorics.tensor_can",
+   "src": "_is_minimal_bsgs(*riemann_bsgs1)",
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.tensor_can._is_minimal_bsgs"
+  },
+  {
+   "module": "sympy.combinatorics.tensor_can",
+   "src": "_min_dummies([list(range(2, 8))], [0], list(range(10)))",
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.tensor_can._min_dummies"
+  },
+  {
+   "module": "sympy.combinatorics.util",
+   "src": "_base_ordering(S.base, S.degree)",
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.util._base_ordering"
+  },
+  {
+   "module": "sympy.combinatorics.util",
+   "src": "_check_cycles_alt_sym(a)",
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.util._check_cycles_alt_sym"
+  },
+  {
+   "module": "sympy.combinatorics.util",
+   "src": "_check_cycles_alt_sym(b)",
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.util._check_cycles_alt_sym"
+  },
+  {
+   "module": "sympy.combinatorics.util",
+   "src": "_distribute_gens_by_base(D.base, D.strong_gens)",
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.util._distribute_gens_by_base"
+  },
+  {
+   "module": "sympy.combinatorics.util",
+   "src": "_handle_precomputed_bsgs(D.base, D.strong_gens,\nbasic_orbits=D.basic_orbits)",
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.util._handle_precomputed_bsgs"
+  },
+  {
+   "module": "sympy.combinatorics.util",
+   "src": "(S.base, strong_gens_distr)",
+   "reason": "non-call-expression",
+   "detail": "unbound-name: the name holds the result of a private function or method"
+  },
+  {
+   "module": "sympy.combinatorics.util",
+   "src": "len(new_gens)",
+   "reason": "not-exported-api",
+   "detail": "builtins.len: the operand is a saved object, not the result of a call"
+  },
+  {
+   "module": "sympy.combinatorics.util",
+   "src": "_verify_bsgs(S, base, new_gens)",
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.testutil._verify_bsgs"
+  },
+  {
+   "module": "sympy.combinatorics.util",
+   "src": "_strip(g, S.base, S.basic_orbits, S.basic_transversals)",
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.util._strip"
+  },
+  {
+   "module": "sympy.combinatorics.util",
+   "src": "_strong_gens_from_distr(strong_gens_distr)",
+   "reason": "private-api",
+   "detail": "sympy.combinatorics.util._strong_gens_from_distr"
+  }
+ ]
+}

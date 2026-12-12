@@ -1,0 +1,2763 @@
+{
+  "symbols": {
+    "x": {},
+    "y": {},
+    "z": {},
+    "a": {
+      "real": true
+    },
+    "b": {
+      "real": true
+    },
+    "theta": {
+      "real": true
+    },
+    "phi": {
+      "real": true
+    },
+    "n": {},
+    "p": {
+      "positive": true
+    },
+    "alpha": {},
+    "beta": {},
+    "k": {},
+    "q": {
+      "positive": true
+    }
+  },
+  "cases": [
+    {
+      "expr": "x + x + 1 + 2",
+      "ops": [
+        "str",
+        "latex"
+      ]
+    },
+    {
+      "expr": "x**2*y",
+      "ops": [
+        "str",
+        "latex"
+      ]
+    },
+    {
+      "expr": "y*x**2*3",
+      "ops": [
+        "str",
+        "latex"
+      ]
+    },
+    {
+      "expr": "x/2",
+      "ops": [
+        "str",
+        "latex"
+      ]
+    },
+    {
+      "expr": "-x/2",
+      "ops": [
+        "str",
+        "latex"
+      ]
+    },
+    {
+      "expr": "3*x/(4*y)",
+      "ops": [
+        "str",
+        "latex"
+      ]
+    },
+    {
+      "expr": "x*y/(2*z)",
+      "ops": [
+        "str",
+        "latex"
+      ]
+    },
+    {
+      "expr": "1/x",
+      "ops": [
+        "str",
+        "latex"
+      ]
+    },
+    {
+      "expr": "1/(x + 1)",
+      "ops": [
+        "str",
+        "latex"
+      ]
+    },
+    {
+      "expr": "x**(-2)",
+      "ops": [
+        "str",
+        "latex"
+      ]
+    },
+    {
+      "expr": "x**(1/3)",
+      "ops": [
+        "str",
+        "latex"
+      ]
+    },
+    {
+      "expr": "x**y",
+      "ops": [
+        "str",
+        "latex"
+      ]
+    },
+    {
+      "expr": "(x + 1)**2",
+      "ops": [
+        "str",
+        "latex",
+        "expand"
+      ]
+    },
+    {
+      "expr": "(x + y)**3",
+      "ops": [
+        "expand"
+      ]
+    },
+    {
+      "expr": "(x + 1)*(x - 1)",
+      "ops": [
+        "str",
+        "expand"
+      ]
+    },
+    {
+      "expr": "(x - y)*(x + y)*(x**2 + y**2)",
+      "ops": [
+        "expand"
+      ]
+    },
+    {
+      "expr": "2*(x + 1)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "x*(y + 1)",
+      "ops": [
+        "str",
+        "expand"
+      ]
+    },
+    {
+      "expr": "x**2 + 2*x + 1",
+      "ops": [
+        "str",
+        "factor"
+      ]
+    },
+    {
+      "expr": "x**3 - x",
+      "ops": [
+        "factor"
+      ]
+    },
+    {
+      "expr": "2*x + 2",
+      "ops": [
+        "factor"
+      ]
+    },
+    {
+      "expr": "x**2 - 2",
+      "ops": [
+        "factor"
+      ]
+    },
+    {
+      "expr": "x**3 - 6*x**2 + 11*x - 6",
+      "ops": [
+        "factor"
+      ]
+    },
+    {
+      "expr": "sqrt(8)",
+      "ops": [
+        "str",
+        "latex"
+      ]
+    },
+    {
+      "expr": "1/sqrt(2)",
+      "ops": [
+        "str",
+        "latex"
+      ]
+    },
+    {
+      "expr": "sqrt(2)*sqrt(3)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "sqrt(12)/6",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "sqrt(-4)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "(1/4)**(1/2)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "2**(1/3)*2**(2/3)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "sqrt(x**2)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "sqrt(a**2)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "sqrt(p**2)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "sqrt(4*x)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "I*I",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "I**3",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "1 - 2*I",
+      "ops": [
+        "str",
+        "latex",
+        "conjugate"
+      ]
+    },
+    {
+      "expr": "(1 + I)**2",
+      "ops": [
+        "expand"
+      ]
+    },
+    {
+      "expr": "(1 + I)/(1 - I)",
+      "ops": [
+        "str",
+        "simplify"
+      ]
+    },
+    {
+      "expr": "x + 1 + I",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "pi + 1",
+      "ops": [
+        "str",
+        "latex"
+      ]
+    },
+    {
+      "expr": "x + pi",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "2*I*x",
+      "ops": [
+        "str",
+        "latex"
+      ]
+    },
+    {
+      "expr": "-I*x",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "I*pi/2",
+      "ops": [
+        "str",
+        "latex"
+      ]
+    },
+    {
+      "expr": "exp(x)*exp(y)",
+      "ops": [
+        "str",
+        "latex"
+      ]
+    },
+    {
+      "expr": "exp(I*theta)",
+      "ops": [
+        "str",
+        "latex",
+        "conjugate",
+        "trigsimp",
+        "simplify"
+      ]
+    },
+    {
+      "expr": "exp(I*pi)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "exp(I*pi/2)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "exp(x + I*pi)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "exp(log(x))",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "log(exp(a))",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "log(1)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "log(E)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "log(-1)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "exp(-x)",
+      "ops": [
+        "str",
+        "latex"
+      ]
+    },
+    {
+      "expr": "x*exp(x)",
+      "ops": [
+        "str",
+        "latex"
+      ]
+    },
+    {
+      "expr": "2**x",
+      "ops": [
+        "str",
+        "latex"
+      ]
+    },
+    {
+      "expr": "E",
+      "ops": [
+        "str",
+        "latex"
+      ]
+    },
+    {
+      "expr": "sin(pi)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "cos(pi)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "sin(pi/4)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "cos(pi/3)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "sin(5*pi/6)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "cos(7*pi/6)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "sin(pi/12)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "tan(pi/3)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "sin(-x)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "cos(-x)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "sin(x + pi)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "cos(x + pi/2)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "sin(x + 2*pi)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "asin(1/2)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "atan(1)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "sin(x)**2",
+      "ops": [
+        "str",
+        "latex",
+        "diff_x"
+      ]
+    },
+    {
+      "expr": "sin(x)**2 + cos(x)**2",
+      "ops": [
+        "simplify",
+        "trigsimp"
+      ]
+    },
+    {
+      "expr": "cos(a)*cos(b) - sin(a)*sin(b)",
+      "ops": [
+        "simplify"
+      ]
+    },
+    {
+      "expr": "sin(a)*cos(b) + cos(a)*sin(b)",
+      "ops": [
+        "simplify"
+      ]
+    },
+    {
+      "expr": "cos(theta) + I*sin(theta)",
+      "ops": [
+        "simplify"
+      ]
+    },
+    {
+      "expr": "cos(theta/2)**2 - sin(theta/2)**2",
+      "ops": [
+        "simplify"
+      ]
+    },
+    {
+      "expr": "2*sin(theta/2)*cos(theta/2)",
+      "ops": [
+        "simplify"
+      ]
+    },
+    {
+      "expr": "cos(x)**2",
+      "ops": [
+        "simplify"
+      ]
+    },
+    {
+      "expr": "(x**2 - 1)/(x - 1)",
+      "ops": [
+        "simplify",
+        "cancel"
+      ]
+    },
+    {
+      "expr": "1/x + 1/y",
+      "ops": [
+        "together"
+      ]
+    },
+    {
+      "expr": "x/(x + 1) + 1/(x + 1)",
+      "ops": [
+        "simplify",
+        "together",
+        "cancel"
+      ]
+    },
+    {
+      "expr": "Abs(x)",
+      "ops": [
+        "str",
+        "latex"
+      ]
+    },
+    {
+      "expr": "Abs(-3)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "Abs(p)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "Abs(a*b)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "Abs(3 + 4*I)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "Abs(exp(I*theta))",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "conjugate(x)",
+      "ops": [
+        "str",
+        "latex"
+      ]
+    },
+    {
+      "expr": "re(x + I*y)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "im(a + I*b)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "re(a + I*b)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "x**3",
+      "ops": [
+        "diff_x"
+      ]
+    },
+    {
+      "expr": "sin(2*x)",
+      "ops": [
+        "diff_x"
+      ]
+    },
+    {
+      "expr": "exp(I*x)",
+      "ops": [
+        "diff_x"
+      ]
+    },
+    {
+      "expr": "x*log(x)",
+      "ops": [
+        "diff_x"
+      ]
+    },
+    {
+      "expr": "2**x",
+      "ops": [
+        "diff_x"
+      ]
+    },
+    {
+      "expr": "x**x",
+      "ops": [
+        "diff_x",
+        "fps_x"
+      ]
+    },
+    {
+      "expr": "tan(x)",
+      "ops": [
+        "diff_x"
+      ]
+    },
+    {
+      "expr": "atan(x)",
+      "ops": [
+        "diff_x"
+      ]
+    },
+    {
+      "expr": "1/(x**2 + 1)",
+      "ops": [
+        "diff_x"
+      ]
+    },
+    {
+      "expr": "sqrt(x)",
+      "ops": [
+        "str",
+        "latex",
+        "diff_x"
+      ]
+    },
+    {
+      "expr": "theta_1 + phi_2",
+      "ops": [
+        "latex"
+      ]
+    },
+    {
+      "expr": "alpha*beta",
+      "ops": [
+        "latex"
+      ]
+    },
+    {
+      "expr": "x**2 - 1",
+      "ops": [
+        "roots_x"
+      ]
+    },
+    {
+      "expr": "x**2 + 1",
+      "ops": [
+        "roots_x"
+      ]
+    },
+    {
+      "expr": "x**2 - 2",
+      "ops": [
+        "roots_x"
+      ]
+    },
+    {
+      "expr": "x**3 - 6*x**2 + 11*x - 6",
+      "ops": [
+        "roots_x"
+      ]
+    },
+    {
+      "expr": "(x - 1)**2*(x + 2)",
+      "ops": [
+        "roots_x"
+      ]
+    },
+    {
+      "expr": "x**2 + x + 1",
+      "ops": [
+        "roots_x"
+      ]
+    },
+    {
+      "expr": "1",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "x",
+      "ops": [
+        "integrate:x",
+        "fps_x"
+      ]
+    },
+    {
+      "expr": "x**2 + 2*x",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "x**n",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "1/x",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "1/x**2",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "sqrt(x)",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "1/sqrt(x)",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "exp(x)",
+      "ops": [
+        "integrate:x",
+        "fps_x"
+      ]
+    },
+    {
+      "expr": "exp(2*x)",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "exp(a*x)",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "exp(I*x)",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "exp(-x)",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "2**x",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "sin(x)",
+      "ops": [
+        "integrate:x",
+        "fps_x"
+      ]
+    },
+    {
+      "expr": "cos(x)",
+      "ops": [
+        "integrate:x",
+        "fps_x"
+      ]
+    },
+    {
+      "expr": "sin(2*x)",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "cos(3*x + 1)",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "tan(x)",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "sinh(x)",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "cosh(x)",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "log(x)",
+      "ops": [
+        "integrate:x",
+        "fps_x"
+      ]
+    },
+    {
+      "expr": "x*log(x)",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "x*exp(x)",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "x**2*exp(x)",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "x*exp(2*x)",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "x*sin(x)",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "x*cos(x)",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "x**2*cos(x)",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "exp(x)*sin(x)",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "sin(x)**2",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "cos(x)**2",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "sin(x)*cos(x)",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "sin(x)**3",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "1/(x**2 + 1)",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "1/(x**2 - 1)",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "1/(x + 1)",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "x/(x**2 + 1)",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "(2*x + 1)/(x**2 + x + 1)",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "1/(x**2 + 4)",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "1/sqrt(1 - x**2)",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "atan(x)",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "y*x**2 + z",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "exp(I*y*x)",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "sin(y*x)*cos(y*x)",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "1/(x*(x+1))",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "(x+1)**3",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "cos(x)*exp(I*x)",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "x**3*exp(-x)",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "exp(x)/(1+exp(x))",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "log(x)**2",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "x*sqrt(x**2 + 1)",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "1/(x - 1)**2",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "asin(x)",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "sin(x)",
+      "ops": [
+        "integrate:x,0,pi"
+      ]
+    },
+    {
+      "expr": "x**2",
+      "ops": [
+        "integrate:x,0,1"
+      ]
+    },
+    {
+      "expr": "cos(theta)**2",
+      "ops": [
+        "integrate:theta,0,2*pi"
+      ]
+    },
+    {
+      "expr": "1/x",
+      "ops": [
+        "integrate:x,1,E"
+      ]
+    },
+    {
+      "expr": "exp(x)",
+      "ops": [
+        "integrate:x,0,1"
+      ]
+    },
+    {
+      "expr": "x*exp(x)",
+      "ops": [
+        "integrate:x,0,1"
+      ]
+    },
+    {
+      "expr": "x**2",
+      "ops": [
+        "latex_integral"
+      ]
+    },
+    {
+      "expr": "sin(x)/x",
+      "ops": [
+        "limit:x,0"
+      ]
+    },
+    {
+      "expr": "(1-cos(x))/x**2",
+      "ops": [
+        "limit:x,0"
+      ]
+    },
+    {
+      "expr": "(1+1/x)**x",
+      "ops": [
+        "limit:x,oo"
+      ]
+    },
+    {
+      "expr": "1/x",
+      "ops": [
+        "limit:x,0"
+      ]
+    },
+    {
+      "expr": "1/x",
+      "ops": [
+        "limit:x,oo"
+      ]
+    },
+    {
+      "expr": "x*exp(-x)",
+      "ops": [
+        "limit:x,oo"
+      ]
+    },
+    {
+      "expr": "exp(-x)",
+      "ops": [
+        "limit:x,oo"
+      ]
+    },
+    {
+      "expr": "x**2",
+      "ops": [
+        "limit:x,oo"
+      ]
+    },
+    {
+      "expr": "-x**3",
+      "ops": [
+        "limit:x,oo"
+      ]
+    },
+    {
+      "expr": "log(x)",
+      "ops": [
+        "limit:x,0"
+      ]
+    },
+    {
+      "expr": "x*log(x)",
+      "ops": [
+        "limit:x,0"
+      ]
+    },
+    {
+      "expr": "(exp(x)-1)/x",
+      "ops": [
+        "limit:x,0"
+      ]
+    },
+    {
+      "expr": "(x**2-1)/(x-1)",
+      "ops": [
+        "limit:x,1"
+      ]
+    },
+    {
+      "expr": "sqrt(x**2+x)-x",
+      "ops": [
+        "limit:x,oo"
+      ]
+    },
+    {
+      "expr": "(2*x+1)/(3*x-2)",
+      "ops": [
+        "limit:x,oo"
+      ]
+    },
+    {
+      "expr": "x**x",
+      "ops": [
+        "limit:x,0"
+      ]
+    },
+    {
+      "expr": "tan(x)/x",
+      "ops": [
+        "limit:x,0"
+      ]
+    },
+    {
+      "expr": "atan(x)",
+      "ops": [
+        "limit:x,oo"
+      ]
+    },
+    {
+      "expr": "exp(1/x)",
+      "ops": [
+        "limit:x,0"
+      ]
+    },
+    {
+      "expr": "1/x**2",
+      "ops": [
+        "limit:x,0"
+      ]
+    },
+    {
+      "expr": "(1+q/x)**x",
+      "ops": [
+        "limit:x,oo"
+      ]
+    },
+    {
+      "expr": "sin(1/x)*x",
+      "ops": [
+        "limit:x,0"
+      ]
+    },
+    {
+      "expr": "log(1+x)/x",
+      "ops": [
+        "limit:x,0"
+      ]
+    },
+    {
+      "expr": "x/exp(x)",
+      "ops": [
+        "limit:x,-oo"
+      ]
+    },
+    {
+      "expr": "(3*x**2+2)/(x**2+1)",
+      "ops": [
+        "limit:x,-oo"
+      ]
+    },
+    {
+      "expr": "x - sqrt(x)",
+      "ops": [
+        "limit:x,oo"
+      ]
+    },
+    {
+      "expr": "exp(x)/x**10",
+      "ops": [
+        "limit:x,oo"
+      ]
+    },
+    {
+      "expr": "y*x",
+      "ops": [
+        "limit:x,2"
+      ]
+    },
+    {
+      "expr": "sin(x)",
+      "ops": [
+        "limit:x,pi/2"
+      ]
+    },
+    {
+      "expr": "1/x",
+      "ops": [
+        "limit:x,0,-"
+      ]
+    },
+    {
+      "expr": "(x**3 - 3*x)",
+      "ops": [
+        "limit:x,oo"
+      ]
+    },
+    {
+      "expr": "sin(x)**2/x**2",
+      "ops": [
+        "limit:x,0"
+      ]
+    },
+    {
+      "expr": "(1 - cos(x))/x",
+      "ops": [
+        "limit:x,0"
+      ]
+    },
+    {
+      "expr": "x**2*exp(-x**2)",
+      "ops": [
+        "limit:x,oo"
+      ]
+    },
+    {
+      "expr": "log(x)/x",
+      "ops": [
+        "limit:x,oo"
+      ]
+    },
+    {
+      "expr": "(x + 1)**(1/x)",
+      "ops": [
+        "limit:x,0"
+      ]
+    },
+    {
+      "expr": "(sin(x) - x)/x**3",
+      "ops": [
+        "limit:x,0"
+      ]
+    },
+    {
+      "expr": "(tan(x) - sin(x))/x**3",
+      "ops": [
+        "limit:x,0"
+      ]
+    },
+    {
+      "expr": "atan(1/x)",
+      "ops": [
+        "limit:x,0"
+      ]
+    },
+    {
+      "expr": "exp(-1/x)",
+      "ops": [
+        "limit:x,0"
+      ]
+    },
+    {
+      "expr": "x**(1/x)",
+      "ops": [
+        "limit:x,oo"
+      ]
+    },
+    {
+      "expr": "(2**x - 1)/x",
+      "ops": [
+        "limit:x,0"
+      ]
+    },
+    {
+      "expr": "exp(-x)",
+      "ops": [
+        "integrate:x,0,oo"
+      ]
+    },
+    {
+      "expr": "1/x**2",
+      "ops": [
+        "integrate:x,1,oo"
+      ]
+    },
+    {
+      "expr": "x*exp(-x)",
+      "ops": [
+        "integrate:x,0,oo"
+      ]
+    },
+    {
+      "expr": "1/(x**2+1)",
+      "ops": [
+        "integrate:x,-oo,oo"
+      ]
+    },
+    {
+      "expr": "sin(x)",
+      "ops": [
+        "series:x"
+      ]
+    },
+    {
+      "expr": "cos(x)",
+      "ops": [
+        "series:x"
+      ]
+    },
+    {
+      "expr": "exp(x)",
+      "ops": [
+        "series:x"
+      ]
+    },
+    {
+      "expr": "log(1+x)",
+      "ops": [
+        "series:x"
+      ]
+    },
+    {
+      "expr": "1/(1-x)",
+      "ops": [
+        "series:x"
+      ]
+    },
+    {
+      "expr": "tan(x)",
+      "ops": [
+        "series:x"
+      ]
+    },
+    {
+      "expr": "sqrt(1+x)",
+      "ops": [
+        "series:x"
+      ]
+    },
+    {
+      "expr": "sin(x)/x",
+      "ops": [
+        "series:x"
+      ]
+    },
+    {
+      "expr": "1/sin(x)",
+      "ops": [
+        "series:x"
+      ]
+    },
+    {
+      "expr": "exp(x)",
+      "ops": [
+        "series:x,1,3"
+      ]
+    },
+    {
+      "expr": "log(x)",
+      "ops": [
+        "series:x,1,4"
+      ]
+    },
+    {
+      "expr": "x*log(x)",
+      "ops": [
+        "series:x"
+      ]
+    },
+    {
+      "expr": "atan(x)",
+      "ops": [
+        "series:x"
+      ]
+    },
+    {
+      "expr": "exp(sin(x))",
+      "ops": [
+        "series:x"
+      ]
+    },
+    {
+      "expr": "cos(x)",
+      "ops": [
+        "series:x,0,4"
+      ]
+    },
+    {
+      "expr": "1/x",
+      "ops": [
+        "series:x"
+      ]
+    },
+    {
+      "expr": "sin(x)",
+      "ops": [
+        "series:x,0,10"
+      ]
+    },
+    {
+      "expr": "exp(x)*sin(x)",
+      "ops": [
+        "series:x"
+      ]
+    },
+    {
+      "expr": "(1+x)**y",
+      "ops": [
+        "series:x,0,3"
+      ]
+    },
+    {
+      "expr": "sqrt(x)",
+      "ops": [
+        "series:x"
+      ]
+    },
+    {
+      "expr": "x**2+x+1",
+      "ops": [
+        "series:x"
+      ]
+    },
+    {
+      "expr": "1/(x**2+x)",
+      "ops": [
+        "series:x"
+      ]
+    },
+    {
+      "expr": "sin(x)",
+      "ops": [
+        "series:x,pi/2,4"
+      ]
+    },
+    {
+      "expr": "cosh(x)",
+      "ops": [
+        "series:x"
+      ]
+    },
+    {
+      "expr": "1/cos(x)",
+      "ops": [
+        "series:x"
+      ]
+    },
+    {
+      "expr": "log(cos(x))",
+      "ops": [
+        "series:x"
+      ]
+    },
+    {
+      "expr": "exp(x)/(1-x)",
+      "ops": [
+        "series:x,0,4"
+      ]
+    },
+    {
+      "expr": "asin(x)",
+      "ops": [
+        "series:x"
+      ]
+    },
+    {
+      "expr": "Derivative(f(x), x) - f(x)",
+      "ops": [
+        "dsolve"
+      ]
+    },
+    {
+      "expr": "Derivative(f(x), x) + 2*f(x)",
+      "ops": [
+        "dsolve"
+      ]
+    },
+    {
+      "expr": "Derivative(f(x), x) - k*f(x)",
+      "ops": [
+        "dsolve"
+      ]
+    },
+    {
+      "expr": "Derivative(f(x), x) - x",
+      "ops": [
+        "dsolve"
+      ]
+    },
+    {
+      "expr": "Derivative(f(x), x) - x*f(x)",
+      "ops": [
+        "dsolve"
+      ]
+    },
+    {
+      "expr": "Derivative(f(x), x) + f(x) - x",
+      "ops": [
+        "dsolve"
+      ]
+    },
+    {
+      "expr": "Derivative(f(x), x) - f(x)**2",
+      "ops": [
+        "dsolve"
+      ]
+    },
+    {
+      "expr": "Derivative(f(x), x, 2) + f(x)",
+      "ops": [
+        "dsolve"
+      ]
+    },
+    {
+      "expr": "Derivative(f(x), x, 2) - f(x)",
+      "ops": [
+        "dsolve"
+      ]
+    },
+    {
+      "expr": "Derivative(f(x), x, 2) + 2*Derivative(f(x), x) + f(x)",
+      "ops": [
+        "dsolve"
+      ]
+    },
+    {
+      "expr": "Derivative(f(x), x, 2) - 3*Derivative(f(x), x) + 2*f(x)",
+      "ops": [
+        "dsolve"
+      ]
+    },
+    {
+      "expr": "Derivative(f(x), x, 2) + 4*f(x)",
+      "ops": [
+        "dsolve"
+      ]
+    },
+    {
+      "expr": "Derivative(f(x), x, 2) + f(x) - x",
+      "ops": [
+        "dsolve"
+      ]
+    },
+    {
+      "expr": "Derivative(f(x), x, 2) - f(x) - exp(2*x)",
+      "ops": [
+        "dsolve"
+      ]
+    },
+    {
+      "expr": "Derivative(f(x), x) - f(x)*cos(x)",
+      "ops": [
+        "dsolve"
+      ]
+    },
+    {
+      "expr": "Derivative(f(x), x, 2)",
+      "ops": [
+        "dsolve"
+      ]
+    },
+    {
+      "expr": "Derivative(f(x), x, 3) - f(x)",
+      "ops": [
+        "dsolve"
+      ]
+    },
+    {
+      "expr": "x*Derivative(f(x), x) - f(x)",
+      "ops": [
+        "dsolve"
+      ]
+    },
+    {
+      "expr": "Derivative(f(x), x, 2) + Derivative(f(x), x) + f(x)",
+      "ops": [
+        "dsolve"
+      ]
+    },
+    {
+      "expr": "Derivative(f(x), x) - 2*x*f(x)",
+      "ops": [
+        "dsolve"
+      ]
+    },
+    {
+      "expr": "Derivative(f(x), x) - sin(x)",
+      "ops": [
+        "dsolve"
+      ]
+    },
+    {
+      "expr": "Derivative(f(x), x, 2) + 9*f(x) - sin(x)",
+      "ops": [
+        "dsolve"
+      ]
+    },
+    {
+      "expr": "Derivative(f(x), x, 2) + 3*Derivative(f(x), x) + 2*f(x)",
+      "ops": [
+        "dsolve"
+      ]
+    },
+    {
+      "expr": "Derivative(f(x), x, 2) - 5*Derivative(f(x), x) + 6*f(x)",
+      "ops": [
+        "dsolve"
+      ]
+    },
+    {
+      "expr": "Derivative(f(x), x, 2) - Derivative(f(x), x) - 2*f(x)",
+      "ops": [
+        "dsolve"
+      ]
+    },
+    {
+      "expr": "Derivative(f(x), x, 2) - 2*Derivative(f(x), x)",
+      "ops": [
+        "dsolve"
+      ]
+    },
+    {
+      "expr": "Derivative(f(x), x, 3) - 6*Derivative(f(x), x, 2) + 11*Derivative(f(x), x) - 6*f(x)",
+      "ops": [
+        "dsolve"
+      ]
+    },
+    {
+      "expr": "Derivative(f(x), x, 2) - 2*Derivative(f(x), x) + 5*f(x)",
+      "ops": [
+        "dsolve"
+      ]
+    },
+    {
+      "expr": "Derivative(f(x), x, 3) - Derivative(f(x), x)",
+      "ops": [
+        "dsolve"
+      ]
+    },
+    {
+      "expr": "Derivative(f(x), x, 2) - x**2",
+      "ops": [
+        "dsolve"
+      ]
+    },
+    {
+      "expr": "Derivative(f(x), x) - f(x) - 1",
+      "ops": [
+        "dsolve"
+      ]
+    },
+    {
+      "expr": "Derivative(f(x), x) - exp(x)*f(x)",
+      "ops": [
+        "dsolve"
+      ]
+    },
+    {
+      "expr": "Derivative(f(x), x) + f(x)*tan(x)",
+      "ops": [
+        "dsolve"
+      ]
+    },
+    {
+      "expr": "pi",
+      "ops": [
+        "evalf:15",
+        "evalf:40"
+      ]
+    },
+    {
+      "expr": "E",
+      "ops": [
+        "evalf:15",
+        "evalf:40"
+      ]
+    },
+    {
+      "expr": "sqrt(2)",
+      "ops": [
+        "evalf:15",
+        "evalf:40"
+      ]
+    },
+    {
+      "expr": "pi + E*I",
+      "ops": [
+        "evalf:15",
+        "evalf:40"
+      ]
+    },
+    {
+      "expr": "exp(pi) - pi",
+      "ops": [
+        "evalf:15",
+        "evalf:40"
+      ]
+    },
+    {
+      "expr": "sin(10**30)",
+      "ops": [
+        "evalf:15",
+        "evalf:40"
+      ]
+    },
+    {
+      "expr": "log(3)/log(2)",
+      "ops": [
+        "evalf:15",
+        "evalf:40"
+      ]
+    },
+    {
+      "expr": "atan(1/3)",
+      "ops": [
+        "evalf:15",
+        "evalf:40"
+      ]
+    },
+    {
+      "expr": "acos(1/3)",
+      "ops": [
+        "evalf:15",
+        "evalf:40"
+      ]
+    },
+    {
+      "expr": "asin(2)",
+      "ops": [
+        "evalf:15",
+        "evalf:40"
+      ]
+    },
+    {
+      "expr": "sinh(1/2)",
+      "ops": [
+        "evalf:15",
+        "evalf:40"
+      ]
+    },
+    {
+      "expr": "tanh(3)",
+      "ops": [
+        "evalf:15",
+        "evalf:40"
+      ]
+    },
+    {
+      "expr": "EulerGamma",
+      "ops": [
+        "evalf:15",
+        "evalf:40"
+      ]
+    },
+    {
+      "expr": "Catalan",
+      "ops": [
+        "evalf:15",
+        "evalf:40"
+      ]
+    },
+    {
+      "expr": "GoldenRatio",
+      "ops": [
+        "evalf:15",
+        "evalf:40"
+      ]
+    },
+    {
+      "expr": "cos(1)**2 + sin(1)**2",
+      "ops": [
+        "evalf:15",
+        "evalf:40"
+      ]
+    },
+    {
+      "expr": "gamma(1/3)",
+      "ops": [
+        "evalf:15",
+        "evalf:40"
+      ]
+    },
+    {
+      "expr": "gamma(-5/2)",
+      "ops": [
+        "evalf:15",
+        "evalf:40"
+      ]
+    },
+    {
+      "expr": "loggamma(7/2)",
+      "ops": [
+        "evalf:15",
+        "evalf:40"
+      ]
+    },
+    {
+      "expr": "erf(1)",
+      "ops": [
+        "evalf:15",
+        "evalf:40"
+      ]
+    },
+    {
+      "expr": "erfc(3)",
+      "ops": [
+        "evalf:15",
+        "evalf:40"
+      ]
+    },
+    {
+      "expr": "erfi(1/2)",
+      "ops": [
+        "evalf:15",
+        "evalf:40"
+      ]
+    },
+    {
+      "expr": "Ei(2)",
+      "ops": [
+        "evalf:15",
+        "evalf:40"
+      ]
+    },
+    {
+      "expr": "li(10)",
+      "ops": [
+        "evalf:15",
+        "evalf:40"
+      ]
+    },
+    {
+      "expr": "Si(3)",
+      "ops": [
+        "evalf:15",
+        "evalf:40"
+      ]
+    },
+    {
+      "expr": "Ci(3)",
+      "ops": [
+        "evalf:15",
+        "evalf:40"
+      ]
+    },
+    {
+      "expr": "Shi(1)",
+      "ops": [
+        "evalf:15",
+        "evalf:40"
+      ]
+    },
+    {
+      "expr": "Chi(1)",
+      "ops": [
+        "evalf:15",
+        "evalf:40"
+      ]
+    },
+    {
+      "expr": "zeta(3)",
+      "ops": [
+        "evalf:15",
+        "evalf:40"
+      ]
+    },
+    {
+      "expr": "zeta(1/2)",
+      "ops": [
+        "evalf:15",
+        "evalf:40"
+      ]
+    },
+    {
+      "expr": "polygamma(1, 3/2)",
+      "ops": [
+        "evalf:15",
+        "evalf:40"
+      ]
+    },
+    {
+      "expr": "harmonic(1/3)",
+      "ops": [
+        "evalf:15",
+        "evalf:40"
+      ]
+    },
+    {
+      "expr": "fresnels(1)",
+      "ops": [
+        "evalf:15",
+        "evalf:40"
+      ]
+    },
+    {
+      "expr": "fresnelc(1)",
+      "ops": [
+        "evalf:15",
+        "evalf:40"
+      ]
+    },
+    {
+      "expr": "exp(1/1000) - 1",
+      "ops": [
+        "evalf:15",
+        "evalf:40"
+      ]
+    },
+    {
+      "expr": "(1 + I)**(1/3)",
+      "ops": [
+        "evalf:15",
+        "evalf:40"
+      ]
+    },
+    {
+      "expr": "I**I",
+      "ops": [
+        "evalf:15",
+        "evalf:40"
+      ]
+    },
+    {
+      "expr": "log(-2)",
+      "ops": [
+        "evalf:15",
+        "evalf:40"
+      ]
+    },
+    {
+      "expr": "sqrt(-3 + 4*I)",
+      "ops": [
+        "evalf:15",
+        "evalf:40"
+      ]
+    },
+    {
+      "expr": "x*pi + sqrt(2)",
+      "ops": [
+        "evalf:15",
+        "evalf:40"
+      ]
+    },
+    {
+      "expr": "3**(1/7)",
+      "ops": [
+        "evalf:15",
+        "evalf:40"
+      ]
+    },
+    {
+      "expr": "1/7",
+      "ops": [
+        "evalf:15",
+        "evalf:40"
+      ]
+    },
+    {
+      "expr": "2**100",
+      "ops": [
+        "evalf:15",
+        "evalf:40"
+      ]
+    },
+    {
+      "expr": "atan(-7)",
+      "ops": [
+        "evalf:15",
+        "evalf:40"
+      ]
+    },
+    {
+      "expr": "cot(x)",
+      "ops": [
+        "str",
+        "latex",
+        "diff_x"
+      ]
+    },
+    {
+      "expr": "cot(-x) + cot(I*x) + cot(0) + cot(1)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "cot(2)",
+      "ops": [
+        "evalf:30"
+      ]
+    },
+    {
+      "expr": "sec(x)",
+      "ops": [
+        "str",
+        "latex",
+        "diff_x"
+      ]
+    },
+    {
+      "expr": "sec(-x) + sec(I*x) + sec(0) + sec(1)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "sec(2)",
+      "ops": [
+        "evalf:30"
+      ]
+    },
+    {
+      "expr": "csc(x)",
+      "ops": [
+        "str",
+        "latex",
+        "diff_x"
+      ]
+    },
+    {
+      "expr": "csc(-x) + csc(I*x) + csc(0) + csc(1)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "csc(2)",
+      "ops": [
+        "evalf:30"
+      ]
+    },
+    {
+      "expr": "acot(x)",
+      "ops": [
+        "str",
+        "latex",
+        "diff_x"
+      ]
+    },
+    {
+      "expr": "acot(-x) + acot(I*x) + acot(0) + acot(1)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "acot(2)",
+      "ops": [
+        "evalf:30"
+      ]
+    },
+    {
+      "expr": "asec(x)",
+      "ops": [
+        "str",
+        "latex",
+        "diff_x"
+      ]
+    },
+    {
+      "expr": "asec(-x) + asec(I*x) + asec(0) + asec(1)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "asec(2)",
+      "ops": [
+        "evalf:30"
+      ]
+    },
+    {
+      "expr": "acsc(x)",
+      "ops": [
+        "str",
+        "latex",
+        "diff_x"
+      ]
+    },
+    {
+      "expr": "acsc(-x) + acsc(I*x) + acsc(0) + acsc(1)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "acsc(2)",
+      "ops": [
+        "evalf:30"
+      ]
+    },
+    {
+      "expr": "coth(x)",
+      "ops": [
+        "str",
+        "latex",
+        "diff_x"
+      ]
+    },
+    {
+      "expr": "coth(-x) + coth(I*x) + coth(0) + coth(1)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "coth(2)",
+      "ops": [
+        "evalf:30"
+      ]
+    },
+    {
+      "expr": "sech(x)",
+      "ops": [
+        "str",
+        "latex",
+        "diff_x"
+      ]
+    },
+    {
+      "expr": "sech(-x) + sech(I*x) + sech(0) + sech(1)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "sech(2)",
+      "ops": [
+        "evalf:30"
+      ]
+    },
+    {
+      "expr": "csch(x)",
+      "ops": [
+        "str",
+        "latex",
+        "diff_x"
+      ]
+    },
+    {
+      "expr": "csch(-x) + csch(I*x) + csch(0) + csch(1)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "csch(2)",
+      "ops": [
+        "evalf:30"
+      ]
+    },
+    {
+      "expr": "asinh(x)",
+      "ops": [
+        "str",
+        "latex",
+        "diff_x"
+      ]
+    },
+    {
+      "expr": "asinh(-x) + asinh(I*x) + asinh(0) + asinh(1)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "asinh(2)",
+      "ops": [
+        "evalf:30"
+      ]
+    },
+    {
+      "expr": "acosh(x)",
+      "ops": [
+        "str",
+        "latex",
+        "diff_x"
+      ]
+    },
+    {
+      "expr": "acosh(-x) + acosh(I*x) + acosh(0) + acosh(1)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "acosh(2)",
+      "ops": [
+        "evalf:30"
+      ]
+    },
+    {
+      "expr": "atanh(x)",
+      "ops": [
+        "str",
+        "latex",
+        "diff_x"
+      ]
+    },
+    {
+      "expr": "atanh(-x) + atanh(I*x) + atanh(0) + atanh(1)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "atanh(2)",
+      "ops": [
+        "evalf:30"
+      ]
+    },
+    {
+      "expr": "acoth(x)",
+      "ops": [
+        "str",
+        "latex",
+        "diff_x"
+      ]
+    },
+    {
+      "expr": "acoth(-x) + acoth(I*x) + acoth(0) + acoth(1)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "acoth(2)",
+      "ops": [
+        "evalf:30"
+      ]
+    },
+    {
+      "expr": "asech(x)",
+      "ops": [
+        "str",
+        "latex",
+        "diff_x"
+      ]
+    },
+    {
+      "expr": "asech(-x) + asech(I*x) + asech(0) + asech(1)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "asech(2)",
+      "ops": [
+        "evalf:30"
+      ]
+    },
+    {
+      "expr": "acsch(x)",
+      "ops": [
+        "str",
+        "latex",
+        "diff_x"
+      ]
+    },
+    {
+      "expr": "acsch(-x) + acsch(I*x) + acsch(0) + acsch(1)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "acsch(2)",
+      "ops": [
+        "evalf:30"
+      ]
+    },
+    {
+      "expr": "sinc(x)",
+      "ops": [
+        "str",
+        "latex",
+        "diff_x"
+      ]
+    },
+    {
+      "expr": "sinc(-x) + sinc(I*x) + sinc(0) + sinc(1)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "sinc(2)",
+      "ops": [
+        "evalf:30"
+      ]
+    },
+    {
+      "expr": "tan(pi/12)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "cot(pi/12)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "cot(5*pi/12)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "sec(2*pi/3)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "csc(7*pi/6)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "sinh(x + I*pi)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "cosh(x + I*pi/2)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "tanh(x + I*pi/2)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "sin(acos(x))",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "cos(atan(x))",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "tan(asin(x))",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "sinh(acosh(x))",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "acosh(1/2)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "asech(2)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "acsch(I)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "x**3 - x + 1",
+      "ops": [
+        "roots_x"
+      ]
+    },
+    {
+      "expr": "x**3 + x + 1",
+      "ops": [
+        "roots_x"
+      ]
+    },
+    {
+      "expr": "x**3 - 2",
+      "ops": [
+        "roots_x"
+      ]
+    },
+    {
+      "expr": "x**3 + 3*x**2 - 1",
+      "ops": [
+        "roots_x"
+      ]
+    },
+    {
+      "expr": "2*x**3 - 3*x + 5",
+      "ops": [
+        "roots_x"
+      ]
+    },
+    {
+      "expr": "x**3 - 3*x + 1",
+      "ops": [
+        "roots_x"
+      ]
+    },
+    {
+      "expr": "x**3 + 6*x**2 + 3*x - 1",
+      "ops": [
+        "roots_x"
+      ]
+    },
+    {
+      "expr": "x**3 + 2",
+      "ops": [
+        "roots_x"
+      ]
+    },
+    {
+      "expr": "x**4 - 16",
+      "ops": [
+        "roots_x"
+      ]
+    },
+    {
+      "expr": "x**4 + 1",
+      "ops": [
+        "roots_x"
+      ]
+    },
+    {
+      "expr": "x**6 - 1",
+      "ops": [
+        "roots_x"
+      ]
+    },
+    {
+      "expr": "2*x**5 - 3",
+      "ops": [
+        "roots_x"
+      ]
+    },
+    {
+      "expr": "x**2 + 4",
+      "ops": [
+        "roots_x"
+      ]
+    },
+    {
+      "expr": "-3*x**2 + x",
+      "ops": [
+        "factor"
+      ]
+    },
+    {
+      "expr": "-2*x*y - 2*x",
+      "ops": [
+        "factor"
+      ]
+    },
+    {
+      "expr": "6 - 3*x**2",
+      "ops": [
+        "factor"
+      ]
+    },
+    {
+      "expr": "-x**3 + x",
+      "ops": [
+        "factor"
+      ]
+    },
+    {
+      "expr": "-4*x**2 + 4*x - 1",
+      "ops": [
+        "factor"
+      ]
+    },
+    {
+      "expr": "-(x - y)*(x + y)*2",
+      "ops": [
+        "factor"
+      ]
+    },
+    {
+      "expr": "x*y - x**2*y**2/2",
+      "ops": [
+        "factor"
+      ]
+    },
+    {
+      "expr": "-6*x**2*y + 3*x*y**2",
+      "ops": [
+        "factor"
+      ]
+    },
+    {
+      "expr": "x**2/2 - y**2/8",
+      "ops": [
+        "factor"
+      ]
+    },
+    {
+      "expr": "-x - 1",
+      "ops": [
+        "factor"
+      ]
+    },
+    {
+      "expr": "exp(-x**2)",
+      "ops": [
+        "integrate:x",
+        "integrate:x,-oo,oo"
+      ]
+    },
+    {
+      "expr": "exp(x**2)",
+      "ops": [
+        "integrate:x",
+        "fps_x"
+      ]
+    },
+    {
+      "expr": "exp(-2*x**2 + 3*x)",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "x*exp(-x**2)",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "x**2*exp(x**3)",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "sign(x)*Abs(x)",
+      "ops": [
+        "simplify"
+      ]
+    },
+    {
+      "expr": "acos(I)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "acos(-I)",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "log(-1-sqrt(2))",
+      "ops": [
+        "str"
+      ]
+    },
+    {
+      "expr": "exp(2*x+1)-3",
+      "ops": [
+        "solve_x"
+      ]
+    },
+    {
+      "expr": "log(cosh(x))-1",
+      "ops": [
+        "solve_x"
+      ]
+    },
+    {
+      "expr": "asinh(x)-2",
+      "ops": [
+        "solve_x"
+      ]
+    },
+    {
+      "expr": "sinh(x)-2",
+      "ops": [
+        "solve_x"
+      ]
+    },
+    {
+      "expr": "asinh(x)-2*I",
+      "ops": [
+        "solve_x"
+      ]
+    },
+    {
+      "expr": "1/(2+cos(x))",
+      "ops": [
+        "integrate:x,0,2*pi"
+      ]
+    },
+    {
+      "expr": "1/(x**4+1)",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "1/(x**4-4)",
+      "ops": [
+        "integrate:x"
+      ]
+    },
+    {
+      "expr": "Integral(sin(x)**2+cos(x)**2,x)",
+      "ops": [
+        "simplify"
+      ]
+    },
+    {
+      "expr": "Sum(k,(k,1,n))",
+      "ops": [
+        "simplify"
+      ]
+    },
+    {
+      "expr": "Product(k,(k,1,n))",
+      "ops": [
+        "simplify"
+      ]
+    },
+    {
+      "expr": "Derivative(sin(x),x)",
+      "ops": [
+        "simplify"
+      ]
+    },
+    {
+      "expr": "(4*x**3+1)/(x**4+x+1)",
+      "ops": [
+        "integrate:x,0,1"
+      ]
+    },
+    {
+      "expr": "(5*x**4+1)/(x**5+x+1)",
+      "ops": [
+        "integrate:x,0,1"
+      ]
+    }
+  ]
+}

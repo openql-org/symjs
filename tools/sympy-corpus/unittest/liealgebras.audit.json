@@ -1,0 +1,16 @@
+{"omitted":[
+
+],"tests":[
+{"module":"sympy.liealgebras.tests.test_cartan_matrix","test":"test_CartanMatrix","parameter":0,"status":"completed"},
+{"module":"sympy.liealgebras.tests.test_cartan_type","test":"test_Standard_Cartan","parameter":0,"status":"completed"},
+{"module":"sympy.liealgebras.tests.test_dynkin_diagram","test":"test_DynkinDiagram","parameter":0,"status":"completed"},
+{"module":"sympy.liealgebras.tests.test_root_system","test":"test_root_system","parameter":0,"status":"completed"},
+{"module":"sympy.liealgebras.tests.test_type_A","test":"test_type_A","parameter":0,"status":"completed"},
+{"module":"sympy.liealgebras.tests.test_type_B","test":"test_type_B","parameter":0,"status":"completed"},
+{"module":"sympy.liealgebras.tests.test_type_C","test":"test_type_C","parameter":0,"status":"completed"},
+{"module":"sympy.liealgebras.tests.test_type_D","test":"test_type_D","parameter":0,"status":"completed"},
+{"module":"sympy.liealgebras.tests.test_type_E","test":"test_type_E","parameter":0,"status":"completed"},
+{"module":"sympy.liealgebras.tests.test_type_F","test":"test_type_F","parameter":0,"status":"completed"},
+{"module":"sympy.liealgebras.tests.test_type_G","test":"test_type_G","parameter":0,"status":"completed"},
+{"module":"sympy.liealgebras.tests.test_weyl_group","test":"test_weyl_group","parameter":0,"status":"completed"}
+]}

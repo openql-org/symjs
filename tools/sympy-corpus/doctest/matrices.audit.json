@@ -1,0 +1,148 @@
+{
+ "omitted": [
+  {
+   "module": "sympy.matrices.matrixbase",
+   "src": "m._eval_matrix_exp_jblock()",
+   "reason": "private-api",
+   "detail": "sympy.matrices.dense.MutableDenseMatrix._eval_matrix_exp_jblock"
+  },
+  {
+   "module": "sympy.matrices.matrixbase",
+   "src": "m._eval_matrix_exp_jblock()",
+   "reason": "private-api",
+   "detail": "sympy.matrices.dense.MutableDenseMatrix._eval_matrix_exp_jblock"
+  },
+  {
+   "module": "sympy.matrices.matrixbase",
+   "src": "m._eval_matrix_log_jblock()",
+   "reason": "private-api",
+   "detail": "sympy.matrices.dense.MutableDenseMatrix._eval_matrix_log_jblock"
+  },
+  {
+   "module": "sympy.matrices.matrixbase",
+   "src": "m._eval_matrix_log_jblock()",
+   "reason": "private-api",
+   "detail": "sympy.matrices.dense.MutableDenseMatrix._eval_matrix_log_jblock"
+  },
+  {
+   "module": "sympy.matrices.matrixbase",
+   "src": "bool(m.is_symmetric(simplify=False))",
+   "reason": "not-exported-api",
+   "detail": "builtins.bool"
+  },
+  {
+   "module": "sympy.matrices.matrixbase",
+   "src": "print('[%s]' % M.table(printer, rowsep=',\\n'))",
+   "reason": "not-exported-api",
+   "detail": "builtins.print: the printed value is not the result of a call"
+  },
+  {
+   "module": "sympy.matrices.dense",
+   "src": "randMatrix(3) # doctest:+SKIP",
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
+  },
+  {
+   "module": "sympy.matrices.dense",
+   "src": "randMatrix(3, 2) # doctest:+SKIP",
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
+  },
+  {
+   "module": "sympy.matrices.dense",
+   "src": "randMatrix(3, 3, 0, 2) # doctest:+SKIP",
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
+  },
+  {
+   "module": "sympy.matrices.dense",
+   "src": "randMatrix(3, symmetric=True) # doctest:+SKIP",
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
+  },
+  {
+   "module": "sympy.matrices.dense",
+   "src": "randMatrix(3, symmetric=True, percent=50) # doctest:+SKIP",
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
+  },
+  {
+   "module": "sympy.matrices.expressions.matmul",
+   "src": "print(expr)",
+   "reason": "not-exported-api",
+   "detail": "builtins.print: the printed value is not the result of a call"
+  },
+  {
+   "module": "sympy.matrices.expressions.blockmatrix",
+   "src": "type(B).__name__",
+   "reason": "non-call-expression",
+   "detail": "private-attribute:__name__"
+  },
+  {
+   "module": "sympy.matrices.expressions.hadamard",
+   "src": "isinstance(hadamard_product(A, B), HadamardProduct)",
+   "reason": "not-exported-api",
+   "detail": "builtins.isinstance"
+  },
+  {
+   "module": "sympy.matrices.expressions.kronecker",
+   "src": "isinstance(KroneckerProduct(A, B), KroneckerProduct)",
+   "reason": "not-exported-api",
+   "detail": "builtins.isinstance"
+  },
+  {
+   "module": "sympy.matrices.expressions.funcmatrix",
+   "src": "isinstance(Y*Y, MatPow) # this is an expression object",
+   "reason": "not-exported-api",
+   "detail": "builtins.isinstance"
+  },
+  {
+   "module": "sympy.matrices.immutable",
+   "src": "_[0, 0] = 42",
+   "reason": "statement-or-setup",
+   "detail": "SymPy 1.14 gives no usable expected value: the example raises"
+  },
+  {
+   "module": "sympy.matrices.immutable",
+   "src": "_[0, 0] = 42",
+   "reason": "statement-or-setup",
+   "detail": "SymPy 1.14 gives no usable expected value: the example raises"
+  },
+  {
+   "module": "sympy.matrices.common",
+   "src": "bool(m.is_symmetric(simplify=False))",
+   "reason": "not-exported-api",
+   "detail": "builtins.bool"
+  },
+  {
+   "module": "sympy.matrices.kind",
+   "src": "isinstance(intM, MatrixExpr)",
+   "reason": "not-exported-api",
+   "detail": "builtins.isinstance"
+  },
+  {
+   "module": "sympy.matrices.kind",
+   "src": "isinstance(M.kind, MatrixKind)",
+   "reason": "not-exported-api",
+   "detail": "builtins.isinstance"
+  },
+  {
+   "module": "sympy.matrices.kind",
+   "src": "M.kind is MatrixKind(NumberKind)",
+   "reason": "non-call-expression",
+   "detail": "Python identity (is) of two objects"
+  },
+  {
+   "module": "sympy.matrices.sparsetools",
+   "src": "_csrtodok([[5, 8, 3, 6], [0, 1, 2, 1], [0, 0, 2, 3, 4], [4, 3]])",
+   "reason": "private-api",
+   "detail": "sympy.matrices.sparsetools._csrtodok"
+  },
+  {
+   "module": "sympy.matrices.sparsetools",
+   "src": "_doktocsr(m)",
+   "reason": "private-api",
+   "detail": "sympy.matrices.sparsetools._doktocsr"
+  }
+ ]
+}

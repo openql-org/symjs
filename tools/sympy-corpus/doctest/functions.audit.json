@@ -1,0 +1,124 @@
+{
+ "omitted": [
+  {
+   "module": "sympy.functions.elementary.complexes",
+   "src": "abs(-x) # The Python built-in",
+   "reason": "not-exported-api",
+   "detail": "builtins.abs"
+  },
+  {
+   "module": "sympy.functions.elementary.complexes",
+   "src": "type(abs(-1))",
+   "reason": "not-exported-api",
+   "detail": "builtins.type"
+  },
+  {
+   "module": "sympy.functions.elementary.complexes",
+   "src": "type(abs(S.NegativeOne))",
+   "reason": "not-exported-api",
+   "detail": "builtins.type"
+  },
+  {
+   "module": "sympy.functions.elementary.trigonometric",
+   "src": "_peeloff_pi(x + pi/2)",
+   "reason": "private-api",
+   "detail": "sympy.functions.elementary.trigonometric._peeloff_pi"
+  },
+  {
+   "module": "sympy.functions.elementary.trigonometric",
+   "src": "_peeloff_pi(x + 2*pi/3 + pi*y)",
+   "reason": "private-api",
+   "detail": "sympy.functions.elementary.trigonometric._peeloff_pi"
+  },
+  {
+   "module": "sympy.functions.elementary.trigonometric",
+   "src": "_pi_coeff(3*x*pi)",
+   "reason": "private-api",
+   "detail": "sympy.functions.elementary.trigonometric._pi_coeff"
+  },
+  {
+   "module": "sympy.functions.elementary.trigonometric",
+   "src": "_pi_coeff(11*pi/7)",
+   "reason": "private-api",
+   "detail": "sympy.functions.elementary.trigonometric._pi_coeff"
+  },
+  {
+   "module": "sympy.functions.elementary.trigonometric",
+   "src": "_pi_coeff(-11*pi/7)",
+   "reason": "private-api",
+   "detail": "sympy.functions.elementary.trigonometric._pi_coeff"
+  },
+  {
+   "module": "sympy.functions.elementary.trigonometric",
+   "src": "_pi_coeff(4*pi)",
+   "reason": "private-api",
+   "detail": "sympy.functions.elementary.trigonometric._pi_coeff"
+  },
+  {
+   "module": "sympy.functions.elementary.trigonometric",
+   "src": "_pi_coeff(5*pi)",
+   "reason": "private-api",
+   "detail": "sympy.functions.elementary.trigonometric._pi_coeff"
+  },
+  {
+   "module": "sympy.functions.elementary.trigonometric",
+   "src": "_pi_coeff(5.0*pi)",
+   "reason": "private-api",
+   "detail": "sympy.functions.elementary.trigonometric._pi_coeff"
+  },
+  {
+   "module": "sympy.functions.elementary.trigonometric",
+   "src": "_pi_coeff(5.5*pi)",
+   "reason": "private-api",
+   "detail": "sympy.functions.elementary.trigonometric._pi_coeff"
+  },
+  {
+   "module": "sympy.functions.elementary.trigonometric",
+   "src": "_pi_coeff(2*Dummy(integer=True)*pi)",
+   "reason": "private-api",
+   "detail": "sympy.functions.elementary.trigonometric._pi_coeff"
+  },
+  {
+   "module": "sympy.functions.elementary.trigonometric",
+   "src": "_pi_coeff(2*Dummy(even=True)*pi)",
+   "reason": "private-api",
+   "detail": "sympy.functions.elementary.trigonometric._pi_coeff"
+  },
+  {
+   "module": "sympy.functions.elementary.hyperbolic",
+   "src": "peel(x + I*pi/2)",
+   "reason": "private-api",
+   "detail": "sympy.functions.elementary.hyperbolic._peeloff_ipi"
+  },
+  {
+   "module": "sympy.functions.elementary.hyperbolic",
+   "src": "peel(x + I*2*pi/3 + I*pi*y)",
+   "reason": "private-api",
+   "detail": "sympy.functions.elementary.hyperbolic._peeloff_ipi"
+  },
+  {
+   "module": "sympy.functions.elementary.piecewise",
+   "src": "_clip(A, B, 0)",
+   "reason": "private-api",
+   "detail": "sympy.functions.elementary.piecewise._clip"
+  },
+  {
+   "module": "sympy.codegen.cfunctions",
+   "src": "exp(1e-99) - 1",
+   "reason": "python-runtime-api",
+   "detail": "a function of Python's math or cmath module, not a SymPy operation"
+  },
+  {
+   "module": "sympy.codegen.cfunctions",
+   "src": "log(1 + 1e-99)",
+   "reason": "python-runtime-api",
+   "detail": "a function of Python's math or cmath module, not a SymPy operation"
+  },
+  {
+   "module": "sympy.functions.elementary._trigonometric_special",
+   "src": "out",
+   "reason": "non-call-expression",
+   "detail": "reassigned-name: Python statements rebound the name after the call that produced its value"
+  }
+ ]
+}

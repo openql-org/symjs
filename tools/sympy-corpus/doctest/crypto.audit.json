@@ -1,0 +1,52 @@
+{
+ "omitted": [
+  {
+   "module": "sympy.crypto.crypto",
+   "src": "decrypted",
+   "reason": "non-call-expression",
+   "detail": "unbound-name: the name holds the result of a private function or method"
+  },
+  {
+   "module": "sympy.crypto.crypto",
+   "src": "x == pow(g, a, p)",
+   "reason": "non-call-expression",
+   "detail": "the Python builtin pow() computes the displayed value"
+  },
+  {
+   "module": "sympy.crypto.crypto",
+   "src": "sk == pow(x, 1000, p)",
+   "reason": "non-call-expression",
+   "detail": "the Python builtin pow() computes the displayed value"
+  },
+  {
+   "module": "sympy.crypto.crypto",
+   "src": "round_trip(msg, key)",
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
+  },
+  {
+   "module": "sympy.crypto.crypto",
+   "src": "round_trip(msg.replace(\"J\", \"I\"), key)",
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
+  },
+  {
+   "module": "sympy.crypto.crypto",
+   "src": "encipher('NAVY')",
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
+  },
+  {
+   "module": "sympy.crypto.crypto",
+   "src": "encipher(_)",
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
+  },
+  {
+   "module": "sympy.crypto.crypto",
+   "src": "auto_key = key + m[:n2 - n1]; auto_key",
+   "reason": "non-call-expression",
+   "detail": "unbound-name: the name holds a Python value"
+  }
+ ]
+}

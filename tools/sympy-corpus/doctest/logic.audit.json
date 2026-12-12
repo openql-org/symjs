@@ -1,0 +1,232 @@
+{
+ "omitted": [
+  {
+   "module": "sympy.logic.boolalg",
+   "src": "_ is False, _ is false",
+   "reason": "non-call-expression",
+   "detail": "Python identity (is) of two objects"
+  },
+  {
+   "module": "sympy.logic.boolalg",
+   "src": "_ is true",
+   "reason": "non-call-expression",
+   "detail": "Python identity (is) of two objects"
+  },
+  {
+   "module": "sympy.logic.boolalg",
+   "src": "~false, ~False  # doctest: +SKIP",
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
+  },
+  {
+   "module": "sympy.logic.boolalg",
+   "src": "false >> false, False >> False",
+   "reason": "non-call-expression",
+   "detail": "Python operators, comparisons or attributes of Python values, not a SymPy operation"
+  },
+  {
+   "module": "sympy.logic.boolalg",
+   "src": "_ is True, _ is true",
+   "reason": "non-call-expression",
+   "detail": "Python identity (is) of two objects"
+  },
+  {
+   "module": "sympy.logic.boolalg",
+   "src": "_ is true",
+   "reason": "non-call-expression",
+   "detail": "Python identity (is) of two objects"
+  },
+  {
+   "module": "sympy.logic.boolalg",
+   "src": "~true, ~True  # doctest: +SKIP",
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
+  },
+  {
+   "module": "sympy.logic.boolalg",
+   "src": "true >> true, True >> True",
+   "reason": "non-call-expression",
+   "detail": "Python operators, comparisons or attributes of Python values, not a SymPy operation"
+  },
+  {
+   "module": "sympy.logic.boolalg",
+   "src": "True >> False",
+   "reason": "non-call-expression",
+   "detail": "Python operators, comparisons or attributes of Python values, not a SymPy operation"
+  },
+  {
+   "module": "sympy.logic.boolalg",
+   "src": "~True  # doctest: +SKIP",
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
+  },
+  {
+   "module": "sympy.logic.boolalg",
+   "src": "dict(finger(eq))",
+   "reason": "private-api",
+   "detail": "sympy.logic.boolalg._finger"
+  },
+  {
+   "module": "sympy.logic.boolalg",
+   "src": "dict(finger(x & ~y))",
+   "reason": "private-api",
+   "detail": "sympy.logic.boolalg._finger"
+  },
+  {
+   "module": "sympy.logic.boolalg",
+   "src": "dict(finger(to_cnf(Xor(*symbols('a:5')))))",
+   "reason": "private-api",
+   "detail": "sympy.logic.boolalg._finger"
+  },
+  {
+   "module": "sympy.logic.boolalg",
+   "src": "dict(finger(And(Or(x, y), y)))",
+   "reason": "private-api",
+   "detail": "sympy.logic.boolalg._finger"
+  },
+  {
+   "module": "sympy.logic.boolalg",
+   "src": "dict(finger(And(Or(x, And(a, x)), y)))",
+   "reason": "private-api",
+   "detail": "sympy.logic.boolalg._finger"
+  },
+  {
+   "module": "sympy.logic.boolalg",
+   "src": "for t in table:\n    print('{0} -> {1}'.format(*t))",
+   "reason": "statement-or-setup",
+   "detail": "Python operators, comparisons or attributes of Python values, not a SymPy operation"
+  },
+  {
+   "module": "sympy.logic.boolalg",
+   "src": "for i, value in enumerate(values):\n    print('{0} -> {1}'.format(list(zip(\n    vars, ibin(i, len(vars)))), value))",
+   "reason": "statement-or-setup",
+   "detail": "Python operators, comparisons or attributes of Python values, not a SymPy operation"
+  },
+  {
+   "module": "sympy.logic.inference",
+   "src": "use_models(satisfiable(A >> ~A, all_models=True))",
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
+  },
+  {
+   "module": "sympy.logic.inference",
+   "src": "use_models(satisfiable(A ^ A, all_models=True))",
+   "reason": "not-exported-api",
+   "detail": "a Python function defined by the example"
+  },
+  {
+   "module": "sympy.logic.algorithms.dpll2",
+   "src": "next(l._find_model())",
+   "reason": "private-api",
+   "detail": "sympy.logic.algorithms.dpll2.SATSolver._find_model"
+  },
+  {
+   "module": "sympy.logic.algorithms.dpll2",
+   "src": "l._clause_sat(0)",
+   "reason": "private-api",
+   "detail": "sympy.logic.algorithms.dpll2.SATSolver._clause_sat"
+  },
+  {
+   "module": "sympy.logic.algorithms.dpll2",
+   "src": "l._clause_sat(1)",
+   "reason": "private-api",
+   "detail": "sympy.logic.algorithms.dpll2.SATSolver._clause_sat"
+  },
+  {
+   "module": "sympy.logic.algorithms.dpll2",
+   "src": "next(l._find_model())",
+   "reason": "private-api",
+   "detail": "sympy.logic.algorithms.dpll2.SATSolver._find_model"
+  },
+  {
+   "module": "sympy.logic.algorithms.dpll2",
+   "src": "list(l._find_model())",
+   "reason": "private-api",
+   "detail": "sympy.logic.algorithms.dpll2.SATSolver._find_model"
+  },
+  {
+   "module": "sympy.logic.algorithms.dpll2",
+   "src": "list(l._find_model())",
+   "reason": "private-api",
+   "detail": "sympy.logic.algorithms.dpll2.SATSolver._find_model"
+  },
+  {
+   "module": "sympy.logic.algorithms.dpll2",
+   "src": "next(l._find_model())",
+   "reason": "private-api",
+   "detail": "sympy.logic.algorithms.dpll2.SATSolver._find_model"
+  },
+  {
+   "module": "sympy.logic.algorithms.dpll2",
+   "src": "l._is_sentinel(2, 3)",
+   "reason": "private-api",
+   "detail": "sympy.logic.algorithms.dpll2.SATSolver._is_sentinel"
+  },
+  {
+   "module": "sympy.logic.algorithms.dpll2",
+   "src": "l._is_sentinel(-3, 1)",
+   "reason": "private-api",
+   "detail": "sympy.logic.algorithms.dpll2.SATSolver._is_sentinel"
+  },
+  {
+   "module": "sympy.logic.algorithms.dpll2",
+   "src": "next(l._find_model())",
+   "reason": "private-api",
+   "detail": "sympy.logic.algorithms.dpll2.SATSolver._find_model"
+  },
+  {
+   "module": "sympy.logic.algorithms.dpll2",
+   "src": "l._simple_compute_conflict()",
+   "reason": "private-api",
+   "detail": "sympy.logic.algorithms.dpll2.SATSolver._simple_compute_conflict"
+  },
+  {
+   "module": "sympy.logic.algorithms.dpll2",
+   "src": "next(l._find_model())",
+   "reason": "private-api",
+   "detail": "sympy.logic.algorithms.dpll2.SATSolver._find_model"
+  },
+  {
+   "module": "sympy.logic.algorithms.dpll2",
+   "src": "l._vsids_calculate()",
+   "reason": "private-api",
+   "detail": "sympy.logic.algorithms.dpll2.SATSolver._vsids_calculate"
+  },
+  {
+   "module": "sympy.logic.algorithms.lra_theory",
+   "src": "LRASolver._pivot(_, 1, 0)",
+   "reason": "private-api",
+   "detail": "sympy.logic.algorithms.lra_theory.LRASolver._pivot"
+  },
+  {
+   "module": "sympy.logic.algorithms.lra_theory",
+   "src": "lra #doctest: +SKIP",
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
+  },
+  {
+   "module": "sympy.logic.algorithms.lra_theory",
+   "src": "conflicts #doctest: +SKIP",
+   "reason": "upstream-skip",
+   "detail": "marked # doctest: +SKIP upstream: SymPy does not run the example, so its written output is not a verified reference"
+  },
+  {
+   "module": "sympy.logic.algorithms.lra_theory",
+   "src": "_sep_const_coeff(2*x)",
+   "reason": "private-api",
+   "detail": "sympy.logic.algorithms.lra_theory._sep_const_coeff"
+  },
+  {
+   "module": "sympy.logic.algorithms.lra_theory",
+   "src": "_sep_const_coeff(2*x + 3*y)",
+   "reason": "private-api",
+   "detail": "sympy.logic.algorithms.lra_theory._sep_const_coeff"
+  },
+  {
+   "module": "sympy.logic.algorithms.lra_theory",
+   "src": "_sep_const_terms(2*x + 3*y + 2)",
+   "reason": "private-api",
+   "detail": "sympy.logic.algorithms.lra_theory._sep_const_terms"
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "omitted": [
+  {
+   "module": "sympy.functions.combinatorial.numbers",
+   "src": "c = _AOP_product(n); dict(c)",
+   "reason": "statement-or-setup",
+   "detail": "unbound-name: the name holds the result of a private function or method"
+  },
+  {
+   "module": "sympy.functions.combinatorial.numbers",
+   "src": "sorted(set([i**2 % 7 for i in range(7)]))",
+   "reason": "not-exported-api",
+   "detail": "builtins.set"
+  },
+  {
+   "module": "sympy.functions.combinatorial.numbers",
+   "src": "sum(_)",
+   "reason": "not-exported-api",
+   "detail": "builtins.sum"
+  },
+  {
+   "module": "sympy.functions.combinatorial.numbers",
+   "src": "sum(nC(4, i) for i in range(5))",
+   "reason": "not-exported-api",
+   "detail": "builtins.sum"
+  },
+  {
+   "module": "sympy.functions.combinatorial.numbers",
+   "src": "set([''.join(i) for i in enum('abc')])",
+   "reason": "not-exported-api",
+   "detail": "builtins.set: the operand is a Python expression, not the result of a call"
+  },
+  {
+   "module": "sympy.functions.combinatorial.numbers",
+   "src": "sum(_)",
+   "reason": "not-exported-api",
+   "detail": "builtins.sum"
+  },
+  {
+   "module": "sympy.functions.combinatorial.numbers",
+   "src": "nT('aabbc') == sum(_)",
+   "reason": "non-call-expression",
+   "detail": "the Python builtin sum() computes the displayed value"
+  },
+  {
+   "module": "sympy.functions.combinatorial.numbers",
+   "src": "[sum(Permutation(p).cycles == i for p in perms) for i in range(5)]",
+   "reason": "non-call-expression",
+   "detail": "the Python builtin sum() computes the displayed value"
+  },
+  {
+   "module": "sympy.functions.combinatorial.numbers",
+   "src": "sum(1 for p in parts if all(delta(i) >= d for i in p))",
+   "reason": "not-exported-api",
+   "detail": "builtins.sum"
+  },
+  {
+   "module": "sympy.functions.special.error_functions",
+   "src": "findroot(li, 2)",
+   "reason": "not-exported-api",
+   "detail": "mpmath.calculus.optimization.findroot"
+  },
+  {
+   "module": "sympy.functions.special.hyper",
+   "src": "_prep_tuple([1, 2, 3])",
+   "reason": "private-api",
+   "detail": "sympy.functions.special.hyper._prep_tuple"
+  },
+  {
+   "module": "sympy.functions.special.hyper",
+   "src": "_prep_tuple((4, 5))",
+   "reason": "private-api",
+   "detail": "sympy.functions.special.hyper._prep_tuple"
+  },
+  {
+   "module": "sympy.functions.special.hyper",
+   "src": "_prep_tuple((7, 8, 9))",
+   "reason": "private-api",
+   "detail": "sympy.functions.special.hyper._prep_tuple"
+  }
+ ]
+}
