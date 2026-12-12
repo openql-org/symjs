@@ -1,9 +1,7 @@
 {
   "name": "@symjs/physics-quantum",
-  "description": "Quantum physics for symjs (port of sympy.physics.quantum; extend module)",
-  "publishConfig": {
-    "access": "public"
-  },
+  "private": true,
+  "description": "Quantum physics for symjs (extend module; sympy.physics.quantum is to be ported, not published yet)",
   "version": "0.0.1",
   "type": "module",
   "license": "MIT",
@@ -41,9 +39,9 @@
     "node": ">=18"
   },
   "peerDependencies": {
-    "@symjs/symjs": "workspace:^"
+    "@symjs/symjs": "^0.0.1"
   },
   "devDependencies": {
-    "@symjs/symjs": "workspace:^"
+    "@symjs/symjs": "^0.0.1"
   }
 }

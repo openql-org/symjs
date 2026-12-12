@@ -18,20 +18,20 @@
       "name": "@symjs/mathjs",
       "version": "0.0.1",
       "devDependencies": {
-        "@symjs/symjs": "workspace:^",
+        "@symjs/symjs": "^0.0.1",
       },
       "peerDependencies": {
-        "@symjs/symjs": "workspace:^",
+        "@symjs/symjs": "^0.0.1",
       },
     },
     "packages/physics-quantum": {
       "name": "@symjs/physics-quantum",
       "version": "0.0.1",
       "devDependencies": {
-        "@symjs/symjs": "workspace:^",
+        "@symjs/symjs": "^0.0.1",
       },
       "peerDependencies": {
-        "@symjs/symjs": "workspace:^",
+        "@symjs/symjs": "^0.0.1",
       },
     },
     "packages/symjs": {

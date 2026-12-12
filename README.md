@@ -1,9 +1,9 @@
 # symjs
 
 A computer algebra system (CAS) for TypeScript that aims for result compatibility with [SymPy](https://www.sympy.org/).
-It is intended as a general-purpose symbolic engine (in the spirit of Mathematica) for polynomial and symbolic computation.
+It is intended as a general-purpose symbolic engine for polynomial and symbolic computation.
 
-- Results and string/LaTeX output are checked against SymPy (golden tests and SymPy's own doctests, see below)
+- Results and string/LaTeX output are checked against SymPy (golden tests and SymPy's own doctests and unit tests, see below)
 - **Expressions**: immutable trees with SymPy's automatic evaluation, `oo`/`zoo`/`nan`, assumptions (real, positive, nonnegative, integer), undefined functions `SymFunction('f')` (SymPy `Function('f')`) and `Derivative`
 - **Manipulation**: `expand` (with SymPy's hints), `factor` (multivariate), `simplify`, `trigsimp`, `powsimp`, `radsimp`, `collect`, `together`, `cancel` (multivariate), algebraic `subs`, `xreplace`, and `Expr` methods such as `coeff`, `asIndependent`, `asContentPrimitive`, `primitive`, `isPolynomial`
 - **Functions**: elementary functions plus special/combinatorial functions (`gamma`, `polygamma`, `erf`, `Ei`, `Si`, `zeta`, `factorial`, `binomial`, `harmonic`, ...)
@@ -18,6 +18,8 @@ It is intended as a general-purpose symbolic engine (in the spirit of Mathematic
 
 ```sh
 npm install @symjs/symjs
+# or
+bun add @symjs/symjs
 ```
 
 The package contains ES modules, CommonJS and type declarations, and has no runtime dependencies.
@@ -82,7 +84,7 @@ expand(ex`(3*${a} + 2)^2`, { modulus: 5 }).toString();                // '4*a**2
 factor(ex`${a}^2 + 1`, { gaussian: true }).toString();                // '(a - I)*(a + I)'
 ```
 
-- Option names are SymPy's keyword names as written there (`power_exp`, `power_base`, `multinomial`, ...); `True`/`False` become `true`/`false`.
+- For `expand`, hint names keep SymPy's spelling (`power_exp`, `power_base`, `multinomial`, ...); `True`/`False` become `true`/`false`. Other APIs generally use camelCase option names; consult each function's options type.
 - Options left out take SymPy's defaults, so `{ mul: false }` turns off one hint and keeps the others on.
 - The accepted options of each function are listed in its type (`ExpandHints` for `expand`).
 
@@ -110,7 +112,7 @@ symjs is a bun workspace monorepo. The general-purpose CAS is the **base module*
 | Package | Directory | Contents |
 |---|---|---|
 | [`@symjs/symjs`](packages/symjs) | `packages/symjs/` | Base module: expressions, numbers, printing and parsing, functions, simplification, polynomials, calculus, equation solving, matrices, sets |
-| [`@symjs/physics-quantum`](packages/physics-quantum) | `packages/physics-quantum/` | Extend module for quantum physics (SymPy `sympy.physics.quantum`) |
+| [`@symjs/physics-quantum`](packages/physics-quantum) | `packages/physics-quantum/` | Extend module for quantum physics (SymPy `sympy.physics.quantum`); not published yet |
 | [`@symjs/mathjs`](packages/mathjs) | `packages/mathjs/` | Extend module: conversion to and from math.js (math.js is not a dependency) |
 
 Extend modules depend only on the public API of the base module, which they declare as a peer dependency (`@symjs/symjs`), so every extend module installed in an application shares one copy of the base module.
@@ -122,7 +124,7 @@ import { gates } from '@symjs/physics-quantum';
 gates.H().mul(gates.H()).equals(Matrix.eye(2)); // true
 ```
 
-The quantum package will be ported from `sympy.physics.quantum`; the current `gates` are provisional.
+`@symjs/physics-quantum` is not published to npm yet: it holds provisional gate matrices and a few expression types (`Commutator`, `Tr`, `Wavefunction`, `Wigner3j`), and is used from this repository until `sympy.physics.quantum` is ported.
 
 ### Entry points and bundle size
 
@@ -183,39 +185,43 @@ packages/
                         calculus/ series/ integrals/ solvers/ matrices/ concrete/ sets/
                         (outside core/, the paths follow SymPy's module tree, see docs/architecture.md)
     tests/              unit tests mirroring src/ (tests/<path>/<name>.test.ts for src/<path>/<name>.ts), cross-cutting tests and SymPy golden tests at the top
-  physics-quantum/      @symjs/physics-quantum (extend module)
+  mathjs/               @symjs/mathjs (extend module)
+    src/  tests/
+  physics-quantum/      @symjs/physics-quantum (extend module, not published yet)
     src/  tests/
 tools/
   sympy-reference/      SymPy scope inventory, public API snapshot, case extractors and the
                         generators of expected values from SymPy (generators/, Python)
   sympy-corpus/         extracted SymPy cases, replay harness, converter to *.corpus.test.ts
-    compat/             doctest and unit-test compatibility runs and report writers
-docs/                   doctest and unit-test compatibility reports and the generated corpus test report
+    compat/             doctest and unit-test replay; reports in compat/results/ (not committed)
+docs/                   generated corpus test and API documentation coverage reports, API policy and architecture
 scripts/                package build steps and checks (declarations, bundle sizes, side effects, built files)
 ```
 
-To add an extend module, create `packages/<name>/` with its own `package.json` (`@symjs/symjs` as a peer dependency with `workspace:^`), `tsup.config.ts` (with `@symjs/symjs` as external) and `tsconfig.build.json`, and import the base module only through `@symjs/symjs`.
+To add an extend module, create `packages/<name>/` with its own `package.json` (`@symjs/symjs` as a peer dependency with a plain version range such as `^0.0.1`, so that both `npm publish` and `bun publish` publish it as written), `tsup.config.ts` (with `@symjs/symjs` as external) and `tsconfig.build.json`, and import the base module only through `@symjs/symjs`.
 
 ## SymPy compatibility
 
 Compatibility has separate measurements; none is a whole-SymPy completion percentage:
 
-- The pinned [scope inventory](tools/sympy-reference/scope-inventory.json) lists **all 825 production modules of SymPy 1.14.0**, including complete, partial, unassessed, extend (planned for an extend package such as physics) and explicitly excluded modules. Complete modules have every public export and class member except Python-specific ones (operator dunders and class type flags such as `is_Add`) and names SymPy deprecates or keeps internal (see [docs/api-policy.md](docs/api-policy.md)), passing doctest and unit-test evidence with only explicitly allowed omissions, and no recorded limitation (a module without an upstream SymPy test file has no applicable unit-test criterion and relies on the per-file 100% coverage of its own tests); partial modules list the criteria that fail.
+- The pinned [scope inventory](tools/sympy-reference/scope-inventory.json) lists **every production module of SymPy 1.14.0**, including complete, partial, unassessed, extend (planned for an extend package such as physics) and explicitly excluded modules. Complete modules have every public export and class member except Python-specific ones (operator dunders and class type flags such as `is_Add`) and names SymPy deprecates or keeps internal (see [docs/api-policy.md](docs/api-policy.md)), passing doctest and unit-test evidence with only explicitly allowed omissions, and no recorded limitation (a module without an upstream SymPy test file has no applicable unit-test criterion and relies on the per-file 100% coverage of its own tests); partial modules list the criteria that fail.
 - **Corpus result agreement** measures extracted examples. The [compatibility report](docs/compat-report.md#unit-test-extraction-by-source-site) records the unit-test lines whose assertions are omitted and the reasons.
-- **Verified public-call results** count automatic public API calls and reviewed conversion adapters. Mathematical computations remaining in the harness and unreviewed translations are reported separately, even when their results match.
-- **API presence** requires an actual exported function or member, with its concrete path recorded. It does not establish behavior or completeness. An adapter alone no longer counts as an API.
+- **Verified public-call results** count automatic public API calls and reviewed conversion adapters. Mathematical computations remaining in the harness and unreviewed translations are reported separately, even when their results match. These counts are in the doctest replay report generated by `corpus:compat` in `tools/sympy-corpus/compat/results/doctest-report.md` (not committed); see [harness replay](tools/sympy-corpus/README.md#harness-replay).
+- **API presence** requires an actual exported function or member, with its concrete path recorded. It does not establish behavior or completeness. An adapter alone does not count as an API. The doctest replay report gives the measurement, and its companion `doctest-report.json` records the concrete paths; the [API snapshot](tools/sympy-reference/api-members.json) records exports and class members by entry point.
 - [Capability conditions](tools/sympy-reference/capabilities.json) link direct public-API tests to their mathematical conditions and remaining limitations.
 - Unit coverage must reach 100% of statements, branches, functions and lines. This is a code-test metric, not SymPy compatibility.
 
 The [compatibility report](docs/compat-report.md) gives the current counts of the doctests and unit-test assertions extracted from SymPy, as generated tests.
-Unmatched examples and names without a verified public counterpart are tracked in `tools/sympy-corpus/doctest-known-gaps.json`.
-The regression baseline now includes previously unmeasured mathematics and
-APIs incorrectly counted solely from adapter presence; changes within this
-scope must shrink the gap list. Cases include an input/output digest so that
-repeated doctest source lines with different inputs remain distinct.
+Doctest gaps and API names without a verified public counterpart are tracked in
+`tools/sympy-corpus/doctest-known-gaps.json`; unit-test gaps are tracked independently
+in `tools/sympy-corpus/unittest-known-gaps.json`. Ordinary implementation changes
+must shrink these gap lists; scope expansion and measurement corrections follow
+the baseline migration rules in [CONTRIBUTING.md](CONTRIBUTING.md#expected-values-come-from-sympy).
+Doctest cases include an input/output digest so that repeated source lines with
+different inputs remain distinct.
 
 ```sh
-bun run corpus:compat  # run tests with coverage, then replay both corpora and write their reports
+bun run corpus:compat  # tests with coverage, then replay reports in tools/sympy-corpus/compat/results/
 bun run corpus:extract:doctest # regenerate the doctest category shards from SymPy
 bun run corpus:extract:unittest --only geometry # regenerate one unit-test category
 bun run corpus:compat:doctest -- geometry
@@ -242,9 +248,9 @@ converter connect, and the procedures, are in
 
 ## Development
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the rules every change follows (100% test coverage, expected values from SymPy, mathematical correctness over SymPy's output, branches and commits).
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the rules every change follows (100% test coverage, expected values from SymPy, mathematical correctness over SymPy's output, branches and commits, disclosure of AI use). Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md), changes for users are recorded in [CHANGELOG.md](CHANGELOG.md), and AI coding agents also follow [AGENTS.md](AGENTS.md).
 
-Development uses [bun](https://bun.sh/) for installing dependencies and running scripts, and Node.js for the published packages. [pnpm](https://pnpm.io/) works as well: the workspace is also declared in `pnpm-workspace.yaml`, `pnpm-lock.yaml` pins the same versions as `bun.lock`, and the scripts call no package manager. The tests run on vitest: use `bun run test` (or `bunx vitest`), not `bun test`, which is bun's own test runner and cannot measure the branch coverage the project requires.
+Development uses [bun](https://bun.sh/) for installing dependencies and running scripts, and Node.js for the published packages. [pnpm](https://pnpm.io/) works as well: the workspace is also declared in `pnpm-workspace.yaml`, `pnpm-lock.yaml` pins the same versions as `bun.lock`, and scripts can be started through pnpm. Bun must also be installed for `corpus:generate`, `docs:*` and the category replay scripts `corpus:compat:doctest` and `corpus:compat:unittest`, which invoke it directly. The tests run on vitest: use `bun run test` (or `bunx vitest`), not `bun test`, which is bun's own test runner and cannot measure the branch coverage the project requires.
 
 ```sh
 bun install
@@ -335,7 +341,7 @@ Runtime-specific backends, source-code generation for other languages and parser
 
 Modules that are not ported yet but stay in scope:
 
-- `sympy.physics`: extend packages per field; `sympy.physics.quantum` goes into the existing `@symjs/physics-quantum`, which is partial
+- `sympy.physics`: extend packages per field; `sympy.physics.quantum` goes into the existing `@symjs/physics-quantum`, which is partial and not published yet
 
 ## License
 

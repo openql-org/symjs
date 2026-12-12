@@ -3,13 +3,18 @@
 symjs is a TypeScript port of SymPy (with the mpmath parts it needs). These
 rules hold for every change, whether it is written by a person or an agent.
 
+Everyone taking part in the project follows the
+[Code of Conduct](CODE_OF_CONDUCT.md).
+
 ## Checks every change must pass
 
 The commands use bun (`bun install` first). Tests run on vitest through `bun run test`
 or `bunx vitest`; `bun test` is bun's own test runner and is not used.
 
-pnpm can be used instead (`pnpm install` first). Every command in this document
-then reads as follows:
+pnpm can be used to install dependencies and run scripts (`pnpm install` first).
+Bun must also be installed for `corpus:generate`, `docs:*` and the category replay
+scripts `corpus:compat:doctest` and `corpus:compat:unittest`, which invoke it directly.
+Commands can be run through pnpm as follows:
 
 | bun | pnpm |
 | --- | --- |
@@ -18,8 +23,8 @@ then reads as follows:
 | `bunx vitest ...`, `bunx tsc ...` | `pnpm exec vitest ...`, `pnpm exec tsc ...` |
 | `bun scripts/<file>.mjs` | `node scripts/<file>.mjs` |
 
-The package scripts call `node` and the tools in `node_modules/.bin`, never a
-package manager, so both run them alike. A dependency change updates both
+The build and package checks use Node.js; the TypeScript tools listed above use
+Bun as their runtime even when started through pnpm. A dependency change updates both
 `bun.lock` and `pnpm-lock.yaml` (`bun install` and `pnpm install`), and a new
 workspace package matches the `workspaces` field of `package.json` (bun) and
 `pnpm-workspace.yaml` (pnpm).
@@ -29,7 +34,7 @@ bun run typecheck                              # tsc --noEmit, no errors
 bun run lint                                   # oxlint --type-aware --deny-warnings, no warnings
 bun run test                                   # every test passes
 bun run coverage                               # 100% coverage (see below)
-bun run corpus:compat                          # write the doctest and unit-test compatibility reports in docs/
+bun run corpus:compat                          # write replay reports in tools/sympy-corpus/compat/results/
 bun run corpus:report                          # corpus tests, writes docs/compat-report.md
 bun run docs:coverage                          # writes docs/api-docs-coverage.md; every export and public member documented
 bun run build && bun scripts/size.mjs --check  # bundle sizes within budget
@@ -130,11 +135,13 @@ summary are kept as artifacts of the run, together with the commit and the tool 
 - Deliberate differences from SymPy are allowed when they are documented
   the same way.
 - SymPy doctests and API names that symjs does not support yet are listed in
-  `tools/sympy-corpus/doctest-known-gaps.json`. A change may only shrink that list: `bun run corpus:compat`
+  `tools/sympy-corpus/doctest-known-gaps.json`; unit-test gaps are tracked separately
+  in `tools/sympy-corpus/unittest-known-gaps.json`. Ordinary implementation changes
+  may only shrink these lists: `bun run corpus:compat`
   fails when an unlisted case stops passing and when a listed case starts
   passing. After fixing listed cases, rewrite the list with
   `UPDATE_KNOWN_GAPS=1 bunx vitest run --config tools/sympy-corpus/compat/vitest.config.ts`
-  and check that it only lost entries.
+  and check that both lists only lost entries.
   Expanding the pinned reference scope or correcting an invalid measurement
   can establish a new baseline; the commit message records the old and new counts.
   Such a migration must distinguish new examples and corrected API-presence
@@ -203,8 +210,103 @@ benchmark. Every method is tested against mpmath at the table boundaries.
 - Work happens on `feature/<m.n.p>/<alpha|beta>` and is merged into
   `develop/<m.n>.x`, then into `main`. Nothing is committed directly to
   `develop/*` or `main`.
+- A feature branch is squash-merged into `develop/<m.n>.x`: its commits become
+  one commit whose message summarizes the whole change (for several separate
+  changes, the message of each under its own heading). `develop/<m.n>.x` is
+  merged into `main` through a pull request.
 - Commit messages are in English and state what changed, and for
   compatibility work, the compatibility and coverage numbers.
+
+## Changelog
+
+`CHANGELOG.md` follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+- A change that users can notice (a new or changed export, a fixed result, a
+  removal or deprecation, a change in the packages or their requirements) adds
+  an entry under `## [Unreleased]` in the same pull request, in the section that
+  fits: Added, Changed, Deprecated, Removed, Fixed or Security.
+- Each entry starts with the package it concerns (`@symjs/symjs` or
+  `@symjs/mathjs`) and says what changed for users, in English.
+  `@symjs/physics-quantum` is not published yet and has no entries. Internal changes (tests, tools, refactoring) are not listed.
+- A release renames `## [Unreleased]` to `## [<version>] - <YYYY-MM-DD>`, sets
+  that version in the `package.json` of every package and in the `@symjs/symjs`
+  ranges of the extend modules (in 0.0.x, `^0.0.1` matches only 0.0.1), updates
+  `bun.lock` and `pnpm-lock.yaml`, and is tagged `v<version>`.
+
+## Publishing
+
+The packages are published with npm or with bun; both give the same package,
+because the `package.json` files use plain version ranges and no `workspace:`
+ranges (`bun run test:package` checks this). Publish `@symjs/symjs` first, then
+`@symjs/mathjs`, which depends on it:
+
+```sh
+bun run test:package               # build, then check the built packages
+cd packages/symjs && npm publish   # or: bun publish
+cd ../mathjs && npm publish        # or: bun publish
+```
+
+`@symjs/physics-quantum` is not published yet: its `package.json` is marked
+`"private": true`, so `npm publish` and `bun publish` refuse it. It is still
+built and checked with the other packages.
+
+`npm pack` and `bun pm pack` write the same archives without publishing, for a
+last look at their contents.
+
+## AI-assisted contributions
+
+These rules apply when a meaningful part of a change, its pull request
+description or its review comments was produced by a tool rather than written by
+the person submitting it. "Tool" includes generative AI, such as large language
+models and coding agents, and generators such as code-rewriting scripts.
+
+They do not apply to trivial or mechanical help: spelling and grammar fixes,
+identifier completion and boilerplate, purely mechanical renaming, and
+formatting. If in doubt, assume they apply.
+
+- **Responsibility.** A person submits every change and is responsible for all
+  of it. The submitter reviews everything a tool produced, checks that it can be
+  released under the project's licenses (see Copyright below), and must
+  understand the change and be able to explain and defend it in review. Do not
+  submit what you cannot explain; maintainers may close such a change without a
+  detailed review.
+- **Authorship.** A tool is not an author. Commits are authored by the person
+  who submits them, and do not name a tool as author or co-author
+  (`Co-authored-by:`) or carry other trailers or footers crediting it.
+- **Disclosure (required).** Describe how the change was made in the "AI
+  disclosure" section of the pull request description, not in the commit
+  messages:
+  - which tools were used;
+  - what they were asked to do: the prompts, or for a longer session a summary
+    of them and of the help the tools gave;
+  - which parts of the change (files, functions, tests, text) they produced;
+  - how the change was tested, and which tools were used for testing;
+  - if a tool found the problem the change fixes, say so.
+
+  Write "None" when the rules do not apply. A pull request without the
+  disclosure is not reviewed until it is added.
+- **Review.** Maintainers may treat a tool-assisted change like any other, ask
+  for more tests or a fuller explanation, review it with extra scrutiny or at a
+  lower priority, or decline it. The more of a change was generated, the more
+  scrutiny to expect.
+- **Correctness.** A tool is not a source of expected values. Expected values
+  come from running SymPy (see [Expected values come from SymPy](#expected-values-come-from-sympy)),
+  and tool-produced code meets every rule in this document, including 100%
+  coverage.
+- **Copyright.** symjs is released under the MIT License, and code ported from
+  SymPy or mpmath keeps their BSD 3-Clause notices in `LICENSE`. You must own the
+  copyright of what you submit, or it must come under a license compatible with
+  these, with its notice included. Checking that tool-produced code does not copy
+  code under other terms is your responsibility; a change whose origin is in
+  doubt is not merged.
+- **Communication.** Write issues, pull request descriptions and review comments
+  yourself. A tool may translate or fix the grammar of what you wrote; say so in
+  the disclosure when it translated.
+
+The maintainers develop symjs with AI coding agents as well, and the same rules
+apply to their changes.
+
+AI coding agents working in the repository also follow [AGENTS.md](AGENTS.md).
 
 ## SymPy unit-test corpus
 

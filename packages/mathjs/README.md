@@ -2,7 +2,13 @@
 
 Extend module of [symjs](https://github.com/openql-org/symjs): conversion between symjs and [math.js](https://mathjs.org) expressions, numbers and matrices.
 
-math.js is **not** a dependency of this package. Functions that create math.js objects take your math.js instance; math.js objects are read by their structure. It requires the base module `@symjs/symjs` (peer dependency).
+math.js is **not** a dependency of this package. Functions that create math.js objects take your math.js instance; math.js objects are read by their structure. It requires the base module `@symjs/symjs` (peer dependency), installed with it:
+
+```sh
+npm install @symjs/symjs @symjs/mathjs
+# or
+bun add @symjs/symjs @symjs/mathjs
+```
 
 ```ts
 import * as math from 'mathjs';

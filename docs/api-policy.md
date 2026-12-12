@@ -7,7 +7,7 @@ Status: implemented.
 1. **Names are camelCase.** SymPy functions keep their SymPy name converted mechanically from snake_case (`factor_list` -> `factorList`, `expand_log` -> `expandLog`). A SymPy name that is a JavaScript reserved word keeps its name as the export name, which JavaScript allows (`public` of `sympy.utilities.decorator`: `import { public as markPublic }` or `sj.public`).
 2. **Classes use SymPy's names** (`Integer`, `Rational`, `Float`, `Add`, `Mul`, `Pow`, `Derivative`, `Integral`, `Piecewise`, `Interval`, `FiniteSet`, `And`, ...), **except names that are JavaScript globals**, which would shadow the global wherever they are imported: SymPy `Symbol` is `Sym`, `Number` is `SymNumber`, `Function` is `SymFunction`, `Array` is `SymArray` and `Set` is `SetExpr`. The SymPy spellings `Symbol`, `Number`, `Function` and `Array` remain as deprecated aliases during 0.x and are removed in 1.0.
 3. **Functions are primary; methods are thin aliases.** `subs(e, ...)`, `expand(e)`, ... are the API. `e.subs(...)`, `e.expand()` call the same functions, so unused features stay out of bundles.
-4. **Keyword arguments are a trailing options object** with camelCase keys (`factor(e, { deep: true })`, `solve(e, x, { cubics: false })`). Positional arguments follow SymPy's order.
+4. **Keyword arguments are a trailing options object** with generally camelCase keys (`factor(e, { deep: true })`, `solve(e, x, { cubics: false })`). Expansion hints keep SymPy's spelling, including `power_exp` and `power_base`. The options type of each function defines its accepted keys. Positional arguments follow SymPy's order.
 5. **Inputs accept `ExprLike`** (expressions, numbers, bigints, strings parsed like `sympify`). **A SymPy tuple argument is an array:** `summation(f, [k, 1, n])` for `summation(f, (k, 1, n))`, `integrate(f, [x, 0, 1])`, `Subs(e, [x, y], [1, 2])`. `integrate`, `summation` and `product` also take the variable followed by its range: `integrate(f, x, [0, 1])`, `summation(f, k, [1, n])`. In JavaScript, `(k, 1, n)` is the comma operator and evaluates to `n` alone; TypeScript rejects it where an array is expected.
 6. **Results have SymPy's structure:** lists are arrays, tuples are fixed-length arrays, dicts are `Map`s keyed by expressions, sets are `SetExpr`. Where SymPy returns either one value or a list (`dsolve`), symjs does the same.
 7. **Failures behave like SymPy:** an error where SymPy raises, an unevaluated object where SymPy returns one (`Integral`, `ConditionSet`, ...).
@@ -127,181 +127,13 @@ Every export of every entry point, and every public member of an exported class,
 - The build keeps one output file per source module (ESM `.js` and CommonJS `.cjs`), so consumers' bundlers can drop unused modules and every entry point shares one copy of the classes and registries.
 - Size budgets for typical imports are checked by `scripts/size.mjs --check`; a budget is raised only together with the change that needs it.
 
-## Inventory (461 exports)
+## API inventory
 
-| Group | Count | Treatment |
-|---|---:|---|
-| Same name as a SymPy public name | 194 | stable |
-| SymPy name after camelCase conversion | 53 | stable |
-| SymPy method as a function | 62 | stable |
-| symjs-specific or internal | 154 | classified below |
-
-## Classification of symjs-specific and internal exports
-
-| Export | Level | New name | Note |
-|---|---|---|---|
-| `Sym` | stable |  | SymPy `Symbol` (renamed: `Symbol` is a JavaScript global) |
-| `Constant` | stable | `NumberSymbol` | pi, E, ... (SymPy NumberSymbol) |
-| `Fn` | experimental | `AppliedFunction` | node class of known functions |
-| `BoolAtom` | stable | `BooleanAtom` | SymPy class name |
-| `Special` | internal |  | oo, zoo, nan are reached through S |
-| `UndefFn` | stable | `AppliedUndef` | SymPy class name |
-| `S` | stable |  | SymPy singleton registry |
-| `compareExpr` | internal |  | use ordered/sortKey |
-| `isRational` | stable |  | SymPy is_Rational |
-| `isFloat` | stable |  | SymPy is_Float |
-| `isSymbol` | stable |  | SymPy is_Symbol |
-| `isAdd` | stable |  | SymPy is_Add |
-| `isMul` | stable |  | SymPy is_Mul |
-| `isPow` | stable |  | SymPy is_Pow |
-| `isFn` | stable | `isFunction` | SymPy is_Function |
-| `isInteger` | stable |  | SymPy is_Integer (type guard) |
-| `isNum` | stable | `isNumber` | SymPy is_Number |
-| `ExtensionExpr` | stable |  | base class for extend modules |
-| `CFunction`, `CBooleanFunction` | experimental |  | base classes of the applications of the C99 math function classes (`expm1`, ..., `isnan`, `isinf`; SymPy `Function` and `BooleanFunction`) |
-| `mul` | stable |  | arithmetic helper (SymPy Mul) |
-| `sub` | stable |  | arithmetic helper |
-| `neg` | stable |  | arithmetic helper |
-| `rational` | deprecated | `Rational.of` |  |
-| `splitCoeff` | internal |  | use asCoeffMul |
-| `isReal` | stable |  | assumption query (SymPy is_real) |
-| `isPositive` | stable |  | assumption query |
-| `isNegative` | stable |  | assumption query |
-| `isNonNegative` | stable |  | assumption query |
-| `isNonZero` | stable |  | assumption query |
-| `isZero` | stable |  | assumption query |
-| `isIntegerQ` | stable | `isIntegerValued` | assumption query (SymPy is_integer) |
-| `keepCoeff` | internal |  | SymPy _keep_coeff (private) |
-| `argsCncSplit` | internal |  | use argsCnc |
-| `asTwoTerms` | stable |  | SymPy as_two_terms |
-| `freeSymbols` | stable |  | SymPy free_symbols |
-| `mapBottomUp` | stable | `bottomUp` | SymPy bottom_up |
-| `rebuild` | experimental |  | func(*args) for extension authors |
-| `ordered` | stable |  | SymPy ordered |
-| `countOpsVisual` | internal |  | countOps(e, { visual: true }) |
-| `isInstance` | internal |  |  |
-| `fn` | experimental |  | build a known function by name |
-| `abs` | stable | `Abs` | SymPy class name (abs kept as alias) |
-| `dagger` | experimental |  | SymPy physics Dagger |
-| `beta` | stable |  | SymPy beta |
-| `zeta` | stable |  | SymPy zeta |
-| `besselj` | stable |  | SymPy besselj |
-| `bessely` | stable |  | SymPy bessely |
-| `besseli` | stable |  | SymPy besseli |
-| `besselk` | stable |  | SymPy besselk |
-| `airyai` | stable |  | SymPy airyai |
-| `airybi` | stable |  | SymPy airybi |
-| `airyaiprime` | stable |  | SymPy airyaiprime |
-| `airybiprime` | stable |  | SymPy airybiprime |
-| `functions` | internal |  | symbols(..., { cls: SymFunction }) |
-| `derivative` | stable | `Derivative` | SymPy class name |
-| `transformIntegral` | stable |  | Integral.transform |
-| `principalValue` | stable |  | Integral.principal_value |
-| `doitConcrete` | internal |  | use doit |
-| `reverseOrder` | stable |  | Sum.reverse_order |
-| `Concrete` | experimental |  | node class of Sum/Product |
-| `rel` | internal |  | use Eq, Lt, ... |
-| `piecewise` | stable | `Piecewise` | SymPy class name |
-| `registerRewrite` | experimental |  | rewrite rules for extend modules |
-| `rewriteRules` | internal |  |  |
-| `keepCoeffSympy` | internal |  |  |
-| `unevaluatedAdd` | internal |  |  |
-| `rewriteExp` | internal |  | rewrite(e, 'exp') |
-| `rewriteTrig` | internal |  | rewrite(e, 'cos') |
-| `expsimp` | internal |  |  |
-| `exptotrig` | internal |  |  |
-| `combineExp` | internal |  |  |
-| `UPoly` | internal |  | use Poly |
-| `polyCoefficients` | internal |  | use Poly |
-| `factorPoly` | internal |  | use factorList |
-| `PolificationFailed` | stable |  | SymPy exception |
-| `polyDiv` | stable | `div` | SymPy div |
-| `sortGens` | internal |  |  |
-| `mgcd` | internal |  | use gcd |
-| `mlcm` | internal |  | use lcm |
-| `divExact` | internal |  | use exquo |
-| `CRootOf` | stable |  | SymPy CRootOf |
-| `rootOf` | stable | `rootof` | SymPy rootof |
-| `asEquation` | internal |  |  |
-| `invertEquation` | internal |  | SymPy _invert (private) |
-| `odeOrder` | stable |  | SymPy ode_order |
-| `piecewiseIntegrate` | internal |  | integrate handles Piecewise |
-| `sumIsConvergent` | stable | `isConvergent` | Sum.is_convergent |
-| `sumIsAbsolutelyConvergent` | stable | `isAbsolutelyConvergent` | Sum.is_absolutely_convergent |
-| `symmetrizeExpr` | internal |  | use symmetrize |
-| `evalfPrec` | internal |  | evalf with a binary precision |
-| `toComplex` | experimental |  | double-precision value |
-| `lambdify` | stable |  | SymPy lambdify |
-| `float` | stable |  | Float constructor helper |
-| `precToDps` | stable |  | mpmath prec_to_dps |
-| `dpsToPrec` | stable |  | mpmath dps_to_prec |
-| `str` | stable | `sstr` | SymPy sstr (str kept as alias) |
-| `orderedTerms` | stable | `asOrderedTerms` | SymPy as_ordered_terms |
-| `orderedFactors` | stable | `asOrderedFactors` | SymPy as_ordered_factors |
-| `compareKeys` | internal |  |  |
-| `latex` | stable |  | SymPy latex |
-| `parse` | stable | `parseExpr` | SymPy parse_expr (parse kept as alias) |
-| `ex` | stable |  | tagged template parser |
-| `matrixExp` | stable |  | Matrix.exp |
-| `matrixLog` | stable |  | Matrix.log |
-| `ldl` | stable | `LDLdecomposition` | Matrix.LDLdecomposition |
-| `luDecomposition` | stable | `LUdecomposition` | Matrix.LUdecomposition |
-| `qrDecomposition` | stable | `QRdecomposition` | Matrix.QRdecomposition |
-| `blockDiag` | stable |  | SymPy block_diag |
-| `permanent` | stable |  | Matrix.permanent |
-| `rationalFromFloat` | internal |  | Rational.fromFloat |
-| `rationalFromString` | internal |  | Rational.fromString |
-| `expandSymbolNames` | internal |  | symbols() parsing |
-| `limitDenominator` | stable |  | Rational.limit_denominator |
-| `factorInt` | stable | `factorint` | SymPy factorint |
-| `extractLeadingOrder` | internal |  |  |
-| `finiteDiffWeights` | stable |  | SymPy finite_diff_weights |
-| `asFiniteDifference` | stable |  | Derivative.as_finite_difference |
-| `SetExpr` | stable |  | SymPy Set (JavaScript Set is taken) |
-| `Interval` | stable |  | SymPy Interval |
-| `FiniteSet` | stable |  | SymPy FiniteSet |
-| `SetOp` | internal |  | Union/Intersection/Complement nodes |
-| `ImageSet` | stable |  | SymPy ImageSet |
-| `ConditionSet` | stable |  | SymPy ConditionSet |
-| `imageSet` | stable | `imageset` | SymPy imageset |
-| `EmptySet` | stable |  | SymPy EmptySet |
-| `Reals` | stable |  | SymPy Reals |
-| `Integers` | stable |  | SymPy Integers |
-| `Naturals` | stable |  | SymPy Naturals |
-| `Naturals0` | stable |  | SymPy Naturals0 |
-| `Complexes` | stable |  | SymPy Complexes |
-| `interval` | deprecated | `Interval.of` |  |
-| `openInterval` | deprecated | `Interval.open` | SymPy Interval.open |
-| `Lopen` | deprecated | `Interval.Lopen` | SymPy Interval.Lopen |
-| `Ropen` | deprecated | `Interval.Ropen` | SymPy Interval.Ropen |
-| `finiteSet` | deprecated | `FiniteSet.of` |  |
-| `union` | stable | `Union` | SymPy class name |
-| `intersection` | stable |  | SymPy geometry `intersection` (`@symjs/symjs/geometry`); sets are intersected with `Intersection` |
-| `complement` | stable | `Complement` | SymPy class name |
-| `contains` | stable |  | Set.contains |
-| `containsQ` | internal |  |  |
-| `isSubset` | stable |  | Set.is_subset |
-| `asRelational` | stable |  | Set.as_relational |
-| `inf` | stable |  | Set.inf |
-| `sup` | stable |  | Set.sup |
-| `BoolOp` | internal |  | And/Or/Not nodes |
-| `and` | stable | `And` | SymPy class name |
-| `or` | stable | `Or` | SymPy class name |
-| `not` | stable | `Not` | SymPy class name |
-| `asExprSetPairs` | stable |  | Piecewise.as_expr_set_pairs |
-| `isprime` | stable |  | SymPy isprime |
-| `firstMotzkins` | experimental |  | motzkin.find_first_n_motzkins |
-| `motzkinNumbersInRange` | experimental |  | motzkin.find_motzkin_numbers_in_range |
-| `isMotzkin` | experimental |  | motzkin.is_motzkin |
-| `factorSystemCond` | stable |  | SymPy factor_system_cond |
-| `symbol` | stable |  | Symbol constructor helper |
-| `expand_mul` | stable | `expandMul` | camelCase |
-| `expand_multinomial` | stable | `expandMultinomial` | camelCase |
-| `expand_power_exp` | stable | `expandPowerExp` | camelCase |
-| `expand_power_base` | stable | `expandPowerBase` | camelCase |
-| `expand_log` | stable | `expandLog` | camelCase |
-| `expand_trig` | stable | `expandTrig` | camelCase |
-| `expand_complex` | stable | `expandComplex` | camelCase |
+The generated [API report](../packages/symjs/api-report.md) lists every export
+by entry point with its kind and current stability level. Use it to check which
+aliases are deprecated and which names are stable or experimental. Export counts
+and per-name classifications are maintained in the generated reports rather than
+duplicated here.
 
 ## Differential geometry subpath
 

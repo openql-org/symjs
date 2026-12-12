@@ -33,13 +33,13 @@ importers:
   packages/mathjs:
     devDependencies:
       '@symjs/symjs':
-        specifier: workspace:^
+        specifier: ^0.0.1
         version: link:../symjs
 
   packages/physics-quantum:
     devDependencies:
       '@symjs/symjs':
-        specifier: workspace:^
+        specifier: ^0.0.1
         version: link:../symjs
 
   packages/symjs: {}

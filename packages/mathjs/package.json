@@ -41,9 +41,9 @@
     "node": ">=18"
   },
   "peerDependencies": {
-    "@symjs/symjs": "workspace:^"
+    "@symjs/symjs": "^0.0.1"
   },
   "devDependencies": {
-    "@symjs/symjs": "workspace:^"
+    "@symjs/symjs": "^0.0.1"
   }
 }

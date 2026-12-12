@@ -19,6 +19,12 @@ try {
   for (const name of ['symjs', 'mathjs', 'physics-quantum']) {
     const source = join(root, 'packages', name);
     const pkg = JSON.parse(readFileSync(join(source, 'package.json'), 'utf8'));
+    // npm pack and npm publish copy dependency ranges as written, so a workspace: range would reach users.
+    for (const field of ['dependencies', 'peerDependencies', 'optionalDependencies']) {
+      for (const [dep, range] of Object.entries(pkg[field] ?? {})) {
+        assert.ok(!range.startsWith('workspace:'), `${pkg.name} ${field}.${dep} uses ${range}`);
+      }
+    }
     const dest = join(dir, 'node_modules', pkg.name);
     mkdirSync(dest, { recursive: true });
     for (const file of ['package.json', ...pkg.files]) cpSync(join(source, file), join(dest, file), { recursive: true });

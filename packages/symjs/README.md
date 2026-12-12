@@ -1,6 +1,17 @@
 # @symjs/symjs
 
-The base module of [symjs](https://github.com/openql-org/symjs): a computer algebra system for TypeScript whose results and printed output are compatible with [SymPy](https://www.sympy.org/).
+The base module of [symjs](https://github.com/openql-org/symjs): a computer algebra system for TypeScript that aims for result compatibility with [SymPy](https://www.sympy.org/).
+
+See the [compatibility report](https://github.com/openql-org/symjs/blob/main/docs/compat-report.md),
+[differences from Python SymPy](https://github.com/openql-org/symjs#differences-from-python-sympy)
+and [current limitations](https://github.com/openql-org/symjs#current-limitations)
+for measured agreement and known differences.
+
+```sh
+npm install @symjs/symjs
+# or
+bun add @symjs/symjs
+```
 
 ```ts
 import { parse, factor, symbols, diff, sin } from '@symjs/symjs';
@@ -42,7 +53,7 @@ This subpath exposes manifolds, coordinate charts, fields, tensor and wedge
 products, connections, integral curves and curvature. Its names are not
 re-exported from the root entry.
 
-See the repository README for the feature list, the SymPy compatibility report and the extend modules.
+See the [repository README](https://github.com/openql-org/symjs#readme) for the feature list, the SymPy compatibility report and the extend modules.
 
 ## License
 
