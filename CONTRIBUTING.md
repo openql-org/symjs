@@ -228,10 +228,13 @@ benchmark. Every method is tested against mpmath at the table boundaries.
 - Each entry starts with the package it concerns (`@symjs/symjs` or
   `@symjs/mathjs`) and says what changed for users, in English.
   `@symjs/physics-quantum` is not published yet and has no entries. Internal changes (tests, tools, refactoring) are not listed.
-- A release renames `## [Unreleased]` to `## [<version>] - <YYYY-MM-DD>`, sets
-  that version in the `package.json` of every package and in the `@symjs/symjs`
-  ranges of the extend modules (in 0.0.x, `^0.0.1` matches only 0.0.1), updates
-  `bun.lock` and `pnpm-lock.yaml`, and is tagged `v<version>`.
+- A release renames `## [Unreleased]` to `## [<version>] - <YYYY-MM-DD>`, with
+  the date it is published, adds an empty `## [Unreleased]` above it, updates
+  the version links at the end of the file, sets that version in the
+  `package.json` of every package and in the `@symjs/symjs` ranges of the
+  extend modules (in 0.0.x, `^0.0.1` matches only 0.0.1), and updates
+  `bun.lock` and `pnpm-lock.yaml`. These changes reach `main` in the release
+  pull request; the merge commit on `main` is tagged `v<version>` and published.
 
 ## Publishing
 

@@ -12,6 +12,8 @@ renamed exports keep their old name as a deprecated alias until 1.0.
 
 ## [Unreleased]
 
+## [0.0.1] - 2026-12-13
+
 ### Added
 
 - `@symjs/symjs`: first release of the TypeScript port of SymPy 1.14.0, with the
@@ -19,3 +21,6 @@ renamed exports keep their old name as a deprecated alias until 1.0.
   Python SymPy and the current limitations.
 - `@symjs/mathjs`: conversion between symjs and math.js values, expressions and
   matrices, without depending on math.js.
+
+[Unreleased]: https://github.com/openql-org/symjs/compare/v0.0.1...HEAD
+[0.0.1]: https://github.com/openql-org/symjs/releases/tag/v0.0.1
