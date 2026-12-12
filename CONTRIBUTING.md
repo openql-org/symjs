@@ -213,7 +213,10 @@ benchmark. Every method is tested against mpmath at the table boundaries.
 - A feature branch is squash-merged into `develop/<m.n>.x`: its commits become
   one commit whose message summarizes the whole change (for several separate
   changes, the message of each under its own heading). `develop/<m.n>.x` is
-  merged into `main` through a pull request.
+  merged into `main` through a pull request with a merge commit (not squashed
+  or rebased), so that `main` keeps the history of `develop/<m.n>.x` and the
+  next pull request shows only the new changes. Releases are tagged on that
+  merge commit.
 - Commit messages are in English and state what changed, and for
   compatibility work, the compatibility and coverage numbers.
 
